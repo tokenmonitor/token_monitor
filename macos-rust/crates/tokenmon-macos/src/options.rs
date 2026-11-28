@@ -8,10 +8,10 @@ use crate::skia_status::Chrome;
 /// Which renderer draws the status-item image.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum StatusRenderer {
-    /// The shared tiny-skia renderer.
-    #[default]
+    /// The shared tiny-skia renderer (blocky fallback logos, Inter text).
     Skia,
-    /// AppKit / Core Text through objc2.
+    /// AppKit / Core Text through objc2: the Swift app's SVG marks and system font.
+    #[default]
     AppKit,
 }
 

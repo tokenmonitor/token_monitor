@@ -6,17 +6,18 @@
 //! comparison isolates text, anti-aliasing and bar rendering.
 #![allow(unsafe_code)]
 
+use objc2::AnyThread;
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
 use objc2_app_kit::{
-    NSBezierPath, NSBitmapImageRep, NSColor, NSFont, NSFontAttributeName, NSFontWeightMedium,
-    NSForegroundColorAttributeName, NSGraphicsContext, NSImage, NSStringDrawing,
+    NSBezierPath, NSBitmapImageRep, NSColor, NSCompositingOperation, NSFont, NSFontAttributeName,
+    NSFontWeightMedium, NSForegroundColorAttributeName, NSGraphicsContext, NSImage,
+    NSRectFillUsingOperation, NSStringDrawing,
 };
-use objc2_foundation::{NSDictionary, NSPoint, NSSize, NSString};
-use tiny_skia::{Color, Paint, Pixmap};
-use tokenmon_ui::tray_icon::{BarSegment, draw_logo};
+use objc2_foundation::{NSData, NSDictionary, NSPoint, NSRect, NSSize, NSString};
+use tokenmon_ui::tray_icon::BarSegment;
 
-use super::bitmap::{blank_rep, image_from_rep, rect, rep_from_premultiplied};
+use super::bitmap::{blank_rep, image_from_rep, rect};
 use crate::skia_status::Chrome;
 use crate::status_layout::{
     BAR_HEIGHT, BAR_WIDTH, FONT_SIZE, HEIGHT, ICON, SLOT_SAMPLE, TRACK_ALPHA, fill_width,
@@ -48,23 +49,30 @@ fn attributes(font: &NSFont, ink: &NSColor) -> Retained<NSDictionary<NSString, A
     NSDictionary::from_slices(&[font_key, color_key], &[font_obj, ink_obj])
 }
 
-fn logo_rep(
-    provider: tokenmon_core::ProviderId,
-    scale: usize,
-    ink: [u8; 3],
-) -> Option<Retained<NSBitmapImageRep>> {
-    let side = ICON as usize * scale;
-    let mut pm = Pixmap::new(side as u32, side as u32)?;
-    let mut paint = Paint::default();
-    paint.set_color(Color::from_rgba8(ink[0], ink[1], ink[2], 255));
-    paint.anti_alias = true;
-    draw_logo(&mut pm, provider, 0.0, 0.0, side as f32, &paint);
-    rep_from_premultiplied(
-        pm.data(),
-        side,
-        side,
-        NSSize::new(f64::from(ICON), f64::from(ICON)),
-    )
+/// Draws `provider`'s SVG mark in `target`, tinted with `ink` (template
+/// rendering, as the Swift `drawProviderIcon` does).
+fn draw_logo_mark(provider: tokenmon_core::ProviderId, target: NSRect, ink: &NSColor) {
+    let data = NSData::with_bytes(crate::logos::logo_svg(provider));
+    let Some(image) = NSImage::initWithData(NSImage::alloc(), &data) else {
+        return;
+    };
+    NSGraphicsContext::saveGraphicsState_class();
+    NSBezierPath::bezierPathWithRect(target).addClip();
+    // SAFETY: drawing into the bitmap context current at the call site; a zero
+    // source rect means the whole image and no hints is valid.
+    unsafe {
+        image.drawInRect_fromRect_operation_fraction_respectFlipped_hints(
+            target,
+            NSRect::ZERO,
+            NSCompositingOperation::SourceOver,
+            1.0,
+            true,
+            None,
+        );
+    }
+    ink.setFill();
+    NSRectFillUsingOperation(target, NSCompositingOperation::SourceIn);
+    NSGraphicsContext::restoreGraphicsState_class();
 }
 
 /// Renders `segments` with AppKit at `scale` pixels per point.
@@ -92,14 +100,16 @@ pub fn render(segments: &[BarSegment], chrome: Chrome, scale: usize) -> Option<A
     NSGraphicsContext::setCurrentContext(Some(&ctx));
     let mid = f64::from(HEIGHT) / 2.0;
     for (segment, at) in segments.iter().zip(&layouts) {
-        if let Some(logo) = logo_rep(segment.provider, scale, ink) {
-            logo.drawInRect(rect(
+        draw_logo_mark(
+            segment.provider,
+            rect(
                 f64::from(at.icon_x),
                 mid - f64::from(ICON) / 2.0,
                 f64::from(ICON),
                 f64::from(ICON),
-            ));
-        }
+            ),
+            &ink_color,
+        );
         let text = percent_text(segment.used);
         let ns_text = NSString::from_str(&text);
         // SAFETY: as for `measure`.

@@ -17,7 +17,7 @@ fn parse(args: &[&str]) -> Result<Options, OptionsError> {
 #[test]
 fn test_defaults() {
     assert_eq!(parse(&[]).expect("ok"), Options::default());
-    assert_eq!(Options::default().renderer, StatusRenderer::Skia);
+    assert_eq!(Options::default().renderer, StatusRenderer::AppKit);
 }
 
 /// Every flag is understood.
