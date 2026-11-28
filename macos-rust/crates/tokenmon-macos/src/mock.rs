@@ -83,9 +83,17 @@ impl Drop for MockOpenRouter {
 fn handle(mut stream: TcpStream, requests: &AtomicUsize, saw_bearer: &AtomicBool) {
     let _ = stream.set_nonblocking(false);
     let _ = stream.set_read_timeout(Some(Duration::from_secs(2)));
-    let mut buf = [0_u8; 4096];
-    let n = stream.read(&mut buf).unwrap_or(0);
-    let head = String::from_utf8_lossy(&buf[..n]).to_lowercase();
+    // Read the whole request head: a client may send it in several packets, and
+    // closing with unread bytes makes the OS reset the connection under it.
+    let mut raw = Vec::new();
+    let mut buf = [0_u8; 1024];
+    while !raw.windows(4).any(|w| w == b"\r\n\r\n") && raw.len() < 16 * 1024 {
+        match stream.read(&mut buf) {
+            Ok(0) | Err(_) => break,
+            Ok(n) => raw.extend_from_slice(&buf[..n]),
+        }
+    }
+    let head = String::from_utf8_lossy(&raw).to_lowercase();
     requests.fetch_add(1, Ordering::SeqCst);
     if head.contains("authorization: bearer ") {
         saw_bearer.store(true, Ordering::SeqCst);

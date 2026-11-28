@@ -123,3 +123,34 @@ fn test_mock_serves_key_counts_requests_and_notes_bearer() {
     assert!(mock.saw_bearer());
     assert_eq!(mock.requests(), 2);
 }
+
+/// A client that sends its request head in several packets still gets the full
+/// answer: the mock waits for the end of the head instead of answering the first
+/// partial read and resetting the connection on unread bytes (a flaky failure on
+/// Linux CI).
+#[test]
+fn test_mock_waits_for_a_request_sent_in_pieces() {
+    let mock = MockOpenRouter::start().expect("start");
+    let port: u16 = mock
+        .base_url()
+        .rsplit(':')
+        .next()
+        .and_then(|t| t.split('/').next())
+        .and_then(|p| p.parse().ok())
+        .expect("port");
+    let mut s = TcpStream::connect(("127.0.0.1", port)).expect("connect");
+    for piece in [
+        "GET /api/v1/key HT",
+        "TP/1.1\r\nHost: x\r\n",
+        "Authorization: Bearer sk-or-v1-test\r\n",
+        "\r\n",
+    ] {
+        s.write_all(piece.as_bytes()).expect("write");
+        s.flush().expect("flush");
+        std::thread::sleep(std::time::Duration::from_millis(30));
+    }
+    let mut out = String::new();
+    s.read_to_string(&mut out).expect("read");
+    assert!(out.starts_with("HTTP/1.1 200") && out.ends_with(KEY_BODY));
+    assert!(mock.saw_bearer());
+}
