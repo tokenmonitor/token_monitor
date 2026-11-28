@@ -25,9 +25,13 @@ const STATUS_WINDOW_LEVEL: isize = 25;
 /// Panel width in logical pixels (`PanelWindow` in the UI crate).
 pub const PANEL_WIDTH: f32 = 420.0;
 
+/// Corner radius of the Swift panel (`MenuBarPanelView`: continuous, 12 pt).
+pub const PANEL_CORNER_RADIUS: f64 = 12.0;
+
 /// The one panel window.
 pub struct PanelWindow {
     window: ui::PanelWindow,
+    dark: std::cell::Cell<bool>,
 }
 
 impl PanelWindow {
@@ -35,7 +39,10 @@ impl PanelWindow {
     pub fn create(handler: &events::PanelHandler) -> Result<Self, slint::PlatformError> {
         let window = ui::PanelWindow::new()?;
         events::connect_all(&window, handler);
-        Ok(Self { window })
+        Ok(Self {
+            window,
+            dark: std::cell::Cell::new(true),
+        })
     }
 
     /// The Slint window.
@@ -60,6 +67,7 @@ impl PanelWindow {
 
     /// Light or dark palette.
     pub fn set_theme(&self, theme: AppTheme) {
+        self.dark.set(theme.is_dark());
         bridge::apply_theme(&self.window, theme);
     }
 
@@ -147,9 +155,31 @@ impl PanelWindow {
                 | NSWindowCollectionBehavior::IgnoresCycle,
         );
         ns_window.setHidesOnDeactivate(false);
+        round_corners(&ns_window, PANEL_CORNER_RADIUS, self.dark.get());
         #[allow(deprecated)]
         NSApplication::sharedApplication(mtm).activateIgnoringOtherApps(true);
         ns_window.makeKeyAndOrderFront(None);
         true
     }
+}
+
+/// Rounds the window like the Swift panel: a clear, shadowed window whose
+/// content view layer clips to `radius` and carries a hairline border.
+fn round_corners(window: &NSWindow, radius: f64, dark: bool) {
+    use objc2_app_kit::NSColor;
+    window.setOpaque(false);
+    window.setBackgroundColor(Some(&NSColor::clearColor()));
+    window.setHasShadow(true);
+    if let Some(view) = window.contentView() {
+        view.setWantsLayer(true);
+        if let Some(layer) = view.layer() {
+            let ink = if dark { 1.0 } else { 0.0 };
+            let border = NSColor::colorWithSRGBRed_green_blue_alpha(ink, ink, ink, 0.14);
+            layer.setCornerRadius(radius);
+            layer.setMasksToBounds(true);
+            layer.setBorderWidth(1.0);
+            layer.setBorderColor(Some(&border.CGColor()));
+        }
+    }
+    window.invalidateShadow();
 }

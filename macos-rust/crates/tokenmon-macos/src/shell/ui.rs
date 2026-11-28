@@ -169,6 +169,9 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
     if real && !options.no_keychain {
         seed_vault_from_swift(&dir, &encryptor);
     }
+    if real {
+        import_swift_history_once(&home, &dir);
+    }
     let version = env!("CARGO_PKG_VERSION").to_owned();
     let app = match App::build(
         AppInputs {
@@ -333,6 +336,24 @@ fn seed_vault_from_swift(dir: &std::path::Path, encryptor: &Arc<EphemeralEncrypt
             tracing::warn!(error = %e, "could not read the Swift Keychain vault; starting signed out");
         }
     }
+}
+
+/// First run only: copies the Swift app's usage history (Daily Budget deltas, the
+/// Claude token ledger, Grok history) so the bars and totals match. Read-only on
+/// the Swift side; no credentials are involved.
+fn import_swift_history_once(home: &std::path::Path, dir: &std::path::Path) {
+    let marker = dir.join("swift-history-imported");
+    if marker.exists() {
+        return;
+    }
+    let source = home.join("Library/Application Support/TokenMon");
+    match crate::history_import::import_history(&source, dir) {
+        Ok(report) => {
+            tracing::info!(copied = ?report.copied, failed = ?report.failed, "imported the Swift app's usage history (read-only)");
+        }
+        Err(e) => tracing::info!(error = %e, "no Swift usage history to import"),
+    }
+    let _ = std::fs::write(marker, b"");
 }
 
 /// The Swift app's `UserDefaults` as JSON, read through `defaults` (read-only).

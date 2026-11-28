@@ -257,3 +257,32 @@ What did not work / could not be verified:
   updater (stand-ins report "not available"). The shared Settings text still mentions
   Windows (DPAPI, `%LOCALAPPDATA%`); it needs macOS wording.
 - `--no-keychain` starts real mode without the prompt (local-log providers only).
+
+## Follow-up 2: Claude tab comparison with the Swift app
+
+- **Daily Budget bars at 0 %: expected, not a rendering bug.** The bars are
+  percent-of-weekly-pool deltas that every poll records into `claude_daily_usage`
+  (shared `DailyQuotaDeltaStore`); they cannot be recomputed from logs. The beta's
+  fresh data directory had no history, so Th/Fr/Sa were 0 while the tooltip's token and
+  dollar figures (from local logs) were right. A fresh Windows or Swift install behaves
+  the same, so the shared path is not wrong. Fix for the beta: a one-time read-only
+  import of the Swift app's history files (`history_import.rs`; `activity_<key>.dat`
+  becomes `<key>.dat`, plus the Claude token ledger, Grok history and Overview history;
+  credentials and labels are never copied). The shared store already reads Swift's flat
+  `days` format; regression test `tests/test_history_import.rs`. **The filled bars are
+  not verified visually**: they need a signed-in Claude session (Keychain prompt).
+- **Total tokens / spend gap explained.** Swift's 25.5B / $6,917.50 includes the
+  forever-ledger (`claude_code_daily_tokens.dat`) of days Claude Code has deleted; the
+  beta's ledger started fresh. After the import the beta shows 25.5B / $6,920.06
+  (`macos-rust/docs/m1/rust-claude.png`; the dollar delta is usage since the Swift screenshot).
+- **Rounded corners.** The Swift panel is a clear borderless panel with a 12 pt
+  continuous-corner clip. The beta now makes the window non-opaque with a clear
+  background and shadow, and clips the content view layer to 12 pt with a hairline
+  border (`round_corners` in `shell/panel.rs`). Verified in `rust-claude.png`. The
+  Settings window is a titled window and keeps AppKit's native corners.
+- **Not fixed, reported:** model rows lack the company logo (needs a `logo` field in
+  the shared `ModelRowData`, a model-to-company mapping and regenerated shared goldens;
+  the assets already exist); "This PC" is a deliberate shared-UI tag (`UsageSource`) that
+  the Swift panel does not show in this view, not forced; the panel is 420 pt in both
+  (the screenshots were taken at different zoom); font sizes and the gear glyph differ
+  slightly (Slint vs SwiftUI) and were not changed.
