@@ -540,7 +540,7 @@ Usage view, as a vertical stack with spacing 10. SuperGrok uses the Grokbot layo
        - otherwise: `"%.1f%% of weekly · %d%% of daily allowance"`
      - Grok days carry no tokens.
    - **Footer caption**:
-     - When `weekOffset == 0`, the pace is `DailyBudget.paceHeadroom(days, periodConsumed: snapshot.usedPercent, elapsedDaysInPeriod: elapsedDaysThroughToday(from: weekStart), resetsAt: snapshot.resetsAt)`, and the caption is `paceCaption(pace)` (Core). For example: `On pace for today`, `4.0% usage left today`, `25.0% usage left today from unused prior days`, `No usage yet · 10.0% today`, `Usage 5.0% over today's allowance`.
+     - When `weekOffset == 0`, the pace is `DailyBudget.paceHeadroom(days, periodConsumed: snapshot.usedPercent, elapsedDaysInPeriod: elapsedDaysThroughToday(from: weekStart), resetsAt: snapshot.resetsAt)`, and the caption is `paceCaption(pace)` (Core). For example: `On pace: nothing extra to use today`, `Use up to 4.0% more today to last all week`, `Use up to 25.0% more today to last all week`, `No usage yet · 10.0% today`, `Over by 5.0%: ease off to last all week`.
      - If there is no pace caption, and the week `isEstimated` or has no daily data, show `Bars update between polls · week totals above`.
      - Otherwise, no footer.
    - Past weeks pass `periodUsedPercent` and `resetsAt` as nil.
@@ -1223,17 +1223,17 @@ These live in the Grok test folder but exercise Core. Listed for completeness:
   - a stale end does not paint the closed suffix.
 - buildDays keeps the daily share on the final morning (31 vs 32 bars).
 - paceCaption strings:
-  - `20.0% usage left today from unused prior days`
+  - `Use up to 20.0% more today to last all week`
   - `No usage yet · 10.0% today`
   - nil when the budget is 0
-  - `Usage 5.0% over today's allowance`
-  - `25.0% usage left today from unused prior days`
-  - `4.0% usage left today`
-  - `On pace for today`
-- Over-pace caption omits the used amount (`Usage 7.1% over today's allowance`).
-- First-day remaining is a whole day's share (`7.3% usage left today`).
+  - `Over by 5.0%: ease off to last all week`
+  - `Use up to 25.0% more today to last all week`
+  - `Use up to 4.0% more today to last all week`
+  - `On pace: nothing extra to use today`
+- Over-pace caption omits the used amount (`Over by 7.1%: ease off to last all week`).
+- First-day remaining is a whole day's share (`Use up to 7.3% more today to last all week`).
 - The final window day accounts for the time until reset (over).
-- Without a reset instant: `9.0% usage left today`.
+- Without a reset instant: `Use up to 9.0% more today to last all week`.
 - Monthly mid-cycle shows no false over-pace; burned early flags over.
 - Early reset:
   - weekly window leads with prior days (9 bars, prior `[12,18]`, window Oct 2–8);

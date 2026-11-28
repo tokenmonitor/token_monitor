@@ -406,7 +406,7 @@ Layout VStack leading spacing 8:
    - Labels (height 32, VStack spacing 1): `"\(max(0, Int(round(spentUSD))))%"` (microDigit primary, min scale 0.65) and the
      first 2 chars of the locale's abbreviated weekday (`EEE`, e.g. "Mo") (microDigit secondary). Future days: labels at 0.5 opacity.
 4. Footer (metricLabel 12, secondary), only if `showsLiveFooter`:
-   - with pace (requires `periodUsedPercent`; start = `periodStart` or `DailyBudget.pacePeriodStart`; weekly with unknown start uses nil elapsed; monthly with unknown start → no pace): `DailyBudget.paceCaption(pace)` (strings in the Core slice, e.g. "Usage 3.2% over today's allowance", "No usage yet · 14.3% today", "X% usage left today from unused prior days");
+   - with pace (requires `periodUsedPercent`; start = `periodStart` or `DailyBudget.pacePeriodStart`; weekly with unknown start uses nil elapsed; monthly with unknown start → no pace): `DailyBudget.paceCaption(pace)` (strings in the Core slice, e.g. "Over by 3.2%: ease off to last all week", "No usage yet · 14.3% today", "X% usage left today from unused prior days");
    - else if every day spent ≤ 0.001: `"No usage yet · %.1f%%/day"` of dailyBudget;
    - else if today's day `isOverBudget`: `"Over today's allowance"`; else no footer.
 - `WeeklyDailyBudgetBarsView`: allowancePeriod weekly, noun "weekly", periodStart = `DailyBudget.weeklyPacePeriodStart(days)`.

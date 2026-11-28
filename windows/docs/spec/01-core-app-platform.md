@@ -729,15 +729,13 @@ Pace maths (in `DailyBudgetPace.swift`):
   }
   → PaceHeadroom{dailyBudget: first.budget, earned, periodConsumed: consumed, headroomToday: headroom, resetsAt}
   ```
-* `paceCaption(p)` with `eps = 0.05`. The checks run in this order:
-  1. `consumed <= 0.001`:
-     * `dailyBudget <= 0` → nil
-     * `earned > daily + eps` → `"%.1f%% usage left today from unused prior days"` (headroom)
-     * otherwise → `"No usage yet · %.1f%% today"` (dailyBudget)
-  2. `headroom < 0` → `"Usage %.1f%% over today's allowance"` (−headroom)
-  3. `headroom > daily + eps` → `"%.1f%% usage left today from unused prior days"`
-  4. `headroom < eps` → `"On pace for today"`
-  5. otherwise → `"%.1f%% usage left today"`
+* `paceCaption(p)` with `eps = 0.05`. `noun = "week"` when `dailyBudget >= 100/14`, else `"month"`. The checks run in this order:
+  1. `consumed <= 0.001` and `dailyBudget <= 0` → nil
+  2. `consumed <= 0.001` and `earned <= daily + eps` → `"No usage yet · %.1f%% today"` (dailyBudget)
+  3. `headroom < 0` → `"Over by %.1f%%: ease off to last all {noun}"` (−headroom)
+  4. `headroom < eps` → `"On pace: nothing extra to use today"`
+  5. otherwise → `"Use up to %.1f%% more today to last all {noun}"` (headroom)
+  The same wording serves a first-day surplus and one banked from unused prior days. Shared vectors: `common/testdata/pace_captions.json`, loaded by the Swift and Rust tests.
 
 ### 1.5 Core/Utilities
 
