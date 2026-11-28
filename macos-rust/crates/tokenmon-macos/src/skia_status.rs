@@ -10,12 +10,11 @@ use std::sync::OnceLock;
 
 use ab_glyph::{Font, FontRef, PxScale, ScaleFont, point};
 use tiny_skia::{Color, FillRule, Mask, Paint, PathBuilder, Pixmap, Rect, Transform};
-use tokenmon_core::ProviderId;
 use tokenmon_ui::tray_icon::{BarSegment, draw_logo};
 
 use crate::status_layout::{
-    BAR_HEIGHT, BAR_WIDTH, FONT_SIZE, HEIGHT, ICON, SLOT_SAMPLE, TRACK_ALPHA, fill_width,
-    percent_text, segment_layouts,
+    BAR_HEIGHT, BAR_WIDTH, FONT_SIZE, HEIGHT, ICON, SLOT_SAMPLE, StatusMode, TRACK_ALPHA, bar_rgb,
+    fill_width, percent_text, segment_layouts, text_left,
 };
 
 static FONT_BYTES: &[u8] = include_bytes!("../assets/Inter-SemiBold.ttf");
@@ -198,12 +197,18 @@ fn rounded_rect(x: f32, y: f32, w: f32, h: f32, r: f32) -> Option<tiny_skia::Pat
 /// ```
 /// use tokenmon_core::ProviderId;
 /// use tokenmon_macos::skia_status::{Chrome, render};
+/// use tokenmon_macos::status_layout::StatusMode;
 /// use tokenmon_ui::tray_icon::BarSegment;
-/// let bmp = render(&[BarSegment { provider: ProviderId::Claude, used: Some(40.0) }], Chrome::Dark, 2);
+/// let bmp = render(&[BarSegment { provider: ProviderId::Claude, used: Some(40.0) }], StatusMode::Selected, Chrome::Dark, 2);
 /// assert_eq!(bmp.height_px, 44);
 /// assert_eq!(bmp.rgba.len() as u32, bmp.width_px * bmp.height_px * 4);
 /// ```
-pub fn render(segments: &[BarSegment], chrome: Chrome, scale: u32) -> StatusBitmap {
+pub fn render(
+    segments: &[BarSegment],
+    mode: StatusMode,
+    chrome: Chrome,
+    scale: u32,
+) -> StatusBitmap {
     let s = scale.max(1) as f32;
     let slot = text_width(SLOT_SAMPLE).ceil();
     let (layouts, width_pt) = segment_layouts(segments.len(), slot);
@@ -228,7 +233,7 @@ pub fn render(segments: &[BarSegment], chrome: Chrome, scale: u32) -> StatusBitm
             &paint(ink, 1.0),
         );
         let text = percent_text(segment.used);
-        let centred = at.text_x + (slot - text_width(&text)) / 2.0;
+        let centred = text_left(mode, at.text_x, slot, text_width(&text));
         draw_text(
             &mut pm,
             &text,
@@ -237,7 +242,7 @@ pub fn render(segments: &[BarSegment], chrome: Chrome, scale: u32) -> StatusBitm
             FONT_SIZE * s,
             ink,
         );
-        let (r, g, b) = accent(segment.provider);
+        let [r, g, b] = bar_rgb(segment.provider, ink);
         draw_bar(
             &mut pm,
             at.bar_x * s,
@@ -254,8 +259,4 @@ pub fn render(segments: &[BarSegment], chrome: Chrome, scale: u32) -> StatusBitm
         scale,
         rgba: pm.data().to_vec(),
     }
-}
-
-fn accent(provider: ProviderId) -> (u8, u8, u8) {
-    provider.accent().to_rgb8()
 }

@@ -95,3 +95,124 @@ pub fn segment_layouts(count: usize, slot_width: f32) -> (Vec<SegmentLayout>, f3
     let end = layouts.last().map_or(0.0, |l| l.end_x);
     (layouts, (end + 2.0).ceil().max(20.0))
 }
+
+/// How the status image is composed, as in Swift's `MenuBarStatusRenderer`:
+/// one provider drawn alone (`renderSelectedProvider`, used when "show selected
+/// provider in the menu bar" is on, the Overview included) or several providers
+/// side by side (`_render`, the composite).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum StatusMode {
+    /// One provider; its text sits left-aligned right after the icon.
+    Selected,
+    /// Several providers; each text is centered in its fixed slot.
+    Composite,
+}
+
+/// Left edge of the percent text for a segment. Swift left-aligns it after the
+/// icon in [`StatusMode::Selected`] (the "A\ 2%" look) and centers it in the
+/// fixed slot in [`StatusMode::Composite`]; both are mirrored exactly.
+///
+/// ```
+/// use tokenmon_macos::status_layout::{StatusMode, text_left};
+/// assert_eq!(text_left(StatusMode::Selected, 23.0, 30.0, 20.0), 23.0);
+/// assert_eq!(text_left(StatusMode::Composite, 23.0, 30.0, 20.0), 28.0);
+/// ```
+pub fn text_left(mode: StatusMode, text_x: f32, slot: f32, text_width: f32) -> f32 {
+    match mode {
+        StatusMode::Selected => text_x,
+        StatusMode::Composite => text_x + (slot - text_width) / 2.0,
+    }
+}
+
+/// Fill color of a bar: the provider's accent, except the Overview, whose bar
+/// uses the menu bar's ink (Swift `providerAccent`).
+pub fn bar_rgb(provider: tokenmon_core::ProviderId, ink: [u8; 3]) -> [u8; 3] {
+    if provider == tokenmon_core::ProviderId::Overview {
+        ink
+    } else {
+        let (r, g, b) = provider.accent().to_rgb8();
+        [r, g, b]
+    }
+}
+
+/// What the status item shows and how it is composed.
+///
+/// Mirrors Swift: with "show selected provider" on, only the selected tab is
+/// drawn, and the Overview (All tab) is the TokenMon mark with an em dash and an
+/// empty bar (the Overview has no percentage). Otherwise the composite is drawn.
+pub fn compose(
+    selected: tokenmon_core::ProviderId,
+    show_selected: bool,
+    bars: Vec<tokenmon_ui::tray_icon::BarSegment>,
+) -> (StatusMode, Vec<tokenmon_ui::tray_icon::BarSegment>) {
+    use tokenmon_core::ProviderId;
+    use tokenmon_ui::tray_icon::BarSegment;
+    if show_selected && selected == ProviderId::Overview {
+        return (
+            StatusMode::Selected,
+            vec![BarSegment {
+                provider: ProviderId::Overview,
+                used: None,
+            }],
+        );
+    }
+    if show_selected && bars.len() == 1 {
+        return (StatusMode::Selected, bars);
+    }
+    if bars.is_empty() {
+        return (
+            StatusMode::Selected,
+            vec![BarSegment {
+                provider: ProviderId::Overview,
+                used: None,
+            }],
+        );
+    }
+    (StatusMode::Composite, bars)
+}
+
+/// A provider's clickable span in the image, in points from its left edge
+/// (Swift `Region`): a bar click opens that provider's panel.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Region {
+    /// The provider.
+    pub provider: tokenmon_core::ProviderId,
+    /// Left edge.
+    pub min_x: f32,
+    /// Right edge.
+    pub max_x: f32,
+}
+
+/// Hit regions for `segments` laid out as `layouts` in `width` points.
+/// [`StatusMode::Selected`] is one region covering the whole image.
+pub fn hit_regions(
+    mode: StatusMode,
+    segments: &[tokenmon_ui::tray_icon::BarSegment],
+    layouts: &[SegmentLayout],
+    width: f32,
+) -> Vec<Region> {
+    match (mode, segments.first()) {
+        (StatusMode::Selected, Some(first)) => vec![Region {
+            provider: first.provider,
+            min_x: 0.0,
+            max_x: width,
+        }],
+        _ => segments
+            .iter()
+            .zip(layouts)
+            .map(|(s, l)| Region {
+                provider: s.provider,
+                min_x: l.icon_x,
+                max_x: l.end_x,
+            })
+            .collect(),
+    }
+}
+
+/// The provider whose region contains `x`, if any.
+pub fn provider_at(regions: &[Region], x: f32) -> Option<tokenmon_core::ProviderId> {
+    regions
+        .iter()
+        .find(|r| x >= r.min_x && x <= r.max_x)
+        .map(|r| r.provider)
+}

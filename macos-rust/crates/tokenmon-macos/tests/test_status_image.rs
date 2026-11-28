@@ -4,7 +4,7 @@ use tokenmon_core::ProviderId;
 use tokenmon_macos::compare::stack;
 use tokenmon_macos::skia_status::{Chrome, render, text_width};
 use tokenmon_macos::status_layout::{
-    BAR_WIDTH, MIN_FILL, fill_width, percent_text, segment_layouts,
+    BAR_WIDTH, MIN_FILL, StatusMode, fill_width, percent_text, segment_layouts,
 };
 use tokenmon_ui::tray_icon::BarSegment;
 
@@ -51,8 +51,11 @@ fn test_render_is_deterministic_and_chrome_dependent() {
         seg(ProviderId::Claude, Some(63.0)),
         seg(ProviderId::Grok, None),
     ];
-    let light = render(&segments, Chrome::Light, 2);
-    assert_eq!(light, render(&segments, Chrome::Light, 2));
+    let light = render(&segments, StatusMode::Composite, Chrome::Light, 2);
+    assert_eq!(
+        light,
+        render(&segments, StatusMode::Composite, Chrome::Light, 2)
+    );
     assert_eq!(light.height_px, 44);
     assert_eq!(light.height_pt(), 22.0);
     assert_eq!(
@@ -63,7 +66,7 @@ fn test_render_is_deterministic_and_chrome_dependent() {
         light.rgba.chunks(4).any(|p| p[3] > 0),
         "something was drawn"
     );
-    let dark = render(&segments, Chrome::Dark, 2);
+    let dark = render(&segments, StatusMode::Composite, Chrome::Dark, 2);
     assert_ne!(light.rgba, dark.rgba);
     assert_eq!(dark.width_px, light.width_px);
 }
@@ -71,8 +74,18 @@ fn test_render_is_deterministic_and_chrome_dependent() {
 /// Different percentages change the bitmap but not its size (fixed text slot).
 #[test]
 fn test_width_does_not_depend_on_the_value() {
-    let a = render(&[seg(ProviderId::Claude, Some(5.0))], Chrome::Dark, 2);
-    let b = render(&[seg(ProviderId::Claude, Some(100.0))], Chrome::Dark, 2);
+    let a = render(
+        &[seg(ProviderId::Claude, Some(5.0))],
+        StatusMode::Composite,
+        Chrome::Dark,
+        2,
+    );
+    let b = render(
+        &[seg(ProviderId::Claude, Some(100.0))],
+        StatusMode::Composite,
+        Chrome::Dark,
+        2,
+    );
     assert_eq!(a.width_px, b.width_px);
     assert_ne!(a.rgba, b.rgba);
 }
@@ -87,14 +100,20 @@ fn test_text_width_grows_with_text() {
 /// The status bitmap encodes to a PNG, and a zero-segment render still works.
 #[test]
 fn test_png_encoding_and_empty_render() {
-    let bmp = render(&[], Chrome::Light, 1);
+    let bmp = render(&[], StatusMode::Composite, Chrome::Light, 1);
     assert!(bmp.to_png().starts_with(&[0x89, b'P', b'N', b'G']));
 }
 
 /// Stacking composes decodable PNGs and rejects non-PNG input.
 #[test]
 fn test_stack_composites_pngs_and_rejects_garbage() {
-    let png = render(&[seg(ProviderId::Grok, Some(10.0))], Chrome::Dark, 2).to_png();
+    let png = render(
+        &[seg(ProviderId::Grok, Some(10.0))],
+        StatusMode::Composite,
+        Chrome::Dark,
+        2,
+    )
+    .to_png();
     let both = stack(&[png.clone(), png], [30, 30, 30], 2, 3).expect("stacked");
     assert!(both.starts_with(&[0x89, b'P', b'N', b'G']));
     assert!(stack(&[b"not a png".to_vec()], [0, 0, 0], 2, 3).is_none());

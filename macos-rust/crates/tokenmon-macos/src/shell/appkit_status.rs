@@ -20,8 +20,8 @@ use tokenmon_ui::tray_icon::BarSegment;
 use super::bitmap::{blank_rep, image_from_rep, rect};
 use crate::skia_status::Chrome;
 use crate::status_layout::{
-    BAR_HEIGHT, BAR_WIDTH, FONT_SIZE, HEIGHT, ICON, SLOT_SAMPLE, TRACK_ALPHA, fill_width,
-    percent_text, segment_layouts,
+    BAR_HEIGHT, BAR_WIDTH, FONT_SIZE, HEIGHT, ICON, SLOT_SAMPLE, StatusMode, TRACK_ALPHA, bar_rgb,
+    fill_width, percent_text, segment_layouts, text_left,
 };
 
 /// A rendered AppKit status image and its backing rep (for PNG export).
@@ -76,7 +76,12 @@ fn draw_logo_mark(provider: tokenmon_core::ProviderId, target: NSRect, ink: &NSC
 }
 
 /// Renders `segments` with AppKit at `scale` pixels per point.
-pub fn render(segments: &[BarSegment], chrome: Chrome, scale: usize) -> Option<AppKitStatus> {
+pub fn render(
+    segments: &[BarSegment],
+    mode: StatusMode,
+    chrome: Chrome,
+    scale: usize,
+) -> Option<AppKitStatus> {
     let ink = chrome.rgb();
     let font = NSFont::monospacedDigitSystemFontOfSize_weight(
         f64::from(FONT_SIZE),
@@ -118,13 +123,13 @@ pub fn render(segments: &[BarSegment], chrome: Chrome, scale: usize) -> Option<A
         unsafe {
             ns_text.drawAtPoint_withAttributes(
                 NSPoint::new(
-                    f64::from(at.text_x) + (f64::from(slot) - text_size.width) / 2.0,
+                    f64::from(text_left(mode, at.text_x, slot, text_size.width as f32)),
                     mid - text_size.height / 2.0 - 0.5,
                 ),
                 Some(&attrs),
             );
         }
-        let (r, g, b) = segment.provider.accent().to_rgb8();
+        let accent_rgb = bar_rgb(segment.provider, ink);
         draw_bar(
             rect(
                 f64::from(at.bar_x),
@@ -133,7 +138,7 @@ pub fn render(segments: &[BarSegment], chrome: Chrome, scale: usize) -> Option<A
                 f64::from(BAR_HEIGHT),
             ),
             segment.used,
-            [r, g, b],
+            accent_rgb,
             ink,
         );
     }

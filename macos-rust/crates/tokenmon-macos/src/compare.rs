@@ -12,7 +12,7 @@ use tiny_skia::{FilterQuality, Paint, Pixmap, PixmapPaint, Transform};
 /// use tokenmon_macos::skia_status::{Chrome, render};
 /// use tokenmon_core::ProviderId;
 /// use tokenmon_ui::tray_icon::BarSegment;
-/// let bmp = render(&[BarSegment { provider: ProviderId::Grok, used: Some(10.0) }], Chrome::Dark, 2);
+/// let bmp = render(&[BarSegment { provider: ProviderId::Grok, used: Some(10.0) }], tokenmon_macos::status_layout::StatusMode::Selected, Chrome::Dark, 2);
 /// let out = stack(&[bmp.to_png(), bmp.to_png()], [30, 30, 30], 3, 4).unwrap();
 /// assert!(out.starts_with(&[0x89, b'P', b'N', b'G']));
 /// ```

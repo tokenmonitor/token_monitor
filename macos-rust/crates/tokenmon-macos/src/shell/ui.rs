@@ -53,6 +53,7 @@ use crate::prefs::SwiftPrefs;
 use crate::secrets::EphemeralEncryptor;
 use crate::services::{BetaDesktopVerb, BetaInstaller, BetaLoginItem, HttpsOpener};
 use crate::skia_status::{self, Chrome};
+use crate::status_layout::StatusMode;
 
 /// How often the UI tick runs (status image, live panel).
 const TICK: Duration = Duration::from_secs(2);
@@ -589,7 +590,7 @@ impl Ui {
         }
     }
 
-    fn segments(&self) -> Vec<BarSegment> {
+    fn segments(&self) -> (StatusMode, Vec<BarSegment>) {
         let settings = self.app.settings.snapshot();
         let used: Vec<(ProviderId, f64)> = self
             .app
@@ -615,29 +616,36 @@ impl Ui {
             enabled: &enabled,
             grok_signed_in: sessions.signed_in(ProviderId::Grok),
         });
-        match content {
+        let bars = match content {
             TrayContent::Selected { provider, used } => vec![BarSegment { provider, used }],
             TrayContent::Bars(bars) => bars,
-            TrayContent::Empty | TrayContent::Mark => vec![BarSegment {
-                provider: ProviderId::Overview,
-                used: None,
-            }],
-        }
+            TrayContent::Empty | TrayContent::Mark => Vec::new(),
+        };
+        crate::status_layout::compose(
+            settings.selected_provider,
+            settings.show_selected_provider_in_menu_bar,
+            bars,
+        )
     }
 
     /// Re-renders the status image when what it shows changed.
     fn refresh_status(&self) {
-        let segments = self.segments();
+        let (mode, segments) = self.segments();
         let chrome = self.chrome();
-        let key = format!("{segments:?}-{chrome:?}-{:?}", self.options.renderer);
+        let key = format!(
+            "{segments:?}-{mode:?}-{chrome:?}-{:?}",
+            self.options.renderer
+        );
         if *self.last_status_key.borrow() == key {
             return;
         }
         let image = match self.options.renderer {
             StatusRenderer::Skia => {
-                bitmap::status_image(&skia_status::render(&segments, chrome, 2))
+                bitmap::status_image(&skia_status::render(&segments, mode, chrome, 2))
             }
-            StatusRenderer::AppKit => appkit_status::render(&segments, chrome, 2).map(|r| r.image),
+            StatusRenderer::AppKit => {
+                appkit_status::render(&segments, mode, chrome, 2).map(|r| r.image)
+            }
         };
         if let (Some(image), Some(item)) = (image, self.status.borrow().as_ref()) {
             item.set_image(self.mtm, &image);

@@ -17,6 +17,7 @@ use tokenmon_ui::tray_icon::BarSegment;
 
 use crate::options::Options;
 use crate::skia_status::{self, Chrome};
+use crate::status_layout::StatusMode;
 use crate::{bundle, compare};
 
 /// Entry point of the macOS build.
@@ -74,9 +75,11 @@ fn render_status_samples(mtm: MainThreadMarker, dir: &std::path::Path) -> ExitCo
         (Chrome::Dark, "dark", [38, 38, 42]),
     ] {
         for scale in [1_u32, 2] {
-            let skia = skia_status::render(&segments, chrome, scale).to_png();
-            let appkit = appkit_status::render(&segments, chrome, scale as usize)
-                .and_then(|r| bitmap::png_of(&r.rep));
+            let skia =
+                skia_status::render(&segments, StatusMode::Composite, chrome, scale).to_png();
+            let appkit =
+                appkit_status::render(&segments, StatusMode::Composite, chrome, scale as usize)
+                    .and_then(|r| bitmap::png_of(&r.rep));
             let _ = std::fs::write(
                 dir.join(format!("status-skia-{chrome_name}-{scale}x.png")),
                 &skia,
