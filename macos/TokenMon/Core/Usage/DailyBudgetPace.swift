@@ -131,38 +131,27 @@ extension DailyBudget {
     /// Footer caption for a pace headroom. Shared by the Grok daily-use chart and
     /// the weekly/monthly bars so the wording and thresholds stay in sync.
     ///
-    /// A plain surplus reads "X% usage left today"; when the surplus exceeds one
-    /// day's share the caption notes the extra banked from unused prior days.
-    /// An overrun reads "Usage X% over today's allowance", stating the overrun
-    /// alone.
+    /// One plain sentence about what to do: the headroom is how much more can be
+    /// used today and still last the whole period at an even pace. The same
+    /// wording serves a first-day surplus and one banked from unused prior days.
+    /// The period noun ("week" or "month") comes from the daily share: at least
+    /// 100/14 percent a day is a weekly pool. Mirrors `DailyBudget::pace_caption`
+    /// in `common/crates/tokenmon-core/src/usage/pace.rs`; both are checked
+    /// against `common/testdata/pace_captions.json`.
     static func paceCaption(_ pace: PaceHeadroom) -> String? {
-        /// Headroom meaningfully above zero → otherwise call it on pace.
         let bankEpsilon = 0.05
-        if pace.periodConsumed <= 0.001 {
-            guard pace.dailyBudget > 0 else { return nil }
-            if pace.earned > pace.dailyBudget + bankEpsilon {
-                return String(
-                    format: "%.1f%% usage left today from unused prior days",
-                    pace.headroomToday
-                )
-            }
+        let weeklyMinimumDailyShare = 100.0 / 14.0
+        if pace.periodConsumed <= 0.001 && pace.dailyBudget <= 0 { return nil }
+        let noun = pace.dailyBudget >= weeklyMinimumDailyShare ? "week" : "month"
+        if pace.periodConsumed <= 0.001, pace.earned <= pace.dailyBudget + bankEpsilon {
             return String(format: "No usage yet · %.1f%% today", pace.dailyBudget)
         }
         if pace.headroomToday < 0 {
-            return String(
-                format: "Usage %.1f%% over today's allowance",
-                -pace.headroomToday
-            )
-        }
-        if pace.headroomToday > pace.dailyBudget + bankEpsilon {
-            return String(
-                format: "%.1f%% usage left today from unused prior days",
-                pace.headroomToday
-            )
+            return String(format: "Over by %.1f%%: ease off to last all %@", -pace.headroomToday, noun)
         }
         if pace.headroomToday < bankEpsilon {
-            return "On pace for today"
+            return "On pace: nothing extra to use today"
         }
-        return String(format: "%.1f%% usage left today", pace.headroomToday)
+        return String(format: "Use up to %.1f%% more today to last all %@", pace.headroomToday, noun)
     }
 }

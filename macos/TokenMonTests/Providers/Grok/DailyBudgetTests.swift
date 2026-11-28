@@ -608,7 +608,7 @@ final class DailyBudgetTests: XCTestCase {
         let caption = DailyBudget.paceCaption(
             pace(dailyBudget: 10, earned: 20, periodConsumed: 0, headroomToday: 20)
         )
-        XCTAssertEqual(caption, "20.0% usage left today from unused prior days")
+        XCTAssertEqual(caption, "Use up to 20.0% more today to last all week")
     }
 
     func testPaceCaptionNoUsage() {
@@ -628,28 +628,57 @@ final class DailyBudgetTests: XCTestCase {
         let caption = DailyBudget.paceCaption(
             pace(dailyBudget: 10, periodConsumed: 55, headroomToday: -5)
         )
-        XCTAssertEqual(caption, "Usage 5.0% over today's allowance")
+        XCTAssertEqual(caption, "Over by 5.0%: ease off to last all week")
     }
 
     func testPaceCaptionBankedSurplus() {
         let caption = DailyBudget.paceCaption(
             pace(dailyBudget: 10, periodConsumed: 30, headroomToday: 25)
         )
-        XCTAssertEqual(caption, "25.0% usage left today from unused prior days")
+        XCTAssertEqual(caption, "Use up to 25.0% more today to last all week")
     }
 
     func testPaceCaptionSurplus() {
         let caption = DailyBudget.paceCaption(
             pace(dailyBudget: 10, periodConsumed: 30, headroomToday: 4)
         )
-        XCTAssertEqual(caption, "4.0% usage left today")
+        XCTAssertEqual(caption, "Use up to 4.0% more today to last all week")
     }
 
     func testPaceCaptionOnPace() {
         let caption = DailyBudget.paceCaption(
             pace(dailyBudget: 10, periodConsumed: 30, headroomToday: 0)
         )
-        XCTAssertEqual(caption, "On pace for today")
+        XCTAssertEqual(caption, "On pace: nothing extra to use today")
+    }
+
+    /// Every case in `common/testdata/pace_captions.json` renders exactly the expected
+    /// caption. The Rust core's tests load the same file, so the wording of the two
+    /// apps cannot drift apart.
+    func testPaceCaptionMatchesTheSharedVectors() throws {
+        let url = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("common/testdata/pace_captions.json")
+        let data = try Data(contentsOf: url)
+        let doc = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let cases = try XCTUnwrap(doc["cases"] as? [[String: Any]])
+        XCTAssertGreaterThanOrEqual(cases.count, 9, "the vectors file lost cases")
+        for item in cases {
+            func number(_ key: String) throws -> Double {
+                try XCTUnwrap((item[key] as? NSNumber)?.doubleValue, key)
+            }
+            let caption = DailyBudget.paceCaption(
+                pace(
+                    dailyBudget: try number("daily_budget"),
+                    earned: try number("earned"),
+                    periodConsumed: try number("period_consumed"),
+                    headroomToday: try number("headroom_today")
+                )
+            )
+            XCTAssertEqual(caption, item["expected"] as? String, "case: \(item["name"] ?? "?")")
+        }
     }
 
     // MARK: - day-based pacing (Wed before Thu reset)
@@ -683,7 +712,7 @@ final class DailyBudgetTests: XCTestCase {
         XCTAssertLessThan(pace.headroomToday, 0)
         let caption = try XCTUnwrap(DailyBudget.paceCaption(pace))
         XCTAssertFalse(caption.contains("used"), "must not report the used amount, got: \(caption)")
-        XCTAssertTrue(caption.hasPrefix("Usage 7.1% over today's allowance"), "got: \(caption)")
+        XCTAssertTrue(caption.hasPrefix("Over by 7.1%"), "got: \(caption)")
     }
 
     /// Grokbot, first day of a fresh period: the allowance is one
@@ -705,7 +734,7 @@ final class DailyBudgetTests: XCTestCase {
         XCTAssertEqual(pace.earned, 100.0 / 7, accuracy: 1e-9)
         XCTAssertEqual(pace.headroomToday, 100.0 / 7 - 7, accuracy: 1e-9)
         let caption = try XCTUnwrap(DailyBudget.paceCaption(pace))
-        XCTAssertEqual(caption, "7.3% usage left today")
+        XCTAssertEqual(caption, "Use up to 7.3% more today to last all week")
         XCTAssertFalse(caption.contains("over pace"), "got: \(caption)")
     }
 
@@ -727,7 +756,7 @@ final class DailyBudgetTests: XCTestCase {
         ))
         XCTAssertLessThan(pace.headroomToday, 0, "must read as over pace")
         let caption = try XCTUnwrap(DailyBudget.paceCaption(pace))
-        XCTAssertTrue(caption.hasSuffix("over today's allowance"), "got: \(caption)")
+        XCTAssertTrue(caption.hasPrefix("Over by "), "got: \(caption)")
         XCTAssertFalse(caption.contains("left today"), "got: \(caption)")
     }
 
@@ -744,7 +773,7 @@ final class DailyBudgetTests: XCTestCase {
             calendar: calendar
         ))
         XCTAssertNil(pace.resetsAt)
-        XCTAssertEqual(DailyBudget.paceCaption(pace), "9.0% usage left today")
+        XCTAssertEqual(DailyBudget.paceCaption(pace), "Use up to 9.0% more today to last all week")
     }
 
     // MARK: - monthly providers (Cursor / OpenCode share the same core)
@@ -795,7 +824,7 @@ final class DailyBudgetTests: XCTestCase {
         ))
         XCTAssertLessThan(pace.headroomToday, 0)
         let caption = try XCTUnwrap(DailyBudget.paceCaption(pace))
-        XCTAssertTrue(caption.hasSuffix("over today's allowance"), "got: \(caption)")
+        XCTAssertTrue(caption.hasPrefix("Over by "), "got: \(caption)")
         XCTAssertFalse(caption.contains("used"), "must not report the used amount, got: \(caption)")
     }
 

@@ -44,7 +44,7 @@ final class DailyBudgetBarsViewTests: XCTestCase {
         let view = WeeklyDailyBudgetBarsView(days: week([10, 10, 10, 10, 10, 10, 20]), accent: .orange, periodUsedPercent: 80)
         ViewHarness.renderBothAppearances(view)
         let tree = ViewTree(view)
-        XCTAssertTrue(tree.shows("Usage 10.0% over today's allowance"), "\(tree.texts)")
+        XCTAssertTrue(tree.shows("Over by 10.0%: ease off to last all week"), "\(tree.texts)")
         XCTAssertTrue(tree.shows("Daily Budget"))
         XCTAssertTrue(tree.shows("10.0%"))
     }
@@ -60,7 +60,7 @@ final class DailyBudgetBarsViewTests: XCTestCase {
             periodStart: days[0].date
         )
         ViewHarness.render(view)
-        XCTAssertTrue(ViewTree(view).shows("35.0% usage left today from unused prior days"), "\(ViewTree(view).texts)")
+        XCTAssertTrue(ViewTree(view).shows("Use up to 35.0% more today to last all week"), "\(ViewTree(view).texts)")
     }
 
     /// A weekly chart whose bars are all prior-window days has no pace start,
@@ -210,7 +210,7 @@ final class DailyBudgetBarsViewTests: XCTestCase {
         }
         ViewHarness.renderBothAppearances(card)
         let tree = ViewTree(card)
-        XCTAssertTrue(tree.shows("Usage 10.0% over today's allowance"))
+        XCTAssertTrue(tree.shows("Over by 10.0%: ease off to last all week"))
         XCTAssertEqual(Set(asked), [0])
         // The arrows' actions move the shown week (state lives in the render graph).
         tree.press("chevron.left")

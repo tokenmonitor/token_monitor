@@ -40,7 +40,7 @@ final class DailyUsageChartViewTests: XCTestCase {
         let chart = DailyUsageChartView(week: week([10, 20, 15, 15, 10, 20, 0]), periodUsedPercent: 90)
         ViewHarness.renderBothAppearances(chart)
         let tree = ViewTree(chart)
-        XCTAssertTrue(tree.shows("Usage 4.3% over today's allowance"), "\(tree.texts)")
+        XCTAssertTrue(tree.shows("Over by 4.3%: ease off to last all week"), "\(tree.texts)")
         XCTAssertTrue(tree.shows("Daily Budget"))
         XCTAssertTrue(tree.shows("14.3%"))
         XCTAssertTrue(tree.shows(week([]).rangeLabel))
