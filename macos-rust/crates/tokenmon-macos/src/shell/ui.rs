@@ -103,6 +103,8 @@ fn read_file(path: &std::path::Path) -> Result<String, std::io::Error> {
 /// Runs the app; returns when the event loop ends.
 pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
     init_tracing();
+    // The Swift app says "This Mac" / "on this Mac" for local figures.
+    tokenmon_core::usage::UsageSource::set_computer_name("Mac");
     let Some(home) = std::env::var_os("HOME").map(std::path::PathBuf::from) else {
         eprintln!("HOME is not set");
         return ExitCode::FAILURE;

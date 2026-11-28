@@ -201,6 +201,7 @@ pub fn build_opencode(input: &OpenCodeInput, ctx: &PanelContext) -> PanelVm<Open
             share_fraction: format::clamp_percent(m.percent_of_window) / 100.0,
             color: m.color,
             hover: None,
+            logo: super::common::company_logo_key(&m.name),
         })
         .collect();
     PanelVm::with_usage(
@@ -474,6 +475,7 @@ pub fn build_openrouter(input: &OpenRouterInput, ctx: &PanelContext) -> OpenRout
             share_fraction: format::clamp_percent(m.percent_of_window) / 100.0,
             color: accent,
             hover: None,
+            logo: None,
         })
         .collect();
     let show_entry = input.is_replacing || s.needs_sign_in;

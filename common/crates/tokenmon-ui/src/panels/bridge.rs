@@ -219,6 +219,7 @@ fn models(m: Option<&ModelsCardVm>) -> ui::ModelsData {
                     share: r.share_fraction as f32,
                     color: color(r.color),
                     hover: hover_card(&r.hover.clone().unwrap_or_default()),
+                    logo: r.logo.map_or_else(SharedString::new, SharedString::from),
                 })
                 .collect(),
         ),

@@ -13,6 +13,9 @@ fn test_computer_name_is_chosen_once_and_drives_every_label() {
     UsageSource::set_computer_name("Laptop");
     assert_eq!(UsageSource::computer_name(), "Mac");
     assert_eq!(UsageSource::ThisComputer.tag().as_deref(), Some("This Mac"));
-    assert_eq!(UsageSource::ThisComputer.tokens_unit(), "tokens on this Mac");
+    assert_eq!(
+        UsageSource::ThisComputer.tokens_unit(),
+        "tokens on this Mac"
+    );
     assert_eq!(UsageSource::Account.tokens_unit(), "tokens");
 }

@@ -62,7 +62,10 @@ impl UsageSource {
     /// [`set_computer_name`](Self::set_computer_name) chose another word.
     #[must_use]
     pub fn computer_name() -> &'static str {
-        COMPUTER_NAME.get().copied().unwrap_or(Self::DEFAULT_COMPUTER_NAME)
+        COMPUTER_NAME
+            .get()
+            .copied()
+            .unwrap_or(Self::DEFAULT_COMPUTER_NAME)
     }
 
     /// The stable string form (`account`, `thisComputer`).

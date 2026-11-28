@@ -515,6 +515,52 @@ pub struct ModelRowVm {
     pub color: Srgb,
     /// Floating label shown while the row is hovered (Claude's models).
     pub hover: Option<HoverCardVm>,
+    /// Logo key (`Logos.image`) of the company behind the model, drawn in a
+    /// round badge before the name like Swift's `ModelCompanyLogo`; `None`
+    /// draws no badge.
+    pub logo: Option<&'static str>,
+}
+
+/// The logo key of the company behind a model name or id, port of Swift
+/// `ModelCompany.forModelID(_:)`. Companies without an asset (Muse, unknown)
+/// return `None`: Swift draws a lettered circle for them, which this port does
+/// not.
+///
+/// ```
+/// use tokenmon_ui::panels::common::company_logo_key;
+/// assert_eq!(company_logo_key("claude-opus-5-5"), Some("anthropic"));
+/// assert_eq!(company_logo_key("Qwen3 Coder"), Some("alibaba"));
+/// assert_eq!(company_logo_key("muse-spark"), Some("meta"));
+/// assert_eq!(company_logo_key("something else"), None);
+/// ```
+pub fn company_logo_key(model: &str) -> Option<&'static str> {
+    let id = model.to_lowercase();
+    let has = |needle: &str| id.contains(needle);
+    if has("muse-spark") || has("muse_spark") {
+        Some("meta")
+    } else if has("kimi") {
+        Some("kimi")
+    } else if has("qwen") {
+        Some("alibaba")
+    } else if has("glm") {
+        Some("zai")
+    } else if has("mimo") || has("minimax") {
+        Some("minimax")
+    } else if has("deepseek") {
+        Some("deepseek")
+    } else if has("nvidia") {
+        Some("nvidia")
+    } else if has("muse") {
+        None
+    } else if has("claude") || has("anthropic") {
+        Some("anthropic")
+    } else if has("gpt") || has("openai") {
+        Some("openai")
+    } else if has("llama") || has("meta") {
+        Some("meta")
+    } else {
+        None
+    }
 }
 
 /// The large token total of a hover label and where its tokens were counted,

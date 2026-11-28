@@ -179,6 +179,9 @@ pub fn build_code_section(c: &ClaudeCodeInput) -> ClaudeCodeVm {
             share_fraction: format::clamp_percent(m.share_percent) / 100.0,
             color: accent,
             hover: m.hover.as_ref().map(model_hover),
+            // Every Claude Code model is Anthropic's; the display name ("Opus
+            // 5.5") does not say so.
+            logo: Some("anthropic"),
         })
         .collect();
     ClaudeCodeVm {

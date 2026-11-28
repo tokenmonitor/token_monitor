@@ -226,6 +226,7 @@ fn test_models_card_truncation_and_collapse() {
             share_fraction: 0.2,
             color: tokenmon_core::Srgb::rgb(0.0, 0.0, 0.0),
             hover: None,
+            logo: None,
         })
         .collect();
     let c = ModelsCardVm::new("T", UsageSource::Account, true, true, rows.clone(), false);

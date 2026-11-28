@@ -152,6 +152,14 @@ fn test_claude_code_stats_are_labelled() {
     );
 }
 
+/// Claude Code's model rows carry the Anthropic badge (Swift `ModelCompanyLogo`).
+#[test]
+fn test_claude_model_rows_carry_the_anthropic_logo() {
+    let models = build_code_section(&claude_code()).models.unwrap();
+    assert_ne!(models.rows.len(), 0);
+    assert!(models.rows.iter().all(|r| r.logo == Some("anthropic")));
+}
+
 /// The Claude models header carries the tag and speaks "on this PC".
 #[test]
 fn test_claude_models_header_is_labelled() {
