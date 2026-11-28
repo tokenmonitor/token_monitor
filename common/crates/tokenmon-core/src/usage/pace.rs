@@ -169,31 +169,39 @@ impl DailyBudget {
     }
 
     /// Footer caption for a pace headroom, shared by every daily chart.
+    ///
+    /// One plain sentence about what to do: the headroom is how much more can
+    /// be used today and still last the whole period at an even pace. The same
+    /// wording serves a first-day surplus and a surplus banked from unused
+    /// prior days. The period noun ("week" or "month") comes from the daily
+    /// share: a share of at least 100/14 per day is a weekly pool.
     #[must_use]
     pub fn pace_caption(pace: &PaceHeadroom) -> Option<String> {
         const EPS: f64 = 0.05;
-        let left_from_prior = |h: f64| format!("{h:.1}% usage left today from unused prior days");
-        if pace.period_consumed <= 0.001 {
-            if pace.daily_budget <= 0.0 {
-                return None;
-            }
-            if pace.earned > pace.daily_budget + EPS {
-                return Some(left_from_prior(pace.headroom_today));
-            }
+        const WEEKLY_MIN_DAILY_SHARE: f64 = 100.0 / 14.0;
+        if pace.period_consumed <= 0.001 && pace.daily_budget <= 0.0 {
+            return None;
+        }
+        let noun = if pace.daily_budget >= WEEKLY_MIN_DAILY_SHARE {
+            "week"
+        } else {
+            "month"
+        };
+        if pace.period_consumed <= 0.001 && pace.earned <= pace.daily_budget + EPS {
             return Some(format!("No usage yet · {:.1}% today", pace.daily_budget));
         }
         if pace.headroom_today < 0.0 {
             return Some(format!(
-                "Usage {:.1}% over today's allowance",
+                "Over by {:.1}%: ease off to last all {noun}",
                 -pace.headroom_today
             ));
         }
-        if pace.headroom_today > pace.daily_budget + EPS {
-            return Some(left_from_prior(pace.headroom_today));
-        }
         if pace.headroom_today < EPS {
-            return Some("On pace for today".to_owned());
+            return Some("On pace: nothing extra to use today".to_owned());
         }
-        Some(format!("{:.1}% usage left today", pace.headroom_today))
+        Some(format!(
+            "Use up to {:.1}% more today to last all {noun}",
+            pace.headroom_today
+        ))
     }
 }

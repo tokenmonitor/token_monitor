@@ -33,7 +33,7 @@ fn cursor_ctx<'a>(cal: &'a Calendar<'a>, used: Option<f64>) -> ChartContext<'a> 
 }
 
 /// #54: Cursor cycle Oct 20 - Nov 20, Fri Nov 6, 40% used: 18 elapsed days
-/// earn 58.06%, so 18.1% is left (not "over today's allowance" from counting
+/// earn 58.06%, so 18.1% more can be used (not "over by" from counting
 /// only the five bars of this week).
 #[test]
 fn test_monthly_pace_counts_days_elapsed_in_the_billing_month() {
@@ -43,7 +43,7 @@ fn test_monthly_pace_counts_days_elapsed_in_the_billing_month() {
     assert!((pace.earned - 18.0 * 100.0 / 31.0).abs() < 1e-6);
     assert_eq!(
         DailyBudget::pace_caption(&pace).unwrap(),
-        "18.1% usage left today from unused prior days"
+        "Use up to 18.1% more today to last all month"
     );
 }
 

@@ -606,7 +606,7 @@ fn test_pace_caption_no_usage_banked() {
     let c = DailyBudget::pace_caption(&mk(10.0, 20.0, 0.0, 20.0));
     assert_eq!(
         c.as_deref(),
-        Some("20.0% usage left today from unused prior days")
+        Some("Use up to 20.0% more today to last all week")
     );
 }
 
@@ -627,7 +627,10 @@ fn test_pace_caption_nil_without_budget() {
 #[test]
 fn test_pace_caption_over_pace() {
     let c = DailyBudget::pace_caption(&mk(10.0, 0.0, 55.0, -5.0));
-    assert_eq!(c.as_deref(), Some("Usage 5.0% over today's allowance"));
+    assert_eq!(
+        c.as_deref(),
+        Some("Over by 5.0%: ease off to last all week")
+    );
 }
 
 /// Banked surplus.
@@ -636,7 +639,7 @@ fn test_pace_caption_banked_surplus() {
     let c = DailyBudget::pace_caption(&mk(10.0, 0.0, 30.0, 25.0));
     assert_eq!(
         c.as_deref(),
-        Some("25.0% usage left today from unused prior days")
+        Some("Use up to 25.0% more today to last all week")
     );
 }
 
@@ -644,14 +647,17 @@ fn test_pace_caption_banked_surplus() {
 #[test]
 fn test_pace_caption_surplus() {
     let c = DailyBudget::pace_caption(&mk(10.0, 0.0, 30.0, 4.0));
-    assert_eq!(c.as_deref(), Some("4.0% usage left today"));
+    assert_eq!(
+        c.as_deref(),
+        Some("Use up to 4.0% more today to last all week")
+    );
 }
 
 /// On pace.
 #[test]
 fn test_pace_caption_on_pace() {
     let c = DailyBudget::pace_caption(&mk(10.0, 0.0, 30.0, 0.0));
-    assert_eq!(c.as_deref(), Some("On pace for today"));
+    assert_eq!(c.as_deref(), Some("On pace: nothing extra to use today"));
 }
 
 fn weekly_days_ending(today: DateTime<Utc>) -> Vec<DailyBudgetDay> {
@@ -674,7 +680,7 @@ fn test_over_pace_caption_omits_used_amount() {
     assert!(p.headroom_today < 0.0);
     let c = DailyBudget::pace_caption(&p).unwrap();
     assert!(!c.contains("used"), "{c}");
-    assert!(c.starts_with("Usage 7.1% over today's allowance"), "{c}");
+    assert!(c.starts_with("Over by 7.1%"), "{c}");
 }
 
 /// First day: allowance is one whole day's share.
@@ -694,7 +700,7 @@ fn test_first_day_remaining_is_whole_day_share() {
     close(p.headroom_today, 100.0 / 7.0 - 7.0);
     assert_eq!(
         DailyBudget::pace_caption(&p).as_deref(),
-        Some("7.3% usage left today")
+        Some("Use up to 7.3% more today to last all week")
     );
 }
 
@@ -713,7 +719,7 @@ fn test_final_window_day_accounts_for_time_until_reset() {
     .unwrap();
     assert!(p.headroom_today < 0.0);
     let c = DailyBudget::pace_caption(&p).unwrap();
-    assert!(c.ends_with("over today's allowance"), "{c}");
+    assert!(c.starts_with("Over by "), "{c}");
 }
 
 /// Without a reset the wording follows the day-based allowance.
@@ -724,7 +730,7 @@ fn test_caption_without_reset_instant() {
     assert!(p.resets_at.is_none());
     assert_eq!(
         DailyBudget::pace_caption(&p).as_deref(),
-        Some("9.0% usage left today")
+        Some("Use up to 9.0% more today to last all week")
     );
 }
 
@@ -760,7 +766,7 @@ fn test_monthly_burned_early_flags_over_pace() {
     .unwrap();
     assert!(p.headroom_today < 0.0);
     let c = DailyBudget::pace_caption(&p).unwrap();
-    assert!(c.ends_with("over today's allowance"), "{c}");
+    assert!(c.starts_with("Over by "), "{c}");
 }
 
 /// Prior-window days never feed the new window's pace.
@@ -960,5 +966,32 @@ fn test_project_weekly_reset_carries_past_instant_forward() {
     assert_eq!(
         project(Some(date(2026, 10, 10, 9)), date(2026, 10, 10, 9)),
         Some(date(2026, 10, 17, 9))
+    );
+}
+
+/// The caption names the period from the daily share: a weekly pool (14.3%
+/// a day) says "week", a billing month (3.2% a day) says "month", and the
+/// 14-day boundary still reads as a week.
+#[test]
+fn test_pace_caption_names_the_week_or_the_month() {
+    let week = DailyBudget::pace_caption(&mk(100.0 / 7.0, 100.0 / 7.0, 5.0, 100.0 / 7.0 - 5.0));
+    assert_eq!(
+        week.as_deref(),
+        Some("Use up to 9.3% more today to last all week")
+    );
+    let month = DailyBudget::pace_caption(&mk(100.0 / 31.0, 18.0 * 100.0 / 31.0, 40.0, 18.1));
+    assert_eq!(
+        month.as_deref(),
+        Some("Use up to 18.1% more today to last all month")
+    );
+    let edge = DailyBudget::pace_caption(&mk(100.0 / 14.0, 100.0 / 14.0, 2.0, 5.1));
+    assert_eq!(
+        edge.as_deref(),
+        Some("Use up to 5.1% more today to last all week")
+    );
+    let over = DailyBudget::pace_caption(&mk(100.0 / 31.0, 10.0, 12.0, -2.0));
+    assert_eq!(
+        over.as_deref(),
+        Some("Over by 2.0%: ease off to last all month")
     );
 }

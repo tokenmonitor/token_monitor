@@ -106,7 +106,7 @@ fn test_footer_rules() {
             .unwrap()
             .footer
             .as_deref(),
-        Some("On pace for today")
+        Some("On pace: nothing extra to use today")
     );
     input.show_live_footer = false;
     assert!(build_daily_budget(&input, &ctx()).unwrap().footer.is_none());
