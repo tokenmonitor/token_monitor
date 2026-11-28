@@ -1,0 +1,14 @@
+{
+  "comment": "Shared vectors for the daily-budget pace caption. The Swift app (DailyBudget.paceCaption) and the Rust core (DailyBudget::pace_caption) both load this file in their tests, so the wording cannot drift between them. expected null means no caption.",
+  "cases": [
+    { "name": "weekly surplus (day 3 of 7, 41% used)", "daily_budget": 14.285714285714286, "earned": 42.857142857142854, "period_consumed": 41.0, "headroom_today": 1.857142857142854, "expected": "Use up to 1.9% more today to last all week" },
+    { "name": "surplus banked from unused prior days, no usage", "daily_budget": 10.0, "earned": 20.0, "period_consumed": 0.0, "headroom_today": 20.0, "expected": "Use up to 20.0% more today to last all week" },
+    { "name": "no usage yet on the first day", "daily_budget": 10.0, "earned": 10.0, "period_consumed": 0.0, "headroom_today": 10.0, "expected": "No usage yet · 10.0% today" },
+    { "name": "over pace", "daily_budget": 10.0, "earned": 60.0, "period_consumed": 65.0, "headroom_today": -5.0, "expected": "Over by 5.0%: ease off to last all week" },
+    { "name": "exactly on pace", "daily_budget": 10.0, "earned": 50.0, "period_consumed": 50.0, "headroom_today": 0.0, "expected": "On pace: nothing extra to use today" },
+    { "name": "monthly surplus says month", "daily_budget": 3.225806451612903, "earned": 58.064516129032256, "period_consumed": 40.0, "headroom_today": 18.064516129032256, "expected": "Use up to 18.1% more today to last all month" },
+    { "name": "monthly over pace says month", "daily_budget": 3.225806451612903, "earned": 10.0, "period_consumed": 12.0, "headroom_today": -2.0, "expected": "Over by 2.0%: ease off to last all month" },
+    { "name": "a 14-day period is still a week", "daily_budget": 7.142857142857143, "earned": 7.142857142857143, "period_consumed": 2.0, "headroom_today": 5.142857142857143, "expected": "Use up to 5.1% more today to last all week" },
+    { "name": "no daily budget and no usage has no caption", "daily_budget": 0.0, "earned": 0.0, "period_consumed": 0.0, "headroom_today": 0.0, "expected": null }
+  ]
+}
