@@ -2,8 +2,11 @@
 
 use std::fmt;
 use std::str::FromStr;
+use std::sync::OnceLock;
 
 use serde::{Deserialize, Serialize};
+
+static COMPUTER_NAME: OnceLock<&'static str> = OnceLock::new();
 
 /// Where a usage figure was counted: the provider's account, or this
 /// computer's own logs.
@@ -45,8 +48,22 @@ impl UsageSource {
     /// Every source, for exhaustive tests.
     pub const ALL: [Self; 2] = [Self::Account, Self::ThisComputer];
 
-    /// What the labels call this computer (the macOS app says "Mac").
-    pub const COMPUTER_NAME: &'static str = "PC";
+    /// What the labels call this computer unless the app chose otherwise.
+    pub const DEFAULT_COMPUTER_NAME: &'static str = "PC";
+
+    /// Chooses what the labels call this computer ("Mac" in the macOS app,
+    /// like the Swift app's `computerName`). Call once at startup, before any
+    /// label is built; later calls are ignored.
+    pub fn set_computer_name(name: &'static str) {
+        let _ = COMPUTER_NAME.set(name);
+    }
+
+    /// What the labels call this computer: "PC" unless
+    /// [`set_computer_name`](Self::set_computer_name) chose another word.
+    #[must_use]
+    pub fn computer_name() -> &'static str {
+        COMPUTER_NAME.get().copied().unwrap_or(Self::DEFAULT_COMPUTER_NAME)
+    }
 
     /// The stable string form (`account`, `thisComputer`).
     #[must_use]
@@ -63,7 +80,7 @@ impl UsageSource {
     pub fn tag(self) -> Option<String> {
         match self {
             Self::Account => None,
-            Self::ThisComputer => Some(format!("This {}", Self::COMPUTER_NAME)),
+            Self::ThisComputer => Some(format!("This {}", Self::computer_name())),
         }
     }
 
@@ -73,7 +90,7 @@ impl UsageSource {
     pub fn location_phrase(self) -> Option<String> {
         match self {
             Self::Account => None,
-            Self::ThisComputer => Some(format!("on this {}", Self::COMPUTER_NAME)),
+            Self::ThisComputer => Some(format!("on this {}", Self::computer_name())),
         }
     }
 
