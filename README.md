@@ -4,7 +4,7 @@
   <img src="docs/tokenmon-logo.png" alt="TokenMon" width="280">
 </p>
 
-TokenMon is a native macOS menu bar app that shows how much of your AI usage allowances you have used, across the coding assistants, chat subscriptions and model APIs you connect, in real time.
+TokenMon is a menu bar / tray app that shows how much of your AI usage allowances you have used, across the coding assistants, chat subscriptions and model APIs you connect, in real time. The shipping macOS app is native Swift; the Windows app and the Rust macOS beta are Rust. See [Repository layout](#repository-layout) for which folder is which.
 
 [![Platform](https://img.shields.io/badge/platform-macOS%2014%2B-blue)](https://github.com/tokenmonitor/token_monitor)
 [![Swift](https://img.shields.io/badge/Swift-5.10-orange)](https://www.swift.org)
@@ -56,7 +56,9 @@ Every window is anchored to the provider's own reset metadata (`resetsAt`, billi
 - [Xcode 16+](https://developer.apple.com/xcode/) (Swift 5.10 language mode; the full app — Command Line Tools alone are not enough)
 - A signed-in account for at least one supported provider
 
-## Getting started
+## Getting started (macOS Swift app)
+
+The Windows app and the Rust macOS beta have their own instructions: see [windows/README.md](windows/README.md) and the Rust Makefile table under [Repository layout](#repository-layout).
 
 ### 1. Clone and open
 
@@ -143,10 +145,39 @@ make -C macos secrets     # gitleaks secret scan (working tree + full history)
 
 `make lint` runs `swiftlint lint --strict`, so **every warning is treated as an error**. Configuration lives in `macos/.swiftlint.yml`. Keep it green before opening a PR.
 
-## Project layout
+## Repository layout
+
+One repository, several apps. The Swift app is the behavior reference; the Rust apps share one backend in `common/` and must match it (see [windows/docs/PARITY.md](windows/docs/PARITY.md)).
+
+| Folder | What | Build and test with |
+|---|---|---|
+| `macos/` | The shipping macOS app (Swift, Xcode) | `make -C macos <target>` (see [macOS app](#macos-app-swift)) |
+| `macos-rust/` | Rust macOS client, beta, built next to the Swift app ([#89](https://github.com/tokenmonitor/token_monitor/issues/89)); bundle id `com.modelmonitor.app.rust`, own data folder | `make -C macos-rust <target>` |
+| `windows/` | The Windows app (Rust + Slint): tray shell, Win32 adapters, MSI | `make -C windows <target>` |
+| `common/` | Shared Rust: core, the seven providers, UI kit, platform traits, app library, fuzzing, CI scripts | `make -C common <target>` |
+| `skills/` | Engineering skills for agents and contributors | |
+| `docs/`, `plans/` | Architecture, auth/endpoints; open plans (index: `plans/OPEN_WORK.md`) | |
+
+The Rust crates form one Cargo workspace at the repository root (`Cargo.toml`), so `cargo` works from any folder.
+
+### Rust Makefiles (common, windows, macos-rust)
+
+Run each as `make -C <folder> <target>` from the repository root. The gate before any push is `make -C common clippy` (fmt, then clippy with `-D warnings`, fuzz harnesses included), then `cargo test --workspace`, then `make -C common parity`.
+
+| Folder | Targets |
+|---|---|
+| `common/` | `help`, `test`, `clippy`, `lint`, `fmt`, `fuzz-check`, `parity`, `coverage` |
+| `windows/` | the same, plus `build`, `release`, `run`, `run-debug`, `smoke`, `xcheck` (lint Windows code from macOS/Linux), `tools`, `installer` (MSI), `zip`, `dist`, `install`, `uninstall`, `clean`, `distclean`. Targets marked `[W]` need a Windows host. See [windows/README.md](windows/README.md) |
+| `macos-rust/` | `build` (ad-hoc signed `.app` into `target/rust-beta/`), `run` (real mode; asks once to read the Swift app's Keychain item), `run-mock` (local mock OpenRouter, no credentials), `stop`, `test`, `pkg` (unsigned installer; set `DEVELOPER_ID_INSTALLER` to sign), `clean` |
+
+`make -C <folder> help` lists the targets of any folder.
+
+### macOS app (Swift)
+
+The layout of `macos/`:
 
 ```
-macos/             The macOS app
+macos/
   TokenMon/
     App/           Entry point, AppModel service graph, AppDelegate
     Core/          Networking, polling, storage, usage maths, utilities (no UI frameworks)
@@ -158,10 +189,7 @@ macos/             The macOS app
   TokenMonTests/   XCTest suite, mirroring the TokenMon folders
   Tests/Manual/    Optional CLT-only subset (see scripts/run_core_tests.sh)
   scripts/         Icon generator, core tests, notarize, coverage conversion
-  docs/            Notarization
-windows/           The Windows app
-docs/              Architecture, auth/endpoints
-plans/             Open plans (index: plans/OPEN_WORK.md)
+  docs/            Architecture, notarization
 ```
 
 ## Adding a provider
@@ -200,6 +228,9 @@ Then add a `MonitorProvider` case (name, accent colour, whether it has a menu-ba
 | [macos/docs/ARCHITECTURE.md](macos/docs/ARCHITECTURE.md) | Module map and data flow |
 | [docs/AUTH_AND_ENDPOINTS.md](docs/AUTH_AND_ENDPOINTS.md) | Auth model, endpoints, usage-window limitations |
 | [macos/docs/NOTARIZATION.md](macos/docs/NOTARIZATION.md) | Developer ID signing and notarization |
+| [windows/README.md](windows/README.md) | Windows app: build, run, installer |
+| [windows/docs/PARITY.md](windows/docs/PARITY.md) | Swift-to-Rust test parity ledger and divergences |
+| [macos-rust/docs/RUST_M0_REPORT.md](macos-rust/docs/RUST_M0_REPORT.md) | Rust macOS client spike report |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to develop and open PRs |
 | [SECURITY.md](SECURITY.md) | How to report vulnerabilities |
 
