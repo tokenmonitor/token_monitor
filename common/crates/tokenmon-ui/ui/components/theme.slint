@@ -24,11 +24,11 @@ export global Theme {
     out property <color> separator: dark ? separator-dark : rgba(0, 0, 0, 0.10);
 
     /// Empty portion of usage tracks and bar stems (`primary` at 12%).
-    out property <color> usage-remaining-track: dark ? rgba(255, 255, 255, 0.12) : rgba(0, 0, 0, 0.12);
+    out property <color> usage-remaining-track: primary.transparentize(0.88);
     /// Background of the week-paging chevron buttons (`primary` at 8%).
-    out property <color> nav-button-background: dark ? rgba(255, 255, 255, 0.08) : rgba(0, 0, 0, 0.08);
+    out property <color> nav-button-background: primary.transparentize(0.92);
     /// Hover outline on a chart stem (`primary` at 35%).
-    out property <color> stem-hover-outline: dark ? rgba(255, 255, 255, 0.35) : rgba(0, 0, 0, 0.35);
+    out property <color> stem-hover-outline: primary.transparentize(0.65);
     /// Destructive confirm (sign-out confirm checkmark).
     out property <color> destructive: #ff3b30;
 

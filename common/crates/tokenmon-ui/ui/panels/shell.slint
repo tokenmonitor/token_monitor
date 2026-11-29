@@ -9,7 +9,7 @@ export component ProviderSwitcher inherits Rectangle {
     height: rows.length * 28px;
     border-radius: 6px;
     border-width: 1px;
-    border-color: Theme.separator;
+    border-color: Theme.usage-remaining-track;
     clip: true;
     VerticalLayout {
         for row[ri] in rows: Rectangle {
@@ -17,7 +17,7 @@ export component ProviderSwitcher inherits Rectangle {
             if row.top-divider: Rectangle {
                 y: 0;
                 height: 1px;
-                background: Theme.separator;
+                background: Theme.usage-remaining-track;
             }
             HorizontalLayout {
                 for cell[ci] in row.cells: Rectangle {
@@ -25,11 +25,11 @@ export component ProviderSwitcher inherits Rectangle {
                     horizontal-stretch: 1;
                     min-width: 0px;
                     preferred-width: 0px;
-                    background: cell.selected ? Theme.primary.with-alpha(0.08) : transparent;
+                    background: cell.selected ? Theme.primary.transparentize(0.92) : transparent;
                     if cell.divider: Rectangle {
                         x: 0;
                         width: 1px;
-                        background: Theme.separator;
+                        background: Theme.usage-remaining-track;
                     }
                     HorizontalLayout {
                         alignment: center;
