@@ -97,6 +97,8 @@ pub struct ToggleRow {
     pub on: bool,
     /// False greys the switch out.
     pub enabled: bool,
+    /// Logo asset key shown before the label (`Logos.image`); empty for none.
+    pub logo: String,
 }
 
 /// One draggable row of the Providers list.
@@ -112,8 +114,8 @@ pub struct ProviderRow {
     pub toggle_enabled: bool,
     /// Index in the current order; rows keep a fixed identity so a drag animates.
     pub position: i32,
-    /// Accent color as 0xRRGGBB (stand-in for the 16 px logo until ws-ui-kit assets land).
-    pub accent_rgb: u32,
+    /// Logo asset key (`ProviderId::logo_asset_key`).
+    pub logo: String,
 }
 
 /// One Accounts row.
@@ -129,8 +131,8 @@ pub struct AccountRow {
     pub signed_in: bool,
     /// Red caption.
     pub error: String,
-    /// Accent as 0xRRGGBB.
-    pub accent_rgb: u32,
+    /// Logo asset key (`ProviderId::logo_asset_key`).
+    pub logo: String,
 }
 
 /// General tab.
@@ -258,9 +260,8 @@ pub fn account_subtitle(status: &AccountStatus) -> String {
     }
 }
 
-fn rgb_u32(p: ProviderId) -> u32 {
-    let (r, g, b) = p.accent().to_rgb8();
-    (u32::from(r) << 16) | (u32::from(g) << 8) | u32::from(b)
+fn logo(p: ProviderId) -> String {
+    p.logo_asset_key().unwrap_or_default().to_owned()
 }
 
 fn general(s: &SettingsSnapshot, h: &HostStatus, local: &LocalState) -> GeneralScreen {
@@ -315,6 +316,7 @@ fn general(s: &SettingsSnapshot, h: &HostStatus, local: &LocalState) -> GeneralS
                 label: p.display_name().to_owned(),
                 on: s.alert_providers.contains(&p),
                 enabled: true,
+                logo: logo(p),
             })
             .collect(),
     }
@@ -337,7 +339,7 @@ fn providers(s: &SettingsSnapshot) -> ProvidersScreen {
                     .position(|&o| o == p)
                     .and_then(|i| i32::try_from(i).ok())
                     .unwrap_or(0),
-                accent_rgb: rgb_u32(p),
+                logo: logo(p),
             }
         })
         .collect();
@@ -370,6 +372,7 @@ fn graph_rows(s: &SettingsSnapshot) -> Vec<ToggleRow> {
             label: format!("{} bar graph", p.display_name()),
             on: s.menu_bar_graph_providers.contains(&p),
             enabled: true,
+            logo: logo(p),
         });
         if p == ProviderId::Grok {
             rows.push(ToggleRow {
@@ -377,6 +380,7 @@ fn graph_rows(s: &SettingsSnapshot) -> Vec<ToggleRow> {
                 label: "Grok categories".to_owned(),
                 on: s.show_categories_in_menu_bar,
                 enabled: true,
+                logo: logo(ProviderId::Grok),
             });
         }
     }
@@ -404,7 +408,7 @@ fn accounts(h: &HostStatus, local: &LocalState) -> AccountsScreen {
                 subtitle: account_subtitle(&st),
                 signed_in: st.signed_in,
                 error: st.last_error.unwrap_or_default(),
-                accent_rgb: rgb_u32(p),
+                logo: logo(p),
             }
         })
         .collect();
@@ -429,6 +433,7 @@ fn data(s: &SettingsSnapshot, h: &HostStatus, local: &LocalState) -> DataScreen 
                 label: c.display_name().to_owned(),
                 on: s.visible_products.contains(c),
                 enabled: true,
+                logo: String::new(),
             })
             .collect(),
         export_error: local.export_error.clone().unwrap_or_default(),
