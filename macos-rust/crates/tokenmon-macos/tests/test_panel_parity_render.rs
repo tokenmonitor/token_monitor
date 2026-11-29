@@ -309,4 +309,27 @@ fn a_provider_panel_renders_at_2x_for_parity_review() {
         &build_overview(&overview, &c),
     );
     render(&w, &last, "all");
+
+    // Stacked hours with a thin top segment, as in a real day: the stem keeps
+    // its rounded top.
+    let mut stacked = overview.daily.hours.clone();
+    let act = |series, quota_percent| HourActivityInput {
+        series,
+        quota_percent,
+        tokens: None,
+    };
+    stacked[9] = vec![act(HourSeries::Grok, 0.3), act(HourSeries::Claude, 3.0)];
+    stacked[10] = vec![act(HourSeries::Grokbot, 0.2), act(HourSeries::Claude, 2.0)];
+    let overview = OverviewInput {
+        daily: OverviewDailyInput {
+            hours: stacked,
+            ..overview.daily
+        },
+        ..overview
+    };
+    apply_overview(
+        &w.global::<ui::OverviewVm>(),
+        &build_overview(&overview, &c),
+    );
+    render(&w, &last, "all_stacked");
 }
