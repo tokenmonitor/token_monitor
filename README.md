@@ -172,6 +172,10 @@ Run each as `make -C <folder> <target>` from the repository root. The gate befor
 
 `make -C <folder> help` lists the targets of any folder.
 
+### Releasing
+
+The root `Makefile` runs the whole release: `make release VERSION=1.15.0` bumps every version file, tags `v1.15.0` and `windows-v1.15.0`, lets CI build the Swift pkg, the Rust macOS pkg and the Windows MSI, publishes them on GitHub and checks the website's download buttons. `make installers` builds all three in CI without publishing. See [skills/tokenmon-release/SKILL.md](skills/tokenmon-release/SKILL.md).
+
 ### macOS app (Swift)
 
 The layout of `macos/`:

@@ -16,10 +16,12 @@ triggers:
 
 # Releasing TokenMon
 
-Everything is driven by `common/scripts/release/release.py` (standard library,
+Everything is driven from the root `Makefile` (`make release VERSION=1.15.0`),
+which wraps `common/scripts/release/release.py` (standard library, tested;
 needs `git` and an authenticated `gh` with push access here and workflow
-rights on `tokenmonitor/token_monitor_website`). Run it from the repo root with
-`python3 -I common/scripts/release/release.py <step>`.
+rights on `tokenmonitor/token_monitor_website`). `make help` lists the tasks:
+`release`, `release-bump`, `release-preflight`, `release-tag`, `release-wait`,
+`release-publish`, `release-verify`, `installers` (the dry run).
 
 ## What happens
 
@@ -46,7 +48,7 @@ in the tree).
 1. **Confirm before tagging.** Tags publish the macOS release; state the
    version and that the Windows draft will be published too, then wait for a
    yes. Do not tag on your own initiative. A yes to "release 1.15.0" counts.
-2. Run `python3 -I common/scripts/release/release.py all --version 1.15.0`.
+2. Run `make release VERSION=1.15.0`.
    It bumps and pushes the version commit when 1.15.0 is new (the version
    lives in `Cargo.toml`, `macos/project.yml` and the pbxproj, plus both
    lockfiles), waits for CI, then preflights, tags, waits for the builds,
@@ -65,7 +67,7 @@ daily to catch a deleted asset or a draft left unpublished.
 
 ## Dry run
 
-`gh workflow run build-installers.yml --ref master` builds all three
+`make installers` (`gh workflow run build-installers.yml --ref master`) builds all three
 installers without tagging or publishing and gathers just the `.pkg` and
 `.msi` files into one `installers` artifact (see `build-installers.yml`).
 Use it before a release when the installer pipeline changed.
