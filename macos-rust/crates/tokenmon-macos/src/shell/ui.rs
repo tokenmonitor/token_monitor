@@ -382,6 +382,7 @@ fn swift_prefs_json() -> Option<String> {
 /// First run only: adopt the Swift app's enabled providers, selected tab and
 /// menu-bar graphs so the beta opens with the same tabs.
 fn import_swift_prefs_once(dir: &std::path::Path, app: &App) {
+    import_swift_order_once(dir, app);
     let marker = dir.join("swift-prefs-imported");
     if marker.exists() {
         return;
@@ -389,6 +390,20 @@ fn import_swift_prefs_once(dir: &std::path::Path, app: &App) {
     if let Some(prefs) = swift_prefs_json().and_then(|j| SwiftPrefs::from_json(&j)) {
         prefs.apply(&app.settings);
         tracing::info!(enabled = ?prefs.enabled, "imported the Swift app's provider preferences");
+    }
+    let _ = std::fs::write(marker, b"");
+}
+
+/// Adopts the Swift app's tab order once. Kept apart from the first import so
+/// a beta that already imported the other preferences still picks it up.
+fn import_swift_order_once(dir: &std::path::Path, app: &App) {
+    let marker = dir.join("swift-provider-order-imported");
+    if marker.exists() {
+        return;
+    }
+    if let Some(prefs) = swift_prefs_json().and_then(|j| SwiftPrefs::from_json(&j)) {
+        prefs.apply_order(&app.settings);
+        tracing::info!(order = ?prefs.order, "imported the Swift app's tab order");
     }
     let _ = std::fs::write(marker, b"");
 }

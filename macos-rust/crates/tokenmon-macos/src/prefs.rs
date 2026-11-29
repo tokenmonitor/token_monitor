@@ -16,6 +16,8 @@ pub struct SwiftPrefs {
     pub enabled: BTreeSet<ProviderId>,
     /// `menuBarGraphProviders`.
     pub menu_bar_graphs: BTreeSet<ProviderId>,
+    /// `providerOrder`, in the Swift app's tab order.
+    pub order: Vec<ProviderId>,
     /// `selectedProvider`.
     pub selected: Option<ProviderId>,
     /// `showSelectedProviderInMenuBar`.
@@ -31,6 +33,8 @@ struct Wire {
     enabled: Vec<String>,
     #[serde(rename = "menuBarGraphProviders")]
     graphs: Vec<String>,
+    #[serde(rename = "providerOrder")]
+    order: Vec<String>,
     #[serde(rename = "selectedProvider")]
     selected: Option<String>,
     #[serde(rename = "showSelectedProviderInMenuBar")]
@@ -56,14 +60,23 @@ impl SwiftPrefs {
         Some(Self {
             enabled: providers(&wire.enabled),
             menu_bar_graphs: providers(&wire.graphs),
+            order: wire.order.iter().filter_map(|s| s.parse().ok()).collect(),
             selected: wire.selected.and_then(|s| s.parse().ok()),
             show_selected_in_menu_bar: wire.show_selected,
             show_categories_in_menu_bar: wire.show_categories,
         })
     }
 
+    /// Applies the tab order to the beta's own settings.
+    pub fn apply_order(&self, settings: &AppSettings) {
+        if !self.order.is_empty() {
+            settings.set_provider_order(&self.order);
+        }
+    }
+
     /// Applies the preferences to the beta's own settings (its JSON file).
     pub fn apply(&self, settings: &AppSettings) {
+        self.apply_order(settings);
         if !self.enabled.is_empty() {
             let _ = settings.set_enabled_providers(&self.enabled);
         }
