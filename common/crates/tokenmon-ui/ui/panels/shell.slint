@@ -21,6 +21,10 @@ export component ProviderSwitcher inherits Rectangle {
             }
             HorizontalLayout {
                 for cell[ci] in row.cells: Rectangle {
+                    // Equal cells: the width never follows the label.
+                    horizontal-stretch: 1;
+                    min-width: 0px;
+                    preferred-width: 0px;
                     background: cell.selected ? Theme.primary.with-alpha(0.08) : transparent;
                     if cell.divider: Rectangle {
                         x: 0;
@@ -34,7 +38,7 @@ export component ProviderSwitcher inherits Rectangle {
                         padding-right: 4px;
                         if cell.present && cell.logo-key != "": Image {
                             source: Logos.image(cell.logo-key);
-                            colorize: cell.selected ? Theme.primary : Theme.secondary;
+                            colorize: Theme.primary;
                             width: 12px;
                             height: 12px;
                             y: (parent.height - 12px) / 2;
