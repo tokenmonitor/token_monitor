@@ -152,14 +152,18 @@ export component BreakdownCard inherits PanelCard {
     SegmentedUsageBar { segments: root.data.segments; }
     Rectangle {
         height: root.data.chips-height;
-        for chip in root.data.chips: UsageLegendChip {
-            x: chip.x;
-            y: chip.y;
-            width: self.preferred-width;
+        // Each row is a layout, so the chips sit where their drawn widths put
+        // them: full rows spread edge to edge, a wrapped last row packs left.
+        for row[r] in root.data.rows: HorizontalLayout {
+            y: (16px + 6px) * r;
             height: 16px;
-            name: chip.name;
-            value: chip.value;
-            dot: chip.color;
+            spacing: 14px;
+            alignment: (root.data.rows.length == 1 || r < root.data.rows.length - 1) ? space-between : start;
+            for chip in row.chips: UsageLegendChip {
+                name: chip.name;
+                value: chip.value;
+                dot: chip.color;
+            }
         }
     }
 }

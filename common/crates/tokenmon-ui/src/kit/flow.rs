@@ -86,6 +86,10 @@ pub struct Placed {
     pub x: f64,
     /// Top edge, in px.
     pub y: f64,
+    /// Row the chip sits on, from 0.
+    pub row: usize,
+    /// Whether the row's chips are spread to fill the width.
+    pub spread: bool,
 }
 
 /// Where every chip goes, and the total height, for chips of `widths` that
@@ -115,6 +119,8 @@ pub fn place(widths: &[f64], height: f64, max_width: f64) -> (Vec<Placed>, f64) 
                 index: *index,
                 x,
                 y,
+                row: row_index,
+                spread: spreads,
             })
         })
         .collect();

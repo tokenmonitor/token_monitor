@@ -10,15 +10,18 @@ export struct BreakdownChipData {
     name: string,
     value: string,
     color: color,
-    x: length,
-    y: length,
+}
+
+/// One legend row; its chips are laid out by the row.
+export struct BreakdownRowData {
+    chips: [BreakdownChipData],
 }
 
 /// The Usage Breakdown card: the bar, then the placed legend chips.
 export struct BreakdownData {
     present: bool,
     segments: [BarSegment],
-    chips: [BreakdownChipData],
+    rows: [BreakdownRowData],
     chips-height: length,
 }
 

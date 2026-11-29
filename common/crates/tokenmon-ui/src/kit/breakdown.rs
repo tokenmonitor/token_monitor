@@ -52,6 +52,8 @@ pub struct BreakdownChip {
     pub x: f64,
     /// Top edge in the legend area, in px.
     pub y: f64,
+    /// Row the chip sits on, from 0.
+    pub row: usize,
 }
 
 /// Everything the card draws.
@@ -63,6 +65,8 @@ pub struct BreakdownCardVm {
     pub chips: Vec<BreakdownChip>,
     /// Height of the legend area, in px.
     pub chips_height: f64,
+    /// Number of legend rows.
+    pub rows: usize,
 }
 
 /// Width of each slice as a percent of the breakdown bar. The slices fill the
@@ -192,17 +196,24 @@ pub fn build_card(items: &[BreakdownItem], width: f64) -> BreakdownCardVm {
     let (placed, chips_height) = flow::place(&widths, CHIP_HEIGHT, width);
     let chips = placed
         .iter()
-        .map(|Placed { index, x, y }| BreakdownChip {
-            name: items[*index].label.clone(),
-            value_text: texts[*index].clone(),
-            color: items[*index].color,
-            x: *x,
-            y: *y,
-        })
+        .map(
+            |Placed {
+                 index, x, y, row, ..
+             }| BreakdownChip {
+                name: items[*index].label.clone(),
+                value_text: texts[*index].clone(),
+                color: items[*index].color,
+                x: *x,
+                y: *y,
+                row: *row,
+            },
+        )
         .collect();
+    let rows = placed.iter().map(|p| p.row + 1).max().unwrap_or(0);
     BreakdownCardVm {
         segments,
         chips,
         chips_height,
+        rows,
     }
 }
