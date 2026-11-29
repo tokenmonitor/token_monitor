@@ -59,10 +59,8 @@ pub struct OverviewCardVm {
     pub fraction: f64,
     /// Fill color.
     pub color: Srgb,
-    /// Caption line.
+    /// Caption line, drawn in the tertiary colour like Swift's reset caption.
     pub caption: Option<String>,
-    /// Caption uses the tertiary color.
-    pub caption_is_tertiary: bool,
     /// Sign-in button label and action.
     pub sign_in: Option<(String, CardAction)>,
     /// Sign-out control target.
@@ -122,10 +120,10 @@ pub fn build_card(c: &OverviewCardInput, ctx: &PanelContext) -> OverviewCardVm {
         ),
     };
     let no_data = format!("No {} data yet", p.display_name());
-    let (caption, tertiary) = if percent >= 100.0 {
-        (ctx.limit_reset_caption(c.reset_at, percent), false)
+    let caption = if percent >= 100.0 {
+        ctx.limit_reset_caption(c.reset_at, percent)
     } else if p == ProviderId::OpenRouter {
-        let cap = if c.has_snapshot && !c.has_budget_source {
+        if c.has_snapshot && !c.has_budget_source {
             Some(format!(
                 "No credit limit — {} spent on this key",
                 format::usd(c.key_usage_usd.unwrap_or(0.0))
@@ -136,14 +134,13 @@ pub fn build_card(c: &OverviewCardInput, ctx: &PanelContext) -> OverviewCardVm {
             Some(no_data)
         } else {
             None
-        };
-        (cap, true)
+        }
     } else if let Some(t) = c.reset_at {
-        (Some(ctx.reset_caption(t)), false)
+        Some(ctx.reset_caption(t))
     } else if !c.has_snapshot {
-        (Some(no_data), true)
+        Some(no_data)
     } else {
-        (None, false)
+        None
     };
     let used_text = if p == ProviderId::OpenRouter && c.has_snapshot && c.percent.is_none() {
         format::usd(c.key_usage_usd.unwrap_or(0.0))
@@ -162,7 +159,6 @@ pub fn build_card(c: &OverviewCardInput, ctx: &PanelContext) -> OverviewCardVm {
             p.panel_accent()
         },
         caption,
-        caption_is_tertiary: tertiary,
         sign_in,
         sign_out,
     }

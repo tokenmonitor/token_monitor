@@ -492,7 +492,6 @@ pub fn apply_overview(w: &ui::OverviewVm<'_>, v: &OverviewPanelVm) {
                 percent: (c.fraction * 100.0) as f32,
                 color: color(c.color),
                 caption: opt(c.caption.as_deref()),
-                caption_tertiary: c.caption_is_tertiary,
                 sign_in: opt(c.sign_in.as_ref().map(|s| s.0.as_str())),
                 has_sign_out: c.sign_out.is_some(),
             })

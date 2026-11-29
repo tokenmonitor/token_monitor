@@ -93,7 +93,6 @@ fn test_overview_grok_card() {
     c.signed_in = false;
     let v = build_card(&c, &ctx());
     assert_eq!(v.caption.as_deref(), Some("No Grok data yet"));
-    assert!(v.caption_is_tertiary);
     assert!(v.sign_in.is_some());
 }
 
@@ -195,7 +194,6 @@ fn test_overview_openrouter_card() {
         v.caption.as_deref(),
         Some("No credit limit — $12.34 spent on this key")
     );
-    assert!(v.caption_is_tertiary);
     c.has_budget_source = true;
     c.percent = Some(50.0);
     c.remaining_usd = Some(5.5);
