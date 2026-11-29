@@ -82,7 +82,10 @@ component Section inherits VerticalLayout {
         border-radius: SettingsStyle.card-radius;
         border-width: 1px;
         border-color: SettingsStyle.divider;
-        VerticalLayout {
+        // A wrapped footer below can make the layout squeeze the card; keep
+        // it at its rows' full height so the last row keeps its padding.
+        min-height: rows.preferred-height;
+        rows := VerticalLayout {
             padding-left: SettingsStyle.inset;
             padding-right: SettingsStyle.inset;
             @children
