@@ -83,6 +83,8 @@ export component PanelWindow inherits Window {
                 Text {
                     text: "\u{00D7}";
                     font-family: Typo.family;
+                    letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+                    font-weight: Typo.regular;
                     font-size: 16px;
                     color: Theme.secondary;
                     horizontal-alignment: center;
@@ -124,6 +126,8 @@ export component PanelWindow inherits Window {
             if root.update-status != "": Text {
                 text: root.update-status;
                 font-family: Typo.family;
+                letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+                font-weight: Typo.regular;
                 font-size: Typo.caption-size;
                 color: Theme.secondary;
                 wrap: word-wrap;

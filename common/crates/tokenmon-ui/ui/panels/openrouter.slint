@@ -75,6 +75,8 @@ export component OpenRouterBody inherits VerticalLayout {
                     x: 8px;
                     text: OpenRouterVm.key-placeholder;
                     font-family: Typo.family;
+                    letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+                    font-weight: Typo.regular;
                     font-size: Typo.body-size;
                     color: Theme.tertiary;
                     vertical-alignment: center;
@@ -84,6 +86,8 @@ export component OpenRouterBody inherits VerticalLayout {
                     width: parent.width - 16px;
                     text <=> OpenRouterVm.key-draft;
                     font-family: Typo.family;
+                    letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+                    font-weight: Typo.regular;
                     font-size: Typo.body-size;
                     color: Theme.primary;
                     input-type: password;
@@ -104,6 +108,8 @@ export component OpenRouterBody inherits VerticalLayout {
         if OpenRouterVm.key-error != "": Text {
             text: OpenRouterVm.key-error;
             font-family: Typo.family;
+            letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+            font-weight: Typo.regular;
             font-size: Typo.caption-size;
             color: Theme.destructive;
             wrap: word-wrap;
@@ -116,6 +122,8 @@ export component OpenRouterBody inherits VerticalLayout {
         Text {
             text: OpenRouterVm.replace-link;
             font-family: Typo.family;
+            letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+            font-weight: Typo.regular;
             font-size: Typo.caption-size;
             color: Theme.secondary;
             horizontal-alignment: left;
