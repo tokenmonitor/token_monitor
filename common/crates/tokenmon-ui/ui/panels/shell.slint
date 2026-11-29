@@ -46,6 +46,7 @@ export component ProviderSwitcher inherits Rectangle {
                         Text {
                             text: cell.label;
                             font-family: Typo.family;
+                            letter-spacing: Typo.tracking(self.font-size, self.font-weight);
                             font-size: 11px;
                             font-weight: cell.selected ? Typo.semibold : Typo.regular;
                             color: cell.selected ? Theme.primary : Theme.secondary;

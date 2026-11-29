@@ -119,6 +119,8 @@ component HoverRows inherits VerticalLayout {
         Text {
             text: row.label;
             font-family: Typo.family;
+            letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+            font-weight: Typo.regular;
             font-size: Typo.caption-size;
             color: Theme.secondary;
             horizontal-stretch: 1;
@@ -127,6 +129,7 @@ component HoverRows inherits VerticalLayout {
         Text {
             text: row.value;
             font-family: Typo.family;
+            letter-spacing: Typo.tracking(self.font-size, self.font-weight);
             font-size: Typo.micro-size;
             font-weight: Typo.semibold;
             color: Theme.primary;
@@ -158,6 +161,7 @@ export component HoverLabelCard inherits Rectangle {
         Text {
             text: root.card.title;
             font-family: Typo.family;
+            letter-spacing: Typo.tracking(self.font-size, self.font-weight);
             font-size: Typo.caption-size;
             font-weight: Typo.semibold;
             color: Theme.primary;
@@ -165,6 +169,8 @@ export component HoverLabelCard inherits Rectangle {
         if root.card.caption != "": Text {
             text: root.card.caption;
             font-family: Typo.family;
+            letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+            font-weight: Typo.regular;
             font-size: Typo.caption-size;
             color: Theme.secondary;
         }
@@ -174,6 +180,7 @@ export component HoverLabelCard inherits Rectangle {
             Text {
                 text: root.card.total;
                 font-family: Typo.family;
+                letter-spacing: Typo.tracking(self.font-size, self.font-weight);
                 font-size: Typo.title-size;
                 font-weight: Typo.semibold;
                 color: Theme.primary;
@@ -181,6 +188,8 @@ export component HoverLabelCard inherits Rectangle {
             Text {
                 text: root.card.unit != "" ? root.card.unit : "tokens";
                 font-family: Typo.family;
+                letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+                font-weight: Typo.regular;
                 font-size: Typo.caption-size;
                 color: Theme.secondary;
                 vertical-alignment: bottom;
@@ -189,6 +198,7 @@ export component HoverLabelCard inherits Rectangle {
             Text {
                 text: root.card.value;
                 font-family: Typo.family;
+                letter-spacing: Typo.tracking(self.font-size, self.font-weight);
                 font-size: Typo.body-size;
                 font-weight: Typo.semibold;
                 color: Theme.secondary;
@@ -201,12 +211,15 @@ export component HoverLabelCard inherits Rectangle {
         if root.card.note != "": Text {
             text: root.card.note;
             font-family: Typo.family;
+            letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+            font-weight: Typo.regular;
             font-size: Typo.caption-size;
             color: Theme.secondary;
         }
         if root.card.verdict != "": Text {
             text: root.card.verdict;
             font-family: Typo.family;
+            letter-spacing: Typo.tracking(self.font-size, self.font-weight);
             font-size: Typo.caption-size;
             font-weight: Typo.semibold;
             color: Theme.primary;
@@ -290,6 +303,7 @@ component DayColumn inherits VerticalLayout {
         Text {
             text: root.day.label-percent;
             font-family: Typo.family;
+            letter-spacing: Typo.tracking(self.font-size, self.font-weight);
             font-size: Typo.micro-size;
             font-weight: Typo.semibold;
             color: Theme.primary;
@@ -299,6 +313,7 @@ component DayColumn inherits VerticalLayout {
         Text {
             text: root.day.label-weekday;
             font-family: Typo.family;
+            letter-spacing: Typo.tracking(self.font-size, self.font-weight);
             font-size: Typo.micro-size;
             font-weight: Typo.semibold;
             color: Theme.secondary;
@@ -367,6 +382,8 @@ component DailyChartBody inherits VerticalLayout {
     if root.footer != "": Text {
         text: root.footer;
         font-family: Typo.family;
+        letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+        font-weight: Typo.regular;
         font-size: Typo.body-size;
         color: Theme.secondary;
         wrap: word-wrap;

@@ -10,7 +10,7 @@ export component PanelSectionHeader inherits Text {
     font-family: Typo.family;
     font-size: Typo.micro-size;
     font-weight: Typo.semibold;
-    letter-spacing: Typo.header-tracking;
+    letter-spacing: Typo.header-tracking + Typo.tracking(self.font-size, self.font-weight);
     color: Theme.secondary;
 }
 
@@ -22,13 +22,14 @@ export component PanelMetaLabel inherits Text {
     font-family: Typo.family;
     font-size: Typo.micro-size;
     font-weight: Typo.semibold;
-    letter-spacing: root.uppercased ? Typo.header-tracking : 0px;
+    letter-spacing: (root.uppercased ? Typo.header-tracking : 0px) + Typo.tracking(self.font-size, self.font-weight);
     color: Theme.secondary;
 }
 
 /// 12pt semibold primary text used for digits and values.
 export component DigitText inherits Text {
     font-family: Typo.family;
+    letter-spacing: Typo.tracking(self.font-size, self.font-weight);
     font-size: Typo.body-size;
     font-weight: Typo.semibold;
     color: Theme.primary;
@@ -37,6 +38,7 @@ export component DigitText inherits Text {
 /// 12pt regular tertiary caption below a track ("Resets in 3h 20m").
 export component ResetCaption inherits Text {
     font-family: Typo.family;
+    letter-spacing: Typo.tracking(self.font-size, self.font-weight);
     font-size: Typo.body-size;
     font-weight: Typo.regular;
     color: Theme.tertiary;
@@ -177,6 +179,7 @@ export component UsageLegendChip inherits HorizontalLayout {
     Text {
         text: root.name;
         font-family: Typo.family;
+        letter-spacing: Typo.tracking(self.font-size, self.font-weight);
         font-size: Typo.body-size;
         font-weight: Typo.semibold;
         color: Theme.secondary;
@@ -195,6 +198,8 @@ export component StaleDataCaption inherits VerticalLayout {
     Text {
         text: root.message;
         font-family: Typo.family;
+        letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+        font-weight: Typo.regular;
         font-size: Typo.caption-size;
         color: Theme.secondary;
         wrap: word-wrap;
@@ -202,6 +207,8 @@ export component StaleDataCaption inherits VerticalLayout {
     if root.detail != "": Text {
         text: root.detail;
         font-family: Typo.family;
+        letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+        font-weight: Typo.regular;
         font-size: Typo.caption-size;
         color: Theme.secondary;
         wrap: word-wrap;
@@ -266,6 +273,7 @@ export component ProviderHeaderRow inherits Rectangle {
             Text {
                 text: root.title;
                 font-family: Typo.family;
+                letter-spacing: Typo.tracking(self.font-size, self.font-weight);
                 font-size: Typo.title-size;
                 font-weight: Typo.semibold;
                 color: Theme.primary;

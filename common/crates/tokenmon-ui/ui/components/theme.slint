@@ -100,10 +100,26 @@ export global Typo {
     out property <length> body-size: 12px;
     out property <length> caption-size: 11px;
     out property <length> micro-size: 10px;
-    out property <int> regular: 400;
-    out property <int> semibold: 600;
+    in-out property <int> regular: 400;
+    in-out property <int> semibold: 600;
     /// Letter tracking of uppercase section headers.
     out property <length> header-tracking: 1.6px;
+
+    /// Extra letter spacing by text size. Zero by default; a host whose font
+    /// is drawn tighter than the native text cut (macOS) sets these.
+    in-out property <length> tracking-micro: 0px;
+    in-out property <length> tracking-caption: 0px;
+    in-out property <length> tracking-body: 0px;
+    in-out property <length> tracking-body-semibold: 0px;
+    in-out property <length> tracking-title: 0px;
+
+    /// The extra spacing for text of `size` and `weight`.
+    pure public function tracking(size: length, weight: int) -> length {
+        size <= 10.5px ? tracking-micro
+        : size <= 11.5px ? tracking-caption
+        : size <= 12.5px ? (weight > (regular + semibold) / 2 ? tracking-body-semibold : tracking-body)
+        : tracking-title
+    }
 }
 
 /// Fixed geometry shared by the chart components.

@@ -21,11 +21,36 @@ pub const DARK_WINDOW_RGB: (u8, u8, u8) = (30, 30, 30);
 /// Alpha of the white hairline (`separatorColor`) in the dark appearance.
 pub const DARK_SEPARATOR_ALPHA: f32 = 0.12;
 
+/// Extra letter spacing, in logical pixels, that gives Slint's SF text the
+/// widths of the native text cut. AppKit tracks SF by point size; Slint draws
+/// it untracked, about 8 to 11 percent narrower.
+pub const TRACKING_MICRO: f32 = 0.62;
+/// Tracking of 11 px text.
+pub const TRACKING_CAPTION: f32 = 0.45;
+/// Tracking of regular 12 px text.
+pub const TRACKING_BODY: f32 = 0.38;
+/// Tracking of semibold 12 px text.
+pub const TRACKING_BODY_SEMIBOLD: f32 = 0.42;
+/// Tracking of 13 px text.
+pub const TRACKING_TITLE: f32 = 0.3;
+
+/// Weight of regular text. The variable system font is drawn lighter than
+/// CoreText draws it, so the weights are raised until the stroke ink matches.
+pub const REGULAR_WEIGHT: i32 = 565;
+/// Weight of semibold text.
+pub const SEMIBOLD_WEIGHT: i32 = 780;
+
 /// Applies the macOS font and dark colours to a panel window.
 pub fn apply(window: &ui::PanelWindow) {
-    window
-        .global::<ui::Typo>()
-        .set_family(SYSTEM_FONT_FAMILY.into());
+    let typo = window.global::<ui::Typo>();
+    typo.set_family(SYSTEM_FONT_FAMILY.into());
+    typo.set_regular(REGULAR_WEIGHT);
+    typo.set_semibold(SEMIBOLD_WEIGHT);
+    typo.set_tracking_micro(TRACKING_MICRO);
+    typo.set_tracking_caption(TRACKING_CAPTION);
+    typo.set_tracking_body(TRACKING_BODY);
+    typo.set_tracking_body_semibold(TRACKING_BODY_SEMIBOLD);
+    typo.set_tracking_title(TRACKING_TITLE);
     let theme = window.global::<ui::Theme>();
     let (r, g, b) = DARK_WINDOW_RGB;
     theme.set_window_background_dark(Color::from_rgb_u8(r, g, b));

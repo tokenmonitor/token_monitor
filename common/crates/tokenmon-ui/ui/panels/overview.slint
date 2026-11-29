@@ -46,6 +46,7 @@ export component OverviewBody inherits VerticalLayout {
             Text {
                 text: c.title;
                 font-family: Typo.family;
+                letter-spacing: Typo.tracking(self.font-size, self.font-weight);
                 font-size: Typo.title-size;
                 font-weight: Typo.semibold;
                 color: Theme.primary;
@@ -63,6 +64,8 @@ export component OverviewBody inherits VerticalLayout {
         if c.caption != "": Text {
             text: c.caption;
             font-family: Typo.family;
+            letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+            font-weight: Typo.regular;
             font-size: Typo.body-size;
             color: c.caption-tertiary ? Theme.tertiary : Theme.secondary;
             wrap: word-wrap;
@@ -95,6 +98,8 @@ export component OverviewBody inherits VerticalLayout {
         if OverviewVm.empty-message != "": Text {
             text: OverviewVm.empty-message;
             font-family: Typo.family;
+            letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+            font-weight: Typo.regular;
             font-size: Typo.body-size;
             color: Theme.tertiary;
             wrap: word-wrap;
@@ -141,6 +146,7 @@ export component OverviewBody inherits VerticalLayout {
                         Text {
                             text: h.axis-label;
                             font-family: Typo.family;
+                            letter-spacing: Typo.tracking(self.font-size, self.font-weight);
                             font-size: Typo.body-size;
                             font-weight: Typo.semibold;
                             color: Theme.secondary;
@@ -166,6 +172,8 @@ export component OverviewBody inherits VerticalLayout {
                         width: parent.width - 20px;
                         text: OverviewVm.hours[chart.hovered].tooltip;
                         font-family: Typo.family;
+                        letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+                        font-weight: Typo.regular;
                         font-size: Typo.caption-size;
                         color: Theme.primary;
                         wrap: word-wrap;
@@ -181,6 +189,7 @@ export component OverviewBody inherits VerticalLayout {
                     Text {
                         text: l.title;
                         font-family: Typo.family;
+                        letter-spacing: Typo.tracking(self.font-size, self.font-weight);
                         font-size: Typo.body-size;
                         font-weight: Typo.semibold;
                         color: Theme.secondary;
