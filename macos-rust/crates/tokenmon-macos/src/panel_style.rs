@@ -61,5 +61,5 @@ pub fn apply(window: &ui::PanelWindow) {
 /// black (light).
 #[must_use]
 pub fn window_border_alpha(dark: bool) -> f64 {
-    if dark { 0.10 } else { 0.14 }
+    if dark { 0.055 } else { 0.14 }
 }
