@@ -2,6 +2,7 @@ TokenMon v1.15.0 UNRELEASED
  - new:changelog.txt, a user-facing history of every release, kept at the root of the repository
  - change:the Rust client for macOS uses the system font and the Swift panel's dark colours, and the provider panels, tab switcher, stats card, Overview header and hourly chart, and icons match the Swift app's sizes and spacing
  - fix:the Overview hourly chart fits inside its card, and the collapsed Models card no longer leaves an empty gap
+ - change:the "This Mac" / "This PC" tags under the stats card and beside the Models header are gone; hover labels and screen readers still say the counts are from this computer
 
 TokenMon v1.14.0 2026-11-28
  - new:Windows app (Rust + Slint) with the same panels, providers, Settings, alerts and updater as the Mac app; ships as an MSI installer and a portable zip, follows the Windows light/dark theme, and installs per user

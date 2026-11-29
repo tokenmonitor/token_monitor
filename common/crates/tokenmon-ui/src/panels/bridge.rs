@@ -117,11 +117,6 @@ fn metrics(g: &MetricGridVm) -> ModelRc<ui::MetricItem> {
     )
 }
 
-/// The grid's "This PC" tag; empty for account figures.
-fn metrics_tag(g: Option<&MetricGridVm>) -> SharedString {
-    opt(g.and_then(MetricGridVm::tag).as_deref())
-}
-
 /// A grid with no cells, for panels that have no stats yet.
 fn no_metrics() -> MetricGridVm {
     MetricGridVm::new(UsageSource::Account, Vec::new())
@@ -196,7 +191,6 @@ fn models(m: Option<&ModelsCardVm>) -> ui::ModelsData {
             collapsible: false,
             expanded: false,
             toggle: SharedString::new(),
-            source_tag: SharedString::new(),
             spoken_title: SharedString::new(),
             rows: model(Vec::new()),
         };
@@ -207,7 +201,6 @@ fn models(m: Option<&ModelsCardVm>) -> ui::ModelsData {
         collapsible: m.collapsible,
         expanded: m.expanded,
         toggle: opt(m.toggle_label),
-        source_tag: opt(m.source.tag().as_deref()),
         spoken_title: text(&m.spoken_title()),
         rows: model(
             m.rows
@@ -397,7 +390,6 @@ pub fn apply_claude(w: &ui::ClaudeVm<'_>, v: &ClaudePanelVm) {
     w.set_has_code(v.code.is_some());
     if let Some(c) = &v.code {
         w.set_code_metrics(metrics(&c.metrics));
-        w.set_code_metrics_tag(metrics_tag(Some(&c.metrics)));
         w.set_code_models(models(c.models.as_ref()));
     }
 }
@@ -434,7 +426,6 @@ pub fn apply_opencode(w: &ui::OpenCodeVm<'_>, p: &PanelVm<OpenCodeUsage>) {
         w.set_models(models(u.models.as_ref()));
         w.set_has_metrics(u.metrics.is_some());
         w.set_metrics(metrics(u.metrics.as_ref().unwrap_or(&no_metrics())));
-        w.set_metrics_tag(metrics_tag(u.metrics.as_ref()));
         w.set_sign_in_label(opt(u.sign_in.as_ref().map(|a| a.label.as_str())));
         w.set_footer(footer(&u.footer, u.error_text.as_deref()));
     }
