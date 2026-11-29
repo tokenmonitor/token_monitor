@@ -4,6 +4,7 @@ TokenMon v1.15.0 UNRELEASED
  - fix:the Overview hourly chart fits inside its card, and the collapsed Models card no longer leaves an empty gap
  - change:the "This Mac" / "This PC" tags under the stats card and beside the Models header are gone; hover labels and screen readers still say the counts are from this computer
  - change:the Rust client for macOS draws text at the Swift panel's widths and weights, and the empty bars, week buttons, selected tab and switcher lines use the Swift panel's shades
+ - fix:the Rust client for macOS opens its panel at the top right of the screen, at full height, when the menu bar has pushed its status item out of sight
  - fix:the Usage Breakdown legend sits where its text actually ends, so a wider font no longer pushes the last chip past the card edge
 
 TokenMon v1.14.0 2026-11-28

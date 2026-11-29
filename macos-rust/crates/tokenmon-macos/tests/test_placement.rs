@@ -1,6 +1,6 @@
 //! Panel placement under the status item (AppKit to winit coordinates).
 
-use tokenmon_macos::placement::{AppKitRect, EDGE_MARGIN, GAP, place_under};
+use tokenmon_macos::placement::{AppKitRect, EDGE_MARGIN, GAP, place_under, reachable_anchor};
 
 const VISIBLE: AppKitRect = AppKitRect {
     x: 0.0,
@@ -66,5 +66,30 @@ fn test_max_height_never_goes_negative() {
         }
         .max_x(),
         15.0
+    );
+}
+
+/// A status item the system has hidden reports a frame below the screen; the
+/// panel then opens at the top-right of the screen with its full height.
+#[test]
+fn test_a_hidden_status_item_places_the_panel_top_right() {
+    let hidden = AppKitRect {
+        x: 0.0,
+        y: -33.0,
+        width: 133.0,
+        height: 33.0,
+    };
+    let anchor = reachable_anchor(hidden, VISIBLE, 420.0);
+    let p = place_under(anchor, VISIBLE, 1080.0, 420.0);
+    assert_eq!(p.x, 1920.0 - EDGE_MARGIN - 420.0);
+    assert_eq!(p.max_height, 1050.0 - GAP - EDGE_MARGIN);
+}
+
+/// A status item inside the screen keeps its own position.
+#[test]
+fn test_a_visible_status_item_keeps_its_anchor() {
+    assert_eq!(
+        reachable_anchor(anchor_at(800.0), VISIBLE, 420.0),
+        anchor_at(800.0)
     );
 }

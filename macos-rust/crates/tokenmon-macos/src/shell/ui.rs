@@ -865,11 +865,12 @@ impl Ui {
                 }
             },
         );
+        let panel_width = f64::from(super::panel::PANEL_WIDTH);
         let placed = place_under(
-            anchor,
+            crate::placement::reachable_anchor(anchor, visible, panel_width),
             visible,
             primary_height,
-            f64::from(super::panel::PANEL_WIDTH),
+            panel_width,
         );
         window.set_max_height(placed.max_height as f32);
         window.window().set_position(slint::LogicalPosition::new(

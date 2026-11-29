@@ -29,6 +29,11 @@ impl AppKitRect {
     pub fn mid_x(&self) -> f64 {
         self.x + self.width / 2.0
     }
+
+    /// Top edge.
+    pub fn max_y(&self) -> f64 {
+        self.y + self.height
+    }
 }
 
 /// The outcome: where to put the Slint window and how tall it may be.
@@ -74,5 +79,37 @@ pub fn place_under(
         x,
         y: primary_height - top_appkit,
         max_height,
+    }
+}
+
+/// `anchor` when the status item is on `visible`'s screen, otherwise a
+/// zero-height anchor at the top-right corner of `visible`.
+///
+/// A status item the system has pushed out of the menu bar (behind the notch,
+/// or into overflow) reports a frame off the screen; centring the panel under
+/// it would leave no room below it.
+///
+/// ```
+/// use tokenmon_macos::placement::*;
+/// let visible = AppKitRect { x: 0.0, y: 0.0, width: 1512.0, height: 949.0 };
+/// let hidden = AppKitRect { x: 0.0, y: -33.0, width: 133.0, height: 33.0 };
+/// let at = reachable_anchor(hidden, visible, 420.0);
+/// assert_eq!(at.y, 949.0);
+/// assert_eq!(at.mid_x(), 1512.0 - 8.0 - 210.0);
+/// ```
+pub fn reachable_anchor(anchor: AppKitRect, visible: AppKitRect, panel_width: f64) -> AppKitRect {
+    let on_screen = anchor.max_x() > visible.x
+        && anchor.x < visible.max_x()
+        && anchor.max_y() > visible.y
+        && anchor.y >= visible.y;
+    if on_screen {
+        anchor
+    } else {
+        AppKitRect {
+            x: visible.max_x() - EDGE_MARGIN - panel_width / 2.0,
+            y: visible.max_y(),
+            width: 0.0,
+            height: 0.0,
+        }
     }
 }
