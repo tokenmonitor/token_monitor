@@ -471,9 +471,9 @@ impl MetricVm {
 }
 
 /// A 2x2 grid of stats and where its figures were counted. The source has no
-/// default: a grid of figures read from this PC's logs says "on this PC" in
-/// each cell's spoken title, and a grid of account figures (Cursor,
-/// OpenRouter) says nothing.
+/// default: a grid of figures read from this PC's logs says "This PC" (a tag
+/// under the cells, and "on this PC" in each cell's spoken title), and a grid
+/// of account figures (Cursor, OpenRouter) says nothing.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MetricGridVm {
     /// Where the figures were counted.
@@ -488,7 +488,7 @@ impl MetricGridVm {
         Self { source, stats }
     }
 
-    /// The short source tag ("This PC"); `None` for account figures.
+    /// The small tag under the cells ("This PC"); `None` for account figures.
     pub fn tag(&self) -> Option<String> {
         self.source.tag()
     }
