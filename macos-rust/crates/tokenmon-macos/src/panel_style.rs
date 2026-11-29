@@ -40,6 +40,23 @@ pub const REGULAR_WEIGHT: i32 = 565;
 /// Weight of semibold text.
 pub const SEMIBOLD_WEIGHT: i32 = 780;
 
+/// What the Accounts tab says about where this beta keeps sessions. Every
+/// sentence must stay true of `seed_vault_from_swift` and the per-process
+/// vault key in `secrets.rs`.
+pub const MAC_PRIVACY_NOTE: &str = "TokenMon has no servers and never reads or stores your \
+passwords. This beta reads the sessions the TokenMon app keeps in your login Keychain, without \
+changing them, and holds a copy only while it runs: the file in ~/Library/Application \
+Support/TokenMon-RustBeta is encrypted with a key that is never written to disk. A session is \
+sent only to the provider it belongs to, and signing out here removes the beta's copy.";
+
+/// Dresses the Settings window for macOS: the system font, no Windows-only
+/// desktop menu row, and the Mac privacy note.
+pub fn apply_settings(window: &tokenmon_ui::settings::bind::SettingsWindow) {
+    window.set_font_family(SYSTEM_FONT_FAMILY.into());
+    window.set_has_desktop_menu(false);
+    window.set_platform_privacy_note(MAC_PRIVACY_NOTE.into());
+}
+
 /// Applies the macOS font and dark colours to a panel window.
 pub fn apply(window: &ui::PanelWindow) {
     let typo = window.global::<ui::Typo>();
