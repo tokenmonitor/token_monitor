@@ -16,6 +16,7 @@ pub mod keychain;
 pub mod logos;
 pub mod mock;
 pub mod options;
+pub mod panel_style;
 pub mod placement;
 pub mod prefs;
 pub mod secrets;
