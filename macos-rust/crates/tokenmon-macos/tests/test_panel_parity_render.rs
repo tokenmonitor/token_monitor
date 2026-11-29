@@ -82,10 +82,10 @@ fn week(spent: [f64; 7]) -> Vec<DayInput> {
         .collect()
 }
 
-fn daily(spent: [f64; 7], headroom: f64) -> DailyBudgetInput {
+fn daily(provider: ProviderId, spent: [f64; 7], headroom: f64) -> DailyBudgetInput {
     DailyBudgetInput {
         days: week(spent),
-        accent: Srgb::rgb(0.1, 0.2, 0.3),
+        accent: provider.panel_accent(),
         noun: AllowanceNoun::Weekly,
         pace: Some(PaceHeadroom {
             daily_budget: 100.0 / 7.0,
@@ -174,7 +174,11 @@ fn a_provider_panel_renders_at_2x_for_parity_review() {
                 color: Srgb::rgb(102.0 / 255.0, 140.0 / 255.0, 209.0 / 255.0),
             },
         ],
-        week: Some(daily([0.0, 7.0, 15.0, 0.0, 0.0, 0.0, 0.0], 35.1)),
+        week: Some(daily(
+            ProviderId::Grok,
+            [0.0, 7.0, 15.0, 0.0, 0.0, 0.0, 0.0],
+            35.1,
+        )),
     };
     let w = window(ui::ProviderTab::Grok, ProviderId::Grok, &visible);
     let input = GrokInput {
@@ -195,7 +199,11 @@ fn a_provider_panel_renders_at_2x_for_parity_review() {
             item("user", "You", 13.0, Srgb::rgb(0.38, 0.42, 0.50)),
             item("agent", "Bot to Bot", 9.0, Srgb::rgb(0.42, 0.68, 0.70)),
         ]),
-        daily: Some(daily([3.0, 11.0, 21.0, 1.0, 0.0, 0.0, 0.0], 34.9)),
+        daily: Some(daily(
+            ProviderId::Grokbot,
+            [3.0, 11.0, 21.0, 1.0, 0.0, 0.0, 0.0],
+            34.9,
+        )),
     };
     let w = window(ui::ProviderTab::Grokbot, ProviderId::Grokbot, &visible);
     let input = GrokbotInput {
@@ -220,7 +228,11 @@ fn a_provider_panel_renders_at_2x_for_parity_review() {
         }),
         weekly_label: "Weekly".into(),
         weekly_resets_at: Some(at(2026, 12, 6, 0, 59)),
-        daily: Some(daily([4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 10.3)),
+        daily: Some(daily(
+            ProviderId::Claude,
+            [4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            10.3,
+        )),
     };
     let model = |name: &str, cost: f64, share: f64| CodeModelInput {
         name: name.into(),
