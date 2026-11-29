@@ -298,10 +298,12 @@ component DayColumn inherits VerticalLayout {
     VerticalLayout {
         height: 32px;
         spacing: 1px;
-        alignment: start;
+        alignment: center;
         opacity: root.day.future ? 0.5 : 1;
         Text {
             text: root.day.label-percent;
+            height: 13px;
+            vertical-alignment: center;
             font-family: Typo.family;
             letter-spacing: Typo.tracking(self.font-size, self.font-weight);
             font-size: Typo.micro-size;
@@ -312,6 +314,8 @@ component DayColumn inherits VerticalLayout {
         }
         Text {
             text: root.day.label-weekday;
+            height: 13px;
+            vertical-alignment: center;
             font-family: Typo.family;
             letter-spacing: Typo.tracking(self.font-size, self.font-weight);
             font-size: Typo.micro-size;
@@ -348,13 +352,15 @@ component DailyChartBody inherits VerticalLayout {
         DigitText { text: root.range-label; vertical-alignment: center; }
     }
     if root.show-navigation: WeekChartNavigation {
+        // The row is 3 px taller than its buttons, as in the Swift panel.
+        height: 25px;
         can-previous: root.can-previous;
         can-next: root.can-next;
         previous-week => { root.previous-week(); }
         next-week => { root.next-week(); }
     }
     bars := Rectangle {
-        height: PanelMetrics.stem-height + 42px;
+        height: PanelMetrics.stem-height + 39px;
         private property <int> hovered: (touch.has-hover && touch.mouse-y >= 0px && touch.mouse-y <= PanelMetrics.stem-height) ? HoverMath.stem-index(touch.mouse-x, self.width / max(1, root.days.length), root.days.length, PanelMetrics.stem-width) : -1;
         HorizontalLayout {
             for day[i] in root.days: DayColumn {

@@ -175,6 +175,7 @@ export component PoolCard inherits PanelCard {
     in property <[TrackData]> tracks;
     HorizontalLayout {
         spacing: 8px;
+        min-height: 13px;
         PanelSectionHeader { title: root.title; horizontal-stretch: 1; }
         if root.trailing != "": DigitText { text: root.trailing; }
     }
@@ -195,7 +196,7 @@ export component ModelsCard inherits PanelCard {
         title: root.data.title;
         expanded: root.data.expanded;
         spoken-title: root.data.spoken-title;
-        height: 13px;
+        height: 14px;
         toggled => { root.toggle-expanded(); }
     }
     if !root.data.collapsible: HorizontalLayout {
