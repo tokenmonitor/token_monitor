@@ -2,8 +2,10 @@ name: Release
 
 # Pushing a tag vX.Y.Z (matching MARKETING_VERSION in macos/project.yml) runs every
 # CI gate (lint, format, project drift, secret scan, core and unit tests, and
-# the Release build) against the tagged commit, then builds the app zip, pkg,
-# and dSYM zip and attaches them to that GitHub Release. The in-app updater
+# the Release build) against the tagged commit, then builds the Swift app zip,
+# pkg and dSYM zip plus the Rust client pkg (macos-rust-installer.yml) and
+# attaches them to that GitHub Release. The Windows MSI ships from
+# windows-release.yml on the windows-vX.Y.Z tag; push both tags for a release. The in-app updater
 # downloads TokenMon-*.zip from releases/latest and checks it against the
 # SHA-256 digest GitHub records for the asset.
 #
@@ -65,9 +67,17 @@ jobs:
     uses: ./.github/workflows/macos-installers.yml
     secrets: inherit
 
+  rust-installer:
+    name: Build the Rust client pkg
+    needs: gates
+    permissions:
+      contents: read
+    uses: ./.github/workflows/macos-rust-installer.yml
+    secrets: inherit
+
   publish:
     name: Publish zip, pkg, and dSYMs
-    needs: installers
+    needs: [installers, rust-installer]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -82,6 +92,11 @@ jobs:
           name: tokenmon-macos
           path: dist
 
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tokenmon-macos-rust
+          path: dist
+
       - name: Attach the files to the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -94,6 +109,7 @@ jobs:
             "dist/TokenMon-${version}.zip"
             "dist/TokenMon-${version}.pkg"
             "dist/TokenMon-${version}-dSYM.zip"
+            "dist/TokenMon-RustBeta-${version}.pkg"
           )
           for file in "${files[@]}"; do
             test -f "$file"
