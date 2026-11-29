@@ -126,19 +126,29 @@ export component OverviewBody inherits VerticalLayout {
                                 width: 12px;
                                 height: h.bar-height > 0px ? h.bar-height : 2px;
                                 border-radius: h.bar-height > 0px ? 5px : 1px;
-                                background: h.bar-height > 0px ? transparent : Theme.usage-remaining-track;
+                                // The whole rounded stem takes the top segment's colour and
+                                // the segments below are painted over it, so a thin top
+                                // segment still shows the stem's rounded top, as the Swift
+                                // chart's clipped stack does.
+                                background: h.bar-height <= 0px ? Theme.usage-remaining-track
+                                    : h.segments.length > 0 ? h.segments[0].color : transparent;
                                 border-width: chart.hovered == hi ? 1px : 0px;
                                 border-color: Theme.stem-hover-outline;
                                 VerticalLayout {
                                     alignment: end;
-                                    // The outer corners of the stack carry the radius.
+                                    // Each lower segment sits on an opaque card-coloured
+                                    // backing, so its translucent colour does not mix with the
+                                    // top colour underneath.
                                     for s[si] in h.segments: Rectangle {
                                         height: s.height;
-                                        background: s.color;
-                                        border-top-left-radius: si == 0 ? 5px : 0px;
-                                        border-top-right-radius: si == 0 ? 5px : 0px;
+                                        background: si == 0 ? transparent : Theme.control-background;
                                         border-bottom-left-radius: si == h.segments.length - 1 ? 5px : 0px;
                                         border-bottom-right-radius: si == h.segments.length - 1 ? 5px : 0px;
+                                        Rectangle {
+                                            background: si == 0 ? transparent : s.color;
+                                            border-bottom-left-radius: parent.border-bottom-left-radius;
+                                            border-bottom-right-radius: parent.border-bottom-right-radius;
+                                        }
                                     }
                                 }
                             }
