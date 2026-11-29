@@ -102,14 +102,21 @@ impl PanelWindow {
         w.set_selected(bridge::provider_tab(view.provider()));
     }
 
-    /// Registers `on_focus` for focus changes and `on_escape` for Escape.
-    pub fn watch(&self, on_focus: Rc<dyn Fn(bool)>, on_escape: Rc<dyn Fn()>) {
+    /// Registers `on_focus` for focus changes, `on_escape` for Escape and
+    /// `on_resize` for a change of the window's size.
+    pub fn watch(
+        &self,
+        on_focus: Rc<dyn Fn(bool)>,
+        on_escape: Rc<dyn Fn()>,
+        on_resize: Rc<dyn Fn()>,
+    ) {
         use slint::winit_030::EventResult;
         self.window().on_winit_window_event(move |_, event| {
             use winit::event::WindowEvent;
             use winit::keyboard::{Key, NamedKey};
             match event {
                 WindowEvent::Focused(focused) => on_focus(*focused),
+                WindowEvent::Resized(_) => on_resize(),
                 WindowEvent::KeyboardInput { event, .. }
                     if event.state.is_pressed()
                         && event.logical_key == Key::Named(NamedKey::Escape) =>

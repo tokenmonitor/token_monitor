@@ -724,7 +724,7 @@ impl Ui {
                 return None;
             }
         };
-        let (focus_ui, esc_ui) = (self.weak(), self.weak());
+        let (focus_ui, esc_ui, resize_ui) = (self.weak(), self.weak(), self.weak());
         window.watch(
             Rc::new(move |focused| {
                 if let Some(ui) = focus_ui.upgrade() {
@@ -734,6 +734,16 @@ impl Ui {
             Rc::new(move || {
                 if let Some(ui) = esc_ui.upgrade() {
                     ui.hide_panel();
+                }
+            }),
+            // A native window keeps its bottom-left corner when it is resized,
+            // so a shorter or taller panel must be pinned under the menu bar
+            // again.
+            Rc::new(move || {
+                if let Some(ui) = resize_ui.upgrade()
+                    && let Some(w) = ui.panel.borrow().clone().filter(|w| w.is_visible())
+                {
+                    ui.place(&w);
                 }
             }),
         );
