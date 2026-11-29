@@ -69,7 +69,10 @@ export component MetricStat inherits Rectangle {
     accessible-role: text;
     accessible-label: (root.spoken-title != "" ? root.spoken-title : root.title) + ", " + root.value;
     VerticalLayout {
-        padding: 14px;
+        padding-left: 14px;
+        padding-right: 14px;
+        padding-top: 15.5px;
+        padding-bottom: 12.5px;
         spacing: 6px;
         alignment: start;
         PanelSectionHeader { title: root.title; overflow: elide; }
@@ -86,7 +89,7 @@ export component MetricStatGrid inherits Rectangle {
     border-width: 1px;
     border-color: Theme.separator;
     clip: true;
-    min-height: 2 * 61px;
+    min-height: 2 * 61.5px;
     for item[i] in root.items: MetricStat {
         visible: i < 4;
         x: mod(i, 2) * root.width / 2;
