@@ -10,10 +10,10 @@ name: Build all installers
 #
 # The three build in parallel as reusable workflows; the last job fails if any
 # of them did and prints one summary. Files are kept as workflow artifacts for
-# 14 days (tokenmon-macos, tokenmon-macos-rust, tokenmon-windows-<v>). The
-# reusable workflows also produce the update zips and symbols they always did
-# (the Swift in-app updater reads TokenMon-<v>.zip); the installers are the
-# .pkg and .msi files above.
+# 14 days. The final job gathers just the three installers (.pkg, .pkg, .msi)
+# into one artifact, "installers". The reusable workflows still produce the
+# update zips and symbols for their own artifacts (the Swift in-app updater
+# reads TokenMon-<v>.zip); the batch does not hand those out.
 #
 # Releasing is still tag-driven and unchanged: push v<version> (Swift and Rust
 # files, release.yml) and windows-v<version> (MSI, draft release,
@@ -87,3 +87,33 @@ jobs:
           for r in "$SWIFT" "$RUST" "$WINDOWS"; do
             [ "$r" = success ] || { echo "An installer build did not succeed."; exit 1; }
           done
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tokenmon-macos
+          path: from/swift
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tokenmon-macos-rust
+          path: from/rust
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tokenmon-windows-${{ needs.windows.outputs.version }}
+          path: from/windows
+
+      - name: Keep only the installers
+        run: |
+          set -euo pipefail
+          mkdir installers
+          cp from/swift/TokenMon-*.pkg from/rust/TokenMon-RustBeta-*.pkg from/windows/*.msi installers/
+          (cd installers && shasum -a 256 -- * | tee SHA256SUMS.txt)
+          [ "$(find installers \( -name '*.pkg' -o -name '*.msi' \) | wc -l)" -eq 3 ]
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installers
+          path: installers/
+          if-no-files-found: error
+          retention-days: 14
