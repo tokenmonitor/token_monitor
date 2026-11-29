@@ -1,0 +1,163 @@
+TokenMon v1.15.0 UNRELEASED
+ - new:changelog.txt, a user-facing history of every release, kept at the root of the repository
+
+TokenMon v1.14.0 2026-11-28
+ - new:Windows app (Rust + Slint) with the same panels, providers, Settings, alerts and updater as the Mac app; ships as an MSI installer and a portable zip, follows the Windows light/dark theme, and installs per user
+ - new:Rust client for macOS (beta, built from macos-rust/) that mirrors the Swift app: status item modes, provider marks, Settings window, read-only reuse of the Swift app's Keychain sign-ins, one-time import of Swift usage history; downloads as TokenMon-RustBeta-<version>.pkg
+ - new:one-step release: "make release VERSION=x.y.z" bumps the version, tags, builds the Swift and Rust macOS installers and the Windows MSI in CI, publishes them and checks the website serves them
+ - new:the Models card shows a company badge on every row
+ - new:Settings opens on Accounts when nothing is signed in and explains where sign-ins are kept (the Keychain on Mac, DPAPI on Windows)
+ - new:local token counts are labelled "This Mac" or "This PC" in the stats card, model lists and hover labels
+ - change:the daily pace caption now says what to do (for example how much to slow down), not just the numbers
+ - fix:sign-in windows only follow provider and identity hosts that match exactly or by domain suffix, not by substring
+ - fix:the dropdown panel is sized correctly for a legacy always-visible scroll bar
+ - fix:usage history stores retry a failed write and stop writing the legacy day fields
+ - fix:settings are saved only when a value actually changes
+ - fix:dates are formatted in the calendar's time zone
+ - fix:the Windows panel opens above the tray icon inside the work area and scrolls when taller than it
+
+TokenMon v1.13.2 2026-11-19
+ - fix:reset countdowns are shown for limits that are used up
+ - fix:OpenRouter shows daily budget bars for its credit pool
+ - fix:the Usage Breakdown bar fills with the consumed slices and keeps each slice as a share of the pool
+
+TokenMon v1.13.1 2026-11-17
+ - fix:Usage Breakdown bars always fill, as shares of the usage
+
+TokenMon v1.13.0 2026-11-17
+ - new:Grokbot shows a usage breakdown by source, above the daily budget
+ - new:SuperGrok uses the same layout as Grokbot: the weekly bar, then the breakdown
+ - change:legend chips take one line and wrap instead of truncating
+
+TokenMon v1.12.1 2026-11-17
+ - fix:Claude API prices updated to the published rates
+ - fix:Cursor weights days it did not observe by cost instead of tokens
+ - fix:the current week shows the days of the previous period
+ - fix:OpenCode splits spend on a reset day at the reset instant
+ - fix:OpenCode counts reasoning tokens as output
+ - fix:each Grok day's bar is the growth of the headline used percentage
+ - fix:the daily bars' hover label only appears over a stem
+ - change:the SuperGrok usage bar and categories are ordered by use
+
+TokenMon v1.12.0 2026-11-09
+ - new:hover a model in "Models this month" for its detail and its change since last month
+ - new:saved limit resets are shown for Grok, Claude and ChatGPT/Codex, with an "update available" and saved resets pill in the footer
+ - new:ChatGPT shows daily budget bars for its weekly window
+ - change:repository and update links point to github.com/tokenmonitor/token_monitor
+ - fix:weekly bars stop at the provider's reset after an early reset
+ - fix:credentials are never stored in a plaintext file
+ - fix:Grok usage is read from the billing endpoint only
+
+TokenMon v1.11.0 2026-11-09
+ - new:OpenCode and Cursor bars show each day's tokens, and every chart has a hover label
+ - new:hovering the Claude daily bars shows that day's Claude Code tokens
+ - change:release downloads are trusted when they come from the tokenmonitor organization
+ - fix:Grok's gRPC product scan bounds its reads and recursion depth
+
+TokenMon v1.10.1 2026-10-30
+ - fix:the dropdown fits its content when a section opens
+
+TokenMon v1.10.0 2026-10-30
+ - new:Claude Code usage appears without a claude.ai session
+ - new:OpenCode's local hours are included in the Overview while signed out
+ - new:the usage alert can watch the providers you choose
+ - new:every provider's sign-in opens from one window
+ - change:usage history is kept across sign-out for the same account
+ - change:much less work per refresh: Claude Code transcripts are read only from their appended bytes, Cursor events are paged once, and Overview history is recorded only when its inputs change
+ - change:internal restructuring (layered sources, Observation framework, provider registry); no behavior change
+
+TokenMon v1.9.0 2026-10-22
+ - new:Claude Code spend, Overview day history and a tabbed Settings window
+
+TokenMon v1.8.2 2026-10-10
+ - change:usage alerts are off by default
+
+TokenMon v1.8.1 2026-10-10
+ - new:usage alerts for every provider
+ - new:OpenCode Go and Zen rate tables, with unpriced models flagged
+ - fix:refresh errors are shown over existing data for Claude, ChatGPT, OpenRouter and OpenCode
+ - fix:cancelled Grok and OpenCode console requests are treated as cancellation, not errors
+
+TokenMon v1.8.0 2026-10-10
+ - new:browse prior weeks on every daily budget chart
+ - new:an update-available row in the menu-bar panel, and release downloads are verified before they are swapped in
+ - new:all provider secrets live in one Keychain item, migrated from files with verification
+ - new:HTTP 429 is reported as rate-limited and honors Retry-After
+ - new:Grok shows fixed category rows
+ - new:non-relocatable pkg release with a dSYM zip and build numbers
+ - change:polling sleeps full intervals, parks loops that are not needed and backs off on failure
+ - change:menu bar and panels update only for what they render
+ - fix:sessions and history survive transient rejections; bot challenges are treated as transient
+ - fix:stale cookie jars and the old URL cache are deleted at launch
+ - fix:CSV export quotes carriage returns and guards leading tab or CR cells
+ - fix:Grok threshold alerts re-arm for each billing period
+ - fix:token counts roll to the next unit and follow time-zone changes
+ - fix:Claude reads its weekly pool from limits when seven_day is null
+ - fix:OpenRouter resolves endpoints under /api/v1 and skips management-only calls
+ - fix:OpenCode shows model names with brand casing and the local estimate when the console session expires
+ - fix:Cursor shows the Total, Auto and API pools under their own labels
+
+TokenMon v1.7.2 2026-09-28
+ - fix:the menu bar opens the dropdown of the provider you clicked
+
+TokenMon v1.7.1 2026-09-25
+ - change:Cursor and OpenCode stats are simpler and share one metric style
+
+TokenMon v1.7.0 2026-09-25
+ - new:OpenRouter per-model tracking with OpenRouter-sourced rates
+ - change:the menu now holds a single cog
+
+TokenMon v1.6.5 2026-09-24
+ - change:panel typography is unified and unused chrome removed
+
+TokenMon v1.6.4 2026-09-24
+ - new:whole-day budget pacing and a quiet launch
+ - fix:ChatGPT keeps its session cookie instead of destroying it on a network blip
+
+TokenMon v1.6.3 2026-09-23
+ - new:in-app updates and pool-aligned budget bars
+ - new:clicking a provider's bar in the menu bar opens its dropdown
+ - change:the popover became a borderless panel with no arrow
+ - fix:daily budget paces against elapsed days and credits only completed days
+ - fix:OpenCode binds the console session, reads Go usage from the console API and spreads the daily budget when the local database has no rows
+ - fix:Cursor rescales daily deltas that exceed the live pool percent
+ - fix:the status item no longer animates its width
+ - fix:Grok errors carry no response body, and hosts are matched strictly
+ - fix:CSV export is protected against formula injection
+ - fix:a malformed response stays transient instead of signing you out
+
+TokenMon v1.6.0 2026-09-14
+ - new:guided, one-tap provider sign-in
+
+TokenMon v1.5.1 2026-09-14
+ - new:each provider labels its usage pool and shows the headline percentage in a pill
+ - fix:history stays dirty when a SwiftData save fails, so it is retried
+ - fix:provider parsers are hardened against malformed input
+ - fix:account-scoped activity is cleared on sign-out
+ - fix:"make run" no longer hits LaunchServices error -600
+
+TokenMon v1.4.2 2026-08-27
+ - new:Grokbot provider tracks the weekly Bot allowance
+ - new:reorder providers across the tabs, Overview and the menu bar
+ - fix:provider sign-in no longer hangs and keeps the browser User-Agent; popups have a Back button
+ - fix:the menu bar graph never blanks and keeps its bars visible at zero usage
+
+TokenMon v1.3.2 2026-08-25
+ - new:OpenRouter provider with credit-based budget tracking
+ - new:Claude and ChatGPT providers, provider visibility settings and an equal-width switcher
+ - new:per-provider Overview cards with their own sign-in and sign-out buttons
+ - new:selected-provider menu bar label with per-provider accent colors (off by default)
+ - new:banked daily budget headroom shown from the live used percentage
+ - change:buttons are consolidated into Settings, with providers and menu bar first
+ - fix:usage periods are never invented; every window is anchored to the provider's resets
+ - fix:Claude daily bars follow the weekly window and the 5-hour window; Cursor daily bars scale to the usage quota percent
+ - fix:the weekly chart includes reset-day usage before the reset instant
+
+TokenMon v1.1.0 2026-08-20
+ - new:app version is shown in the Overview header
+ - new:panel card containers, provider logos and daily ordering in stats
+
+TokenMon v1.0.0 2026-08-20
+ - new:first release of TokenMon, a macOS menu bar app that tracks usage across AI providers (SuperGrok, OpenCode, Cursor) with an Overview, per-provider panels, daily budget bars and the TokenMon mascot icon
+ - new:open source under the MIT License
+ - change:the project grew from GrokUsage, then Grok Monitor and Model Monitor, into TokenMon; the repository is token_monitor
