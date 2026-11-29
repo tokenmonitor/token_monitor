@@ -83,6 +83,15 @@ struct Ui {
     cards: RefCell<Vec<OverviewCardVm>>,
     last_status_key: RefCell<String>,
     focus_lost_at: Cell<Option<Instant>>,
+    /// Where the status item was when the panel opened. The panel stays under
+    /// this spot until it closes: the item's live frame moves while its image
+    /// is replaced, which would drag the open panel with it.
+    open_anchor: Cell<Option<crate::placement::AppKitRect>>,
+    /// Left edge and top edge (AppKit) the open panel is pinned to; `None`
+    /// while it is hidden.
+    pinned: Rc<Cell<Option<(f64, f64)>>>,
+    /// The native resize observer that keeps the top edge pinned is installed.
+    pin_installed: Cell<bool>,
     /// The panel has been key since it was last shown (winit reports a
     /// spurious `Focused(false)` while the window opens).
     was_focused: Cell<bool>,
@@ -249,6 +258,9 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
         cards: RefCell::new(Vec::new()),
         last_status_key: RefCell::new(String::new()),
         focus_lost_at: Cell::new(None),
+        open_anchor: Cell::new(None),
+        pinned: Rc::new(Cell::new(None)),
+        pin_installed: Cell::new(false),
         was_focused: Cell::new(false),
         settings_vm,
         settings_window: RefCell::new(None),
@@ -801,6 +813,8 @@ impl Ui {
         if self.is_panel_visible() {
             tracing::info!("panel hidden");
         }
+        self.open_anchor.set(None);
+        self.pinned.set(None);
         if let Some(p) = self.panel.borrow().as_ref().filter(|p| p.is_visible()) {
             p.hide();
         }
@@ -812,6 +826,9 @@ impl Ui {
     }
 
     fn render(&self, reveal: bool) {
+        if reveal {
+            self.open_anchor.set(None);
+        }
         let provider = self.state.borrow().selected;
         let view = {
             let state = self.state.borrow();
@@ -865,9 +882,16 @@ impl Ui {
     }
 
     fn place(&self, window: &PanelWindow) {
-        let status = self.status.borrow();
-        let Some(anchor) = status.as_ref().and_then(|s| s.anchor(self.mtm)) else {
-            return;
+        let anchor = match self.open_anchor.get() {
+            Some(anchor) if window.is_visible() => anchor,
+            _ => {
+                let status = self.status.borrow();
+                let Some(live) = status.as_ref().and_then(|s| s.anchor(self.mtm)) else {
+                    return;
+                };
+                self.open_anchor.set(Some(live));
+                live
+            }
         };
         let screens = NSScreen::screens(self.mtm);
         let primary_height = screens
@@ -901,6 +925,10 @@ impl Ui {
         // Size and position in one native call: resizing alone keeps the
         // bottom-left corner, which would drop the top edge for a frame.
         let height = f64::from(window.logical_size().1).min(placed.max_height);
+        self.pinned.set(Some((placed.x, primary_height - placed.y)));
+        if !self.pin_installed.get() && window.pin_top_on_resize(Rc::clone(&self.pinned)) {
+            self.pin_installed.set(true);
+        }
         if !window.set_frame_top_left(placed.x, primary_height - placed.y, panel_width, height) {
             window.window().set_position(slint::LogicalPosition::new(
                 placed.x as f32,
