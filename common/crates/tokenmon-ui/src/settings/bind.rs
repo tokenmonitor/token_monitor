@@ -5,7 +5,7 @@
 use std::rc::Rc;
 use std::sync::Arc;
 
-use slint::{Color, ComponentHandle, ModelRc, SharedString, VecModel};
+use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 
 use super::model::ExportFormat;
 use super::screen::{
@@ -35,13 +35,10 @@ fn toggle_rows(rows: &[ToggleRow]) -> ModelRc<ToggleRowData> {
             label: r.label.as_str().into(),
             on: r.on,
             enabled: r.enabled,
+            logo: r.logo.as_str().into(),
         })
         .collect();
     ModelRc::new(VecModel::from(v))
-}
-
-fn color(rgb: u32) -> Color {
-    Color::from_rgb_u8((rgb >> 16) as u8, (rgb >> 8) as u8, rgb as u8)
 }
 
 fn provider_rows(rows: &[ProviderRow]) -> ModelRc<ProviderRowData> {
@@ -50,17 +47,10 @@ fn provider_rows(rows: &[ProviderRow]) -> ModelRc<ProviderRowData> {
         .map(|r| ProviderRowData {
             id: r.id.as_str().into(),
             name: r.name.as_str().into(),
-            initial: r
-                .name
-                .chars()
-                .next()
-                .map(|c| c.to_uppercase().to_string())
-                .unwrap_or_default()
-                .into(),
+            logo: r.logo.as_str().into(),
             enabled: r.enabled,
             toggle_enabled: r.toggle_enabled,
             position: r.position,
-            accent: color(r.accent_rgb),
         })
         .collect();
     ModelRc::new(VecModel::from(v))
@@ -72,17 +62,10 @@ fn account_rows(rows: &[AccountRow]) -> ModelRc<AccountRowData> {
         .map(|r| AccountRowData {
             id: r.id.as_str().into(),
             name: r.name.as_str().into(),
-            initial: r
-                .name
-                .chars()
-                .next()
-                .map(|c| c.to_uppercase().to_string())
-                .unwrap_or_default()
-                .into(),
+            logo: r.logo.as_str().into(),
             subtitle: r.subtitle.as_str().into(),
             signed_in: r.signed_in,
             error: r.error.as_str().into(),
-            accent: color(r.accent_rgb),
         })
         .collect();
     ModelRc::new(VecModel::from(v))
