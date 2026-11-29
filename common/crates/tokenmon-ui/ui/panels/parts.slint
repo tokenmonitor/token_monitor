@@ -217,7 +217,7 @@ export component ModelsCard inherits PanelCard {
         if index < root.data.rows.length - 1: Rectangle {
             y: row-body.preferred-height + 8px;
             height: 1px;
-            background: Theme.primary.with-alpha(0.05);
+            background: Theme.primary.transparentize(0.95);
         }
         // Hover tint behind the row (Swift: primary at 6%, 6px outset).
         Rectangle {
@@ -225,7 +225,7 @@ export component ModelsCard inherits PanelCard {
             width: parent.width + 12px;
             height: row-body.preferred-height;
             border-radius: 6px;
-            background: Theme.primary.with-alpha(touch.has-hover && row.hover.title != "" ? 0.06 : 0);
+            background: Theme.primary.transparentize(touch.has-hover && row.hover.title != "" ? 0.94 : 1);
         }
         // The hit area reaches into the gaps (half the 8px spacing each way)
         // so the label does not drop between two rows.
@@ -262,7 +262,7 @@ export component ModelsCard inherits PanelCard {
                 border-radius: 14px;
                 background: #ffffff;
                 border-width: 1px;
-                border-color: Theme.primary.with-alpha(0.08);
+                border-color: Theme.primary.transparentize(0.92);
                 Image {
                     x: 4px;
                     y: 4px;
