@@ -72,7 +72,7 @@ fn breakdown(card: Option<&BreakdownCardVm>) -> ui::BreakdownData {
         return ui::BreakdownData {
             present: false,
             segments: model(Vec::new()),
-            chips: model(Vec::new()),
+            rows: model(Vec::new()),
             chips_height: 0.0,
         };
     };
@@ -88,20 +88,30 @@ fn breakdown(card: Option<&BreakdownCardVm>) -> ui::BreakdownData {
                 })
                 .collect(),
         ),
-        chips: model(
-            card.chips
-                .iter()
-                .map(|c| ui::BreakdownChipData {
-                    name: text(&c.name),
-                    value: text(&c.value_text),
-                    color: color(c.color),
-                    x: c.x as f32,
-                    y: c.y as f32,
-                })
-                .collect(),
-        ),
+        rows: chip_rows(card),
         chips_height: card.chips_height as f32,
     }
+}
+
+/// The legend chips grouped by the row they were placed on.
+fn chip_rows(card: &BreakdownCardVm) -> ModelRc<ui::BreakdownRowData> {
+    model(
+        (0..card.rows)
+            .map(|row| ui::BreakdownRowData {
+                chips: model(
+                    card.chips
+                        .iter()
+                        .filter(|c| c.row == row)
+                        .map(|c| ui::BreakdownChipData {
+                            name: text(&c.name),
+                            value: text(&c.value_text),
+                            color: color(c.color),
+                        })
+                        .collect(),
+                ),
+            })
+            .collect(),
+    )
 }
 
 fn metrics(g: &MetricGridVm) -> ModelRc<ui::MetricItem> {
