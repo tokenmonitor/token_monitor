@@ -32,6 +32,10 @@ pub struct AppKitStatus {
     pub rep: Retained<NSBitmapImageRep>,
 }
 
+/// Opacity of the menu bar's label colour (`NSColor.labelColor`), which the
+/// Swift renderer draws the text, marks and the Overview bar with.
+const LABEL_ALPHA: f64 = 0.85;
+
 fn color(chrome_rgb: [u8; 3], alpha: f64) -> Retained<NSColor> {
     NSColor::colorWithSRGBRed_green_blue_alpha(
         f64::from(chrome_rgb[0]) / 255.0,
@@ -88,7 +92,7 @@ pub fn render(
         // SAFETY: a constant provided by AppKit.
         unsafe { NSFontWeightMedium },
     );
-    let ink_color = color(ink, 1.0);
+    let ink_color = color(ink, LABEL_ALPHA);
     let attrs = attributes(&font, &ink_color);
     // SAFETY: `attrs` holds a font and a color, the attributes sizing reads.
     let measure = |text: &str| unsafe { NSString::from_str(text).sizeWithAttributes(Some(&attrs)) };
@@ -139,6 +143,11 @@ pub fn render(
             ),
             segment.used,
             accent_rgb,
+            if segment.provider == tokenmon_core::ProviderId::Overview {
+                LABEL_ALPHA
+            } else {
+                1.0
+            },
             ink,
         );
     }
@@ -147,14 +156,20 @@ pub fn render(
     Some(AppKitStatus { image, rep })
 }
 
-fn draw_bar(bar: objc2_foundation::NSRect, used: Option<f64>, accent: [u8; 3], ink: [u8; 3]) {
+fn draw_bar(
+    bar: objc2_foundation::NSRect,
+    used: Option<f64>,
+    accent: [u8; 3],
+    fill_alpha: f64,
+    ink: [u8; 3],
+) {
     let radius = bar.size.height / 2.0;
     let track = NSBezierPath::bezierPathWithRoundedRect_xRadius_yRadius(bar, radius, radius);
     color(ink, f64::from(TRACK_ALPHA)).setFill();
     track.fill();
     NSGraphicsContext::saveGraphicsState_class();
     track.addClip();
-    color(accent, 1.0).setFill();
+    color(accent, fill_alpha).setFill();
     let fill = rect(
         bar.origin.x,
         bar.origin.y,
