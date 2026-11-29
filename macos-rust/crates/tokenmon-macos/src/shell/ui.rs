@@ -517,6 +517,7 @@ impl Ui {
             Some(w) => w,
             None => match create_settings_window(Arc::clone(&self.settings_vm)) {
                 Ok(w) => {
+                    crate::panel_style::apply_settings(&w);
                     *self.settings_window.borrow_mut() = Some(Rc::clone(&w));
                     w
                 }
