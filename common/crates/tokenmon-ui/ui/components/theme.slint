@@ -15,10 +15,13 @@ export global Theme {
     out property <color> secondary: dark ? rgba(255, 255, 255, 0.55) : rgba(0, 0, 0, 0.50);
     out property <color> tertiary: dark ? rgba(255, 255, 255, 0.25) : rgba(0, 0, 0, 0.26);
 
-    // Surfaces.
-    out property <color> window-background: dark ? #323232 : #ececec;
+    // Surfaces. A host overrides the dark window and separator colours to
+    // match its platform's system colours.
+    in property <color> window-background-dark: #323232;
+    in property <color> separator-dark: rgba(255, 255, 255, 0.10);
+    out property <color> window-background: dark ? window-background-dark : #ececec;
     out property <color> control-background: dark ? #1e1e1e : #ffffff;
-    out property <color> separator: dark ? rgba(255, 255, 255, 0.10) : rgba(0, 0, 0, 0.10);
+    out property <color> separator: dark ? separator-dark : rgba(0, 0, 0, 0.10);
 
     /// Empty portion of usage tracks and bar stems (`primary` at 12%).
     out property <color> usage-remaining-track: dark ? rgba(255, 255, 255, 0.12) : rgba(0, 0, 0, 0.12);

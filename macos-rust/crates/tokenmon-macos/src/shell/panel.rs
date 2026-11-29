@@ -9,6 +9,7 @@
 
 use std::rc::Rc;
 
+use crate::panel_style;
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSApplication, NSView, NSWindow, NSWindowCollectionBehavior};
@@ -38,6 +39,7 @@ impl PanelWindow {
     /// Creates the window and routes its actions to `handler`.
     pub fn create(handler: &events::PanelHandler) -> Result<Self, slint::PlatformError> {
         let window = ui::PanelWindow::new()?;
+        panel_style::apply(&window);
         events::connect_all(&window, handler);
         Ok(Self {
             window,
@@ -174,7 +176,12 @@ fn round_corners(window: &NSWindow, radius: f64, dark: bool) {
         view.setWantsLayer(true);
         if let Some(layer) = view.layer() {
             let ink = if dark { 1.0 } else { 0.0 };
-            let border = NSColor::colorWithSRGBRed_green_blue_alpha(ink, ink, ink, 0.14);
+            let border = NSColor::colorWithSRGBRed_green_blue_alpha(
+                ink,
+                ink,
+                ink,
+                panel_style::window_border_alpha(dark),
+            );
             layer.setCornerRadius(radius);
             layer.setMasksToBounds(true);
             layer.setBorderWidth(1.0);
