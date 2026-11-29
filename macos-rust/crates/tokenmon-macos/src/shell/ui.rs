@@ -82,6 +82,8 @@ struct Ui {
     rows: RefCell<Vec<RowVm>>,
     cards: RefCell<Vec<OverviewCardVm>>,
     last_status_key: RefCell<String>,
+    /// Each provider's clickable span in the current status image.
+    status_regions: RefCell<Vec<crate::status_layout::Region>>,
     focus_lost_at: Cell<Option<Instant>>,
     /// Where the status item was when the panel opened. The panel stays under
     /// this spot until it closes: the item's live frame moves while its image
@@ -257,6 +259,7 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
         rows: RefCell::new(Vec::new()),
         cards: RefCell::new(Vec::new()),
         last_status_key: RefCell::new(String::new()),
+        status_regions: RefCell::new(Vec::new()),
         focus_lost_at: Cell::new(None),
         open_anchor: Cell::new(None),
         pinned: Rc::new(Cell::new(None)),
@@ -464,12 +467,12 @@ impl Ui {
         let weak = self.weak();
         let item = StatusItem::new(
             self.mtm,
-            Rc::new(move |right| {
+            Rc::new(move |right, x| {
                 if let Some(ui) = weak.upgrade() {
                     if right {
                         ui.show_context_menu();
                     } else {
-                        ui.toggle();
+                        ui.on_status_click(x);
                     }
                 }
             }),
@@ -668,11 +671,13 @@ impl Ui {
         }
         let image = match self.options.renderer {
             StatusRenderer::Skia => {
+                self.status_regions.borrow_mut().clear();
                 bitmap::status_image(&skia_status::render(&segments, mode, chrome, 2))
             }
-            StatusRenderer::AppKit => {
-                appkit_status::render(&segments, mode, chrome, 2).map(|r| r.image)
-            }
+            StatusRenderer::AppKit => appkit_status::render(&segments, mode, chrome, 2).map(|r| {
+                *self.status_regions.borrow_mut() = r.regions;
+                r.image
+            }),
         };
         if let (Some(image), Some(item)) = (image, self.status.borrow().as_ref()) {
             item.set_image(self.mtm, &image);
@@ -797,16 +802,47 @@ impl Ui {
         self.panel.borrow().as_ref().is_some_and(|p| p.is_visible())
     }
 
-    fn toggle(&self) {
+    /// A left click on the status item at `x` (image points), as in the
+    /// Swift app: with the panel open, another provider's bar switches tabs
+    /// in place and the active one (or a gap) closes it; with it closed, the
+    /// click opens it on the clicked provider.
+    fn on_status_click(&self, x: Option<f64>) {
+        use crate::status_layout::{
+            CLICK_TOLERANCE, ClickResponse, click_response, provider_snapped,
+        };
+        let clicked = x.and_then(|x| {
+            provider_snapped(&self.status_regions.borrow(), x as f32, CLICK_TOLERANCE)
+        });
+        // The click on the menu bar takes focus from the panel, which hides
+        // it just before this runs; that still counts as an open panel.
         let just_lost = self
             .focus_lost_at
             .get()
             .is_some_and(|t| t.elapsed() < REOPEN_GUARD);
-        if self.is_panel_visible() || just_lost {
-            self.hide_panel();
-        } else {
-            self.show_panel();
+        let open = self.is_panel_visible() || just_lost;
+        let selected = self.state.borrow().selected;
+        match click_response(clicked, selected, open) {
+            ClickResponse::SwitchTab(p) => {
+                self.select(p);
+                if self.is_panel_visible() {
+                    self.render(false);
+                } else {
+                    self.show_panel();
+                }
+            }
+            ClickResponse::Close => self.hide_panel(),
+            ClickResponse::Open(p) => {
+                if let Some(p) = p {
+                    self.select(p);
+                }
+                self.show_panel();
+            }
         }
+    }
+
+    fn select(&self, provider: ProviderId) {
+        self.state.borrow_mut().selected = provider;
+        self.app.settings.set_selected_provider(provider);
     }
 
     fn hide_panel(&self) {

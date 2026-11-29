@@ -209,6 +209,84 @@ pub fn hit_regions(
     }
 }
 
+/// How far outside every region a click may land and still pick the nearest
+/// provider, in points (Swift `providerSnapped` tolerance).
+pub const CLICK_TOLERANCE: f32 = 8.0;
+
+/// The provider under a click at `x`, tolerating the gaps between segments
+/// and the button's padding (Swift `providerSnapped`): an exact hit wins,
+/// otherwise the nearest region within `tolerance`, otherwise `None`.
+///
+/// ```
+/// use tokenmon_core::ProviderId;
+/// use tokenmon_macos::status_layout::{provider_snapped, Region};
+/// let r = [
+///     Region { provider: ProviderId::Grok, min_x: 0.0, max_x: 50.0 },
+///     Region { provider: ProviderId::Claude, min_x: 60.0, max_x: 110.0 },
+/// ];
+/// assert_eq!(provider_snapped(&r, 56.0, 8.0), Some(ProviderId::Claude));
+/// assert_eq!(provider_snapped(&r, 130.0, 8.0), None);
+/// ```
+pub fn provider_snapped(
+    regions: &[Region],
+    x: f32,
+    tolerance: f32,
+) -> Option<tokenmon_core::ProviderId> {
+    if let Some(exact) = provider_at(regions, x) {
+        return Some(exact);
+    }
+    regions
+        .iter()
+        .map(|r| {
+            let distance = if x < r.min_x {
+                r.min_x - x
+            } else {
+                x - r.max_x
+            };
+            (distance, r.provider)
+        })
+        .min_by(|a, b| a.0.total_cmp(&b.0))
+        .filter(|(distance, _)| *distance <= tolerance)
+        .map(|(_, provider)| provider)
+}
+
+/// What a left click on the status item does (Swift `ClickResponse`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ClickResponse {
+    /// Show this provider's tab in the open panel.
+    SwitchTab(tokenmon_core::ProviderId),
+    /// Close the open panel.
+    Close,
+    /// Open the panel, on this provider's tab when a bar was clicked.
+    Open(Option<tokenmon_core::ProviderId>),
+}
+
+/// The response to a click on `clicked`'s bar (`None` for a miss). With the
+/// panel open, another provider's bar switches tabs in place and the active
+/// provider (or a miss) closes it; with it closed, the click opens it on the
+/// clicked provider, and a miss keeps the selection.
+///
+/// ```
+/// use tokenmon_core::ProviderId::{Claude, Grok};
+/// use tokenmon_macos::status_layout::{click_response, ClickResponse};
+/// assert_eq!(click_response(Some(Claude), Grok, true), ClickResponse::SwitchTab(Claude));
+/// assert_eq!(click_response(Some(Grok), Grok, true), ClickResponse::Close);
+/// assert_eq!(click_response(Some(Claude), Grok, false), ClickResponse::Open(Some(Claude)));
+/// ```
+pub fn click_response(
+    clicked: Option<tokenmon_core::ProviderId>,
+    selected: tokenmon_core::ProviderId,
+    panel_visible: bool,
+) -> ClickResponse {
+    if !panel_visible {
+        return ClickResponse::Open(clicked);
+    }
+    match clicked {
+        Some(p) if p != selected => ClickResponse::SwitchTab(p),
+        _ => ClickResponse::Close,
+    }
+}
+
 /// The provider whose region contains `x`, if any.
 pub fn provider_at(regions: &[Region], x: f32) -> Option<tokenmon_core::ProviderId> {
     regions

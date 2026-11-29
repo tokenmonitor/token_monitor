@@ -9,12 +9,18 @@ use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, NSObject};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
 use objc2_app_kit::{
-    NSApplication, NSEventMask, NSEventModifierFlags, NSEventType, NSImage, NSImageScaling, NSMenu,
-    NSMenuItem, NSStatusBar, NSStatusItem, NSVariableStatusItemLength,
+    NSApplication, NSButton, NSButtonCell, NSEvent, NSEventMask, NSEventModifierFlags, NSEventType,
+    NSImage, NSImageScaling, NSMenu, NSMenuItem, NSStatusBar, NSStatusItem,
+    NSVariableStatusItemLength,
 };
 use objc2_foundation::{NSObjectProtocol, NSPoint, NSString};
 
 use crate::placement::AppKitRect;
+
+/// Called on a status item click: `true` for a right or control click, and
+/// the pointer's x in the button image's points (`None` when it cannot be
+/// read).
+pub type ClickFn = Rc<dyn Fn(bool, Option<f64>)>;
 
 /// Called with the index of the chosen menu item.
 pub type PickFn = Rc<dyn Fn(usize)>;
@@ -30,7 +36,7 @@ pub enum MenuRow {
 
 /// What the targets call.
 pub struct TargetIvars {
-    on_click: Rc<dyn Fn(bool)>,
+    on_click: ClickFn,
     on_pick: RefCell<Option<PickFn>>,
 }
 
@@ -44,13 +50,16 @@ define_class!(
 
     impl StatusTarget {
         #[unsafe(method(statusClicked:))]
-        fn status_clicked(&self, _sender: Option<&AnyObject>) {
+        fn status_clicked(&self, sender: Option<&AnyObject>) {
             let app = NSApplication::sharedApplication(self.mtm());
             let right = app.currentEvent().is_some_and(|e| {
                 e.r#type() == NSEventType::RightMouseUp
                     || e.modifierFlags().contains(NSEventModifierFlags::Control)
             });
-            (self.ivars().on_click)(right);
+            let x = sender
+                .and_then(|s| s.downcast_ref::<NSButton>())
+                .and_then(pointer_x_in_image);
+            (self.ivars().on_click)(right, x);
         }
 
         #[unsafe(method(menuPicked:))]
@@ -66,8 +75,30 @@ define_class!(
     unsafe impl NSObjectProtocol for StatusTarget {}
 );
 
+/// The live pointer's x inside the button's image, in points. The current
+/// event's location is the button centre for status items, so the pointer is
+/// read from `NSEvent.mouseLocation` and mapped through the window, then
+/// offset by where the cell draws the image (the button pads it).
+fn pointer_x_in_image(button: &NSButton) -> Option<f64> {
+    let window = button.window()?;
+    let in_window = window.convertPointFromScreen(NSEvent::mouseLocation());
+    let in_button = button.convertPoint_fromView(in_window, None);
+    let bounds = button.bounds();
+    let image_left = button
+        .cell()
+        .and_then(|c| c.downcast::<NSButtonCell>().ok())
+        .map(|c| c.imageRectForBounds(bounds).origin.x)
+        .or_else(|| {
+            button
+                .image()
+                .map(|i| (bounds.size.width - i.size().width) / 2.0)
+        })
+        .unwrap_or(0.0);
+    Some(in_button.x - image_left)
+}
+
 impl StatusTarget {
-    fn new(mtm: MainThreadMarker, on_click: Rc<dyn Fn(bool)>) -> Retained<Self> {
+    fn new(mtm: MainThreadMarker, on_click: ClickFn) -> Retained<Self> {
         let this = Self::alloc(mtm).set_ivars(TargetIvars {
             on_click,
             on_pick: RefCell::new(None),
@@ -86,7 +117,7 @@ pub struct StatusItem {
 impl StatusItem {
     /// Creates the item (variable length). `on_click(true)` is a right or
     /// control click.
-    pub fn new(mtm: MainThreadMarker, on_click: Rc<dyn Fn(bool)>) -> Option<Self> {
+    pub fn new(mtm: MainThreadMarker, on_click: ClickFn) -> Option<Self> {
         let bar = NSStatusBar::systemStatusBar();
         let item = bar.statusItemWithLength(NSVariableStatusItemLength);
         let button = item.button(mtm)?;
