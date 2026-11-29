@@ -1,0 +1,89 @@
+name: Build all installers
+
+# One button for every installer TokenMon ships. Run it from the Actions tab
+# (or `gh workflow run build-installers.yml --ref master`) to build, without
+# publishing anything:
+#
+#   swift    TokenMon-<v>.pkg                          macos-installers.yml
+#   rust     TokenMon-RustBeta-<v>.pkg                 macos-rust-installer.yml
+#   windows  tokenmon-windows-<v>-x64.msi              windows-release.yml (dry run)
+#
+# The three build in parallel as reusable workflows; the last job fails if any
+# of them did and prints one summary. Files are kept as workflow artifacts for
+# 14 days (tokenmon-macos, tokenmon-macos-rust, tokenmon-windows-<v>). The
+# reusable workflows also produce the update zips and symbols they always did
+# (the Swift in-app updater reads TokenMon-<v>.zip); the installers are the
+# .pkg and .msi files above.
+#
+# Releasing is still tag-driven and unchanged: push v<version> (Swift and Rust
+# files, release.yml) and windows-v<version> (MSI, draft release,
+# windows-release.yml).
+
+on:
+  workflow_dispatch:
+    inputs:
+      gates:
+        description: Also run the Windows CI gates before the Windows build
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-installers-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  swift:
+    name: macOS Swift installer
+    permissions:
+      contents: read
+    uses: ./.github/workflows/macos-installers.yml
+    secrets: inherit
+
+  rust:
+    name: macOS Rust installer
+    permissions:
+      contents: read
+    uses: ./.github/workflows/macos-rust-installer.yml
+    secrets: inherit
+
+  windows:
+    name: Windows installer
+    permissions:
+      contents: read
+      actions: read # the gates' coverage baseline
+    uses: ./.github/workflows/windows-release.yml
+    with:
+      gates: ${{ inputs.gates }}
+    secrets: inherit
+
+  all:
+    name: All installers built
+    needs: [swift, rust, windows]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Summarize and fail if any installer failed
+        env:
+          SWIFT: ${{ needs.swift.result }}
+          RUST: ${{ needs.rust.result }}
+          WINDOWS: ${{ needs.windows.result }}
+          SWIFT_V: ${{ needs.swift.outputs.version }}
+          RUST_V: ${{ needs.rust.outputs.version }}
+          WINDOWS_V: ${{ needs.windows.outputs.version }}
+        run: |
+          {
+            echo "### Installers"
+            echo
+            echo "| Installer | Version | Result |"
+            echo "| --- | --- | --- |"
+            echo "| macOS Swift | ${SWIFT_V:--} | $SWIFT |"
+            echo "| macOS Rust | ${RUST_V:--} | $RUST |"
+            echo "| Windows | ${WINDOWS_V:--} | $WINDOWS |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for r in "$SWIFT" "$RUST" "$WINDOWS"; do
+            [ "$r" = success ] || { echo "An installer build did not succeed."; exit 1; }
+          done

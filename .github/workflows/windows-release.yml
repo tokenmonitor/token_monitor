@@ -48,6 +48,18 @@ on:
         description: Run the Windows CI gates (windows-ci.yml) first
         type: boolean
         default: true
+  # Called by build-installers.yml: always a dry run (no tag, no release), the
+  # files stay in the tokenmon-windows-<version> artifact.
+  workflow_call:
+    inputs:
+      gates:
+        description: Run the Windows CI gates (windows-ci.yml) first
+        type: boolean
+        default: false
+    outputs:
+      version:
+        description: Workspace version of the build
+        value: ${{ jobs.version.outputs.version }}
 
 permissions:
   contents: read
