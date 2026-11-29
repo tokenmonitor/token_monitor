@@ -20,8 +20,8 @@ use tokenmon_ui::tray_icon::BarSegment;
 use super::bitmap::{blank_rep, image_from_rep, rect};
 use crate::skia_status::Chrome;
 use crate::status_layout::{
-    BAR_HEIGHT, BAR_WIDTH, FONT_SIZE, HEIGHT, ICON, SLOT_SAMPLE, StatusMode, TRACK_ALPHA, bar_rgb,
-    fill_width, percent_text, segment_layouts, text_left,
+    BAR_HEIGHT, BAR_WIDTH, FONT_SIZE, HEIGHT, ICON, Region, SLOT_SAMPLE, StatusMode, TRACK_ALPHA,
+    bar_rgb, fill_width, hit_regions, percent_text, segment_layouts, text_left,
 };
 
 /// A rendered AppKit status image and its backing rep (for PNG export).
@@ -30,6 +30,8 @@ pub struct AppKitStatus {
     pub image: Retained<NSImage>,
     /// The bitmap it was drawn into.
     pub rep: Retained<NSBitmapImageRep>,
+    /// Each provider's clickable span, in points from the image's left edge.
+    pub regions: Vec<Region>,
 }
 
 /// Opacity of the menu bar's label colour (`NSColor.labelColor`), which the
@@ -153,7 +155,12 @@ pub fn render(
     }
     NSGraphicsContext::restoreGraphicsState_class();
     let image = image_from_rep(&rep, size);
-    Some(AppKitStatus { image, rep })
+    let regions = hit_regions(mode, segments, &layouts, width_pt);
+    Some(AppKitStatus {
+        image,
+        rep,
+        regions,
+    })
 }
 
 fn draw_bar(
