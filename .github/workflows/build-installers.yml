@@ -51,8 +51,11 @@ jobs:
 
   windows:
     name: Windows installer
+    # contents: write is only here because windows-release.yml declares it for
+    # its publish job; GitHub rejects a call that grants less. In this dry run
+    # that job is skipped (no tag), so nothing is ever published.
     permissions:
-      contents: read
+      contents: write
       actions: read # the gates' coverage baseline
     uses: ./.github/workflows/windows-release.yml
     with:
