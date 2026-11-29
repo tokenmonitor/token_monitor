@@ -10,7 +10,8 @@ use tokenmon_macos::services::{BetaDesktopVerb, BetaLoginItem, HttpsOpener};
 use tokenmon_platform::shell::{LoginItemService, LoginItemStatus, ShellVerbService};
 
 const EXPORT: &str = r#"{"enabledProviderIDs":["chatgpt","claude","grok","bogus"],
-  "menuBarGraphProviders":["grok"],"selectedProvider":"claude",
+  "menuBarGraphProviders":["grok"],"providerOrder":["grok","grokbot","claude","bogus"],
+  "selectedProvider":"claude",
   "showSelectedProviderInMenuBar":true,"showCategoriesInMenuBar":false,"other":1}"#;
 
 /// The JSON export is parsed; unknown providers are skipped.
@@ -23,6 +24,10 @@ fn test_prefs_parse_known_keys_and_skip_unknown_providers() {
         want(&[ProviderId::ChatGpt, ProviderId::Claude, ProviderId::Grok])
     );
     assert_eq!(p.menu_bar_graphs, want(&[ProviderId::Grok]));
+    assert_eq!(
+        p.order,
+        [ProviderId::Grok, ProviderId::Grokbot, ProviderId::Claude]
+    );
     assert_eq!(p.selected, Some(ProviderId::Claude));
     assert_eq!(p.show_selected_in_menu_bar, Some(true));
     assert_eq!(p.show_categories_in_menu_bar, Some(false));
@@ -54,6 +59,11 @@ fn test_prefs_apply_to_the_betas_own_settings_file() {
     assert!(!s.is_provider_enabled(ProviderId::Cursor));
     assert!(s.show_selected_provider_in_menu_bar);
     assert!(s.menu_bar_graph_providers.contains(&ProviderId::Grok));
+    let tabs: Vec<ProviderId> = s.provider_order.iter().copied().take(3).collect();
+    assert_eq!(
+        tabs,
+        [ProviderId::Grok, ProviderId::Grokbot, ProviderId::Claude]
+    );
 }
 
 /// Preferences with no enabled providers leave the defaults alone.
