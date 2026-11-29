@@ -33,6 +33,10 @@ pub const PANEL_CORNER_RADIUS: f64 = 12.0;
 pub struct PanelWindow {
     window: ui::PanelWindow,
     dark: std::cell::Cell<bool>,
+    /// The resize observer installed by [`Self::pin_top_on_resize`].
+    resize_observer: std::cell::RefCell<
+        Option<Retained<objc2::runtime::ProtocolObject<dyn objc2_foundation::NSObjectProtocol>>>,
+    >,
 }
 
 impl PanelWindow {
@@ -44,6 +48,7 @@ impl PanelWindow {
         Ok(Self {
             window,
             dark: std::cell::Cell::new(true),
+            resize_observer: std::cell::RefCell::new(None),
         })
     }
 
@@ -156,6 +161,47 @@ impl PanelWindow {
         };
         let frame = NSRect::new(NSPoint::new(x, top - height), NSSize::new(width, height));
         ns_window.setFrame_display(frame, true);
+        true
+    }
+
+    /// Keeps the window's top edge at the pinned spot whenever AppKit resizes
+    /// it. Slint's constraint updates make winit resize the native window,
+    /// sometimes through a taller intermediate size that AppKit pushes below
+    /// the menu bar; the shrink back then keeps the lower origin. Correcting
+    /// inside AppKit's own resize notification fixes the frame before it is
+    /// drawn. `false` before the native window exists.
+    pub fn pin_top_on_resize(&self, pinned: Rc<std::cell::Cell<Option<(f64, f64)>>>) -> bool {
+        use objc2_app_kit::NSWindowDidResizeNotification;
+        use objc2_foundation::{NSNotification, NSNotificationCenter, NSPoint, NSRect};
+        let Some(ns_window) = self.ns_window() else {
+            return false;
+        };
+        let weak = objc2::rc::Weak::from_retained(&ns_window);
+        let block = block2::RcBlock::new(move |_note: std::ptr::NonNull<NSNotification>| {
+            let (Some(window), Some((x, top))) = (weak.load(), pinned.get()) else {
+                return;
+            };
+            let frame = window.frame();
+            let off_top = (frame.origin.y + frame.size.height - top).abs() > 0.5;
+            if off_top || (frame.origin.x - x).abs() > 0.5 {
+                window.setFrame_display(
+                    NSRect::new(NSPoint::new(x, top - frame.size.height), frame.size),
+                    true,
+                );
+            }
+        });
+        // SAFETY: the observer runs on the posting (main) thread and only
+        // reads and sets the frame of a window it holds weakly. The token is
+        // kept for the life of the panel window.
+        let token = unsafe {
+            NSNotificationCenter::defaultCenter().addObserverForName_object_queue_usingBlock(
+                Some(NSWindowDidResizeNotification),
+                Some(&ns_window),
+                None,
+                &block,
+            )
+        };
+        *self.resize_observer.borrow_mut() = Some(token);
         true
     }
 

@@ -68,6 +68,7 @@ path = "src/main.rs"
 [target.'cfg(target_os = "macos")'.dependencies]
 objc2 = "0.6"
 security-framework = "3"
+block2 = "0.6"
 objc2-quartz-core = { version = "0.3", features = ["CALayer"] }
 objc2-app-kit = { version = "0.3", features = ["std", "NSApplication", "NSStatusBar", "NSStatusItem", "NSStatusBarButton", "NSButton", "NSControl", "NSImage", "NSImageRep", "NSBitmapImageRep", "NSView", "NSWindow", "NSResponder", "NSScreen", "NSGraphicsContext", "NSBezierPath", "NSColor", "NSFont", "NSAppearance", "NSEvent", "NSRunningApplication", "NSStringDrawing", "NSText", "NSCell", "NSMenu", "NSMenuItem", "NSPanel", "NSAccessibilityConstants", "NSGraphics", "NSImage", "NSImageRep", "objc2-core-graphics", "objc2-quartz-core"] }
 objc2-foundation = { version = "0.3", features = ["std", "NSString", "NSGeometry", "NSDictionary", "NSAttributedString", "NSThread", "NSNotification", "NSArray", "NSValue", "NSObject", "NSEnumerator", "NSData", "NSBundle"] }
