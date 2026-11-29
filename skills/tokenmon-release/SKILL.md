@@ -25,12 +25,13 @@ rights on `tokenmonitor/token_monitor_website`). Run it from the repo root with
 
 | Step | What it does |
 | --- | --- |
+| `bump --version X.Y.Z` | Edits the version in `Cargo.toml`, `macos/project.yml` and the pbxproj, refreshes both lockfiles, runs the gate (clippy, version check, parity), commits, pushes and waits for CI. |
 | `preflight` | Refuses unless: on `master`, clean, equal to `origin/master`; Cargo.toml version equals the Swift `MARKETING_VERSION` (`check_versions.py`); neither tag exists; `CI` and `Windows parity` are green on HEAD (`Windows CI` too when it ran). |
 | `tag` | Pushes `v<version>` then `windows-v<version>`. |
 | `wait` | Waits for the two tag-triggered workflows and fails on any failure: **Release** (`release.yml`: gates, Swift pkg, zip and dSYMs, Rust pkg, published to the `v` release) and **Windows release** (`windows-release.yml`: gates, MSI and portable zip, install/upgrade/uninstall test, **draft** release). |
 | `publish` | Publishes the Windows draft with `--latest=false` and marks the `v` release latest. |
 | `verify` | Checks every expected file is on its release, none is a draft, then runs the website's **Release check** workflow with the version (it runs the page's own picker against the real GitHub API and HEADs each installer URL). |
-| `all` | The five above, in order. |
+| `all [--version X.Y.Z]` | `bump` when the version is new, then the rest in order. |
 
 Files that must exist: `TokenMon-<v>.pkg`, `TokenMon-<v>.zip`,
 `TokenMon-RustBeta-<v>.pkg` on `v<v>`, and `tokenmon-windows-<v>-x64.msi` on
@@ -39,17 +40,19 @@ means changing both repos.
 
 ## Procedure
 
-1. **Bump first, if needed.** The version lives in the root `Cargo.toml`
-   (`[workspace.package]`), `macos/project.yml` (`MARKETING_VERSION`) and
-   `macos/TokenMon.xcodeproj/project.pbxproj` (two places); refresh
-   `Cargo.lock` and `common/fuzz/Cargo.lock`. Commit, run the gate (`make -C
-   common clippy`, `check_parity.py`), push to master and wait for CI.
-2. **Confirm with the user before tagging.** Tags publish the macOS release;
-   state the version, the commit SHA and that the Windows draft will be
-   published too. Do not tag on your own initiative.
-3. `python3 -I common/scripts/release/release.py preflight`, then `all`
-   (or the steps one at a time when something needs a look).
-4. Report: both release URLs, the website check result, and
+The user says **"release 1.15.0"** (or just "release" for the version already
+in the tree).
+
+1. **Confirm before tagging.** Tags publish the macOS release; state the
+   version and that the Windows draft will be published too, then wait for a
+   yes. Do not tag on your own initiative. A yes to "release 1.15.0" counts.
+2. Run `python3 -I common/scripts/release/release.py all --version 1.15.0`.
+   It bumps and pushes the version commit when 1.15.0 is new (the version
+   lives in `Cargo.toml`, `macos/project.yml` and the pbxproj, plus both
+   lockfiles), waits for CI, then preflights, tags, waits for the builds,
+   publishes and verifies. Run the steps one at a time when something needs a
+   look. The script refuses a version that is not newer than the current one.
+3. Report: both release URLs, the website check result, and
    `https://tokenmon.xyz/download.html?platform=mac-swift|mac-rust|windows`.
 
 ## No website deploy

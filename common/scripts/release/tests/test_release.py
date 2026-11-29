@@ -55,5 +55,39 @@ class WorkspaceVersion(unittest.TestCase):
             self.assertEqual(release.workspace_version(Path(d)), "9.8.7")
 
 
+class Bump(unittest.TestCase):
+    def test_newer_compares_numerically(self):
+        """1.15.0 and 1.14.10 are newer than 1.14.2; equal and older are not (no string compare)."""
+        self.assertTrue(release.newer("1.15.0", "1.14.2"))
+        self.assertTrue(release.newer("1.14.10", "1.14.2"))
+        self.assertFalse(release.newer("1.14.2", "1.14.2"))
+        self.assertFalse(release.newer("1.9.0", "1.14.2"))
+
+    def test_newer_rejects_a_non_semver_version(self):
+        """Anything that is not X.Y.Z is refused before a file is touched."""
+        with self.assertRaises(release.ReleaseError):
+            release.newer("1.15", "1.14.2")
+
+    def test_cargo_bump_changes_only_the_package_version(self):
+        """A dependency pinned to the same number is left alone; only the line-start version moves."""
+        text = '[workspace.package]\nversion = "1.14.0"\n[dependencies]\nfoo = { version = "1.14.0" }\n'
+        out = release.bump_text("cargo", text, "1.14.0", "1.15.0")
+        self.assertIn('version = "1.15.0"', out)
+        self.assertIn('foo = { version = "1.14.0" }', out)
+
+    def test_swift_files_are_bumped(self):
+        """project.yml and the pbxproj both take the new MARKETING_VERSION, in every occurrence."""
+        yml = release.bump_text("project", '  MARKETING_VERSION: "1.14.0"\n', "1.14.0", "1.15.0")
+        self.assertEqual(yml, '  MARKETING_VERSION: "1.15.0"\n')
+        pbx = release.bump_text(
+            "pbxproj", "MARKETING_VERSION = 1.14.0;\nMARKETING_VERSION = 1.14.0;\n", "1.14.0", "1.15.0")
+        self.assertEqual(pbx.count("MARKETING_VERSION = 1.15.0;"), 2)
+
+    def test_bump_fails_loudly_when_the_old_version_is_absent(self):
+        """A file that does not hold the current version is an error, never a silent no-op."""
+        with self.assertRaises(release.ReleaseError):
+            release.bump_text("project", 'MARKETING_VERSION: "1.0.0"', "1.14.0", "1.15.0")
+
+
 if __name__ == "__main__":
     unittest.main()

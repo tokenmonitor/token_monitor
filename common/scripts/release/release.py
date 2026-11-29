@@ -7,10 +7,14 @@ GitHub, then a check that the website's download buttons resolve them.
     python3 -I common/scripts/release/release.py wait
     python3 -I common/scripts/release/release.py publish
     python3 -I common/scripts/release/release.py verify
-    python3 -I common/scripts/release/release.py all [--version X.Y.Z]   # the five, in order
+    python3 -I common/scripts/release/release.py bump --version X.Y.Z
+    python3 -I common/scripts/release/release.py all [--version X.Y.Z]   # bump (if new), then the rest
+
+`all --version 1.15.0` on a tree still at 1.14.0 bumps every version file,
+runs the gate, commits, pushes and waits for CI before tagging.
 
 The version is [workspace.package] version in the root Cargo.toml (kept equal to
-the Swift MARKETING_VERSION by check_versions.py). Needs `git` and an
+the Swift MARKETING_VERSION by check_versions.py; `bump` edits both). Needs `git` and an
 authenticated `gh` that can push tags here and run workflows on the website
 repo. Standard library only. Exit 0 on success, 1 on a failed check.
 """
@@ -92,6 +96,86 @@ def runs_for(sha: str) -> list[dict]:
         "run", "list", "-R", REPO, "--commit", sha, "--limit", "30",
         "--json", "workflowName,status,conclusion,databaseId,headBranch,event",
     ) or []
+
+
+SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
+
+
+def newer(version: str, current: str) -> bool:
+    """True when `version` is a strictly higher X.Y.Z than `current`."""
+    if not SEMVER.match(version):
+        raise ReleaseError(f"{version!r} is not X.Y.Z")
+    return tuple(map(int, version.split("."))) > tuple(map(int, current.split(".")))
+
+
+def bump_text(kind: str, text: str, current: str, version: str) -> str:
+    """Return `text` with the app version changed; raise if the expected line is absent.
+
+    kind: "cargo" ([workspace.package] version), "project" (project.yml
+    MARKETING_VERSION) or "pbxproj" (MARKETING_VERSION = ...;).
+    """
+    patterns = {
+        "cargo": (rf'^version = "{re.escape(current)}"', f'version = "{version}"'),
+        "project": (rf'MARKETING_VERSION: "{re.escape(current)}"', f'MARKETING_VERSION: "{version}"'),
+        "pbxproj": (rf"MARKETING_VERSION = {re.escape(current)};", f"MARKETING_VERSION = {version};"),
+    }
+    pattern, repl = patterns[kind]
+    new, n = re.subn(pattern, repl, text, flags=re.MULTILINE)
+    if n == 0:
+        raise ReleaseError(f"no version {current} found for {kind}")
+    return new
+
+
+VERSION_FILES = [
+    ("cargo", "Cargo.toml"),
+    ("project", "macos/project.yml"),
+    ("pbxproj", "macos/TokenMon.xcodeproj/project.pbxproj"),
+]
+
+
+def wait_for_ci(sha: str, timeout: int = 3600) -> None:
+    """Block until CI and Windows parity (and Windows CI, if it ran) on `sha` are green."""
+    deadline = time.time() + timeout
+    while True:
+        runs = [r for r in runs_for(sha) if r["event"] == "push"]
+        names = {r["workflowName"]: r for r in runs}
+        wanted = [names[n] for n in ("CI", "Windows parity", "Windows CI") if n in names]
+        if all(n in names for n in ("CI", "Windows parity")) and all(r["status"] == "completed" for r in wanted):
+            bad = [r["workflowName"] for r in wanted if r["conclusion"] != "success"]
+            if bad:
+                raise ReleaseError(f"CI failed on {sha[:8]}: {', '.join(bad)}")
+            print(f"CI green on {sha[:8]}")
+            return
+        if time.time() > deadline:
+            raise ReleaseError(f"timed out waiting for CI on {sha[:8]}")
+        time.sleep(30)
+
+
+def bump(version: str) -> None:
+    """Change every version file to `version`, run the gate, commit, push, wait for CI."""
+    current = workspace_version()
+    if not newer(version, current):
+        raise ReleaseError(f"{version} is not newer than {current}")
+    if sh("git", "branch", "--show-current") != "master" or sh("git", "status", "--porcelain"):
+        raise ReleaseError("bump needs a clean tree on master")
+    sh("git", "fetch", "-q", "origin")
+    sh("git", "rebase", "-q", "origin/master")
+    for kind, rel in VERSION_FILES:
+        path = ROOT / rel
+        path.write_text(bump_text(kind, path.read_text(encoding="utf-8"), current, version), encoding="utf-8")
+    sh("cargo", "update", "--workspace", "--offline")
+    sh("cargo", "update", "--workspace", "--offline", "--manifest-path", "common/fuzz/Cargo.toml")
+    sh("make", "-C", "common", "clippy")
+    for script in ("check_versions.py", "check_parity.py"):
+        sh(sys.executable, "-I", f"common/scripts/parity/{script}")
+    sh("git", "add", "-A")
+    sh("git", "commit", "-q", "-m",
+       f"chore(release): bump every app to {version}\n\n"
+       "Swift (MARKETING_VERSION), the Rust macOS client and the Windows app share one version.\n\n"
+       "Windows-Parity: version bump applied to Cargo.toml in the same commit")
+    sh("git", "push", "origin", "HEAD:master")
+    print(f"bumped {current} -> {version} and pushed")
+    wait_for_ci(sh("git", "rev-parse", "HEAD"))
 
 
 def preflight(version: str | None) -> str:
@@ -195,11 +279,18 @@ def verify(version: str) -> None:
 
 def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("step", choices=["preflight", "tag", "wait", "publish", "verify", "all"])
+    p.add_argument("step", choices=["bump", "preflight", "tag", "wait", "publish", "verify", "all"])
     p.add_argument("--version")
     args = p.parse_args(argv)
     try:
-        version = workspace_version() if args.step != "preflight" and args.step != "all" else None
+        version = workspace_version() if args.step not in ("preflight", "all") else None
+        if args.step == "bump":
+            if not args.version:
+                raise ReleaseError("bump needs --version X.Y.Z")
+            bump(args.version)
+            return 0
+        if args.step == "all" and args.version and args.version != workspace_version():
+            bump(args.version)
         if args.step in ("preflight", "all"):
             version = preflight(args.version)
         if args.step in ("tag", "all"):
