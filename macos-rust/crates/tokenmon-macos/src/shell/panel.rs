@@ -145,6 +145,20 @@ impl PanelWindow {
         })?
     }
 
+    /// Puts the native window at `x` with its top edge at `top` (AppKit
+    /// coordinates) and the given size, in one step, so a change of height
+    /// never moves the top edge even for a frame. `false` before the native
+    /// window exists.
+    pub fn set_frame_top_left(&self, x: f64, top: f64, width: f64, height: f64) -> bool {
+        use objc2_foundation::{NSPoint, NSRect, NSSize};
+        let Some(ns_window) = self.ns_window() else {
+            return false;
+        };
+        let frame = NSRect::new(NSPoint::new(x, top - height), NSSize::new(width, height));
+        ns_window.setFrame_display(frame, true);
+        true
+    }
+
     /// The native window frame in AppKit coordinates, for diagnostics.
     pub fn frame_description(&self) -> Option<(f64, f64, f64, f64)> {
         let f = self.ns_window()?.frame();

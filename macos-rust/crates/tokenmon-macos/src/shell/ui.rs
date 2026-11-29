@@ -898,9 +898,14 @@ impl Ui {
             panel_width,
         );
         window.set_max_height(placed.max_height as f32);
-        window.window().set_position(slint::LogicalPosition::new(
-            placed.x as f32,
-            placed.y as f32,
-        ));
+        // Size and position in one native call: resizing alone keeps the
+        // bottom-left corner, which would drop the top edge for a frame.
+        let height = f64::from(window.logical_size().1).min(placed.max_height);
+        if !window.set_frame_top_left(placed.x, primary_height - placed.y, panel_width, height) {
+            window.window().set_position(slint::LogicalPosition::new(
+                placed.x as f32,
+                placed.y as f32,
+            ));
+        }
     }
 }
