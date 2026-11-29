@@ -27,8 +27,10 @@ export component OverviewBody inherits VerticalLayout {
     spacing: 10px;
     ProviderHeaderRow {
         logo-key: "tokenmon-mark";
+        logo-size: 24px;
         title: "TokenMon";
         trailing: OverviewVm.version;
+        trailing-is-version: true;
         open-settings => { OverviewVm.open-settings(); }
     }
     for c[i] in OverviewVm.cards: PanelCard {
@@ -36,7 +38,7 @@ export component OverviewBody inherits VerticalLayout {
             spacing: 8px;
             Image {
                 source: Logos.image(c.logo-key);
-                colorize: c.color;
+                colorize: Theme.primary;
                 width: 14px;
                 height: 14px;
                 y: (parent.height - 14px) / 2;
@@ -71,14 +73,16 @@ export component OverviewBody inherits VerticalLayout {
             clicked => { OverviewVm.card-sign-in(i); }
         }
         if c.has-sign-out: Rectangle {
-            height: 16px;
+            height: 14px;
             accessible-role: button;
             accessible-label: "Sign out";
-            Text {
-                text: "⏏";
-                font-size: Typo.caption-size;
-                color: Theme.tertiary;
-                horizontal-alignment: right;
+            Image {
+                source: @image-url("../assets/icons/person-badge-minus.svg");
+                colorize: Theme.tertiary;
+                width: 14px;
+                height: 14px;
+                x: parent.width - self.width;
+                y: (parent.height - self.height) / 2;
             }
             TouchArea {
                 mouse-cursor: pointer;
@@ -88,12 +92,6 @@ export component OverviewBody inherits VerticalLayout {
     }
     PanelCard {
         PanelSectionHeader { title: OverviewVm.daily-title; }
-        if OverviewVm.has-nav: WeekChartNavigation {
-            can-previous: OverviewVm.can-back;
-            can-next: OverviewVm.can-forward;
-            previous-week => { OverviewVm.previous-day(); }
-            next-week => { OverviewVm.next-day(); }
-        }
         if OverviewVm.empty-message != "": Text {
             text: OverviewVm.empty-message;
             font-family: Typo.family;
@@ -107,27 +105,35 @@ export component OverviewBody inherits VerticalLayout {
             chart := Rectangle {
                 height: 68px + 5px + 14px;
                 private property <int> hovered: touch.has-hover ? Math.min(OverviewVm.hours.length - 1, Math.floor(touch.mouse-x / (hlay.width / max(1, OverviewVm.hours.length)))) : -1;
+                // Columns share the card width equally; each stem is centered in its column.
                 hlay := HorizontalLayout {
-                    alignment: center;
-                    spacing: 2px;
+                    spacing: 0px;
                     for h[hi] in OverviewVm.hours: VerticalLayout {
                         spacing: 5px;
-                        width: 20px;
+                        horizontal-stretch: 1;
+                        min-width: 0px;
+                        preferred-width: 0px;
                         Rectangle {
                             height: 68px;
-                            VerticalLayout {
-                                alignment: end;
-                                Rectangle {
-                                    width: 12px;
-                                    height: h.bar-height > 0px ? h.bar-height : 2px;
-                                    border-radius: 5px;
-                                    background: h.bar-height > 0px ? transparent : Theme.usage-remaining-track;
-                                    border-width: chart.hovered == hi ? 1px : 0px;
-                                    border-color: Theme.stem-hover-outline;
-                                    clip: true;
-                                    VerticalLayout {
-                                        alignment: end;
-                                        for s in h.segments: Rectangle { height: s.height; background: s.color; }
+                            Rectangle {
+                                x: (parent.width - self.width) / 2;
+                                y: parent.height - self.height;
+                                width: 12px;
+                                height: h.bar-height > 0px ? h.bar-height : 2px;
+                                border-radius: h.bar-height > 0px ? 5px : 1px;
+                                background: h.bar-height > 0px ? transparent : Theme.usage-remaining-track;
+                                border-width: chart.hovered == hi ? 1px : 0px;
+                                border-color: Theme.stem-hover-outline;
+                                VerticalLayout {
+                                    alignment: end;
+                                    // The outer corners of the stack carry the radius.
+                                    for s[si] in h.segments: Rectangle {
+                                        height: s.height;
+                                        background: s.color;
+                                        border-top-left-radius: si == 0 ? 5px : 0px;
+                                        border-top-right-radius: si == 0 ? 5px : 0px;
+                                        border-bottom-left-radius: si == h.segments.length - 1 ? 5px : 0px;
+                                        border-bottom-right-radius: si == h.segments.length - 1 ? 5px : 0px;
                                     }
                                 }
                             }
@@ -136,6 +142,7 @@ export component OverviewBody inherits VerticalLayout {
                             text: h.axis-label;
                             font-family: Typo.family;
                             font-size: Typo.body-size;
+                            font-weight: Typo.semibold;
                             color: Theme.secondary;
                             horizontal-alignment: center;
                             height: 14px;
@@ -169,7 +176,7 @@ export component OverviewBody inherits VerticalLayout {
                 spacing: 10px;
                 alignment: start;
                 for l in OverviewVm.legend: HorizontalLayout {
-                    spacing: 4px;
+                    spacing: 5px;
                     Rectangle { width: 8px; height: 10px; border-radius: 2px; background: l.color; y: 2px; }
                     Text {
                         text: l.title;
@@ -180,6 +187,12 @@ export component OverviewBody inherits VerticalLayout {
                     }
                 }
             }
+        }
+        if OverviewVm.has-nav: WeekChartNavigation {
+            can-previous: OverviewVm.can-back;
+            can-next: OverviewVm.can-forward;
+            previous-week => { OverviewVm.previous-day(); }
+            next-week => { OverviewVm.next-day(); }
         }
     }
 }
