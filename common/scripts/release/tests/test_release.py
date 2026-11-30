@@ -18,7 +18,7 @@ class ExpectedAssets(unittest.TestCase):
         """Names are exactly the ones pick-asset.js on the website matches."""
         got = release.expected_assets("1.14.0")
         self.assertIn("TokenMon-1.14.0.pkg", got["v1.14.0"])
-        self.assertIn("TokenMon-RustBeta-1.14.0.pkg", got["v1.14.0"])
+        self.assertIn("TokenMon-Swift-1.14.0.pkg", got["v1.14.0"])
         self.assertEqual(got["windows-v1.14.0"], ["tokenmon-windows-1.14.0-x64.msi"])
 
     def test_the_updater_zip_is_required(self):
@@ -42,9 +42,9 @@ class MissingAssets(unittest.TestCase):
 
     def test_one_missing_file_is_named_with_its_tag(self):
         """Only the absent file is listed, prefixed by its release tag."""
-        files = set(release.expected_assets("1.14.0")["v1.14.0"]) - {"TokenMon-RustBeta-1.14.0.pkg"}
+        files = set(release.expected_assets("1.14.0")["v1.14.0"]) - {"TokenMon-Swift-1.14.0.pkg"}
         have = {"v1.14.0": files, "windows-v1.14.0": {"tokenmon-windows-1.14.0-x64.msi"}}
-        self.assertEqual(release.missing_assets("1.14.0", have), ["v1.14.0/TokenMon-RustBeta-1.14.0.pkg"])
+        self.assertEqual(release.missing_assets("1.14.0", have), ["v1.14.0/TokenMon-Swift-1.14.0.pkg"])
 
 
 class WorkspaceVersion(unittest.TestCase):
