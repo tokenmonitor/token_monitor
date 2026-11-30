@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Extract every macOS (Swift) test so the Windows parity ledger can track it.
 
-Two sources are scanned, under ``macos/`` in the repository (test IDs below are
-relative to ``macos/``):
+Two sources are scanned, under ``macos/swift/`` in the repository (test IDs below are
+relative to ``macos/swift/``):
 
 * ``TokenMonTests/**/*.swift``: every XCTest method. A method counts when it is
   an instance method named ``test...`` that takes no parameters, is declared
@@ -46,7 +46,7 @@ from pathlib import Path
 
 # The macOS app lives in this directory of the repository. Test IDs and ledger
 # rows are relative to it (``TokenMonTests/...``), so they do not carry it.
-MACOS_ROOT = "macos"
+MACOS_ROOT = "macos/swift"
 XCTEST_ROOT = "TokenMonTests"
 CORE_MAIN = "Tests/Manual/CoreTestsMain.swift"
 CORE_CLASS = "CoreTestsMain"

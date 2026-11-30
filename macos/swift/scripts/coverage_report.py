@@ -2,11 +2,11 @@
 """Prints the app target's test coverage: totals, per folder and per file.
 
 Usage:
-  macos/scripts/coverage_report.py [--derived-data DIR] [--xcresult PATH]
+  macos/swift/scripts/coverage_report.py [--derived-data DIR] [--xcresult PATH]
                                    [--files N] [--markdown]
 
 Run it after `make test` (or use `make coverage`, which does both). It reads
-two views of the same run, both limited to sources under macos/TokenMon/:
+two views of the same run, both limited to sources under macos/swift/TokenMon/:
 
 * Lines and functions come from `xcrun xccov view --report --json` on the
   newest .xcresult bundle, the numbers Xcode shows.
@@ -174,7 +174,7 @@ def main():
         for folder in folders_of(rel):
             folders.setdefault(folder, Counter()).merge(counter)
 
-    print_table("Total (macos/TokenMon, app target)", [("all", total)], args.markdown)
+    print_table("Total (macos/swift/TokenMon, app target)", [("all", total)], args.markdown)
     top = sorted(f for f in folders if os.sep not in f)
     print_table("By top-level folder", [(f, folders[f]) for f in top], args.markdown)
     print_table("By folder", [(f, folders[f]) for f in sorted(folders) if os.sep in f], args.markdown)

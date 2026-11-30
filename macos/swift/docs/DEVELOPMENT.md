@@ -1,13 +1,13 @@
 # macOS development guide
 
-How the macOS app in `macos/` is built, tested and reviewed. The module map and data flow are in [ARCHITECTURE.md](ARCHITECTURE.md); the auth model and endpoints are in [../../docs/AUTH_AND_ENDPOINTS.md](../../docs/AUTH_AND_ENDPOINTS.md). Run every command from the repository root as `make -C macos <target>`, or from `macos/` as `make <target>`.
+How the macOS app in `macos/swift/` is built, tested and reviewed. The module map and data flow are in [ARCHITECTURE.md](ARCHITECTURE.md); the auth model and endpoints are in [../../../docs/AUTH_AND_ENDPOINTS.md](../../../docs/AUTH_AND_ENDPOINTS.md). Run every command from the repository root as `make -C macos/swift <target>`, or from `macos/swift/` as `make <target>`.
 
 ## Stack
 
 - macOS 14+, Swift 5.10, SwiftUI plus AppKit. The app is `LSUIElement` (an agent app, no Dock icon).
 - The menu bar is a custom `NSStatusItem` owned by `MenuBarController`. Its label is one AppKit-rendered bitmap (`MenuBarStatusRenderer`), and its dropdown is a borderless `MenuBarPanel` (`NSPanel`), not `MenuBarExtra` or `NSPopover`. The status item keeps `variableLength` and sizes to the bitmap.
 - The bitmap is a single `NSImage` composite of per-provider segments plus the hit regions for the same layout, so a status-item click maps back to its provider (`MenuBarController`).
-- `macos/project.yml` (XcodeGen) is the only project definition. After adding or moving source files, run `make -C macos project`; a new file is not compiled otherwise.
+- `macos/swift/project.yml` (XcodeGen) is the only project definition. After adding or moving source files, run `make -C macos/swift project`; a new file is not compiled otherwise.
 - App-wide services live on `AppModel` (`@MainActor`). It re-reads observable child state through `ObservationLoop`, which coalesces a burst of changes into one handler call (`AppModel.changeCoalescing`, 100 ms), so a poll that sets many fields triggers one re-render.
 - Polling uses `PollingLoop`, one loop per provider:
   - It refreshes at start, then sleeps the full remaining interval: the active interval while the panel is open, the idle interval otherwise (`AppSettings.pollInterval(for:menuIsOpen:)`). There is no periodic tick.
@@ -19,32 +19,32 @@ How the macOS app in `macos/` is built, tested and reviewed. The module map and 
 
 ## Layout and conventions
 
-- Tests live in `macos/TokenMonTests/`, never in `macos/TokenMon/` source.
+- Tests live in `macos/swift/TokenMonTests/`, never in `macos/swift/TokenMon/` source.
 - Types first: define enums, structs and protocols before logic. Prefer value semantics and `let` plus derived values, which makes copy-on-write a non-issue because nothing mutates shared storage. Default to `Sendable` value types and confined mutable state.
 - In async and polling code, honour `Task.isCancelled` and handle `CancellationError` (see `PollingLoop`).
-- Code under `macos/TokenMon/Core` imports no UI framework (`core_imports_no_ui` in `macos/.swiftlint.yml`). The core test script compiles every file under `macos/TokenMon/Core`; a provider file it needs goes in `PROVIDER_SOURCES` in `macos/scripts/run_core_tests.sh`.
+- Code under `macos/swift/TokenMon/Core` imports no UI framework (`core_imports_no_ui` in `macos/swift/.swiftlint.yml`). The core test script compiles every file under `macos/swift/TokenMon/Core`; a provider file it needs goes in `PROVIDER_SOURCES` in `macos/swift/scripts/run_core_tests.sh`.
 
 ## Testing
 
-- One `XCTestCase` file per unit under test, in the folder that mirrors its source: `macos/TokenMonTests/Core/Polling/`, `macos/TokenMonTests/Providers/Grok/`, `macos/TokenMonTests/Features/Settings/`, and so on.
+- One `XCTestCase` file per unit under test, in the folder that mirrors its source: `macos/swift/TokenMonTests/Core/Polling/`, `macos/swift/TokenMonTests/Providers/Grok/`, `macos/swift/TokenMonTests/Features/Settings/`, and so on.
 - Import with `@testable import TokenMon`. Keep internals `internal`; `@testable` reaches them from the test bundle, so nothing is widened to `public` for tests.
 - Never add `#if DEBUG` test-only code or inline test modules to source files; production modules stay free of test-only imports and behaviour.
 - Use descriptive names (`testWorkspaceIDFromURL`, `testExportCSVNeutralizesFormulaInjection`, `testOrderStatusRejectsInvalidInput`), never `test1`.
 - Cover happy paths, error cases, edge cases and boundaries. For enums, test `rawValue` round-tripping and invalid-input rejection (`XCTAssertNil(OrderStatus(rawValue: "nonexistent"))`). Use `XCTAssertEqual(_:_:accuracy:)` for floating point, never exact equality.
-- Pure parsers and builders that need no app host go in `macos/Tests/Manual/CoreTestsMain.swift` and run through `macos/scripts/run_core_tests.sh` (`make -C macos test-core`). The ledger keys of `windows/docs/PARITY.md` are these paths, so they do not move.
-- `make -C macos coverage` runs the suite and prints coverage of the app target (`macos/TokenMon`) in total, per folder and per file, most uncovered lines first (`scripts/coverage_report.py`). Lines and functions come from `xccov`; regions come from `llvm-cov` on the same `Coverage.profdata`. Swift emits no branch regions, so branches show as n/a. `make -C macos coverage-report` re-prints the last run without testing again.
-- Keep tests hermetic: fixture JSON, text or hex (see the gRPC hex fixture in `macos/Tests/Manual/CoreTestsMain.swift`), never live endpoints. A test that must touch a live surface is gated behind an environment flag and skipped by default.
+- Pure parsers and builders that need no app host go in `macos/swift/Tests/Manual/CoreTestsMain.swift` and run through `macos/swift/scripts/run_core_tests.sh` (`make -C macos/swift test-core`). The ledger keys of `windows/docs/PARITY.md` are these paths, so they do not move.
+- `make -C macos/swift coverage` runs the suite and prints coverage of the app target (`macos/swift/TokenMon`) in total, per folder and per file, most uncovered lines first (`scripts/coverage_report.py`). Lines and functions come from `xccov`; regions come from `llvm-cov` on the same `Coverage.profdata`. Swift emits no branch regions, so branches show as n/a. `make -C macos/swift coverage-report` re-prints the last run without testing again.
+- Keep tests hermetic: fixture JSON, text or hex (see the gRPC hex fixture in `macos/swift/Tests/Manual/CoreTestsMain.swift`), never live endpoints. A test that must touch a live surface is gated behind an environment flag and skipped by default.
 - Never touch real user state. Inject a temporary directory instead of `~/Library/Application Support/TokenMon` or `~/Library/Caches`, a throwaway `UserDefaults(suiteName:)` instead of `.standard`, `InMemoryCredentialStore` or a fake `KeychainBackend` instead of the Keychain, and a stubbed transport instead of the network.
 
 ## Quality gate
 
 Run before claiming done or asking to commit. These are the checks CI runs:
 
-1. `make -C macos project` when files were added, moved or removed, and commit the regenerated `macos/TokenMon.xcodeproj`. CI fails when `make project` leaves `git diff` non-empty. It needs the XcodeGen version CI pins (see [CONTRIBUTING.md](../../CONTRIBUTING.md)).
-2. `make -C macos lint`: SwiftLint strict; every warning is an error.
-3. `make -C macos format`: SwiftFormat lint; no drift.
-4. `make -C macos secrets`: gitleaks over the working tree and history.
-5. `make -C macos build`, then `make -C macos test` and `make -C macos test-core`.
+1. `make -C macos/swift project` when files were added, moved or removed, and commit the regenerated `macos/swift/TokenMon.xcodeproj`. CI fails when `make project` leaves `git diff` non-empty. It needs the XcodeGen version CI pins (see [CONTRIBUTING.md](../../../CONTRIBUTING.md)).
+2. `make -C macos/swift lint`: SwiftLint strict; every warning is an error.
+3. `make -C macos/swift format`: SwiftFormat lint; no drift.
+4. `make -C macos/swift secrets`: gitleaks over the working tree and history.
+5. `make -C macos/swift build`, then `make -C macos/swift test` and `make -C macos/swift test-core`.
 
 Every step must pass.
 
@@ -127,7 +127,7 @@ These override generic best practice when they conflict.
 3. **A cache key must encode every input that changes the output.** If an input affects the pixels (appearance) or the text (time zone, locale), it is part of the key, or the cache is cleared when it changes.
 4. **Credentials go in the Keychain through `SecretRoutingCredentialStore`, never in a file.** Only identifiers that cannot authenticate (email, account identity, workspace id) stay in `0600` files. A refused Keychain write throws `CredentialStoreError.secureStoreRefused` and the sign-in fails; there is no file fallback. A secret found in a legacy `.dat` file moves into the Keychain after a verified write, and the file is deleted either way (a refused move signs the provider out).
 5. **Provider requests use `ProviderURLSession.shared`.** It has no cookie jar and no cache; send the stored credential in an explicit header.
-6. **`macos/project.yml` is the only source of truth.** A Swift file added without `make -C macos project` never compiles, and CI rejects an uncommitted project diff.
+6. **`macos/swift/project.yml` is the only source of truth.** A Swift file added without `make -C macos/swift project` never compiles, and CI rejects an uncommitted project diff.
 7. **The menu bar label re-renders from observed state.** `MenuBarController` re-reads what the label shows through an `ObservationLoop`, so every input of the label must be an `@Observable` property that the `track` closure reads, or the label goes stale.
 8. **Parse failures degrade, never crash; one rejection is not an expiry.** Decode errors are logged and surfaced as bad responses. A 401 or 403 counts toward `ProviderAuthSession.authFailureThreshold` (three in a row) before the session is invalidated, and a bot-protection challenge never counts.
 9. **Day keys and dates.** Bucket by `calendar.startOfDay(for:)` with the injected `Calendar`, never `Calendar.current` inside a function that takes one. Month arithmetic counts each cycle from its anchor, not from the previous result.

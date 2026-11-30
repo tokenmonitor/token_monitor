@@ -91,7 +91,7 @@ class AreaLayoutTest(unittest.TestCase):
                 "common/crates/a/src/portable.rs": "",
                 "windows/crates/w/src/lib.rs": "#[cfg(windows)]\nmod shell;\n",
                 "windows/crates/w/src/shell.rs": "",
-                "macos/TokenMon/x.rs": "",
+                "macos/swift/TokenMon/x.rs": "",
                 "target/debug/y.rs": "",
             })
             found = {str(p) for p in ce.source_files(root)}

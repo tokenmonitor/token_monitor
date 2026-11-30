@@ -75,11 +75,11 @@ jobs:
           if ! files="$(git diff --name-only "$range" 2>/dev/null)" || [ -z "$files" ]; then
             emit true "no usable diff for $range"; exit 0
           fi
-          rust='^(windows/|common/|Cargo\.toml$|Cargo\.lock$|rust-toolchain\.toml$|deny\.toml$|clippy\.toml$|\.config/|\.cargo/)'
+          rust='^(windows/|common/|macos/rust/|Cargo\.toml$|Cargo\.lock$|rust-toolchain\.toml$|deny\.toml$|clippy\.toml$|\.config/|\.cargo/)'
           if grep -qvE "$rust" <<<"$files"; then
             emit true "paths outside the Rust desktop code changed"
           else
-            emit false "only windows/ and common/ (Rust) changed"
+            emit false "only windows/, common/ and macos/rust/ (Rust) changed"
           fi
 
   static-checks:
@@ -90,7 +90,7 @@ jobs:
     timeout-minutes: 15
     defaults:
       run:
-        working-directory: macos
+        working-directory: macos/swift
     env:
       SWIFTLINT_VERSION: "0.59.1"
       SWIFTLINT_SHA256: "58f9be8a4677900c945e2c618168223f4dd620a0cc65c9ccc5ea0f70433e89c1"
@@ -144,7 +144,7 @@ jobs:
           # `git status --porcelain` covers untracked generated files too (e.g. a
           # new .xcscheme), unlike `git diff --exit-code`. The
           # entitlements file is generated from project.yml too. The paths are
-          # relative to macos/ (the job's working directory).
+          # relative to macos/swift/ (the job's working directory).
           paths=(TokenMon.xcodeproj TokenMon/Resources/TokenMon.entitlements)
           if [ -n "$(git status --porcelain "${paths[@]}")" ]; then
             echo "XcodeGen drift detected; run 'make project' and commit the result:"
@@ -192,9 +192,9 @@ jobs:
     timeout-minutes: 45
     defaults:
       run:
-        working-directory: macos
-    # The committed macos/TokenMon.xcodeproj is used as-is; static-checks fails
-    # the run when it differs from what macos/project.yml generates. The job runs
+        working-directory: macos/swift
+    # The committed macos/swift/TokenMon.xcodeproj is used as-is; static-checks fails
+    # the run when it differs from what macos/swift/project.yml generates. The job runs
     # uncached: the project has no Swift packages, and a fresh checkout's
     # timestamps invalidate DerivedData.
     steps:
@@ -234,7 +234,7 @@ jobs:
         run: |
           set -euo pipefail
           result="$(find build/DerivedData/Logs/Test -maxdepth 1 -name '*.xcresult' | head -1)"
-          # SF paths are repo-relative (macos/TokenMon/...), which Codecov maps.
+          # SF paths are repo-relative (macos/swift/TokenMon/...), which Codecov maps.
           python3 -I scripts/xccov_to_lcov.py "$result" "$GITHUB_WORKSPACE" > coverage.lcov
 
       - name: Upload coverage
@@ -242,7 +242,7 @@ jobs:
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          files: macos/coverage.lcov
+          files: macos/swift/coverage.lcov
           disable_search: true
           # Fails the job only when a CODECOV_TOKEN is configured; coverage is
           # informational (codecov.yml).

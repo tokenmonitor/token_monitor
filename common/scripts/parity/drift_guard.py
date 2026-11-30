@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Zero-drift guard: a macOS change must come with Windows parity or a tracking issue.
 
-The macOS app is ``macos/TokenMon/**`` (sources, ``Resources/``, Info.plist and
-entitlements), ``macos/TokenMonTests/**``, ``macos/Tests/**``, and the files that
-decide how it is built and released: ``macos/project.yml``, ``macos/Makefile``,
-``macos/scripts/**`` and ``macos/TokenMon.xcodeproj/**``. Docs, README and CI-only files do not count.
+The macOS app is ``macos/swift/TokenMon/**`` (sources, ``Resources/``, Info.plist and
+entitlements), ``macos/swift/TokenMonTests/**``, ``macos/swift/Tests/**``, and the files that
+decide how it is built and released: ``macos/swift/project.yml``, ``macos/swift/Makefile``,
+``macos/swift/scripts/**`` and ``macos/swift/TokenMon.xcodeproj/**``. Docs, README and CI-only files do not count.
 
 A change (pull request or push) is checked with two rules:
 
@@ -127,7 +127,7 @@ def is_mac_path(path: str) -> bool:
 
 
 def ledger_path(path: str) -> str:
-    """The path as test IDs and ledger rows spell it: relative to ``macos/``."""
+    """The path as test IDs and ledger rows spell it: relative to ``macos/swift/``."""
     return path.removeprefix(MACOS_ROOT + "/")
 
 
@@ -319,8 +319,8 @@ def render_summary(result: Result, event: str, base: str, head: str, repo: str) 
     out = ["## Windows parity drift guard", ""]
     if not result.mac_paths:
         verdict, reason = "PASS", (
-            "No macOS app files (`macos/TokenMon/`, `macos/TokenMonTests/`, `macos/Tests/`, `macos/scripts/`, "
-            "`macos/TokenMon.xcodeproj/`, `macos/project.yml`, `macos/Makefile`) changed."
+            "No macOS app files (`macos/swift/TokenMon/`, `macos/swift/TokenMonTests/`, `macos/swift/Tests/`, `macos/swift/scripts/`, "
+            "`macos/swift/TokenMon.xcodeproj/`, `macos/swift/project.yml`, `macos/swift/Makefile`) changed."
         )
     elif not result.needs_parity:
         verdict, reason = "PASS", "macOS files changed, and the change carries its Windows parity (details below)."

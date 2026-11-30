@@ -5,19 +5,19 @@ Thanks for helping improve TokenMon. This project is a native macOS menu bar app
 ## Development setup
 
 1. Install [Xcode 16+](https://developer.apple.com/xcode/) on macOS 14+.
-2. Clone the repo and open `macos/TokenMon.xcodeproj`.
+2. Clone the repo and open `macos/swift/TokenMon.xcodeproj`.
 3. Select the **TokenMon** scheme → **My Mac** → Run.
 
 ```bash
 git clone https://github.com/tokenmonitor/token_monitor.git
 cd token_monitor
-open macos/TokenMon.xcodeproj
+open macos/swift/TokenMon.xcodeproj
 ```
 
 After adding or removing source files, regenerate the Xcode project:
 
 ```bash
-make -C macos project
+make -C macos/swift project
 ```
 
 `make project` needs the XcodeGen version CI pins (`XCODEGEN_VERSION` in
@@ -30,30 +30,30 @@ the latest version, which can differ.
 To regenerate the TokenMon app icon:
 
 ```bash
-make -C macos icon
+make -C macos/swift icon
 ```
 
 ## Before you open a PR
 
-The macOS app's testing rules, quality gate and project conventions are in [macos/docs/DEVELOPMENT.md](macos/docs/DEVELOPMENT.md).
+The macOS app's testing rules, quality gate and project conventions are in [macos/swift/docs/DEVELOPMENT.md](macos/swift/docs/DEVELOPMENT.md).
 
 - Keep changes focused on one concern.
 - Prefer clear commit messages that explain *why*.
-- Run the checks CI runs: `make -C macos lint`, `make -C macos format`, `make -C macos secrets`, and the
+- Run the checks CI runs: `make -C macos/swift lint`, `make -C macos/swift format`, `make -C macos/swift secrets`, and the
   full test suite. The test suite builds the app host and covers Cursor usage,
   auth sessions, pollers, and UI behavior:
 
 ```bash
-make -C macos test
+make -C macos/swift test
 ```
 
-- `make -C macos test-core` is an optional, fast CLT-only smoke. It compiles the Grok
+- `make -C macos/swift test-core` is an optional, fast CLT-only smoke. It compiles the Grok
   parsers, CSV/JSON export, and the Daily Budget preview/Thursday-week assert, and does **not**
   cover Cursor daily quota, auth sessions, pollers, or UI. A green core run is
   not sufficient for billing or auth changes:
 
 ```bash
-make -C macos test-core
+make -C macos/swift test-core
 ```
 
 ## Windows parity (zero drift)
@@ -63,9 +63,9 @@ not drift apart: every behavior change on macOS needs the same change on
 Windows, or an issue that tracks it. CI enforces this on every push and pull
 request, `master` included (`.github/workflows/windows-parity.yml`):
 
-- **Drift guard.** A change that touches the macOS app (`macos/TokenMon/`,
-  `macos/TokenMonTests/`, `macos/Tests/`, `macos/scripts/`,
-  `macos/TokenMon.xcodeproj/`, `macos/project.yml` or `macos/Makefile`) must carry its Windows parity:
+- **Drift guard.** A change that touches the macOS app (`macos/swift/TokenMon/`,
+  `macos/swift/TokenMonTests/`, `macos/swift/Tests/`, `macos/swift/scripts/`,
+  `macos/swift/TokenMon.xcodeproj/`, `macos/swift/project.yml` or `macos/swift/Makefile`) must carry its Windows parity:
   - When you change the body of a Swift test whose `PARITY.md` row is
     `ported` (a new expected value, say), update that row or the Rust test it
     names in the same change, after checking the Rust test still matches.
@@ -82,7 +82,7 @@ request, `master` included (`.github/workflows/windows-parity.yml`):
   Otherwise the check fails, and its job summary lists the exact tests and
   paths.
 - **Parity ledger.** `windows/docs/PARITY.md` has one row per Swift test (every
-  XCTest method and every `make -C macos test-core` check) giving its status (`todo`,
+  XCTest method and every `make -C macos/swift test-core` check) giving its status (`todo`,
   `ported` or `n/a` with a reason) and the Rust test that covers it. Adding,
   renaming or deleting a Swift test without updating the ledger fails CI.
 
@@ -103,7 +103,7 @@ commit SHA, then re-run the failed job; an open `windows-parity` issue that
 mentions the commit satisfies the guard.
 
 The two apps also ship **one version number**: `MARKETING_VERSION` in
-`macos/project.yml` and `[workspace.package] version` in `Cargo.toml` (which
+`macos/swift/project.yml` and `[workspace.package] version` in `Cargo.toml` (which
 every crate and the MSI inherit) must be equal. Bump both together and refresh
 `Cargo.lock` and `common/fuzz/Cargo.lock`. CI fails on drift.
 
