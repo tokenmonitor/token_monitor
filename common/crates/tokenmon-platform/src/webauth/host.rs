@@ -1,7 +1,8 @@
 //! The seam between the app and the sign-in window: traits, plus a headless
 //! implementation that runs the real [`SignInMachine`] against a scripted
-//! cookie jar and virtual timers. The Windows WebView2 adapter implements
-//! [`WebAuthHost`]; tests and `tokenmon-app` use [`FakeWebAuthHost`].
+//! cookie jar and virtual timers. The WebView2 (Windows) and WebKit (macOS)
+//! adapters implement [`WebAuthHost`]; tests and `tokenmon-app` use
+//! [`FakeWebAuthHost`].
 
 use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex};
@@ -35,11 +36,11 @@ pub enum WebAuthError {
     /// The start URL or provider slug is not acceptable.
     #[error("invalid sign-in configuration: {0}")]
     InvalidConfig(String),
-    /// WebView2 is not installed or failed to start.
+    /// The embedded browser (WebView2, WebKit) is missing or failed to start.
     #[error("the embedded browser is unavailable: {0}")]
     BrowserUnavailable(String),
     /// Not supported on this OS.
-    #[error("embedded sign-in is only available on Windows")]
+    #[error("embedded sign-in is not available on this system")]
     Unsupported,
 }
 

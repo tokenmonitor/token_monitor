@@ -8,6 +8,7 @@ pub mod login_item_mac;
 pub mod panel;
 pub mod status_item;
 mod ui;
+pub mod webauth_mac;
 
 use std::process::ExitCode;
 

@@ -32,7 +32,7 @@ pub fn sign_in_failure_message(error: &WebAuthError) -> String {
             "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed \
              to start. Install it from {WEBVIEW2_DOWNLOAD_URL} and try again."
         ),
-        WebAuthError::Unsupported => "Sign-in is only available on Windows.".to_owned(),
+        WebAuthError::Unsupported => "Sign-in is not available on this system.".to_owned(),
         WebAuthError::InvalidConfig(detail) => {
             format!("Sign-in could not open: invalid sign-in configuration ({detail}).")
         }
