@@ -40,6 +40,7 @@ use tokenmon_ui::tray_icon::MenuEntry;
 use tokenmon_ui::tray_icon::{BarSegment, TrayContent, TrayInputs};
 
 use super::keychain_mac::KeychainVaultStore;
+use super::login_item_mac::MainAppLoginItem;
 use super::panel::PanelWindow;
 use super::status_item::{MenuRow, StatusItem};
 use super::{appkit_status, bitmap};
@@ -50,7 +51,7 @@ use crate::options::{Options, StatusRenderer};
 use crate::placement::place_under;
 use crate::prefs::SwiftPrefs;
 use crate::secrets::EphemeralEncryptor;
-use crate::services::{BetaDesktopVerb, BetaInstaller, BetaLoginItem, HttpsOpener};
+use crate::services::{BetaDesktopVerb, BetaInstaller, HttpsOpener};
 use crate::skia_status::{self, Chrome};
 use crate::status_layout::StatusMode;
 
@@ -428,7 +429,7 @@ fn settings_view_model(
         sessions: Arc::clone(&app.sessions),
         signin: Arc::clone(&app.signin),
         updates: Arc::clone(updates),
-        login_item: Arc::new(BetaLoginItem),
+        login_item: Arc::new(MainAppLoginItem),
         desktop_verb: Arc::new(BetaDesktopVerb),
         history: app.model.registry().history(),
         version: version.to_owned(),

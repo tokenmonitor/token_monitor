@@ -14,6 +14,7 @@ pub mod compare;
 pub mod credentials;
 pub mod history_import;
 pub mod keychain;
+pub mod login_item;
 pub mod logos;
 pub mod mock;
 pub mod options;
