@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail unless the Windows app version equals the macOS app version.
 
-The macOS version is MARKETING_VERSION in macos/project.yml. The Windows version is
+The macOS version is MARKETING_VERSION in macos/swift/project.yml. The Windows version is
 [workspace.package] version in the root Cargo.toml, which every crate and the
 MSI inherit. The two apps ship the same version number, so a macOS bump needs
 the same bump in Cargo.toml (and the reverse).
@@ -30,7 +30,7 @@ class VersionError(Exception):
 
 
 def mac_version(root: Path) -> str:
-    """MARKETING_VERSION from macos/project.yml."""
+    """MARKETING_VERSION from macos/swift/project.yml."""
     path = root / MACOS_ROOT / "project.yml"
     try:
         text = path.read_text(encoding="utf-8")

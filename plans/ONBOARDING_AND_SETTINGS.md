@@ -1,6 +1,6 @@
 # Onboarding tour and Settings consolidation
 
-Status: planned, not started. Needs maintainer approval before any code. Applies to the macOS app (`macos/`) and the Windows port (`windows/`) together; every requirement ships on both in the same PR, with `windows/docs/PARITY.md` rows for every new test.
+Status: planned, not started. Needs maintainer approval before any code. Applies to the macOS app (`macos/swift/`) and the Windows port (`windows/`) together; every requirement ships on both in the same PR, with `windows/docs/PARITY.md` rows for every new test.
 
 ## Goals
 
@@ -28,7 +28,7 @@ Status: planned, not started. Needs maintainer approval before any code. Applies
 
 - **R10** Tab **Providers**: one row per usage provider in the user's order (drag to reorder, as today). Each row: enable toggle, sign-in status with Sign in / Sign out / Re-authenticate, and a disclosure with that provider's options: menu bar graph, alert watch, and provider-specific extras (Grok categories in the menu bar and SuperGrok categories, SuperGrok history export and clear, OpenRouter key).
 - **R11** Tab **General**: Startup (launch at login), Updates, Refresh intervals, Usage alert (on/off and threshold; which providers it watches lives on each provider row), Menu bar style (selected provider only vs composite), Show welcome tour, Quit.
-- **R12** Every setting reachable today is reachable after the change; none are removed. A test enumerates the `AppSettings` keys (and the Rust settings keys) and asserts each is bound to a control in the new layout. The existing per-tab tests in `macos/TokenMonTests/Features/Settings/PreferencesViewTests.swift` are the inventory of today's controls: they are moved to the new tabs, not deleted, and every control they cover keeps a test.
+- **R12** Every setting reachable today is reachable after the change; none are removed. A test enumerates the `AppSettings` keys (and the Rust settings keys) and asserts each is bound to a control in the new layout. The existing per-tab tests in `macos/swift/TokenMonTests/Features/Settings/PreferencesViewTests.swift` are the inventory of today's controls: they are moved to the new tabs, not deleted, and every control they cover keeps a test.
 - **R13** Settings opens on Providers when nothing is signed in, otherwise on General (replaces `SettingsTab.initial`).
 - **R14** The privacy note (`AccountsPrivacyNote`) appears on the Providers tab and in the tour's Sign in step, unchanged in wording.
 

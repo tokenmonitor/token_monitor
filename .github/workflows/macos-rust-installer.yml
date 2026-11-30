@@ -1,6 +1,6 @@
 name: macOS Rust installer
 
-# Builds the Rust macOS client installer (macos-rust/) and keeps it as a
+# Builds the Rust macOS client installer (macos/rust/) and keeps it as a
 # workflow artifact:
 #
 #   TokenMon-RustBeta-<version>.pkg   installer package (ad-hoc signed app,
@@ -37,7 +37,7 @@ on:
       - master
     paths:
       - ".github/workflows/macos-rust-installer.yml"
-      - "macos-rust/**"
+      - "macos/rust/**"
 
 permissions:
   contents: read
@@ -79,7 +79,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Build the app and the pkg
-        run: make -C macos-rust pkg VERSION="${{ steps.version.outputs.version }}"
+        run: make -C macos/rust pkg VERSION="${{ steps.version.outputs.version }}"
 
       - name: Checksum and collect the files
         env:

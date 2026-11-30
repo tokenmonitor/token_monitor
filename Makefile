@@ -1,5 +1,5 @@
-# Makefile - repository-wide release tasks. The per-app Makefiles are in macos/,
-# macos-rust/, windows/ and common/ (run them as `make -C <folder> <target>`).
+# Makefile - repository-wide release tasks. The per-app Makefiles are in macos/swift/,
+# macos/rust/, windows/ and common/ (run them as `make -C <folder> <target>`).
 #
 #   make release VERSION=1.15.0   # bump, tag, build every installer, publish, verify the website
 #   make release                  # release the version already in the tree

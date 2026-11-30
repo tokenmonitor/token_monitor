@@ -47,7 +47,7 @@ Every window is anchored to the provider's own reset metadata (`resetsAt`, billi
 | **History** | Daily usage kept on this Mac for the charts; SuperGrok snapshots export as CSV or JSON |
 | **Alerts** | Optional notification when a provider's usage crosses a threshold; choose the threshold and which providers it watches in Settings › General (off by default) |
 | **Settings** | Four tabs: General (launch at login, updates, refresh intervals, alerts), Providers (tab order and menu bar graphs), Accounts (sign-in for each provider), and Data (product categories, export) |
-| **Updates** | Optional check for new GitHub releases, shown as an "Update available" pill at the bottom of the panel; verified in-place install (see [macos/docs/NOTARIZATION.md](macos/docs/NOTARIZATION.md#in-app-updates)) |
+| **Updates** | Optional check for new GitHub releases, shown as an "Update available" pill at the bottom of the panel; verified in-place install (see [macos/swift/docs/NOTARIZATION.md](macos/swift/docs/NOTARIZATION.md#in-app-updates)) |
 | **Agent app** | No Dock icon by default (`LSUIElement`) |
 
 ## Requirements
@@ -65,7 +65,7 @@ The Windows app and the Rust macOS beta have their own instructions: see [window
 ```bash
 git clone https://github.com/tokenmonitor/token_monitor.git
 cd token_monitor
-open macos/TokenMon.xcodeproj
+open macos/swift/TokenMon.xcodeproj
 ```
 
 Select the **TokenMon** scheme → **My Mac** → Run (⌘R). The app appears in the menu bar (no Dock icon).
@@ -86,17 +86,17 @@ sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 xcodebuild -runFirstLaunch
 ```
 
-Use the Makefile in `macos/` (preferred). Run it as `make -C macos <target>` from the repository root, or `cd macos` and run `make <target>`:
+Use the Makefile in `macos/swift/` (preferred). Run it as `make -C macos/swift <target>` from the repository root, or `cd macos/swift` and run `make <target>`:
 
 ```bash
-make -C macos help
+make -C macos/swift help
 ```
 
 All targets are listed below (`make help` also shows your detected signing identities).
 
 ### All Makefile targets
 
-The targets below run from `macos/`.
+The targets below run from `macos/swift/`.
 
 | Target | Description |
 |--------|-------------|
@@ -114,10 +114,10 @@ The targets below run from `macos/`.
 | `make test-core` | Run the CLT-only parser/builder tests (no app host) |
 | `make lint` | **SwiftLint strict gate** — every warning is an error; must be clean before a PR |
 | `make lint-fix` | Auto-correct autocorrectable SwiftLint violations, then enforce the strict gate |
-| `make format` | **SwiftFormat gate** — fails on formatting drift (config: `macos/.swiftformat`) |
+| `make format` | **SwiftFormat gate** — fails on formatting drift (config: `macos/swift/.swiftformat`) |
 | `make format-fix` | Auto-format all Swift sources |
 | `make secrets` | **gitleaks secret scan** of the working tree **and** full git history — must be clean before a PR |
-| `make project` | Regenerate `macos/TokenMon.xcodeproj` with [XcodeGen](https://github.com/yonaskolb/XcodeGen) |
+| `make project` | Regenerate `macos/swift/TokenMon.xcodeproj` with [XcodeGen](https://github.com/yonaskolb/XcodeGen) |
 | `make icon` | Regenerate the app icon asset catalog |
 | `make check` | Verify the Xcode toolchain (`xcode-select`, versions) |
 | `make open` | Open the project in Xcode |
@@ -126,24 +126,24 @@ The targets below run from `macos/`.
 
 ### Signing & distribution
 
-`make release` auto-detects **Developer ID Application** / **Installer** certs from your keychain (any team). Without them it falls back to ad-hoc signing and an unsigned `.pkg`. Optional notarization: `make release NOTARY=1` (see [macos/docs/NOTARIZATION.md](macos/docs/NOTARIZATION.md)).
+`make release` auto-detects **Developer ID Application** / **Installer** certs from your keychain (any team). Without them it falls back to ad-hoc signing and an unsigned `.pkg`. Optional notarization: `make release NOTARY=1` (see [macos/swift/docs/NOTARIZATION.md](macos/swift/docs/NOTARIZATION.md)).
 
 ### Regenerating the project
 
-After adding or removing source files: `make -C macos project` (requires [XcodeGen](https://github.com/yonaskolb/XcodeGen)). Regenerate the app icon with `make -C macos icon`.
+After adding or removing source files: `make -C macos/swift project` (requires [XcodeGen](https://github.com/yonaskolb/XcodeGen)). Regenerate the app icon with `make -C macos/swift icon`.
 
 ## Testing & linting
 
 ```bash
-make -C macos test        # full Xcode unit test suite
-make -C macos test-core   # CLT-only parsers/builders (no app host)
-make -C macos lint        # SwiftLint strict gate (must pass before a PR)
-make -C macos lint-fix    # auto-fix issues, then re-run the strict gate
-make -C macos format      # SwiftFormat drift gate
-make -C macos secrets     # gitleaks secret scan (working tree + full history)
+make -C macos/swift test        # full Xcode unit test suite
+make -C macos/swift test-core   # CLT-only parsers/builders (no app host)
+make -C macos/swift lint        # SwiftLint strict gate (must pass before a PR)
+make -C macos/swift lint-fix    # auto-fix issues, then re-run the strict gate
+make -C macos/swift format      # SwiftFormat drift gate
+make -C macos/swift secrets     # gitleaks secret scan (working tree + full history)
 ```
 
-`make lint` runs `swiftlint lint --strict`, so **every warning is treated as an error**. Configuration lives in `macos/.swiftlint.yml`. Keep it green before opening a PR.
+`make lint` runs `swiftlint lint --strict`, so **every warning is treated as an error**. Configuration lives in `macos/swift/.swiftlint.yml`. Keep it green before opening a PR.
 
 ## Repository layout
 
@@ -151,8 +151,8 @@ One repository, several apps. The Swift app is the behavior reference; the Rust 
 
 | Folder | What | Build and test with |
 |---|---|---|
-| `macos/` | The shipping macOS app (Swift, Xcode) | `make -C macos <target>` (see [macOS app](#macos-app-swift)) |
-| `macos-rust/` | Rust macOS client, beta, built next to the Swift app ([#89](https://github.com/tokenmonitor/token_monitor/issues/89)); bundle id `com.modelmonitor.app.rust`, own data folder | `make -C macos-rust <target>` |
+| `macos/swift/` | The shipping macOS app (Swift, Xcode) | `make -C macos/swift <target>` (see [macOS app](#macos-app-swift)) |
+| `macos/rust/` | Rust macOS client, beta, built next to the Swift app ([#89](https://github.com/tokenmonitor/token_monitor/issues/89)); bundle id `com.modelmonitor.app.rust`, own data folder | `make -C macos/rust <target>` |
 | `windows/` | The Windows app (Rust + Slint): tray shell, Win32 adapters, MSI | `make -C windows <target>` |
 | `common/` | Shared Rust: core, the seven providers, UI kit, platform traits, app library, fuzzing, CI scripts | `make -C common <target>` |
 | `skills/` | Engineering skills for agents and contributors | |
@@ -160,7 +160,7 @@ One repository, several apps. The Swift app is the behavior reference; the Rust 
 
 The Rust crates form one Cargo workspace at the repository root (`Cargo.toml`), so `cargo` works from any folder.
 
-### Rust Makefiles (common, windows, macos-rust)
+### Rust Makefiles (common, windows, macos/rust)
 
 Run each as `make -C <folder> <target>` from the repository root. The gate before any push is `make -C common clippy` (fmt, then clippy with `-D warnings`, fuzz harnesses included), then `cargo test --workspace`, then `make -C common parity`.
 
@@ -168,7 +168,7 @@ Run each as `make -C <folder> <target>` from the repository root. The gate befor
 |---|---|
 | `common/` | `help`, `test`, `clippy`, `lint`, `fmt`, `fuzz-check`, `parity`, `coverage` |
 | `windows/` | the same, plus `build`, `release`, `run`, `run-debug`, `smoke`, `xcheck` (lint Windows code from macOS/Linux), `tools`, `installer` (MSI), `zip`, `dist`, `install`, `uninstall`, `clean`, `distclean`. Targets marked `[W]` need a Windows host. See [windows/README.md](windows/README.md) |
-| `macos-rust/` | `build` (ad-hoc signed `.app` into `target/rust-beta/`), `run` (real mode; asks once to read the Swift app's Keychain item), `run-mock` (local mock OpenRouter, no credentials), `stop`, `test`, `pkg` (unsigned installer; set `DEVELOPER_ID_INSTALLER` to sign), `clean` |
+| `macos/rust/` | `build` (ad-hoc signed `.app` into `target/rust-beta/`), `run` (real mode; asks once to read the Swift app's Keychain item), `run-mock` (local mock OpenRouter, no credentials), `stop`, `test`, `pkg` (unsigned installer; set `DEVELOPER_ID_INSTALLER` to sign), `clean` |
 
 `make -C <folder> help` lists the targets of any folder.
 
@@ -178,10 +178,10 @@ The root `Makefile` runs the whole release: `make release VERSION=1.15.0` bumps 
 
 ### macOS app (Swift)
 
-The layout of `macos/`:
+The layout of `macos/swift/`:
 
 ```
-macos/
+macos/swift/
   TokenMon/
     App/           Entry point, AppModel service graph, AppDelegate
     Core/          Networking, polling, storage, usage maths, utilities (no UI frameworks)
@@ -198,14 +198,14 @@ macos/
 
 ## Adding a provider
 
-Each provider lives in `macos/TokenMon/Providers/<Name>/` and implements the same pieces:
+Each provider lives in `macos/swift/TokenMon/Providers/<Name>/` and implements the same pieces:
 
 1. **Session**: a `ProviderAuthSession` subclass (cookie sign-in) with its `ProviderSignInProviding.signInConfig`, or a key-based session like OpenRouter's.
 2. **Client and models**: fetches and parses the provider's usage into a snapshot.
 3. **Poller**: a `ProviderUsagePoller` that runs its fetch through `ProviderRefresh.run` and reports its headline percentage, reset instant and account for the menu bar and alerts.
 4. **Panel**: the dropdown tab.
 
-Then add a `MonitorProvider` case (name, accent colour, whether it has a menu-bar graph), one `ProviderRegistry` entry in `AppModel`, its panel in `MenuBarPanelView` and its card in the Overview. Tests go in `macos/TokenMonTests/Providers/<Name>/`. Architecture details: [macos/docs/ARCHITECTURE.md](macos/docs/ARCHITECTURE.md).
+Then add a `MonitorProvider` case (name, accent colour, whether it has a menu-bar graph), one `ProviderRegistry` entry in `AppModel`, its panel in `MenuBarPanelView` and its card in the Overview. Tests go in `macos/swift/TokenMonTests/Providers/<Name>/`. Architecture details: [macos/swift/docs/ARCHITECTURE.md](macos/swift/docs/ARCHITECTURE.md).
 
 ## Privacy
 
@@ -229,18 +229,18 @@ Then add a `MonitorProvider` case (name, accent colour, whether it has a menu-ba
 
 | Doc | Contents |
 |-----|----------|
-| [macos/docs/ARCHITECTURE.md](macos/docs/ARCHITECTURE.md) | Module map and data flow |
+| [macos/swift/docs/ARCHITECTURE.md](macos/swift/docs/ARCHITECTURE.md) | Module map and data flow |
 | [docs/AUTH_AND_ENDPOINTS.md](docs/AUTH_AND_ENDPOINTS.md) | Auth model, endpoints, usage-window limitations |
-| [macos/docs/NOTARIZATION.md](macos/docs/NOTARIZATION.md) | Developer ID signing and notarization |
+| [macos/swift/docs/NOTARIZATION.md](macos/swift/docs/NOTARIZATION.md) | Developer ID signing and notarization |
 | [windows/README.md](windows/README.md) | Windows app: build, run, installer |
 | [windows/docs/PARITY.md](windows/docs/PARITY.md) | Swift-to-Rust test parity ledger and divergences |
-| [macos-rust/docs/RUST_M0_REPORT.md](macos-rust/docs/RUST_M0_REPORT.md) | Rust macOS client spike report |
+| [macos/rust/docs/RUST_M0_REPORT.md](macos/rust/docs/RUST_M0_REPORT.md) | Rust macOS client spike report |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to develop and open PRs |
 | [SECURITY.md](SECURITY.md) | How to report vulnerabilities |
 
 ## Distribution
 
-For a signed, notarized release build, see [macos/docs/NOTARIZATION.md](macos/docs/NOTARIZATION.md) and `macos/scripts/notarize.sh`.
+For a signed, notarized release build, see [macos/swift/docs/NOTARIZATION.md](macos/swift/docs/NOTARIZATION.md) and `macos/swift/scripts/notarize.sh`.
 
 ## Notes on usage windows
 

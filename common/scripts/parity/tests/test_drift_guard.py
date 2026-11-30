@@ -35,17 +35,17 @@ def fetcher(issues: list[dict]):
 class ClassifyAndReferenceTests(unittest.TestCase):
     def test_classify(self) -> None:
         mac, win = dg.classify(
-            ["macos/TokenMon/App/A.swift", "macos/TokenMonTests/X.swift", "macos/Tests/Manual/CoreTestsMain.swift",
-             "windows/docs/PARITY.md", "README.md", "macos/TokenMon.xcodeproj/project.pbxproj", "",
-             "macos/TokenMon/Resources/Info.plist", "macos/project.yml", "macos/Makefile", "macos/scripts/notarize.sh",
-             "windows/Makefile", "docs/x.md", "macos/docs/NOTARIZATION.md", "TokenMon/App/Old.swift", "project.yml",
+            ["macos/swift/TokenMon/App/A.swift", "macos/swift/TokenMonTests/X.swift", "macos/swift/Tests/Manual/CoreTestsMain.swift",
+             "windows/docs/PARITY.md", "README.md", "macos/swift/TokenMon.xcodeproj/project.pbxproj", "",
+             "macos/swift/TokenMon/Resources/Info.plist", "macos/swift/project.yml", "macos/swift/Makefile", "macos/swift/scripts/notarize.sh",
+             "windows/Makefile", "docs/x.md", "macos/swift/docs/NOTARIZATION.md", "TokenMon/App/Old.swift", "project.yml",
              "Makefile", ".github/workflows/ci.yml"]
         )
         self.assertEqual(
             mac,
-            ["macos/TokenMon/App/A.swift", "macos/TokenMonTests/X.swift", "macos/Tests/Manual/CoreTestsMain.swift",
-             "macos/TokenMon.xcodeproj/project.pbxproj", "macos/TokenMon/Resources/Info.plist", "macos/project.yml",
-             "macos/Makefile", "macos/scripts/notarize.sh"],
+            ["macos/swift/TokenMon/App/A.swift", "macos/swift/TokenMonTests/X.swift", "macos/swift/Tests/Manual/CoreTestsMain.swift",
+             "macos/swift/TokenMon.xcodeproj/project.pbxproj", "macos/swift/TokenMon/Resources/Info.plist", "macos/swift/project.yml",
+             "macos/swift/Makefile", "macos/swift/scripts/notarize.sh"],
         )
         self.assertEqual(win, ["windows/docs/PARITY.md", "windows/Makefile"])
 
@@ -73,50 +73,50 @@ class EvaluateTests(unittest.TestCase):
 
     def test_macos_with_windows_change_passes_without_api(self) -> None:
         fetch = fetcher([])
-        result = dg.evaluate(["macos/TokenMon/A.swift", "windows/crates/a.rs"], "", [], REPO, fetch)
+        result = dg.evaluate(["macos/swift/TokenMon/A.swift", "windows/crates/a.rs"], "", [], REPO, fetch)
         self.assertTrue(result.ok)
         self.assertEqual(fetch.calls, [])
 
     def test_macos_with_shared_common_crate_change_passes_without_api(self) -> None:
         # Shared code under common/ carries the Windows port as well.
         fetch = fetcher([])
-        result = dg.evaluate(["macos/TokenMon/A.swift", "common/crates/tokenmon-core/src/a.rs"], "", [], REPO, fetch)
+        result = dg.evaluate(["macos/swift/TokenMon/A.swift", "common/crates/tokenmon-core/src/a.rs"], "", [], REPO, fetch)
         self.assertTrue(result.ok)
         self.assertEqual(fetch.calls, [])
 
     def test_macos_with_common_docs_change_only_still_needs_parity(self) -> None:
         # Only code (crates) and the ledger count as a port, not other files under common/.
-        result = dg.evaluate(["macos/TokenMon/A.swift", "common/scripts/ci/detect.sh"], "x", [SHA], REPO, fetcher([]))
+        result = dg.evaluate(["macos/swift/TokenMon/A.swift", "common/scripts/ci/detect.sh"], "x", [SHA], REPO, fetcher([]))
         self.assertTrue(result.needs_parity)
 
     def test_macos_only_without_issue_fails(self) -> None:
-        result = dg.evaluate(["macos/TokenMon/A.swift"], "fix: thing", [SHA], REPO, fetcher([]))
+        result = dg.evaluate(["macos/swift/TokenMon/A.swift"], "fix: thing", [SHA], REPO, fetcher([]))
         self.assertTrue(result.needs_parity)
         self.assertFalse(result.ok)
 
     def test_reference_to_open_labeled_issue_passes(self) -> None:
-        result = dg.evaluate(["macos/TokenMonTests/A.swift"], "Refs #42", [SHA], REPO, fetcher([PARITY_ISSUE]))
+        result = dg.evaluate(["macos/swift/TokenMonTests/A.swift"], "Refs #42", [SHA], REPO, fetcher([PARITY_ISSUE]))
         self.assertTrue(result.ok)
         self.assertEqual([i["number"] for i in result.matched_by_reference], [42])
 
     def test_reference_to_other_issue_fails(self) -> None:
         # #41 is closed, unlabeled, or a pull request: the listing of open windows-parity issues omits it.
-        result = dg.evaluate(["macos/Tests/Manual/C.swift"], "Refs #41", [SHA], REPO, fetcher([PARITY_ISSUE]))
+        result = dg.evaluate(["macos/swift/Tests/Manual/C.swift"], "Refs #41", [SHA], REPO, fetcher([PARITY_ISSUE]))
         self.assertFalse(result.ok)
 
     def test_issue_mentioning_the_commit_passes(self) -> None:
         issue = dict(PARITY_ISSUE, body=f"Upstream merge {SHA[:10]} needs porting")
-        result = dg.evaluate(["macos/TokenMon/A.swift"], "Merge pull request #49 from upstream", [SHA], REPO, fetcher([issue]))
+        result = dg.evaluate(["macos/swift/TokenMon/A.swift"], "Merge pull request #49 from upstream", [SHA], REPO, fetcher([issue]))
         self.assertTrue(result.ok)
         self.assertEqual(result.matched_by_sha[0][1], SHA)
 
     def test_missing_token_or_api_error_fails_closed(self) -> None:
-        self.assertFalse(dg.evaluate(["macos/TokenMon/A.swift"], "Refs #42", [], REPO, None).ok)
+        self.assertFalse(dg.evaluate(["macos/swift/TokenMon/A.swift"], "Refs #42", [], REPO, None).ok)
 
         def broken(repo: str) -> list[dict]:
             raise urllib.error.URLError("boom")
 
-        result = dg.evaluate(["macos/TokenMon/A.swift"], "Refs #42", [], REPO, broken)
+        result = dg.evaluate(["macos/swift/TokenMon/A.swift"], "Refs #42", [], REPO, broken)
         self.assertFalse(result.ok)
         self.assertIn("boom", result.error)
 
@@ -260,7 +260,7 @@ class OtherMacChangesTests(unittest.TestCase):
     def test_windows_docs_do_not_count(self) -> None:
         # The issue's PR 1: a new pace rule plus a README typo fix.
         result = dg.evaluate(
-            ["macos/TokenMon/Core/Usage/DailyBudgetPace.swift", "windows/README.md", "windows/docs/spec/01.md"],
+            ["macos/swift/TokenMon/Core/Usage/DailyBudgetPace.swift", "windows/README.md", "windows/docs/spec/01.md"],
             "", [SHA], REPO, fetcher([]),
         )
         self.assertTrue(result.other_changes_unported)
@@ -268,12 +268,12 @@ class OtherMacChangesTests(unittest.TestCase):
 
     def test_windows_code_or_ledger_counts(self) -> None:
         for path in ("common/crates/tokenmon-core/src/pace.rs", "windows/docs/PARITY.md"):
-            result = dg.evaluate(["macos/TokenMon/Core/Usage/DailyBudgetPace.swift", path], "", [SHA], REPO, fetcher([]))
+            result = dg.evaluate(["macos/swift/TokenMon/Core/Usage/DailyBudgetPace.swift", path], "", [SHA], REPO, fetcher([]))
             self.assertTrue(result.ok, path)
 
     def test_trailer_counts(self) -> None:
         text = "fix(menubar): spacing\n\nWindows-Parity: macOS-only NSStatusItem padding\n"
-        result = dg.evaluate(["macos/TokenMon/UI/MenuBar/X.swift"], text, [SHA], REPO, fetcher([]))
+        result = dg.evaluate(["macos/swift/TokenMon/UI/MenuBar/X.swift"], text, [SHA], REPO, fetcher([]))
         self.assertEqual(result.trailer, "macOS-only NSStatusItem padding")
         self.assertTrue(result.ok)
         self.assertEqual(dg.find_trailer("Windows-Parity:   \n"), "")
@@ -353,24 +353,24 @@ class MainTests(unittest.TestCase):
         return code, out.getvalue(), summary.read_text()
 
     def test_failure_summary_explains_the_fix(self) -> None:
-        code, out, summary = self.run_main("macos/TokenMon/App/A.swift\n", "fix: x", [])
+        code, out, summary = self.run_main("macos/swift/TokenMon/App/A.swift\n", "fix: x", [])
         self.assertEqual(code, 1)
         self.assertIn("Result: FAIL", summary)
         self.assertIn("Windows parity needed", summary)
         self.assertIn("Rule B", summary)
         self.assertIn("How to fix", summary)
         self.assertIn(SHA[:12], summary)
-        self.assertIn("`macos/TokenMon/App/A.swift`", summary)
+        self.assertIn("`macos/swift/TokenMon/App/A.swift`", summary)
         self.assertIn("::error title=Windows parity needed::", out)
 
     def test_pass_summary(self) -> None:
-        code, _, summary = self.run_main("macos/TokenMon/App/A.swift\n", "Refs #42", [PARITY_ISSUE])
+        code, _, summary = self.run_main("macos/swift/TokenMon/App/A.swift\n", "Refs #42", [PARITY_ISSUE])
         self.assertEqual(code, 0)
         self.assertIn("Result: PASS", summary)
         self.assertIn("[#42]", summary)
 
     def test_no_token_fails_when_api_is_needed(self) -> None:
-        code, _, summary = self.run_main("macos/TokenMon/App/A.swift\n", "Refs #42", None)
+        code, _, summary = self.run_main("macos/swift/TokenMon/App/A.swift\n", "Refs #42", None)
         self.assertEqual(code, 1)
         self.assertIn("no GitHub token", summary)
 

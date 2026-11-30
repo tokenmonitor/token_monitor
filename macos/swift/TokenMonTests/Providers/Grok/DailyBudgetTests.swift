@@ -659,7 +659,7 @@ final class DailyBudgetTests: XCTestCase {
         let url = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent()
-            .deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("common/testdata/pace_captions.json")
         let data = try Data(contentsOf: url)
         let doc = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])

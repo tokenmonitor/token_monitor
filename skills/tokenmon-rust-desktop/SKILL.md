@@ -21,7 +21,7 @@ triggers:
 
 # TokenMon Rust desktop ports
 
-The macOS app (Swift, `macos/`) is the source of truth for behavior. The
+The macOS app (Swift, `macos/swift/`) is the source of truth for behavior. The
 Windows port (`windows/` plus the shared crates in `common/`, Rust + Slint)
 mirrors it test for test, and the Linux port will build on `common/` too
 (issue #71).

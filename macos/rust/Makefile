@@ -1,10 +1,10 @@
 # Makefile - TokenMon Rust macOS client (beta; issue #89). Separate bundle id,
-# data directory and Keychain items from the Swift app in ../macos.
+# data directory and Keychain items from the Swift app in ../swift.
 .PHONY: default help build run run-mock stop test pkg clean
 
 default: help
 
-ROOT       := $(abspath $(CURDIR)/..)
+ROOT       := $(abspath $(CURDIR)/../..)
 APP_NAME   := TokenMon (Rust beta)
 BUNDLE_ID  := com.modelmonitor.app.rust
 OUT_DIR    := $(ROOT)/target/rust-beta
@@ -26,7 +26,7 @@ test: ## Run the macOS client crate tests
 run: build ## Build and launch the beta with your real providers (reads the Swift app's Keychain item read-only; macOS asks "Always Allow" once)
 	@pkill -f "$(OUT_DIR)" 2>/dev/null || true
 	@"$(APP)/Contents/MacOS/tokenmon-macos" >/tmp/tokenmon-rust-beta.log 2>&1 &
-	@printf "Rust beta running in the menu bar (log: /tmp/tokenmon-rust-beta.log). Stop it with: make -C macos-rust stop\n"
+	@printf "Rust beta running in the menu bar (log: /tmp/tokenmon-rust-beta.log). Stop it with: make -C macos/rust stop\n"
 
 run-mock: build ## Build and launch the beta against a local mock OpenRouter (no credentials, no Keychain)
 	@pkill -f "$(OUT_DIR)" 2>/dev/null || true

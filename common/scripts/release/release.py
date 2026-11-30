@@ -128,8 +128,8 @@ def bump_text(kind: str, text: str, current: str, version: str) -> str:
 
 VERSION_FILES = [
     ("cargo", "Cargo.toml"),
-    ("project", "macos/project.yml"),
-    ("pbxproj", "macos/TokenMon.xcodeproj/project.pbxproj"),
+    ("project", "macos/swift/project.yml"),
+    ("pbxproj", "macos/swift/TokenMon.xcodeproj/project.pbxproj"),
 ]
 
 
