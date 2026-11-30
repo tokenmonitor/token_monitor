@@ -1,6 +1,6 @@
 # macOS: one folder, then a complete Rust port
 
-Status: approved 2026-11-29; phases 1 to 8 in progress on PR #90.
+Status: approved 2026-11-29; phases 1 to 8 done on PR #90 (not merged); phase 9 open.
 
 ## Goal
 
@@ -86,14 +86,16 @@ After one release with Rust as the default and no regression that needs the Swif
 - Tag the last Swift commit `swift-final`.
 - Delete `macos/swift/`; the tag keeps it reachable.
 - Remove the Swift CI jobs, coverage upload and release steps.
+- Move the Windows parity check from the Swift tests to the Rust macOS tests.
 - Move `macos/rust/` up to `macos/`.
 
 ## Decisions
 
 1. **Bundle id.** The Rust app takes `com.modelmonitor.app` when it becomes the default. With the same Team ID, the Keychain item, preferences and login item carry over without prompts, and the Swift in-app updater accepts it, so Swift users update straight to Rust.
 2. **Archive form.** The last Swift commit is tagged `swift-final` and `macos/swift/` is deleted; git keeps the history.
-3. **Parity ledger.** The Windows parity check moves from the Swift tests to the Rust macOS tests.
+3. **Parity ledger.** When the Swift app is archived, the Windows parity check moves from the Swift tests to the Rust macOS tests (Phase 9).
+4. **Data folder.** The Rust app keeps its own data folder, `~/Library/Application Support/com.modelmonitor.app`, and imports the Swift history and preferences once; some Swift history files are renamed on import, so the two apps do not share one folder.
 
 ## Order and size
 
-Phases 1 to 8 and the parity ledger change land in PR #90, one commit per concern. Phase 9 is a separate PR after one release with Rust as the default.
+Phases 1 to 8 land in PR #90, one commit per concern; the feature audit is `macos/rust/docs/SWIFT_FEATURE_AUDIT.md`. Phase 9, with the parity ledger change, is a separate PR after one release with Rust as the default.
