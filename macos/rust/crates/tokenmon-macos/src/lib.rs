@@ -25,6 +25,7 @@ pub mod secrets;
 pub mod services;
 pub mod skia_status;
 pub mod status_layout;
+pub mod update;
 
 #[cfg(target_os = "macos")]
 pub mod shell;

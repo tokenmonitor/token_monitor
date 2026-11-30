@@ -21,7 +21,9 @@ fn archive_err(msg: &str) -> InstallError {
 /// drive letters, backslashes, alternate data streams), more than 10 000
 /// entries, and archives whose declared or actual uncompressed size exceeds
 /// `max_total` bytes (the actual size is enforced while copying, so a lying
-/// header cannot bypass it).
+/// header cannot bypass it). On Unix each file keeps the permission bits the
+/// archive records (setuid, setgid and sticky bits are dropped), so an app
+/// bundle's executable stays executable.
 ///
 /// # Errors
 ///
@@ -75,6 +77,13 @@ pub fn extract_zip(zip_path: &Path, dest: &Path, max_total: u64) -> Result<(), I
             return Err(archive_err("The release zip is unexpectedly large."));
         }
         remaining -= written;
+        #[cfg(unix)]
+        if let Some(mode) = entry.unix_mode() {
+            use std::os::unix::fs::PermissionsExt;
+            // Owner/group/other read, write and execute bits only.
+            fs::set_permissions(&target, fs::Permissions::from_mode(mode & 0o755))
+                .map_err(|_| archive_err("The release zip could not be read."))?;
+        }
     }
     Ok(())
 }

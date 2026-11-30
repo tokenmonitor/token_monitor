@@ -88,6 +88,11 @@ impl PanelWindow {
         let _ = self.window.hide();
     }
 
+    /// Shows or hides the footer's update pill.
+    pub fn set_update_pill(&self, pill: Option<&tokenmon_ui::panels::common::UpdatePillVm>) {
+        bridge::apply_update_pill(&self.window, pill);
+    }
+
     /// Fills the window from `view` and selects its body.
     pub fn apply(&self, view: &PanelView, rows: &[RowVm]) {
         let w = &self.window;
