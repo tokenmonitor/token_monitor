@@ -1,53 +1,78 @@
-//! Identity of the Rust beta bundle and where it keeps its data.
+//! Identity of the macOS app bundle and where it keeps its data.
 //!
-//! The beta never shares a bundle id, data directory or Keychain item with the
-//! Swift app (issue #89 section 2.4), so both can run and be uninstalled
-//! independently.
+//! The bundle is `TokenMon.app` with the Swift app's bundle identifier, so it
+//! replaces the Swift app in place: the Swift updater accepts it, and the
+//! Keychain item and login item carry over. Its data folder is its own; the
+//! Swift app's history and preferences are imported once.
 
 use std::path::{Path, PathBuf};
 
-/// Bundle identifier of the beta (the Swift app is `com.modelmonitor.app`).
-pub const BUNDLE_ID: &str = "com.modelmonitor.app.rust";
+/// Bundle identifier (the Swift app's).
+pub const BUNDLE_ID: &str = "com.modelmonitor.app";
 
 /// Name shown in Finder, the Dock-less app switcher and Activity Monitor.
-pub const DISPLAY_NAME: &str = "TokenMon (Rust beta)";
+pub const DISPLAY_NAME: &str = "TokenMon";
+
+/// Icon file in `Contents/Resources` (without the `.icns` extension).
+pub const ICON_NAME: &str = "AppIcon";
 
 /// File name of the executable inside `Contents/MacOS`.
 pub const EXECUTABLE_NAME: &str = "tokenmon-macos";
 
-/// Folder under `~/Library/Application Support` that holds the beta's data.
-pub const DATA_DIR_NAME: &str = "TokenMon-RustBeta";
+/// Folder under `~/Library/Application Support` that holds the app's data.
+pub const DATA_DIR_NAME: &str = "com.modelmonitor.app";
+
+/// The folder the beta builds used, moved to [`DATA_DIR_NAME`] once.
+pub const LEGACY_DATA_DIR_NAME: &str = "TokenMon-RustBeta";
 
 /// The base directory handed to `AppPaths::new` for `home`.
 ///
 /// Note: `AppPaths::directory()` appends its own fixed `TokenMon` folder, so
-/// the files end up in `<base>/TokenMon` (a gap recorded in the M0 report).
+/// the files end up in `<base>/TokenMon`.
 ///
 /// ```
 /// use std::path::Path;
 /// let base = tokenmon_macos::bundle::data_base_dir(Path::new("/Users/me"));
-/// assert!(base.ends_with("Library/Application Support/TokenMon-RustBeta"));
+/// assert!(base.ends_with("Library/Application Support/com.modelmonitor.app"));
 /// ```
 pub fn data_base_dir(home: &Path) -> PathBuf {
-    home.join("Library")
-        .join("Application Support")
-        .join(DATA_DIR_NAME)
+    application_support(home).join(DATA_DIR_NAME)
 }
 
-/// The `Info.plist` of the beta: an agent app (no Dock icon, no main menu)
-/// with the beta's identity. `version` is the workspace version.
+fn application_support(home: &Path) -> PathBuf {
+    home.join("Library").join("Application Support")
+}
+
+/// Moves the beta builds' data folder to [`data_base_dir`] when only the old
+/// one exists. Returns whether it moved anything.
+///
+/// # Errors
+/// The rename failed; both folders are then as they were.
+pub fn move_legacy_data_dir(home: &Path) -> std::io::Result<bool> {
+    let old = application_support(home).join(LEGACY_DATA_DIR_NAME);
+    let new = data_base_dir(home);
+    if new.exists() || !old.is_dir() {
+        return Ok(false);
+    }
+    std::fs::rename(&old, &new)?;
+    Ok(true)
+}
+
+/// The `Info.plist`: an agent app (no Dock icon, no main menu) with the app's
+/// identity and icon. `version` is the workspace version.
 ///
 /// ```
 /// let plist = tokenmon_macos::bundle::info_plist("1.2.3");
 /// assert!(plist.contains("<key>LSUIElement</key>\n\t<true/>"));
-/// assert!(plist.contains("com.modelmonitor.app.rust"));
+/// assert!(plist.contains("<string>com.modelmonitor.app</string>"));
 /// ```
 pub fn info_plist(version: &str) -> String {
-    let rows: [(&str, String); 11] = [
+    let rows: [(&str, String); 12] = [
         ("CFBundleIdentifier", plist_string(BUNDLE_ID)),
         ("CFBundleName", plist_string(DISPLAY_NAME)),
         ("CFBundleDisplayName", plist_string(DISPLAY_NAME)),
         ("CFBundleExecutable", plist_string(EXECUTABLE_NAME)),
+        ("CFBundleIconFile", plist_string(ICON_NAME)),
         ("CFBundlePackageType", plist_string("APPL")),
         ("CFBundleShortVersionString", plist_string(version)),
         ("CFBundleVersion", plist_string(version)),

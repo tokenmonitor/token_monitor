@@ -4,7 +4,7 @@
 # Usage: panel_behavior.sh OUT_DIR
 set -eu
 ROOT=$(cd "$(dirname "$0")/../../../.." && pwd)
-APP="$ROOT/target/rust-beta/TokenMon (Rust beta).app/Contents/MacOS/tokenmon-macos"
+APP="$ROOT/target/macos/TokenMon.app/Contents/MacOS/tokenmon-macos"
 OUT=${1:?output directory}
 mkdir -p "$OUT"
 

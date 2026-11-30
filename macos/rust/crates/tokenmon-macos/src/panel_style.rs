@@ -40,14 +40,16 @@ pub const REGULAR_WEIGHT: i32 = 565;
 /// Weight of semibold text.
 pub const SEMIBOLD_WEIGHT: i32 = 780;
 
-/// What the Accounts tab says about where this beta keeps sessions. Every
-/// sentence must stay true of `seed_vault_from_swift` and the per-process
-/// vault key in `secrets.rs`.
+/// What the Accounts tab says about where sessions are kept: the Swift app's
+/// note, with this app's data folder ([`crate::bundle::data_base_dir`] plus
+/// the `TokenMon` folder `AppPaths` adds). Every sentence must stay true of
+/// the Keychain vault (`keychain`) and the label files.
 pub const MAC_PRIVACY_NOTE: &str = "TokenMon has no servers and never reads or stores your \
-passwords. This beta reads the sessions the TokenMon app keeps in your login Keychain, without \
-changing them, and holds a copy only while it runs: the file in ~/Library/Application \
-Support/TokenMon-RustBeta is encrypted with a key that is never written to disk. A session is \
-sent only to the provider it belongs to, and signing out here removes the beta's copy.";
+passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the \
+session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. \
+Non-secret labels such as your email stay in ~/Library/Application \
+Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and \
+signing out deletes it.";
 
 /// Dresses the Settings window for macOS: the system font, no Windows-only
 /// desktop menu row, and the Mac privacy note.
