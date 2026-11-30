@@ -7,7 +7,7 @@
 # Usage: menubar_screens.sh OUT_DIR
 set -eu
 ROOT=$(cd "$(dirname "$0")/../../../.." && pwd)
-APP="$ROOT/target/rust-beta/TokenMon (Rust beta).app/Contents/MacOS/tokenmon-macos"
+APP="$ROOT/target/macos/TokenMon.app/Contents/MacOS/tokenmon-macos"
 OUT=${1:?output directory}
 BAR_RECT=${BAR_RECT:-2900,0,500,36}
 PANEL_RECT=${PANEL_RECT:-2930,0,460,650}

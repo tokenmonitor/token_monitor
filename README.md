@@ -4,7 +4,7 @@
   <img src="docs/tokenmon-logo.png" alt="TokenMon" width="280">
 </p>
 
-TokenMon is a menu bar / tray app that shows how much of your AI usage allowances you have used, across the coding assistants, chat subscriptions and model APIs you connect, in real time. The shipping macOS app is native Swift; the Windows app and the Rust macOS beta are Rust. See [Repository layout](#repository-layout) for which folder is which.
+TokenMon is a menu bar / tray app that shows how much of your AI usage allowances you have used, across the coding assistants, chat subscriptions and model APIs you connect, in real time. The macOS and Windows apps are Rust and share one backend; the earlier native Swift macOS app is kept in `macos/swift/` until it is archived. See [Repository layout](#repository-layout) for which folder is which.
 
 [![Platform](https://img.shields.io/badge/platform-macOS%2014%2B-blue)](https://github.com/tokenmonitor/token_monitor)
 [![Swift](https://img.shields.io/badge/Swift-5.10-orange)](https://www.swift.org)
@@ -58,7 +58,7 @@ Every window is anchored to the provider's own reset metadata (`resetsAt`, billi
 
 ## Getting started (macOS Swift app)
 
-The Windows app and the Rust macOS beta have their own instructions: see [windows/README.md](windows/README.md) and the Rust Makefile table under [Repository layout](#repository-layout).
+The Rust macOS app and the Windows app have their own instructions: see [macos/README.md](macos/README.md), [windows/README.md](windows/README.md) and the Rust Makefile table under [Repository layout](#repository-layout).
 
 ### 1. Clone and open
 
@@ -151,8 +151,8 @@ One repository, several apps. The Swift app is the behavior reference; the Rust 
 
 | Folder | What | Build and test with |
 |---|---|---|
-| `macos/swift/` | The shipping macOS app (Swift, Xcode) | `make -C macos/swift <target>` (see [macOS app](#macos-app-swift)) |
-| `macos/rust/` | Rust macOS client, beta, built next to the Swift app ([#89](https://github.com/tokenmonitor/token_monitor/issues/89)); bundle id `com.modelmonitor.app.rust`, own data folder | `make -C macos/rust <target>` |
+| `macos/swift/` | The Swift macOS app, replaced by `macos/rust/` and kept until it is archived (Swift, Xcode) | `make -C macos/swift <target>` (see [macOS app](#macos-app-swift)) |
+| `macos/rust/` | The macOS app (Rust + Slint, AppKit and WebKit adapters); `TokenMon.app` with the Swift app's bundle id `com.modelmonitor.app`, so it replaces the Swift app in place | `make -C macos/rust <target>` |
 | `windows/` | The Windows app (Rust + Slint): tray shell, Win32 adapters, MSI | `make -C windows <target>` |
 | `common/` | Shared Rust: core, the seven providers, UI kit, platform traits, app library, fuzzing, CI scripts | `make -C common <target>` |
 | `skills/` | Engineering skills for agents and contributors | |
@@ -168,7 +168,7 @@ Run each as `make -C <folder> <target>` from the repository root. The gate befor
 |---|---|
 | `common/` | `help`, `test`, `clippy`, `lint`, `fmt`, `fuzz-check`, `parity`, `coverage` |
 | `windows/` | the same, plus `build`, `release`, `run`, `run-debug`, `smoke`, `xcheck` (lint Windows code from macOS/Linux), `tools`, `installer` (MSI), `zip`, `dist`, `install`, `uninstall`, `clean`, `distclean`. Targets marked `[W]` need a Windows host. See [windows/README.md](windows/README.md) |
-| `macos/rust/` | `build` (ad-hoc signed `.app` into `target/rust-beta/`), `run` (real mode; asks once to read the Swift app's Keychain item), `run-mock` (local mock OpenRouter, no credentials), `stop`, `test`, `pkg` (unsigned installer; set `DEVELOPER_ID_INSTALLER` to sign), `clean` |
+| `macos/rust/` | `build` (`TokenMon.app` into `target/macos/`, Developer ID signed when an identity is in the keychain, else ad hoc), `run` (real mode; an ad-hoc build asks once for Keychain access), `run-mock` (local mock OpenRouter, no credentials), `stop`, `test`, `pkg`, `zip` (the update zip), `dist` (both), `clean` |
 
 `make -C <folder> help` lists the targets of any folder.
 

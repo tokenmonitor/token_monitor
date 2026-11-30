@@ -374,3 +374,34 @@ fn codesign_refuses_an_unsigned_bundle() {
     assert!(matches!(e, InstallError::Verification(_)));
     assert_eq!(tokenmon_macos::update::signing_team(&s.installed), None);
 }
+
+/// Live: installs a real release zip (`TOKENMON_RELEASE_ZIP`, built by
+/// `make -C macos/rust zip`) over a temp install with the real `codesign`
+/// verifier. Skipped unless the variable is set.
+#[cfg(target_os = "macos")]
+#[test]
+fn live_install_of_a_built_zip() {
+    use tokenmon_macos::update::CodesignVerifier;
+    let Ok(path) = std::env::var("TOKENMON_RELEASE_ZIP") else {
+        return;
+    };
+    let zip = fs::read(path).unwrap();
+    let s = setup();
+    let relauncher = Arc::new(FakeRelauncher::default());
+    let installer = MacUpdateInstaller::new(MacInstallerParts {
+        bundle: Some(s.installed.clone()),
+        identifier: ID.to_owned(),
+        team: None,
+        process_id: 1,
+        work_root: s.work.clone(),
+        downloader: Arc::new(FakeDownloader(zip.clone())),
+        verifier: Arc::new(CodesignVerifier),
+        relauncher: relauncher.clone(),
+    });
+    let version = std::env::var("TOKENMON_RELEASE_VERSION").unwrap();
+    let outcome = block_on(installer.install(request(&zip, &version))).unwrap();
+    assert_eq!(outcome, InstallOutcome::Relaunching);
+    let info = CodesignVerifier.verify(&s.installed, ID, None).unwrap();
+    assert_eq!(info.version.to_string(), version);
+    assert!(leftovers(&s).is_empty(), "{:?}", leftovers(&s));
+}

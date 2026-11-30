@@ -12,6 +12,7 @@ TokenMon v1.15.0 UNRELEASED
  - new:the Rust client for macOS can open at login, through the same macOS login item service as the Swift app
  - new:the Rust client for macOS installs updates itself from the macOS release zip, after checking its checksum, signature, identity and version as the Swift app does
  - new:the Rust client for macOS signs in to providers in its own WebKit window, driven by the same sign-in steps as the Windows app; its cookies live only while the window is open
+ - change:the Rust client for macOS is TokenMon.app with the Swift app's bundle identifier and icon, so it replaces the Swift app in place; its data folder is ~/Library/Application Support/com.modelmonitor.app, and the beta folder moves there once
 
 TokenMon v1.14.0 2026-11-28
  - new:Windows app (Rust + Slint) with the same panels, providers, Settings, alerts and updater as the Mac app; ships as an MSI installer and a portable zip, follows the Windows light/dark theme, and installs per user

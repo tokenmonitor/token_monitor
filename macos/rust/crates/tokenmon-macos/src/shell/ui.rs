@@ -166,6 +166,11 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
         }
     };
     let _enter = runtime.enter();
+    match bundle::move_legacy_data_dir(&home) {
+        Ok(true) => tracing::info!("moved the beta data folder"),
+        Ok(false) => {}
+        Err(e) => tracing::warn!(error = %e, "could not move the beta data folder"),
+    }
     let paths = AppPaths::new(bundle::data_base_dir(&home));
     let Ok(dir) = paths.directory() else {
         eprintln!("cannot create the data directory");

@@ -3,13 +3,13 @@
 # and panel-open memory and CPU, for one renderer.
 #
 # Usage: bench_rust.sh [software|femtovg|skia] [RUNS]
-# Needs a bundle built by macos/rust/scripts/bundle-rust-beta.sh (with --features
+# Needs a bundle built by macos/rust/scripts/bundle.sh (with --features
 # femtovg or skia for those renderers). Uses the loopback mock, never real
 # credentials. Memory is `footprint` (phys_footprint, what Activity Monitor
 # shows); CPU is the cputime delta over a fixed window, in percent of one core.
 set -eu
 ROOT=$(cd "$(dirname "$0")/../../../.." && pwd)
-APP="$ROOT/target/rust-beta/TokenMon (Rust beta).app/Contents/MacOS/tokenmon-macos"
+APP="$ROOT/target/macos/TokenMon.app/Contents/MacOS/tokenmon-macos"
 RENDERER=${1:-software}
 RUNS=${2:-5}
 IDLE_SECONDS=${IDLE_SECONDS:-30}
