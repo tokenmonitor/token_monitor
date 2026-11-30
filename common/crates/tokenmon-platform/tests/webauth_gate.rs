@@ -250,6 +250,30 @@ fn navigation_policy_allows_only_provider_and_identity_hosts_over_https() {
     }
 }
 
+/// A frame embedded in the login page (the hCaptcha bot check) loads from a
+/// foreign host over https and must not be cancelled, or the page's "verify
+/// your browser" step hangs; the window's own page and popups stay gated, and
+/// no frame may load cleartext or non-https schemes.
+#[test]
+fn embedded_frames_may_load_foreign_https_hosts_but_the_page_may_not() {
+    use tokenmon_platform::webauth::gate::NavigationPolicy;
+    let p = NavigationPolicy::from_config(&claude_config());
+    let captcha =
+        "https://newassets.hcaptcha.com/captcha/v1/x/static/hcaptcha.html#frame=challenge";
+    assert!(p.allows_frame(captcha, false));
+    assert!(!p.allows_frame(captcha, true));
+    assert!(p.allows_frame("about:blank", false));
+    assert!(p.allows_frame("https://claude.ai/new", true));
+    for bad in [
+        "http://newassets.hcaptcha.com/",
+        "file:///etc/passwd",
+        "javascript:alert(1)",
+        "",
+    ] {
+        assert!(!p.allows_frame(bad, false), "{bad}");
+    }
+}
+
 #[test]
 fn grok_navigation_enforces_auth_hosts() {
     use tokenmon_core::net::Domain;

@@ -156,4 +156,18 @@ impl NavigationPolicy {
         let host = u.host_str().unwrap_or("").to_lowercase();
         (self.is_provider_host)(&host) || (self.is_auth_host)(&host, "/")
     }
+
+    /// Whether a navigation in a frame may proceed. The window's own page
+    /// (`is_main_frame`) and its popups obey [`NavigationPolicy::allows`]. A
+    /// frame embedded in a page (the login page's hCaptcha or Turnstile bot
+    /// check) only has to pass the scheme check: its host is not the host the
+    /// user signs in at, and cancelling it makes the page's "verify your
+    /// browser" step hang and then fail.
+    pub fn allows_frame(&self, uri: &str, is_main_frame: bool) -> bool {
+        if is_main_frame {
+            self.allows(uri)
+        } else {
+            is_navigation_allowed(uri)
+        }
+    }
 }
