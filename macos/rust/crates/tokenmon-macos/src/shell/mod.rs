@@ -3,6 +3,7 @@
 
 pub mod appkit_status;
 pub mod bitmap;
+pub mod dock;
 pub mod keychain_mac;
 pub mod login_item_mac;
 pub mod notify_mac;

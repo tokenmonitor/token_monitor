@@ -15,6 +15,7 @@ TokenMon v1.15.0 UNRELEASED
  - change:the Rust client for macOS is TokenMon.app with the Swift app's bundle identifier and icon, so it replaces the Swift app in place; its data folder is ~/Library/Application Support/com.modelmonitor.app, and the beta folder moves there once
  - change:the macOS release ships the Rust app as TokenMon-<version>.pkg and TokenMon-<version>.zip, Developer ID signed and notarized when the Apple secrets exist; the Swift app ships once more as TokenMon-Swift-<version>.pkg, and its in-app updater moves to the Rust app
  - new:the Rust client for macOS posts usage alerts as macOS notifications and pauses polling across sleep until the network is back, as the Swift app does
+ - fix:the Rust client for macOS shows its Dock icon while Settings or a sign-in window is open, so they can be reached with Command-Tab, and hides it when they close
 
 TokenMon v1.14.0 2026-11-28
  - new:Windows app (Rust + Slint) with the same panels, providers, Settings, alerts and updater as the Mac app; ships as an MSI installer and a portable zip, follows the Windows light/dark theme, and installs per user

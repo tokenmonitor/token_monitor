@@ -578,8 +578,7 @@ impl Session {
     fn focus(&self, mtm: MainThreadMarker) {
         ensure_edit_menu(mtm);
         self.window.center();
-        #[allow(deprecated)]
-        NSApplication::sharedApplication(mtm).activateIgnoringOtherApps(true);
+        super::dock::reveal(mtm);
         self.window.makeKeyAndOrderFront(None);
     }
 
@@ -772,6 +771,7 @@ impl Session {
             unsafe { main.stopLoading() };
             main.removeFromSuperview();
         }
+        super::dock::hide_if_no_windows();
         let slug = self.slug.clone();
         // The window is still delivering this callback; release it on the next turn.
         slint::Timer::single_shot(Duration::ZERO, move || {
