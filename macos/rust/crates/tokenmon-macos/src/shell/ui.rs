@@ -559,9 +559,12 @@ impl Ui {
         refresh(&window, &self.settings_vm);
         select_opening_tab(&window, &self.settings_vm);
         apply_theme(&window, self.app_theme());
+        window.window().on_close_requested(|| {
+            super::dock::hide_if_no_windows();
+            slint::CloseRequestResponse::HideWindow
+        });
         let _ = window.show();
-        #[allow(deprecated)]
-        NSApplication::sharedApplication(self.mtm).activateIgnoringOtherApps(true);
+        super::dock::reveal(self.mtm);
     }
 
     fn show_context_menu(&self) {
