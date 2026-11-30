@@ -24,11 +24,11 @@ use tokenmon_app::tray::{MenuCommand, context_menu, menu_command};
 use tokenmon_app::updates::UpdateService;
 use tokenmon_core::alerts::{Notifier, ThresholdAlert};
 use tokenmon_core::storage::AppPaths;
-use tokenmon_core::update::ReleaseSource;
 use tokenmon_core::{AppTheme, Clock, ProviderId, SystemClock};
 use tokenmon_platform::secrets::VaultBacking;
 use tokenmon_platform::webauth::FakeWebAuthHost;
 use tokenmon_provider_opencode::db::DataDirEnv;
+use tokenmon_ui::panels::common::UpdatePillVm;
 use tokenmon_ui::panels::events::{PanelEvent, PanelHandler};
 use tokenmon_ui::panels::overview::OverviewCardVm;
 use tokenmon_ui::panels::switcher::{RowVm, build_switcher};
@@ -51,9 +51,10 @@ use crate::options::{Options, StatusRenderer};
 use crate::placement::place_under;
 use crate::prefs::SwiftPrefs;
 use crate::secrets::EphemeralEncryptor;
-use crate::services::{BetaDesktopVerb, BetaInstaller, HttpsOpener};
+use crate::services::{BetaDesktopVerb, HttpsOpener};
 use crate::skia_status::{self, Chrome};
 use crate::status_layout::StatusMode;
+use crate::update::MacUpdateInstaller;
 
 /// How often the UI tick runs (status image, live panel).
 const TICK: Duration = Duration::from_secs(2);
@@ -98,6 +99,8 @@ struct Ui {
     /// spurious `Focused(false)` while the window opens).
     was_focused: Cell<bool>,
     settings_vm: Arc<SettingsViewModel>,
+    updates: Arc<UpdateService>,
+    handle: tokio::runtime::Handle,
     settings_window: RefCell<Option<Rc<SettingsWindow>>>,
     menu_entries: RefCell<Vec<MenuEntry>>,
     tick: slint::Timer,
@@ -217,21 +220,27 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
     }
     seed_key(&app, key.as_ref());
     let _tasks = app.launch();
-    let updates = match UpdateService::with_http_feed(
-        ReleaseSource::new("macos-rust-v", "TokenMon-RustBeta"),
-        &app.settings,
-        &version,
-        Arc::new(HttpsOpener::new(Arc::new(|url| {
-            let _ = std::process::Command::new("open").arg(url).spawn();
-        }))),
-        Arc::new(BetaInstaller),
-    ) {
+    let exe = std::env::current_exe().unwrap_or_default();
+    let updates = match MacUpdateInstaller::production_parts(&exe, bundle::BUNDLE_ID, &version)
+        .and_then(|(source, installer)| {
+            UpdateService::with_http_feed(
+                source,
+                &app.settings,
+                &version,
+                Arc::new(HttpsOpener::new(Arc::new(|url| {
+                    let _ = std::process::Command::new("open").arg(url).spawn();
+                }))),
+                installer,
+            )
+        }) {
         Ok(u) => Arc::new(u),
         Err(e) => {
             eprintln!("update service: {e}");
             return ExitCode::FAILURE;
         }
     };
+    // Isolated runs make no update requests.
+    let _update_loop = real.then(|| updates.spawn_loop(runtime.handle()));
     let settings_vm = settings_view_model(&app, &updates, &version, runtime.handle());
 
     let selected = app.settings.snapshot().selected_provider;
@@ -254,6 +263,8 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
         pin_installed: Cell::new(false),
         was_focused: Cell::new(false),
         settings_vm,
+        updates: Arc::clone(&updates),
+        handle: runtime.handle().clone(),
         settings_window: RefCell::new(None),
         menu_entries: RefCell::new(Vec::new()),
         tick: slint::Timer::default(),
@@ -565,7 +576,9 @@ impl Ui {
             }
             MenuCommand::OpenSettings => self.open_settings(),
             MenuCommand::CheckForUpdates => {
-                tracing::info!("updates are not available in the beta");
+                let checker = Arc::clone(&self.updates.checker);
+                self.handle
+                    .spawn(async move { checker.check_manually().await });
             }
             MenuCommand::Quit => self.quit(),
         }
@@ -734,7 +747,7 @@ impl Ui {
                     }
                     self.render(false);
                 }
-                Action::InstallUpdate => tracing::info!("updates are not available in the beta"),
+                Action::InstallUpdate => self.install_update(),
             }
         }
     }
@@ -851,6 +864,23 @@ impl Ui {
         self.app.model.sync_menu_open(false);
     }
 
+    /// Installs the available update; a scheduled relaunch quits this copy.
+    fn install_update(&self) {
+        let updates = Arc::clone(&self.updates);
+        self.handle.spawn(async move {
+            let relaunching = updates
+                .checker
+                .perform_primary_action(updates.installer.as_ref())
+                .await;
+            if relaunching {
+                let _ = slint::invoke_from_event_loop(|| {
+                    let _ = slint::quit_event_loop();
+                });
+            }
+        });
+        self.render(false);
+    }
+
     fn show_panel(&self) {
         self.render(true);
     }
@@ -887,6 +917,8 @@ impl Ui {
         }
         window.set_theme(self.app_theme());
         window.apply(&view, &rows);
+        let pill = UpdatePillVm::from_state(&self.updates.checker.state());
+        window.set_update_pill(pill.as_ref());
         *self.rows.borrow_mut() = rows;
         if reveal || window.is_visible() {
             self.place(&window);

@@ -155,3 +155,33 @@ fn test_locate_exe_rejects_a_symlink() {
     let e = locate_exe(dir.path()).expect_err("symlink refused");
     assert_eq!(archive_msg(e), "The release zip contains a symbolic link.");
 }
+
+/// Unix permission bits survive extraction (an app's executable stays
+/// executable); setuid and group/other write bits are dropped.
+#[cfg(unix)]
+#[test]
+fn test_unix_permission_bits_are_kept_without_setuid() {
+    use std::io::Write;
+    use std::os::unix::fs::PermissionsExt;
+    let bytes = zip_of(|w| {
+        w.start_file("run", SimpleFileOptions::default().unix_permissions(0o4777))
+            .expect("start file");
+        w.write_all(b"#!/bin/sh\n").expect("write");
+        w.start_file("data", SimpleFileOptions::default().unix_permissions(0o644))
+            .expect("start file");
+    });
+    let dir = tempfile::tempdir().expect("tempdir");
+    let zip = dir.path().join("a.zip");
+    fs::write(&zip, bytes).expect("write zip");
+    let out = dir.path().join("out");
+    extract_zip(&zip, &out, 1 << 20).expect("extracts");
+    let mode = |name: &str| {
+        fs::metadata(out.join(name))
+            .expect("meta")
+            .permissions()
+            .mode()
+            & 0o7777
+    };
+    assert_eq!(mode("run"), 0o755);
+    assert_eq!(mode("data"), 0o644);
+}
