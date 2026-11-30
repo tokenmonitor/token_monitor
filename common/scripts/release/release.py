@@ -45,13 +45,14 @@ def tags(version: str) -> tuple[str, str]:
 
 
 def expected_assets(version: str) -> dict[str, list[str]]:
-    """Files each tag's release must carry. The Swift zip is what the in-app updater reads."""
+    """Files each tag's release must carry. The zip (the Rust app) is what both
+    macOS apps' in-app updaters read."""
     mac, win = tags(version)
     return {
         mac: [
             f"TokenMon-{version}.pkg",
             f"TokenMon-{version}.zip",
-            f"TokenMon-RustBeta-{version}.pkg",
+            f"TokenMon-Swift-{version}.pkg",
         ],
         win: [f"tokenmon-windows-{version}-x64.msi"],
     }
@@ -274,7 +275,7 @@ def verify(version: str) -> None:
     run = gh_json("run", "list", "-R", SITE, "--workflow", "release-check.yml", "--limit", "1",
                   "--json", "databaseId")[0]["databaseId"]
     sh("gh", "run", "watch", str(run), "-R", SITE, "--exit-status")
-    print(f"website check passed for {version}: https://tokenmon.xyz/download.html?platform=mac-swift")
+    print(f"website check passed for {version}: https://tokenmon.xyz/download.html?platform=mac-rust")
 
 
 def main(argv: list[str]) -> int:

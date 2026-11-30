@@ -30,13 +30,13 @@ rights on `tokenmonitor/token_monitor_website`). `make help` lists the tasks:
 | `bump --version X.Y.Z` | Edits the version in `Cargo.toml`, `macos/swift/project.yml` and the pbxproj, refreshes both lockfiles, runs the gate (clippy, version check, parity), commits, pushes and waits for CI. |
 | `preflight` | Refuses unless: on `master`, clean, equal to `origin/master`; Cargo.toml version equals the Swift `MARKETING_VERSION` (`check_versions.py`); neither tag exists; `CI` and `Windows parity` are green on HEAD (`Windows CI` too when it ran). |
 | `tag` | Pushes `v<version>` then `windows-v<version>`. |
-| `wait` | Waits for the two tag-triggered workflows and fails on any failure: **Release** (`release.yml`: gates, Swift pkg, zip and dSYMs, Rust pkg, published to the `v` release) and **Windows release** (`windows-release.yml`: gates, MSI and portable zip, install/upgrade/uninstall test, **draft** release). |
+| `wait` | Waits for the two tag-triggered workflows and fails on any failure: **Release** (`release.yml`: gates, the macOS app's pkg and zip from `macos/rust`, the Swift pkg, published to the `v` release) and **Windows release** (`windows-release.yml`: gates, MSI and portable zip, install/upgrade/uninstall test, **draft** release). |
 | `publish` | Publishes the Windows draft with `--latest=false` and marks the `v` release latest. |
 | `verify` | Checks every expected file is on its release, none is a draft, then runs the website's **Release check** workflow with the version (it runs the page's own picker against the real GitHub API and HEADs each installer URL). |
 | `all [--version X.Y.Z]` | `bump` when the version is new, then the rest in order. |
 
-Files that must exist: `TokenMon-<v>.pkg`, `TokenMon-<v>.zip`,
-`TokenMon-RustBeta-<v>.pkg` on `v<v>`, and `tokenmon-windows-<v>-x64.msi` on
+Files that must exist: `TokenMon-<v>.pkg` and `TokenMon-<v>.zip` (the Rust
+app), `TokenMon-Swift-<v>.pkg` on `v<v>`, and `tokenmon-windows-<v>-x64.msi` on
 `windows-v<v>`. The website matches these names (`pick-asset.js`); renaming one
 means changing both repos.
 

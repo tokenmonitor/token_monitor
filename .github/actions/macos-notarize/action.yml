@@ -40,4 +40,4 @@ runs:
         profile=tokenmon-ci-notary
         xcrun notarytool store-credentials "$profile" \
           --apple-id "$APPLE_ID" --team-id "$TEAM_ID" --password "$APP_PASSWORD" >/dev/null
-        ./macos/scripts/notarize.sh "$TARGET" "$profile"
+        ./macos/swift/scripts/notarize.sh "$TARGET" "$profile"
