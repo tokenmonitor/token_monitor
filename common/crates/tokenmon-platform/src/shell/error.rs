@@ -2,7 +2,7 @@
 
 use thiserror::Error;
 
-/// Failure of a shell integration operation (registry, mutex, pipe).
+/// Failure of a shell integration operation (registry, login item, mutex, pipe).
 #[derive(Debug, Error, Clone, PartialEq, Eq)]
 pub enum ShellError {
     /// The registry rejected an operation (Win32 error code in the message).
@@ -15,6 +15,9 @@ pub enum ShellError {
     /// The single-instance primitive failed for a reason other than "already running".
     #[error("single instance check failed: {0}")]
     Instance(String),
+    /// The OS login-item service (macOS `SMAppService`) refused an operation.
+    #[error("login item operation failed: {0}")]
+    LoginItem(String),
     /// Delivering a message to the running instance failed.
     #[error("could not reach the running TokenMon instance: {0}")]
     Ipc(String),

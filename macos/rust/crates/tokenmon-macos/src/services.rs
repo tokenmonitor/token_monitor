@@ -1,7 +1,6 @@
-//! Beta stand-ins for the platform services the shared Settings UI asks for:
-//! launch at login, the desktop verb and the updater. M0 has no real
-//! implementations; they report "not available" instead of pretending, so the
-//! Settings window shows an honest state.
+//! Platform services the shared Settings UI asks for that macOS implements
+//! differently: the Windows desktop verb (no counterpart), the updater stand-in
+//! and the https-only URL opener.
 
 use std::sync::Arc;
 
@@ -9,25 +8,10 @@ use tokenmon_core::provider::BoxFuture;
 use tokenmon_core::update::{
     InstallError, InstallOutcome, InstallRequest, UpdateInstaller, UrlOpener,
 };
-use tokenmon_platform::shell::{LoginItemService, LoginItemStatus, ShellError, ShellVerbService};
+use tokenmon_platform::shell::{ShellError, ShellVerbService};
 
 /// Message shown when a Settings toggle has no macOS implementation yet.
 pub const UNAVAILABLE: &str = "not available in the Rust beta yet";
-
-/// Launch at login: always "not registered"; registering reports the gap.
-pub struct BetaLoginItem;
-
-impl LoginItemService for BetaLoginItem {
-    fn register(&self) -> Result<(), ShellError> {
-        Err(ShellError::Registry(UNAVAILABLE.into()))
-    }
-    fn unregister(&self) -> Result<(), ShellError> {
-        Ok(())
-    }
-    fn status(&self) -> Result<LoginItemStatus, ShellError> {
-        Ok(LoginItemStatus::NotRegistered)
-    }
-}
 
 /// The Windows desktop context-menu verb has no macOS counterpart.
 pub struct BetaDesktopVerb;

@@ -1,13 +1,15 @@
-//! The Swift preference import and the beta's stand-in platform services.
+//! The Swift preference import, the login-item status mapping and the
+//! platform services without a macOS counterpart.
 
 use std::sync::{Arc, Mutex};
 
 use tokenmon_core::ProviderId;
 use tokenmon_core::settings::{AppSettings, SettingsFile};
 use tokenmon_core::update::UrlOpener;
+use tokenmon_macos::login_item::{raw, status_from_raw};
 use tokenmon_macos::prefs::SwiftPrefs;
-use tokenmon_macos::services::{BetaDesktopVerb, BetaLoginItem, HttpsOpener};
-use tokenmon_platform::shell::{LoginItemService, LoginItemStatus, ShellVerbService};
+use tokenmon_macos::services::{BetaDesktopVerb, HttpsOpener};
+use tokenmon_platform::shell::{LoginItemStatus, ShellVerbService};
 
 const EXPORT: &str = r#"{"enabledProviderIDs":["chatgpt","claude","grok","bogus"],
   "menuBarGraphProviders":["grok"],"providerOrder":["grok","grokbot","claude","bogus"],
@@ -76,15 +78,29 @@ fn test_prefs_without_enabled_providers_keep_defaults() {
     assert_eq!(settings.snapshot().enabled_provider_ids, before);
 }
 
-/// The stand-in services report "not available" honestly.
+/// `SMAppService` statuses map to the shared login-item states; "not found"
+/// and unknown values offer to register.
 #[test]
-fn test_stand_in_services_report_unavailable() {
+fn login_item_statuses_map_like_the_swift_app() {
     assert_eq!(
-        BetaLoginItem.status().expect("status"),
+        status_from_raw(raw::NOT_REGISTERED),
         LoginItemStatus::NotRegistered
     );
-    assert!(BetaLoginItem.register().is_err());
-    assert!(BetaLoginItem.unregister().is_ok());
+    assert_eq!(status_from_raw(raw::ENABLED), LoginItemStatus::Enabled);
+    assert_eq!(
+        status_from_raw(raw::REQUIRES_APPROVAL),
+        LoginItemStatus::RequiresApproval
+    );
+    assert_eq!(
+        status_from_raw(raw::NOT_FOUND),
+        LoginItemStatus::NotRegistered
+    );
+    assert_eq!(status_from_raw(42), LoginItemStatus::NotRegistered);
+}
+
+/// The desktop verb has no macOS counterpart and says so.
+#[test]
+fn test_stand_in_services_report_unavailable() {
     assert!(!BetaDesktopVerb.is_installed().expect("state"));
     assert!(BetaDesktopVerb.install().is_err());
     assert!(BetaDesktopVerb.uninstall().is_ok());
@@ -102,4 +118,13 @@ fn test_opener_passes_only_https() {
     opener.open("file:///etc/passwd");
     opener.open("http://insecure");
     assert_eq!(*seen.lock().expect("lock"), ["https://github.com/x"]);
+}
+
+/// The real `SMAppService` call answers for a test binary (read-only).
+#[cfg(target_os = "macos")]
+#[test]
+fn the_main_app_service_reports_a_status() {
+    use tokenmon_macos::shell::login_item_mac::MainAppLoginItem;
+    use tokenmon_platform::shell::LoginItemService;
+    assert!(MainAppLoginItem.status().is_ok());
 }
