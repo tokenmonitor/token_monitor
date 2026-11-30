@@ -281,6 +281,7 @@ fn a_provider_panel_renders_at_2x_for_parity_review() {
         key_usage_usd: None,
         has_budget_source: false,
         remaining_usd: None,
+        pace: None,
     };
     let mut hours = vec![Vec::new(); 24];
     for (hour, percent) in [(0, 0.4), (3, 0.5), (4, 0.5), (6, 6.0), (7, 7.0)] {

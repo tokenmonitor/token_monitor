@@ -21,6 +21,7 @@ fn card(p: ProviderId) -> OverviewCardInput {
         key_usage_usd: None,
         has_budget_source: false,
         remaining_usd: None,
+        pace: None,
     }
 }
 
@@ -94,6 +95,27 @@ fn test_overview_grok_card() {
     let v = build_card(&c, &ctx());
     assert_eq!(v.caption.as_deref(), Some("No Grok data yet"));
     assert!(v.sign_in.is_some());
+}
+
+/// A card repeats its provider's even-pace sentence under the reset caption
+/// while there is allowance left, and drops it once the limit is reached (the
+/// reset countdown already says what to do).
+#[test]
+fn test_overview_card_carries_the_pace_sentence_until_the_limit_is_reached() {
+    let sentence = "Use up to 1.9% more today to last all week";
+    let mut c = card(ProviderId::Claude);
+    c.has_snapshot = true;
+    c.percent = Some(41.0);
+    c.reset_at = Some(at(2026, 8, 24, 0, 0));
+    c.pace = Some(sentence.to_owned());
+    let v = build_card(&c, &ctx());
+    assert_eq!(v.pace.as_deref(), Some(sentence));
+    assert_eq!(v.caption.as_deref(), Some("Resets Mon 24 August 12:00am"));
+    c.percent = Some(100.0);
+    assert_eq!(build_card(&c, &ctx()).pace, None);
+    c.percent = Some(41.0);
+    c.pace = None;
+    assert_eq!(build_card(&c, &ctx()).pace, None);
 }
 
 /// All provider cards keep their countdown when an allowance is exhausted.

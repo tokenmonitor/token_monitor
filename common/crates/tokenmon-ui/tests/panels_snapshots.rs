@@ -738,6 +738,7 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
             key_usage_usd: None,
             has_budget_source: false,
             remaining_usd: None,
+            pace: None,
         })
         .collect();
     cards[0].has_snapshot = true;

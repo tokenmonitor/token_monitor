@@ -845,6 +845,9 @@ pub struct DailyBudgetVm {
     pub bars: Vec<DayBarVm>,
     /// Footer caption.
     pub footer: Option<String>,
+    /// The even-pace sentence alone (`Use up to 1.9% more today to last all
+    /// week`), for surfaces that show it apart from the other footer texts.
+    pub pace: Option<String>,
 }
 
 /// Week range label: `October 13 – 19` or `September 29 – Oct 5` (delegates to the kit).
@@ -988,6 +991,11 @@ pub fn build_daily_budget(input: &DailyBudgetInput, ctx: &PanelContext) -> Optio
             .map(|d| build_bar(d, input, today))
             .collect(),
         footer: footer(input, today),
+        pace: input
+            .pace
+            .as_ref()
+            .filter(|_| input.show_live_footer)
+            .and_then(DailyBudget::pace_caption),
     })
 }
 

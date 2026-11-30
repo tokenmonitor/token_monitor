@@ -1,4 +1,5 @@
 TokenMon v1.15.1 UNRELEASED
+ - new:the Overview tab shows, under each signed-in provider's reset caption, how much more you can use today to last all week or month
  - fix:signing in to Claude by email in the Rust client for macOS no longer hangs and fails with "Couldn't verify your browser"; the sign-in window lets the login page's bot-check frames load
 
 TokenMon v1.15.0 2026-11-29

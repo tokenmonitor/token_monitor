@@ -118,26 +118,11 @@ struct DailyBudgetBarsView: View {
     private var dailyBudget: Double { days.first?.budgetUSD ?? 0 }
 
     private var pace: DailyBudget.PaceHeadroom? {
-        guard let periodUsedPercent else { return nil }
-        let start = periodStart ?? DailyBudget.pacePeriodStart(
+        DailyBudget.pace(
             period: allowancePeriod,
-            days: days
-        )
-        // Weekly windows earn from visible bars when start is unknown;
-        // monthly requires a subscription start. Today is an elapsed day so the
-        // on-track allowance includes the current day's share.
-        let elapsedDays: Int?
-        if let start {
-            elapsedDays = DailyBudget.elapsedDaysThroughToday(from: start)
-        } else if allowancePeriod == .weekly {
-            elapsedDays = nil
-        } else {
-            return nil
-        }
-        return DailyBudget.paceHeadroom(
             days: days,
-            periodConsumed: periodUsedPercent,
-            elapsedDaysInPeriod: elapsedDays,
+            periodUsedPercent: periodUsedPercent,
+            periodStart: periodStart,
             resetsAt: resetsAt
         )
     }

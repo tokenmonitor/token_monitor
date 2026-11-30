@@ -87,3 +87,24 @@ fn test_weekly_pace_still_counts_visible_bars() {
     let pace = daily_input(&week_bars(), &ctx).unwrap().pace.unwrap();
     assert!((pace.earned - 5.0 * 100.0 / 31.0).abs() < 1e-6);
 }
+
+/// The Overview cards repeat the Daily Budget card's pace sentence: the card
+/// view model carries it alone for the current period, and not while an
+/// earlier week is being browsed.
+#[test]
+fn test_daily_budget_card_exposes_the_pace_sentence_for_the_overview() {
+    use tokenmon_ui::panels::common::{PanelContext, build_daily_budget};
+    let cal = Calendar::utc();
+    let now = Utc.with_ymd_and_hms(2026, 11, 6, 12, 0, 0).unwrap();
+    let ctx = PanelContext { now, calendar: cal };
+    let current = daily_input(&week_bars(), &cursor_ctx(&cal, Some(40.0))).unwrap();
+    let card = build_daily_budget(&current, &ctx).unwrap();
+    assert_eq!(
+        card.pace.as_deref(),
+        Some("Use up to 18.1% more today to last all month")
+    );
+    let mut earlier = cursor_ctx(&cal, Some(40.0));
+    earlier.week_offset = -1;
+    let browsing = daily_input(&week_bars(), &earlier).unwrap();
+    assert_eq!(build_daily_budget(&browsing, &ctx).unwrap().pace, None);
+}

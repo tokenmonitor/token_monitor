@@ -70,6 +70,15 @@ export component OverviewBody inherits VerticalLayout {
             color: Theme.tertiary;
             wrap: word-wrap;
         }
+        if c.pace != "": Text {
+            text: c.pace;
+            font-family: Typo.family;
+            letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+            font-weight: Typo.regular;
+            font-size: Typo.body-size;
+            color: Theme.tertiary;
+            wrap: word-wrap;
+        }
         if c.sign-in != "": ActionButton {
             text: c.sign-in;
             width: 160px;
