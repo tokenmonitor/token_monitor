@@ -1,4 +1,4 @@
-TokenMon v1.15.0 UNRELEASED
+TokenMon v1.15.0 2026-11-29
  - new:changelog.txt, a user-facing history of every release, kept at the root of the repository
  - change:the Rust client for macOS uses the system font and the Swift panel's dark colours, and the provider panels, tab switcher, stats card, Overview header and hourly chart, and icons match the Swift app's sizes and spacing
  - fix:the Overview hourly chart fits inside its card, and the collapsed Models card no longer leaves an empty gap
