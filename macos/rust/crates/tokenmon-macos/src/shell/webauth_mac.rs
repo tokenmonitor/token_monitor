@@ -214,12 +214,17 @@ define_class!(
                 .and_then(|u| u.absoluteString())
                 .map(|s| s.to_string())
                 .unwrap_or_default();
+            // A new-window request has no target frame; a frame inside a page
+            // is not the page itself (see `NavigationPolicy::allows_frame`).
+            // SAFETY: the target frame of a live navigation action.
+            let is_main_frame = unsafe { action.targetFrame() }
+                .is_none_or(|frame| unsafe { frame.isMainFrame() });
             let allowed = self
                 .ivars()
                 .session
                 .borrow()
                 .upgrade()
-                .is_some_and(|s| s.nav.allows(&url));
+                .is_some_and(|s| s.nav.allows_frame(&url, is_main_frame));
             handler.call((if allowed {
                 WKNavigationActionPolicy::Allow
             } else {
