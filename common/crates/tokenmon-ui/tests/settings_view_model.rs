@@ -230,7 +230,9 @@ fn test_menu_bar_section_rows_and_footers() {
             "Grokbot bar graph",
             "Claude bar graph",
             "Cursor bar graph",
-            "OpenCode bar graph"
+            "OpenCode bar graph",
+            "ChatGPT bar graph",
+            "OpenRouter bar graph"
         ]
     );
     assert_eq!(p.menu_bar_footer, MENU_BAR_FOOTER_OFF);
@@ -249,7 +251,7 @@ fn test_menu_bar_graph_toggles() {
     f.vm.set_menu_bar_graph(GROK_CATEGORIES_ID, false);
     let s = f.settings.snapshot();
     assert!(s.menu_bar_graph_providers.contains(&ProviderId::Claude));
-    assert!(!s.menu_bar_graph_providers.contains(&ProviderId::ChatGpt));
+    assert!(s.menu_bar_graph_providers.contains(&ProviderId::ChatGpt));
     assert!(!s.show_categories_in_menu_bar);
 }
 

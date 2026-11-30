@@ -78,5 +78,5 @@ fn test_list_normalization() {
     assert_valid(&s);
     assert_eq!(s.alert_providers.len(), 1);
     assert_eq!(s.enabled_provider_ids.len(), 7);
-    assert_eq!(s.menu_bar_graph_providers.len(), 1);
+    assert_eq!(s.menu_bar_graph_providers.len(), 3);
 }

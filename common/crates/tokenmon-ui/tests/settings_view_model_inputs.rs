@@ -25,15 +25,13 @@ fn test_unknown_provider_ids_change_nothing() {
     assert_eq!(f.host.calls(), []);
 }
 
-/// Providers without a menu-bar graph (Overview, OpenRouter, ChatGPT) ignore
+/// Overview has no menu-bar graph and ignores
 /// the toggle.
 #[test]
 fn test_menu_bar_graph_ignores_providers_without_one() {
     let f = fixture(None);
     let before = f.settings.snapshot();
-    for id in ["overview", "openrouter", "chatgpt"] {
-        f.vm.set_menu_bar_graph(id, true);
-    }
+    f.vm.set_menu_bar_graph("overview", true);
     assert_eq!(f.settings.snapshot(), before);
 }
 
