@@ -26,7 +26,7 @@ use tokenmon_core::alerts::{Notifier, ThresholdAlert};
 use tokenmon_core::storage::AppPaths;
 use tokenmon_core::{AppTheme, Clock, ProviderId, SystemClock};
 use tokenmon_platform::secrets::VaultBacking;
-use tokenmon_platform::webauth::FakeWebAuthHost;
+use tokenmon_platform::webauth::{FakeWebAuthHost, WebAuthHost};
 use tokenmon_provider_opencode::db::DataDirEnv;
 use tokenmon_ui::panels::common::UpdatePillVm;
 use tokenmon_ui::panels::events::{PanelEvent, PanelHandler};
@@ -43,6 +43,7 @@ use super::keychain_mac::KeychainVaultStore;
 use super::login_item_mac::MainAppLoginItem;
 use super::panel::PanelWindow;
 use super::status_item::{MenuRow, StatusItem};
+use super::webauth_mac::MacWebAuthHost;
 use super::{appkit_status, bitmap};
 use crate::bundle;
 use crate::credentials::{self, LoadedKey};
@@ -178,11 +179,17 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
         import_swift_history_once(&home, &dir);
     }
     let version = env!("CARGO_PKG_VERSION").to_owned();
+    // Isolated runs never open provider pages.
+    let web_host: Arc<dyn WebAuthHost> = if real {
+        Arc::new(MacWebAuthHost::new())
+    } else {
+        Arc::new(FakeWebAuthHost::default())
+    };
     let app = match App::build(
         AppInputs {
             paths,
             vault,
-            web_host: Arc::new(FakeWebAuthHost::default()),
+            web_host,
             notifier: Arc::new(LogNotifier),
             clock: Arc::new(SystemClock),
             version: version.clone(),
@@ -719,16 +726,9 @@ impl Ui {
                     self.open_settings();
                 }
                 Action::SignIn(p) => {
-                    // No web sign-in in the beta (M2): the Swift app's session is
-                    // read from its Keychain instead.
-                    self.app.sessions.set_sign_in_error(
-                        p,
-                        Some(
-                            "Sign-in is not available in the Rust beta yet. Sign in with the TokenMon (Swift) app; the beta reads its credentials."
-                                .to_owned(),
-                        ),
-                    );
-                    self.render(false);
+                    // A failure is kept with the session; the redraw shows it.
+                    let _ = self.app.signin.start(p);
+                    self.hide_panel();
                 }
                 Action::SignOut(p) => {
                     self.app.signin.sign_out(p);

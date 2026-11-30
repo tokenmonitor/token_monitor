@@ -125,7 +125,7 @@ fn test_failure_messages_cover_every_host_error() {
     assert!(missing.contains(WEBVIEW2_DOWNLOAD_URL));
     assert_eq!(
         sign_in_failure_message(&WebAuthError::Unsupported),
-        "Sign-in is only available on Windows."
+        "Sign-in is not available on this system."
     );
     assert_eq!(
         sign_in_failure_message(&WebAuthError::InvalidConfig("bad url".into())),
