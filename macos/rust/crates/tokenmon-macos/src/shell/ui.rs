@@ -22,9 +22,10 @@ use tokenmon_app::panel::{Action, PanelState, PanelView, ViewEnv, build_view, co
 use tokenmon_app::settings_host::{AppHost, AppSettingsBackend, HostParts};
 use tokenmon_app::tray::{MenuCommand, context_menu, menu_command};
 use tokenmon_app::updates::UpdateService;
-use tokenmon_core::alerts::{Notifier, ThresholdAlert};
+use tokenmon_core::polling::TokioSleeper;
 use tokenmon_core::storage::AppPaths;
 use tokenmon_core::{AppTheme, Clock, ProviderId, SystemClock};
+use tokenmon_platform::power::{SystemEventSource, SystemWakeGate};
 use tokenmon_platform::secrets::VaultBacking;
 use tokenmon_platform::webauth::{FakeWebAuthHost, WebAuthHost};
 use tokenmon_provider_opencode::db::DataDirEnv;
@@ -41,7 +42,9 @@ use tokenmon_ui::tray_icon::{BarSegment, TrayContent, TrayInputs};
 
 use super::keychain_mac::KeychainVaultStore;
 use super::login_item_mac::MainAppLoginItem;
+use super::notify_mac::MacNotifier;
 use super::panel::PanelWindow;
+use super::power_mac::MacEventSource;
 use super::status_item::{MenuRow, StatusItem};
 use super::webauth_mac::MacWebAuthHost;
 use super::{appkit_status, bitmap};
@@ -63,14 +66,6 @@ const TICK: Duration = Duration::from_secs(2);
 /// A focus loss this soon before a status-item click means that click is what
 /// took focus away: it should close the panel, not reopen it.
 const REOPEN_GUARD: Duration = Duration::from_millis(400);
-
-struct LogNotifier;
-
-impl Notifier for LogNotifier {
-    fn deliver(&self, alert: &ThresholdAlert) {
-        tracing::info!(provider = %alert.provider, "threshold alert (no notification backend in M0)");
-    }
-}
 
 struct Ui {
     mtm: MainThreadMarker,
@@ -184,6 +179,8 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
         import_swift_history_once(&home, &dir);
     }
     let version = env!("CARGO_PKG_VERSION").to_owned();
+    let exe = std::env::current_exe().unwrap_or_default();
+    let notifier = Arc::new(MacNotifier::new(crate::update::bundle_of(&exe).is_some()));
     // Isolated runs never open provider pages.
     let web_host: Arc<dyn WebAuthHost> = if real {
         Arc::new(MacWebAuthHost::new())
@@ -195,7 +192,7 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
             paths,
             vault,
             web_host,
-            notifier: Arc::new(LogNotifier),
+            notifier: notifier.clone(),
             clock: Arc::new(SystemClock),
             version: version.clone(),
             // Real mode reads local usage logs (Claude/Codex/OpenCode) like the
@@ -231,8 +228,17 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
         configure_settings(&app, options.panel_tab.as_deref());
     }
     seed_key(&app, key.as_ref());
+    if real {
+        notifier.request_authorization();
+    }
     let _tasks = app.launch();
-    let exe = std::env::current_exe().unwrap_or_default();
+    // Sleep pauses every loop; wake resumes them once the network is back.
+    let events = MacEventSource::new();
+    events.start(Arc::new(SystemWakeGate::new(
+        Arc::new(TokioSleeper),
+        runtime.handle().clone(),
+        app.wake_callbacks(),
+    )));
     let updates = match MacUpdateInstaller::production_parts(&exe, bundle::BUNDLE_ID, &version)
         .and_then(|(source, installer)| {
             UpdateService::with_http_feed(
