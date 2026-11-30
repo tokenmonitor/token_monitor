@@ -1,11 +1,16 @@
-//! The encrypted vault file shared by every provider (`KeychainVault`, spec
-//! 1.6.3, with DPAPI in place of the Keychain item).
+//! The vault shared by every provider (`KeychainVault`, spec 1.6.3): one
+//! payload holding every secret, kept by a [`VaultStore`]. Windows keeps it in
+//! a DPAPI-encrypted file ([`EncryptedFileStore`]); macOS keeps it in the
+//! Keychain item the Swift app uses.
 
 use std::collections::BTreeSet;
 use std::fs;
 use std::io;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, MutexGuard};
+
+use thiserror::Error;
+use zeroize::Zeroizing;
 
 use super::encryptor::Encryptor;
 use super::files::atomic_write;
@@ -21,6 +26,80 @@ pub const PENDING_FILE_NAME: &str = "vault_pending_removals.json";
 /// DPAPI adds a small header; anything bigger than this is not our file.
 const MAX_BLOB_BYTES: u64 = (MAX_PAYLOAD_BYTES as u64) * 2;
 
+/// A [`VaultStore`] could not read or write the payload. Carries no secret.
+#[derive(Debug, Clone, PartialEq, Eq, Error)]
+#[error("{0}")]
+pub struct VaultStoreError(pub String);
+
+/// Where the vault's plaintext payload (the JSON of [`encode_payload`]) is kept.
+pub trait VaultStore: Send + Sync {
+    /// The stored payload; `Ok(None)` when nothing has been stored yet.
+    ///
+    /// # Errors
+    /// The store exists but could not be read or decrypted.
+    fn load(&self) -> Result<Option<Zeroizing<Vec<u8>>>, VaultStoreError>;
+
+    /// Replaces the stored payload with `plain`.
+    ///
+    /// # Errors
+    /// The payload could not be encrypted or written.
+    fn save(&self, plain: &[u8]) -> Result<(), VaultStoreError>;
+
+    /// Where the payload is kept, for diagnostics (a path or an item name,
+    /// never its contents).
+    fn location(&self) -> String;
+}
+
+/// The payload in one file, sealed by an [`Encryptor`] (DPAPI on Windows).
+pub struct EncryptedFileStore {
+    path: PathBuf,
+    encryptor: Arc<dyn Encryptor>,
+}
+
+impl EncryptedFileStore {
+    /// A store at `<dir>/vault.bin`.
+    pub fn new(dir: impl Into<PathBuf>, encryptor: Arc<dyn Encryptor>) -> Self {
+        Self {
+            path: dir.into().join(VAULT_FILE_NAME),
+            encryptor,
+        }
+    }
+}
+
+impl VaultStore for EncryptedFileStore {
+    fn load(&self) -> Result<Option<Zeroizing<Vec<u8>>>, VaultStoreError> {
+        let blob = match read_bounded(&self.path) {
+            Ok(b) => b,
+            Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(None),
+            Err(e) => return Err(VaultStoreError(format!("unreadable: {e}"))),
+        };
+        self.encryptor
+            .unprotect(&blob)
+            .map(Some)
+            .map_err(|e| VaultStoreError(format!("decryption failed: {e}")))
+    }
+
+    fn save(&self, plain: &[u8]) -> Result<(), VaultStoreError> {
+        let blob = self
+            .encryptor
+            .protect(plain)
+            .map_err(|e| VaultStoreError(format!("encryption failed: {e}")))?;
+        atomic_write(&self.path, &blob).map_err(|e| VaultStoreError(format!("write failed: {e}")))
+    }
+
+    fn location(&self) -> String {
+        self.path.display().to_string()
+    }
+}
+
+/// How the app keeps its vault.
+pub enum VaultBacking {
+    /// `<dir>/vault.bin`, sealed by the encryptor.
+    EncryptedFile(Arc<dyn Encryptor>),
+    /// An OS secret store holding the payload itself.
+    Store(Arc<dyn VaultStore>),
+}
+
 enum State {
     Unloaded,
     Loaded(VaultPayload),
@@ -35,21 +114,20 @@ struct Inner {
     pending: BTreeSet<String>,
 }
 
-/// One DPAPI-encrypted file holding every provider's secrets.
+/// Every provider's secrets in one payload, kept by a [`VaultStore`].
 ///
-/// The file is read once and cached. Accounts are `<prefix><key>` strings
+/// The payload is read once and cached. Accounts are `<prefix><key>` strings
 /// such as `claude_auth_session`. All access is serialized by one lock.
 pub struct Vault {
-    file_path: PathBuf,
+    store: Arc<dyn VaultStore>,
     pending_path: PathBuf,
-    encryptor: Arc<dyn Encryptor>,
     inner: Mutex<Inner>,
 }
 
 impl std::fmt::Debug for Vault {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Vault")
-            .field("file_path", &self.file_path)
+            .field("store", &self.store.location())
             .finish_non_exhaustive()
     }
 }
@@ -58,10 +136,23 @@ impl Vault {
     /// A vault at `<dir>/vault.bin`. Nothing is read until first use.
     pub fn new(dir: impl Into<PathBuf>, encryptor: Arc<dyn Encryptor>) -> Self {
         let dir = dir.into();
+        Self::with_store(&dir, Arc::new(EncryptedFileStore::new(&dir, encryptor)))
+    }
+
+    /// A vault kept as `backing` says, with its pending-removals record in `dir`.
+    pub fn open(dir: impl Into<PathBuf>, backing: VaultBacking) -> Self {
+        match backing {
+            VaultBacking::EncryptedFile(encryptor) => Self::new(dir, encryptor),
+            VaultBacking::Store(store) => Self::with_store(&dir.into(), store),
+        }
+    }
+
+    /// A vault kept by `store`, with its pending-removals record in `dir`.
+    /// Nothing is read until first use.
+    pub fn with_store(dir: &std::path::Path, store: Arc<dyn VaultStore>) -> Self {
         Self {
-            file_path: dir.join(VAULT_FILE_NAME),
+            store,
             pending_path: dir.join(PENDING_FILE_NAME),
-            encryptor,
             inner: Mutex::new(Inner {
                 state: State::Unloaded,
                 pending: BTreeSet::new(),
@@ -162,35 +253,25 @@ impl Vault {
         }
     }
 
-    /// `Ok(None)` when the file does not exist yet.
+    /// `Ok(None)` when nothing is stored yet.
     fn read_payload(&self) -> Result<Option<VaultPayload>, ()> {
-        let blob = match read_bounded(&self.file_path) {
-            Ok(b) => b,
-            Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(None),
+        let plain = match self.store.load() {
+            Ok(Some(plain)) => plain,
+            Ok(None) => return Ok(None),
             Err(e) => {
                 tracing::warn!(error = %e, "vault unreadable, locking it for this run");
                 return Err(());
             }
         };
-        let plain = self.encryptor.unprotect(&blob).map_err(|e| {
-            tracing::warn!(error = %e, "vault decryption failed, locking it for this run");
-        })?;
         decode_payload(&plain).map(Some).map_err(|e| {
             tracing::warn!(error = %e, "vault does not decode, locking it for this run");
         })
     }
 
-    /// Encrypt, atomically replace the file, read it back and compare.
+    /// Save, read back and compare.
     fn write(&self, payload: &VaultPayload) -> bool {
         let plain = encode_payload(payload);
-        let blob = match self.encryptor.protect(&plain) {
-            Ok(b) => b,
-            Err(e) => {
-                tracing::warn!(error = %e, "vault encryption failed");
-                return false;
-            }
-        };
-        if let Err(e) = atomic_write(&self.file_path, &blob) {
+        if let Err(e) = self.store.save(&plain) {
             tracing::warn!(error = %e, "vault write failed");
             return false;
         }

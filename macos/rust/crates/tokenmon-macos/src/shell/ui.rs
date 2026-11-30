@@ -26,7 +26,7 @@ use tokenmon_core::alerts::{Notifier, ThresholdAlert};
 use tokenmon_core::storage::AppPaths;
 use tokenmon_core::update::ReleaseSource;
 use tokenmon_core::{AppTheme, Clock, ProviderId, SystemClock};
-use tokenmon_platform::secrets::Vault;
+use tokenmon_platform::secrets::VaultBacking;
 use tokenmon_platform::webauth::FakeWebAuthHost;
 use tokenmon_provider_opencode::db::DataDirEnv;
 use tokenmon_ui::panels::events::{PanelEvent, PanelHandler};
@@ -39,13 +39,12 @@ use tokenmon_ui::settings::{NativeSaveDialog, SettingsViewModel};
 use tokenmon_ui::tray_icon::MenuEntry;
 use tokenmon_ui::tray_icon::{BarSegment, TrayContent, TrayInputs};
 
-use super::keychain_mac::MacKeychain;
+use super::keychain_mac::KeychainVaultStore;
 use super::panel::PanelWindow;
 use super::status_item::{MenuRow, StatusItem};
 use super::{appkit_status, bitmap};
 use crate::bundle;
 use crate::credentials::{self, LoadedKey};
-use crate::keychain::seed_from_swift_vault;
 use crate::mock::MockOpenRouter;
 use crate::options::{Options, StatusRenderer};
 use crate::placement::place_under;
@@ -162,27 +161,15 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
         }
     };
     let _enter = runtime.enter();
-    let encryptor = match EphemeralEncryptor::random() {
-        Ok(e) => Arc::new(e),
-        Err(e) => {
-            eprintln!("no entropy for the vault key: {e}");
-            return ExitCode::FAILURE;
-        }
-    };
     let paths = AppPaths::new(bundle::data_base_dir(&home));
     let Ok(dir) = paths.directory() else {
         eprintln!("cannot create the data directory");
         return ExitCode::FAILURE;
     };
-    // The vault key lives one process: a blob from an earlier run can never be
-    // decrypted again and would leave the vault "unavailable".
-    for stale in ["vault.bin", "vault_pending_removals.json"] {
-        let _ = std::fs::remove_file(dir.join(stale));
-    }
     let real = !options.mock_openrouter;
-    if real && !options.no_keychain {
-        seed_vault_from_swift(&dir, &encryptor);
-    }
+    let Some(vault) = vault_backing(real && !options.no_keychain, &dir) else {
+        return ExitCode::FAILURE;
+    };
     if real {
         import_swift_history_once(&home, &dir);
     }
@@ -190,7 +177,7 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
     let app = match App::build(
         AppInputs {
             paths,
-            encryptor: encryptor.clone(),
+            vault,
             web_host: Arc::new(FakeWebAuthHost::default()),
             notifier: Arc::new(LogNotifier),
             clock: Arc::new(SystemClock),
@@ -339,19 +326,24 @@ fn seed_key(app: &App, key: Option<&LoadedKey>) {
     }
 }
 
-/// Copies the Swift app's Keychain vault (read-only) into the beta's own vault
-/// file, sealed with this process's key. Logs account names and counts only.
-fn seed_vault_from_swift(dir: &std::path::Path, encryptor: &Arc<EphemeralEncryptor>) {
-    let vault = Vault::new(dir, encryptor.clone());
-    match seed_from_swift_vault(&MacKeychain, &vault) {
-        Ok(report) if report.found => tracing::info!(
-            accounts = ?report.accounts,
-            refused = report.refused,
-            "read the Swift app's Keychain vault (read-only)"
-        ),
-        Ok(_) => tracing::info!("no Swift Keychain vault found; starting signed out"),
+/// The shared Keychain item, or for an isolated run (mock or `--no-keychain`)
+/// a vault file sealed with a key that lives only in this process.
+fn vault_backing(keychain: bool, dir: &std::path::Path) -> Option<VaultBacking> {
+    if keychain {
+        return Some(VaultBacking::Store(Arc::new(
+            KeychainVaultStore::shared_item(),
+        )));
+    }
+    // A blob from an earlier run can never be decrypted again and would leave
+    // the vault "unavailable".
+    for stale in ["vault.bin", "vault_pending_removals.json"] {
+        let _ = std::fs::remove_file(dir.join(stale));
+    }
+    match EphemeralEncryptor::random() {
+        Ok(e) => Some(VaultBacking::EncryptedFile(Arc::new(e))),
         Err(e) => {
-            tracing::warn!(error = %e, "could not read the Swift Keychain vault; starting signed out");
+            eprintln!("no entropy for the vault key: {e}");
+            None
         }
     }
 }

@@ -21,12 +21,12 @@ use tokenmon_core::storage::AppPaths;
 use tokenmon_core::update::UrlOpener;
 use tokenmon_core::usage::Calendar;
 use tokenmon_core::{AppTheme, Clock, ProviderId, SystemClock, ThemeTracker};
-use tokenmon_platform::notify::ToastNotifier;
 use tokenmon_platform::power::{SystemEventSource, SystemWakeGate};
 use tokenmon_platform::shell::{
     DesktopVerb, IpcMessage, LaunchArgs, LoginItemService, RunKeyLoginItem, StartupDecision,
     decide_startup,
 };
+use tokenmon_platform::{notify::ToastNotifier, secrets::VaultBacking};
 use tokenmon_platform_windows::install::{WindowsUpdateInstaller, handle_startup_args};
 use tokenmon_platform_windows::notify::{AumidRegistration, windows::WinRtToastBackend};
 use tokenmon_platform_windows::power::windows::WindowsEventSource;
@@ -715,7 +715,7 @@ fn run_primary(pipe: &str, show_panel: bool, version: &str) -> ExitCode {
     let app = match App::build(
         AppInputs {
             paths,
-            encryptor: Arc::new(DpapiEncryptor),
+            vault: VaultBacking::EncryptedFile(Arc::new(DpapiEncryptor)),
             web_host: Arc::new(WindowsWebAuthHost::new(dir.join("signin"))),
             notifier,
             clock: Arc::new(SystemClock),
