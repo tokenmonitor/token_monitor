@@ -60,7 +60,7 @@ pub fn run_headless(version: &str) -> bool {
     use tokenmon_core::SystemClock;
     use tokenmon_core::alerts::RecordingNotifier;
     use tokenmon_core::storage::AppPaths;
-    use tokenmon_platform::secrets::FakeEncryptor;
+    use tokenmon_platform::secrets::{FakeEncryptor, VaultBacking};
     use tokenmon_platform::webauth::FakeWebAuthHost;
     use tokenmon_provider_opencode::db::DataDirEnv;
 
@@ -81,7 +81,7 @@ pub fn run_headless(version: &str) -> bool {
     runtime.block_on(async {
         let inputs = AppInputs {
             paths: AppPaths::new(dir.path()),
-            encryptor: Arc::new(FakeEncryptor::default()),
+            vault: VaultBacking::EncryptedFile(Arc::new(FakeEncryptor::default())),
             web_host: Arc::new(FakeWebAuthHost::default()),
             notifier: Arc::new(RecordingNotifier::default()),
             clock: Arc::new(SystemClock),

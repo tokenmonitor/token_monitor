@@ -10,7 +10,7 @@ use tokenmon_core::settings::{AppSettings, SettingsFile};
 use tokenmon_core::storage::AppPaths;
 use tokenmon_core::{BrowserStateCleaner, Clock};
 use tokenmon_platform::power::GateCallbacks;
-use tokenmon_platform::secrets::{Encryptor, Vault};
+use tokenmon_platform::secrets::{Vault, VaultBacking};
 use tokenmon_platform::webauth::WebAuthHost;
 use tokenmon_provider_opencode::db::DataDirEnv;
 use tokio::runtime::Handle;
@@ -28,8 +28,9 @@ use crate::signin::SignInService;
 pub struct AppInputs {
     /// The data directory.
     pub paths: AppPaths,
-    /// DPAPI on Windows, a fake in tests.
-    pub encryptor: Arc<dyn Encryptor>,
+    /// Where the vault is kept: a DPAPI-encrypted file on Windows, the
+    /// Keychain item on macOS, a fake-encrypted file in tests.
+    pub vault: VaultBacking,
     /// The embedded sign-in browser.
     pub web_host: Arc<dyn WebAuthHost>,
     /// Delivers threshold alerts (toasts).
@@ -75,7 +76,7 @@ impl App {
             &inputs.paths,
         )?)));
 
-        let vault = Arc::new(Vault::new(dir.clone(), inputs.encryptor));
+        let vault = Arc::new(Vault::open(dir.clone(), inputs.vault));
         let cleaner: Arc<dyn BrowserStateCleaner> =
             Arc::new(HostBrowserCleaner::new(Arc::clone(&inputs.web_host)));
         let sessions = Arc::new(Sessions::open(&dir, &vault, &inputs.clock, &cleaner));

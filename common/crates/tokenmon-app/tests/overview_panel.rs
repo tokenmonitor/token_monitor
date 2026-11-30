@@ -6,7 +6,7 @@ use tokenmon_app::app::{App, AppInputs};
 use tokenmon_core::SystemClock;
 use tokenmon_core::alerts::RecordingNotifier;
 use tokenmon_core::storage::AppPaths;
-use tokenmon_platform::secrets::FakeEncryptor;
+use tokenmon_platform::secrets::{FakeEncryptor, VaultBacking};
 use tokenmon_platform::webauth::FakeWebAuthHost;
 use tokenmon_provider_opencode::db::DataDirEnv;
 
@@ -14,7 +14,7 @@ fn build(dir: &std::path::Path) -> App {
     App::build(
         AppInputs {
             paths: AppPaths::new(dir),
-            encryptor: Arc::new(FakeEncryptor::default()),
+            vault: VaultBacking::EncryptedFile(Arc::new(FakeEncryptor::default())),
             web_host: Arc::new(FakeWebAuthHost::default()),
             notifier: Arc::new(RecordingNotifier::default()),
             clock: Arc::new(SystemClock),

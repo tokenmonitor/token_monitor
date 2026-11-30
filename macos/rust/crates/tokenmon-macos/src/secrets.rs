@@ -1,10 +1,10 @@
-//! The spike's vault encryption: a key that lives only in this process.
+//! The vault encryption of an isolated run (`--mock-openrouter` or
+//! `--no-keychain`): a key that lives only in this process.
 //!
-//! The real beta will keep a Keychain item (M1, `tokenmon-platform-macos`).
-//! For M0 nothing secret may reach disk in the clear and no Keychain item may
-//! be created, so the vault blob is sealed with a random per-process key: it
-//! is unreadable after the process exits, and the credentials are re-entered
-//! (environment variable or file) at every start.
+//! A normal run keeps the vault in the Keychain item (`keychain`). An isolated
+//! run must not touch that item, so its vault file is sealed with a random
+//! per-process key: it is unreadable after the process exits, and credentials
+//! are re-entered (environment variable or file) at every start.
 
 use sha2::{Digest, Sha256};
 use tokenmon_platform::secrets::{CryptError, Encryptor};
@@ -14,9 +14,8 @@ const MAGIC: &[u8] = b"TMEPH1:";
 
 /// Seals blobs with a SHA-256 counter-mode keystream keyed per process.
 ///
-/// This is a spike device, not a cipher recommendation: it keeps secrets out
-/// of plaintext files for the lifetime of the spike and is replaced by a
-/// Keychain-wrapped key in M1.
+/// This is not a cipher recommendation: it only keeps an isolated run's
+/// secrets out of plaintext files while that process runs.
 pub struct EphemeralEncryptor {
     key: [u8; 32],
 }

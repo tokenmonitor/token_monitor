@@ -1,9 +1,10 @@
-//! TokenMon (Rust beta) for macOS: the M0 spike of issue #89.
+//! TokenMon for macOS, built on the shared crates in `common/`.
 //!
 //! Everything that can be decided without AppKit lives in the safe modules of
 //! this library so it is tested on every host: the bundle identity
-//! ([`bundle`]), credentials entered by hand ([`credentials`]), the per-process
-//! vault key ([`secrets`]), the status-item layout and the tiny-skia status
+//! ([`bundle`]), credentials entered by hand ([`credentials`]), the vault's
+//! Keychain item ([`keychain`]), the per-process key of isolated runs
+//! ([`secrets`]), the status-item layout and the tiny-skia status
 //! renderer ([`status_layout`], [`skia_status`]) and the panel placement math
 //! ([`placement`]). The AppKit, Slint and WebKit glue is in `shell`, compiled
 //! on macOS only.

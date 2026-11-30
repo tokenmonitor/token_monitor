@@ -7,7 +7,8 @@
 //!   in tests).
 //! * [`decode_payload`] / [`encode_payload`]: the decrypted vault JSON format.
 //!   The decoder takes untrusted bytes and is fuzzed.
-//! * [`Vault`]: one encrypted file holding every provider's secrets, with
+//! * [`Vault`]: one payload holding every provider's secrets, kept by a
+//!   [`VaultStore`] (an encrypted file, or the macOS Keychain item), with
 //!   write-then-read-back verification, pending removals and the
 //!   "unavailable means locked out for the process" rule.
 //! * [`FileBackedCredentialStore`]: plain owner-only `<prefix><key>.dat` files
@@ -35,4 +36,7 @@ pub use secure_file::{
     OwnerOnlyFileCreator, create_new_default, create_new_owner_only,
     register_owner_only_file_creator,
 };
-pub use vault::{PENDING_FILE_NAME, VAULT_FILE_NAME, Vault};
+pub use vault::{
+    EncryptedFileStore, PENDING_FILE_NAME, VAULT_FILE_NAME, Vault, VaultBacking, VaultStore,
+    VaultStoreError,
+};
