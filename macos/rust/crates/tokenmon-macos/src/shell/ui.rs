@@ -161,17 +161,24 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
         }
     };
     let _enter = runtime.enter();
-    match bundle::move_legacy_data_dir(&home) {
-        Ok(true) => tracing::info!("moved the beta data folder"),
-        Ok(false) => {}
-        Err(e) => tracing::warn!(error = %e, "could not move the beta data folder"),
-    }
-    let paths = AppPaths::new(bundle::data_base_dir(&home));
+    let real = !options.mock_openrouter;
+    // A mock run rewrites settings for its demo, so it never shares the real
+    // data folder.
+    let base = if real {
+        match bundle::move_legacy_data_dir(&home) {
+            Ok(true) => tracing::info!("moved the beta data folder"),
+            Ok(false) => {}
+            Err(e) => tracing::warn!(error = %e, "could not move the beta data folder"),
+        }
+        bundle::data_base_dir(&home)
+    } else {
+        bundle::mock_data_base_dir(&std::env::temp_dir())
+    };
+    let paths = AppPaths::new(base);
     let Ok(dir) = paths.directory() else {
         eprintln!("cannot create the data directory");
         return ExitCode::FAILURE;
     };
-    let real = !options.mock_openrouter;
     let Some(vault) = vault_backing(real && !options.no_keychain, &dir) else {
         return ExitCode::FAILURE;
     };

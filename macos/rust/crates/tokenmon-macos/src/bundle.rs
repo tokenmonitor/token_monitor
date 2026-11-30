@@ -39,6 +39,18 @@ pub fn data_base_dir(home: &Path) -> PathBuf {
     application_support(home).join(DATA_DIR_NAME)
 }
 
+/// The base directory of a `--mock-openrouter` run, inside `temp`: a mock run
+/// rewrites settings for its demo and never touches the real data folder.
+///
+/// ```
+/// use std::path::Path;
+/// let base = tokenmon_macos::bundle::mock_data_base_dir(Path::new("/tmp"));
+/// assert_eq!(base, Path::new("/tmp/tokenmon-mock"));
+/// ```
+pub fn mock_data_base_dir(temp: &Path) -> PathBuf {
+    temp.join("tokenmon-mock")
+}
+
 fn application_support(home: &Path) -> PathBuf {
     home.join("Library").join("Application Support")
 }
