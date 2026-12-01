@@ -10,7 +10,7 @@ use tokenmon_core::usage::{
     Calendar, DailyBudget, PaceHeadroom, SavedResets, UsageSource, api_value_text,
 };
 use tokenmon_core::util::format::Format;
-use tokenmon_core::{ProviderId, Srgb};
+use tokenmon_core::{ProviderId, Srgb, tr, tr_noop};
 
 use crate::kit::week::WeekOffset;
 use crate::kit::{daily as kit_daily, hover as kit_hover};
@@ -104,7 +104,7 @@ impl SignInAction {
     /// `Sign In to <displayName>…`.
     pub fn to_provider(provider: ProviderId) -> Self {
         Self {
-            label: format!("Sign In to {}…", provider.display_name()),
+            label: tr!("Sign In to {}…", provider.display_name()),
             provider,
         }
     }
@@ -112,7 +112,7 @@ impl SignInAction {
     /// `Sign In Again…`.
     pub fn again(provider: ProviderId) -> Self {
         Self {
-            label: "Sign In Again…".to_owned(),
+            label: tr!("Sign In Again…"),
             provider,
         }
     }
@@ -191,15 +191,16 @@ impl<U> PanelVm<U> {
     }
 }
 
-/// `Refreshing…` while refreshing, else the error, else the fallback.
+/// `Refreshing…` while refreshing, else the error, else the fallback (an English
+/// message id marked with `tr_noop!`; it is translated here).
 pub fn waiting_message(status: &ProviderStatus, fallback: &str) -> String {
     if status.is_refreshing {
-        "Refreshing…".to_owned()
+        tr!("Refreshing…")
     } else {
         status
             .last_error
             .clone()
-            .unwrap_or_else(|| fallback.to_owned())
+            .unwrap_or_else(|| tokenmon_core::i18n::tr(fallback).into_owned())
     }
 }
 
@@ -216,7 +217,7 @@ pub fn standard_frame<U>(
         return Ok(PanelVm::frame(
             header,
             PanelKind::SignedOut,
-            Some(sign_in_text.to_owned()),
+            Some(tokenmon_core::i18n::tr(sign_in_text).into_owned()),
             Some(sign_in),
         ));
     }
@@ -225,7 +226,7 @@ pub fn standard_frame<U>(
         return Ok(PanelVm::frame(
             header,
             PanelKind::Waiting,
-            Some(waiting_message(status, "No usage data yet.")),
+            Some(waiting_message(status, tr_noop!("No usage data yet."))),
             action,
         ));
     }
@@ -289,7 +290,7 @@ impl StaleVm {
             message: message.clone(),
             age_line: status
                 .last_refreshed_at
-                .map(|t| format!("Showing data from {} ago.", format::age_text(t, ctx.now))),
+                .map(|t| tr!("Showing data from {} ago.", format::age_text(t, ctx.now))),
         })
     }
 }
@@ -305,11 +306,11 @@ pub struct SignOutVm {
 
 impl SignOutVm {
     /// Tooltip of the idle icon.
-    pub const TOOLTIP: &'static str = "Sign out";
+    pub const TOOLTIP: &'static str = tr_noop!("Sign out");
     /// Label of the confirm button.
-    pub const CONFIRM_TOOLTIP: &'static str = "Yes";
+    pub const CONFIRM_TOOLTIP: &'static str = tr_noop!("Yes");
     /// Label of the cancel button.
-    pub const CANCEL_TOOLTIP: &'static str = "Cancel";
+    pub const CANCEL_TOOLTIP: &'static str = tr_noop!("Cancel");
 
     /// Control for `provider`.
     pub fn new(provider: ProviderId) -> Self {
@@ -350,17 +351,17 @@ pub struct SavedResetsVm {
 
 impl SavedResetsVm {
     /// The pill's label.
-    pub const LABEL: &'static str = "Resets available";
+    pub const LABEL: &'static str = tr_noop!("Resets available");
     /// Tooltip when the provider reports no expiry.
-    pub const GENERIC_HELP: &'static str = "Saved usage-limit resets";
+    pub const GENERIC_HELP: &'static str = tr_noop!("Saved usage-limit resets");
 
     /// The pill for `resets`, tinted with `provider`'s accent; the expiry is
     /// shown in the local zone of `ctx`.
     pub fn new(resets: &SavedResets, provider: ProviderId, ctx: &PanelContext) -> Self {
         let help = resets.next_expiry().map_or_else(
-            || Self::GENERIC_HELP.to_owned(),
+            || tokenmon_core::i18n::tr(Self::GENERIC_HELP).into_owned(),
             |at| {
-                format!(
+                tr!(
                     "Next expires {}",
                     Format::reset_date(
                         at,
@@ -400,13 +401,13 @@ impl UpdatePillVm {
         let release = state.available_release.as_ref()?;
         let (label, help) = if state.is_installing {
             (
-                "Installing update\u{2026}",
-                format!("Installing TokenMon {}", release.version),
+                tr_noop!("Installing update\u{2026}"),
+                tr!("Installing TokenMon {}", release.version),
             )
         } else {
             (
-                "Update available",
-                format!("Download, verify, and install TokenMon {}", release.version),
+                tr_noop!("Update available"),
+                tr!("Download, verify, and install TokenMon {}", release.version),
             )
         };
         Some(Self {
@@ -646,9 +647,9 @@ impl ModelsCardVm {
             rows.clear();
         }
         let toggle_label = (rows.len() > Self::COLLAPSED_ROWS).then_some(if show_all {
-            "Show less"
+            tr_noop!("Show less")
         } else {
-            "View all"
+            tr_noop!("View all")
         });
         if !show_all {
             rows.truncate(Self::COLLAPSED_ROWS);
@@ -873,10 +874,10 @@ fn hover_tokens(t: &TokensInput) -> Option<HoverTokensVm> {
         source: t.source,
         cost_text: api_value_text(Some(t.cost_usd), t.has_unpriced),
         rows: vec![
-            ("Input".to_owned(), format::tokens(t.input)),
-            ("Output".to_owned(), format::tokens(t.output)),
-            ("Cache read".to_owned(), format::tokens(t.cache_read)),
-            ("Cache write".to_owned(), format::tokens(t.cache_write)),
+            (tr!("Input"), format::tokens(t.input)),
+            (tr!("Output"), format::tokens(t.output)),
+            (tr!("Cache read"), format::tokens(t.cache_read)),
+            (tr!("Cache write"), format::tokens(t.cache_write)),
         ],
         models: t
             .models
@@ -931,18 +932,18 @@ fn footer(input: &DailyBudgetInput, today: NaiveDate) -> Option<String> {
     }
     match input.footer_kind {
         FooterKind::GrokWeek { show_estimate_note } => {
-            show_estimate_note.then(|| "Bars update between polls · week totals above".to_owned())
+            show_estimate_note.then(|| tr!("Bars update between polls · week totals above"))
         }
         FooterKind::Generic => {
             let budget = input.days.first().map_or(0.0, |d| d.budget);
             if input.days.iter().all(|d| d.spent <= 0.001) {
-                Some(format!("No usage yet · {budget:.1}%/day"))
+                Some(tr!("No usage yet · {}%/day", format!("{budget:.1}")))
             } else if input
                 .days
                 .iter()
                 .any(|d| d.date == today && d.is_over_budget)
             {
-                Some("Over today's allowance".to_owned())
+                Some(tr!("Over today's allowance"))
             } else {
                 None
             }
@@ -976,7 +977,7 @@ pub fn build_daily_budget(input: &DailyBudgetInput, ctx: &PanelContext) -> Optio
     let today = ctx.today();
     let budget = first.budget;
     Some(DailyBudgetVm {
-        title: "Daily Budget".to_owned(),
+        title: tr!("Daily Budget"),
         allowance_text: (budget > 0.0).then(|| format!("{budget:.1}%")),
         range_label: match input.footer_kind {
             FooterKind::GrokWeek { .. } => grok_range_label(first.date, last.date),

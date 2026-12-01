@@ -3,7 +3,7 @@
 
 use chrono::{DateTime, Duration, FixedOffset, NaiveDate, Timelike, Utc};
 use tokenmon_core::usage::UsageSource;
-use tokenmon_core::{ProviderId, Srgb};
+use tokenmon_core::{ProviderId, Srgb, tr, tr_noop};
 
 use super::common::{PanelContext, geometry};
 use tokenmon_core::overview::format::format_tokens_at;
@@ -74,10 +74,10 @@ pub struct OverviewCardVm {
 
 fn meta(p: ProviderId) -> &'static str {
     match p {
-        ProviderId::Grok | ProviderId::Claude | ProviderId::Grokbot => "— Weekly",
-        ProviderId::OpenCode | ProviderId::Cursor => "— Monthly",
-        ProviderId::ChatGpt => "— Codex",
-        ProviderId::OpenRouter => "— Credits",
+        ProviderId::Grok | ProviderId::Claude | ProviderId::Grokbot => tr_noop!("— Weekly"),
+        ProviderId::OpenCode | ProviderId::Cursor => tr_noop!("— Monthly"),
+        ProviderId::ChatGpt => tr_noop!("— Codex"),
+        ProviderId::OpenRouter => tr_noop!("— Credits"),
         ProviderId::Overview => "",
     }
 }
@@ -90,7 +90,7 @@ pub fn build_card(c: &OverviewCardInput, ctx: &PanelContext) -> OverviewCardVm {
         ProviderId::Grok => (
             (!c.signed_in || c.needs_sign_in).then(|| {
                 (
-                    format!("Sign In to {}…", p.display_name()),
+                    tr!("Sign In to {}…", p.display_name()),
                     CardAction::OpenSignIn(p),
                 )
             }),
@@ -99,7 +99,7 @@ pub fn build_card(c: &OverviewCardInput, ctx: &PanelContext) -> OverviewCardVm {
         ProviderId::Grokbot => (
             (c.needs_sign_in && !c.has_snapshot).then(|| {
                 (
-                    "Sign In to Cursor…".to_owned(),
+                    tr!("Sign In to {}…", "Cursor"),
                     CardAction::OpenSignIn(ProviderId::Cursor),
                 )
             }),
@@ -108,7 +108,7 @@ pub fn build_card(c: &OverviewCardInput, ctx: &PanelContext) -> OverviewCardVm {
         ProviderId::OpenRouter => (
             (c.needs_sign_in && !c.has_snapshot).then(|| {
                 (
-                    format!("Sign In to {}…", p.display_name()),
+                    tr!("Sign In to {}…", p.display_name()),
                     CardAction::SelectTab(p),
                 )
             }),
@@ -117,24 +117,24 @@ pub fn build_card(c: &OverviewCardInput, ctx: &PanelContext) -> OverviewCardVm {
         _ => (
             (c.needs_sign_in && !c.has_snapshot).then(|| {
                 (
-                    format!("Sign In to {}…", p.display_name()),
+                    tr!("Sign In to {}…", p.display_name()),
                     CardAction::OpenSignIn(p),
                 )
             }),
             (!c.needs_sign_in).then_some(p),
         ),
     };
-    let no_data = format!("No {} data yet", p.display_name());
+    let no_data = tr!("No {} data yet", p.display_name());
     let caption = if percent >= 100.0 {
         ctx.limit_reset_caption(c.reset_at, percent)
     } else if p == ProviderId::OpenRouter {
         if c.has_snapshot && !c.has_budget_source {
-            Some(format!(
+            Some(tr!(
                 "No credit limit — {} spent on this key",
                 format::usd(c.key_usage_usd.unwrap_or(0.0))
             ))
         } else if let Some(r) = c.remaining_usd {
-            Some(format!("{} of credits left", format::usd(r)))
+            Some(tr!("{} of credits left", format::usd(r)))
         } else if !c.has_snapshot {
             Some(no_data)
         } else {
@@ -224,15 +224,6 @@ impl HourSeries {
         }
     }
 
-    /// Tooltip quota wording.
-    pub fn quota_label(self) -> &'static str {
-        match self {
-            Self::Grok | Self::Grokbot => "of weekly",
-            Self::Claude => "of 5-hour window",
-            Self::Cursor | Self::OpenCodeGo | Self::OpenCodeZen => "of weekly share",
-        }
-    }
-
     /// Where this series' tokens were counted: OpenCode's from `opencode.db`
     /// and Claude's from the transcripts, both on this PC; Grok's, Grokbot's
     /// and Cursor's are the account's.
@@ -264,17 +255,20 @@ pub struct HourActivityInput {
 /// `Go 1.20% of weekly share · 3.4M tokens on this PC` when the tokens were
 /// counted on this computer.
 pub fn segment_help(a: &HourActivityInput) -> String {
-    let quota = format!(
-        "{} {:.2}% {}",
-        a.series.title(),
-        a.quota_percent,
-        a.series.quota_label()
-    );
+    let (title, percent) = (a.series.title(), format!("{:.2}", a.quota_percent));
+    let quota = match a.series {
+        HourSeries::Grok | HourSeries::Grokbot => tr!("{} {}% of weekly", title, percent),
+        HourSeries::Claude => tr!("{} {}% of 5-hour window", title, percent),
+        HourSeries::Cursor | HourSeries::OpenCodeGo | HourSeries::OpenCodeZen => {
+            tr!("{} {}% of weekly share", title, percent)
+        }
+    };
     match a.tokens.filter(|t| *t > 0 && a.series.shows_tokens()) {
         Some(t) => {
             let count = i64::try_from(t).unwrap_or(i64::MAX);
             format!(
-                "{quota} · {}",
+                "{} · {}",
+                quota,
                 format_tokens_at(count, a.series.token_source())
             )
         }
@@ -405,7 +399,11 @@ pub fn hour_label(hour: u32) -> String {
     } else {
         hour % 12
     };
-    format!("{h12}{}", if hour < 12 { "a" } else { "p" })
+    if hour < 12 {
+        tr!("{}a", h12)
+    } else {
+        tr!("{}p", h12)
+    }
 }
 
 /// Builds the hourly chart from 24 hours of per-series activity.
@@ -427,9 +425,9 @@ pub fn build_hourly_chart(hours: &[Vec<HourActivityInput>], is_today: bool) -> H
             columns: Vec::new(),
             legend: Vec::new(),
             empty_message: Some(if is_today {
-                "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+                tr_noop!("No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today.")
             } else {
-                "No activity recorded on this day."
+                tr_noop!("No activity recorded on this day.")
             }),
         };
     }
@@ -493,9 +491,9 @@ pub fn build_hourly_chart(hours: &[Vec<HourActivityInput>], is_today: bool) -> H
 /// `Usage Today` / `Usage Yesterday` / `Usage EEE, MMM d`.
 pub fn day_title(day_offset: i32, date: NaiveDate) -> String {
     match day_offset {
-        0 => "Usage Today".to_owned(),
-        -1 => "Usage Yesterday".to_owned(),
-        _ => format!("Usage {}", date.format("%a, %b %-d")),
+        0 => tr!("Usage Today"),
+        -1 => tr!("Usage Yesterday"),
+        _ => tr!("Usage {}", date.format("%a, %b %-d")),
     }
 }
 

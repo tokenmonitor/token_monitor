@@ -173,7 +173,7 @@ export component SlimUsageTrack inherits VerticalLayout {
     if root.shows-label: HorizontalLayout {
         spacing: 8px;
         DigitText { text: root.label; horizontal-stretch: 1; overflow: elide; }
-        DigitText { text: Math.round(root.clamped) + "% Used"; horizontal-alignment: right; }
+        DigitText { text: @tr("{}% Used", Math.round(root.clamped)); horizontal-alignment: right; }
     }
     Rectangle {
         height: 8px;
@@ -275,7 +275,7 @@ export component CollapsibleSectionHeader inherits Rectangle {
     callback toggled();
     accessible-role: button;
     accessible-label: root.spoken-title != "" ? root.spoken-title : root.title;
-    accessible-description: root.expanded ? "Expanded" : "Collapsed";
+    accessible-description: root.expanded ? @tr("Expanded") : @tr("Collapsed");
     accessible-action-default => { root.toggled(); }
     HorizontalLayout {
         spacing: 8px;
@@ -345,7 +345,7 @@ export component ProviderHeaderRow inherits Rectangle {
                 y: (parent.height - 14px) / 2;
             }
             accessible-role: button;
-            accessible-label: "Settings";
+            accessible-label: @tr("Settings");
             TouchArea {
                 mouse-cursor: pointer;
                 clicked => { root.open-settings(); }

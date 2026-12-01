@@ -3,7 +3,7 @@
 
 use chrono::{DateTime, Utc};
 use tokenmon_core::usage::UsageSource;
-use tokenmon_core::{ProviderId, Srgb};
+use tokenmon_core::{ProviderId, Srgb, tr, tr_noop};
 use tokenmon_provider_opencode::budget as opencode_budget;
 
 use super::common::{
@@ -33,11 +33,11 @@ pub enum OpenCodeWindowKind {
 
 impl OpenCodeWindowKind {
     /// `5-Hour`, `Weekly`, `Monthly`.
-    pub fn label(self) -> &'static str {
+    pub fn label(self) -> String {
         match self {
-            Self::FiveHour => "5-Hour",
-            Self::Weekly => "Weekly",
-            Self::Monthly => "Monthly",
+            Self::FiveHour => tr!("5-Hour"),
+            Self::Weekly => tr!("Weekly"),
+            Self::Monthly => tr!("Monthly"),
         }
     }
 }
@@ -146,7 +146,7 @@ fn window_track(w: &OpenCodeWindowInput, ctx: &PanelContext) -> TrackVm {
         (_, reset) if w.used_percent >= 100.0 => ctx.limit_reset_caption(reset, w.used_percent),
         (OpenCodeWindowKind::FiveHour, Some(t)) => Some(format::reset_caption_relative(t, ctx.now)),
         (OpenCodeWindowKind::FiveHour, None) if w.used_percent <= 0.0 => {
-            Some("No usage in last 5h".to_owned())
+            Some(tr!("No usage in last 5h"))
         }
         (OpenCodeWindowKind::Weekly, Some(t)) => {
             Some(format::reset_caption_short(t, ctx.calendar.offset_at(t)))
@@ -154,12 +154,12 @@ fn window_track(w: &OpenCodeWindowInput, ctx: &PanelContext) -> TrackVm {
         (OpenCodeWindowKind::Monthly, Some(t)) => Some(ctx.reset_caption(t)),
         (_, None) => None,
     };
-    TrackVm::new(w.kind.label(), w.used_percent, color, caption)
+    TrackVm::new(&w.kind.label(), w.used_percent, color, caption)
 }
 
 fn model_cost_text(m: &OpenCodeModelInput) -> String {
     if m.is_cost_unpriced && m.cost_usd == 0.0 {
-        "No price".to_owned()
+        tr!("No price")
     } else if m.is_cost_estimated || m.is_cost_unpriced {
         format!("~{}", format::usd(m.cost_usd))
     } else {
@@ -182,7 +182,9 @@ pub fn build_opencode(input: &OpenCodeInput, ctx: &PanelContext) -> PanelVm<Open
         header,
         s,
         input.snapshot.is_some(),
-        "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage.",
+        tr_noop!(
+            "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+        ),
         SignInAction::to_provider(ProviderId::OpenCode),
     ) {
         Ok(frame) => return frame,
@@ -207,15 +209,15 @@ pub fn build_opencode(input: &OpenCodeInput, ctx: &PanelContext) -> PanelVm<Open
     PanelVm::with_usage(
         header,
         OpenCodeUsage {
-            pool_title: format!("Usage Pool {}", snap.pool_name),
+            pool_title: tr!("Usage Pool {}", snap.pool_name),
             tracks: snap.windows.iter().map(|w| window_track(w, ctx)).collect(),
-            estimate_note: snap
-                .is_estimated
-                .then_some("Estimated from local sessions — sign in for console accuracy."),
+            estimate_note: snap.is_estimated.then_some(tr_noop!(
+                "Estimated from local sessions — sign in for console accuracy."
+            )),
             daily: snap.daily.as_ref().and_then(|d| build_daily_budget(d, ctx)),
             models: (!rows.is_empty()).then(|| {
                 ModelsCardVm::new(
-                    "Top Models by Spend",
+                    &tr!("Top Models by Spend"),
                     OPENCODE_MODELS_SOURCE,
                     true,
                     snap.models_expanded,
@@ -227,10 +229,10 @@ pub fn build_opencode(input: &OpenCodeInput, ctx: &PanelContext) -> PanelVm<Open
                 MetricGridVm::new(
                     OPENCODE_STATS_SOURCE,
                     vec![
-                        MetricVm::new("Monthly spend", format::usd(l.monthly_usd)),
-                        MetricVm::new("Total tokens", format::tokens(l.tokens)),
-                        MetricVm::new("Input tokens", format::tokens(l.input_tokens)),
-                        MetricVm::new("Output tokens", format::tokens(l.output_tokens)),
+                        MetricVm::new(&tr!("Monthly spend"), format::usd(l.monthly_usd)),
+                        MetricVm::new(&tr!("Total tokens"), format::tokens(l.tokens)),
+                        MetricVm::new(&tr!("Input tokens"), format::tokens(l.input_tokens)),
+                        MetricVm::new(&tr!("Output tokens"), format::tokens(l.output_tokens)),
                     ],
                 )
             }),
@@ -261,17 +263,17 @@ pub enum BudgetSource {
 
 impl BudgetSource {
     /// `Account credits` / `Key limit`.
-    pub fn label(self) -> &'static str {
+    pub fn label(self) -> String {
         match self {
-            Self::AccountCredits => "Account credits",
-            Self::KeyLimit => "Key limit",
+            Self::AccountCredits => tr!("Account credits"),
+            Self::KeyLimit => tr!("Key limit"),
         }
     }
 
-    fn stat_title(self) -> &'static str {
+    fn stat_title(self) -> String {
         match self {
-            Self::AccountCredits => "Credits purchased",
-            Self::KeyLimit => "Key spending limit",
+            Self::AccountCredits => tr!("Credits purchased"),
+            Self::KeyLimit => tr!("Key spending limit"),
         }
     }
 }
@@ -404,9 +406,9 @@ pub fn build_openrouter(input: &OpenRouterInput, ctx: &PanelContext) -> OpenRout
     let entry = KeyEntryVm {
         placeholder: "sk-or-v1-…",
         button_label: if input.is_replacing {
-            "Save Key"
+            tr_noop!("Save Key")
         } else {
-            "Add Key"
+            tr_noop!("Add Key")
         },
         button_enabled: key_button_enabled(&input.key_draft),
         error: input.auth_error.clone(),
@@ -415,11 +417,15 @@ pub fn build_openrouter(input: &OpenRouterInput, ctx: &PanelContext) -> OpenRout
         let (kind, text) = if s.needs_sign_in {
             (
                 PanelKind::SignedOut,
-                "Paste an OpenRouter API key to track spending against your purchased credits."
-                    .to_owned(),
+                tr!(
+                    "Paste an OpenRouter API key to track spending against your purchased credits."
+                ),
             )
         } else {
-            (PanelKind::Waiting, waiting_message(s, "No usage data yet."))
+            (
+                PanelKind::Waiting,
+                waiting_message(s, tr_noop!("No usage data yet.")),
+            )
         };
         return OpenRouterPanelVm {
             panel: PanelVm::frame(header, kind, Some(text), None),
@@ -433,32 +439,34 @@ pub fn build_openrouter(input: &OpenRouterInput, ctx: &PanelContext) -> OpenRout
         let caption = if pct >= 100.0 {
             format::exhausted_reset_caption(snap.resets_at, ctx.now)
         } else {
-            format!(
+            tr!(
                 "{} of {} · {} left",
                 format::usd(snap.used_usd),
                 format::usd(budget),
                 format::usd(snap.remaining_usd.unwrap_or(0.0))
             )
         };
-        TrackVm::new("Credits used", pct, accent, Some(caption)).without_label()
+        TrackVm::new(&tr!("Credits used"), pct, accent, Some(caption)).without_label()
     });
     let title = snap
         .budget_source
-        .map_or("Credit limit", BudgetSource::stat_title);
+        .map_or_else(|| tr!("Credit limit"), BudgetSource::stat_title);
     let stats = MetricGridVm::new(
         UsageSource::Account,
         vec![
             MetricVm::new(
-                title,
-                snap.budget_usd
-                    .map_or_else(|| "None".to_owned(), format::usd),
+                &title,
+                snap.budget_usd.map_or_else(|| tr!("None"), format::usd),
             ),
             MetricVm::new(
-                "Total spent",
+                &tr!("Total spent"),
                 format::usd(snap.account_used_usd.unwrap_or(snap.key_usage_usd)),
             ),
-            MetricVm::new("Remaining", format::usd(snap.remaining_usd.unwrap_or(0.0))),
-            MetricVm::new("Spent today", format::usd(snap.key_usage_daily_usd)),
+            MetricVm::new(
+                &tr!("Remaining"),
+                format::usd(snap.remaining_usd.unwrap_or(0.0)),
+            ),
+            MetricVm::new(&tr!("Spent today"), format::usd(snap.key_usage_daily_usd)),
         ],
     );
     let rows: Vec<ModelRowVm> = snap
@@ -471,7 +479,7 @@ pub fn build_openrouter(input: &OpenRouterInput, ctx: &PanelContext) -> OpenRout
                 if m.is_cost_estimated { "~" } else { "" },
                 format::usd(m.cost_usd)
             ),
-            tag: m.is_revealed.then(|| "revealed".to_owned()),
+            tag: m.is_revealed.then(|| tr!("revealed")),
             share_fraction: format::clamp_percent(m.percent_of_window) / 100.0,
             color: accent,
             hover: None,
@@ -481,22 +489,22 @@ pub fn build_openrouter(input: &OpenRouterInput, ctx: &PanelContext) -> OpenRout
     let show_entry = input.is_replacing || s.needs_sign_in;
     let meta = snap
         .budget_source
-        .map_or("No credit limit", BudgetSource::label);
+        .map_or_else(|| tr!("No credit limit"), BudgetSource::label);
     OpenRouterPanelVm {
         panel: PanelVm::with_usage(
-            header.with_meta(Some(meta.to_owned())),
+            header.with_meta(Some(meta)),
             OpenRouterUsage {
-                budget_title: "Credit Budget",
+                budget_title: tr_noop!("Credit Budget"),
                 used_text: snap.used_percent.map(format::percent_used),
-                no_limit_text: track
-                    .is_none()
-                    .then_some("This key has no credit limit, so usage shows as spend only."),
+                no_limit_text: track.is_none().then_some(tr_noop!(
+                    "This key has no credit limit, so usage shows as spend only."
+                )),
                 track,
                 daily: snap.daily.as_ref().and_then(|d| build_daily_budget(d, ctx)),
                 stats,
                 models: (!rows.is_empty()).then(|| {
                     ModelsCardVm::new(
-                        "Top Models by Spend",
+                        &tr!("Top Models by Spend"),
                         UsageSource::Account,
                         false,
                         true,

@@ -3,6 +3,8 @@
 //! The Slint `HoverMath` global implements the same functions in the
 //! component; tests keep both in agreement.
 
+use tokenmon_core::tr;
+
 /// Distance between the pointer and the floating label.
 pub const POINTER_GAP: f64 = 14.0;
 
@@ -94,18 +96,29 @@ pub struct DayUsage {
 /// assert_eq!(usage_line(day, "weekly"), "31.0% of weekly · 217% of daily allowance");
 /// ```
 pub fn usage_line(day: DayUsage, noun: &str) -> String {
+    let monthly = noun == "monthly";
     if day.is_prior_window {
-        format!("{:.1}% of the previous {noun} pool", day.spent)
+        let spent = format!("{:.1}", day.spent);
+        if monthly {
+            tr!("{}% of the previous monthly pool", spent)
+        } else {
+            tr!("{}% of the previous weekly pool", spent)
+        }
     } else if day.budget <= 0.0 {
-        "No budget".to_owned()
+        tr!("No budget")
     } else if day.spent <= 0.001 {
-        format!("0% of the {:.1}% daily allowance", day.budget)
-    } else {
-        format!(
-            "{:.1}% of {noun} · {}% of daily allowance",
-            day.spent,
-            (day.spent / day.budget * 100.0).round() as i64
+        tr!(
+            "0% of the {}% daily allowance",
+            format!("{:.1}", day.budget)
         )
+    } else {
+        let spent = format!("{:.1}", day.spent);
+        let of_daily = (day.spent / day.budget * 100.0).round() as i64;
+        if monthly {
+            tr!("{}% of monthly · {}% of daily allowance", spent, of_daily)
+        } else {
+            tr!("{}% of weekly · {}% of daily allowance", spent, of_daily)
+        }
     }
 }
 

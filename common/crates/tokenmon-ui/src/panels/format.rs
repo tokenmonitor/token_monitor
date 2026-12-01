@@ -5,6 +5,7 @@
 //! helpers (percent labels, relative and age wording) core does not provide.
 
 use chrono::{DateTime, FixedOffset, Utc};
+use tokenmon_core::tr;
 use tokenmon_core::util::Format;
 
 /// Clamps a percentage into `0.0..=100.0`; NaN becomes 0.
@@ -26,7 +27,7 @@ pub fn clamp_percent(p: f64) -> f64 {
 /// assert_eq!(percent_used(35.5), "36% Used");
 /// ```
 pub fn percent_used(p: f64) -> String {
-    format!("{}% Used", clamp_percent(p).round() as i64)
+    tr!("{}% Used", clamp_percent(p).round() as i64)
 }
 
 /// `"<Int(round(p))>%"` with a floor of zero (chart labels).
@@ -80,30 +81,35 @@ pub fn reset_caption_short(at: DateTime<Utc>, tz: FixedOffset) -> String {
 /// Countdown for an exhausted allowance, with an explicit fallback for missing or stale clocks.
 pub fn exhausted_reset_caption(at: Option<DateTime<Utc>>, now: DateTime<Utc>) -> String {
     let Some(at) = at else {
-        return "Limit reached · Reset time unavailable".to_owned();
+        return tr!("Limit reached · Reset time unavailable");
     };
     if at <= now {
-        return "Limit reached · Reset time passed".to_owned();
+        return tr!("Limit reached · Reset time passed");
     }
     let minutes = (at - now).num_minutes();
     if minutes == 0 {
-        return "Limit reached · Resets in less than a minute".to_owned();
+        return tr!("Limit reached · Resets in less than a minute");
     }
     let days = minutes / 1_440;
     let hours = minutes / 60 % 24;
-    let part = |n, unit| format!("{n} {unit}{}", if n == 1 { "" } else { "s" });
+    let part = |n: i64, unit: DurationUnit| unit.phrase(n);
     let (first, second, unit) = if days > 0 {
-        (part(days, "day"), hours, "hour")
+        (part(days, DurationUnit::Day), hours, DurationUnit::Hour)
     } else if hours > 0 {
-        (part(hours, "hour"), minutes % 60, "minute")
+        (
+            part(hours, DurationUnit::Hour),
+            minutes % 60,
+            DurationUnit::Minute,
+        )
     } else {
-        (part(minutes, "minute"), 0, "minute")
+        (part(minutes, DurationUnit::Minute), 0, DurationUnit::Minute)
     };
-    let mut caption = format!("Limit reached · Resets in {first}");
-    if second > 0 {
-        caption.push(' ');
-        caption.push_str(&part(second, unit));
-    }
+    let span = if second > 0 {
+        tr!("{} {}", first, part(second, unit))
+    } else {
+        first
+    };
+    let caption = tr!("Limit reached · Resets in {}", span);
     caption
 }
 
@@ -139,20 +145,47 @@ pub fn reset_caption_relative(at: DateTime<Utc>, now: DateTime<Utc>) -> String {
     } else {
         (round_div(86_400), "day")
     };
-    let phrase = match (secs, n, unit) {
-        (0, _, _) => "now".to_owned(),
-        (s, 1, "day") if s > 0 => "tomorrow".to_owned(),
-        (_, 1, "day") => "yesterday".to_owned(),
-        (s, n, unit) => {
-            let plural = if n == 1 { "" } else { "s" };
-            if s > 0 {
-                format!("in {n} {unit}{plural}")
-            } else {
-                format!("{n} {unit}{plural} ago")
-            }
+    match (secs, n, unit) {
+        (0, _, _) => tr!("Resets now"),
+        (s, 1, "day") if s > 0 => tr!("Resets tomorrow"),
+        (_, 1, "day") => tr!("Resets yesterday"),
+        (s, 1, "second") if s > 0 => tr!("Resets in 1 second"),
+        (s, n, "second") if s > 0 => tr!("Resets in {} seconds", n),
+        (s, 1, "minute") if s > 0 => tr!("Resets in 1 minute"),
+        (s, n, "minute") if s > 0 => tr!("Resets in {} minutes", n),
+        (s, 1, "hour") if s > 0 => tr!("Resets in 1 hour"),
+        (s, n, "hour") if s > 0 => tr!("Resets in {} hours", n),
+        (s, n, _) if s > 0 => tr!("Resets in {} days", n),
+        (_, 1, "second") => tr!("Resets 1 second ago"),
+        (_, n, "second") => tr!("Resets {} seconds ago", n),
+        (_, 1, "minute") => tr!("Resets 1 minute ago"),
+        (_, n, "minute") => tr!("Resets {} minutes ago", n),
+        (_, 1, "hour") => tr!("Resets 1 hour ago"),
+        (_, n, "hour") => tr!("Resets {} hours ago", n),
+        (_, n, _) => tr!("Resets {} days ago", n),
+    }
+}
+
+/// Days, hours and minutes in a countdown; each count is its own message
+/// because singular and plural wording differs per language.
+#[derive(Clone, Copy)]
+enum DurationUnit {
+    Day,
+    Hour,
+    Minute,
+}
+
+impl DurationUnit {
+    fn phrase(self, n: i64) -> String {
+        match (self, n) {
+            (Self::Day, 1) => tr!("1 day"),
+            (Self::Day, n) => tr!("{} days", n),
+            (Self::Hour, 1) => tr!("1 hour"),
+            (Self::Hour, n) => tr!("{} hours", n),
+            (Self::Minute, 1) => tr!("1 minute"),
+            (Self::Minute, n) => tr!("{} minutes", n),
         }
-    };
-    format!("Resets {phrase}")
+    }
 }
 
 /// Abbreviated age used by the stale-data caption: `5 min`, `2 hr`, `3 days`.
@@ -161,10 +194,14 @@ pub fn age_text(since: DateTime<Utc>, now: DateTime<Utc>) -> String {
     match secs {
         s if s >= 86_400 => {
             let d = s / 86_400;
-            format!("{d} day{}", if d == 1 { "" } else { "s" })
+            if d == 1 {
+                tr!("1 day")
+            } else {
+                tr!("{} days", d)
+            }
         }
-        s if s >= 3_600 => format!("{} hr", s / 3_600),
-        s if s >= 60 => format!("{} min", s / 60),
-        s => format!("{s} sec"),
+        s if s >= 3_600 => tr!("{} hr", s / 3_600),
+        s if s >= 60 => tr!("{} min", s / 60),
+        s => tr!("{} sec", s),
     }
 }

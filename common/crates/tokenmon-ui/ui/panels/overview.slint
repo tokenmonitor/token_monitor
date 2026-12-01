@@ -44,7 +44,7 @@ component OverviewSignOut inherits VerticalLayout {
             width: 40px;
             height: 16px;
             accessible-role: button;
-            accessible-label: "Yes";
+            accessible-label: @tr("Yes");
             Text { text: @tr("Yes"); color: Theme.destructive; font-size: Typo.caption-size; }
             TouchArea {
                 mouse-cursor: pointer;
@@ -55,7 +55,7 @@ component OverviewSignOut inherits VerticalLayout {
             width: 50px;
             height: 16px;
             accessible-role: button;
-            accessible-label: "Cancel";
+            accessible-label: @tr("Cancel");
             Text { text: @tr("Cancel"); color: Theme.secondary; font-size: Typo.caption-size; }
             TouchArea {
                 mouse-cursor: pointer;
@@ -66,7 +66,7 @@ component OverviewSignOut inherits VerticalLayout {
     if !root.confirming: Rectangle {
         height: 14px;
         accessible-role: button;
-        accessible-label: "Sign out";
+        accessible-label: @tr("Sign out");
         Image {
             source: @image-url("../assets/icons/person-badge-minus.svg");
             colorize: Theme.tertiary;

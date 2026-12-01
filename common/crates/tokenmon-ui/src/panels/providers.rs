@@ -8,8 +8,8 @@
 use std::collections::HashSet;
 
 use chrono::{DateTime, Utc};
-use tokenmon_core::Srgb;
 use tokenmon_core::usage::Calendar;
+use tokenmon_core::{Srgb, tr};
 use tokenmon_provider_chatgpt::{ChatGptSnapshot, UsageWindow};
 use tokenmon_provider_claude::hover::ClaudeModelHoverDetail;
 use tokenmon_provider_claude::{
@@ -247,8 +247,11 @@ impl From<&ChatGptSnapshot> for ChatGptSnapshotInput {
         Self {
             plan_name: s.display_plan_name(),
             pool_name: s.usage_pool().display_name().to_owned(),
-            primary: s.primary.as_ref().map(|w| gpt_window(w, "5-Hour Window")),
-            secondary: s.secondary.as_ref().map(|w| gpt_window(w, "Weekly")),
+            primary: s
+                .primary
+                .as_ref()
+                .map(|w| gpt_window(w, &tr!("5-Hour Window"))),
+            secondary: s.secondary.as_ref().map(|w| gpt_window(w, &tr!("Weekly"))),
             limit_reached: s.limit_reached,
             allowed: s.allowed,
             saved_resets: s.saved_resets,

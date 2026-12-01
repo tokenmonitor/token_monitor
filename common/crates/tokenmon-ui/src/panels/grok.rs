@@ -2,7 +2,7 @@
 
 use chrono::{DateTime, Utc};
 use tokenmon_core::usage::SavedResets;
-use tokenmon_core::{ProviderId, Srgb};
+use tokenmon_core::{ProviderId, Srgb, tr, tr_noop};
 
 use super::common::{
     DailyBudgetInput, DailyBudgetVm, FooterVm, HeaderVm, PanelContext, PanelKind, PanelVm,
@@ -78,7 +78,7 @@ pub fn build(input: &GrokInput, ctx: &PanelContext) -> PanelVm<GrokUsage> {
             Some(
                 s.last_error
                     .clone()
-                    .unwrap_or_else(|| "Session expired. Sign in again to load usage.".to_owned()),
+                    .unwrap_or_else(|| tr!("Session expired. Sign in again to load usage.")),
             ),
             Some(SignInAction::again(ProviderId::Grok)),
         );
@@ -88,9 +88,9 @@ pub fn build(input: &GrokInput, ctx: &PanelContext) -> PanelVm<GrokUsage> {
             return PanelVm::frame(
                 header,
                 PanelKind::SignedOut,
-                Some("Sign in to load your usage.".to_owned()),
+                Some(tr!("Sign in to load your usage.")),
                 Some(SignInAction {
-                    label: "Sign In…".to_owned(),
+                    label: tr!("Sign In…"),
                     provider: ProviderId::Grok,
                 }),
             );
@@ -98,7 +98,10 @@ pub fn build(input: &GrokInput, ctx: &PanelContext) -> PanelVm<GrokUsage> {
         return PanelVm::frame(
             header,
             PanelKind::Waiting,
-            Some(waiting_message(s, "Signed in — waiting for usage data.")),
+            Some(waiting_message(
+                s,
+                tr_noop!("Signed in — waiting for usage data."),
+            )),
             s.needs_sign_in
                 .then(|| SignInAction::again(ProviderId::Grok)),
         );
@@ -124,7 +127,7 @@ pub fn build(input: &GrokInput, ctx: &PanelContext) -> PanelVm<GrokUsage> {
     PanelVm::with_usage(
         header,
         GrokUsage {
-            pool_title: "Usage Pool Weekly".to_owned(),
+            pool_title: tr!("Usage Pool Weekly"),
             pool_used_text: format::percent_used(snap.used_percent),
             track,
             breakdown: (!items.is_empty()).then(|| build_card(&items, geometry::CARD_INNER_WIDTH)),

@@ -2,8 +2,8 @@
 //! (`CursorPanelView`, spec 02 section 3.5) panels.
 
 use chrono::{DateTime, Utc};
-use tokenmon_core::ProviderId;
 use tokenmon_core::usage::UsageSource;
+use tokenmon_core::{ProviderId, tr, tr_noop};
 
 use super::common::{
     DailyBudgetInput, DailyBudgetVm, FooterVm, HeaderVm, MetricGridVm, MetricVm, PanelContext,
@@ -65,14 +65,16 @@ pub fn build_grokbot(input: &GrokbotInput, ctx: &PanelContext) -> PanelVm<Grokbo
     let header = HeaderVm::new(ProviderId::Grokbot, "Grokbot");
     let s = &input.status;
     let action = SignInAction {
-        label: "Sign In to Grokbot…".to_owned(),
+        label: tr!("Sign In to {}…", "Grokbot"),
         provider: ProviderId::Cursor,
     };
     let header = match standard_frame(
         header,
         s,
         input.snapshot.is_some(),
-        "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it.",
+        tr_noop!(
+            "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+        ),
         action,
     ) {
         Ok(frame) => return frame,
@@ -93,11 +95,12 @@ pub fn build_grokbot(input: &GrokbotInput, ctx: &PanelContext) -> PanelVm<Grokbo
     PanelVm::with_usage(
         header,
         GrokbotUsage {
-            pool_title: format!("Usage Pool {}", snap.pool_name),
+            pool_title: tr!("Usage Pool {}", snap.pool_name),
             pool_used_text: format::percent_used(snap.used_percent),
             track,
-            no_allowance_text: (!snap.has_included_allowance)
-                .then_some("This plan has no included Bot allowance — usage bills on demand."),
+            no_allowance_text: (!snap.has_included_allowance).then_some(tr_noop!(
+                "This plan has no included Bot allowance — usage bills on demand."
+            )),
             breakdown: snap
                 .breakdown
                 .as_deref()
@@ -185,7 +188,7 @@ pub fn build_cursor(input: &CursorInput, ctx: &PanelContext) -> PanelVm<CursorUs
         header,
         s,
         input.snapshot.is_some(),
-        "Sign in to cursor.com to load Total, Auto, and API usage.",
+        tr_noop!("Sign in to cursor.com to load Total, Auto, and API usage."),
         SignInAction::to_provider(ProviderId::Cursor),
     ) {
         Ok(frame) => return frame,
@@ -212,17 +215,17 @@ pub fn build_cursor(input: &CursorInput, ctx: &PanelContext) -> PanelVm<CursorUs
         MetricGridVm::new(
             UsageSource::Account,
             vec![
-                MetricVm::new("Monthly spend", format::usd(c.metered_cycle_usd)),
-                MetricVm::new("Total tokens", format::tokens(c.cycle_tokens)),
-                MetricVm::new("Input tokens", format::tokens(c.cycle_input_tokens)),
-                MetricVm::new("Output tokens", format::tokens(c.cycle_output_tokens)),
+                MetricVm::new(&tr!("Monthly spend"), format::usd(c.metered_cycle_usd)),
+                MetricVm::new(&tr!("Total tokens"), format::tokens(c.cycle_tokens)),
+                MetricVm::new(&tr!("Input tokens"), format::tokens(c.cycle_input_tokens)),
+                MetricVm::new(&tr!("Output tokens"), format::tokens(c.cycle_output_tokens)),
             ],
         )
     });
     PanelVm::with_usage(
         header.with_meta(Some(snap.plan_name.clone())),
         CursorUsage {
-            pool_title: "Usage Pool Monthly".to_owned(),
+            pool_title: tr!("Usage Pool Monthly"),
             tracks,
             daily: snap.daily.as_ref().and_then(|d| build_daily_budget(d, ctx)),
             metrics,

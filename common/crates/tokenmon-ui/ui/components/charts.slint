@@ -67,7 +67,7 @@ export component WeekChartNavigation inherits HorizontalLayout {
         border-radius: 5px;
         background: Theme.nav-button-background;
         accessible-role: button;
-        accessible-label: "Previous week";
+        accessible-label: @tr("Previous week");
         Image {
             source: @image-url("../assets/icons/chevron-left.svg");
             colorize: Theme.secondary;
@@ -87,7 +87,7 @@ export component WeekChartNavigation inherits HorizontalLayout {
         border-radius: 5px;
         background: Theme.nav-button-background;
         accessible-role: button;
-        accessible-label: "Next week";
+        accessible-label: @tr("Next week");
         Image {
             source: @image-url("../assets/icons/chevron-right.svg");
             colorize: Theme.secondary;
@@ -186,7 +186,7 @@ export component HoverLabelCard inherits Rectangle {
                 color: Theme.primary;
             }
             Text {
-                text: root.card.unit != "" ? root.card.unit : "tokens";
+                text: root.card.unit != "" ? root.card.unit : @tr("tokens");
                 font-family: Typo.family;
                 letter-spacing: Typo.tracking(self.font-size, self.font-weight);
                 font-weight: Typo.regular;
@@ -399,12 +399,12 @@ component DailyChartBody inherits VerticalLayout {
 /// Weekly/monthly "Daily Budget" bars with optional week paging. Set
 /// `show-navigation` for the paging chevrons; past weeks pass an empty footer.
 export component DailyBudgetBars inherits DailyChartBody {
-    title: "Daily Budget";
+    title: @tr("Daily Budget");
 }
 
 /// Grok billing-period daily chart: same visuals, paging always shown.
 export component DailyUsageChart inherits DailyChartBody {
-    title: "Daily Budget";
+    title: @tr("Daily Budget");
     show-navigation: true;
     can-previous: true;
 }

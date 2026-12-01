@@ -53,7 +53,7 @@ export component OpenRouterBody inherits VerticalLayout {
     }
     if OpenRouterVm.has-usage: VerticalLayout {
         spacing: 8px;
-        PanelSectionHeader { title: "Stats"; }
+        PanelSectionHeader { title: @tr("Stats"); }
         MetricStatGrid { items: OpenRouterVm.stats; }
     }
     if OpenRouterVm.has-usage && OpenRouterVm.models.present: ModelsCard {
