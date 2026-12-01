@@ -148,7 +148,7 @@ export component UsageTrack inherits SlimUsageTrack {
 /// row spans the card.
 export component BreakdownCard inherits PanelCard {
     in property <BreakdownData> data;
-    PanelSectionHeader { title: "Usage Breakdown"; }
+    PanelSectionHeader { title: @tr("Usage Breakdown"); }
     SegmentedUsageBar { segments: root.data.segments; }
     Rectangle {
         height: root.data.chips-height;
@@ -373,7 +373,7 @@ export component FooterBlock inherits VerticalLayout {
             width: 20px;
             height: 14px;
             accessible-role: button;
-            accessible-label: "Sign out";
+            accessible-label: @tr("Sign out");
             Image {
                 source: @image-url("../assets/icons/person-badge-minus.svg");
                 colorize: Theme.tertiary;
@@ -408,7 +408,7 @@ export component FooterBlock inherits VerticalLayout {
                 width: 40px;
                 height: 16px;
                 accessible-role: button;
-                accessible-label: "Yes";
+                accessible-label: @tr("Yes");
                 Text { text: @tr("Yes"); color: Theme.destructive; font-size: Typo.caption-size; }
                 TouchArea {
                     mouse-cursor: pointer;
@@ -419,7 +419,7 @@ export component FooterBlock inherits VerticalLayout {
                 width: 50px;
                 height: 16px;
                 accessible-role: button;
-                accessible-label: "Cancel";
+                accessible-label: @tr("Cancel");
                 Text { text: @tr("Cancel"); color: Theme.secondary; font-size: Typo.caption-size; }
                 TouchArea {
                     mouse-cursor: pointer;

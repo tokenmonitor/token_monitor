@@ -2,8 +2,8 @@
 //! (`ChatGPTPanelView`, spec 03 section 2.7) panels.
 
 use chrono::{DateTime, Utc};
-use tokenmon_core::ProviderId;
 use tokenmon_core::usage::{SavedResets, UsageSource};
+use tokenmon_core::{ProviderId, tr, tr_noop};
 use tokenmon_provider_claude::ClaudeCodeUsageSummary;
 use tokenmon_provider_claude::hover::ClaudeModelHoverDetail;
 
@@ -171,7 +171,7 @@ pub fn build_code_section(c: &ClaudeCodeInput) -> ClaudeCodeVm {
         .map(|m| ModelRowVm {
             name: m.name.clone(),
             cost_text: if m.is_unpriced {
-                "No price".to_owned()
+                tr!("No price")
             } else {
                 format::usd(m.cost_usd)
             },
@@ -188,10 +188,10 @@ pub fn build_code_section(c: &ClaudeCodeInput) -> ClaudeCodeVm {
         metrics: MetricGridVm::new(
             CLAUDE_CODE_SOURCE,
             vec![
-                MetricVm::new("Tokens this month", format::tokens(c.month.tokens)),
-                MetricVm::new("Spend this month", spend(&c.month)),
-                MetricVm::new("Total tokens", format::tokens(c.all_time.tokens)),
-                MetricVm::new("Total spend", spend(&c.all_time)),
+                MetricVm::new(&tr!("Tokens this month"), format::tokens(c.month.tokens)),
+                MetricVm::new(&tr!("Spend this month"), spend(&c.month)),
+                MetricVm::new(&tr!("Total tokens"), format::tokens(c.all_time.tokens)),
+                MetricVm::new(&tr!("Total spend"), spend(&c.all_time)),
             ],
         ),
         // The Mac lists every model under a collapsible header, with no
@@ -199,7 +199,7 @@ pub fn build_code_section(c: &ClaudeCodeInput) -> ClaudeCodeVm {
         models: (!rows.is_empty()).then(|| ModelsCardVm {
             toggle_label: None,
             ..ModelsCardVm::new(
-                "Models This Month",
+                &tr!("Models This Month"),
                 CLAUDE_CODE_SOURCE,
                 true,
                 c.models_expanded,
@@ -219,7 +219,7 @@ pub fn build_claude(input: &ClaudeInput, ctx: &PanelContext) -> ClaudePanelVm {
         header,
         s,
         input.snapshot.is_some(),
-        "Sign in to claude.ai to load your 5-hour and weekly usage.",
+        tr_noop!("Sign in to claude.ai to load your 5-hour and weekly usage."),
         SignInAction::to_provider(ProviderId::Claude),
     ) {
         Ok(panel) => return ClaudePanelVm { panel, code },
@@ -238,7 +238,7 @@ pub fn build_claude(input: &ClaudeInput, ctx: &PanelContext) -> ClaudePanelVm {
         .and_then(|w| w.used_percent)
         .unwrap_or(0.0);
     tracks.push(TrackVm::new(
-        "5-Hour Window",
+        &tr!("5-Hour Window"),
         five_used,
         accent,
         ctx.limit_reset_caption(five.and_then(|w| w.resets_at), five_used),
@@ -253,7 +253,7 @@ pub fn build_claude(input: &ClaudeInput, ctx: &PanelContext) -> ClaudePanelVm {
         panel: PanelVm::with_usage(
             header,
             ClaudeUsage {
-                pool_title: format!("Usage Pool {}", snap.pool_name),
+                pool_title: tr!("Usage Pool {}", snap.pool_name),
                 tracks,
                 daily: snap.daily.as_ref().and_then(|d| build_daily_budget(d, ctx)),
                 footer: FooterVm::standard(s, ctx, ProviderId::Claude, ProviderId::Claude)
@@ -321,7 +321,7 @@ pub fn build_chatgpt(input: &ChatGptInput, ctx: &PanelContext) -> PanelVm<ChatGp
         header,
         s,
         input.snapshot.is_some(),
-        "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage.",
+        tr_noop!("Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."),
         SignInAction::to_provider(ProviderId::ChatGpt),
     ) {
         Ok(frame) => return frame,
@@ -334,12 +334,10 @@ pub fn build_chatgpt(input: &ChatGptInput, ctx: &PanelContext) -> PanelVm<ChatGp
     let mut tracks = Vec::with_capacity(2);
     let (plabel, pused) = match &snap.primary {
         Some(w) => (
-            w.label
-                .clone()
-                .unwrap_or_else(|| "5-Hour Window".to_owned()),
+            w.label.clone().unwrap_or_else(|| tr!("5-Hour Window")),
             w.used_percent.unwrap_or(0.0),
         ),
-        None => ("5-Hour Window".to_owned(), 0.0),
+        None => (tr!("5-Hour Window"), 0.0),
     };
     let pcap = ctx.limit_reset_caption(snap.primary.as_ref().and_then(|w| w.resets_at), pused);
     tracks.push(TrackVm::new(&plabel, pused, accent, pcap));
@@ -347,9 +345,9 @@ pub fn build_chatgpt(input: &ChatGptInput, ctx: &PanelContext) -> PanelVm<ChatGp
     let secondary = snap.secondary.as_ref();
     let sused = secondary.and_then(|w| w.used_percent).unwrap_or(0.0);
     tracks.push(TrackVm::new(
-        secondary
-            .and_then(|w| w.label.as_deref())
-            .unwrap_or("Weekly"),
+        &secondary
+            .and_then(|w| w.label.clone())
+            .unwrap_or_else(|| tr!("Weekly")),
         sused,
         accent,
         ctx.limit_reset_caption(secondary.and_then(|w| w.resets_at), sused),
@@ -357,12 +355,13 @@ pub fn build_chatgpt(input: &ChatGptInput, ctx: &PanelContext) -> PanelVm<ChatGp
     PanelVm::with_usage(
         header.with_meta(Some(snap.plan_name.clone())),
         ChatGptUsage {
-            pool_title: format!("Usage Pool {}", snap.pool_name),
+            pool_title: tr!("Usage Pool {}", snap.pool_name),
             tracks,
-            blocked_text: (!snap.allowed)
-                .then_some("Codex access is currently blocked for this account."),
+            blocked_text: (!snap.allowed).then_some(tr_noop!(
+                "Codex access is currently blocked for this account."
+            )),
             unattributed_limit: (snap.limit_reached && pused < 100.0 && sused < 100.0)
-                .then_some("Limit reached · Window not reported"),
+                .then_some(tr_noop!("Limit reached · Window not reported")),
             daily: snap.daily.as_ref().and_then(|d| build_daily_budget(d, ctx)),
             footer: FooterVm::standard(s, ctx, ProviderId::ChatGpt, ProviderId::ChatGpt)
                 .with_saved_resets(snap.saved_resets, ProviderId::ChatGpt, ctx),

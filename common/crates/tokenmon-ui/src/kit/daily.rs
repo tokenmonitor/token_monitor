@@ -4,6 +4,8 @@
 use chrono::{Datelike, NaiveDate};
 use slint::{ModelRc, SharedString, VecModel};
 
+use tokenmon_core::tr;
+
 use crate::kit::hover::{DayUsage, usage_line};
 use crate::kit::ui::{DayBar, HoverCardData, LabelValue};
 
@@ -92,10 +94,10 @@ pub fn day_bar(day: &DailyBudgetDay, today: NaiveDate, noun: &str) -> DayBar {
             unit: tokens.unit.clone().into(),
             value: tokens.cost.clone().into(),
             rows: rows(vec![
-                ("Input", tokens.input),
-                ("Output", tokens.output),
-                ("Cache read", tokens.cache_read),
-                ("Cache write", tokens.cache_write),
+                (&tr!("Input"), tokens.input),
+                (&tr!("Output"), tokens.output),
+                (&tr!("Cache read"), tokens.cache_read),
+                (&tr!("Cache write"), tokens.cache_write),
             ]),
             extra_rows: label_values(tokens.models.into_iter().take(3)),
             note: SharedString::new(),
@@ -167,10 +169,10 @@ pub fn footer_text(
     }
     let budget = days.first().map_or(0.0, |d| d.budget);
     if days.iter().all(|d| d.spent <= 0.001) {
-        return format!("No usage yet · {budget:.1}%/day");
+        return tr!("No usage yet · {}%/day", format!("{budget:.1}"));
     }
     if days.iter().any(|d| d.date == today && d.is_over_budget) {
-        return "Over today's allowance".to_owned();
+        return tr!("Over today's allowance");
     }
     String::new()
 }

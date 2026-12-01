@@ -37,6 +37,12 @@ fn opt(s: Option<&str>) -> SharedString {
     SharedString::from(s.unwrap_or(""))
 }
 
+/// Like [`opt`], for English message ids the view models keep as
+/// `tr_noop!` literals: the text is translated here, where it is shown.
+fn opt_tr(s: Option<&str>) -> SharedString {
+    SharedString::from(s.map_or_else(String::new, |m| tokenmon_core::i18n::tr(m).into_owned()))
+}
+
 fn model<T: Clone + 'static>(v: Vec<T>) -> ModelRc<T> {
     ModelRc::new(VecModel::from(v))
 }
@@ -216,7 +222,7 @@ fn models(m: Option<&ModelsCardVm>) -> ui::ModelsData {
         title: upper(&m.title),
         collapsible: m.collapsible,
         expanded: m.expanded,
-        toggle: opt(m.toggle_label),
+        toggle: opt_tr(m.toggle_label),
         source_tag: opt(m.source.tag().as_deref()),
         spoken_title: text(&m.spoken_title()),
         rows: model(
@@ -270,7 +276,7 @@ fn footer(f: &FooterVm, error_text: Option<&str>) -> ui::FooterData {
         sign_in_again: opt(f.sign_in_again.as_ref().map(|a| a.label.as_str())),
         error_text: opt(error_text),
         sign_out_confirm: opt(f.sign_out.as_ref().map(|s| s.confirm_text.as_str())),
-        pill_label: opt(f.saved_resets.as_ref().map(|s| s.label)),
+        pill_label: opt_tr(f.saved_resets.as_ref().map(|s| s.label)),
         pill_value: opt(f.saved_resets.as_ref().map(|s| s.count_text.as_str())),
         pill_help: opt(f.saved_resets.as_ref().map(|s| s.help.as_str())),
         pill_tint: f
@@ -282,7 +288,7 @@ fn footer(f: &FooterVm, error_text: Option<&str>) -> ui::FooterData {
 
 /// Fills the panel window's "Update available" pill; `None` hides it.
 pub fn apply_update_pill(w: &ui::PanelWindow, pill: Option<&UpdatePillVm>) {
-    w.set_update_label(opt(pill.map(|p| p.label)));
+    w.set_update_label(opt_tr(pill.map(|p| p.label)));
     w.set_update_help(opt(pill.map(|p| p.help.as_str())));
     w.set_update_status(opt(pill.and_then(|p| p.status.as_deref())));
     w.set_update_enabled(pill.is_some_and(|p| p.enabled));
@@ -311,7 +317,7 @@ pub fn tab_rows(rows: &[RowVm]) -> ModelRc<ui::TabRowData> {
                     r.cells
                         .iter()
                         .map(|c| ui::TabData {
-                            label: opt(c.tab.as_ref().map(|t| t.label)),
+                            label: opt_tr(c.tab.as_ref().map(|t| t.label)),
                             logo_key: opt(c.tab.as_ref().and_then(|t| t.logo)),
                             selected: c.tab.as_ref().is_some_and(|t| t.selected),
                             present: c.tab.is_some(),
@@ -367,7 +373,7 @@ pub fn apply_grokbot(w: &ui::GrokbotVm<'_>, p: &PanelVm<GrokbotUsage>) {
         w.set_pool_used(text(&u.pool_used_text));
         w.set_tracks(model(u.track.iter().map(track).collect()));
         w.set_breakdown(breakdown(u.breakdown.as_ref()));
-        w.set_no_allowance(opt(u.no_allowance_text));
+        w.set_no_allowance(opt_tr(u.no_allowance_text));
         w.set_daily(daily(u.daily.as_ref()));
         w.set_footer(footer(&u.footer, None));
     }
@@ -422,8 +428,8 @@ pub fn apply_chatgpt(w: &ui::ChatGptVm<'_>, p: &PanelVm<ChatGptUsage>) {
     if let Some(u) = &p.usage {
         w.set_pool_title(upper(&u.pool_title));
         w.set_tracks(tracks(&u.tracks));
-        w.set_blocked(opt(u.blocked_text));
-        w.set_unattributed_limit(opt(u.unattributed_limit));
+        w.set_blocked(opt_tr(u.blocked_text));
+        w.set_unattributed_limit(opt_tr(u.unattributed_limit));
         w.set_daily(daily(u.daily.as_ref()));
         w.set_footer(footer(&u.footer, None));
     }
@@ -439,7 +445,7 @@ pub fn apply_opencode(w: &ui::OpenCodeVm<'_>, p: &PanelVm<OpenCodeUsage>) {
     if let Some(u) = &p.usage {
         w.set_pool_title(upper(&u.pool_title));
         w.set_tracks(tracks(&u.tracks));
-        w.set_estimate_note(opt(u.estimate_note));
+        w.set_estimate_note(opt_tr(u.estimate_note));
         w.set_daily(daily(u.daily.as_ref()));
         w.set_models(models(u.models.as_ref()));
         w.set_has_metrics(u.metrics.is_some());
@@ -460,23 +466,23 @@ pub fn apply_openrouter(w: &ui::OpenRouterVm<'_>, v: &OpenRouterPanelVm) {
     w.set_key_draft(text(&v.key_draft));
     if let Some(e) = &v.key_entry {
         w.set_key_placeholder(text(e.placeholder));
-        w.set_key_button(text(e.button_label));
+        w.set_key_button(text(&tokenmon_core::i18n::tr(e.button_label)));
         w.set_key_button_enabled(e.button_enabled);
         w.set_key_error(opt(e.error.as_deref()));
     }
     if let Some(u) = &p.usage {
-        w.set_budget_title(upper(u.budget_title));
+        w.set_budget_title(upper(&tokenmon_core::i18n::tr(u.budget_title)));
         w.set_used_text(opt(u.used_text.as_deref()));
         w.set_tracks(model(u.track.iter().map(track).collect()));
-        w.set_no_limit(opt(u.no_limit_text));
+        w.set_no_limit(opt_tr(u.no_limit_text));
         w.set_daily(daily(u.daily.as_ref()));
         w.set_stats(metrics(&u.stats));
         w.set_models(models(u.models.as_ref()));
-        w.set_replace_link(text(if u.replace_link {
-            "Replace API Key…"
+        w.set_replace_link(if u.replace_link {
+            SharedString::from(tokenmon_core::tr!("Replace API Key…"))
         } else {
-            ""
-        }));
+            SharedString::new()
+        });
         let f = FooterVm {
             stale: u.stale.clone(),
             sign_in_again: None,
@@ -496,7 +502,7 @@ pub fn apply_overview(w: &ui::OverviewVm<'_>, v: &OverviewPanelVm) {
             .map(|c| ui::OverviewCardData {
                 logo_key: opt(c.provider.logo_asset_key()),
                 title: text(&c.title),
-                meta: text(&c.meta.to_uppercase()),
+                meta: text(&tokenmon_core::i18n::tr(c.meta).to_uppercase()),
                 used_text: text(&c.used_text),
                 percent: (c.fraction * 100.0) as f32,
                 color: color(c.color),
@@ -511,7 +517,7 @@ pub fn apply_overview(w: &ui::OverviewVm<'_>, v: &OverviewPanelVm) {
     w.set_has_nav(v.daily.has_navigation);
     w.set_can_back(v.daily.can_go_back);
     w.set_can_forward(v.daily.can_go_forward);
-    w.set_empty_message(opt(v.daily.chart.empty_message));
+    w.set_empty_message(opt_tr(v.daily.chart.empty_message));
     w.set_hours(model(
         v.daily
             .chart
