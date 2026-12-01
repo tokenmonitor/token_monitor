@@ -152,7 +152,7 @@ pub struct ViewModel {
     /// Back button enabled.
     pub back_enabled: bool,
     /// Back button tooltip.
-    pub back_tooltip: &'static str,
+    pub back_tooltip: String,
     /// Forward button enabled.
     pub forward_enabled: bool,
     /// Reload button shows "Stop".
@@ -166,7 +166,7 @@ pub struct ViewModel {
     /// Footer spinner visible.
     pub finishing_spinner: bool,
     /// Primary button title.
-    pub primary_title: &'static str,
+    pub primary_title: String,
     /// Primary button enabled.
     pub primary_enabled: bool,
 }
@@ -264,16 +264,16 @@ impl SignInMachine {
         match &self.phase {
             Phase::SigningIn => {
                 if self.nav.has_popup() {
-                    "Complete sign-in in the popup above.".to_owned()
+                    tokenmon_core::tr!("Complete sign-in in the popup above.")
                 } else if self.hint_shown {
-                    "Signed in? Choose Finish Sign-In to complete.".to_owned()
+                    tokenmon_core::tr!("Signed in? Choose Finish Sign-In to complete.")
                 } else {
                     self.subtitle.clone()
                 }
             }
-            Phase::Finishing => "Finishing sign-in\u{2026}".to_owned(),
-            Phase::SignedIn { email: Some(e) } => format!("Signed in as {e}"),
-            Phase::SignedIn { email: None } => "Signed in".to_owned(),
+            Phase::Finishing => tokenmon_core::tr!("Finishing sign-in…"),
+            Phase::SignedIn { email: Some(e) } => tokenmon_core::tr!("Signed in as {}", e),
+            Phase::SignedIn { email: None } => tokenmon_core::tr!("Signed in"),
             Phase::Failed { message } => message.clone(),
         }
     }
@@ -281,10 +281,10 @@ impl SignInMachine {
     /// The view model for the current state.
     pub fn view_model(&self) -> ViewModel {
         let (primary_title, primary_enabled) = match self.phase {
-            Phase::SigningIn => ("Finish Sign-In", true),
-            Phase::Finishing => ("Finishing\u{2026}", false),
-            Phase::Failed { .. } => ("Try Again", true),
-            Phase::SignedIn { .. } => ("Signed In", false),
+            Phase::SigningIn => (tokenmon_core::tr!("Finish Sign-In"), true),
+            Phase::Finishing => (tokenmon_core::tr!("Finishing…"), false),
+            Phase::Failed { .. } => (tokenmon_core::tr!("Try Again"), true),
+            Phase::SignedIn { .. } => (tokenmon_core::tr!("Signed In"), false),
         };
         ViewModel {
             title: self.title.clone(),
@@ -505,7 +505,7 @@ impl SignInMachine {
                 delay: self.policy.retry_delay(),
             });
         } else {
-            let msg = self.policy.failure_message().to_owned();
+            let msg = self.policy.failure_message();
             self.capture_failed(automatic, msg, out);
         }
     }
@@ -527,7 +527,7 @@ impl SignInMachine {
             }
             Err(message) => {
                 let message = if message.is_empty() {
-                    self.policy.failure_message().to_owned()
+                    self.policy.failure_message()
                 } else {
                     message
                 };

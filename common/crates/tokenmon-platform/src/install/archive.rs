@@ -29,60 +29,72 @@ fn archive_err(msg: &str) -> InstallError {
 ///
 /// [`InstallError::Archive`] with a user-safe message.
 pub fn extract_zip(zip_path: &Path, dest: &Path, max_total: u64) -> Result<(), InstallError> {
-    let file =
-        File::open(zip_path).map_err(|_| archive_err("The release zip could not be opened."))?;
+    let file = File::open(zip_path)
+        .map_err(|_| archive_err(&tokenmon_core::tr!("The release zip could not be opened.")))?;
     let mut zip = zip::ZipArchive::new(BufReader::new(file))
-        .map_err(|_| archive_err("The release zip could not be opened."))?;
+        .map_err(|_| archive_err(&tokenmon_core::tr!("The release zip could not be opened.")))?;
     if zip.len() > MAX_ENTRIES {
-        return Err(archive_err("The release zip has too many files."));
+        return Err(archive_err(&tokenmon_core::tr!(
+            "The release zip has too many files."
+        )));
     }
     let declared = (0..zip.len()).try_fold(0u64, |acc, i| {
         let entry = zip
             .by_index_raw(i)
-            .map_err(|_| archive_err("The release zip could not be read."))?;
+            .map_err(|_| archive_err(&tokenmon_core::tr!("The release zip could not be read.")))?;
         Ok::<u64, InstallError>(acc.saturating_add(entry.size()))
     })?;
     if declared > max_total {
-        return Err(archive_err("The release zip is unexpectedly large."));
+        return Err(archive_err(&tokenmon_core::tr!(
+            "The release zip is unexpectedly large."
+        )));
     }
-    fs::create_dir_all(dest).map_err(|_| archive_err("The release zip could not be read."))?;
+    fs::create_dir_all(dest)
+        .map_err(|_| archive_err(&tokenmon_core::tr!("The release zip could not be read.")))?;
     let mut remaining = max_total;
     for i in 0..zip.len() {
         let mut entry = zip
             .by_index(i)
-            .map_err(|_| archive_err("The release zip could not be read."))?;
+            .map_err(|_| archive_err(&tokenmon_core::tr!("The release zip could not be read.")))?;
         if entry.is_symlink() || is_link_mode(entry.unix_mode()) {
-            return Err(archive_err("The release zip contains a symbolic link."));
+            return Err(archive_err(&tokenmon_core::tr!(
+                "The release zip contains a symbolic link."
+            )));
         }
         // Raw bytes: zip 9 may normalise separators in `name()`.
         let relative = safe_relative_path(entry.name_raw(), entry.enclosed_name())?;
         let target = dest.join(relative);
         if entry.is_dir() {
-            fs::create_dir_all(&target)
-                .map_err(|_| archive_err("The release zip could not be read."))?;
+            fs::create_dir_all(&target).map_err(|_| {
+                archive_err(&tokenmon_core::tr!("The release zip could not be read."))
+            })?;
             continue;
         }
         if let Some(parent) = target.parent() {
-            fs::create_dir_all(parent)
-                .map_err(|_| archive_err("The release zip could not be read."))?;
+            fs::create_dir_all(parent).map_err(|_| {
+                archive_err(&tokenmon_core::tr!("The release zip could not be read."))
+            })?;
         }
-        let mut out =
-            File::create(&target).map_err(|_| archive_err("The release zip could not be read."))?;
+        let mut out = File::create(&target)
+            .map_err(|_| archive_err(&tokenmon_core::tr!("The release zip could not be read.")))?;
         let written = io::copy(
             &mut (&mut entry).take(remaining.saturating_add(1)),
             &mut out,
         )
-        .map_err(|_| archive_err("The release zip could not be read."))?;
+        .map_err(|_| archive_err(&tokenmon_core::tr!("The release zip could not be read.")))?;
         if written > remaining {
-            return Err(archive_err("The release zip is unexpectedly large."));
+            return Err(archive_err(&tokenmon_core::tr!(
+                "The release zip is unexpectedly large."
+            )));
         }
         remaining -= written;
         #[cfg(unix)]
         if let Some(mode) = entry.unix_mode() {
             use std::os::unix::fs::PermissionsExt;
             // Owner/group/other read, write and execute bits only.
-            fs::set_permissions(&target, fs::Permissions::from_mode(mode & 0o755))
-                .map_err(|_| archive_err("The release zip could not be read."))?;
+            fs::set_permissions(&target, fs::Permissions::from_mode(mode & 0o755)).map_err(
+                |_| archive_err(&tokenmon_core::tr!("The release zip could not be read.")),
+            )?;
         }
     }
     Ok(())
@@ -94,7 +106,11 @@ fn is_link_mode(mode: Option<u32>) -> bool {
 
 /// Accepts only plain relative names (no drive letters, streams or backslashes).
 fn safe_relative_path(raw_name: &[u8], enclosed: Option<PathBuf>) -> Result<PathBuf, InstallError> {
-    let unsafe_name = || archive_err("The release zip contains an unsafe path.");
+    let unsafe_name = || {
+        archive_err(&tokenmon_core::tr!(
+            "The release zip contains an unsafe path."
+        ))
+    };
     // zip 9 turns a leading `/` into a relative path; refuse it outright.
     if raw_name.first() == Some(&b'/') || raw_name.iter().any(|b| matches!(b, b'\\' | b':')) {
         return Err(unsafe_name());
@@ -109,10 +125,17 @@ fn safe_relative_path(raw_name: &[u8], enclosed: Option<PathBuf>) -> Result<Path
 /// [`InstallError::Archive`] when it is missing, not a regular file, or a link.
 pub fn locate_exe(unpacked: &Path) -> Result<PathBuf, InstallError> {
     let exe = unpacked.join(EXE_NAME);
-    let missing = || archive_err("The release zip does not contain TokenMon.exe at its top level.");
+    let missing = || {
+        archive_err(&tokenmon_core::tr!(
+            "The release zip does not contain {} at its top level.",
+            "TokenMon.exe"
+        ))
+    };
     let meta = fs::symlink_metadata(&exe).map_err(|_| missing())?;
     if meta.file_type().is_symlink() {
-        return Err(archive_err("The release zip contains a symbolic link."));
+        return Err(archive_err(&tokenmon_core::tr!(
+            "The release zip contains a symbolic link."
+        )));
     }
     if !meta.is_file() {
         return Err(missing());

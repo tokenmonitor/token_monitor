@@ -449,7 +449,12 @@ impl Session {
         back.setFrame(frame(PAD, nav_y + 6.0, 36.0, 28.0));
         let forward = button(mtm, "\u{203A}", &controller, sel!(forwardClicked:));
         forward.setFrame(frame(PAD + 40.0, nav_y + 6.0, 36.0, 28.0));
-        let reload = button(mtm, "Reload", &controller, sel!(reloadClicked:));
+        let reload = button(
+            mtm,
+            &tokenmon_core::tr!("Reload"),
+            &controller,
+            sel!(reloadClicked:),
+        );
         reload.setFrame(frame(PAD + 80.0, nav_y + 6.0, 72.0, 28.0));
         let address = label(mtm, "", 12.0, false);
         address.setFrame(frame(
@@ -459,7 +464,12 @@ impl Session {
             16.0,
         ));
         address.setAutoresizingMask(NSAutoresizingMaskOptions::ViewWidthSizable);
-        let close_popup = button(mtm, "Close popup", &controller, sel!(closePopupClicked:));
+        let close_popup = button(
+            mtm,
+            &tokenmon_core::tr!("Close popup"),
+            &controller,
+            sel!(closePopupClicked:),
+        );
         close_popup.setFrame(frame(w - PAD - 120.0, nav_y + 6.0, 120.0, 28.0));
         close_popup.setHidden(true);
         for v in [&back, &forward, &reload, &close_popup] {
@@ -469,9 +479,19 @@ impl Session {
             NSAutoresizingMaskOptions::ViewMinYMargin | NSAutoresizingMaskOptions::ViewMinXMargin,
         );
 
-        let finish = button(mtm, "Finish Sign-In", &controller, sel!(finishClicked:));
+        let finish = button(
+            mtm,
+            &tokenmon_core::tr!("Finish Sign-In"),
+            &controller,
+            sel!(finishClicked:),
+        );
         finish.setFrame(frame(w - PAD - 100.0 - 8.0 - 140.0, 12.0, 140.0, 28.0));
-        let cancel = button(mtm, "Cancel", &controller, sel!(cancelClicked:));
+        let cancel = button(
+            mtm,
+            &tokenmon_core::tr!("Cancel"),
+            &controller,
+            sel!(cancelClicked:),
+        );
         cancel.setFrame(frame(w - PAD - 100.0, 12.0, 100.0, 28.0));
         let right_bottom =
             NSAutoresizingMaskOptions::ViewMinXMargin | NSAutoresizingMaskOptions::ViewMaxYMargin;
@@ -744,18 +764,18 @@ impl Session {
         c.status
             .setStringValue(&NSString::from_str(&vm.status_text));
         c.address.setStringValue(&NSString::from_str(&vm.address));
-        c.reload.setTitle(&NSString::from_str(if vm.is_loading {
-            "Stop"
+        c.reload.setTitle(&NSString::from_str(&if vm.is_loading {
+            tokenmon_core::tr!("Stop")
         } else {
-            "Reload"
+            tokenmon_core::tr!("Reload")
         }));
-        c.finish.setTitle(&NSString::from_str(vm.primary_title));
+        c.finish.setTitle(&NSString::from_str(&vm.primary_title));
         c.back.setEnabled(vm.back_enabled);
         c.forward.setEnabled(vm.forward_enabled);
         c.finish.setEnabled(vm.primary_enabled);
         c.close_popup.setHidden(!vm.show_close_popup);
         c.back
-            .setToolTip(Some(&NSString::from_str(vm.back_tooltip)));
+            .setToolTip(Some(&NSString::from_str(&vm.back_tooltip)));
     }
 
     /// The window closed, by any means.
@@ -812,24 +832,27 @@ fn ensure_edit_menu(mtm: MainThreadMarker) {
         m
     });
     if main_menu
-        .itemWithTitle(&NSString::from_str("Edit"))
+        .itemWithTitle(&NSString::from_str(&tokenmon_core::tr!("Edit")))
         .is_some()
     {
         return;
     }
-    let edit = NSMenu::initWithTitle(NSMenu::alloc(mtm), &NSString::from_str("Edit"));
+    let edit = NSMenu::initWithTitle(
+        NSMenu::alloc(mtm),
+        &NSString::from_str(&tokenmon_core::tr!("Edit")),
+    );
     for (title, action, key) in [
-        ("Undo", sel!(undo:), "z"),
-        ("Cut", sel!(cut:), "x"),
-        ("Copy", sel!(copy:), "c"),
-        ("Paste", sel!(paste:), "v"),
-        ("Select All", sel!(selectAll:), "a"),
+        (tokenmon_core::tr!("Undo"), sel!(undo:), "z"),
+        (tokenmon_core::tr!("Cut"), sel!(cut:), "x"),
+        (tokenmon_core::tr!("Copy"), sel!(copy:), "c"),
+        (tokenmon_core::tr!("Paste"), sel!(paste:), "v"),
+        (tokenmon_core::tr!("Select All"), sel!(selectAll:), "a"),
     ] {
         // SAFETY: standard responder-chain actions, handled by the first responder.
         let item = unsafe {
             NSMenuItem::initWithTitle_action_keyEquivalent(
                 NSMenuItem::alloc(mtm),
-                &NSString::from_str(title),
+                &NSString::from_str(&title),
                 Some(action),
                 &NSString::from_str(key),
             )
@@ -840,7 +863,7 @@ fn ensure_edit_menu(mtm: MainThreadMarker) {
     let holder = unsafe {
         NSMenuItem::initWithTitle_action_keyEquivalent(
             NSMenuItem::alloc(mtm),
-            &NSString::from_str("Edit"),
+            &NSString::from_str(&tokenmon_core::tr!("Edit")),
             None,
             &NSString::from_str(""),
         )

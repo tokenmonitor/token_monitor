@@ -92,7 +92,11 @@ impl HttpDownloader {
         dest: &Path,
         max_bytes: u64,
     ) -> Result<DownloadedFile, InstallError> {
-        let too_large = || InstallError::Download("The release file is unexpectedly large.".into());
+        let too_large = || {
+            InstallError::Download(tokenmon_core::tr!(
+                "The release file is unexpectedly large."
+            ))
+        };
         let mut response = self
             .client
             .get(url)
@@ -100,14 +104,14 @@ impl HttpDownloader {
             .await
             .map_err(|e| InstallError::Download(e.without_url().to_string()))?;
         if !response.status().is_success() {
-            return Err(InstallError::Download(
-                "The release file was not available.".into(),
-            ));
+            return Err(InstallError::Download(tokenmon_core::tr!(
+                "The release file was not available."
+            )));
         }
         if !self.trust.trusts(response.url().as_str()) {
-            return Err(InstallError::Download(
-                "The release file is not hosted on GitHub.".into(),
-            ));
+            return Err(InstallError::Download(tokenmon_core::tr!(
+                "The release file is not hosted on GitHub."
+            )));
         }
         if response.content_length().is_some_and(|n| n > max_bytes) {
             return Err(too_large());

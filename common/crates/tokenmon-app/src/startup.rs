@@ -11,7 +11,9 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use tokenmon_core::storage::HostOs;
 
 /// Title of the message box shown for a startup failure.
-pub const FAILURE_TITLE: &str = "TokenMon could not start";
+pub fn failure_title() -> String {
+    tokenmon_core::tr!("TokenMon could not start")
+}
 
 /// Why the primary instance gave up.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -50,16 +52,20 @@ impl StartupFailure {
     pub fn message_for(&self, os: HostOs) -> String {
         let logs = log_location(os);
         match self {
-            Self::Tray(e) => format!(
-                "TokenMon could not create its tray icon ({e}).\n\nIf Windows Explorer is \
-                 still starting, start TokenMon again in a moment. The log is in {logs}."
+            Self::Tray(e) => tokenmon_core::tr!(
+                "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}.",
+                e,
+                logs
             ),
-            Self::Assembly(e) => {
-                format!("TokenMon could not set itself up ({e}).\n\nThe log is in {logs}.")
-            }
-            Self::Pipe(e) => format!(
-                "TokenMon could not set up its single-instance channel ({e}).\n\nThe log is \
-                 in {logs}."
+            Self::Assembly(e) => tokenmon_core::tr!(
+                "TokenMon could not set itself up ({}).\n\nThe log is in {}.",
+                e,
+                logs
+            ),
+            Self::Pipe(e) => tokenmon_core::tr!(
+                "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}.",
+                e,
+                logs
             ),
         }
     }

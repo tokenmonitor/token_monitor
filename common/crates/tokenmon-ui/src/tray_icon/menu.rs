@@ -96,17 +96,23 @@ pub fn build_menu(inputs: &MenuInputs<'_>) -> Vec<MenuEntry> {
         .filter(|p| inputs.enabled.contains(p))
         .map(|p| {
             item(
-                format!("Open {}", p.display_name()),
+                tokenmon_core::tr!("Open {}", p.display_name()),
                 MenuAction::OpenProvider(p),
             )
         })
         .chain([
-            item("Open Overview", MenuAction::OpenOverview),
+            item(
+                tokenmon_core::tr!("Open Overview"),
+                MenuAction::OpenOverview,
+            ),
             MenuEntry::Separator,
-            item("Settings\u{2026}", MenuAction::Settings),
-            item("Check for Updates", MenuAction::CheckForUpdates),
+            item(tokenmon_core::tr!("Settings…"), MenuAction::Settings),
+            item(
+                tokenmon_core::tr!("Check for Updates"),
+                MenuAction::CheckForUpdates,
+            ),
             MenuEntry::Separator,
-            item("Quit TokenMon", MenuAction::Quit),
+            item(tokenmon_core::tr!("Quit TokenMon"), MenuAction::Quit),
         ])
         .collect()
 }

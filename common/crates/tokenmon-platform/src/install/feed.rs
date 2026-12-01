@@ -51,7 +51,8 @@ impl HttpFeedFetcher {
         if !status.is_success() {
             return Err(UpdateError::from_status(status.as_u16()));
         }
-        let too_large = || UpdateError::BadResponse("Release payload is too large".into());
+        let too_large =
+            || UpdateError::BadResponse(tokenmon_core::tr!("Release payload is too large"));
         if response
             .content_length()
             .is_some_and(|n| n > MAX_FEED_BYTES as u64)

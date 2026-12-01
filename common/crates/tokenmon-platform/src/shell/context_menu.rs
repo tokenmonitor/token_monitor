@@ -17,7 +17,9 @@ pub const VERB_KEY: &str = r"Software\Classes\DesktopBackground\Shell\TokenMon";
 /// Command subkey, relative to HKCU.
 pub const COMMAND_KEY: &str = r"Software\Classes\DesktopBackground\Shell\TokenMon\command";
 /// Menu caption.
-pub const CAPTION: &str = "Show TokenMon";
+pub fn caption() -> String {
+    tokenmon_core::tr!("Show TokenMon")
+}
 /// Flag the verb passes; the running instance (or a fresh one) shows the panel.
 pub const SHOW_FLAG: &str = "--show";
 
@@ -66,7 +68,7 @@ impl ShellVerbService for DesktopVerb {
         // Validate first so a bad path never leaves a half-written verb.
         let command = self.command()?;
         let icon = self.icon()?;
-        self.registry.set_string(VERB_KEY, "", CAPTION)?;
+        self.registry.set_string(VERB_KEY, "", &caption())?;
         self.registry.set_string(VERB_KEY, "Icon", &icon)?;
         self.registry.set_string(COMMAND_KEY, "", &command)
     }

@@ -165,9 +165,9 @@ impl WindowsUpdateInstaller {
             .await?;
         if got.sha256 != req.expected_sha256.to_ascii_lowercase() {
             let _ = std::fs::remove_file(&dest);
-            return Err(InstallError::Verification(
-                "The download does not match the release checksum.".into(),
-            ));
+            return Err(InstallError::Verification(tokenmon_core::tr!(
+                "The download does not match the release checksum."
+            )));
         }
         Ok(got.path)
     }
@@ -178,14 +178,14 @@ impl WindowsUpdateInstaller {
             &self.source.owner,
             &self.source.repository,
         ) {
-            return Err(InstallError::Download(
-                "The release file is not one of this project's GitHub releases.".into(),
-            ));
+            return Err(InstallError::Download(tokenmon_core::tr!(
+                "The release file is not one of this project's GitHub releases."
+            )));
         }
         if req.target <= req.current {
-            return Err(InstallError::Verification(
-                "The download is not newer than this version.".into(),
-            ));
+            return Err(InstallError::Verification(tokenmon_core::tr!(
+                "The download is not newer than this version."
+            )));
         }
         if req.kind == AssetKind::Zip && !can_replace_running_exe(&self.running_exe) {
             return Err(InstallError::NotWritable);
@@ -201,14 +201,14 @@ impl WindowsUpdateInstaller {
     ) -> Result<(), InstallError> {
         let declared = declared?;
         if declared <= req.current {
-            return Err(InstallError::Verification(
-                "The download is not newer than this version.".into(),
-            ));
+            return Err(InstallError::Verification(tokenmon_core::tr!(
+                "The download is not newer than this version."
+            )));
         }
         if declared != req.target {
-            return Err(InstallError::Verification(
-                "The download is not the version the release announced.".into(),
-            ));
+            return Err(InstallError::Verification(tokenmon_core::tr!(
+                "The download is not the version the release announced."
+            )));
         }
         Ok(())
     }
@@ -264,9 +264,9 @@ impl WindowsUpdateInstaller {
         // Close the verify-to-run gap: the file must still be the checked
         // download at the moment msiexec is spawned.
         if hash_file(&msi)? != req.expected_sha256.to_ascii_lowercase() {
-            return Err(InstallError::Verification(
-                "The package changed after it was verified.".into(),
-            ));
+            return Err(InstallError::Verification(tokenmon_core::tr!(
+                "The package changed after it was verified."
+            )));
         }
         self.launcher
             .spawn_detached(&msiexec_spec(&msi))

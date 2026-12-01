@@ -135,12 +135,14 @@ impl PeHeaderVerifier {
         zone: Option<&str>,
     ) -> Result<(), InstallError> {
         if !matches!(is_pe(path), Ok(true)) {
-            return Err(bad("The download is not a Windows program."));
+            return Err(bad(&tokenmon_core::tr!(
+                "The download is not a Windows program."
+            )));
         }
         if zone.is_some_and(zone_id_marks_internet) {
-            return Err(bad(
-                "Windows would block this unsigned download from opening.",
-            ));
+            return Err(bad(&tokenmon_core::tr!(
+                "Windows would block this unsigned download from opening."
+            )));
         }
         Ok(())
     }
@@ -153,11 +155,13 @@ impl SignatureVerifier for PeHeaderVerifier {
 
     fn verify_msi(&self, path: &Path) -> Result<(), InstallError> {
         let head = tokenmon_platform::install::archive::read_prefix(path, 8)
-            .map_err(|_| bad("The installer could not be read."))?;
+            .map_err(|_| bad(&tokenmon_core::tr!("The installer could not be read.")))?;
         if head == OLE_MAGIC {
             Ok(())
         } else {
-            Err(bad("The download is not a Windows installer."))
+            Err(bad(&tokenmon_core::tr!(
+                "The download is not a Windows installer."
+            )))
         }
     }
 }
@@ -275,9 +279,9 @@ mod authenticode {
         if status == 0 {
             Ok(())
         } else {
-            Err(InstallError::Verification(
-                "The download is not signed by a trusted publisher.".to_owned(),
-            ))
+            Err(InstallError::Verification(tokenmon_core::tr!(
+                "The download is not signed by a trusted publisher."
+            )))
         }
     }
 }
@@ -290,8 +294,8 @@ mod authenticode {
 
     /// No Authenticode on this host: fail closed.
     pub fn verify_file(_path: &Path) -> Result<(), InstallError> {
-        Err(InstallError::Verification(
-            "Signature verification is only available on Windows.".to_owned(),
-        ))
+        Err(InstallError::Verification(tokenmon_core::tr!(
+            "Signature verification is only available on Windows."
+        )))
     }
 }

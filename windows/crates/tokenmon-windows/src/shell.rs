@@ -665,7 +665,7 @@ pub fn run(args: &[String], version: &str) -> ExitCode {
 /// returns, which releases the single-instance lock.
 fn fail(failure: &StartupFailure) -> ExitCode {
     tracing::error!("{}", failure.message());
-    system::error_box(tokenmon_app::startup::FAILURE_TITLE, &failure.message());
+    system::error_box(&tokenmon_app::startup::failure_title(), &failure.message());
     ExitCode::FAILURE
 }
 

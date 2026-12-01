@@ -380,7 +380,7 @@ fn run_window(
     ctx.hwnd.set(hwnd);
     let _ = tx.send(Ok(hwnd.0 as isize));
     if let Err(e) = create_controls(&ctx) {
-        ctx.show_error(&format!("Could not build the window: {e}"));
+        ctx.show_error(&tokenmon_core::tr!("Could not build the window: {}", e));
     }
     ctx.layout();
     // SAFETY: `hwnd` is the live window created above.
@@ -391,7 +391,10 @@ fn run_window(
     ctx.dispatch(Input::Opened);
     ctx.render();
     if let Err(e) = ctx.start_browser(user_data) {
-        ctx.show_error(&format!("Could not start the embedded browser: {e}"));
+        ctx.show_error(&tokenmon_core::tr!(
+            "Could not start the embedded browser: {}",
+            e
+        ));
     }
     message_loop(hwnd);
     ctx.shutdown();
@@ -579,18 +582,43 @@ fn create_controls(ctx: &Rc<Ctx>) -> windows::core::Result<()> {
         let controls = Controls {
             title: make(w!("STATIC"), "", label, 0)?,
             status: make(w!("STATIC"), "", WINDOW_STYLE(SS_LEFT.0), 0)?,
-            cancel: make(w!("BUTTON"), "Cancel", button, ID_CANCEL)?,
-            back: make(w!("BUTTON"), "\u{2190} Back", button, ID_BACK)?,
-            forward: make(w!("BUTTON"), "Forward \u{2192}", button, ID_FORWARD)?,
-            reload: make(w!("BUTTON"), "Reload", button, ID_RELOAD)?,
+            cancel: make(
+                w!("BUTTON"),
+                &tokenmon_core::tr!("Cancel"),
+                button,
+                ID_CANCEL,
+            )?,
+            back: make(w!("BUTTON"), &tokenmon_core::tr!("← Back"), button, ID_BACK)?,
+            forward: make(
+                w!("BUTTON"),
+                &tokenmon_core::tr!("Forward →"),
+                button,
+                ID_FORWARD,
+            )?,
+            reload: make(
+                w!("BUTTON"),
+                &tokenmon_core::tr!("Reload"),
+                button,
+                ID_RELOAD,
+            )?,
             address: make(
                 w!("STATIC"),
                 "",
                 WINDOW_STYLE(SS_LEFT.0) | WINDOW_STYLE(SS_PATHELLIPSIS.0),
                 0,
             )?,
-            close_popup: make(w!("BUTTON"), "Close popup", button, ID_CLOSE_POPUP)?,
-            finish: make(w!("BUTTON"), "Finish Sign-In", default_button, ID_FINISH)?,
+            close_popup: make(
+                w!("BUTTON"),
+                &tokenmon_core::tr!("Close popup"),
+                button,
+                ID_CLOSE_POPUP,
+            )?,
+            finish: make(
+                w!("BUTTON"),
+                &tokenmon_core::tr!("Finish Sign-In"),
+                default_button,
+                ID_FINISH,
+            )?,
             seps: [
                 make(w!("STATIC"), "", sep, 0)?,
                 make(w!("STATIC"), "", sep, 0)?,
@@ -727,8 +755,15 @@ impl Ctx {
         set(k.title, &title);
         set(k.status, &vm.status_text);
         set(k.address, &vm.address);
-        set(k.reload, if vm.is_loading { "Stop" } else { "Reload" });
-        set(k.finish, vm.primary_title);
+        set(
+            k.reload,
+            &if vm.is_loading {
+                tokenmon_core::tr!("Stop")
+            } else {
+                tokenmon_core::tr!("Reload")
+            },
+        );
+        set(k.finish, &vm.primary_title);
         // SAFETY: child windows of this thread.
         unsafe {
             let _ = EnableWindow(k.back, vm.back_enabled);
