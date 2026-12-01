@@ -49,7 +49,7 @@ impl Notifier for MacNotifier {
             return;
         }
         let content = UNMutableNotificationContent::new();
-        content.setTitle(&NSString::from_str(alert.title()));
+        content.setTitle(&NSString::from_str(&alert.localized_title()));
         content.setBody(&NSString::from_str(&alert.body()));
         content.setSound(Some(&UNNotificationSound::defaultSound()));
         let request = UNNotificationRequest::requestWithIdentifier_content_trigger(

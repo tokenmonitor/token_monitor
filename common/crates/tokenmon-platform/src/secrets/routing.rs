@@ -28,7 +28,7 @@ pub const VAULT_UNAVAILABLE_REASON: &str = "vault unavailable";
 pub enum SecretStoreError {
     /// The encrypted vault could not take the secret and a plaintext file is
     /// never an option, so nothing was stored and the user is not signed in.
-    #[error("{}", tokenmon_core::VAULT_UNAVAILABLE_MESSAGE)]
+    #[error("{}", tokenmon_core::vault_unavailable_message())]
     VaultUnavailable,
     /// Any other write failure (disk full, access denied, ...).
     #[error("Could not save your sign-in: {0}")]

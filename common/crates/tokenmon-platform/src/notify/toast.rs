@@ -43,7 +43,7 @@ impl ToastContent {
     #[must_use]
     pub fn from_alert(alert: &ThresholdAlert) -> Self {
         Self {
-            title: alert.title().to_owned(),
+            title: alert.localized_title(),
             body: alert.body(),
             tag: alert.id().chars().take(MAX_TAG_LEN).collect(),
             launch_arguments: format!("{ARGUMENT_KEY}{}", alert.provider.as_str()),

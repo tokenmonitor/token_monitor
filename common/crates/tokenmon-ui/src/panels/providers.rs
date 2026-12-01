@@ -100,7 +100,7 @@ impl GrokbotSnapshotInput {
         daily: Option<DailyBudgetInput>,
     ) -> Self {
         Self {
-            pool_name: s.usage_pool(cal).display_name().to_owned(),
+            pool_name: s.usage_pool(cal).localized_name(),
             used_percent: s.used_percent,
             has_included_allowance: s.has_included_allowance,
             resets_at: s.resets_at,
@@ -124,7 +124,7 @@ pub fn grokbot_breakdown_items(
             .iter()
             .map(|slice| BreakdownItem {
                 id: slice.source.raw_value().to_owned(),
-                label: slice.source.display_name().to_owned(),
+                label: tokenmon_core::i18n::tr(slice.source.display_name()).into_owned(),
                 color: slice.source.color(),
                 amount: slice.value,
                 value_text: (breakdown.unit == BreakdownUnit::Usd)
@@ -144,7 +144,7 @@ impl From<&CursorSnapshot> for CursorSnapshotInput {
                 .pools
                 .iter()
                 .map(|p| CursorPoolInput {
-                    label: pool_label(p.kind).to_owned(),
+                    label: pool_label(p.kind),
                     used_percent: p.used_percent,
                     resets_at: p.resets_at,
                 })
@@ -161,8 +161,8 @@ impl From<&CursorSnapshot> for CursorSnapshotInput {
     }
 }
 
-fn pool_label(kind: PoolKind) -> &'static str {
-    kind.track_label()
+fn pool_label(kind: PoolKind) -> String {
+    tokenmon_core::i18n::tr(kind.track_label()).into_owned()
 }
 
 // --------------------------------- Claude ----------------------------------
@@ -184,7 +184,7 @@ impl ClaudeSnapshotInput {
         daily: Option<DailyBudgetInput>,
     ) -> Self {
         Self {
-            pool_name: s.usage_pool().display_name().to_owned(),
+            pool_name: s.usage_pool().localized_name(),
             five_hour: s.five_hour.as_ref().map(claude_window),
             seven_day: s.seven_day.as_ref().map(claude_window),
             weekly_label: s.weekly_label(),
@@ -246,7 +246,7 @@ impl From<&ChatGptSnapshot> for ChatGptSnapshotInput {
     fn from(s: &ChatGptSnapshot) -> Self {
         Self {
             plan_name: s.display_plan_name(),
-            pool_name: s.usage_pool().display_name().to_owned(),
+            pool_name: s.usage_pool().localized_name(),
             primary: s
                 .primary
                 .as_ref()
@@ -303,7 +303,7 @@ impl OpenCodeSnapshotInput {
         daily: Option<DailyBudgetInput>,
     ) -> Self {
         Self {
-            pool_name: s.usage_pool().display_name().to_owned(),
+            pool_name: s.usage_pool().localized_name(),
             windows: s.windows.iter().map(window).collect(),
             is_estimated: s.is_estimated,
             daily,

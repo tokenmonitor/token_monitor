@@ -384,12 +384,12 @@ fn providers(s: &SettingsSnapshot) -> ProvidersScreen {
         rows,
         show_selected_only: s.show_selected_provider_only,
         graph_rows,
-        menu_bar_footer: if s.show_selected_provider_only {
-            tokenmon_core::i18n::tr(MENU_BAR_FOOTER_ON).into_owned()
+        menu_bar_footer: tokenmon_core::i18n::tr(if s.show_selected_provider_only {
+            MENU_BAR_FOOTER_ON
         } else {
-            tokenmon_core::i18n::tr(MENU_BAR_FOOTER_OFF).into_owned()
-        }
-        .to_owned(),
+            MENU_BAR_FOOTER_OFF
+        })
+        .into_owned(),
     }
 }
 
@@ -462,7 +462,7 @@ fn data(s: &SettingsSnapshot, h: &HostStatus, local: &LocalState) -> DataScreen 
             .iter()
             .map(|c| ToggleRow {
                 id: c.id().to_owned(),
-                label: c.display_name().to_owned(),
+                label: c.display_name(),
                 on: s.visible_products.contains(c),
                 enabled: true,
                 logo: String::new(),
