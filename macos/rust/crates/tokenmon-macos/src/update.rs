@@ -98,10 +98,17 @@ pub fn can_replace_app(bundle: &Path) -> bool {
 /// [`InstallError::Archive`] when it is missing, a link or not a directory.
 pub fn locate_app(unpacked: &Path) -> Result<PathBuf, InstallError> {
     let app = unpacked.join(APP_BUNDLE_NAME);
-    let missing = || archive_err("The release zip does not contain TokenMon.app at its top level.");
+    let missing = || {
+        archive_err(&tokenmon_core::tr!(
+            "The release zip does not contain {} at its top level.",
+            "TokenMon.app"
+        ))
+    };
     let meta = fs::symlink_metadata(&app).map_err(|_| missing())?;
     if meta.file_type().is_symlink() {
-        return Err(archive_err("The release zip contains a symbolic link."));
+        return Err(archive_err(&tokenmon_core::tr!(
+            "The release zip contains a symbolic link."
+        )));
     }
     if !meta.is_dir() {
         return Err(missing());
@@ -167,7 +174,7 @@ fn unique_suffix() -> String {
 pub fn stage_app_next_to(app: &Path, installed: &Path) -> Result<StagedApp, InstallError> {
     let parent = installed
         .parent()
-        .ok_or_else(|| install_err("The app has no folder."))?;
+        .ok_or_else(|| install_err(tokenmon_core::tr!("The app has no folder.")))?;
     let staged = StagedApp {
         path: parent.join(format!(".TokenMon-update-{}.app", unique_suffix())),
         keep: false,
@@ -304,19 +311,19 @@ impl MacUpdateInstaller {
 
     fn check(&self, req: &InstallRequest, info: &BundleInfo) -> Result<(), InstallError> {
         if info.identifier != self.identifier {
-            return Err(InstallError::Verification(
-                "The download is not TokenMon.".into(),
-            ));
+            return Err(InstallError::Verification(tokenmon_core::tr!(
+                "The download is not TokenMon."
+            )));
         }
         if info.version <= req.current {
-            return Err(InstallError::Verification(
-                "The download is not newer than this version.".into(),
-            ));
+            return Err(InstallError::Verification(tokenmon_core::tr!(
+                "The download is not newer than this version."
+            )));
         }
         if info.version != req.target {
-            return Err(InstallError::Verification(
-                "The download is not the version the release announced.".into(),
-            ));
+            return Err(InstallError::Verification(tokenmon_core::tr!(
+                "The download is not the version the release announced."
+            )));
         }
         Ok(())
     }
@@ -328,7 +335,9 @@ impl MacUpdateInstaller {
             .filter(|b| can_replace_app(b))
             .ok_or(InstallError::NotWritable)?;
         if req.kind != AssetKind::Zip {
-            return Err(archive_err("The release has no app zip."));
+            return Err(archive_err(&tokenmon_core::tr!(
+                "The release has no app zip."
+            )));
         }
         let work: TempDir = Builder::new()
             .prefix("tokenmon-update-")
@@ -340,9 +349,9 @@ impl MacUpdateInstaller {
             .download(&req.asset.url, &zip, MAX_DOWNLOAD_BYTES)
             .await?;
         if got.sha256 != req.expected_sha256.to_ascii_lowercase() {
-            return Err(InstallError::Verification(
-                "The download does not match the release checksum.".into(),
-            ));
+            return Err(InstallError::Verification(tokenmon_core::tr!(
+                "The download does not match the release checksum."
+            )));
         }
         let unpacked = work.path().join("unpacked");
         extract_zip(&zip, &unpacked, MAX_EXTRACTED_BYTES)?;
@@ -458,15 +467,20 @@ impl AppVerifier for CodesignVerifier {
             .arg(app)
             .output()
             .map_err(|_| {
-                InstallError::Verification("The signature could not be checked.".into())
+                InstallError::Verification(tokenmon_core::tr!(
+                    "The signature could not be checked."
+                ))
             })?;
         if !verified.status.success() {
-            return Err(InstallError::Verification(
-                "The download is not a TokenMon app signed by the same developer.".into(),
-            ));
+            return Err(InstallError::Verification(tokenmon_core::tr!(
+                "The download is not a TokenMon app signed by the same developer."
+            )));
         }
-        let unreadable =
-            || InstallError::Verification("The download has no readable Info.plist.".into());
+        let unreadable = || {
+            InstallError::Verification(tokenmon_core::tr!(
+                "The download has no readable Info.plist."
+            ))
+        };
         let identifier = plist_value(app, "CFBundleIdentifier").ok_or_else(unreadable)?;
         let version = plist_value(app, "CFBundleShortVersionString")
             .and_then(|v| AppVersion::parse(&v))

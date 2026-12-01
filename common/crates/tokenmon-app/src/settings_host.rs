@@ -331,7 +331,8 @@ impl SettingsHost for AppHost {
         };
         let bytes =
             export::export(&self.parts.history.snapshots(), format).map_err(|e| e.to_string())?;
-        std::fs::write(path, bytes).map_err(|e| format!("Could not write the export: {e}"))
+        std::fs::write(path, bytes)
+            .map_err(|e| tokenmon_core::tr!("Could not write the export: {}", e))
     }
 
     fn clear_history(&self) {

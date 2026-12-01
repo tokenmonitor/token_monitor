@@ -11,8 +11,9 @@ use std::time::Duration;
 use tokenmon_core::AuthConfig;
 
 /// Shown when capture finds no session and the config carries no message.
-pub const DEFAULT_FAILURE_MESSAGE: &str =
-    "Couldn't find a signed-in session yet. Finish signing in, then try again.";
+pub fn default_failure_message() -> String {
+    tokenmon_core::tr!("Couldn't find a signed-in session yet. Finish signing in, then try again.")
+}
 
 /// One cookie as returned by `ICoreWebView2CookieManager::GetCookies`,
 /// including `HttpOnly` ones (which JavaScript can never see).
@@ -130,11 +131,11 @@ impl CapturePolicy {
     }
 
     /// Message shown when no session was found.
-    pub fn failure_message(&self) -> &str {
+    pub fn failure_message(&self) -> String {
         if self.auth.failure_message.is_empty() {
-            DEFAULT_FAILURE_MESSAGE
+            default_failure_message()
         } else {
-            &self.auth.failure_message
+            tokenmon_core::i18n::tr(&self.auth.failure_message).into_owned()
         }
     }
 }

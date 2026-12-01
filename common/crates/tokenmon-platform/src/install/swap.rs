@@ -62,7 +62,7 @@ impl StagedExe {
 pub fn stage_next_to(new_exe: &Path, running: &Path) -> Result<StagedExe, InstallError> {
     let parent = running
         .parent()
-        .ok_or_else(|| install_err("The executable has no folder."))?;
+        .ok_or_else(|| install_err(tokenmon_core::tr!("The executable has no folder.")))?;
     let staged = Builder::new()
         .prefix(".TokenMon-update-")
         .suffix(".exe")

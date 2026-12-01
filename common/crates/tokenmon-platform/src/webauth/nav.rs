@@ -30,11 +30,11 @@ impl BackAction {
     }
 
     /// Display name.
-    pub const fn display_name(self) -> &'static str {
+    pub fn display_name(self) -> String {
         match self {
-            Self::GoBack => "Back",
-            Self::ClosePopup => "Close popup",
-            Self::None => "None",
+            Self::GoBack => tokenmon_core::tr!("Back"),
+            Self::ClosePopup => tokenmon_core::tr!("Close popup"),
+            Self::None => tokenmon_core::tr!("None"),
         }
     }
 
@@ -84,11 +84,11 @@ impl NavState {
     }
 
     /// Back tooltip.
-    pub const fn back_tooltip(&self) -> &'static str {
+    pub fn back_tooltip(&self) -> String {
         if self.has_popup() && !self.snapshot.can_go_back {
-            "Back to the sign-in page"
+            tokenmon_core::tr!("Back to the sign-in page")
         } else {
-            "Back"
+            tokenmon_core::tr!("Back")
         }
     }
 
@@ -96,7 +96,7 @@ impl NavState {
     /// `host + path` (the raw string when the URL has no host).
     pub fn address_label(&self) -> String {
         if self.has_popup() {
-            return "Sign-in popup".to_owned();
+            return tokenmon_core::tr!("Sign-in popup");
         }
         let Some(raw) = self.snapshot.current_url.as_deref() else {
             return String::new();

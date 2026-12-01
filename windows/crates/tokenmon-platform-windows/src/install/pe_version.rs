@@ -41,20 +41,24 @@ pub trait PackageVersionReader: Send + Sync {
 #[derive(Debug, Clone, Copy, Default)]
 pub struct SystemVersionReader;
 
-fn unreadable(what: &str) -> InstallError {
-    InstallError::Verification(format!("The {what} does not declare a readable version."))
+fn unreadable(is_installer: bool) -> InstallError {
+    InstallError::Verification(if is_installer {
+        tokenmon_core::tr!("The installer does not declare a readable version.")
+    } else {
+        tokenmon_core::tr!("The download does not declare a readable version.")
+    })
 }
 
 impl PackageVersionReader for SystemVersionReader {
     fn exe_version(&self, path: &Path) -> Result<AppVersion, InstallError> {
-        let file = std::fs::File::open(path).map_err(|_| unreadable("download"))?;
-        read_pe_version(file).ok_or_else(|| unreadable("download"))
+        let file = std::fs::File::open(path).map_err(|_| unreadable(false))?;
+        read_pe_version(file).ok_or_else(|| unreadable(false))
     }
 
     fn msi_version(&self, path: &Path) -> Result<AppVersion, InstallError> {
         msi::product_version(path)
             .and_then(|text| AppVersion::parse(&text))
-            .ok_or_else(|| unreadable("installer"))
+            .ok_or_else(|| unreadable(true))
     }
 }
 

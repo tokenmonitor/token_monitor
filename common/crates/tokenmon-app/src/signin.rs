@@ -28,13 +28,16 @@ pub const WEBVIEW2_DOWNLOAD_URL: &str = "https://developer.microsoft.com/microso
 /// ```
 pub fn sign_in_failure_message(error: &WebAuthError) -> String {
     match error {
-        WebAuthError::BrowserUnavailable(_) => format!(
-            "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed \
-             to start. Install it from {WEBVIEW2_DOWNLOAD_URL} and try again."
+        WebAuthError::BrowserUnavailable(_) => tokenmon_core::tr!(
+            "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again.",
+            WEBVIEW2_DOWNLOAD_URL
         ),
-        WebAuthError::Unsupported => "Sign-in is not available on this system.".to_owned(),
+        WebAuthError::Unsupported => tokenmon_core::tr!("Sign-in is not available on this system."),
         WebAuthError::InvalidConfig(detail) => {
-            format!("Sign-in could not open: invalid sign-in configuration ({detail}).")
+            tokenmon_core::tr!(
+                "Sign-in could not open: invalid sign-in configuration ({}).",
+                detail
+            )
         }
     }
 }
@@ -131,8 +134,10 @@ pub fn sign_in_config(provider: ProviderId) -> Option<SignInConfig> {
             policy = CapturePolicy::new(auth.clone(), Arc::new(domain_predicate(&auth)));
             policy.looks_like_auth_cookie = Arc::new(a::looks_like_auth_cookie);
             (title, subtitle, start_url, delay) = (
-                "Sign in to OpenCode",
-                "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace.",
+                tokenmon_core::tr_noop!("Sign in to OpenCode"),
+                tokenmon_core::tr_noop!(
+                    "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+                ),
                 a::START_URL,
                 a::CAPTURE_RETRY_DELAY,
             );
@@ -146,8 +151,8 @@ pub fn sign_in_config(provider: ProviderId) -> Option<SignInConfig> {
     }
     Some(SignInConfig {
         provider_slug: slug(provider).to_owned(),
-        title: title.to_owned(),
-        subtitle: subtitle.to_owned(),
+        title: tokenmon_core::i18n::tr(title).into_owned(),
+        subtitle: tokenmon_core::i18n::tr(subtitle).into_owned(),
         start_url: start_url.to_owned(),
         return_delay: delay,
         is_auth_host,
