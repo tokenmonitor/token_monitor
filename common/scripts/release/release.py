@@ -261,7 +261,7 @@ def verify(version: str) -> None:
     run = gh_json("run", "list", "-R", SITE, "--workflow", "release-check.yml", "--limit", "1",
                   "--json", "databaseId")[0]["databaseId"]
     sh("gh", "run", "watch", str(run), "-R", SITE, "--exit-status")
-    print(f"website check passed for {version}: https://tokenmon.xyz/download.html?platform=mac-rust")
+    print(f"website check passed for {version}: https://tokenmon.xyz/download.html?platform=mac")
 
 
 def main(argv: list[str]) -> int:
