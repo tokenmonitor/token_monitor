@@ -128,17 +128,3 @@ struct DailyUsageChartView: View {
         .frame(width: 340)
 }
 #endif
-
-extension DailyUsageWeek {
-    /// The week's days as daily-budget days: each day's share of the weekly
-    /// pool against the even daily cap.
-    var budgetDays: [DailyBudgetDay] {
-        displayDays.map {
-            DailyBudgetDay(
-                date: $0.dayStart,
-                spentUSD: $0.totalPercent,
-                budgetUSD: GrokDailyUsageBuilder.dailyCapPercent
-            )
-        }
-    }
-}
