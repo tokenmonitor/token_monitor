@@ -1,29 +1,15 @@
 # Notarization and distribution
 
-Requires an Apple Developer Program membership and **Xcode.app** with a Developer ID Application certificate. Commands below run from `macos/swift/`.
+Requires an Apple Developer Program membership and a Developer ID Application certificate (plus a Developer ID Installer certificate for a signed pkg). Commands below run from the repository root.
 
-## 1. Archive
-
-In Xcode:
-
-1. Scheme **TokenMon** → Any Mac
-2. Product → Archive
-3. Distribute App → Developer ID → Upload / Export
-
-Or from the command line (with Xcode selected via `xcode-select`):
+## 1. Build and sign
 
 ```bash
-xcodebuild -project TokenMon.xcodeproj -scheme TokenMon -configuration Release \
-  -archivePath build/TokenMon.xcarchive archive
-
-xcodebuild -exportArchive -archivePath build/TokenMon.xcarchive \
-  -exportPath build/export \
-  -exportOptionsPlist scripts/ExportOptions.plist
+make -C macos/rust build     # target/macos/TokenMon.app, Developer ID signed when a certificate is in the keychain, else ad hoc
+make -C macos/rust dist      # also the .pkg and the .zip the in-app updater installs
 ```
 
-`make archive` and `make export` wrap these two steps (archive → `build/export`).
-
-`scripts/ExportOptions.plist` has no `teamID` — with `signingStyle: automatic` this is inferred from the archive's own signing identity. If your Apple ID belongs to more than one team, add a `teamID` key (`<key>teamID</key><string>YOURTEAMID</string>`) to disambiguate.
+`macos/rust/scripts/bundle.sh` assembles the bundle, signs it with the hardened runtime and picks the Developer ID identities from your keychain.
 
 ## 2. Notarize
 
@@ -31,20 +17,18 @@ xcodebuild -exportArchive -archivePath build/TokenMon.xcarchive \
 # Create an app-specific password at appleid.apple.com and store it in Keychain:
 # xcrun notarytool store-credentials "AC_PASSWORD" --apple-id YOU@email --team-id TEAMID
 
-./scripts/notarize.sh "build/export/TokenMon.app"   # or a Developer ID Installer-signed .pkg
+macos/rust/scripts/notarize.sh target/macos/TokenMon.app   # or a Developer ID Installer-signed .pkg
 ```
 
-`scripts/notarize.sh` zips an app into a temporary folder (or submits a signed pkg as is), submits it with `notarytool --wait`, then staples and validates the ticket. On any verdict other than **Accepted** it prints the `notarytool log` for the submission and exits non-zero. Nothing is left behind next to the input.
-
-`make release NOTARY=1` (or `make notarize` after `make release`) notarizes and staples `dist/TokenMon.app`, rebuilds the zip and pkg from the stapled app, and notarizes the pkg when a Developer ID Installer identity is available. Without a Developer ID Application identity `make notarize` refuses to run.
+`macos/rust/scripts/notarize.sh` zips an app into a temporary folder (or submits a signed pkg as is), submits it with `notarytool --wait`, then staples and validates the ticket. On any verdict other than **Accepted** it prints the `notarytool log` for the submission and exits non-zero. Nothing is left behind next to the input.
 
 ## 3. Ship
 
-`make release` writes `dist/TokenMon-<version>.zip`, `.pkg`, and `-dSYM.zip`, and prints their SHA-256. Pushing a `vX.Y.Z` tag that matches `MARKETING_VERSION` in `macos/swift/project.yml` runs `.github/workflows/release.yml`: it calls `ci.yml` (`static-checks`, `secrets`, `build-and-test`) against the tagged commit, then attaches the three files to the GitHub release. The CI runner has no Developer ID certificate, so those files are **ad-hoc signed and not notarized**; Gatekeeper warns on a first manual download.
+Pushing a `vX.Y.Z` tag that matches `[workspace.package] version` in the root `Cargo.toml` runs `.github/workflows/release.yml`: it calls `ci.yml` against the tagged commit, then `macos-rust-installer.yml` builds the pkg and zip and attaches them to the GitHub release. Without the Apple secrets (see the header of `macos-rust-installer.yml`) the files are **ad-hoc signed and not notarized**; Gatekeeper warns on a first manual download.
 
 ## In-app updates
 
-TokenMon updates itself from GitHub releases (`UpdateChecker`, `ReleaseFeed`, `AppInstaller`).
+TokenMon updates itself from GitHub releases (`macos/rust/crates/tokenmon-macos/src/update.rs`).
 
 **Check.** Every 6 hours while automatic checks are on (Settings), and on demand from the menu or Settings, the app GETs `https://api.github.com/repos/<owner>/<repo>/releases/latest`. A release is offered when its tag parses as a version newer than the running `CFBundleShortVersionString` and is not a prerelease. Only assets whose download URL is one of this repository's `github.com/<owner>/<repo>/releases/download/…` URLs are considered; the zip and pkg named `TokenMon-*` are preferred and dSYM archives are skipped.
 
@@ -60,7 +44,7 @@ TokenMon updates itself from GitHub releases (`UpdateChecker`, `ReleaseFeed`, `A
 
 The checks run on a staged copy (`.TokenMon-update-<uuid>.app`) placed next to the installed app.
 
-**Swap.** The verified copy replaces the installed app with a single `FileManager.replaceItemAt`, so a failure at any step leaves the installed app untouched and running. TokenMon then relaunches the new copy once the old process has exited.
+**Swap.** The verified copy replaces the installed app with a single two renames (the old app is moved aside and put back if the second rename fails), so a failure at any step leaves the installed app untouched and running. TokenMon then relaunches the new copy once the old process has exited.
 
 **Fallbacks.**
 
@@ -71,7 +55,7 @@ The checks run on a staged copy (`.TokenMon-update-<uuid>.app`) placed next to t
 
 ## Entitlements
 
-The app uses an empty entitlements file and is not App Sandbox-enabled, so the OpenCode local usage reader can read `~/.local/share/opencode/opencode.db` without a security-scoped file picker. The app uses hardened runtime and ad-hoc signing for local Debug builds; configure Developer ID signing before distribution.
+The app is not App Sandbox-enabled (no entitlements), so the OpenCode local usage reader can read `~/.local/share/opencode/opencode.db` without a security-scoped file picker. It uses the hardened runtime, and ad-hoc signing for local builds without a Developer ID certificate.
 
 ## Gatekeeper check
 
