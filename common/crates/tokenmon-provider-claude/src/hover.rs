@@ -99,10 +99,14 @@ impl Comparison {
             ClaudeMonthCoverage::Complete => previous.name(),
             ClaudeMonthCoverage::Partial { since } => previous.span(since),
             ClaudeMonthCoverage::None { recorded_since } => {
-                let since = recorded_since
-                    .map(|d| format!(" (recorded since {})", summary.current_month.short_date(d)))
-                    .unwrap_or_default();
-                return Self::unchanging(format!("No {} history{since}", previous.name()));
+                return Self::unchanging(match recorded_since {
+                    Some(d) => tokenmon_core::tr!(
+                        "No {} history (recorded since {})",
+                        previous.name(),
+                        summary.current_month.short_date(d)
+                    ),
+                    None => tokenmon_core::tr!("No {} history", previous.name()),
+                });
             }
         };
         let Some(previous_tokens) = summary.previous_month_models.get(&model.model_id) else {
@@ -112,7 +116,7 @@ impl Comparison {
             return Self::unchanging(if complete {
                 MonthlyUsageChange::New.summary(&period, ChangeUnit::Usd)
             } else {
-                format!("No usage recorded {period}")
+                tokenmon_core::tr!("No usage recorded {}", period)
             });
         };
         Self::against(model, previous_tokens, &period)
@@ -124,8 +128,9 @@ impl Comparison {
         } else {
             ChangeUnit::Usd
         };
-        let tokens = format!(
-            "{period}: {} tokens",
+        let tokens = tokenmon_core::tr!(
+            "{}: {} tokens",
+            period,
             Format::tokens(previous.total_tokens())
         );
         let (change, previous_line, spoken_previous) = match unit {
@@ -133,8 +138,8 @@ impl Comparison {
                 let previous_cost = cost(previous, &model.model_id).unwrap_or(0.0);
                 (
                     MonthlyUsageChange::between(Some(previous_cost), model.cost_usd, unit),
-                    format!("{tokens} · ≈ {}", hover_usd(previous_cost)),
-                    format!("{tokens}, about {}", hover_usd(previous_cost)),
+                    tokenmon_core::tr!("{} · ≈ {}", tokens, hover_usd(previous_cost)),
+                    tokenmon_core::tr!("{}, about {}", tokens, hover_usd(previous_cost)),
                 )
             }
             ChangeUnit::Tokens => (
@@ -172,14 +177,14 @@ impl ClaudeModelHoverDetail {
                 .saturating_add(t.cache_write_1h_tokens),
         );
         let value_text = if model.is_unpriced {
-            "No price".to_owned()
+            tokenmon_core::tr!("No price")
         } else {
             format!("≈ {}", hover_usd(model.cost_usd))
         };
         let spoken_value = if model.is_unpriced {
-            "no listed price".to_owned()
+            tokenmon_core::tr!("no listed price")
         } else {
-            format!("about {}", hover_usd(model.cost_usd))
+            tokenmon_core::tr!("about {}", hover_usd(model.cost_usd))
         };
         let rows = breakdown
             .iter()
@@ -187,10 +192,13 @@ impl ClaudeModelHoverDetail {
             .collect::<Vec<_>>()
             .join(", ");
         let accessibility_label = [
-            Some(format!(
-                "{name}, {month}: {} {}, {spoken_value}",
+            Some(tokenmon_core::tr!(
+                "{}, {}: {} {}, {}",
+                name,
+                month,
                 Format::tokens(model.tokens),
-                ClaudeCodeUsageSummary::SOURCE.tokens_unit()
+                ClaudeCodeUsageSummary::SOURCE.tokens_unit(),
+                spoken_value
             )),
             Some(rows),
             comparison.spoken_previous,
@@ -201,7 +209,7 @@ impl ClaudeModelHoverDetail {
         .collect::<Vec<_>>()
         .join(". ");
         Self {
-            title: format!("{name} · {month}"),
+            title: tokenmon_core::tr!("{} · {}", name, month),
             tokens: model.tokens,
             value_text,
             breakdown,

@@ -52,12 +52,17 @@ pub const fn series_legend_title(series: OverviewSeries) -> &'static str {
     }
 }
 
-const fn quota_label(series: OverviewSeries) -> &'static str {
+/// `<title> <delta>% of <quota>`, one whole message per quota wording.
+fn quota_line(series: OverviewSeries, delta: f64) -> String {
+    let title = series_title(series);
+    let delta = format!("{delta:.2}");
     match series {
-        OverviewSeries::Grok | OverviewSeries::Grokbot => "of weekly",
-        OverviewSeries::Claude => "of 5-hour window",
+        OverviewSeries::Grok | OverviewSeries::Grokbot => {
+            crate::tr!("{} {}% of weekly", title, delta)
+        }
+        OverviewSeries::Claude => crate::tr!("{} {}% of 5-hour window", title, delta),
         OverviewSeries::Cursor | OverviewSeries::OpenCodeGo | OverviewSeries::OpenCodeZen => {
-            "of weekly share"
+            crate::tr!("{} {}% of weekly share", title, delta)
         }
     }
 }
@@ -293,14 +298,11 @@ pub fn tooltip_text(hour: &HourUsage) -> String {
         .into_iter()
         .filter(|s| hour.deltas[s.index()] > 0.0)
         .map(|s| {
-            let base = format!(
-                "{} {:.2}% {}",
-                series_title(s),
-                hour.deltas[s.index()],
-                quota_label(s)
-            );
+            let base = quota_line(s, hour.deltas[s.index()]);
             match hour.tokens[s.index()] {
-                Some(t) if t > 0 => format!("{base} · {}", format_tokens_at(t, s.token_source())),
+                Some(t) if t > 0 => {
+                    crate::tr!("{} · {}", base, format_tokens_at(t, s.token_source()))
+                }
                 _ => base,
             }
         })
@@ -414,18 +416,18 @@ impl ChartModel {
 /// ```
 pub fn day_title(offset: i32, day: NaiveDate) -> String {
     match offset {
-        0 => "Usage Today".to_owned(),
-        -1 => "Usage Yesterday".to_owned(),
-        _ => format!("Usage {}", day.format("%a, %b %-d")),
+        0 => crate::tr!("Usage Today"),
+        -1 => crate::tr!("Usage Yesterday"),
+        _ => crate::tr!("Usage {}", day.format("%a, %b %-d")),
     }
 }
 
 /// Message shown when the day has no activity.
-pub const fn empty_message(offset: i32) -> &'static str {
+pub fn empty_message(offset: i32) -> String {
     if offset == 0 {
-        "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+        crate::tr!("No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today.")
     } else {
-        "No activity recorded on this day."
+        crate::tr!("No activity recorded on this day.")
     }
 }
 

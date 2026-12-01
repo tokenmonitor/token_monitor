@@ -196,10 +196,10 @@ impl HoverLabelRow {
     #[must_use]
     pub fn breakdown(input: i64, output: i64, cache_read: i64, cache_write: i64) -> Vec<Self> {
         vec![
-            Self::tokens("Input", input),
-            Self::tokens("Output", output),
-            Self::tokens("Cache read", cache_read),
-            Self::tokens("Cache write", cache_write),
+            Self::tokens(&crate::tr!("Input"), input),
+            Self::tokens(&crate::tr!("Output"), output),
+            Self::tokens(&crate::tr!("Cache read"), cache_read),
+            Self::tokens(&crate::tr!("Cache write"), cache_write),
         ]
     }
 }

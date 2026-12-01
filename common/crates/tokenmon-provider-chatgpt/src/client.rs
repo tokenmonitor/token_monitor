@@ -170,11 +170,11 @@ impl ChatGptTransport for HttpTransport {
 pub fn parse_session_token(data: &[u8]) -> Result<String, ProviderError> {
     let Ok(Value::Object(root)) = serde_json::from_slice::<Value>(data) else {
         let message = if looks_like_html(data) {
-            "Sign-in page returned instead of a session token"
+            tokenmon_core::tr!("Sign-in page returned instead of a session token")
         } else {
-            "Malformed session payload"
+            tokenmon_core::tr!("Malformed session payload")
         };
-        return Err(ProviderError::BadResponse(CTX, message.into()));
+        return Err(ProviderError::BadResponse(CTX, message));
     };
     match string(root.get("accessToken")) {
         Some(token) if !token.is_empty() => Ok(token.to_owned()),

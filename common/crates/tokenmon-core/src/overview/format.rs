@@ -39,9 +39,11 @@ pub fn format_tokens(count: i64) -> String {
 #[must_use]
 pub fn format_tokens_at(count: i64, source: UsageSource) -> String {
     let count = format_tokens(count);
-    match source.location_phrase() {
-        Some(phrase) => format!("{count} tokens {phrase}"),
-        None => count,
+    match source {
+        UsageSource::Account => count,
+        UsageSource::ThisComputer => {
+            crate::tr!("{} tokens on this {}", count, UsageSource::computer_name())
+        }
     }
 }
 

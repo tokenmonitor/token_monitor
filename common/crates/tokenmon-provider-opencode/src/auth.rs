@@ -25,12 +25,18 @@ pub fn auth_config() -> AuthConfig {
         sign_out_hosts: vec!["opencode.ai".into(), "auth.opencode.ai".into()],
         extra_store_keys: vec![CredentialKey::Workspace],
         preferred_session_cookies: vec!["auth".into(), CONSOLE_SESSION_COOKIE.into()],
-        essential_cookie_names: vec!["auth".into(), "provider".into(), CONSOLE_SESSION_COOKIE.into()],
+        essential_cookie_names: vec![
+            "auth".into(),
+            "provider".into(),
+            CONSOLE_SESSION_COOKIE.into(),
+        ],
         essential_cookie_prefixes: Vec::new(),
         account_identity_cookie: None,
         max_attempts: 4,
         retry_delay: AuthConfig::DEFAULT_RETRY_DELAY,
-        failure_message: "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In.".into(),
+        failure_message: tokenmon_core::tr!(
+            "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+        ),
     }
 }
 

@@ -37,9 +37,9 @@ impl WindowKind {
     /// Bar label.
     pub const fn label(self) -> &'static str {
         match self {
-            Self::Rolling5h => "5-Hour",
-            Self::Weekly => "Weekly",
-            Self::Monthly => "Monthly",
+            Self::Rolling5h => tokenmon_core::tr_noop!("5-Hour"),
+            Self::Weekly => tokenmon_core::tr_noop!("Weekly"),
+            Self::Monthly => tokenmon_core::tr_noop!("Monthly"),
         }
     }
 }

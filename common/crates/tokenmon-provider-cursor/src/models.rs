@@ -21,18 +21,18 @@ impl PoolKind {
     /// Label on the usage track.
     pub const fn track_label(self) -> &'static str {
         match self {
-            Self::Total => "Total",
-            Self::Auto => "Auto + Composer",
-            Self::Api => "API (Other Models)",
+            Self::Total => tokenmon_core::tr_noop!("Total"),
+            Self::Auto => tokenmon_core::tr_noop!("Auto + Composer"),
+            Self::Api => tokenmon_core::tr_noop!("API (Other Models)"),
         }
     }
 
     /// Short label for compact UI.
     pub const fn short_label(self) -> &'static str {
         match self {
-            Self::Total => "Total",
-            Self::Auto => "Auto",
-            Self::Api => "API",
+            Self::Total => tokenmon_core::tr_noop!("Total"),
+            Self::Auto => tokenmon_core::tr_noop!("Auto"),
+            Self::Api => tokenmon_core::tr_noop!("API"),
         }
     }
 }

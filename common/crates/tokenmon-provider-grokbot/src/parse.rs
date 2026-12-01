@@ -15,7 +15,9 @@ use crate::models::{GrokbotEntitlement, GrokbotSnapshot};
 const CTX: ProviderErrorContext = ProviderErrorContext::Grokbot;
 
 /// Message when the account has no Grok Bot allowance.
-pub const NO_ALLOWANCE_MESSAGE: &str = "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it.";
+pub const NO_ALLOWANCE_MESSAGE: &str = tokenmon_core::tr_noop!(
+    "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+);
 
 const PERCENT_KEYS: [&str; 2] = ["usagePercent", "usage_percent"];
 const START_KEYS: [&str; 2] = ["currentPeriodStart", "current_period_start"];
@@ -92,8 +94,10 @@ fn percent_of(root: &Map<String, Value>) -> Result<f64, ProviderError> {
         Some(p) => Ok(p),
         None if has_allowance_field(root) => Ok(0.0),
         None => Err(ProviderError::Custom {
-            message: NO_ALLOWANCE_MESSAGE.to_owned(),
-            usage: UsageError::BadResponse(NO_ALLOWANCE_MESSAGE.to_owned()),
+            message: tokenmon_core::i18n::tr(NO_ALLOWANCE_MESSAGE).into_owned(),
+            usage: UsageError::BadResponse(
+                tokenmon_core::i18n::tr(NO_ALLOWANCE_MESSAGE).into_owned(),
+            ),
         }),
     }
 }

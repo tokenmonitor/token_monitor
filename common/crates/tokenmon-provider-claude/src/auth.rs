@@ -6,10 +6,11 @@ use tokenmon_core::net::Domain;
 /// Where the sign-in window starts.
 pub const SIGN_IN_START_URL: &str = "https://claude.ai/new";
 /// Sign-in window title.
-pub const SIGN_IN_TITLE: &str = "Sign in to Claude";
+pub const SIGN_IN_TITLE: &str = tokenmon_core::tr_noop!("Sign in to Claude");
 /// Sign-in window subtitle.
-pub const SIGN_IN_SUBTITLE: &str =
-    "Sign in to your Claude account. This window finishes on its own once you return to claude.ai.";
+pub const SIGN_IN_SUBTITLE: &str = tokenmon_core::tr_noop!(
+    "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+);
 /// Hosts whose cookies belong to Claude.
 pub const CLAUDE_HOSTS: [&str; 3] = ["claude.ai", "www.claude.ai", "api.claude.ai"];
 
@@ -30,7 +31,9 @@ pub fn claude_auth_config() -> AuthConfig {
         account_identity_cookie: Some("lastactiveorg".to_owned()),
         max_attempts: 4,
         retry_delay: AuthConfig::DEFAULT_RETRY_DELAY,
-        failure_message: "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session.".to_owned(),
+        failure_message: tokenmon_core::tr!(
+            "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+        ),
     }
 }
 

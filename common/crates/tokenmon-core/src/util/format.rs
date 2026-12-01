@@ -3,27 +3,53 @@
 use chrono::{DateTime, Datelike, FixedOffset, Timelike, Utc};
 
 const MONTHS: [&str; 12] = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
+    crate::tr_noop!("January"),
+    crate::tr_noop!("February"),
+    crate::tr_noop!("March"),
+    crate::tr_noop!("April"),
+    crate::tr_noop!("May"),
+    crate::tr_noop!("June"),
+    crate::tr_noop!("July"),
+    crate::tr_noop!("August"),
+    crate::tr_noop!("September"),
+    crate::tr_noop!("October"),
+    crate::tr_noop!("November"),
+    crate::tr_noop!("December"),
 ];
+
+const MONTHS_SHORT: [&str; 12] = [
+    crate::tr_noop!("Jan"),
+    crate::tr_noop!("Feb"),
+    crate::tr_noop!("Mar"),
+    crate::tr_noop!("Apr"),
+    crate::tr_noop!("May"),
+    crate::tr_noop!("Jun"),
+    crate::tr_noop!("Jul"),
+    crate::tr_noop!("Aug"),
+    crate::tr_noop!("Sep"),
+    crate::tr_noop!("Oct"),
+    crate::tr_noop!("Nov"),
+    crate::tr_noop!("Dec"),
+];
+
 const WEEKDAYS: [&str; 7] = [
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-    "Sunday",
+    crate::tr_noop!("Monday"),
+    crate::tr_noop!("Tuesday"),
+    crate::tr_noop!("Wednesday"),
+    crate::tr_noop!("Thursday"),
+    crate::tr_noop!("Friday"),
+    crate::tr_noop!("Saturday"),
+    crate::tr_noop!("Sunday"),
+];
+
+const WEEKDAYS_SHORT: [&str; 7] = [
+    crate::tr_noop!("Mon"),
+    crate::tr_noop!("Tue"),
+    crate::tr_noop!("Wed"),
+    crate::tr_noop!("Thu"),
+    crate::tr_noop!("Fri"),
+    crate::tr_noop!("Sat"),
+    crate::tr_noop!("Sun"),
 ];
 
 /// Namespace for the shared formatters.
@@ -40,6 +66,26 @@ fn compact(value: f64, decimals: usize, suffix: &str) -> String {
 }
 
 impl Format {
+    /// The full month name (`October`) for `month` 1..=12, in the current
+    /// language; empty for any other value.
+    #[must_use]
+    pub fn month_name(month: u32) -> String {
+        match MONTHS.get((month as usize).wrapping_sub(1)) {
+            Some(name) => crate::i18n::tr(name).into_owned(),
+            None => String::new(),
+        }
+    }
+
+    /// The short month name (`Oct`) for `month` 1..=12, in the current
+    /// language; empty for any other value.
+    #[must_use]
+    pub fn month_abbreviation(month: u32) -> String {
+        match MONTHS_SHORT.get((month as usize).wrapping_sub(1)) {
+            Some(name) => crate::i18n::tr(name).into_owned(),
+            None => String::new(),
+        }
+    }
+
     /// Compact token count (K / M / B). Each unit rounds half away from zero and
     /// a value that rounds up to 1000 of one unit is shown in the next
     /// (999,500 gives "1.0M").
@@ -148,7 +194,7 @@ impl Format {
     /// [`Format::DEFAULT_RESET_PATTERN`].
     #[must_use]
     pub fn reset_caption(date: DateTime<Utc>, pattern: &str, offset: FixedOffset) -> String {
-        format!("Resets {}", Self::reset_date(date, pattern, offset))
+        crate::tr!("Resets {}", Self::reset_date(date, pattern, offset))
     }
 
     /// Default pattern for [`Format::reset_caption`].
@@ -164,22 +210,25 @@ fn render_run(dt: &DateTime<FixedOffset>, letter: char, n: usize) -> String {
         0 => 12,
         h => h,
     };
-    let month = MONTHS[dt.month0() as usize];
-    let weekday = WEEKDAYS[dt.weekday().num_days_from_monday() as usize];
+    let month_index = dt.month0() as usize;
+    let weekday_index = dt.weekday().num_days_from_monday() as usize;
+    let month = crate::i18n::tr(MONTHS[month_index]);
+    let weekday = crate::i18n::tr(WEEKDAYS[weekday_index]);
+    let first_letter = |text: &str| text.chars().next().map(String::from).unwrap_or_default();
     match letter {
         'y' if n == 2 => pad(i64::from(dt.year()).rem_euclid(100), 2),
         'y' => pad(i64::from(dt.year()), n),
         'M' => match n {
             1 | 2 => pad(i64::from(dt.month()), n),
-            3 => month[..3].to_owned(),
-            4 => month.to_owned(),
-            _ => month[..1].to_owned(),
+            3 => crate::i18n::tr(MONTHS_SHORT[month_index]).into_owned(),
+            4 => month.into_owned(),
+            _ => first_letter(&month),
         },
         'd' => pad(i64::from(dt.day()), n.min(2)),
         'E' => match n {
-            1..=3 => weekday[..3].to_owned(),
-            4 => weekday.to_owned(),
-            _ => weekday[..1].to_owned(),
+            1..=3 => crate::i18n::tr(WEEKDAYS_SHORT[weekday_index]).into_owned(),
+            4 => weekday.into_owned(),
+            _ => first_letter(&weekday),
         },
         'h' => pad(i64::from(hour12), n.min(2)),
         'H' => pad(i64::from(dt.hour()), n.min(2)),

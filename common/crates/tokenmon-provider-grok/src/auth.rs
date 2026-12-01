@@ -11,10 +11,12 @@ use tokenmon_core::net::Domain;
 use url::Url;
 
 /// Title of the sign-in window.
-pub const SIGN_IN_TITLE: &str = "Sign in to Grok";
+pub const SIGN_IN_TITLE: &str = tokenmon_core::tr_noop!("Sign in to Grok");
 
 /// Subtitle of the sign-in window.
-pub const SIGN_IN_SUBTITLE: &str = "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com.";
+pub const SIGN_IN_SUBTITLE: &str = tokenmon_core::tr_noop!(
+    "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+);
 
 /// Sign-in start URL (exact, percent-encoded).
 pub const SIGN_IN_START_URL: &str =
@@ -40,8 +42,9 @@ pub const RETURN_DELAY: Duration = Duration::from_millis(1500);
 pub const ESSENTIAL_COOKIES: [&str; 2] = ["sso", "sso-rw"];
 
 /// Message shown when no session cookie was found.
-pub const CAPTURE_FAILURE_MESSAGE: &str =
-    "No session cookies found. Finish signing in, then click Capture Session.";
+pub const CAPTURE_FAILURE_MESSAGE: &str = tokenmon_core::tr_noop!(
+    "No session cookies found. Finish signing in, then click Capture Session."
+);
 
 /// Whether a cookie domain belongs to the Grok session.
 pub fn is_grok_domain(domain: &str) -> bool {
@@ -94,7 +97,7 @@ pub fn auth_config() -> AuthConfig {
         account_identity_cookie: None,
         max_attempts: 4,
         retry_delay: AuthConfig::DEFAULT_RETRY_DELAY,
-        failure_message: CAPTURE_FAILURE_MESSAGE.to_owned(),
+        failure_message: tokenmon_core::i18n::tr(CAPTURE_FAILURE_MESSAGE).into_owned(),
     }
 }
 

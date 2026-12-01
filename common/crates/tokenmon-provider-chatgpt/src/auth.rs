@@ -41,9 +41,9 @@ pub fn chatgpt_auth_config() -> AuthConfig {
         account_identity_cookie: None,
         max_attempts: 4,
         retry_delay: AuthConfig::DEFAULT_RETRY_DELAY,
-        failure_message: "No ChatGPT session cookie found. Finish signing in to chatgpt.com, \
-                          then click Capture Session."
-            .to_owned(),
+        failure_message: tokenmon_core::tr!(
+            "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+        ),
     }
 }
 
@@ -137,9 +137,11 @@ pub struct ChatGptSignIn;
 
 impl ChatGptSignIn {
     /// Window title.
-    pub const TITLE: &'static str = "Sign in to ChatGPT";
+    pub const TITLE: &'static str = tokenmon_core::tr_noop!("Sign in to ChatGPT");
     /// Window subtitle.
-    pub const SUBTITLE: &'static str = "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com.";
+    pub const SUBTITLE: &'static str = tokenmon_core::tr_noop!(
+        "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+    );
     /// First page loaded.
     pub const START_URL: &'static str = "https://chatgpt.com/";
 }

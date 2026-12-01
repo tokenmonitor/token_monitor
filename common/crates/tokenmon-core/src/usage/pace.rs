@@ -182,26 +182,29 @@ impl DailyBudget {
         if pace.period_consumed <= 0.001 && pace.daily_budget <= 0.0 {
             return None;
         }
-        let noun = if pace.daily_budget >= WEEKLY_MIN_DAILY_SHARE {
-            "week"
-        } else {
-            "month"
-        };
+        let weekly = pace.daily_budget >= WEEKLY_MIN_DAILY_SHARE;
         if pace.period_consumed <= 0.001 && pace.earned <= pace.daily_budget + EPS {
-            return Some(format!("No usage yet · {:.1}% today", pace.daily_budget));
-        }
-        if pace.headroom_today < 0.0 {
-            return Some(format!(
-                "Over by {:.1}%: ease off to last all {noun}",
-                -pace.headroom_today
+            return Some(crate::tr!(
+                "No usage yet · {}% today",
+                format!("{:.1}", pace.daily_budget)
             ));
         }
-        if pace.headroom_today < EPS {
-            return Some("On pace: nothing extra to use today".to_owned());
+        if pace.headroom_today < 0.0 {
+            let over = format!("{:.1}", -pace.headroom_today);
+            return Some(if weekly {
+                crate::tr!("Over by {}%: ease off to last all week", over)
+            } else {
+                crate::tr!("Over by {}%: ease off to last all month", over)
+            });
         }
-        Some(format!(
-            "Use up to {:.1}% more today to last all {noun}",
-            pace.headroom_today
-        ))
+        if pace.headroom_today < EPS {
+            return Some(crate::tr!("On pace: nothing extra to use today"));
+        }
+        let more = format!("{:.1}", pace.headroom_today);
+        Some(if weekly {
+            crate::tr!("Use up to {}% more today to last all week", more)
+        } else {
+            crate::tr!("Use up to {}% more today to last all month", more)
+        })
     }
 }

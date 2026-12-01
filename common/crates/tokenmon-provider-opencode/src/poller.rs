@@ -411,8 +411,10 @@ impl OpenCodeUsagePoller {
         state.snapshot = Some(snapshot);
         state.budget = computed.budget;
         state.data_source_label = Some(captions::SOURCE_LOCAL);
-        state.last_error_text =
-            Some(captions::fallback_error(has_cookie, self.auth.state().needs_sign_in).to_owned());
+        state.last_error_text = Some(captions::fallback_error(
+            has_cookie,
+            self.auth.state().needs_sign_in,
+        ));
         state.last_refreshed_at = Some(self.clock.now());
         console_outcome
     }
@@ -423,9 +425,13 @@ impl OpenCodeUsagePoller {
 fn unreadable_text(error: Option<&DbError>) -> String {
     match error {
         Some(e) if !matches!(e, DbError::Missing(_)) => {
-            format!("{} ({e})", captions::LOCAL_UNREADABLE)
+            tokenmon_core::tr!(
+                "{} ({})",
+                tokenmon_core::i18n::tr(captions::LOCAL_UNREADABLE),
+                e
+            )
         }
-        _ => captions::LOCAL_UNREADABLE.to_owned(),
+        _ => tokenmon_core::i18n::tr(captions::LOCAL_UNREADABLE).into_owned(),
     }
 }
 

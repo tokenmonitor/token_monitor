@@ -263,13 +263,13 @@ pub fn parse_usage_body_at(
         _ if looks_like_html(data) => {
             return Err(ProviderError::BadResponse(
                 CTX,
-                "Unexpected HTML response".to_owned(),
+                tokenmon_core::tr!("Unexpected HTML response"),
             ));
         }
         _ => {
             return Err(ProviderError::BadResponse(
                 CTX,
-                "Malformed response body".to_owned(),
+                tokenmon_core::tr!("Malformed response body"),
             ));
         }
     };
@@ -337,7 +337,9 @@ pub struct ClaudeUsageRequest {
 pub fn usage_request(cookie_header: &str) -> Result<ClaudeUsageRequest, ProviderError> {
     let org =
         organization_id_from_cookie_header(cookie_header).ok_or_else(|| ProviderError::Custom {
-            message: "Claude organization id not found in session. Sign in again.".to_owned(),
+            message: tokenmon_core::tr!(
+                "Claude organization id not found in session. Sign in again."
+            ),
             usage: UsageError::NotSignedIn,
         })?;
     Ok(ClaudeUsageRequest {
@@ -376,8 +378,8 @@ impl ClaudeSnapshot {
     /// model-scoped.
     pub fn weekly_label(&self) -> String {
         match self.seven_day.as_ref().and_then(|w| w.scope_name.as_ref()) {
-            Some(s) => format!("Weekly \u{b7} {s}"),
-            None => "Weekly".to_owned(),
+            Some(s) => tokenmon_core::tr!("Weekly · {}", s),
+            None => tokenmon_core::tr!("Weekly"),
         }
     }
 

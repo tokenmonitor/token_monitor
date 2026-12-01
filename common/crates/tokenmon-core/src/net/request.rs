@@ -150,7 +150,7 @@ pub fn map_error(
 
 /// The message used for a transient bot-protection block.
 pub fn bot_challenge_message(status: StatusCode) -> String {
-    format!(
+    crate::tr!(
         "Request blocked by a bot-protection check (HTTP {}). Retrying.",
         status.as_u16()
     )
