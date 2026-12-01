@@ -1,5 +1,5 @@
-# Makefile - TokenMon for macOS (Rust). Builds TokenMon.app with the Swift app's
-# bundle identifier, so it replaces the Swift app in ../swift in place.
+# Makefile - TokenMon for macOS (Rust). Builds TokenMon.app; the bundle identifier is
+# unchanged so existing installs update in place.
 .PHONY: default help build run run-mock stop test pkg zip dist clean _pkg _zip
 
 default: help

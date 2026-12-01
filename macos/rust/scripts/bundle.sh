@@ -13,7 +13,7 @@ FEATURES=""
 if [ "${1:-}" = "--features" ]; then FEATURES="--features $2"; shift 2; fi
 OUT=${1:-$ROOT/target/macos}
 APP="$OUT/TokenMon.app"
-ICON_SOURCE="$ROOT/macos/swift/scripts/app-icon-source.png"
+ICON_SOURCE="$ROOT/macos/rust/scripts/app-icon-source.png"
 
 cd "$ROOT"
 # shellcheck disable=SC2086

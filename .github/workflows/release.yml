@@ -1,18 +1,15 @@
 name: Release
 
-# Pushing a tag vX.Y.Z (matching MARKETING_VERSION in macos/swift/project.yml) runs every
-# CI gate (lint, format, project drift, secret scan, core and unit tests, and
-# the Release build) against the tagged commit, then builds the macOS app's pkg
-# and zip (macos/rust, macos-rust-installer.yml) and the Swift app's pkg
-# (macos-installers.yml, published as TokenMon-Swift-<version>.pkg) and
-# attaches them to that GitHub Release. The Windows MSI ships from
-# windows-release.yml on the windows-vX.Y.Z tag; push both tags for a release.
-# The in-app updater of both macOS apps downloads TokenMon-<version>.zip (the
-# Rust app) and checks it against the SHA-256 digest GitHub records.
+# Pushing a tag vX.Y.Z (matching [workspace.package] version in Cargo.toml) runs every
+# CI gate (lint, format, secret scan, tests and the Release build) against the
+# tagged commit, then builds the macOS app's pkg and zip (macos/rust,
+# macos-rust-installer.yml) and attaches them to that GitHub Release. The
+# Windows MSI ships from windows-release.yml on the windows-vX.Y.Z tag; push
+# both tags for a release. The in-app updater downloads TokenMon-<version>.zip
+# and checks it against the SHA-256 digest GitHub records.
 #
-# The build itself lives in macos-installers.yml and the composable actions in
-# .github/actions/macos-*. Until the Developer ID secrets exist (see the header
-# of macos-installers.yml) the files are ad-hoc signed and the pkg is unsigned:
+# Until the Developer ID secrets exist (see the header of
+# macos-rust-installer.yml) the files are ad-hoc signed and the pkg is unsigned:
 # Gatekeeper warns on a first download. An already-installed copy can still
 # replace itself from the zip.
 #
@@ -33,7 +30,7 @@ concurrency:
 
 jobs:
   check-tag:
-    name: Tag matches MARKETING_VERSION
+    name: Tag matches the workspace version
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -41,15 +38,15 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Require the tag to match MARKETING_VERSION
+      - name: Require the tag to match the workspace version
         run: |
           set -euo pipefail
           tag="${GITHUB_REF_NAME#v}"
-          version=$(sed -n 's/.*MARKETING_VERSION: *"\([^"]*\)".*/\1/p' macos/swift/project.yml | head -1)
+          version=$(awk '/^\[workspace.package\]/{f=1;next} /^\[/{f=0} f&&/^version *=/{gsub(/[" ]/,"",$3);print $3;exit}' Cargo.toml)
           test -n "$version"
           if [ "$tag" != "$version" ]; then
-            echo "Tag v${tag} does not match MARKETING_VERSION ${version}."
-            echo "Bump macos/swift/project.yml, or tag v${version}."
+            echo "Tag v${tag} does not match the workspace version ${version}."
+            echo "Bump [workspace.package] version in Cargo.toml, or tag v${version}."
             exit 1
           fi
 
@@ -60,14 +57,6 @@ jobs:
       contents: read
     uses: ./.github/workflows/ci.yml
 
-  installers:
-    name: Build the Swift app pkg
-    needs: gates
-    permissions:
-      contents: read
-    uses: ./.github/workflows/macos-installers.yml
-    secrets: inherit
-
   rust-installer:
     name: Build the macOS app pkg and zip
     needs: gates
@@ -77,8 +66,8 @@ jobs:
     secrets: inherit
 
   publish:
-    name: Publish the pkgs and the zip
-    needs: [installers, rust-installer]
+    name: Publish the pkg and the zip
+    needs: rust-installer
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -87,11 +76,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: tokenmon-macos
-          path: dist-swift
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -106,14 +90,9 @@ jobs:
           set -euo pipefail
           tag="$GITHUB_REF_NAME"
           version="${tag#v}"
-          # Only the Swift pkg ships, renamed so TokenMon-<version>.* is the
-          # Rust app; the Swift zip is not published, so both apps' updaters
-          # install the Rust app.
-          mv "dist-swift/TokenMon-${version}.pkg" "dist/TokenMon-Swift-${version}.pkg"
           files=(
             "dist/TokenMon-${version}.zip"
             "dist/TokenMon-${version}.pkg"
-            "dist/TokenMon-Swift-${version}.pkg"
           )
           for file in "${files[@]}"; do
             test -f "$file"
