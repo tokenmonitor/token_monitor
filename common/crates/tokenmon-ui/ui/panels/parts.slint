@@ -409,7 +409,7 @@ export component FooterBlock inherits VerticalLayout {
                 height: 16px;
                 accessible-role: button;
                 accessible-label: "Yes";
-                Text { text: "Yes"; color: Theme.destructive; font-size: Typo.caption-size; }
+                Text { text: @tr("Yes"); color: Theme.destructive; font-size: Typo.caption-size; }
                 TouchArea {
                     mouse-cursor: pointer;
                     clicked => { root.confirming = false; root.sign-out(); }
@@ -420,7 +420,7 @@ export component FooterBlock inherits VerticalLayout {
                 height: 16px;
                 accessible-role: button;
                 accessible-label: "Cancel";
-                Text { text: "Cancel"; color: Theme.secondary; font-size: Typo.caption-size; }
+                Text { text: @tr("Cancel"); color: Theme.secondary; font-size: Typo.caption-size; }
                 TouchArea {
                     mouse-cursor: pointer;
                     clicked => { root.confirming = false; }

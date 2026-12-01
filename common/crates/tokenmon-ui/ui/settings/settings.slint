@@ -252,13 +252,12 @@ export component SettingsWindow inherits Window {
     // kind is "quit", "sign-out" or "openrouter"; empty hides the dialog.
     in-out property <string> confirm-kind;
     in-out property <string> confirm-id;
-    in-out property <string> confirm-action;
     /// The question the dialog asks.
-    out property <string> confirm-question: "Are you sure you want to " + root.confirm-action + "?";
-    /// Opens the confirm dialog for an action.
-    public function ask(kind: string, id: string, action: string) {
+    in-out property <string> confirm-question;
+    /// Opens the confirm dialog with its question.
+    public function ask(kind: string, id: string, question: string) {
         root.confirm-id = id;
-        root.confirm-action = action;
+        root.confirm-question = question;
         root.confirm-kind = kind;
     }
     /// The Yes answer: closes the dialog and runs what it asked about.
@@ -541,7 +540,7 @@ export component SettingsWindow inherits Window {
                     Button {
                         text: "Quit TokenMon";
                         clicked => {
-                            root.ask("quit", "", "quit TokenMon");
+                            root.ask("quit", "", @tr("Are you sure you want to quit TokenMon?"));
                         }
                     }
                 }
@@ -686,7 +685,7 @@ export component SettingsWindow inherits Window {
                         if row.signed-in: Button {
                             text: "Sign Out";
                             clicked => {
-                                root.ask("sign-out", row.id, "sign out of " + row.name);
+                                root.ask("sign-out", row.id, @tr("Are you sure you want to sign out of {}?", row.name));
                             }
                         }
                         if !row.signed-in: Button {
@@ -719,7 +718,7 @@ export component SettingsWindow inherits Window {
                         if root.openrouter-connected: Button {
                             text: "Sign Out";
                             clicked => {
-                                root.ask("openrouter", "", "sign out of OpenRouter");
+                                root.ask("openrouter", "", @tr("Are you sure you want to sign out of {}?", "OpenRouter"));
                             }
                         }
                     }
@@ -848,12 +847,12 @@ export component SettingsWindow inherits Window {
                     alignment: center;
                     spacing: 10px;
                     Button {
-                        text: "Yes";
+                        text: @tr("Yes");
                         primary: true;
                         clicked => { root.confirm-yes(); }
                     }
                     Button {
-                        text: "Cancel";
+                        text: @tr("Cancel");
                         clicked => { root.confirm-cancel(); }
                     }
                 }

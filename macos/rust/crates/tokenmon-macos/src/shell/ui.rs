@@ -609,7 +609,7 @@ impl Ui {
                     .spawn(async move { checker.check_manually().await });
             }
             MenuCommand::Quit => {
-                if super::confirm_mac::confirm(self.mtm, "quit TokenMon") {
+                if super::confirm_mac::confirm(self.mtm, &tokenmon_core::confirm::quit_question()) {
                     self.quit();
                 }
             }

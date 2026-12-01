@@ -315,10 +315,7 @@ impl SignOutVm {
     pub fn new(provider: ProviderId) -> Self {
         Self {
             provider,
-            confirm_text: tokenmon_core::confirm::question(&format!(
-                "sign out of {}",
-                provider.display_name()
-            )),
+            confirm_text: tokenmon_core::confirm::sign_out_question(provider.display_name()),
         }
     }
 }

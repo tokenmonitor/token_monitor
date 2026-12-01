@@ -41,13 +41,10 @@ pub fn error_box(title: &str, text: &str) {
     }
 }
 
-/// Asks "Are you sure you want to `action`?" with Yes and No; true on Yes.
+/// Shows `question` with Yes and No; true on Yes.
 /// Blocks until the user answers.
-pub fn confirm_box(action: &str) -> bool {
-    let (title, text) = (
-        wide("TokenMon"),
-        wide(&tokenmon_core::confirm::question(action)),
-    );
+pub fn confirm_box(question: &str) -> bool {
+    let (title, text) = (wide("TokenMon"), wide(question));
     // SAFETY: both buffers are NUL-terminated and outlive the call; a null
     // owner window is allowed.
     let answer = unsafe {

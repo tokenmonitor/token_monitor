@@ -33,7 +33,11 @@ fn test_quit_and_sign_out_wait_for_a_yes() {
     let w = create_settings_window(vm).unwrap();
 
     // Asking opens the dialog with the question and runs nothing.
-    w.invoke_ask("quit".into(), "".into(), "quit TokenMon".into());
+    w.invoke_ask(
+        "quit".into(),
+        "".into(),
+        "Are you sure you want to quit TokenMon?".into(),
+    );
     assert_eq!(w.get_confirm_kind(), "quit");
     assert_eq!(
         w.get_confirm_question(),
@@ -50,7 +54,7 @@ fn test_quit_and_sign_out_wait_for_a_yes() {
     w.invoke_ask(
         "sign-out".into(),
         "cursor".into(),
-        "sign out of Cursor".into(),
+        "Are you sure you want to sign out of Cursor?".into(),
     );
     w.invoke_confirm_yes();
     assert_eq!(w.get_confirm_kind(), "");
@@ -59,10 +63,14 @@ fn test_quit_and_sign_out_wait_for_a_yes() {
     w.invoke_ask(
         "openrouter".into(),
         "".into(),
-        "sign out of OpenRouter".into(),
+        "Are you sure you want to sign out of OpenRouter?".into(),
     );
     w.invoke_confirm_yes();
-    w.invoke_ask("quit".into(), "".into(), "quit TokenMon".into());
+    w.invoke_ask(
+        "quit".into(),
+        "".into(),
+        "Are you sure you want to quit TokenMon?".into(),
+    );
     w.invoke_confirm_yes();
     assert_eq!(
         host.calls(),
