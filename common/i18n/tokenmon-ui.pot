@@ -3,10 +3,6 @@ msgstr ""
 "Project-Id-Version: TokenMon\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
-#: common/crates/tokenmon-core/src/i18n/mod.rs:4 common/crates/tokenmon-ui/build.rs:8
-msgid "..."
-msgstr ""
-
 #: common/crates/tokenmon-ui/src/kit/hover.rs:110
 msgid "0% of the {}% daily allowance"
 msgstr ""

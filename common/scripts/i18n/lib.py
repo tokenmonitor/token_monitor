@@ -66,7 +66,7 @@ def extract():
                 if m.group(1) in ("@tr", "tr_noop!", "tr!"):
                     bad.append(f"{rel}:{line}")
                 continue
-            if lit[0]:
+            if lit[0] and lit[0] != "...":
                 found.setdefault(lit[0], []).append(f"{rel}:{line}")
     return found, bad
 
