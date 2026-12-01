@@ -49,6 +49,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 -I common/scripts/parity/check_versions.py
 
+      - name: Translation catalogs match the source strings
+        if: ${{ !cancelled() }}
+        run: python3 -I common/scripts/i18n/check.py --complete
+
       - name: Unit tests for the parity scripts
         if: ${{ !cancelled() }}
         run: python3 -I -m unittest discover -s common/scripts/parity/tests -v

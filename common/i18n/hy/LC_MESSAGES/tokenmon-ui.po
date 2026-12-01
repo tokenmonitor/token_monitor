@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hy\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0% օրական {}% սահմանաչափից"
+
+msgid "1 day"
+msgstr "1 օր"
+
+msgid "1 hour"
+msgstr "1 ժամ"
+
+msgid "1 minute"
+msgstr "1 րոպե"
+
+msgid "5-Hour"
+msgstr "5-ժամյա"
+
+msgid "5-Hour Window"
+msgstr "5-ժամյա պատուհան"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (այլ մոդելներ)"
+
+msgid "Account credits"
+msgstr "Հաշվի կրեդիտներ"
+
+msgid "Accounts"
+msgstr "Հաշիվներ"
+
+msgid "Add Key"
+msgstr "Ավելացնել բանալի"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "Օգտագործումը բեռնելու համար ավելացրեք OpenRouter API բանալի։"
+
+msgid "Alert at {}%"
+msgstr "Զգուշացում {}%-ի դեպքում"
+
+msgid "Alerts"
+msgstr "Զգուշացումներ"
+
+msgid "Apr"
+msgstr "Ապր"
+
+msgid "April"
+msgstr "Ապրիլ"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "Համոզվա՞ծ եք, որ ցանկանում եք փակել TokenMon-ը։"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "Համոզվա՞ծ եք, որ ցանկանում եք դուրս գալ {}-ից։"
+
+msgid "Aug"
+msgstr "Օգս"
+
+msgid "August"
+msgstr "Օգոստոս"
+
+msgid "Auto"
+msgstr "Ավտո"
+
+msgid "Auto + Composer"
+msgstr "Ավտո + Composer"
+
+msgid "Back"
+msgstr "Հետ"
+
+msgid "Back to the sign-in page"
+msgstr "Հետ դեպի մուտքի էջ"
+
+msgid "Bars update between polls · week totals above"
+msgstr "Գծերը թարմացվում են հարցումների միջև · շաբաթական գումարները վերևում են"
+
+msgid "Bot to Bot"
+msgstr "Բոտ բոտին"
+
+msgid "Cache read"
+msgstr "Քեշի ընթերցում"
+
+msgid "Cache write"
+msgstr "Քեշի գրառում"
+
+msgid "Cancel"
+msgstr "Չեղարկել"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Grok-ի բաշխման մեջ ցուցադրվող կատեգորիաներ։"
+
+msgid "Chat"
+msgstr "Չատ"
+
+msgid "Check automatically"
+msgstr "Ստուգել ավտոմատ"
+
+msgid "Check for Updates"
+msgstr "Ստուգել թարմացումները"
+
+msgid "Checking for updates…"
+msgstr "Թարմացումները ստուգվում են…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "Ստուգում է GitHub-ում նոր թողարկում։ Թարմացումը ներբեռնում է թողարկումը և փոխարինում TokenMon-ի այս օրինակը։"
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Ընտրեք, թե որ գրաֆիկները մնան ամրացված մենյուի գոտում։"
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "Սեանսում Claude-ի կազմակերպության նույնացուցիչը չգտնվեց։ Մուտք գործեք նորից։"
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Պատմության մաքրումը չի զրոյացնում ձեր SuperGrok-ի շաբաթական ֆոնդը։"
+
+msgid "Clear…"
+msgstr "Մաքրել…"
+
+msgid "Close popup"
+msgstr "Փակել թռուցիկ պատուհանը"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "Codex-ի հասանելիությունն այս հաշվի համար ներկայումս արգելափակված է։"
+
+msgid "Collapsed"
+msgstr "Ծալված"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Ավարտեք մուտքը վերևի պատուհանում։"
+
+msgid "Connected with an API key"
+msgstr "Միացված է API բանալիով"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "Կոնսոլից ստանալը ձախողվեց — ցուցադրվում է տեղային գնահատականը։"
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "Կոնսոլի սեանսի ժամկետը լրացել է — ցուցադրվում է տեղային գնահատականը։ Պաշտոնական թվերի համար մուտք գործեք նորից։"
+
+msgid "Copy"
+msgstr "Պատճենել"
+
+msgid "Could not build the window: {}"
+msgstr "Չհաջողվեց կառուցել պատուհանը՝ {}"
+
+msgid "Could not download the update: {}"
+msgstr "Չհաջողվեց ներբեռնել թարմացումը՝ {}"
+
+msgid "Could not install the update: {}"
+msgstr "Չհաջողվեց տեղադրել թարմացումը՝ {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "Չհաջողվեց բացել OpenCode-ի օգտագործման տվյալների բազան՝ {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "Չհաջողվեց մշակել օգտագործման պատասխանը՝ {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "Չհաջողվեց կարդալ OpenCode-ի օգտագործումը՝ {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "Չհաջողվեց կարդալ OpenCode-ի աշխատանքային տարածքները։"
+
+msgid "Could not read local OpenCode usage."
+msgstr "Չհաջողվեց կարդալ տեղային OpenCode-ի օգտագործումը։"
+
+msgid "Could not read the update: {}"
+msgstr "Չհաջողվեց կարդալ թարմացումը՝ {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "Չհաջողվեց գործարկել ներկառուցված զննիչը՝ {}"
+
+msgid "Could not write the export: {}"
+msgstr "Չհաջողվեց գրել արտահանումը՝ {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Մուտք գործած սեանս դեռ չի գտնվել։ Ավարտեք մուտքը և նորից փորձեք։"
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "Չհաջողվեց անվտանգ պահել ձեր մուտքի տվյալները։ TokenMon-ը երբեք չի պահում տվյալները չգաղտնագրված։ Ստուգեք, որ ձեր Windows հաշիվը կարող է օգտագործել Data Protection-ը, և նորից փորձեք։"
+
+msgid "Credit Budget"
+msgstr "Կրեդիտների բյուջե"
+
+msgid "Credit limit"
+msgstr "Կրեդիտների սահմանաչափ"
+
+msgid "Credits purchased"
+msgstr "Գնված կրեդիտներ"
+
+msgid "Credits used"
+msgstr "Օգտագործված կրեդիտներ"
+
+msgid "Cursor dashboard"
+msgstr "Cursor-ի վահանակ"
+
+msgid "Cut"
+msgstr "Կտրել"
+
+msgid "Daily"
+msgstr "Օրական"
+
+msgid "Daily Budget"
+msgstr "Օրական բյուջե"
+
+msgid "Dark"
+msgstr "Մուգ"
+
+msgid "Data"
+msgstr "Տվյալներ"
+
+msgid "Dec"
+msgstr "Դկտ"
+
+msgid "December"
+msgstr "Դեկտեմբեր"
+
+msgid "Down {}, {}"
+msgstr "Ներքև {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Ներբեռնել, ստուգել և տեղադրել TokenMon {}"
+
+msgid "Edit"
+msgstr "Խմբագրել"
+
+msgid "Empty usage response from Grok."
+msgstr "Grok-ից օգտագործման դատարկ պատասխան։"
+
+msgid "Enter an OpenRouter API key."
+msgstr "Մուտքագրեք OpenRouter API բանալի։"
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Գնահատված է տեղային սեանսների հիման վրա — կոնսոլի ճշգրտության համար մուտք գործեք։"
+
+msgid "Expanded"
+msgstr "Ընդլայնված"
+
+msgid "Expected JSON object"
+msgstr "Սպասվում էր JSON օբյեկտ"
+
+msgid "Expected events JSON object"
+msgstr "Սպասվում էր իրադարձությունների JSON օբյեկտ"
+
+msgid "Export history"
+msgstr "Արտահանել պատմությունը"
+
+msgid "Feb"
+msgstr "Փտվ"
+
+msgid "February"
+msgstr "Փետրվար"
+
+msgid "Finish Sign-In"
+msgstr "Ավարտել մուտքը"
+
+msgid "Finishing sign-in…"
+msgstr "Մուտքն ավարտվում է…"
+
+msgid "Finishing…"
+msgstr "Ավարտվում է…"
+
+msgid "Forward →"
+msgstr "Առաջ →"
+
+msgid "Fri"
+msgstr "Ուր"
+
+msgid "Friday"
+msgstr "Ուրբաթ"
+
+msgid "General"
+msgstr "Ընդհանուր"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot-ը հասանելի չէ այս Cursor հաշվում։"
+
+msgid "Grok categories"
+msgstr "Grok-ի կատեգորիաներ"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot-ն օգտագործում է ձեր Cursor հաշիվը։"
+
+msgid "Group chats"
+msgstr "Խմբային չատեր"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "Պատմության պահոցը հասանելի չէ — օգտագործումը պահվում է միայն այս սեանսի համար և վերագործարկումից հետո կկորչի։"
+
+msgid "Hourly"
+msgstr "Ժամական"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Մուտք"
+
+msgid "Input tokens"
+msgstr "Մուտքի տոկեններ"
+
+msgid "Installing TokenMon {}"
+msgstr "TokenMon {}-ը տեղադրվում է"
+
+msgid "Installing update…"
+msgstr "Թարմացումը տեղադրվում է…"
+
+msgid "Jan"
+msgstr "Հնվ"
+
+msgid "January"
+msgstr "Հունվար"
+
+msgid "Jul"
+msgstr "Հլս"
+
+msgid "July"
+msgstr "Հուլիս"
+
+msgid "Jun"
+msgstr "Հնս"
+
+msgid "June"
+msgstr "Հունիս"
+
+msgid "Key limit"
+msgstr "Բանալու սահմանաչափ"
+
+msgid "Key spending limit"
+msgstr "Բանալու ծախսի սահմանաչափ"
+
+msgid "Language"
+msgstr "Լեզու"
+
+msgid "Last refresh: {}"
+msgstr "Վերջին թարմացումը՝ {}"
+
+msgid "Launch at Login"
+msgstr "Գործարկել մուտքի ժամանակ"
+
+msgid "Light"
+msgstr "Լուսավոր"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Սահմանաչափը սպառվել է · Զրոյացման ժամանակն անցել է"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Սահմանաչափը սպառվել է · Զրոյացման ժամանակը հասանելի չէ"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Սահմանաչափը սպառվել է · Զրոյացվում է մեկ րոպեից էլ քիչ ժամանակում"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Սահմանաչափը սպառվել է · Զրոյացվում է {}-ից"
+
+msgid "Limit reached · Window not reported"
+msgstr "Սահմանաչափը սպառվել է · Պատուհանը չի հաղորդվել"
+
+msgid "Local estimate"
+msgstr "Տեղային գնահատական"
+
+msgid "Local history"
+msgstr "Տեղային պատմություն"
+
+msgid "Malformed response body"
+msgstr "Պատասխանի մարմինը սխալ է"
+
+msgid "Malformed session payload"
+msgstr "Սեանսի տվյալները սխալ են"
+
+msgid "Mar"
+msgstr "Մրտ"
+
+msgid "March"
+msgstr "Մարտ"
+
+msgid "May"
+msgstr "Մյս"
+
+msgid "Menu Bar"
+msgstr "Մենյուի գոտի"
+
+msgid "Mixed"
+msgstr "Խառը"
+
+msgid "Models This Month"
+msgstr "Այս ամսվա մոդելներ"
+
+msgid "Mon"
+msgstr "Երկ"
+
+msgid "Monday"
+msgstr "Երկուշաբթի"
+
+msgid "Monthly"
+msgstr "Ամսական"
+
+msgid "Monthly spend"
+msgstr "Ամսական ծախս"
+
+msgid "Network error: {}"
+msgstr "Ցանցի սխալ՝ {}"
+
+msgid "New this month"
+msgstr "Նոր այս ամիս"
+
+msgid "Next expires {}"
+msgstr "Հաջորդը սպառվում է {}"
+
+msgid "Next week"
+msgstr "Հաջորդ շաբաթ"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "ChatGPT-ի սեանսի cookie չի գտնվել։ Ավարտեք մուտքը chatgpt.com-ում, ապա սեղմեք «Գրանցել սեանսը»։"
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Claude-ի սեանսի cookie չի գտնվել։ Ավարտեք մուտքը claude.ai-ում, ապա սեղմեք «Գրանցել սեանսը»։"
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Cursor-ի սեանսի cookie չի գտնվել։ Շարունակեք մուտքը, մինչև տեսնեք օգտագործման վահանակը, ապա սեղմեք «Գրանցել սեանսը»։"
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "Այս հաշվում Go բաժանորդագրություն չկա (կամ Go-ի տեղը զբաղեցրել է մեկ այլ անդամ)։"
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "Այս հաշվում Grok Bot-ի սահմանաչափ չկա։ Grokbot-ի համար պետք է Cursor-ի կամ SuperGrok-ի պլան, որը ներառում է այն։"
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Այսօր Grok-ի, Grokbot-ի, OpenCode-ի, Cursor-ի կամ Claude-ի ակտիվություն դեռ չկա։"
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "OpenCode-ի կոնսոլի սեանսի cookie չի գտնվել։ Շարունակեք մուտքը, մինչև տեսնեք կոնսոլը, ապա սեղմեք «Ավարտել մուտքը»։"
+
+msgid "No OpenCode workspace on this account."
+msgstr "Այս հաշվում OpenCode-ի աշխատանքային տարածք չկա։"
+
+msgid "No activity recorded on this day."
+msgstr "Այս օրը ակտիվություն չի գրանցվել։"
+
+msgid "No budget"
+msgstr "Առանց բյուջեի"
+
+msgid "No credit limit"
+msgstr "Կրեդիտի սահմանաչափ չկա"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Կրեդիտի սահմանաչափ չկա — այս բանալիով ծախսվել է {}"
+
+msgid "No installer was published — opening the release page."
+msgstr "Տեղադրիչը հրապարակված չէ — բացվում է թողարկման էջը։"
+
+msgid "No price"
+msgstr "Առանց գնի"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "Սեանսի cookie-ներ չեն գտնվել։ Ավարտեք մուտքը, ապա սեղմեք «Գրանցել սեանսը»։"
+
+msgid "No usage data yet."
+msgstr "Օգտագործման տվյալներ դեռ չկան։"
+
+msgid "No usage in last 5h"
+msgstr "Վերջին 5 ժամում օգտագործում չկա"
+
+msgid "No usage recorded {}"
+msgstr "Օգտագործում չի գրանցվել {}"
+
+msgid "No usage yet · {}% today"
+msgstr "Օգտագործում դեռ չկա · այսօր {}%"
+
+msgid "No usage yet · {}%/day"
+msgstr "Օգտագործում դեռ չկա · {}%/օր"
+
+msgid "No {} data yet"
+msgstr "{}-ի տվյալներ դեռ չկան"
+
+msgid "No {} history"
+msgstr "{}-ի պատմություն չկա"
+
+msgid "No {} history (recorded since {})"
+msgstr "{}-ի պատմություն չկա (գրանցվում է {}-ից)"
+
+msgid "None"
+msgstr "Ոչ մեկը"
+
+msgid "Not connected"
+msgstr "Միացված չէ"
+
+msgid "Not signed in"
+msgstr "Մուտք գործած չեք"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "Ծանուցել, երբ օգտագործումը գերազանցի շեմը"
+
+msgid "Nov"
+msgstr "Նյմ"
+
+msgid "November"
+msgstr "Նոյեմբեր"
+
+msgid "Oct"
+msgstr "Հկտ"
+
+msgid "October"
+msgstr "Հոկտեմբեր"
+
+msgid "On pace: nothing extra to use today"
+msgstr "Տեմպին համապատասխան՝ այսօր լրացուցիչ օգտագործելու բան չկա"
+
+msgid "Open Overview"
+msgstr "Բացել ակնարկը"
+
+msgid "Open {}"
+msgstr "Բացել {}-ը"
+
+msgid "OpenCode console"
+msgstr "OpenCode-ի կոնսոլ"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "OpenCode-ի օգտագործման տվյալների բազան չի գտնվել {} հասցեում։ Օգտագործումը հետևելու համար տեղադրեք և օգտագործեք OpenCode-ը։"
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter-ը մերժեց API բանալին։ Ստուգեք կամ փոխարինեք այն։"
+
+msgid "Other"
+msgstr "Այլ"
+
+msgid "Output"
+msgstr "Ելք"
+
+msgid "Output tokens"
+msgstr "Ելքի տոկեններ"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "Գերազանցված է {}%-ով՝ նվազեցրեք ծախսը, որպեսզի բավականացնի ամբողջ ամսվա համար"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "Գերազանցված է {}%-ով՝ նվազեցրեք ծախսը, որպեսզի բավականացնի ամբողջ շաբաթվա համար"
+
+msgid "Over today's allowance"
+msgstr "Գերազանցում է այսօրվա սահմանաչափը"
+
+msgid "Paste"
+msgstr "Տեղադրել"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "Տեղադրեք API բանալի (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Տեղադրեք OpenRouter API բանալի՝ գնված կրեդիտների դիմաց ծախսը հետևելու համար։"
+
+msgid "Previous week"
+msgstr "Նախորդ շաբաթ"
+
+msgid "Providers"
+msgstr "Մատակարարներ"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "Զգուշացման հետևած մատակարարները շարունակում են թարմացվել ֆոնում։"
+
+msgid "Quit TokenMon"
+msgstr "Փակել TokenMon-ը"
+
+msgid "Rate limited. Retrying later."
+msgstr "Հարցումները սահմանափակված են։ Կրկին կփորձվի ավելի ուշ։"
+
+msgid "Re-authenticate…"
+msgstr "Կրկին նույնականացնել…"
+
+msgid "Refresh"
+msgstr "Թարմացնել"
+
+msgid "Refreshing…"
+msgstr "Թարմացվում է…"
+
+msgid "Release carries no usable version tag"
+msgstr "Թողարկումը չունի օգտագործելի տարբերակի պիտակ"
+
+msgid "Release payload is too large"
+msgstr "Թողարկման տվյալները չափազանց մեծ են"
+
+msgid "Reload"
+msgstr "Վերաբեռնել"
+
+msgid "Remaining"
+msgstr "Մնացել է"
+
+msgid "Replace API Key…"
+msgstr "Փոխարինել API բանալին…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "Հարցումն արգելափակվել է բոտերից պաշտպանության ստուգմամբ (HTTP {}). Կրկին կփորձվի։"
+
+msgid "Request cancelled"
+msgstr "Հարցումը չեղարկվել է"
+
+msgid "Resets 1 hour ago"
+msgstr "Զրոյացվել է 1 ժամ առաջ"
+
+msgid "Resets 1 minute ago"
+msgstr "Զրոյացվել է 1 րոպե առաջ"
+
+msgid "Resets 1 second ago"
+msgstr "Զրոյացվել է 1 վայրկյան առաջ"
+
+msgid "Resets available"
+msgstr "Զրոյացումը հասանելի է"
+
+msgid "Resets in 1 hour"
+msgstr "Զրոյացվում է 1 ժամից"
+
+msgid "Resets in 1 minute"
+msgstr "Զրոյացվում է 1 րոպեից"
+
+msgid "Resets in 1 second"
+msgstr "Զրոյացվում է 1 վայրկյանից"
+
+msgid "Resets in {} days"
+msgstr "Զրոյացվում է {} օրից"
+
+msgid "Resets in {} hours"
+msgstr "Զրոյացվում է {} ժամից"
+
+msgid "Resets in {} minutes"
+msgstr "Զրոյացվում է {} րոպեից"
+
+msgid "Resets in {} seconds"
+msgstr "Զրոյացվում է {} վայրկյանից"
+
+msgid "Resets now"
+msgstr "Զրոյացվում է հիմա"
+
+msgid "Resets tomorrow"
+msgstr "Զրոյացվում է վաղը"
+
+msgid "Resets yesterday"
+msgstr "Զրոյացվել է երեկ"
+
+msgid "Resets {}"
+msgstr "Զրոյացվում է {}"
+
+msgid "Resets {} days ago"
+msgstr "Զրոյացվել է {} օր առաջ"
+
+msgid "Resets {} hours ago"
+msgstr "Զրոյացվել է {} ժամ առաջ"
+
+msgid "Resets {} minutes ago"
+msgstr "Զրոյացվել է {} րոպե առաջ"
+
+msgid "Resets {} seconds ago"
+msgstr "Զրոյացվել է {} վայրկյան առաջ"
+
+msgid "Response error: {}"
+msgstr "Պատասխանի սխալ՝ {}"
+
+msgid "Response too large"
+msgstr "Պատասխանը չափազանց մեծ է"
+
+msgid "Routines"
+msgstr "Ռուտինաներ"
+
+msgid "Same as {}"
+msgstr "Նույնը, ինչ {}"
+
+msgid "Sat"
+msgstr "Շբթ"
+
+msgid "Saturday"
+msgstr "Շաբաթ"
+
+msgid "Save"
+msgstr "Պահել"
+
+msgid "Save Key"
+msgstr "Պահել բանալին"
+
+msgid "Saved usage-limit resets"
+msgstr "Պահված օգտագործման սահմանաչափի զրոյացումներ"
+
+msgid "Select All"
+msgstr "Ընտրել բոլորը"
+
+msgid "Sep"
+msgstr "Սպտ"
+
+msgid "September"
+msgstr "Սեպտեմբեր"
+
+msgid "Session expired. Please sign in again."
+msgstr "Սեանսի ժամկետը լրացել է։ Մուտք գործեք նորից։"
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "Սեանսի ժամկետը լրացել է։ Օգտագործումը բեռնելու համար մուտք գործեք նորից։"
+
+msgid "Session expired. Sign in again."
+msgstr "Սեանսի ժամկետը լրացել է։ Մուտք գործեք նորից։"
+
+msgid "Settings"
+msgstr "Կարգավորումներ"
+
+msgid "Settings…"
+msgstr "Կարգավորումներ…"
+
+msgid "Show TokenMon"
+msgstr "Ցույց տալ TokenMon-ը"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "Ցույց տալ TokenMon-ը աշխատասեղանի աջ սեղմման մենյուում"
+
+msgid "Show less"
+msgstr "Ցույց տալ ավելի քիչ"
+
+msgid "Show selected provider only"
+msgstr "Ցույց տալ միայն ընտրված մատակարարին"
+
+msgid "Showing data from {} ago."
+msgstr "Ցուցադրվում են {} առաջվա տվյալները։"
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Ցուցադրվում է տեղային գնահատականը։ Go-ի պաշտոնական օգտագործման համար մուտք գործեք OpenCode։"
+
+msgid "Sign In Again…"
+msgstr "Մուտք գործել նորից…"
+
+msgid "Sign In to {}…"
+msgstr "Մուտք գործել {}…"
+
+msgid "Sign In…"
+msgstr "Մուտք գործել…"
+
+msgid "Sign Out"
+msgstr "Դուրս գալ"
+
+msgid "Sign in to ChatGPT"
+msgstr "Մուտք գործել ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "Մուտք գործել Claude"
+
+msgid "Sign in to Cursor"
+msgstr "Մուտք գործել Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Մուտք գործեք Cursor՝ ձեր Grokbot-ի սահմանաչափը բեռնելու համար։"
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "Մուտք գործեք Cursor՝ ձեր շաբաթական Grokbot-ի սահմանաչափը բեռնելու համար։ Grokbot-ի դիմաց վճարվում է Cursor-ի միջոցով, նույնիսկ երբ այն վճարում է SuperGrok-ի պլանը։"
+
+msgid "Sign in to Grok"
+msgstr "Մուտք գործել Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "Մուտք գործել OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "Մուտք գործեք chatgpt.com՝ Codex-ի 5-ժամյա և շաբաթական օգտագործումը բեռնելու համար։"
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "Մուտք գործեք claude.ai՝ 5-ժամյա և շաբաթական օգտագործումը բեռնելու համար։"
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Մուտք գործեք cursor.com՝ ընդհանուր, Ավտո և API օգտագործումը բեռնելու համար։"
+
+msgid "Sign in to load usage."
+msgstr "Մուտք գործեք՝ օգտագործումը բեռնելու համար։"
+
+msgid "Sign in to load your usage."
+msgstr "Մուտք գործեք՝ ձեր օգտագործումը բեռնելու համար։"
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Մուտք գործեք OpenCode-ի կոնսոլ՝ Go-ի պաշտոնական օգտագործումը բեռնելու համար։"
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "Մուտք գործեք OpenCode-ի կոնսոլ՝ պաշտոնական շարժվող, շաբաթական և ամսական օգտագործումը բեռնելու համար։"
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "Մուտք գործեք OpenCode-ի կոնսոլ։ Այս պատուհանը ինքնուրույն կփակվի, երբ հասնեք ձեր աշխատանքային տարածք։"
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "Մուտք գործեք ձեր ChatGPT հաշիվ։ Այս պատուհանը ինքնուրույն կփակվի, երբ վերադառնաք chatgpt.com։"
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Մուտք գործեք ձեր Claude հաշիվ։ Այս պատուհանը ինքնուրույն կփակվի, երբ վերադառնաք claude.ai։"
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Մուտք գործեք ձեր Cursor հաշիվ։ Այս պատուհանը ինքնուրույն կփակվի, երբ հասնեք վահանակ։"
+
+msgid "Sign in to {} to load usage."
+msgstr "Մուտք գործեք {}՝ օգտագործումը բեռնելու համար։"
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Մուտք գործեք ձեր Grok / xAI հաշվով։ Այս պատուհանը ինքնուրույն կփակվի, երբ վերադառնաք grok.com։"
+
+msgid "Sign out"
+msgstr "Դուրս գալ"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "Չհաջողվեց բացել մուտքը․ մուտքի կոնֆիգուրացիան անվավեր է ({})։"
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "Չհաջողվեց բացել մուտքը․ Microsoft Edge WebView2 Runtime-ը բացակայում է կամ չհաջողվեց գործարկել։ Տեղադրեք այն {} հասցեից և նորից փորձեք։"
+
+msgid "Sign-in is not available on this system."
+msgstr "Մուտքը հասանելի չէ այս համակարգում։"
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "Սեանսի թոքենի փոխարեն վերադարձվեց մուտքի էջը"
+
+msgid "Sign-in popup"
+msgstr "Մուտքի պատուհան"
+
+msgid "Signature verification is only available on Windows."
+msgstr "Ստորագրության ստուգումը հասանելի է միայն Windows-ում։"
+
+msgid "Signed In"
+msgstr "Մուտք գործած է"
+
+msgid "Signed in"
+msgstr "Մուտք գործած է"
+
+msgid "Signed in as {}"
+msgstr "Մուտք գործած է որպես {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Մուտք գործած է — սպասվում են օգտագործման տվյալներ։"
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "Մուտք գործե՞լ եք։ Ավարտելու համար ընտրեք «Ավարտել մուտքը»։"
+
+msgid "Spend this month"
+msgstr "Ծախս այս ամիս"
+
+msgid "Spent today"
+msgstr "Ծախսված է այսօր"
+
+msgid "Startup and Appearance"
+msgstr "Գործարկում և տեսք"
+
+msgid "Stats"
+msgstr "Վիճակագրություն"
+
+msgid "Stop"
+msgstr "Կանգնեցնել"
+
+msgid "Sun"
+msgstr "Կիր"
+
+msgid "Sunday"
+msgstr "Կիրակի"
+
+msgid "SuperGrok Categories"
+msgstr "SuperGrok-ի կատեգորիաներ"
+
+msgid "SuperGrok History"
+msgstr "SuperGrok-ի պատմություն"
+
+msgid "System"
+msgstr "Համակարգ"
+
+msgid "System default"
+msgstr "Համակարգի լռելյայն"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "Սա OpenRouter-ի բանալու չի նման (սպասվում է sk-or-…)։"
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "OpenCode-ի կոնսոլը մերժեց մուտքն այս աշխատանքային տարածք։"
+
+msgid "The app has no folder."
+msgstr "Հավելվածը պանակ չունի։"
+
+msgid "The download does not declare a readable version."
+msgstr "Ներբեռնված ֆայլը չի նշում ընթեռնելի տարբերակ։"
+
+msgid "The download does not match the release checksum."
+msgstr "Ներբեռնված ֆայլը չի համապատասխանում թողարկման ստուգիչ գումարին։"
+
+msgid "The download has no readable Info.plist."
+msgstr "Ներբեռնված ֆայլը չունի ընթեռնելի Info.plist։"
+
+msgid "The download is not TokenMon."
+msgstr "Ներբեռնված ֆայլը TokenMon չէ։"
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "Ներբեռնված ֆայլը նույն մշակողի ստորագրած TokenMon հավելված չէ։"
+
+msgid "The download is not a Windows installer."
+msgstr "Ներբեռնված ֆայլը Windows-ի տեղադրիչ չէ։"
+
+msgid "The download is not a Windows program."
+msgstr "Ներբեռնված ֆայլը Windows-ի ծրագիր չէ։"
+
+msgid "The download is not newer than this version."
+msgstr "Ներբեռնված ֆայլն այս տարբերակից նոր չէ։"
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "Ներբեռնված ֆայլը վստահելի հրատարակչի կողմից ստորագրված չէ։"
+
+msgid "The download is not the version the release announced."
+msgstr "Ներբեռնված ֆայլը թողարկման հայտարարած տարբերակը չէ։"
+
+msgid "The executable has no folder."
+msgstr "Գործարկվող ֆայլը պանակ չունի։"
+
+msgid "The installer could not be read."
+msgstr "Չհաջողվեց կարդալ տեղադրիչը։"
+
+msgid "The installer does not declare a readable version."
+msgstr "Տեղադրիչը չի նշում ընթեռնելի տարբերակ։"
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "Մենյուի գոտին ցույց է տալիս միայն ակտիվ մատակարարի պատկերակը, տոկոսը և օգտագործման գիծը։"
+
+msgid "The package changed after it was verified."
+msgstr "Փաթեթը փոխվել է ստուգումից հետո։"
+
+msgid "The release file is not hosted on GitHub."
+msgstr "Թողարկման ֆայլը տեղակայված չէ GitHub-ում։"
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "Թողարկման ֆայլը այս նախագծի GitHub թողարկումներից չէ։"
+
+msgid "The release file is unexpectedly large."
+msgstr "Թողարկման ֆայլը անսպասելիորեն մեծ է։"
+
+msgid "The release file was not available."
+msgstr "Թողարկման ֆայլը հասանելի չէր։"
+
+msgid "The release has no app zip."
+msgstr "Թողարկումը չունի հավելվածի zip։"
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "Թողարկումը չունի ստուգելու ստուգիչ գումար — բացվում է թողարկման էջը։"
+
+msgid "The release zip contains a symbolic link."
+msgstr "Թողարկման zip-ը պարունակում է սիմվոլիկ հղում։"
+
+msgid "The release zip contains an unsafe path."
+msgstr "Թողարկման zip-ը պարունակում է վտանգավոր ճանապարհ։"
+
+msgid "The release zip could not be opened."
+msgstr "Չհաջողվեց բացել թողարկման zip-ը։"
+
+msgid "The release zip could not be read."
+msgstr "Չհաջողվեց կարդալ թողարկման zip-ը։"
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "Թողարկման zip-ի վերին մակարդակում {} չկա։"
+
+msgid "The release zip has too many files."
+msgstr "Թողարկման zip-ում չափազանց շատ ֆայլեր կան։"
+
+msgid "The release zip is unexpectedly large."
+msgstr "Թողարկման zip-ը անսպասելիորեն մեծ է։"
+
+msgid "The signature could not be checked."
+msgstr "Չհաջողվեց ստուգել ստորագրությունը։"
+
+msgid "The update failed verification: {}"
+msgstr "Թարմացումը չանցավ ստուգումը՝ {}"
+
+msgid "Theme"
+msgstr "Թեմա"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "Այս կառուցվածքը չունի համեմատելու տարբերակի համար — բացվում է թողարկման էջը։"
+
+msgid "This build has no version number to compare."
+msgstr "Այս կառուցվածքը չունի համեմատելու տարբերակի համար։"
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "Այս բանալին կրեդիտի սահմանաչափ չունի, ուստի օգտագործումը ցուցադրվում է միայն որպես ծախս։"
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "Այս պլանը չի ներառում Bot-ի սահմանաչափ — օգտագործումը հաշվարկվում է ըստ պահանջի։"
+
+msgid "This {}"
+msgstr "Այս {}"
+
+msgid "Thu"
+msgstr "Հնգ"
+
+msgid "Thursday"
+msgstr "Հինգշաբթի"
+
+msgid "TokenMon Alert"
+msgstr "TokenMon-ի զգուշացում"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon-ը չի կարող փոխարինել ինքն իրեն այս պանակից։"
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon-ը չկարողացավ ստեղծել համակարգային սկուտեղի պատկերակը ({})։\n\nԵթե Windows Explorer-ը դեռ գործարկվում է, մի փոքր անց նորից գործարկեք TokenMon-ը։ Մատյանը գտնվում է՝ {}։"
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon-ը չկարողացավ կարգավորել ինքն իրեն ({})։\n\nՄատյանը գտնվում է՝ {}։"
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon-ը չկարողացավ կարգավորել մեկ օրինակի ալիքը ({})։\n\nՄատյանը գտնվում է՝ {}։"
+
+msgid "TokenMon could not start"
+msgstr "TokenMon-ը չգործարկվեց"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon-ը սերվերներ չունի և երբեք չի կարդում կամ պահում ձեր գաղտնաբառերը։ Երբ մուտք եք գործում, ձեր մուտքը մշակում է մատակարարի սեփական էջը․ TokenMon-ը պահում է միայն իրեն անհրաժեշտ սեանսը, միշտ գաղտնագրված ձեր Windows հաշվով (Windows Data Protection) այս համակարգչում՝ %LOCALAPPDATA%\\TokenMon պանակում։ Այն ուղարկվում է միայն այն մատակարարին, որին պատկանում է, իսկ դուրս գալիս ջնջվում է։"
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {}-ը տեղադրված է։ Ավարտելու համար փակեք և նորից բացեք TokenMon-ը։"
+
+msgid "Tokens this month"
+msgstr "Տոկեններ այս ամիս"
+
+msgid "Top Models by Spend"
+msgstr "Ամենածախսատար մոդելները"
+
+msgid "Total"
+msgstr "Ընդամենը"
+
+msgid "Total spend"
+msgstr "Ընդհանուր ծախս"
+
+msgid "Total spent"
+msgstr "Ընդամենը ծախսված"
+
+msgid "Total tokens"
+msgstr "Ընդամենը տոկեններ"
+
+msgid "Try Again"
+msgstr "Փորձել նորից"
+
+msgid "Tue"
+msgstr "Երք"
+
+msgid "Tuesday"
+msgstr "Երեքշաբթի"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Միացրեք մատակարարին՝ նրա ներդիրը մենյուում ցուցադրելու համար։ Քաշեք տողը՝ ներդիրների, Ակնարկի քարտերի և մենյուի գոտու գրաֆիկների հերթականությունը սահմանելու համար։"
+
+msgid "Undo"
+msgstr "Հետարկել"
+
+msgid "Unexpected HTML response"
+msgstr "Անսպասելի HTML պատասխան"
+
+msgid "Unexpected release payload"
+msgstr "Թողարկման անսպասելի տվյալներ"
+
+msgid "Unrecognized Go status response."
+msgstr "Go-ի կարգավիճակի պատասխանը չճանաչվեց։"
+
+msgid "Up {}, {}"
+msgstr "Վերև {}, {}"
+
+msgid "Update available"
+msgstr "Հասանելի է թարմացում"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "Թարմացման ստուգումը ձախողվեց՝ GitHub-ի հարցումների սահմանաչափը սպառվել է․ կրկին կփորձվի ավելի ուշ"
+
+msgid "Update check failed: {}"
+msgstr "Թարմացման ստուգումը ձախողվեց՝ {}"
+
+msgid "Update to {}…"
+msgstr "Թարմացնել մինչև {}…"
+
+msgid "Updates"
+msgstr "Թարմացումներ"
+
+msgid "Usage Breakdown"
+msgstr "Օգտագործման բաշխում"
+
+msgid "Usage Pool Monthly"
+msgstr "Ամսական օգտագործման ֆոնդ"
+
+msgid "Usage Pool Weekly"
+msgstr "Շաբաթական օգտագործման ֆոնդ"
+
+msgid "Usage Pool {}"
+msgstr "Օգտագործման ֆոնդ {}"
+
+msgid "Usage Today"
+msgstr "Օգտագործում այսօր"
+
+msgid "Usage Yesterday"
+msgstr "Օգտագործում երեկ"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "Օգտագործման հարցումը ձախողվեց (HTTP {})։"
+
+msgid "Usage {}"
+msgstr "Օգտագործում {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Այսօր կարող եք օգտագործել մինչև {}%-ով ավելի, որպեսզի բավականացնի ամբողջ ամսվա համար"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Այսօր կարող եք օգտագործել մինչև {}%-ով ավելի, որպեսզի բավականացնի ամբողջ շաբաթվա համար"
+
+msgid "Version {}"
+msgstr "Տարբերակ {}"
+
+msgid "View all"
+msgstr "Տեսնել բոլորը"
+
+msgid "Voice"
+msgstr "Ձայն"
+
+msgid "Wed"
+msgstr "Չրք"
+
+msgid "Wednesday"
+msgstr "Չորեքշաբթի"
+
+msgid "Weekly"
+msgstr "Շաբաթական"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "SuperGrok-ի շաբաթական օգտագործումը {}% է (շեմը՝ {}%)։"
+
+msgid "Weekly · {}"
+msgstr "Շաբաթական · {}"
+
+msgid "While idle"
+msgstr "Պարապուրդի ժամանակ"
+
+msgid "While menu is open"
+msgstr "Երբ մենյուն բաց է"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows-ը կարգելափակեր այս չստորագրված ներբեռնվածի բացումը։"
+
+msgid "Yes"
+msgstr "Այո"
+
+msgid "You"
+msgstr "Դուք"
+
+msgid "You're up to date."
+msgstr "Դուք ունեք վերջին տարբերակը։"
+
+msgid "about {}"
+msgstr "մոտ {}"
+
+msgid "no listed price"
+msgstr "գինը նշված չէ"
+
+msgid "on this {}"
+msgstr "այս {} համակարգչում"
+
+msgid "revealed"
+msgstr "բացահայտված է"
+
+msgid "tokens"
+msgstr "տոկեններ"
+
+msgid "tokens on this {}"
+msgstr "տոկեններ այս {} համակարգչում"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "{} սյունակային գրաֆիկ"
+
+msgid "{} days"
+msgstr "{} օր"
+
+msgid "{} hours"
+msgstr "{} ժամ"
+
+msgid "{} hr"
+msgstr "{} ժ"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{}-ը սահմանափակում է հարցումները։ Կրկին կփորձվի ավելի ուշ։"
+
+msgid "{} less than {}"
+msgstr "{} պակաս է, քան {}"
+
+msgid "{} min"
+msgstr "{} ր"
+
+msgid "{} minutes"
+msgstr "{} րոպե"
+
+msgid "{} more than {}"
+msgstr "{} ավելի է, քան {}"
+
+msgid "{} network error: {}"
+msgstr "{} ցանցի սխալ՝ {}"
+
+msgid "{} of credits left"
+msgstr "{} կրեդիտ մնացել է"
+
+msgid "{} of {} · {} left"
+msgstr "{} / {} · {} մնացել է"
+
+msgid "{} on this {}"
+msgstr "{} այս {} համակարգչում"
+
+msgid "{} response error: {}"
+msgstr "{} պատասխանի սխալ՝ {}"
+
+msgid "{} sec"
+msgstr "{} վրկ"
+
+msgid "{} session expired. Sign in again."
+msgstr "{} սեանսի ժամկետը լրացել է։ Մուտք գործեք նորից։"
+
+msgid "{} tokens"
+msgstr "{} տոկեն"
+
+msgid "{} tokens on this {}"
+msgstr "{} տոկեն այս {} համակարգչում"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "{} օգտագործումը {}% է (շեմը՝ {}%)։"
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} vs {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} vs {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% 5-ժամյա պատուհանից"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% շաբաթականից"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% շաբաթական բաժնից"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "Օգտագործված է {}%"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "ամսականի {}% · օրական սահմանաչափի {}%"
+
+msgid "{}% of the previous monthly pool"
+msgstr "նախորդ ամսական ֆոնդի {}%"
+
+msgid "{}% of the previous weekly pool"
+msgstr "նախորդ շաբաթական ֆոնդի {}%"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "շաբաթականի {}% · օրական սահմանաչափի {}%"
+
+msgid "{}, about {}"
+msgstr "{}, մոտ {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "{}-օրյա պատուհան"
+
+msgid "{}-Hour Window"
+msgstr "{}-ժամյա պատուհան"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} տոկեն"
+
+msgid "{}a"
+msgstr "{}a"
+
+msgid "{}p"
+msgstr "{}p"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Կրեդիտներ"
+
+msgid "— Monthly"
+msgstr "— Ամսական"
+
+msgid "— Weekly"
+msgstr "— Շաբաթական"
+
+msgid "← Back"
+msgstr "← Հետ"

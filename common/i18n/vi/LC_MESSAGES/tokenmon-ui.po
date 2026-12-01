@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: vi\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0% trong hạn mức hằng ngày {}%"
+
+msgid "1 day"
+msgstr "1 ngày"
+
+msgid "1 hour"
+msgstr "1 giờ"
+
+msgid "1 minute"
+msgstr "1 phút"
+
+msgid "5-Hour"
+msgstr "5 giờ"
+
+msgid "5-Hour Window"
+msgstr "Khung 5 giờ"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (mô hình khác)"
+
+msgid "Account credits"
+msgstr "Tín dụng tài khoản"
+
+msgid "Accounts"
+msgstr "Tài khoản"
+
+msgid "Add Key"
+msgstr "Thêm khóa"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "Thêm khóa API OpenRouter để tải mức sử dụng."
+
+msgid "Alert at {}%"
+msgstr "Cảnh báo ở mức {}%"
+
+msgid "Alerts"
+msgstr "Cảnh báo"
+
+msgid "Apr"
+msgstr "Th4"
+
+msgid "April"
+msgstr "Tháng 4"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "Bạn có chắc muốn thoát TokenMon không?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "Bạn có chắc muốn đăng xuất khỏi {} không?"
+
+msgid "Aug"
+msgstr "Th8"
+
+msgid "August"
+msgstr "Tháng 8"
+
+msgid "Auto"
+msgstr "Tự động"
+
+msgid "Auto + Composer"
+msgstr "Tự động + Composer"
+
+msgid "Back"
+msgstr "Quay lại"
+
+msgid "Back to the sign-in page"
+msgstr "Quay lại trang đăng nhập"
+
+msgid "Bars update between polls · week totals above"
+msgstr "Các thanh cập nhật giữa các lần truy vấn · tổng tuần ở trên"
+
+msgid "Bot to Bot"
+msgstr "Bot với Bot"
+
+msgid "Cache read"
+msgstr "Đọc bộ nhớ đệm"
+
+msgid "Cache write"
+msgstr "Ghi bộ nhớ đệm"
+
+msgid "Cancel"
+msgstr "Hủy"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Các danh mục hiển thị trong phần chi tiết Grok."
+
+msgid "Chat"
+msgstr "Trò chuyện"
+
+msgid "Check automatically"
+msgstr "Tự động kiểm tra"
+
+msgid "Check for Updates"
+msgstr "Kiểm tra cập nhật"
+
+msgid "Checking for updates…"
+msgstr "Đang kiểm tra cập nhật…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "Kiểm tra GitHub để tìm bản phát hành mới hơn. Cập nhật sẽ tải bản phát hành xuống và thay thế bản TokenMon này."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Chọn các biểu đồ được ghim trên thanh menu."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "Không tìm thấy ID tổ chức Claude trong phiên. Hãy đăng nhập lại."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Xóa lịch sử không đặt lại nhóm SuperGrok hằng tuần của bạn."
+
+msgid "Clear…"
+msgstr "Xóa…"
+
+msgid "Close popup"
+msgstr "Đóng cửa sổ bật lên"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "Quyền truy cập Codex hiện đang bị chặn cho tài khoản này."
+
+msgid "Collapsed"
+msgstr "Thu gọn"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Hãy hoàn tất đăng nhập trong cửa sổ bật lên ở trên."
+
+msgid "Connected with an API key"
+msgstr "Đã kết nối bằng khóa API"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "Không tải được bảng điều khiển — đang hiển thị ước tính cục bộ."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "Phiên bảng điều khiển đã hết hạn — đang hiển thị ước tính cục bộ. Hãy đăng nhập lại để có số liệu chính thức."
+
+msgid "Copy"
+msgstr "Sao chép"
+
+msgid "Could not build the window: {}"
+msgstr "Không thể tạo cửa sổ: {}"
+
+msgid "Could not download the update: {}"
+msgstr "Không thể tải xuống bản cập nhật: {}"
+
+msgid "Could not install the update: {}"
+msgstr "Không thể cài đặt bản cập nhật: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "Không thể mở cơ sở dữ liệu sử dụng OpenCode: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "Không thể phân tích phản hồi mức sử dụng: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "Không thể đọc mức sử dụng OpenCode: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "Không thể đọc không gian làm việc OpenCode."
+
+msgid "Could not read local OpenCode usage."
+msgstr "Không thể đọc mức sử dụng OpenCode cục bộ."
+
+msgid "Could not read the update: {}"
+msgstr "Không thể đọc bản cập nhật: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "Không thể khởi động trình duyệt nhúng: {}"
+
+msgid "Could not write the export: {}"
+msgstr "Không thể ghi tệp xuất: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Chưa tìm thấy phiên đã đăng nhập. Hãy hoàn tất đăng nhập rồi thử lại."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "Không thể lưu thông tin đăng nhập của bạn một cách an toàn. TokenMon không bao giờ lưu thông tin xác thực ở dạng chưa mã hóa. Hãy kiểm tra xem tài khoản Windows của bạn có thể dùng Bảo vệ dữ liệu không, rồi thử lại."
+
+msgid "Credit Budget"
+msgstr "Ngân sách tín dụng"
+
+msgid "Credit limit"
+msgstr "Hạn mức tín dụng"
+
+msgid "Credits purchased"
+msgstr "Tín dụng đã mua"
+
+msgid "Credits used"
+msgstr "Tín dụng đã dùng"
+
+msgid "Cursor dashboard"
+msgstr "Bảng điều khiển Cursor"
+
+msgid "Cut"
+msgstr "Cắt"
+
+msgid "Daily"
+msgstr "Hằng ngày"
+
+msgid "Daily Budget"
+msgstr "Ngân sách hằng ngày"
+
+msgid "Dark"
+msgstr "Tối"
+
+msgid "Data"
+msgstr "Dữ liệu"
+
+msgid "Dec"
+msgstr "Th12"
+
+msgid "December"
+msgstr "Tháng 12"
+
+msgid "Down {}, {}"
+msgstr "Giảm {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Tải xuống, xác minh và cài đặt TokenMon {}"
+
+msgid "Edit"
+msgstr "Sửa"
+
+msgid "Empty usage response from Grok."
+msgstr "Phản hồi mức sử dụng từ Grok trống."
+
+msgid "Enter an OpenRouter API key."
+msgstr "Nhập khóa API OpenRouter."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Ước tính từ các phiên cục bộ — đăng nhập để có số liệu chính xác từ bảng điều khiển."
+
+msgid "Expanded"
+msgstr "Mở rộng"
+
+msgid "Expected JSON object"
+msgstr "Cần một đối tượng JSON"
+
+msgid "Expected events JSON object"
+msgstr "Cần một đối tượng JSON sự kiện"
+
+msgid "Export history"
+msgstr "Xuất lịch sử"
+
+msgid "Feb"
+msgstr "Th2"
+
+msgid "February"
+msgstr "Tháng 2"
+
+msgid "Finish Sign-In"
+msgstr "Hoàn tất đăng nhập"
+
+msgid "Finishing sign-in…"
+msgstr "Đang hoàn tất đăng nhập…"
+
+msgid "Finishing…"
+msgstr "Đang hoàn tất…"
+
+msgid "Forward →"
+msgstr "Tiến →"
+
+msgid "Fri"
+msgstr "T6"
+
+msgid "Friday"
+msgstr "Thứ Sáu"
+
+msgid "General"
+msgstr "Chung"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot không khả dụng trên tài khoản Cursor này."
+
+msgid "Grok categories"
+msgstr "Danh mục Grok"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot dùng tài khoản Cursor của bạn."
+
+msgid "Group chats"
+msgstr "Trò chuyện nhóm"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "Không có bộ nhớ lịch sử — mức sử dụng chỉ được giữ trong phiên này và sẽ mất khi khởi động lại."
+
+msgid "Hourly"
+msgstr "Hằng giờ"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Đầu vào"
+
+msgid "Input tokens"
+msgstr "Token đầu vào"
+
+msgid "Installing TokenMon {}"
+msgstr "Đang cài đặt TokenMon {}"
+
+msgid "Installing update…"
+msgstr "Đang cài đặt bản cập nhật…"
+
+msgid "Jan"
+msgstr "Th1"
+
+msgid "January"
+msgstr "Tháng 1"
+
+msgid "Jul"
+msgstr "Th7"
+
+msgid "July"
+msgstr "Tháng 7"
+
+msgid "Jun"
+msgstr "Th6"
+
+msgid "June"
+msgstr "Tháng 6"
+
+msgid "Key limit"
+msgstr "Hạn mức khóa"
+
+msgid "Key spending limit"
+msgstr "Hạn mức chi tiêu của khóa"
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "Last refresh: {}"
+msgstr "Làm mới lần cuối: {}"
+
+msgid "Launch at Login"
+msgstr "Khởi chạy khi đăng nhập"
+
+msgid "Light"
+msgstr "Sáng"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Đã đạt hạn mức · Đã qua thời điểm đặt lại"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Đã đạt hạn mức · Không có thời điểm đặt lại"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Đã đạt hạn mức · Đặt lại sau chưa đầy một phút"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Đã đạt hạn mức · Đặt lại sau {}"
+
+msgid "Limit reached · Window not reported"
+msgstr "Đã đạt hạn mức · Chưa báo cáo khung thời gian"
+
+msgid "Local estimate"
+msgstr "Ước tính cục bộ"
+
+msgid "Local history"
+msgstr "Lịch sử cục bộ"
+
+msgid "Malformed response body"
+msgstr "Nội dung phản hồi không hợp lệ"
+
+msgid "Malformed session payload"
+msgstr "Dữ liệu phiên không hợp lệ"
+
+msgid "Mar"
+msgstr "Th3"
+
+msgid "March"
+msgstr "Tháng 3"
+
+msgid "May"
+msgstr "Th5"
+
+msgid "Menu Bar"
+msgstr "Thanh menu"
+
+msgid "Mixed"
+msgstr "Hỗn hợp"
+
+msgid "Models This Month"
+msgstr "Mô hình tháng này"
+
+msgid "Mon"
+msgstr "T2"
+
+msgid "Monday"
+msgstr "Thứ Hai"
+
+msgid "Monthly"
+msgstr "Hằng tháng"
+
+msgid "Monthly spend"
+msgstr "Chi tiêu hằng tháng"
+
+msgid "Network error: {}"
+msgstr "Lỗi mạng: {}"
+
+msgid "New this month"
+msgstr "Mới trong tháng này"
+
+msgid "Next expires {}"
+msgstr "Hết hạn tiếp theo {}"
+
+msgid "Next week"
+msgstr "Tuần sau"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "Không tìm thấy cookie phiên ChatGPT. Hãy hoàn tất đăng nhập vào chatgpt.com, rồi nhấp Ghi lại phiên."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Không tìm thấy cookie phiên Claude. Hãy hoàn tất đăng nhập vào claude.ai, rồi nhấp Ghi lại phiên."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Không tìm thấy cookie phiên Cursor. Hãy đăng nhập cho đến khi thấy bảng điều khiển mức sử dụng, rồi nhấp Ghi lại phiên."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "Tài khoản này không có gói đăng ký Go (hoặc thành viên khác đang giữ chỗ Go)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "Tài khoản này không có hạn mức Grok Bot. Grokbot cần gói Cursor hoặc SuperGrok có bao gồm nó."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Hôm nay chưa có hoạt động nào của Grok, Grokbot, OpenCode, Cursor hoặc Claude."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "Không tìm thấy cookie phiên bảng điều khiển OpenCode. Hãy đăng nhập cho đến khi thấy bảng điều khiển, rồi nhấp Hoàn tất đăng nhập."
+
+msgid "No OpenCode workspace on this account."
+msgstr "Tài khoản này không có không gian làm việc OpenCode."
+
+msgid "No activity recorded on this day."
+msgstr "Không có hoạt động nào được ghi lại trong ngày này."
+
+msgid "No budget"
+msgstr "Không có ngân sách"
+
+msgid "No credit limit"
+msgstr "Không có hạn mức tín dụng"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Không có hạn mức tín dụng — đã chi {} cho khóa này"
+
+msgid "No installer was published — opening the release page."
+msgstr "Chưa có trình cài đặt nào được phát hành — đang mở trang phát hành."
+
+msgid "No price"
+msgstr "Không có giá"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "Không tìm thấy cookie phiên. Hãy hoàn tất đăng nhập, rồi nhấp Ghi lại phiên."
+
+msgid "No usage data yet."
+msgstr "Chưa có dữ liệu sử dụng."
+
+msgid "No usage in last 5h"
+msgstr "Không sử dụng trong 5 giờ qua"
+
+msgid "No usage recorded {}"
+msgstr "Không có mức sử dụng được ghi lại {}"
+
+msgid "No usage yet · {}% today"
+msgstr "Chưa sử dụng · {}% hôm nay"
+
+msgid "No usage yet · {}%/day"
+msgstr "Chưa sử dụng · {}%/ngày"
+
+msgid "No {} data yet"
+msgstr "Chưa có dữ liệu {}"
+
+msgid "No {} history"
+msgstr "Không có lịch sử {}"
+
+msgid "No {} history (recorded since {})"
+msgstr "Không có lịch sử {} (ghi lại từ {})"
+
+msgid "None"
+msgstr "Không có"
+
+msgid "Not connected"
+msgstr "Chưa kết nối"
+
+msgid "Not signed in"
+msgstr "Chưa đăng nhập"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "Thông báo khi mức sử dụng vượt ngưỡng"
+
+msgid "Nov"
+msgstr "Th11"
+
+msgid "November"
+msgstr "Tháng 11"
+
+msgid "Oct"
+msgstr "Th10"
+
+msgid "October"
+msgstr "Tháng 10"
+
+msgid "On pace: nothing extra to use today"
+msgstr "Đúng tiến độ: không có gì để dùng thêm hôm nay"
+
+msgid "Open Overview"
+msgstr "Mở Tổng quan"
+
+msgid "Open {}"
+msgstr "Mở {}"
+
+msgid "OpenCode console"
+msgstr "Bảng điều khiển OpenCode"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "Không tìm thấy cơ sở dữ liệu sử dụng OpenCode tại {}. Hãy cài đặt và dùng OpenCode để theo dõi mức sử dụng."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter đã từ chối khóa API. Hãy kiểm tra hoặc thay khóa."
+
+msgid "Other"
+msgstr "Khác"
+
+msgid "Output"
+msgstr "Đầu ra"
+
+msgid "Output tokens"
+msgstr "Token đầu ra"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "Vượt {}%: hãy giảm bớt để dùng đủ cả tháng"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "Vượt {}%: hãy giảm bớt để dùng đủ cả tuần"
+
+msgid "Over today's allowance"
+msgstr "Vượt hạn mức hôm nay"
+
+msgid "Paste"
+msgstr "Dán"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "Dán khóa API (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Dán khóa API OpenRouter để theo dõi chi tiêu so với tín dụng đã mua."
+
+msgid "Previous week"
+msgstr "Tuần trước"
+
+msgid "Providers"
+msgstr "Nhà cung cấp"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "Các nhà cung cấp mà cảnh báo theo dõi vẫn tiếp tục làm mới trong nền."
+
+msgid "Quit TokenMon"
+msgstr "Thoát TokenMon"
+
+msgid "Rate limited. Retrying later."
+msgstr "Bị giới hạn tốc độ. Sẽ thử lại sau."
+
+msgid "Re-authenticate…"
+msgstr "Xác thực lại…"
+
+msgid "Refresh"
+msgstr "Làm mới"
+
+msgid "Refreshing…"
+msgstr "Đang làm mới…"
+
+msgid "Release carries no usable version tag"
+msgstr "Bản phát hành không có thẻ phiên bản dùng được"
+
+msgid "Release payload is too large"
+msgstr "Dữ liệu bản phát hành quá lớn"
+
+msgid "Reload"
+msgstr "Tải lại"
+
+msgid "Remaining"
+msgstr "Còn lại"
+
+msgid "Replace API Key…"
+msgstr "Thay khóa API…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "Yêu cầu bị chặn bởi kiểm tra chống bot (HTTP {}). Đang thử lại."
+
+msgid "Request cancelled"
+msgstr "Yêu cầu đã bị hủy"
+
+msgid "Resets 1 hour ago"
+msgstr "Đã đặt lại 1 giờ trước"
+
+msgid "Resets 1 minute ago"
+msgstr "Đã đặt lại 1 phút trước"
+
+msgid "Resets 1 second ago"
+msgstr "Đã đặt lại 1 giây trước"
+
+msgid "Resets available"
+msgstr "Có thể đặt lại"
+
+msgid "Resets in 1 hour"
+msgstr "Đặt lại sau 1 giờ"
+
+msgid "Resets in 1 minute"
+msgstr "Đặt lại sau 1 phút"
+
+msgid "Resets in 1 second"
+msgstr "Đặt lại sau 1 giây"
+
+msgid "Resets in {} days"
+msgstr "Đặt lại sau {} ngày"
+
+msgid "Resets in {} hours"
+msgstr "Đặt lại sau {} giờ"
+
+msgid "Resets in {} minutes"
+msgstr "Đặt lại sau {} phút"
+
+msgid "Resets in {} seconds"
+msgstr "Đặt lại sau {} giây"
+
+msgid "Resets now"
+msgstr "Đặt lại ngay"
+
+msgid "Resets tomorrow"
+msgstr "Đặt lại vào ngày mai"
+
+msgid "Resets yesterday"
+msgstr "Đã đặt lại hôm qua"
+
+msgid "Resets {}"
+msgstr "Đặt lại {}"
+
+msgid "Resets {} days ago"
+msgstr "Đã đặt lại {} ngày trước"
+
+msgid "Resets {} hours ago"
+msgstr "Đã đặt lại {} giờ trước"
+
+msgid "Resets {} minutes ago"
+msgstr "Đã đặt lại {} phút trước"
+
+msgid "Resets {} seconds ago"
+msgstr "Đã đặt lại {} giây trước"
+
+msgid "Response error: {}"
+msgstr "Lỗi phản hồi: {}"
+
+msgid "Response too large"
+msgstr "Phản hồi quá lớn"
+
+msgid "Routines"
+msgstr "Quy trình"
+
+msgid "Same as {}"
+msgstr "Giống {}"
+
+msgid "Sat"
+msgstr "T7"
+
+msgid "Saturday"
+msgstr "Thứ Bảy"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Save Key"
+msgstr "Lưu khóa"
+
+msgid "Saved usage-limit resets"
+msgstr "Các lần đặt lại hạn mức đã lưu"
+
+msgid "Select All"
+msgstr "Chọn tất cả"
+
+msgid "Sep"
+msgstr "Th9"
+
+msgid "September"
+msgstr "Tháng 9"
+
+msgid "Session expired. Please sign in again."
+msgstr "Phiên đã hết hạn. Vui lòng đăng nhập lại."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "Phiên đã hết hạn. Hãy đăng nhập lại để tải mức sử dụng."
+
+msgid "Session expired. Sign in again."
+msgstr "Phiên đã hết hạn. Hãy đăng nhập lại."
+
+msgid "Settings"
+msgstr "Cài đặt"
+
+msgid "Settings…"
+msgstr "Cài đặt…"
+
+msgid "Show TokenMon"
+msgstr "Hiện TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "Hiện TokenMon trong menu chuột phải trên màn hình nền"
+
+msgid "Show less"
+msgstr "Thu gọn bớt"
+
+msgid "Show selected provider only"
+msgstr "Chỉ hiện nhà cung cấp đã chọn"
+
+msgid "Showing data from {} ago."
+msgstr "Đang hiển thị dữ liệu từ {} trước."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Đang hiển thị ước tính cục bộ. Hãy đăng nhập OpenCode để có mức sử dụng Go chính thức."
+
+msgid "Sign In Again…"
+msgstr "Đăng nhập lại…"
+
+msgid "Sign In to {}…"
+msgstr "Đăng nhập {}…"
+
+msgid "Sign In…"
+msgstr "Đăng nhập…"
+
+msgid "Sign Out"
+msgstr "Đăng xuất"
+
+msgid "Sign in to ChatGPT"
+msgstr "Đăng nhập ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "Đăng nhập Claude"
+
+msgid "Sign in to Cursor"
+msgstr "Đăng nhập Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Đăng nhập Cursor để tải hạn mức Grokbot của bạn."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "Đăng nhập Cursor để tải hạn mức Grokbot hằng tuần của bạn. Grokbot được tính phí qua Cursor ngay cả khi gói SuperGrok chi trả."
+
+msgid "Sign in to Grok"
+msgstr "Đăng nhập Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "Đăng nhập OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "Đăng nhập chatgpt.com để tải mức sử dụng Codex 5 giờ và hằng tuần của bạn."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "Đăng nhập claude.ai để tải mức sử dụng 5 giờ và hằng tuần của bạn."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Đăng nhập cursor.com để tải mức sử dụng Total, Auto và API."
+
+msgid "Sign in to load usage."
+msgstr "Đăng nhập để tải mức sử dụng."
+
+msgid "Sign in to load your usage."
+msgstr "Đăng nhập để tải mức sử dụng của bạn."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Đăng nhập bảng điều khiển OpenCode để tải mức sử dụng Go chính thức."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "Đăng nhập bảng điều khiển OpenCode để tải mức sử dụng chính thức theo kỳ cuốn chiếu, hằng tuần và hằng tháng."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "Đăng nhập bảng điều khiển OpenCode. Cửa sổ này tự hoàn tất khi bạn vào được không gian làm việc."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "Đăng nhập tài khoản ChatGPT của bạn. Cửa sổ này tự hoàn tất khi bạn quay lại chatgpt.com."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Đăng nhập tài khoản Claude của bạn. Cửa sổ này tự hoàn tất khi bạn quay lại claude.ai."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Đăng nhập tài khoản Cursor của bạn. Cửa sổ này tự hoàn tất khi bạn vào được bảng điều khiển."
+
+msgid "Sign in to {} to load usage."
+msgstr "Đăng nhập {} để tải mức sử dụng."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Đăng nhập bằng tài khoản Grok / xAI của bạn. Cửa sổ này tự hoàn tất khi bạn quay lại grok.com."
+
+msgid "Sign out"
+msgstr "Đăng xuất"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "Không thể mở đăng nhập: cấu hình đăng nhập không hợp lệ ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "Không thể mở đăng nhập: thiếu Microsoft Edge WebView2 Runtime hoặc không khởi động được. Hãy cài đặt từ {} rồi thử lại."
+
+msgid "Sign-in is not available on this system."
+msgstr "Hệ thống này không hỗ trợ đăng nhập."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "Trả về trang đăng nhập thay vì mã thông báo phiên"
+
+msgid "Sign-in popup"
+msgstr "Cửa sổ đăng nhập"
+
+msgid "Signature verification is only available on Windows."
+msgstr "Xác minh chữ ký chỉ khả dụng trên Windows."
+
+msgid "Signed In"
+msgstr "Đã đăng nhập"
+
+msgid "Signed in"
+msgstr "Đã đăng nhập"
+
+msgid "Signed in as {}"
+msgstr "Đã đăng nhập với tên {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Đã đăng nhập — đang chờ dữ liệu sử dụng."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "Đã đăng nhập? Chọn Hoàn tất đăng nhập để hoàn tất."
+
+msgid "Spend this month"
+msgstr "Chi tiêu tháng này"
+
+msgid "Spent today"
+msgstr "Chi tiêu hôm nay"
+
+msgid "Startup and Appearance"
+msgstr "Khởi động và giao diện"
+
+msgid "Stats"
+msgstr "Thống kê"
+
+msgid "Stop"
+msgstr "Dừng"
+
+msgid "Sun"
+msgstr "CN"
+
+msgid "Sunday"
+msgstr "Chủ Nhật"
+
+msgid "SuperGrok Categories"
+msgstr "Danh mục SuperGrok"
+
+msgid "SuperGrok History"
+msgstr "Lịch sử SuperGrok"
+
+msgid "System"
+msgstr "Hệ thống"
+
+msgid "System default"
+msgstr "Mặc định hệ thống"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "Có vẻ đây không phải khóa OpenRouter (cần có dạng sk-or-…)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "Bảng điều khiển OpenCode đã từ chối truy cập không gian làm việc này."
+
+msgid "The app has no folder."
+msgstr "Ứng dụng không có thư mục."
+
+msgid "The download does not declare a readable version."
+msgstr "Tệp tải xuống không khai báo phiên bản đọc được."
+
+msgid "The download does not match the release checksum."
+msgstr "Tệp tải xuống không khớp với giá trị kiểm tra của bản phát hành."
+
+msgid "The download has no readable Info.plist."
+msgstr "Tệp tải xuống không có Info.plist đọc được."
+
+msgid "The download is not TokenMon."
+msgstr "Tệp tải xuống không phải TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "Tệp tải xuống không phải ứng dụng TokenMon được ký bởi cùng một nhà phát triển."
+
+msgid "The download is not a Windows installer."
+msgstr "Tệp tải xuống không phải trình cài đặt Windows."
+
+msgid "The download is not a Windows program."
+msgstr "Tệp tải xuống không phải chương trình Windows."
+
+msgid "The download is not newer than this version."
+msgstr "Tệp tải xuống không mới hơn phiên bản này."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "Tệp tải xuống không được ký bởi nhà phát hành đáng tin cậy."
+
+msgid "The download is not the version the release announced."
+msgstr "Tệp tải xuống không phải phiên bản mà bản phát hành đã công bố."
+
+msgid "The executable has no folder."
+msgstr "Tệp thực thi không có thư mục."
+
+msgid "The installer could not be read."
+msgstr "Không thể đọc trình cài đặt."
+
+msgid "The installer does not declare a readable version."
+msgstr "Trình cài đặt không khai báo phiên bản đọc được."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "Thanh menu chỉ hiển thị biểu tượng, phần trăm và thanh mức sử dụng của nhà cung cấp đang hoạt động."
+
+msgid "The package changed after it was verified."
+msgstr "Gói đã thay đổi sau khi được xác minh."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "Tệp phát hành không được lưu trữ trên GitHub."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "Tệp phát hành không thuộc các bản phát hành GitHub của dự án này."
+
+msgid "The release file is unexpectedly large."
+msgstr "Tệp phát hành lớn bất thường."
+
+msgid "The release file was not available."
+msgstr "Không có sẵn tệp phát hành."
+
+msgid "The release has no app zip."
+msgstr "Bản phát hành không có tệp zip của ứng dụng."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "Bản phát hành không có giá trị kiểm tra để xác minh — đang mở trang phát hành."
+
+msgid "The release zip contains a symbolic link."
+msgstr "Tệp zip phát hành chứa liên kết tượng trưng."
+
+msgid "The release zip contains an unsafe path."
+msgstr "Tệp zip phát hành chứa đường dẫn không an toàn."
+
+msgid "The release zip could not be opened."
+msgstr "Không thể mở tệp zip phát hành."
+
+msgid "The release zip could not be read."
+msgstr "Không thể đọc tệp zip phát hành."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "Tệp zip phát hành không chứa {} ở cấp cao nhất."
+
+msgid "The release zip has too many files."
+msgstr "Tệp zip phát hành có quá nhiều tệp."
+
+msgid "The release zip is unexpectedly large."
+msgstr "Tệp zip phát hành lớn bất thường."
+
+msgid "The signature could not be checked."
+msgstr "Không thể kiểm tra chữ ký."
+
+msgid "The update failed verification: {}"
+msgstr "Bản cập nhật không qua được bước xác minh: {}"
+
+msgid "Theme"
+msgstr "Giao diện"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "Bản dựng này không có số phiên bản để kiểm tra — đang mở trang phát hành."
+
+msgid "This build has no version number to compare."
+msgstr "Bản dựng này không có số phiên bản để so sánh."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "Khóa này không có hạn mức tín dụng, nên mức sử dụng chỉ hiển thị dưới dạng chi tiêu."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "Gói này không bao gồm hạn mức Bot — mức sử dụng tính phí theo nhu cầu."
+
+msgid "This {}"
+msgstr "{} này"
+
+msgid "Thu"
+msgstr "T5"
+
+msgid "Thursday"
+msgstr "Thứ Năm"
+
+msgid "TokenMon Alert"
+msgstr "Cảnh báo TokenMon"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon không thể tự thay thế từ thư mục này."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon không thể tạo biểu tượng khay ({}).\n\nNếu Windows Explorer vẫn đang khởi động, hãy khởi động lại TokenMon sau giây lát. Nhật ký nằm trong {}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon không thể thiết lập ({}).\n\nNhật ký nằm trong {}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon không thể thiết lập kênh một phiên bản ({}).\n\nNhật ký nằm trong {}."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon không thể khởi động"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon không có máy chủ và không bao giờ đọc hay lưu trữ mật khẩu của bạn. Khi bạn đăng nhập, trang riêng của nhà cung cấp sẽ xử lý việc đăng nhập; TokenMon chỉ giữ phiên cần thiết, luôn được mã hóa bằng tài khoản Windows của bạn (Bảo vệ dữ liệu Windows) trên máy tính này tại %LOCALAPPDATA%\\TokenMon. Phiên chỉ được gửi đến nhà cung cấp mà nó thuộc về, và đăng xuất sẽ xóa nó."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} đã được cài đặt. Hãy thoát và mở lại TokenMon để hoàn tất."
+
+msgid "Tokens this month"
+msgstr "Token tháng này"
+
+msgid "Top Models by Spend"
+msgstr "Mô hình chi tiêu nhiều nhất"
+
+msgid "Total"
+msgstr "Tổng"
+
+msgid "Total spend"
+msgstr "Tổng chi tiêu"
+
+msgid "Total spent"
+msgstr "Tổng đã chi"
+
+msgid "Total tokens"
+msgstr "Tổng token"
+
+msgid "Try Again"
+msgstr "Thử lại"
+
+msgid "Tue"
+msgstr "T3"
+
+msgid "Tuesday"
+msgstr "Thứ Ba"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Bật một nhà cung cấp để hiển thị tab của nó trong menu. Kéo một hàng để đặt thứ tự các tab, thẻ Tổng quan và biểu đồ trên thanh menu."
+
+msgid "Undo"
+msgstr "Hoàn tác"
+
+msgid "Unexpected HTML response"
+msgstr "Phản hồi HTML không mong đợi"
+
+msgid "Unexpected release payload"
+msgstr "Dữ liệu bản phát hành không mong đợi"
+
+msgid "Unrecognized Go status response."
+msgstr "Phản hồi trạng thái Go không nhận dạng được."
+
+msgid "Up {}, {}"
+msgstr "Tăng {}, {}"
+
+msgid "Update available"
+msgstr "Có bản cập nhật"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "Kiểm tra cập nhật thất bại: đã đạt giới hạn tốc độ của GitHub; sẽ thử lại sau"
+
+msgid "Update check failed: {}"
+msgstr "Kiểm tra cập nhật thất bại: {}"
+
+msgid "Update to {}…"
+msgstr "Cập nhật lên {}…"
+
+msgid "Updates"
+msgstr "Cập nhật"
+
+msgid "Usage Breakdown"
+msgstr "Chi tiết mức sử dụng"
+
+msgid "Usage Pool Monthly"
+msgstr "Nhóm sử dụng hằng tháng"
+
+msgid "Usage Pool Weekly"
+msgstr "Nhóm sử dụng hằng tuần"
+
+msgid "Usage Pool {}"
+msgstr "Nhóm sử dụng {}"
+
+msgid "Usage Today"
+msgstr "Sử dụng hôm nay"
+
+msgid "Usage Yesterday"
+msgstr "Sử dụng hôm qua"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "Yêu cầu mức sử dụng thất bại (HTTP {})."
+
+msgid "Usage {}"
+msgstr "Mức sử dụng {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Có thể dùng thêm tối đa {}% hôm nay để đủ dùng cả tháng"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Có thể dùng thêm tối đa {}% hôm nay để đủ dùng cả tuần"
+
+msgid "Version {}"
+msgstr "Phiên bản {}"
+
+msgid "View all"
+msgstr "Xem tất cả"
+
+msgid "Voice"
+msgstr "Giọng nói"
+
+msgid "Wed"
+msgstr "T4"
+
+msgid "Wednesday"
+msgstr "Thứ Tư"
+
+msgid "Weekly"
+msgstr "Hằng tuần"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "Mức sử dụng SuperGrok hằng tuần đang ở {}% (ngưỡng {}%)."
+
+msgid "Weekly · {}"
+msgstr "Hằng tuần · {}"
+
+msgid "While idle"
+msgstr "Khi nhàn rỗi"
+
+msgid "While menu is open"
+msgstr "Khi menu đang mở"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows sẽ chặn không cho mở tệp tải xuống chưa ký này."
+
+msgid "Yes"
+msgstr "Có"
+
+msgid "You"
+msgstr "Bạn"
+
+msgid "You're up to date."
+msgstr "Bạn đang dùng bản mới nhất."
+
+msgid "about {}"
+msgstr "khoảng {}"
+
+msgid "no listed price"
+msgstr "không có giá niêm yết"
+
+msgid "on this {}"
+msgstr "trên {} này"
+
+msgid "revealed"
+msgstr "đã hiện"
+
+msgid "tokens"
+msgstr "token"
+
+msgid "tokens on this {}"
+msgstr "token trên {} này"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "Biểu đồ cột {}"
+
+msgid "{} days"
+msgstr "{} ngày"
+
+msgid "{} hours"
+msgstr "{} giờ"
+
+msgid "{} hr"
+msgstr "{} giờ"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} đang giới hạn tốc độ yêu cầu. Sẽ thử lại sau."
+
+msgid "{} less than {}"
+msgstr "{} ít hơn {}"
+
+msgid "{} min"
+msgstr "{} phút"
+
+msgid "{} minutes"
+msgstr "{} phút"
+
+msgid "{} more than {}"
+msgstr "{} nhiều hơn {}"
+
+msgid "{} network error: {}"
+msgstr "Lỗi mạng {}: {}"
+
+msgid "{} of credits left"
+msgstr "Còn lại {} tín dụng"
+
+msgid "{} of {} · {} left"
+msgstr "{} / {} · còn {}"
+
+msgid "{} on this {}"
+msgstr "{} trên {} này"
+
+msgid "{} response error: {}"
+msgstr "Lỗi phản hồi {}: {}"
+
+msgid "{} sec"
+msgstr "{} giây"
+
+msgid "{} session expired. Sign in again."
+msgstr "Phiên {} đã hết hạn. Hãy đăng nhập lại."
+
+msgid "{} tokens"
+msgstr "{} token"
+
+msgid "{} tokens on this {}"
+msgstr "{} token trên {} này"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "Mức sử dụng {} đang ở {}% (ngưỡng {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} so với {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} so với {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% của khung 5 giờ"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% của hằng tuần"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% của phần hằng tuần"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "Đã dùng {}%"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{}% của hằng tháng · {}% của hạn mức hằng ngày"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{}% của nhóm hằng tháng trước"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{}% của nhóm hằng tuần trước"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{}% của hằng tuần · {}% của hạn mức hằng ngày"
+
+msgid "{}, about {}"
+msgstr "{}, khoảng {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "Khung {} ngày"
+
+msgid "{}-Hour Window"
+msgstr "Khung {} giờ"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} token"
+
+msgid "{}a"
+msgstr "{} SA"
+
+msgid "{}p"
+msgstr "{} CH"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Tín dụng"
+
+msgid "— Monthly"
+msgstr "— Hằng tháng"
+
+msgid "— Weekly"
+msgstr "— Hằng tuần"
+
+msgid "← Back"
+msgstr "← Quay lại"

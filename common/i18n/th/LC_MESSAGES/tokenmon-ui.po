@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: th\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0% จากโควตารายวัน {}%"
+
+msgid "1 day"
+msgstr "1 วัน"
+
+msgid "1 hour"
+msgstr "1 ชั่วโมง"
+
+msgid "1 minute"
+msgstr "1 นาที"
+
+msgid "5-Hour"
+msgstr "5 ชั่วโมง"
+
+msgid "5-Hour Window"
+msgstr "ช่วง 5 ชั่วโมง"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (โมเดลอื่น)"
+
+msgid "Account credits"
+msgstr "เครดิตบัญชี"
+
+msgid "Accounts"
+msgstr "บัญชี"
+
+msgid "Add Key"
+msgstr "เพิ่มคีย์"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "เพิ่มคีย์ API ของ OpenRouter เพื่อโหลดการใช้งาน"
+
+msgid "Alert at {}%"
+msgstr "แจ้งเตือนที่ {}%"
+
+msgid "Alerts"
+msgstr "การแจ้งเตือน"
+
+msgid "Apr"
+msgstr "เม.ย."
+
+msgid "April"
+msgstr "เมษายน"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "ต้องการออกจาก TokenMon ใช่หรือไม่"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "ต้องการออกจากระบบ {} ใช่หรือไม่"
+
+msgid "Aug"
+msgstr "ส.ค."
+
+msgid "August"
+msgstr "สิงหาคม"
+
+msgid "Auto"
+msgstr "อัตโนมัติ"
+
+msgid "Auto + Composer"
+msgstr "อัตโนมัติ + Composer"
+
+msgid "Back"
+msgstr "กลับ"
+
+msgid "Back to the sign-in page"
+msgstr "กลับไปยังหน้าลงชื่อเข้าใช้"
+
+msgid "Bars update between polls · week totals above"
+msgstr "แถบจะอัปเดตระหว่างการดึงข้อมูล · ยอดรวมรายสัปดาห์อยู่ด้านบน"
+
+msgid "Bot to Bot"
+msgstr "บอทถึงบอท"
+
+msgid "Cache read"
+msgstr "อ่านแคช"
+
+msgid "Cache write"
+msgstr "เขียนแคช"
+
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "หมวดหมู่ที่แสดงในรายละเอียดของ Grok"
+
+msgid "Chat"
+msgstr "แชต"
+
+msgid "Check automatically"
+msgstr "ตรวจสอบอัตโนมัติ"
+
+msgid "Check for Updates"
+msgstr "ตรวจหาการอัปเดต"
+
+msgid "Checking for updates…"
+msgstr "กำลังตรวจหาการอัปเดต…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "ตรวจหารุ่นใหม่บน GitHub การอัปเดตจะดาวน์โหลดรุ่นนั้นและแทนที่ TokenMon ตัวนี้"
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "เลือกกราฟที่ปักหมุดไว้ในแถบเมนู"
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "ไม่พบรหัสองค์กร Claude ในเซสชัน โปรดลงชื่อเข้าใช้อีกครั้ง"
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "การล้างประวัติไม่ได้รีเซ็ตพูลรายสัปดาห์ของ SuperGrok"
+
+msgid "Clear…"
+msgstr "ล้าง…"
+
+msgid "Close popup"
+msgstr "ปิดป๊อปอัป"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "ขณะนี้บัญชีนี้ถูกบล็อกไม่ให้เข้าถึง Codex"
+
+msgid "Collapsed"
+msgstr "ยุบ"
+
+msgid "Complete sign-in in the popup above."
+msgstr "โปรดลงชื่อเข้าใช้ให้เสร็จในป๊อปอัปด้านบน"
+
+msgid "Connected with an API key"
+msgstr "เชื่อมต่อด้วยคีย์ API แล้ว"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "ดึงข้อมูลคอนโซลไม่สำเร็จ — กำลังแสดงค่าประมาณในเครื่อง"
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "เซสชันคอนโซลหมดอายุ — กำลังแสดงค่าประมาณในเครื่อง ลงชื่อเข้าใช้อีกครั้งเพื่อดูตัวเลขอย่างเป็นทางการ"
+
+msgid "Copy"
+msgstr "คัดลอก"
+
+msgid "Could not build the window: {}"
+msgstr "สร้างหน้าต่างไม่ได้: {}"
+
+msgid "Could not download the update: {}"
+msgstr "ดาวน์โหลดการอัปเดตไม่ได้: {}"
+
+msgid "Could not install the update: {}"
+msgstr "ติดตั้งการอัปเดตไม่ได้: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "เปิดฐานข้อมูลการใช้งานของ OpenCode ไม่ได้: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "แยกวิเคราะห์การตอบกลับการใช้งานไม่ได้: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "อ่านการใช้งาน OpenCode ไม่ได้: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "อ่านเวิร์กสเปซ OpenCode ไม่ได้"
+
+msgid "Could not read local OpenCode usage."
+msgstr "อ่านการใช้งาน OpenCode ในเครื่องไม่ได้"
+
+msgid "Could not read the update: {}"
+msgstr "อ่านการอัปเดตไม่ได้: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "เริ่มเบราว์เซอร์ที่ฝังไว้ไม่ได้: {}"
+
+msgid "Could not write the export: {}"
+msgstr "เขียนไฟล์ส่งออกไม่ได้: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "ยังไม่พบเซสชันที่ลงชื่อเข้าใช้ โปรดลงชื่อเข้าใช้ให้เสร็จแล้วลองอีกครั้ง"
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "บันทึกข้อมูลการลงชื่อเข้าใช้ของคุณอย่างปลอดภัยไม่ได้ TokenMon จะไม่เก็บข้อมูลรับรองแบบไม่เข้ารหัสเด็ดขาด โปรดตรวจสอบว่าบัญชี Windows ของคุณใช้การปกป้องข้อมูลได้ แล้วลองอีกครั้ง"
+
+msgid "Credit Budget"
+msgstr "งบเครดิต"
+
+msgid "Credit limit"
+msgstr "วงเงินเครดิต"
+
+msgid "Credits purchased"
+msgstr "เครดิตที่ซื้อ"
+
+msgid "Credits used"
+msgstr "เครดิตที่ใช้"
+
+msgid "Cursor dashboard"
+msgstr "แดชบอร์ด Cursor"
+
+msgid "Cut"
+msgstr "ตัด"
+
+msgid "Daily"
+msgstr "รายวัน"
+
+msgid "Daily Budget"
+msgstr "งบรายวัน"
+
+msgid "Dark"
+msgstr "มืด"
+
+msgid "Data"
+msgstr "ข้อมูล"
+
+msgid "Dec"
+msgstr "ธ.ค."
+
+msgid "December"
+msgstr "ธันวาคม"
+
+msgid "Down {}, {}"
+msgstr "ลดลง {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "ดาวน์โหลด ตรวจสอบ และติดตั้ง TokenMon {}"
+
+msgid "Edit"
+msgstr "แก้ไข"
+
+msgid "Empty usage response from Grok."
+msgstr "Grok ตอบกลับข้อมูลการใช้งานว่างเปล่า"
+
+msgid "Enter an OpenRouter API key."
+msgstr "ป้อนคีย์ API ของ OpenRouter"
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "ประมาณจากเซสชันในเครื่อง — ลงชื่อเข้าใช้เพื่อดูค่าที่แม่นยำจากคอนโซล"
+
+msgid "Expanded"
+msgstr "ขยาย"
+
+msgid "Expected JSON object"
+msgstr "ต้องเป็นออบเจ็กต์ JSON"
+
+msgid "Expected events JSON object"
+msgstr "ต้องเป็นออบเจ็กต์ JSON ของเหตุการณ์"
+
+msgid "Export history"
+msgstr "ส่งออกประวัติ"
+
+msgid "Feb"
+msgstr "ก.พ."
+
+msgid "February"
+msgstr "กุมภาพันธ์"
+
+msgid "Finish Sign-In"
+msgstr "เสร็จสิ้นการลงชื่อเข้าใช้"
+
+msgid "Finishing sign-in…"
+msgstr "กำลังเสร็จสิ้นการลงชื่อเข้าใช้…"
+
+msgid "Finishing…"
+msgstr "กำลังเสร็จสิ้น…"
+
+msgid "Forward →"
+msgstr "ไปข้างหน้า →"
+
+msgid "Fri"
+msgstr "ศ."
+
+msgid "Friday"
+msgstr "วันศุกร์"
+
+msgid "General"
+msgstr "ทั่วไป"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot ใช้งานไม่ได้บนบัญชี Cursor นี้"
+
+msgid "Grok categories"
+msgstr "หมวดหมู่ Grok"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot ใช้บัญชี Cursor ของคุณ"
+
+msgid "Group chats"
+msgstr "แชตกลุ่ม"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "ที่เก็บประวัติไม่พร้อมใช้งาน — การใช้งานจะถูกเก็บไว้เฉพาะเซสชันนี้และจะหายไปเมื่อเปิดใหม่"
+
+msgid "Hourly"
+msgstr "รายชั่วโมง"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "อินพุต"
+
+msgid "Input tokens"
+msgstr "โทเค็นอินพุต"
+
+msgid "Installing TokenMon {}"
+msgstr "กำลังติดตั้ง TokenMon {}"
+
+msgid "Installing update…"
+msgstr "กำลังติดตั้งการอัปเดต…"
+
+msgid "Jan"
+msgstr "ม.ค."
+
+msgid "January"
+msgstr "มกราคม"
+
+msgid "Jul"
+msgstr "ก.ค."
+
+msgid "July"
+msgstr "กรกฎาคม"
+
+msgid "Jun"
+msgstr "มิ.ย."
+
+msgid "June"
+msgstr "มิถุนายน"
+
+msgid "Key limit"
+msgstr "วงเงินของคีย์"
+
+msgid "Key spending limit"
+msgstr "วงเงินใช้จ่ายของคีย์"
+
+msgid "Language"
+msgstr "ภาษา"
+
+msgid "Last refresh: {}"
+msgstr "รีเฟรชล่าสุด: {}"
+
+msgid "Launch at Login"
+msgstr "เปิดเมื่อเข้าสู่ระบบ"
+
+msgid "Light"
+msgstr "สว่าง"
+
+msgid "Limit reached · Reset time passed"
+msgstr "ถึงขีดจำกัดแล้ว · เลยเวลารีเซ็ตแล้ว"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "ถึงขีดจำกัดแล้ว · ไม่มีข้อมูลเวลารีเซ็ต"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "ถึงขีดจำกัดแล้ว · รีเซ็ตในไม่ถึงหนึ่งนาที"
+
+msgid "Limit reached · Resets in {}"
+msgstr "ถึงขีดจำกัดแล้ว · รีเซ็ตใน {}"
+
+msgid "Limit reached · Window not reported"
+msgstr "ถึงขีดจำกัดแล้ว · ไม่มีรายงานช่วงเวลา"
+
+msgid "Local estimate"
+msgstr "ค่าประมาณในเครื่อง"
+
+msgid "Local history"
+msgstr "ประวัติในเครื่อง"
+
+msgid "Malformed response body"
+msgstr "เนื้อหาการตอบกลับมีรูปแบบไม่ถูกต้อง"
+
+msgid "Malformed session payload"
+msgstr "ข้อมูลเซสชันมีรูปแบบไม่ถูกต้อง"
+
+msgid "Mar"
+msgstr "มี.ค."
+
+msgid "March"
+msgstr "มีนาคม"
+
+msgid "May"
+msgstr "พ.ค."
+
+msgid "Menu Bar"
+msgstr "แถบเมนู"
+
+msgid "Mixed"
+msgstr "ผสม"
+
+msgid "Models This Month"
+msgstr "โมเดลเดือนนี้"
+
+msgid "Mon"
+msgstr "จ."
+
+msgid "Monday"
+msgstr "วันจันทร์"
+
+msgid "Monthly"
+msgstr "รายเดือน"
+
+msgid "Monthly spend"
+msgstr "ค่าใช้จ่ายรายเดือน"
+
+msgid "Network error: {}"
+msgstr "ข้อผิดพลาดเครือข่าย: {}"
+
+msgid "New this month"
+msgstr "ใหม่ในเดือนนี้"
+
+msgid "Next expires {}"
+msgstr "หมดอายุครั้งถัดไป {}"
+
+msgid "Next week"
+msgstr "สัปดาห์หน้า"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "ไม่พบคุกกี้เซสชัน ChatGPT โปรดลงชื่อเข้าใช้ chatgpt.com ให้เสร็จ แล้วคลิก บันทึกเซสชัน"
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "ไม่พบคุกกี้เซสชัน Claude โปรดลงชื่อเข้าใช้ claude.ai ให้เสร็จ แล้วคลิก บันทึกเซสชัน"
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "ไม่พบคุกกี้เซสชัน Cursor โปรดลงชื่อเข้าใช้จนเห็นแดชบอร์ดการใช้งาน แล้วคลิก บันทึกเซสชัน"
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "บัญชีนี้ไม่มีการสมัครใช้ Go (หรือสมาชิกคนอื่นถือที่นั่ง Go อยู่)"
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "บัญชีนี้ไม่มีโควตา Grok Bot Grokbot ต้องใช้แพ็กเกจ Cursor หรือ SuperGrok ที่รวมโควตานี้"
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "วันนี้ยังไม่มีกิจกรรมของ Grok, Grokbot, OpenCode, Cursor หรือ Claude"
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "ไม่พบคุกกี้เซสชันคอนโซล OpenCode โปรดลงชื่อเข้าใช้จนเห็นคอนโซล แล้วคลิก เสร็จสิ้นการลงชื่อเข้าใช้"
+
+msgid "No OpenCode workspace on this account."
+msgstr "บัญชีนี้ไม่มีเวิร์กสเปซ OpenCode"
+
+msgid "No activity recorded on this day."
+msgstr "ไม่มีกิจกรรมที่บันทึกไว้ในวันนี้"
+
+msgid "No budget"
+msgstr "ไม่มีงบ"
+
+msgid "No credit limit"
+msgstr "ไม่มีวงเงินเครดิต"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "ไม่มีวงเงินเครดิต — ใช้จ่ายไป {} กับคีย์นี้"
+
+msgid "No installer was published — opening the release page."
+msgstr "ไม่มีการเผยแพร่ตัวติดตั้ง — กำลังเปิดหน้ารุ่น"
+
+msgid "No price"
+msgstr "ไม่มีราคา"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "ไม่พบคุกกี้เซสชัน โปรดลงชื่อเข้าใช้ให้เสร็จ แล้วคลิก บันทึกเซสชัน"
+
+msgid "No usage data yet."
+msgstr "ยังไม่มีข้อมูลการใช้งาน"
+
+msgid "No usage in last 5h"
+msgstr "ไม่มีการใช้งานใน 5 ชม. ที่ผ่านมา"
+
+msgid "No usage recorded {}"
+msgstr "ไม่มีการบันทึกการใช้งาน {}"
+
+msgid "No usage yet · {}% today"
+msgstr "ยังไม่มีการใช้งาน · วันนี้ {}%"
+
+msgid "No usage yet · {}%/day"
+msgstr "ยังไม่มีการใช้งาน · {}%/วัน"
+
+msgid "No {} data yet"
+msgstr "ยังไม่มีข้อมูล {}"
+
+msgid "No {} history"
+msgstr "ไม่มีประวัติ {}"
+
+msgid "No {} history (recorded since {})"
+msgstr "ไม่มีประวัติ {} (บันทึกตั้งแต่ {})"
+
+msgid "None"
+msgstr "ไม่มี"
+
+msgid "Not connected"
+msgstr "ไม่ได้เชื่อมต่อ"
+
+msgid "Not signed in"
+msgstr "ยังไม่ได้ลงชื่อเข้าใช้"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "แจ้งเตือนเมื่อการใช้งานเกินเกณฑ์"
+
+msgid "Nov"
+msgstr "พ.ย."
+
+msgid "November"
+msgstr "พฤศจิกายน"
+
+msgid "Oct"
+msgstr "ต.ค."
+
+msgid "October"
+msgstr "ตุลาคม"
+
+msgid "On pace: nothing extra to use today"
+msgstr "เป็นไปตามเป้า: วันนี้ไม่มีส่วนเพิ่มให้ใช้"
+
+msgid "Open Overview"
+msgstr "เปิดภาพรวม"
+
+msgid "Open {}"
+msgstr "เปิด {}"
+
+msgid "OpenCode console"
+msgstr "คอนโซล OpenCode"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "ไม่พบฐานข้อมูลการใช้งาน OpenCode ที่ {} ติดตั้งและใช้ OpenCode เพื่อติดตามการใช้งาน"
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter ปฏิเสธคีย์ API โปรดตรวจสอบหรือเปลี่ยนคีย์"
+
+msgid "Other"
+msgstr "อื่น ๆ"
+
+msgid "Output"
+msgstr "เอาต์พุต"
+
+msgid "Output tokens"
+msgstr "โทเค็นเอาต์พุต"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "เกิน {}%: ใช้ให้น้อยลงเพื่อให้พอใช้ทั้งเดือน"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "เกิน {}%: ใช้ให้น้อยลงเพื่อให้พอใช้ทั้งสัปดาห์"
+
+msgid "Over today's allowance"
+msgstr "เกินโควตาของวันนี้"
+
+msgid "Paste"
+msgstr "วาง"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "วางคีย์ API (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "วางคีย์ API ของ OpenRouter เพื่อติดตามการใช้จ่ายเทียบกับเครดิตที่ซื้อไว้"
+
+msgid "Previous week"
+msgstr "สัปดาห์ก่อน"
+
+msgid "Providers"
+msgstr "ผู้ให้บริการ"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "ผู้ให้บริการที่การแจ้งเตือนเฝ้าดูจะรีเฟรชต่อเนื่องในเบื้องหลัง"
+
+msgid "Quit TokenMon"
+msgstr "ออกจาก TokenMon"
+
+msgid "Rate limited. Retrying later."
+msgstr "ถูกจำกัดอัตรา จะลองใหม่ภายหลัง"
+
+msgid "Re-authenticate…"
+msgstr "ยืนยันตัวตนอีกครั้ง…"
+
+msgid "Refresh"
+msgstr "รีเฟรช"
+
+msgid "Refreshing…"
+msgstr "กำลังรีเฟรช…"
+
+msgid "Release carries no usable version tag"
+msgstr "รุ่นที่เผยแพร่ไม่มีแท็กเวอร์ชันที่ใช้ได้"
+
+msgid "Release payload is too large"
+msgstr "ข้อมูลรุ่นที่เผยแพร่มีขนาดใหญ่เกินไป"
+
+msgid "Reload"
+msgstr "โหลดใหม่"
+
+msgid "Remaining"
+msgstr "คงเหลือ"
+
+msgid "Replace API Key…"
+msgstr "เปลี่ยนคีย์ API…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "คำขอถูกบล็อกโดยการตรวจสอบป้องกันบอท (HTTP {}) กำลังลองใหม่"
+
+msgid "Request cancelled"
+msgstr "ยกเลิกคำขอแล้ว"
+
+msgid "Resets 1 hour ago"
+msgstr "รีเซ็ตเมื่อ 1 ชั่วโมงที่แล้ว"
+
+msgid "Resets 1 minute ago"
+msgstr "รีเซ็ตเมื่อ 1 นาทีที่แล้ว"
+
+msgid "Resets 1 second ago"
+msgstr "รีเซ็ตเมื่อ 1 วินาทีที่แล้ว"
+
+msgid "Resets available"
+msgstr "รีเซ็ตได้แล้ว"
+
+msgid "Resets in 1 hour"
+msgstr "รีเซ็ตใน 1 ชั่วโมง"
+
+msgid "Resets in 1 minute"
+msgstr "รีเซ็ตใน 1 นาที"
+
+msgid "Resets in 1 second"
+msgstr "รีเซ็ตใน 1 วินาที"
+
+msgid "Resets in {} days"
+msgstr "รีเซ็ตใน {} วัน"
+
+msgid "Resets in {} hours"
+msgstr "รีเซ็ตใน {} ชั่วโมง"
+
+msgid "Resets in {} minutes"
+msgstr "รีเซ็ตใน {} นาที"
+
+msgid "Resets in {} seconds"
+msgstr "รีเซ็ตใน {} วินาที"
+
+msgid "Resets now"
+msgstr "รีเซ็ตเดี๋ยวนี้"
+
+msgid "Resets tomorrow"
+msgstr "รีเซ็ตพรุ่งนี้"
+
+msgid "Resets yesterday"
+msgstr "รีเซ็ตเมื่อวาน"
+
+msgid "Resets {}"
+msgstr "รีเซ็ต {}"
+
+msgid "Resets {} days ago"
+msgstr "รีเซ็ตเมื่อ {} วันที่แล้ว"
+
+msgid "Resets {} hours ago"
+msgstr "รีเซ็ตเมื่อ {} ชั่วโมงที่แล้ว"
+
+msgid "Resets {} minutes ago"
+msgstr "รีเซ็ตเมื่อ {} นาทีที่แล้ว"
+
+msgid "Resets {} seconds ago"
+msgstr "รีเซ็ตเมื่อ {} วินาทีที่แล้ว"
+
+msgid "Response error: {}"
+msgstr "ข้อผิดพลาดการตอบกลับ: {}"
+
+msgid "Response too large"
+msgstr "การตอบกลับมีขนาดใหญ่เกินไป"
+
+msgid "Routines"
+msgstr "รูทีน"
+
+msgid "Same as {}"
+msgstr "เหมือน {}"
+
+msgid "Sat"
+msgstr "ส."
+
+msgid "Saturday"
+msgstr "วันเสาร์"
+
+msgid "Save"
+msgstr "บันทึก"
+
+msgid "Save Key"
+msgstr "บันทึกคีย์"
+
+msgid "Saved usage-limit resets"
+msgstr "การรีเซ็ตขีดจำกัดการใช้งานที่บันทึกไว้"
+
+msgid "Select All"
+msgstr "เลือกทั้งหมด"
+
+msgid "Sep"
+msgstr "ก.ย."
+
+msgid "September"
+msgstr "กันยายน"
+
+msgid "Session expired. Please sign in again."
+msgstr "เซสชันหมดอายุ โปรดลงชื่อเข้าใช้อีกครั้ง"
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "เซสชันหมดอายุ ลงชื่อเข้าใช้อีกครั้งเพื่อโหลดการใช้งาน"
+
+msgid "Session expired. Sign in again."
+msgstr "เซสชันหมดอายุ ลงชื่อเข้าใช้อีกครั้ง"
+
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+msgid "Settings…"
+msgstr "การตั้งค่า…"
+
+msgid "Show TokenMon"
+msgstr "แสดง TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "แสดง TokenMon ในเมนูคลิกขวาของเดสก์ท็อป"
+
+msgid "Show less"
+msgstr "แสดงน้อยลง"
+
+msgid "Show selected provider only"
+msgstr "แสดงเฉพาะผู้ให้บริการที่เลือก"
+
+msgid "Showing data from {} ago."
+msgstr "กำลังแสดงข้อมูลจากเมื่อ {} ที่แล้ว"
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "กำลังแสดงค่าประมาณในเครื่อง ลงชื่อเข้าใช้ OpenCode เพื่อดูการใช้งาน Go อย่างเป็นทางการ"
+
+msgid "Sign In Again…"
+msgstr "ลงชื่อเข้าใช้อีกครั้ง…"
+
+msgid "Sign In to {}…"
+msgstr "ลงชื่อเข้าใช้ {}…"
+
+msgid "Sign In…"
+msgstr "ลงชื่อเข้าใช้…"
+
+msgid "Sign Out"
+msgstr "ออกจากระบบ"
+
+msgid "Sign in to ChatGPT"
+msgstr "ลงชื่อเข้าใช้ ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "ลงชื่อเข้าใช้ Claude"
+
+msgid "Sign in to Cursor"
+msgstr "ลงชื่อเข้าใช้ Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "ลงชื่อเข้าใช้ Cursor เพื่อโหลดโควตา Grokbot ของคุณ"
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "ลงชื่อเข้าใช้ Cursor เพื่อโหลดโควตา Grokbot รายสัปดาห์ของคุณ Grokbot คิดค่าบริการผ่าน Cursor แม้ว่าแพ็กเกจ SuperGrok จะเป็นผู้จ่าย"
+
+msgid "Sign in to Grok"
+msgstr "ลงชื่อเข้าใช้ Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "ลงชื่อเข้าใช้ OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "ลงชื่อเข้าใช้ chatgpt.com เพื่อโหลดการใช้งาน Codex ราย 5 ชั่วโมงและรายสัปดาห์ของคุณ"
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "ลงชื่อเข้าใช้ claude.ai เพื่อโหลดการใช้งานราย 5 ชั่วโมงและรายสัปดาห์ของคุณ"
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "ลงชื่อเข้าใช้ cursor.com เพื่อโหลดการใช้งาน Total, Auto และ API"
+
+msgid "Sign in to load usage."
+msgstr "ลงชื่อเข้าใช้เพื่อโหลดการใช้งาน"
+
+msgid "Sign in to load your usage."
+msgstr "ลงชื่อเข้าใช้เพื่อโหลดการใช้งานของคุณ"
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "ลงชื่อเข้าใช้คอนโซล OpenCode เพื่อโหลดการใช้งาน Go อย่างเป็นทางการ"
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "ลงชื่อเข้าใช้คอนโซล OpenCode เพื่อโหลดการใช้งานแบบหมุนเวียน รายสัปดาห์ และรายเดือนอย่างเป็นทางการ"
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "ลงชื่อเข้าใช้คอนโซล OpenCode หน้าต่างนี้จะเสร็จสิ้นเองเมื่อคุณเข้าถึงเวิร์กสเปซ"
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "ลงชื่อเข้าใช้บัญชี ChatGPT ของคุณ หน้าต่างนี้จะเสร็จสิ้นเองเมื่อคุณกลับมาที่ chatgpt.com"
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "ลงชื่อเข้าใช้บัญชี Claude ของคุณ หน้าต่างนี้จะเสร็จสิ้นเองเมื่อคุณกลับมาที่ claude.ai"
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "ลงชื่อเข้าใช้บัญชี Cursor ของคุณ หน้าต่างนี้จะเสร็จสิ้นเองเมื่อคุณเข้าถึงแดชบอร์ด"
+
+msgid "Sign in to {} to load usage."
+msgstr "ลงชื่อเข้าใช้ {} เพื่อโหลดการใช้งาน"
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "ลงชื่อเข้าใช้ด้วยบัญชี Grok / xAI ของคุณ หน้าต่างนี้จะเสร็จสิ้นเองเมื่อคุณกลับมาที่ grok.com"
+
+msgid "Sign out"
+msgstr "ออกจากระบบ"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "เปิดการลงชื่อเข้าใช้ไม่ได้: การกำหนดค่าการลงชื่อเข้าใช้ไม่ถูกต้อง ({})"
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "เปิดการลงชื่อเข้าใช้ไม่ได้: ไม่พบ Microsoft Edge WebView2 Runtime หรือเริ่มทำงานไม่สำเร็จ ติดตั้งจาก {} แล้วลองอีกครั้ง"
+
+msgid "Sign-in is not available on this system."
+msgstr "ระบบนี้ไม่รองรับการลงชื่อเข้าใช้"
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "ได้รับหน้าลงชื่อเข้าใช้แทนโทเค็นเซสชัน"
+
+msgid "Sign-in popup"
+msgstr "ป๊อปอัปลงชื่อเข้าใช้"
+
+msgid "Signature verification is only available on Windows."
+msgstr "การตรวจสอบลายเซ็นใช้ได้เฉพาะบน Windows"
+
+msgid "Signed In"
+msgstr "ลงชื่อเข้าใช้แล้ว"
+
+msgid "Signed in"
+msgstr "ลงชื่อเข้าใช้แล้ว"
+
+msgid "Signed in as {}"
+msgstr "ลงชื่อเข้าใช้ในชื่อ {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "ลงชื่อเข้าใช้แล้ว — กำลังรอข้อมูลการใช้งาน"
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "ลงชื่อเข้าใช้แล้วใช่ไหม เลือก เสร็จสิ้นการลงชื่อเข้าใช้ เพื่อดำเนินการให้เสร็จ"
+
+msgid "Spend this month"
+msgstr "ค่าใช้จ่ายเดือนนี้"
+
+msgid "Spent today"
+msgstr "ค่าใช้จ่ายวันนี้"
+
+msgid "Startup and Appearance"
+msgstr "การเริ่มต้นและรูปลักษณ์"
+
+msgid "Stats"
+msgstr "สถิติ"
+
+msgid "Stop"
+msgstr "หยุด"
+
+msgid "Sun"
+msgstr "อา."
+
+msgid "Sunday"
+msgstr "วันอาทิตย์"
+
+msgid "SuperGrok Categories"
+msgstr "หมวดหมู่ SuperGrok"
+
+msgid "SuperGrok History"
+msgstr "ประวัติ SuperGrok"
+
+msgid "System"
+msgstr "ระบบ"
+
+msgid "System default"
+msgstr "ค่าเริ่มต้นของระบบ"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "ดูเหมือนไม่ใช่คีย์ OpenRouter (ต้องขึ้นต้นด้วย sk-or-…)"
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "คอนโซล OpenCode ปฏิเสธการเข้าถึงเวิร์กสเปซนี้"
+
+msgid "The app has no folder."
+msgstr "แอปไม่มีโฟลเดอร์"
+
+msgid "The download does not declare a readable version."
+msgstr "ไฟล์ที่ดาวน์โหลดไม่ได้ระบุเวอร์ชันที่อ่านได้"
+
+msgid "The download does not match the release checksum."
+msgstr "ไฟล์ที่ดาวน์โหลดไม่ตรงกับค่าตรวจสอบของรุ่นที่เผยแพร่"
+
+msgid "The download has no readable Info.plist."
+msgstr "ไฟล์ที่ดาวน์โหลดไม่มี Info.plist ที่อ่านได้"
+
+msgid "The download is not TokenMon."
+msgstr "ไฟล์ที่ดาวน์โหลดไม่ใช่ TokenMon"
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "ไฟล์ที่ดาวน์โหลดไม่ใช่แอป TokenMon ที่ลงนามโดยนักพัฒนารายเดียวกัน"
+
+msgid "The download is not a Windows installer."
+msgstr "ไฟล์ที่ดาวน์โหลดไม่ใช่ตัวติดตั้ง Windows"
+
+msgid "The download is not a Windows program."
+msgstr "ไฟล์ที่ดาวน์โหลดไม่ใช่โปรแกรม Windows"
+
+msgid "The download is not newer than this version."
+msgstr "ไฟล์ที่ดาวน์โหลดไม่ใหม่กว่าเวอร์ชันนี้"
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "ไฟล์ที่ดาวน์โหลดไม่ได้ลงนามโดยผู้เผยแพร่ที่เชื่อถือได้"
+
+msgid "The download is not the version the release announced."
+msgstr "ไฟล์ที่ดาวน์โหลดไม่ใช่เวอร์ชันที่รุ่นที่เผยแพร่ประกาศไว้"
+
+msgid "The executable has no folder."
+msgstr "ไฟล์ที่เรียกใช้งานไม่มีโฟลเดอร์"
+
+msgid "The installer could not be read."
+msgstr "อ่านตัวติดตั้งไม่ได้"
+
+msgid "The installer does not declare a readable version."
+msgstr "ตัวติดตั้งไม่ได้ระบุเวอร์ชันที่อ่านได้"
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "แถบเมนูแสดงเฉพาะไอคอน เปอร์เซ็นต์ และแถบการใช้งานของผู้ให้บริการที่ใช้งานอยู่"
+
+msgid "The package changed after it was verified."
+msgstr "แพ็กเกจมีการเปลี่ยนแปลงหลังจากตรวจสอบแล้ว"
+
+msgid "The release file is not hosted on GitHub."
+msgstr "ไฟล์รุ่นที่เผยแพร่ไม่ได้โฮสต์บน GitHub"
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "ไฟล์รุ่นที่เผยแพร่ไม่ใช่รุ่นบน GitHub ของโปรเจกต์นี้"
+
+msgid "The release file is unexpectedly large."
+msgstr "ไฟล์รุ่นที่เผยแพร่มีขนาดใหญ่ผิดปกติ"
+
+msgid "The release file was not available."
+msgstr "ไม่พบไฟล์รุ่นที่เผยแพร่"
+
+msgid "The release has no app zip."
+msgstr "รุ่นที่เผยแพร่ไม่มีไฟล์ zip ของแอป"
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "รุ่นที่เผยแพร่ไม่มีค่าตรวจสอบให้ยืนยัน — กำลังเปิดหน้ารุ่น"
+
+msgid "The release zip contains a symbolic link."
+msgstr "ไฟล์ zip ของรุ่นที่เผยแพร่มีซิมลิงก์"
+
+msgid "The release zip contains an unsafe path."
+msgstr "ไฟล์ zip ของรุ่นที่เผยแพร่มีพาธที่ไม่ปลอดภัย"
+
+msgid "The release zip could not be opened."
+msgstr "เปิดไฟล์ zip ของรุ่นที่เผยแพร่ไม่ได้"
+
+msgid "The release zip could not be read."
+msgstr "อ่านไฟล์ zip ของรุ่นที่เผยแพร่ไม่ได้"
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "ไฟล์ zip ของรุ่นที่เผยแพร่ไม่มี {} ในระดับบนสุด"
+
+msgid "The release zip has too many files."
+msgstr "ไฟล์ zip ของรุ่นที่เผยแพร่มีไฟล์มากเกินไป"
+
+msgid "The release zip is unexpectedly large."
+msgstr "ไฟล์ zip ของรุ่นที่เผยแพร่มีขนาดใหญ่ผิดปกติ"
+
+msgid "The signature could not be checked."
+msgstr "ตรวจสอบลายเซ็นไม่ได้"
+
+msgid "The update failed verification: {}"
+msgstr "การอัปเดตไม่ผ่านการตรวจสอบ: {}"
+
+msgid "Theme"
+msgstr "ธีม"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "บิลด์นี้ไม่มีหมายเลขเวอร์ชันให้ตรวจสอบ — กำลังเปิดหน้ารุ่น"
+
+msgid "This build has no version number to compare."
+msgstr "บิลด์นี้ไม่มีหมายเลขเวอร์ชันให้เปรียบเทียบ"
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "คีย์นี้ไม่มีวงเงินเครดิต การใช้งานจึงแสดงเป็นค่าใช้จ่ายเท่านั้น"
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "แพ็กเกจนี้ไม่รวมโควตา Bot — การใช้งานคิดค่าบริการตามการใช้จริง"
+
+msgid "This {}"
+msgstr "{} เครื่องนี้"
+
+msgid "Thu"
+msgstr "พฤ."
+
+msgid "Thursday"
+msgstr "วันพฤหัสบดี"
+
+msgid "TokenMon Alert"
+msgstr "การแจ้งเตือน TokenMon"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon แทนที่ตัวเองจากโฟลเดอร์นี้ไม่ได้"
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon สร้างไอคอนในถาดระบบไม่ได้ ({})\n\nหาก Windows Explorer ยังเริ่มทำงานไม่เสร็จ ให้เริ่ม TokenMon อีกครั้งในอีกสักครู่ ไฟล์บันทึกอยู่ใน {}"
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon ตั้งค่าตัวเองไม่ได้ ({})\n\nไฟล์บันทึกอยู่ใน {}"
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon ตั้งค่าช่องทางอินสแตนซ์เดียวไม่ได้ ({})\n\nไฟล์บันทึกอยู่ใน {}"
+
+msgid "TokenMon could not start"
+msgstr "TokenMon เริ่มทำงานไม่ได้"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon ไม่มีเซิร์ฟเวอร์และไม่เคยอ่านหรือเก็บรหัสผ่านของคุณ เมื่อคุณลงชื่อเข้าใช้ หน้าของผู้ให้บริการเองจะจัดการการเข้าสู่ระบบ TokenMon เก็บเฉพาะเซสชันที่จำเป็น โดยเข้ารหัสด้วยบัญชี Windows ของคุณ (การปกป้องข้อมูลของ Windows) เสมอ บนพีซีเครื่องนี้ที่ %LOCALAPPDATA%\\TokenMon เซสชันจะถูกส่งไปยังผู้ให้บริการที่เป็นเจ้าของเท่านั้น และการออกจากระบบจะลบเซสชันนั้น"
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "ติดตั้ง TokenMon {} แล้ว ออกจากแล้วเปิด TokenMon ใหม่เพื่อให้เสร็จสิ้น"
+
+msgid "Tokens this month"
+msgstr "โทเค็นเดือนนี้"
+
+msgid "Top Models by Spend"
+msgstr "โมเดลที่ใช้จ่ายสูงสุด"
+
+msgid "Total"
+msgstr "รวม"
+
+msgid "Total spend"
+msgstr "ค่าใช้จ่ายรวม"
+
+msgid "Total spent"
+msgstr "ใช้จ่ายรวม"
+
+msgid "Total tokens"
+msgstr "โทเค็นรวม"
+
+msgid "Try Again"
+msgstr "ลองอีกครั้ง"
+
+msgid "Tue"
+msgstr "อ."
+
+msgid "Tuesday"
+msgstr "วันอังคาร"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "เปิดผู้ให้บริการเพื่อแสดงแท็บในเมนู ลากแถวเพื่อกำหนดลำดับของแท็บ การ์ดภาพรวม และกราฟบนแถบเมนู"
+
+msgid "Undo"
+msgstr "เลิกทำ"
+
+msgid "Unexpected HTML response"
+msgstr "การตอบกลับ HTML ที่ไม่คาดคิด"
+
+msgid "Unexpected release payload"
+msgstr "ข้อมูลรุ่นที่เผยแพร่ที่ไม่คาดคิด"
+
+msgid "Unrecognized Go status response."
+msgstr "การตอบกลับสถานะ Go ที่ไม่รู้จัก"
+
+msgid "Up {}, {}"
+msgstr "เพิ่มขึ้น {}, {}"
+
+msgid "Update available"
+msgstr "มีการอัปเดต"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "ตรวจหาการอัปเดตไม่สำเร็จ: ถึงขีดจำกัดอัตราของ GitHub แล้ว จะลองใหม่ภายหลัง"
+
+msgid "Update check failed: {}"
+msgstr "ตรวจหาการอัปเดตไม่สำเร็จ: {}"
+
+msgid "Update to {}…"
+msgstr "อัปเดตเป็น {}…"
+
+msgid "Updates"
+msgstr "การอัปเดต"
+
+msgid "Usage Breakdown"
+msgstr "รายละเอียดการใช้งาน"
+
+msgid "Usage Pool Monthly"
+msgstr "พูลการใช้งานรายเดือน"
+
+msgid "Usage Pool Weekly"
+msgstr "พูลการใช้งานรายสัปดาห์"
+
+msgid "Usage Pool {}"
+msgstr "พูลการใช้งาน {}"
+
+msgid "Usage Today"
+msgstr "การใช้งานวันนี้"
+
+msgid "Usage Yesterday"
+msgstr "การใช้งานเมื่อวาน"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "คำขอข้อมูลการใช้งานล้มเหลว (HTTP {})"
+
+msgid "Usage {}"
+msgstr "การใช้งาน {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "ใช้เพิ่มได้สูงสุด {}% วันนี้ เพื่อให้พอใช้ทั้งเดือน"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "ใช้เพิ่มได้สูงสุด {}% วันนี้ เพื่อให้พอใช้ทั้งสัปดาห์"
+
+msgid "Version {}"
+msgstr "เวอร์ชัน {}"
+
+msgid "View all"
+msgstr "ดูทั้งหมด"
+
+msgid "Voice"
+msgstr "เสียง"
+
+msgid "Wed"
+msgstr "พ."
+
+msgid "Wednesday"
+msgstr "วันพุธ"
+
+msgid "Weekly"
+msgstr "รายสัปดาห์"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "การใช้งาน SuperGrok รายสัปดาห์อยู่ที่ {}% (เกณฑ์ {}%)"
+
+msgid "Weekly · {}"
+msgstr "รายสัปดาห์ · {}"
+
+msgid "While idle"
+msgstr "เมื่อไม่ได้ใช้งาน"
+
+msgid "While menu is open"
+msgstr "เมื่อเมนูเปิดอยู่"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows จะบล็อกไม่ให้เปิดไฟล์ที่ดาวน์โหลดซึ่งไม่ได้ลงนามนี้"
+
+msgid "Yes"
+msgstr "ใช่"
+
+msgid "You"
+msgstr "คุณ"
+
+msgid "You're up to date."
+msgstr "เป็นเวอร์ชันล่าสุดแล้ว"
+
+msgid "about {}"
+msgstr "ประมาณ {}"
+
+msgid "no listed price"
+msgstr "ไม่มีราคาที่แสดงไว้"
+
+msgid "on this {}"
+msgstr "บน {} เครื่องนี้"
+
+msgid "revealed"
+msgstr "แสดงแล้ว"
+
+msgid "tokens"
+msgstr "โทเค็น"
+
+msgid "tokens on this {}"
+msgstr "โทเค็นบน {} เครื่องนี้"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "กราฟแท่ง {}"
+
+msgid "{} days"
+msgstr "{} วัน"
+
+msgid "{} hours"
+msgstr "{} ชั่วโมง"
+
+msgid "{} hr"
+msgstr "{} ชม."
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} กำลังจำกัดอัตราคำขอ จะลองใหม่ภายหลัง"
+
+msgid "{} less than {}"
+msgstr "{} น้อยกว่า {}"
+
+msgid "{} min"
+msgstr "{} นาที"
+
+msgid "{} minutes"
+msgstr "{} นาที"
+
+msgid "{} more than {}"
+msgstr "{} มากกว่า {}"
+
+msgid "{} network error: {}"
+msgstr "ข้อผิดพลาดเครือข่ายของ {}: {}"
+
+msgid "{} of credits left"
+msgstr "เครดิตเหลือ {}"
+
+msgid "{} of {} · {} left"
+msgstr "{} จาก {} · เหลือ {}"
+
+msgid "{} on this {}"
+msgstr "{} บน {} เครื่องนี้"
+
+msgid "{} response error: {}"
+msgstr "ข้อผิดพลาดการตอบกลับของ {}: {}"
+
+msgid "{} sec"
+msgstr "{} วินาที"
+
+msgid "{} session expired. Sign in again."
+msgstr "เซสชัน {} หมดอายุ ลงชื่อเข้าใช้อีกครั้ง"
+
+msgid "{} tokens"
+msgstr "{} โทเค็น"
+
+msgid "{} tokens on this {}"
+msgstr "{} โทเค็นบน {} เครื่องนี้"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "การใช้งาน {} อยู่ที่ {}% (เกณฑ์ {}%)"
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} เทียบกับ {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} เทียบกับ {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% ของช่วง 5 ชั่วโมง"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% ของรายสัปดาห์"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% ของส่วนแบ่งรายสัปดาห์"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "ใช้ไป {}%"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{}% ของรายเดือน · {}% ของโควตารายวัน"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{}% ของพูลรายเดือนก่อนหน้า"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{}% ของพูลรายสัปดาห์ก่อนหน้า"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{}% ของรายสัปดาห์ · {}% ของโควตารายวัน"
+
+msgid "{}, about {}"
+msgstr "{} ประมาณ {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "ช่วง {} วัน"
+
+msgid "{}-Hour Window"
+msgstr "ช่วง {} ชั่วโมง"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} โทเค็น"
+
+msgid "{}a"
+msgstr "{} AM"
+
+msgid "{}p"
+msgstr "{} PM"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— เครดิต"
+
+msgid "— Monthly"
+msgstr "— รายเดือน"
+
+msgid "— Weekly"
+msgstr "— รายสัปดาห์"
+
+msgid "← Back"
+msgstr "← กลับ"

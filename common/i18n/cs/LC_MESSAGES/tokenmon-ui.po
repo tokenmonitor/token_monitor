@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0 % z {} % denního limitu"
+
+msgid "1 day"
+msgstr "1 den"
+
+msgid "1 hour"
+msgstr "1 hodina"
+
+msgid "1 minute"
+msgstr "1 minuta"
+
+msgid "5-Hour"
+msgstr "5 hodin"
+
+msgid "5-Hour Window"
+msgstr "5hodinové okno"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (ostatní modely)"
+
+msgid "Account credits"
+msgstr "Kredity účtu"
+
+msgid "Accounts"
+msgstr "Účty"
+
+msgid "Add Key"
+msgstr "Přidat klíč"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "Přidejte klíč API OpenRouter, aby se načetlo využití."
+
+msgid "Alert at {}%"
+msgstr "Upozornit při {} %"
+
+msgid "Alerts"
+msgstr "Upozornění"
+
+msgid "Apr"
+msgstr "dub"
+
+msgid "April"
+msgstr "duben"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "Opravdu chcete ukončit TokenMon?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "Opravdu se chcete odhlásit z {}?"
+
+msgid "Aug"
+msgstr "srp"
+
+msgid "August"
+msgstr "srpen"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Auto + Composer"
+msgstr "Auto + Composer"
+
+msgid "Back"
+msgstr "Zpět"
+
+msgid "Back to the sign-in page"
+msgstr "Zpět na přihlašovací stránku"
+
+msgid "Bars update between polls · week totals above"
+msgstr "Pruhy se aktualizují mezi kontrolami · týdenní součty výše"
+
+msgid "Bot to Bot"
+msgstr "Bot to Bot"
+
+msgid "Cache read"
+msgstr "Čtení z mezipaměti"
+
+msgid "Cache write"
+msgstr "Zápis do mezipaměti"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Kategorie zobrazené v rozpisu Grok."
+
+msgid "Chat"
+msgstr "Chat"
+
+msgid "Check automatically"
+msgstr "Kontrolovat automaticky"
+
+msgid "Check for Updates"
+msgstr "Zkontrolovat aktualizace"
+
+msgid "Checking for updates…"
+msgstr "Kontrola aktualizací…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "Zkontroluje na GitHubu novější verzi. Aktualizace stáhne verzi a nahradí tuto kopii TokenMon."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Vyberte, které grafy zůstanou připnuté na řádku nabídek."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "ID organizace Claude nebylo v relaci nalezeno. Přihlaste se znovu."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Vymazání historie neresetuje týdenní fond SuperGrok."
+
+msgid "Clear…"
+msgstr "Vymazat…"
+
+msgid "Close popup"
+msgstr "Zavřít okno"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "Přístup ke Codex je pro tento účet momentálně zablokován."
+
+msgid "Collapsed"
+msgstr "Sbaleno"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Dokončete přihlášení ve vyskakovacím okně výše."
+
+msgid "Connected with an API key"
+msgstr "Připojeno pomocí klíče API"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "Načtení dat konzole selhalo — zobrazuje se místní odhad."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "Relace konzole vypršela — zobrazuje se místní odhad. Pro oficiální údaje se přihlaste znovu."
+
+msgid "Copy"
+msgstr "Kopírovat"
+
+msgid "Could not build the window: {}"
+msgstr "Nepodařilo se vytvořit okno: {}"
+
+msgid "Could not download the update: {}"
+msgstr "Nepodařilo se stáhnout aktualizaci: {}"
+
+msgid "Could not install the update: {}"
+msgstr "Nepodařilo se nainstalovat aktualizaci: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "Nepodařilo se otevřít databázi využití OpenCode: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "Nepodařilo se zpracovat odpověď o využití: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "Nepodařilo se načíst využití OpenCode: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "Nepodařilo se načíst pracovní prostory OpenCode."
+
+msgid "Could not read local OpenCode usage."
+msgstr "Nepodařilo se načíst místní využití OpenCode."
+
+msgid "Could not read the update: {}"
+msgstr "Nepodařilo se načíst aktualizaci: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "Nepodařilo se spustit vestavěný prohlížeč: {}"
+
+msgid "Could not write the export: {}"
+msgstr "Nepodařilo se zapsat export: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Přihlášená relace zatím nebyla nalezena. Dokončete přihlášení a zkuste to znovu."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "Nepodařilo se bezpečně uložit vaše přihlášení. TokenMon nikdy neukládá přihlašovací údaje nezašifrované. Zkontrolujte, zda váš účet Windows může používat ochranu dat, a zkuste to znovu."
+
+msgid "Credit Budget"
+msgstr "Rozpočet kreditů"
+
+msgid "Credit limit"
+msgstr "Limit kreditů"
+
+msgid "Credits purchased"
+msgstr "Zakoupené kredity"
+
+msgid "Credits used"
+msgstr "Využité kredity"
+
+msgid "Cursor dashboard"
+msgstr "Panel Cursor"
+
+msgid "Cut"
+msgstr "Vyjmout"
+
+msgid "Daily"
+msgstr "Den"
+
+msgid "Daily Budget"
+msgstr "Denní rozpočet"
+
+msgid "Dark"
+msgstr "Tmavý"
+
+msgid "Data"
+msgstr "Data"
+
+msgid "Dec"
+msgstr "pro"
+
+msgid "December"
+msgstr "prosinec"
+
+msgid "Down {}, {}"
+msgstr "Méně o {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Stáhnout, ověřit a nainstalovat TokenMon {}"
+
+msgid "Edit"
+msgstr "Upravit"
+
+msgid "Empty usage response from Grok."
+msgstr "Prázdná odpověď o využití od Grok."
+
+msgid "Enter an OpenRouter API key."
+msgstr "Zadejte klíč API OpenRouter."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Odhad z místních relací — pro přesnost konzole se přihlaste."
+
+msgid "Expanded"
+msgstr "Rozbaleno"
+
+msgid "Expected JSON object"
+msgstr "Očekáván objekt JSON"
+
+msgid "Expected events JSON object"
+msgstr "Očekáván objekt JSON s událostmi"
+
+msgid "Export history"
+msgstr "Exportovat historii"
+
+msgid "Feb"
+msgstr "úno"
+
+msgid "February"
+msgstr "únor"
+
+msgid "Finish Sign-In"
+msgstr "Dokončit přihlášení"
+
+msgid "Finishing sign-in…"
+msgstr "Dokončování přihlášení…"
+
+msgid "Finishing…"
+msgstr "Dokončování…"
+
+msgid "Forward →"
+msgstr "Vpřed →"
+
+msgid "Fri"
+msgstr "Pá"
+
+msgid "Friday"
+msgstr "Pátek"
+
+msgid "General"
+msgstr "Obecné"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot není u tohoto účtu Cursor k dispozici."
+
+msgid "Grok categories"
+msgstr "Kategorie Grok"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot používá váš účet Cursor."
+
+msgid "Group chats"
+msgstr "Skupinové chaty"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "Úložiště historie není k dispozici — využití se uchovává jen pro tuto relaci a po restartu zmizí."
+
+msgid "Hourly"
+msgstr "Po hodinách"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Vstup"
+
+msgid "Input tokens"
+msgstr "Vstupní tokeny"
+
+msgid "Installing TokenMon {}"
+msgstr "Instalace TokenMon {}"
+
+msgid "Installing update…"
+msgstr "Instalace aktualizace…"
+
+msgid "Jan"
+msgstr "led"
+
+msgid "January"
+msgstr "leden"
+
+msgid "Jul"
+msgstr "čvc"
+
+msgid "July"
+msgstr "červenec"
+
+msgid "Jun"
+msgstr "čvn"
+
+msgid "June"
+msgstr "červen"
+
+msgid "Key limit"
+msgstr "Limit klíče"
+
+msgid "Key spending limit"
+msgstr "Limit útraty klíče"
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Last refresh: {}"
+msgstr "Poslední obnovení: {}"
+
+msgid "Launch at Login"
+msgstr "Spouštět při přihlášení"
+
+msgid "Light"
+msgstr "Světlý"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Limit dosažen · Čas resetu již uplynul"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Limit dosažen · Čas resetu není k dispozici"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Limit dosažen · Reset za méně než minutu"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Limit dosažen · Reset za {}"
+
+msgid "Limit reached · Window not reported"
+msgstr "Limit dosažen · Okno nebylo nahlášeno"
+
+msgid "Local estimate"
+msgstr "Místní odhad"
+
+msgid "Local history"
+msgstr "Místní historie"
+
+msgid "Malformed response body"
+msgstr "Neplatné tělo odpovědi"
+
+msgid "Malformed session payload"
+msgstr "Neplatná data relace"
+
+msgid "Mar"
+msgstr "bře"
+
+msgid "March"
+msgstr "březen"
+
+msgid "May"
+msgstr "květen"
+
+msgid "Menu Bar"
+msgstr "Řádek nabídek"
+
+msgid "Mixed"
+msgstr "Smíšené"
+
+msgid "Models This Month"
+msgstr "Modely tento měsíc"
+
+msgid "Mon"
+msgstr "Po"
+
+msgid "Monday"
+msgstr "Pondělí"
+
+msgid "Monthly"
+msgstr "Měsíčně"
+
+msgid "Monthly spend"
+msgstr "Měsíční výdaje"
+
+msgid "Network error: {}"
+msgstr "Chyba sítě: {}"
+
+msgid "New this month"
+msgstr "Nové tento měsíc"
+
+msgid "Next expires {}"
+msgstr "Další vyprší {}"
+
+msgid "Next week"
+msgstr "Příští týden"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "Cookie relace ChatGPT nebyla nalezena. Dokončete přihlášení na chatgpt.com a klikněte na „Zachytit relaci“."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Cookie relace Claude nebyla nalezena. Dokončete přihlášení na claude.ai a klikněte na „Zachytit relaci“."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Cookie relace Cursor nebyla nalezena. Přihlašujte se, dokud neuvidíte panel využití, a klikněte na „Zachytit relaci“."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "Tento účet nemá předplatné Go (nebo místo Go drží jiný člen)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "Tento účet nemá nárok Grok Bot. Grokbot vyžaduje tarif Cursor nebo SuperGrok, který jej zahrnuje."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Dnes zatím žádná aktivita v Grok, Grokbot, OpenCode, Cursor ani Claude."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "Cookie relace konzole OpenCode nebyla nalezena. Přihlašujte se, dokud neuvidíte konzoli, a klikněte na „Dokončit přihlášení“."
+
+msgid "No OpenCode workspace on this account."
+msgstr "Tento účet nemá pracovní prostor OpenCode."
+
+msgid "No activity recorded on this day."
+msgstr "V tento den nebyla zaznamenána žádná aktivita."
+
+msgid "No budget"
+msgstr "Bez rozpočtu"
+
+msgid "No credit limit"
+msgstr "Bez limitu kreditů"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Bez limitu kreditů — utraceno {} na tomto klíči"
+
+msgid "No installer was published — opening the release page."
+msgstr "Instalační program nebyl zveřejněn — otevírá se stránka verze."
+
+msgid "No price"
+msgstr "Bez ceny"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "Cookies relace nebyla nalezena. Dokončete přihlášení a klikněte na „Zachytit relaci“."
+
+msgid "No usage data yet."
+msgstr "Zatím žádná data o využití."
+
+msgid "No usage in last 5h"
+msgstr "Žádné využití za posledních 5 h"
+
+msgid "No usage recorded {}"
+msgstr "Žádné využití: {}"
+
+msgid "No usage yet · {}% today"
+msgstr "Zatím žádné využití · {} % dnes"
+
+msgid "No usage yet · {}%/day"
+msgstr "Zatím žádné využití · {} %/den"
+
+msgid "No {} data yet"
+msgstr "Zatím žádná data: {}"
+
+msgid "No {} history"
+msgstr "Žádná historie: {}"
+
+msgid "No {} history (recorded since {})"
+msgstr "Žádná historie: {} (zaznamenává se od {})"
+
+msgid "None"
+msgstr "Žádné"
+
+msgid "Not connected"
+msgstr "Nepřipojeno"
+
+msgid "Not signed in"
+msgstr "Nepřihlášeno"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "Upozornit, když využití překročí práh"
+
+msgid "Nov"
+msgstr "lis"
+
+msgid "November"
+msgstr "listopad"
+
+msgid "Oct"
+msgstr "říj"
+
+msgid "October"
+msgstr "říjen"
+
+msgid "On pace: nothing extra to use today"
+msgstr "V normě: dnes není nic navíc k využití"
+
+msgid "Open Overview"
+msgstr "Otevřít přehled"
+
+msgid "Open {}"
+msgstr "Otevřít {}"
+
+msgid "OpenCode console"
+msgstr "Konzole OpenCode"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "Databáze využití OpenCode nebyla nalezena v {}. Nainstalujte a používejte OpenCode, aby se využití sledovalo."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter odmítl klíč API. Zkontrolujte jej nebo jej vyměňte."
+
+msgid "Other"
+msgstr "Ostatní"
+
+msgid "Output"
+msgstr "Výstup"
+
+msgid "Output tokens"
+msgstr "Výstupní tokeny"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "Překročeno o {} %: zpomalte, aby to vydrželo celý měsíc"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "Překročeno o {} %: zpomalte, aby to vydrželo celý týden"
+
+msgid "Over today's allowance"
+msgstr "Překročen denní limit"
+
+msgid "Paste"
+msgstr "Vložit"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "Vložte klíč API (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Vložte klíč API OpenRouter a sledujte útratu vůči zakoupeným kreditům."
+
+msgid "Previous week"
+msgstr "Předchozí týden"
+
+msgid "Providers"
+msgstr "Poskytovatelé"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "Poskytovatelé sledovaní upozorněním se na pozadí dál obnovují."
+
+msgid "Quit TokenMon"
+msgstr "Ukončit TokenMon"
+
+msgid "Rate limited. Retrying later."
+msgstr "Překročen limit požadavků. Další pokus později."
+
+msgid "Re-authenticate…"
+msgstr "Znovu ověřit…"
+
+msgid "Refresh"
+msgstr "Obnovit"
+
+msgid "Refreshing…"
+msgstr "Obnovování…"
+
+msgid "Release carries no usable version tag"
+msgstr "Verze neobsahuje použitelný štítek verze"
+
+msgid "Release payload is too large"
+msgstr "Data verze jsou příliš velká"
+
+msgid "Reload"
+msgstr "Načíst znovu"
+
+msgid "Remaining"
+msgstr "Zbývá"
+
+msgid "Replace API Key…"
+msgstr "Nahradit klíč API…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "Požadavek zablokován ochranou proti robotům (HTTP {}). Zkouší se znovu."
+
+msgid "Request cancelled"
+msgstr "Požadavek zrušen"
+
+msgid "Resets 1 hour ago"
+msgstr "Reset byl před 1 hodinou"
+
+msgid "Resets 1 minute ago"
+msgstr "Reset byl před 1 minutou"
+
+msgid "Resets 1 second ago"
+msgstr "Reset byl před 1 sekundou"
+
+msgid "Resets available"
+msgstr "Reset je k dispozici"
+
+msgid "Resets in 1 hour"
+msgstr "Reset za 1 hodinu"
+
+msgid "Resets in 1 minute"
+msgstr "Reset za 1 minutu"
+
+msgid "Resets in 1 second"
+msgstr "Reset za 1 sekundu"
+
+msgid "Resets in {} days"
+msgstr "Reset za {} dní"
+
+msgid "Resets in {} hours"
+msgstr "Reset za {} h"
+
+msgid "Resets in {} minutes"
+msgstr "Reset za {} min"
+
+msgid "Resets in {} seconds"
+msgstr "Reset za {} s"
+
+msgid "Resets now"
+msgstr "Reset nyní"
+
+msgid "Resets tomorrow"
+msgstr "Reset zítra"
+
+msgid "Resets yesterday"
+msgstr "Reset byl včera"
+
+msgid "Resets {}"
+msgstr "Reset: {}"
+
+msgid "Resets {} days ago"
+msgstr "Reset byl před {} dny"
+
+msgid "Resets {} hours ago"
+msgstr "Reset byl před {} h"
+
+msgid "Resets {} minutes ago"
+msgstr "Reset byl před {} min"
+
+msgid "Resets {} seconds ago"
+msgstr "Reset byl před {} s"
+
+msgid "Response error: {}"
+msgstr "Chyba odpovědi: {}"
+
+msgid "Response too large"
+msgstr "Odpověď je příliš velká"
+
+msgid "Routines"
+msgstr "Rutiny"
+
+msgid "Same as {}"
+msgstr "Stejné jako {}"
+
+msgid "Sat"
+msgstr "So"
+
+msgid "Saturday"
+msgstr "Sobota"
+
+msgid "Save"
+msgstr "Uložit"
+
+msgid "Save Key"
+msgstr "Uložit klíč"
+
+msgid "Saved usage-limit resets"
+msgstr "Uložené resety limitů využití"
+
+msgid "Select All"
+msgstr "Vybrat vše"
+
+msgid "Sep"
+msgstr "zář"
+
+msgid "September"
+msgstr "září"
+
+msgid "Session expired. Please sign in again."
+msgstr "Relace vypršela. Přihlaste se znovu."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "Relace vypršela. Přihlaste se znovu, aby se načetlo využití."
+
+msgid "Session expired. Sign in again."
+msgstr "Relace vypršela. Přihlaste se znovu."
+
+msgid "Settings"
+msgstr "Nastavení"
+
+msgid "Settings…"
+msgstr "Nastavení…"
+
+msgid "Show TokenMon"
+msgstr "Zobrazit TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "Zobrazit TokenMon v kontextové nabídce plochy"
+
+msgid "Show less"
+msgstr "Zobrazit méně"
+
+msgid "Show selected provider only"
+msgstr "Zobrazit jen vybraného poskytovatele"
+
+msgid "Showing data from {} ago."
+msgstr "Data zobrazena před {}."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Zobrazuje se místní odhad. Přihlaste se k OpenCode pro oficiální využití Go."
+
+msgid "Sign In Again…"
+msgstr "Přihlásit znovu…"
+
+msgid "Sign In to {}…"
+msgstr "Přihlásit k {}…"
+
+msgid "Sign In…"
+msgstr "Přihlásit…"
+
+msgid "Sign Out"
+msgstr "Odhlásit"
+
+msgid "Sign in to ChatGPT"
+msgstr "Přihlásit k ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "Přihlásit ke Claude"
+
+msgid "Sign in to Cursor"
+msgstr "Přihlásit ke Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Přihlaste se ke Cursor, aby se načetl váš nárok Grokbot."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "Přihlaste se ke Cursor, aby se načetl váš týdenní nárok Grokbot. Grokbot se účtuje přes Cursor, i když jej hradí tarif SuperGrok."
+
+msgid "Sign in to Grok"
+msgstr "Přihlásit ke Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "Přihlásit k OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "Přihlaste se na chatgpt.com, aby se načetlo 5hodinové a týdenní využití Codex."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "Přihlaste se na claude.ai, aby se načetlo 5hodinové a týdenní využití."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Přihlaste se na cursor.com, aby se načetlo využití Total, Auto a API."
+
+msgid "Sign in to load usage."
+msgstr "Přihlaste se, aby se načetlo využití."
+
+msgid "Sign in to load your usage."
+msgstr "Přihlaste se, aby se načetlo vaše využití."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Přihlaste se do konzole OpenCode, aby se načetlo oficiální využití Go."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "Přihlaste se do konzole OpenCode, aby se načetlo oficiální průběžné, týdenní a měsíční využití."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "Přihlaste se do konzole OpenCode. Toto okno se samo zavře, jakmile se dostanete do pracovního prostoru."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "Přihlaste se ke svému účtu ChatGPT. Toto okno se samo zavře, jakmile se vrátíte na chatgpt.com."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Přihlaste se ke svému účtu Claude. Toto okno se samo zavře, jakmile se vrátíte na claude.ai."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Přihlaste se ke svému účtu Cursor. Toto okno se samo zavře, jakmile se dostanete na panel."
+
+msgid "Sign in to {} to load usage."
+msgstr "Přihlaste se k {}, aby se načetlo využití."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Přihlaste se účtem Grok / xAI. Toto okno se samo zavře, jakmile se vrátíte na grok.com."
+
+msgid "Sign out"
+msgstr "Odhlásit"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "Přihlášení se nepodařilo otevřít: neplatná konfigurace přihlášení ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "Přihlášení se nepodařilo otevřít: Microsoft Edge WebView2 Runtime chybí nebo se nespustil. Nainstalujte jej z {} a zkuste to znovu."
+
+msgid "Sign-in is not available on this system."
+msgstr "Přihlášení není v tomto systému k dispozici."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "Místo tokenu relace se vrátila přihlašovací stránka"
+
+msgid "Sign-in popup"
+msgstr "Přihlašovací okno"
+
+msgid "Signature verification is only available on Windows."
+msgstr "Ověření podpisu je k dispozici jen ve Windows."
+
+msgid "Signed In"
+msgstr "Přihlášeno"
+
+msgid "Signed in"
+msgstr "Přihlášeno"
+
+msgid "Signed in as {}"
+msgstr "Přihlášen jako {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Přihlášeno — čeká se na data o využití."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "Přihlášeni? Dokončete volbou „Dokončit přihlášení“."
+
+msgid "Spend this month"
+msgstr "Útrata tento měsíc"
+
+msgid "Spent today"
+msgstr "Utraceno dnes"
+
+msgid "Startup and Appearance"
+msgstr "Spuštění a vzhled"
+
+msgid "Stats"
+msgstr "Statistiky"
+
+msgid "Stop"
+msgstr "Zastavit"
+
+msgid "Sun"
+msgstr "Ne"
+
+msgid "Sunday"
+msgstr "Neděle"
+
+msgid "SuperGrok Categories"
+msgstr "Kategorie SuperGrok"
+
+msgid "SuperGrok History"
+msgstr "Historie SuperGrok"
+
+msgid "System"
+msgstr "Systém"
+
+msgid "System default"
+msgstr "Výchozí systémové"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "Nevypadá to jako klíč OpenRouter (očekává se sk-or-…)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "Konzole OpenCode odepřela přístup k tomuto pracovnímu prostoru."
+
+msgid "The app has no folder."
+msgstr "Aplikace nemá složku."
+
+msgid "The download does not declare a readable version."
+msgstr "Stažený soubor nedeklaruje čitelnou verzi."
+
+msgid "The download does not match the release checksum."
+msgstr "Stažený soubor neodpovídá kontrolnímu součtu verze."
+
+msgid "The download has no readable Info.plist."
+msgstr "Stažený soubor neobsahuje čitelný soubor Info.plist."
+
+msgid "The download is not TokenMon."
+msgstr "Stažený soubor není TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "Stažený soubor není aplikace TokenMon podepsaná stejným vývojářem."
+
+msgid "The download is not a Windows installer."
+msgstr "Stažený soubor není instalační program pro Windows."
+
+msgid "The download is not a Windows program."
+msgstr "Stažený soubor není program pro Windows."
+
+msgid "The download is not newer than this version."
+msgstr "Stažená verze není novější než tato."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "Stažený soubor není podepsán důvěryhodným vydavatelem."
+
+msgid "The download is not the version the release announced."
+msgstr "Stažená verze není verze oznámená ve vydání."
+
+msgid "The executable has no folder."
+msgstr "Spustitelný soubor nemá složku."
+
+msgid "The installer could not be read."
+msgstr "Instalační program se nepodařilo načíst."
+
+msgid "The installer does not declare a readable version."
+msgstr "Instalační program nedeklaruje čitelnou verzi."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "Řádek nabídek zobrazuje jen ikonu, procento a pruh využití aktivního poskytovatele."
+
+msgid "The package changed after it was verified."
+msgstr "Balíček se po ověření změnil."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "Soubor vydání není hostován na GitHubu."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "Soubor vydání není jedním z vydání tohoto projektu na GitHubu."
+
+msgid "The release file is unexpectedly large."
+msgstr "Soubor vydání je neočekávaně velký."
+
+msgid "The release file was not available."
+msgstr "Soubor vydání nebyl k dispozici."
+
+msgid "The release has no app zip."
+msgstr "Vydání neobsahuje zip aplikace."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "Vydání nemá kontrolní součet k ověření — otevírá se stránka vydání."
+
+msgid "The release zip contains a symbolic link."
+msgstr "Zip vydání obsahuje symbolický odkaz."
+
+msgid "The release zip contains an unsafe path."
+msgstr "Zip vydání obsahuje nebezpečnou cestu."
+
+msgid "The release zip could not be opened."
+msgstr "Zip vydání se nepodařilo otevřít."
+
+msgid "The release zip could not be read."
+msgstr "Zip vydání se nepodařilo načíst."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "Zip vydání neobsahuje {} na nejvyšší úrovni."
+
+msgid "The release zip has too many files."
+msgstr "Zip vydání obsahuje příliš mnoho souborů."
+
+msgid "The release zip is unexpectedly large."
+msgstr "Zip vydání je neočekávaně velký."
+
+msgid "The signature could not be checked."
+msgstr "Podpis se nepodařilo ověřit."
+
+msgid "The update failed verification: {}"
+msgstr "Aktualizace neprošla ověřením: {}"
+
+msgid "Theme"
+msgstr "Motiv"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "Toto sestavení nemá číslo verze pro porovnání — otevírá se stránka vydání."
+
+msgid "This build has no version number to compare."
+msgstr "Toto sestavení nemá číslo verze pro porovnání."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "Tento klíč nemá limit kreditů, takže se využití zobrazuje jen jako útrata."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "Tento tarif nezahrnuje nárok Bot — využití se účtuje podle spotřeby."
+
+msgid "This {}"
+msgstr "Tento {}"
+
+msgid "Thu"
+msgstr "Čt"
+
+msgid "Thursday"
+msgstr "Čtvrtek"
+
+msgid "TokenMon Alert"
+msgstr "Upozornění TokenMon"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon se z této složky nemůže nahradit."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon nemohl vytvořit ikonu v oznamovací oblasti ({}).\n\nPokud se Průzkumník Windows ještě spouští, spusťte TokenMon znovu za chvíli. Protokol je v {}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon se nepodařilo nastavit ({}).\n\nProtokol je v {}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon se nepodařilo nastavit kanál jediné instance ({}).\n\nProtokol je v {}."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon se nepodařilo spustit"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon nemá žádné servery a nikdy nečte ani neukládá vaše hesla. Když se přihlašujete, přihlášení obsluhuje stránka samotného poskytovatele; TokenMon uchovává jen relaci, kterou potřebuje, vždy zašifrovanou pomocí vašeho účtu Windows (ochrana dat Windows) na tomto počítači v %LOCALAPPDATA%\\TokenMon. Odesílá se jen poskytovateli, ke kterému patří, a odhlášením se smaže."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} je nainstalován. Ukončete a znovu otevřete TokenMon, aby se instalace dokončila."
+
+msgid "Tokens this month"
+msgstr "Tokeny tento měsíc"
+
+msgid "Top Models by Spend"
+msgstr "Nejnákladnější modely"
+
+msgid "Total"
+msgstr "Celkem"
+
+msgid "Total spend"
+msgstr "Celková útrata"
+
+msgid "Total spent"
+msgstr "Celkem utraceno"
+
+msgid "Total tokens"
+msgstr "Tokeny celkem"
+
+msgid "Try Again"
+msgstr "Zkusit znovu"
+
+msgid "Tue"
+msgstr "Út"
+
+msgid "Tuesday"
+msgstr "Úterý"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Zapněte poskytovatele, aby se jeho karta zobrazila v nabídce. Přetažením řádku nastavíte pořadí karet, karet přehledu a grafů na řádku nabídek."
+
+msgid "Undo"
+msgstr "Vrátit zpět"
+
+msgid "Unexpected HTML response"
+msgstr "Neočekávaná odpověď HTML"
+
+msgid "Unexpected release payload"
+msgstr "Neočekávaná data vydání"
+
+msgid "Unrecognized Go status response."
+msgstr "Nerozpoznaná odpověď o stavu Go."
+
+msgid "Up {}, {}"
+msgstr "Více o {}, {}"
+
+msgid "Update available"
+msgstr "Je k dispozici aktualizace"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "Kontrola aktualizací selhala: dosažen limit požadavků GitHub; další pokus později"
+
+msgid "Update check failed: {}"
+msgstr "Kontrola aktualizací selhala: {}"
+
+msgid "Update to {}…"
+msgstr "Aktualizovat na {}…"
+
+msgid "Updates"
+msgstr "Aktualizace"
+
+msgid "Usage Breakdown"
+msgstr "Rozpis využití"
+
+msgid "Usage Pool Monthly"
+msgstr "Fond využití měsíční"
+
+msgid "Usage Pool Weekly"
+msgstr "Fond využití týdenní"
+
+msgid "Usage Pool {}"
+msgstr "Fond využití {}"
+
+msgid "Usage Today"
+msgstr "Využití dnes"
+
+msgid "Usage Yesterday"
+msgstr "Využití včera"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "Požadavek na využití selhal (HTTP {})."
+
+msgid "Usage {}"
+msgstr "Využití {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Dnes můžete využít až o {} % více, aby to vydrželo celý měsíc"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Dnes můžete využít až o {} % více, aby to vydrželo celý týden"
+
+msgid "Version {}"
+msgstr "Verze {}"
+
+msgid "View all"
+msgstr "Zobrazit vše"
+
+msgid "Voice"
+msgstr "Hlas"
+
+msgid "Wed"
+msgstr "St"
+
+msgid "Wednesday"
+msgstr "Středa"
+
+msgid "Weekly"
+msgstr "Týdně"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "Týdenní využití SuperGrok je {} % (práh {} %)."
+
+msgid "Weekly · {}"
+msgstr "Týdně · {}"
+
+msgid "While idle"
+msgstr "Při nečinnosti"
+
+msgid "While menu is open"
+msgstr "Při otevřené nabídce"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows zablokuje otevření tohoto nepodepsaného souboru."
+
+msgid "Yes"
+msgstr "Ano"
+
+msgid "You"
+msgstr "Vy"
+
+msgid "You're up to date."
+msgstr "Máte nejnovější verzi."
+
+msgid "about {}"
+msgstr "asi {}"
+
+msgid "no listed price"
+msgstr "cena neuvedena"
+
+msgid "on this {}"
+msgstr "na tomto {}"
+
+msgid "revealed"
+msgstr "zobrazeno"
+
+msgid "tokens"
+msgstr "tokeny"
+
+msgid "tokens on this {}"
+msgstr "tokeny na tomto {}"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "Graf: {}"
+
+msgid "{} days"
+msgstr "{} dní"
+
+msgid "{} hours"
+msgstr "{} h"
+
+msgid "{} hr"
+msgstr "{} h"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} omezuje počet požadavků. Další pokus později."
+
+msgid "{} less than {}"
+msgstr "{} méně než {}"
+
+msgid "{} min"
+msgstr "{} min"
+
+msgid "{} minutes"
+msgstr "{} min"
+
+msgid "{} more than {}"
+msgstr "{} více než {}"
+
+msgid "{} network error: {}"
+msgstr "{}: chyba sítě: {}"
+
+msgid "{} of credits left"
+msgstr "Zbývá kreditů: {}"
+
+msgid "{} of {} · {} left"
+msgstr "{} z {} · zbývá {}"
+
+msgid "{} on this {}"
+msgstr "{} na tomto {}"
+
+msgid "{} response error: {}"
+msgstr "{}: chyba odpovědi: {}"
+
+msgid "{} sec"
+msgstr "{} s"
+
+msgid "{} session expired. Sign in again."
+msgstr "{}: relace vypršela. Přihlaste se znovu."
+
+msgid "{} tokens"
+msgstr "Tokenů: {}"
+
+msgid "{} tokens on this {}"
+msgstr "{} tokenů na tomto {}"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "Využití {}: {} % (práh {} %)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} oproti {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} oproti {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {} % 5hodinového okna"
+
+msgid "{} {}% of weekly"
+msgstr "{} {} % týdenního"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {} % týdenního podílu"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "Využito {} %"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{} % měsíčního · {} % denního limitu"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{} % předchozího měsíčního fondu"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{} % předchozího týdenního fondu"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{} % týdenního · {} % denního limitu"
+
+msgid "{}, about {}"
+msgstr "{}, asi {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "Okno: {} dní"
+
+msgid "{}-Hour Window"
+msgstr "Okno: {} h"
+
+msgid "{}: {} tokens"
+msgstr "{}: tokeny — {}"
+
+msgid "{}a"
+msgstr "{}a"
+
+msgid "{}p"
+msgstr "{}p"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Kredity"
+
+msgid "— Monthly"
+msgstr "— Měsíčně"
+
+msgid "— Weekly"
+msgstr "— Týdně"
+
+msgid "← Back"
+msgstr "← Zpět"

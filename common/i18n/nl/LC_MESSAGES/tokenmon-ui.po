@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0% van het daglimiet van {}%"
+
+msgid "1 day"
+msgstr "1 dag"
+
+msgid "1 hour"
+msgstr "1 uur"
+
+msgid "1 minute"
+msgstr "1 minuut"
+
+msgid "5-Hour"
+msgstr "5 uur"
+
+msgid "5-Hour Window"
+msgstr "Venster van 5 uur"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (overige modellen)"
+
+msgid "Account credits"
+msgstr "Accounttegoed"
+
+msgid "Accounts"
+msgstr "Accounts"
+
+msgid "Add Key"
+msgstr "Sleutel toevoegen"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "Voeg een OpenRouter-API-sleutel toe om het gebruik te laden."
+
+msgid "Alert at {}%"
+msgstr "Waarschuwing bij {}%"
+
+msgid "Alerts"
+msgstr "Waarschuwingen"
+
+msgid "Apr"
+msgstr "apr"
+
+msgid "April"
+msgstr "april"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "Weet u zeker dat u TokenMon wilt afsluiten?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "Weet u zeker dat u zich wilt afmelden bij {}?"
+
+msgid "Aug"
+msgstr "aug"
+
+msgid "August"
+msgstr "augustus"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Auto + Composer"
+msgstr "Auto + Composer"
+
+msgid "Back"
+msgstr "Terug"
+
+msgid "Back to the sign-in page"
+msgstr "Terug naar de aanmeldpagina"
+
+msgid "Bars update between polls · week totals above"
+msgstr "Balken worden tussen controles bijgewerkt · weektotalen hierboven"
+
+msgid "Bot to Bot"
+msgstr "Bot naar bot"
+
+msgid "Cache read"
+msgstr "Cache lezen"
+
+msgid "Cache write"
+msgstr "Cache schrijven"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Categorieën die in de Grok-uitsplitsing worden getoond."
+
+msgid "Chat"
+msgstr "Chat"
+
+msgid "Check automatically"
+msgstr "Automatisch controleren"
+
+msgid "Check for Updates"
+msgstr "Controleren op updates"
+
+msgid "Checking for updates…"
+msgstr "Controleren op updates…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "Zoekt op GitHub naar een nieuwere versie. Bijwerken downloadt de versie en vervangt deze kopie van TokenMon."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Kies welke grafieken in de menubalk vastgezet blijven."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "Claude-organisatie-id niet gevonden in de sessie. Meld u opnieuw aan."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Het wissen van de geschiedenis zet uw wekelijkse SuperGrok-tegoed niet terug."
+
+msgid "Clear…"
+msgstr "Wissen…"
+
+msgid "Close popup"
+msgstr "Pop-up sluiten"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "Toegang tot Codex is momenteel geblokkeerd voor dit account."
+
+msgid "Collapsed"
+msgstr "Samengevouwen"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Voltooi het aanmelden in de pop-up hierboven."
+
+msgid "Connected with an API key"
+msgstr "Verbonden met een API-sleutel"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "Ophalen via de console mislukt — lokale schatting wordt getoond."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "Consolesessie verlopen — lokale schatting wordt getoond. Meld u opnieuw aan voor officiële cijfers."
+
+msgid "Copy"
+msgstr "Kopiëren"
+
+msgid "Could not build the window: {}"
+msgstr "Kan het venster niet maken: {}"
+
+msgid "Could not download the update: {}"
+msgstr "Kan de update niet downloaden: {}"
+
+msgid "Could not install the update: {}"
+msgstr "Kan de update niet installeren: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "Kan de OpenCode-gebruiksdatabase niet openen: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "Kan het gebruiksantwoord niet verwerken: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "Kan het OpenCode-gebruik niet lezen: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "Kan de OpenCode-werkruimten niet lezen."
+
+msgid "Could not read local OpenCode usage."
+msgstr "Kan het lokale OpenCode-gebruik niet lezen."
+
+msgid "Could not read the update: {}"
+msgstr "Kan de update niet lezen: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "Kan de ingebouwde browser niet starten: {}"
+
+msgid "Could not write the export: {}"
+msgstr "Kan de export niet schrijven: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Nog geen aangemelde sessie gevonden. Voltooi het aanmelden en probeer het opnieuw."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "Kan uw aanmelding niet veilig opslaan. TokenMon slaat nooit inloggegevens onversleuteld op. Controleer of uw Windows-account gegevensbescherming kan gebruiken en probeer het opnieuw."
+
+msgid "Credit Budget"
+msgstr "Tegoedbudget"
+
+msgid "Credit limit"
+msgstr "Tegoedlimiet"
+
+msgid "Credits purchased"
+msgstr "Gekocht tegoed"
+
+msgid "Credits used"
+msgstr "Gebruikt tegoed"
+
+msgid "Cursor dashboard"
+msgstr "Cursor-dashboard"
+
+msgid "Cut"
+msgstr "Knippen"
+
+msgid "Daily"
+msgstr "Dagelijks"
+
+msgid "Daily Budget"
+msgstr "Dagbudget"
+
+msgid "Dark"
+msgstr "Donker"
+
+msgid "Data"
+msgstr "Gegevens"
+
+msgid "Dec"
+msgstr "dec"
+
+msgid "December"
+msgstr "december"
+
+msgid "Down {}, {}"
+msgstr "Omlaag {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "TokenMon {} downloaden, verifiëren en installeren"
+
+msgid "Edit"
+msgstr "Bewerken"
+
+msgid "Empty usage response from Grok."
+msgstr "Leeg gebruiksantwoord van Grok."
+
+msgid "Enter an OpenRouter API key."
+msgstr "Voer een OpenRouter-API-sleutel in."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Geschat op basis van lokale sessies — meld u aan voor de nauwkeurigheid van de console."
+
+msgid "Expanded"
+msgstr "Uitgevouwen"
+
+msgid "Expected JSON object"
+msgstr "JSON-object verwacht"
+
+msgid "Expected events JSON object"
+msgstr "JSON-object met gebeurtenissen verwacht"
+
+msgid "Export history"
+msgstr "Geschiedenis exporteren"
+
+msgid "Feb"
+msgstr "feb"
+
+msgid "February"
+msgstr "februari"
+
+msgid "Finish Sign-In"
+msgstr "Aanmelden voltooien"
+
+msgid "Finishing sign-in…"
+msgstr "Aanmelden wordt voltooid…"
+
+msgid "Finishing…"
+msgstr "Voltooien…"
+
+msgid "Forward →"
+msgstr "Vooruit →"
+
+msgid "Fri"
+msgstr "vr"
+
+msgid "Friday"
+msgstr "vrijdag"
+
+msgid "General"
+msgstr "Algemeen"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot is niet beschikbaar voor dit Cursor-account."
+
+msgid "Grok categories"
+msgstr "Grok-categorieën"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot gebruikt uw Cursor-account."
+
+msgid "Group chats"
+msgstr "Groepschats"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "Geschiedenisopslag niet beschikbaar — het gebruik wordt alleen voor deze sessie bewaard en gaat bij herstarten verloren."
+
+msgid "Hourly"
+msgstr "Per uur"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Invoer"
+
+msgid "Input tokens"
+msgstr "Invoertokens"
+
+msgid "Installing TokenMon {}"
+msgstr "TokenMon {} wordt geïnstalleerd"
+
+msgid "Installing update…"
+msgstr "Update wordt geïnstalleerd…"
+
+msgid "Jan"
+msgstr "jan"
+
+msgid "January"
+msgstr "januari"
+
+msgid "Jul"
+msgstr "jul"
+
+msgid "July"
+msgstr "juli"
+
+msgid "Jun"
+msgstr "jun"
+
+msgid "June"
+msgstr "juni"
+
+msgid "Key limit"
+msgstr "Sleutellimiet"
+
+msgid "Key spending limit"
+msgstr "Bestedingslimiet van sleutel"
+
+msgid "Language"
+msgstr "Taal"
+
+msgid "Last refresh: {}"
+msgstr "Laatst vernieuwd: {}"
+
+msgid "Launch at Login"
+msgstr "Openen bij aanmelden"
+
+msgid "Light"
+msgstr "Licht"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Limiet bereikt · Resettijd verstreken"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Limiet bereikt · Resettijd niet beschikbaar"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Limiet bereikt · Reset over minder dan een minuut"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Limiet bereikt · Reset over {}"
+
+msgid "Limit reached · Window not reported"
+msgstr "Limiet bereikt · Venster niet opgegeven"
+
+msgid "Local estimate"
+msgstr "Lokale schatting"
+
+msgid "Local history"
+msgstr "Lokale geschiedenis"
+
+msgid "Malformed response body"
+msgstr "Onjuist gevormde antwoordtekst"
+
+msgid "Malformed session payload"
+msgstr "Onjuist gevormde sessiegegevens"
+
+msgid "Mar"
+msgstr "mrt"
+
+msgid "March"
+msgstr "maart"
+
+msgid "May"
+msgstr "mei"
+
+msgid "Menu Bar"
+msgstr "Menubalk"
+
+msgid "Mixed"
+msgstr "Gemengd"
+
+msgid "Models This Month"
+msgstr "Modellen deze maand"
+
+msgid "Mon"
+msgstr "ma"
+
+msgid "Monday"
+msgstr "maandag"
+
+msgid "Monthly"
+msgstr "Maandelijks"
+
+msgid "Monthly spend"
+msgstr "Maandelijkse uitgaven"
+
+msgid "Network error: {}"
+msgstr "Netwerkfout: {}"
+
+msgid "New this month"
+msgstr "Nieuw deze maand"
+
+msgid "Next expires {}"
+msgstr "Volgende verloopt {}"
+
+msgid "Next week"
+msgstr "Volgende week"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "Geen ChatGPT-sessiecookie gevonden. Voltooi het aanmelden bij chatgpt.com en klik op Sessie vastleggen."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Geen Claude-sessiecookie gevonden. Voltooi het aanmelden bij claude.ai en klik op Sessie vastleggen."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Geen Cursor-sessiecookie gevonden. Meld u aan tot u het gebruiksdashboard ziet en klik op Sessie vastleggen."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "Geen Go-abonnement voor dit account (of een ander lid heeft de Go-plek)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "Geen Grok Bot-tegoed voor dit account. Grokbot vereist een Cursor- of SuperGrok-abonnement dat het bevat."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Vandaag nog geen activiteit van Grok, Grokbot, OpenCode, Cursor of Claude."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "Geen OpenCode-consolesessiecookie gevonden. Meld u aan tot u de console ziet en klik op Aanmelden voltooien."
+
+msgid "No OpenCode workspace on this account."
+msgstr "Geen OpenCode-werkruimte voor dit account."
+
+msgid "No activity recorded on this day."
+msgstr "Geen activiteit vastgelegd op deze dag."
+
+msgid "No budget"
+msgstr "Geen budget"
+
+msgid "No credit limit"
+msgstr "Geen tegoedlimiet"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Geen tegoedlimiet — {} uitgegeven met deze sleutel"
+
+msgid "No installer was published — opening the release page."
+msgstr "Er is geen installatieprogramma gepubliceerd — de releasepagina wordt geopend."
+
+msgid "No price"
+msgstr "Geen prijs"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "Geen sessiecookies gevonden. Voltooi het aanmelden en klik op Sessie vastleggen."
+
+msgid "No usage data yet."
+msgstr "Nog geen gebruiksgegevens."
+
+msgid "No usage in last 5h"
+msgstr "Geen gebruik in de afgelopen 5 uur"
+
+msgid "No usage recorded {}"
+msgstr "Geen gebruik vastgelegd {}"
+
+msgid "No usage yet · {}% today"
+msgstr "Nog geen gebruik · {}% vandaag"
+
+msgid "No usage yet · {}%/day"
+msgstr "Nog geen gebruik · {}%/dag"
+
+msgid "No {} data yet"
+msgstr "Nog geen {}-gegevens"
+
+msgid "No {} history"
+msgstr "Geen {}-geschiedenis"
+
+msgid "No {} history (recorded since {})"
+msgstr "Geen {}-geschiedenis (vastgelegd sinds {})"
+
+msgid "None"
+msgstr "Geen"
+
+msgid "Not connected"
+msgstr "Niet verbonden"
+
+msgid "Not signed in"
+msgstr "Niet aangemeld"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "Melden wanneer het gebruik de drempel overschrijdt"
+
+msgid "Nov"
+msgstr "nov"
+
+msgid "November"
+msgstr "november"
+
+msgid "Oct"
+msgstr "okt"
+
+msgid "October"
+msgstr "oktober"
+
+msgid "On pace: nothing extra to use today"
+msgstr "Op schema: vandaag niets extra te gebruiken"
+
+msgid "Open Overview"
+msgstr "Overzicht openen"
+
+msgid "Open {}"
+msgstr "{} openen"
+
+msgid "OpenCode console"
+msgstr "OpenCode-console"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "OpenCode-gebruiksdatabase niet gevonden op {}. Installeer en gebruik OpenCode om het gebruik bij te houden."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter heeft de API-sleutel geweigerd. Controleer of vervang de sleutel."
+
+msgid "Other"
+msgstr "Overig"
+
+msgid "Output"
+msgstr "Uitvoer"
+
+msgid "Output tokens"
+msgstr "Uitvoertokens"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "{}% over: gebruik minder om de hele maand toe te komen"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "{}% over: gebruik minder om de hele week toe te komen"
+
+msgid "Over today's allowance"
+msgstr "Boven het limiet van vandaag"
+
+msgid "Paste"
+msgstr "Plakken"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "Plak een API-sleutel (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Plak een OpenRouter-API-sleutel om de uitgaven te volgen ten opzichte van uw gekochte tegoed."
+
+msgid "Previous week"
+msgstr "Vorige week"
+
+msgid "Providers"
+msgstr "Providers"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "Providers die door de waarschuwing worden bewaakt, blijven op de achtergrond vernieuwen."
+
+msgid "Quit TokenMon"
+msgstr "TokenMon afsluiten"
+
+msgid "Rate limited. Retrying later."
+msgstr "Aanvraaglimiet bereikt. Later opnieuw proberen."
+
+msgid "Re-authenticate…"
+msgstr "Opnieuw verifiëren…"
+
+msgid "Refresh"
+msgstr "Vernieuwen"
+
+msgid "Refreshing…"
+msgstr "Vernieuwen…"
+
+msgid "Release carries no usable version tag"
+msgstr "Release bevat geen bruikbare versietag"
+
+msgid "Release payload is too large"
+msgstr "Releasegegevens zijn te groot"
+
+msgid "Reload"
+msgstr "Opnieuw laden"
+
+msgid "Remaining"
+msgstr "Resterend"
+
+msgid "Replace API Key…"
+msgstr "API-sleutel vervangen…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "Aanvraag geblokkeerd door een botbeveiligingscontrole (HTTP {}). Opnieuw proberen."
+
+msgid "Request cancelled"
+msgstr "Aanvraag geannuleerd"
+
+msgid "Resets 1 hour ago"
+msgstr "1 uur geleden gereset"
+
+msgid "Resets 1 minute ago"
+msgstr "1 minuut geleden gereset"
+
+msgid "Resets 1 second ago"
+msgstr "1 seconde geleden gereset"
+
+msgid "Resets available"
+msgstr "Resets beschikbaar"
+
+msgid "Resets in 1 hour"
+msgstr "Reset over 1 uur"
+
+msgid "Resets in 1 minute"
+msgstr "Reset over 1 minuut"
+
+msgid "Resets in 1 second"
+msgstr "Reset over 1 seconde"
+
+msgid "Resets in {} days"
+msgstr "Reset over {} dagen"
+
+msgid "Resets in {} hours"
+msgstr "Reset over {} uur"
+
+msgid "Resets in {} minutes"
+msgstr "Reset over {} minuten"
+
+msgid "Resets in {} seconds"
+msgstr "Reset over {} seconden"
+
+msgid "Resets now"
+msgstr "Wordt nu gereset"
+
+msgid "Resets tomorrow"
+msgstr "Reset morgen"
+
+msgid "Resets yesterday"
+msgstr "Gisteren gereset"
+
+msgid "Resets {}"
+msgstr "Reset {}"
+
+msgid "Resets {} days ago"
+msgstr "{} dagen geleden gereset"
+
+msgid "Resets {} hours ago"
+msgstr "{} uur geleden gereset"
+
+msgid "Resets {} minutes ago"
+msgstr "{} minuten geleden gereset"
+
+msgid "Resets {} seconds ago"
+msgstr "{} seconden geleden gereset"
+
+msgid "Response error: {}"
+msgstr "Antwoordfout: {}"
+
+msgid "Response too large"
+msgstr "Antwoord te groot"
+
+msgid "Routines"
+msgstr "Routines"
+
+msgid "Same as {}"
+msgstr "Hetzelfde als {}"
+
+msgid "Sat"
+msgstr "za"
+
+msgid "Saturday"
+msgstr "zaterdag"
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Save Key"
+msgstr "Sleutel opslaan"
+
+msgid "Saved usage-limit resets"
+msgstr "Opgeslagen resets van gebruikslimieten"
+
+msgid "Select All"
+msgstr "Alles selecteren"
+
+msgid "Sep"
+msgstr "sep"
+
+msgid "September"
+msgstr "september"
+
+msgid "Session expired. Please sign in again."
+msgstr "Sessie verlopen. Meld u opnieuw aan."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "Sessie verlopen. Meld u opnieuw aan om het gebruik te laden."
+
+msgid "Session expired. Sign in again."
+msgstr "Sessie verlopen. Meld u opnieuw aan."
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Settings…"
+msgstr "Instellingen…"
+
+msgid "Show TokenMon"
+msgstr "TokenMon tonen"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "TokenMon tonen in het rechtermuisknopmenu van het bureaublad"
+
+msgid "Show less"
+msgstr "Minder tonen"
+
+msgid "Show selected provider only"
+msgstr "Alleen geselecteerde provider tonen"
+
+msgid "Showing data from {} ago."
+msgstr "Gegevens van {} geleden worden getoond."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Lokale schatting wordt getoond. Meld u aan bij OpenCode voor het officiële Go-gebruik."
+
+msgid "Sign In Again…"
+msgstr "Opnieuw aanmelden…"
+
+msgid "Sign In to {}…"
+msgstr "Aanmelden bij {}…"
+
+msgid "Sign In…"
+msgstr "Aanmelden…"
+
+msgid "Sign Out"
+msgstr "Afmelden"
+
+msgid "Sign in to ChatGPT"
+msgstr "Aanmelden bij ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "Aanmelden bij Claude"
+
+msgid "Sign in to Cursor"
+msgstr "Aanmelden bij Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Meld u aan bij Cursor om uw Grokbot-tegoed te laden."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "Meld u aan bij Cursor om uw wekelijkse Grokbot-tegoed te laden. Grokbot wordt via Cursor gefactureerd, ook als een SuperGrok-abonnement het dekt."
+
+msgid "Sign in to Grok"
+msgstr "Aanmelden bij Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "Aanmelden bij OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "Meld u aan bij chatgpt.com om uw Codex-gebruik van 5 uur en per week te laden."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "Meld u aan bij claude.ai om uw gebruik van 5 uur en per week te laden."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Meld u aan bij cursor.com om het gebruik van Totaal, Auto en API te laden."
+
+msgid "Sign in to load usage."
+msgstr "Meld u aan om het gebruik te laden."
+
+msgid "Sign in to load your usage."
+msgstr "Meld u aan om uw gebruik te laden."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Meld u aan bij de OpenCode-console om het officiële Go-gebruik te laden."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "Meld u aan bij de OpenCode-console om het officiële voortschrijdende, wekelijkse en maandelijkse gebruik te laden."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "Meld u aan bij de OpenCode-console. Dit venster wordt vanzelf voltooid zodra u uw werkruimte bereikt."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "Meld u aan bij uw ChatGPT-account. Dit venster wordt vanzelf voltooid zodra u terugkeert naar chatgpt.com."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Meld u aan bij uw Claude-account. Dit venster wordt vanzelf voltooid zodra u terugkeert naar claude.ai."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Meld u aan bij uw Cursor-account. Dit venster wordt vanzelf voltooid zodra u het dashboard bereikt."
+
+msgid "Sign in to {} to load usage."
+msgstr "Meld u aan bij {} om het gebruik te laden."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Meld u aan met uw Grok- / xAI-account. Dit venster wordt vanzelf voltooid zodra u terug bent op grok.com."
+
+msgid "Sign out"
+msgstr "Afmelden"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "Aanmelden kon niet worden geopend: ongeldige aanmeldconfiguratie ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "Aanmelden kon niet worden geopend: de Microsoft Edge WebView2 Runtime ontbreekt of kon niet starten. Installeer deze via {} en probeer het opnieuw."
+
+msgid "Sign-in is not available on this system."
+msgstr "Aanmelden is niet beschikbaar op dit systeem."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "Aanmeldpagina teruggegeven in plaats van een sessietoken"
+
+msgid "Sign-in popup"
+msgstr "Aanmeldpop-up"
+
+msgid "Signature verification is only available on Windows."
+msgstr "Handtekeningverificatie is alleen beschikbaar op Windows."
+
+msgid "Signed In"
+msgstr "Aangemeld"
+
+msgid "Signed in"
+msgstr "Aangemeld"
+
+msgid "Signed in as {}"
+msgstr "Aangemeld als {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Aangemeld — wachten op gebruiksgegevens."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "Al aangemeld? Kies Aanmelden voltooien om af te ronden."
+
+msgid "Spend this month"
+msgstr "Uitgaven deze maand"
+
+msgid "Spent today"
+msgstr "Vandaag uitgegeven"
+
+msgid "Startup and Appearance"
+msgstr "Opstarten en uiterlijk"
+
+msgid "Stats"
+msgstr "Statistieken"
+
+msgid "Stop"
+msgstr "Stop"
+
+msgid "Sun"
+msgstr "zo"
+
+msgid "Sunday"
+msgstr "zondag"
+
+msgid "SuperGrok Categories"
+msgstr "SuperGrok-categorieën"
+
+msgid "SuperGrok History"
+msgstr "SuperGrok-geschiedenis"
+
+msgid "System"
+msgstr "Systeem"
+
+msgid "System default"
+msgstr "Systeemstandaard"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "Dit lijkt niet op een OpenRouter-sleutel (sk-or-… verwacht)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "De OpenCode-console heeft de toegang tot deze werkruimte geweigerd."
+
+msgid "The app has no folder."
+msgstr "De app heeft geen map."
+
+msgid "The download does not declare a readable version."
+msgstr "De download vermeldt geen leesbare versie."
+
+msgid "The download does not match the release checksum."
+msgstr "De download komt niet overeen met de controlesom van de release."
+
+msgid "The download has no readable Info.plist."
+msgstr "De download heeft geen leesbare Info.plist."
+
+msgid "The download is not TokenMon."
+msgstr "De download is niet TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "De download is geen TokenMon-app die door dezelfde ontwikkelaar is ondertekend."
+
+msgid "The download is not a Windows installer."
+msgstr "De download is geen Windows-installatieprogramma."
+
+msgid "The download is not a Windows program."
+msgstr "De download is geen Windows-programma."
+
+msgid "The download is not newer than this version."
+msgstr "De download is niet nieuwer dan deze versie."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "De download is niet ondertekend door een vertrouwde uitgever."
+
+msgid "The download is not the version the release announced."
+msgstr "De download is niet de versie die de release aankondigde."
+
+msgid "The executable has no folder."
+msgstr "Het uitvoerbare bestand heeft geen map."
+
+msgid "The installer could not be read."
+msgstr "Het installatieprogramma kon niet worden gelezen."
+
+msgid "The installer does not declare a readable version."
+msgstr "Het installatieprogramma vermeldt geen leesbare versie."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "De menubalk toont alleen het pictogram, het percentage en de gebruiksbalk van de actieve provider."
+
+msgid "The package changed after it was verified."
+msgstr "Het pakket is gewijzigd na de verificatie."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "Het releasebestand wordt niet gehost op GitHub."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "Het releasebestand hoort niet bij de GitHub-releases van dit project."
+
+msgid "The release file is unexpectedly large."
+msgstr "Het releasebestand is onverwacht groot."
+
+msgid "The release file was not available."
+msgstr "Het releasebestand was niet beschikbaar."
+
+msgid "The release has no app zip."
+msgstr "De release bevat geen app-zip."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "De release heeft geen controlesom om te verifiëren — de releasepagina wordt geopend."
+
+msgid "The release zip contains a symbolic link."
+msgstr "De release-zip bevat een symbolische koppeling."
+
+msgid "The release zip contains an unsafe path."
+msgstr "De release-zip bevat een onveilig pad."
+
+msgid "The release zip could not be opened."
+msgstr "De release-zip kon niet worden geopend."
+
+msgid "The release zip could not be read."
+msgstr "De release-zip kon niet worden gelezen."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "De release-zip bevat {} niet op het hoogste niveau."
+
+msgid "The release zip has too many files."
+msgstr "De release-zip bevat te veel bestanden."
+
+msgid "The release zip is unexpectedly large."
+msgstr "De release-zip is onverwacht groot."
+
+msgid "The signature could not be checked."
+msgstr "De handtekening kon niet worden gecontroleerd."
+
+msgid "The update failed verification: {}"
+msgstr "De update is niet geverifieerd: {}"
+
+msgid "Theme"
+msgstr "Thema"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "Deze build heeft geen versienummer om mee te vergelijken — de releasepagina wordt geopend."
+
+msgid "This build has no version number to compare."
+msgstr "Deze build heeft geen versienummer om te vergelijken."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "Deze sleutel heeft geen tegoedlimiet, dus het gebruik wordt alleen als uitgaven getoond."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "Dit abonnement bevat geen Bot-tegoed — gebruik wordt op aanvraag gefactureerd."
+
+msgid "This {}"
+msgstr "Deze {}"
+
+msgid "Thu"
+msgstr "do"
+
+msgid "Thursday"
+msgstr "donderdag"
+
+msgid "TokenMon Alert"
+msgstr "TokenMon-waarschuwing"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon kan zichzelf niet vervangen vanuit deze map."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon kon zijn systeemvakpictogram niet maken ({}).\n\nAls Windows Verkenner nog opstart, start TokenMon dan over enkele ogenblikken opnieuw. Het logbestand staat in {}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon kon zichzelf niet instellen ({}).\n\nHet logbestand staat in {}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon kon zijn kanaal voor één instantie niet instellen ({}).\n\nHet logbestand staat in {}."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon kon niet starten"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon heeft geen servers en leest of bewaart nooit uw wachtwoorden. Wanneer u zich aanmeldt, handelt de eigen pagina van de provider uw aanmelding af; TokenMon bewaart alleen de sessie die het nodig heeft, altijd versleuteld met uw Windows-account (Windows-gegevensbescherming) op deze pc in %LOCALAPPDATA%\\TokenMon. De sessie wordt alleen naar de bijbehorende provider verzonden en afmelden verwijdert haar."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} is geïnstalleerd. Sluit TokenMon af en open het opnieuw om te voltooien."
+
+msgid "Tokens this month"
+msgstr "Tokens deze maand"
+
+msgid "Top Models by Spend"
+msgstr "Topmodellen op uitgaven"
+
+msgid "Total"
+msgstr "Totaal"
+
+msgid "Total spend"
+msgstr "Totale uitgaven"
+
+msgid "Total spent"
+msgstr "Totaal uitgegeven"
+
+msgid "Total tokens"
+msgstr "Totaal aantal tokens"
+
+msgid "Try Again"
+msgstr "Opnieuw proberen"
+
+msgid "Tue"
+msgstr "di"
+
+msgid "Tuesday"
+msgstr "dinsdag"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Schakel een provider in om het tabblad in het menu te tonen. Sleep een rij om de volgorde van tabbladen, overzichtskaarten en menubalkgrafieken in te stellen."
+
+msgid "Undo"
+msgstr "Ongedaan maken"
+
+msgid "Unexpected HTML response"
+msgstr "Onverwacht HTML-antwoord"
+
+msgid "Unexpected release payload"
+msgstr "Onverwachte releasegegevens"
+
+msgid "Unrecognized Go status response."
+msgstr "Onbekend Go-statusantwoord."
+
+msgid "Up {}, {}"
+msgstr "Omhoog {}, {}"
+
+msgid "Update available"
+msgstr "Update beschikbaar"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "Updatecontrole mislukt: GitHub-limiet bereikt; later opnieuw proberen"
+
+msgid "Update check failed: {}"
+msgstr "Updatecontrole mislukt: {}"
+
+msgid "Update to {}…"
+msgstr "Bijwerken naar {}…"
+
+msgid "Updates"
+msgstr "Updates"
+
+msgid "Usage Breakdown"
+msgstr "Gebruiksuitsplitsing"
+
+msgid "Usage Pool Monthly"
+msgstr "Gebruikspool maandelijks"
+
+msgid "Usage Pool Weekly"
+msgstr "Gebruikspool wekelijks"
+
+msgid "Usage Pool {}"
+msgstr "Gebruikspool {}"
+
+msgid "Usage Today"
+msgstr "Gebruik vandaag"
+
+msgid "Usage Yesterday"
+msgstr "Gebruik gisteren"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "Gebruiksaanvraag mislukt (HTTP {})."
+
+msgid "Usage {}"
+msgstr "Gebruik {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Gebruik vandaag tot {}% meer om de hele maand toe te komen"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Gebruik vandaag tot {}% meer om de hele week toe te komen"
+
+msgid "Version {}"
+msgstr "Versie {}"
+
+msgid "View all"
+msgstr "Alles tonen"
+
+msgid "Voice"
+msgstr "Spraak"
+
+msgid "Wed"
+msgstr "wo"
+
+msgid "Wednesday"
+msgstr "woensdag"
+
+msgid "Weekly"
+msgstr "Wekelijks"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "Het wekelijkse SuperGrok-gebruik zit op {}% (drempel {}%)."
+
+msgid "Weekly · {}"
+msgstr "Wekelijks · {}"
+
+msgid "While idle"
+msgstr "Bij inactiviteit"
+
+msgid "While menu is open"
+msgstr "Terwijl het menu open is"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows zou het openen van deze niet-ondertekende download blokkeren."
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "You"
+msgstr "U"
+
+msgid "You're up to date."
+msgstr "U hebt de nieuwste versie."
+
+msgid "about {}"
+msgstr "ongeveer {}"
+
+msgid "no listed price"
+msgstr "geen prijs vermeld"
+
+msgid "on this {}"
+msgstr "op deze {}"
+
+msgid "revealed"
+msgstr "zichtbaar"
+
+msgid "tokens"
+msgstr "tokens"
+
+msgid "tokens on this {}"
+msgstr "tokens op deze {}"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "{}-staafdiagram"
+
+msgid "{} days"
+msgstr "{} dagen"
+
+msgid "{} hours"
+msgstr "{} uur"
+
+msgid "{} hr"
+msgstr "{} u"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} beperkt het aantal aanvragen. Later opnieuw proberen."
+
+msgid "{} less than {}"
+msgstr "{} minder dan {}"
+
+msgid "{} min"
+msgstr "{} min"
+
+msgid "{} minutes"
+msgstr "{} minuten"
+
+msgid "{} more than {}"
+msgstr "{} meer dan {}"
+
+msgid "{} network error: {}"
+msgstr "{}-netwerkfout: {}"
+
+msgid "{} of credits left"
+msgstr "{} tegoed over"
+
+msgid "{} of {} · {} left"
+msgstr "{} van {} · {} over"
+
+msgid "{} on this {}"
+msgstr "{} op deze {}"
+
+msgid "{} response error: {}"
+msgstr "{}-antwoordfout: {}"
+
+msgid "{} sec"
+msgstr "{} sec"
+
+msgid "{} session expired. Sign in again."
+msgstr "{}-sessie verlopen. Meld u opnieuw aan."
+
+msgid "{} tokens"
+msgstr "{} tokens"
+
+msgid "{} tokens on this {}"
+msgstr "{} tokens op deze {}"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "Het {}-gebruik zit op {}% (drempel {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} vs. {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} vs. {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% van het venster van 5 uur"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% van wekelijks"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% van wekelijks aandeel"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{}% gebruikt"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{}% van maandelijks · {}% van het daglimiet"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{}% van de vorige maandpool"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{}% van de vorige weekpool"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{}% van wekelijks · {}% van het daglimiet"
+
+msgid "{}, about {}"
+msgstr "{}, ongeveer {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "Venster van {} dagen"
+
+msgid "{}-Hour Window"
+msgstr "Venster van {} uur"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} tokens"
+
+msgid "{}a"
+msgstr "{}a"
+
+msgid "{}p"
+msgstr "{}p"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Tegoed"
+
+msgid "— Monthly"
+msgstr "— Maandelijks"
+
+msgid "— Weekly"
+msgstr "— Wekelijks"
+
+msgid "← Back"
+msgstr "← Terug"

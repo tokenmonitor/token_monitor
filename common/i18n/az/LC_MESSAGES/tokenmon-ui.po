@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: az\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "Gündəlik limitin {}%-dən 0%-i"
+
+msgid "1 day"
+msgstr "1 gün"
+
+msgid "1 hour"
+msgstr "1 saat"
+
+msgid "1 minute"
+msgstr "1 dəqiqə"
+
+msgid "5-Hour"
+msgstr "5 saatlıq"
+
+msgid "5-Hour Window"
+msgstr "5 saatlıq pəncərə"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (digər modellər)"
+
+msgid "Account credits"
+msgstr "Hesab krediti"
+
+msgid "Accounts"
+msgstr "Hesablar"
+
+msgid "Add Key"
+msgstr "Açar əlavə et"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "İstifadəni yükləmək üçün OpenRouter API açarı əlavə edin."
+
+msgid "Alert at {}%"
+msgstr "{}% olduqda xəbərdar et"
+
+msgid "Alerts"
+msgstr "Xəbərdarlıqlar"
+
+msgid "Apr"
+msgstr "Apr"
+
+msgid "April"
+msgstr "Aprel"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "TokenMon-dan çıxmaq istədiyinizə əminsiniz?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "{} hesabından çıxmaq istədiyinizə əminsiniz?"
+
+msgid "Aug"
+msgstr "Avq"
+
+msgid "August"
+msgstr "Avqust"
+
+msgid "Auto"
+msgstr "Avto"
+
+msgid "Auto + Composer"
+msgstr "Avto + Composer"
+
+msgid "Back"
+msgstr "Geri"
+
+msgid "Back to the sign-in page"
+msgstr "Giriş səhifəsinə qayıt"
+
+msgid "Bars update between polls · week totals above"
+msgstr "Çubuqlar sorğular arasında yenilənir · həftəlik cəmlər yuxarıdadır"
+
+msgid "Bot to Bot"
+msgstr "Botdan bota"
+
+msgid "Cache read"
+msgstr "Keş oxuma"
+
+msgid "Cache write"
+msgstr "Keş yazma"
+
+msgid "Cancel"
+msgstr "Ləğv et"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Grok bölgüsündə göstərilən kateqoriyalar."
+
+msgid "Chat"
+msgstr "Çat"
+
+msgid "Check automatically"
+msgstr "Avtomatik yoxla"
+
+msgid "Check for Updates"
+msgstr "Yeniləmələri yoxla"
+
+msgid "Checking for updates…"
+msgstr "Yeniləmələr yoxlanılır…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "GitHub-da yeni buraxılışı yoxlayır. Yeniləmə buraxılışı yükləyir və TokenMon-un bu nüsxəsini əvəz edir."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Menyu panelində hansı qrafiklərin sabitlənəcəyini seçin."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "Sessiyada Claude təşkilat identifikatoru tapılmadı. Yenidən daxil olun."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Tarixçənin təmizlənməsi SuperGrok həftəlik limitini sıfırlamır."
+
+msgid "Clear…"
+msgstr "Təmizlə…"
+
+msgid "Close popup"
+msgstr "Pəncərəni bağla"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "Codex girişi bu hesab üçün hazırda bloklanıb."
+
+msgid "Collapsed"
+msgstr "Yığcam"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Yuxarıdakı pəncərədə girişi tamamlayın."
+
+msgid "Connected with an API key"
+msgstr "API açarı ilə qoşulub"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "Konsoldan məlumat alınmadı — yerli təxmin göstərilir."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "Konsol sessiyasının vaxtı bitdi — yerli təxmin göstərilir. Rəsmi rəqəmlər üçün yenidən daxil olun."
+
+msgid "Copy"
+msgstr "Kopyala"
+
+msgid "Could not build the window: {}"
+msgstr "Pəncərə yaradıla bilmədi: {}"
+
+msgid "Could not download the update: {}"
+msgstr "Yeniləmə yüklənə bilmədi: {}"
+
+msgid "Could not install the update: {}"
+msgstr "Yeniləmə quraşdırıla bilmədi: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "OpenCode istifadə bazası açıla bilmədi: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "İstifadə cavabı təhlil edilə bilmədi: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "OpenCode istifadəsi oxuna bilmədi: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "OpenCode iş sahələri oxuna bilmədi."
+
+msgid "Could not read local OpenCode usage."
+msgstr "Yerli OpenCode istifadəsi oxuna bilmədi."
+
+msgid "Could not read the update: {}"
+msgstr "Yeniləmə oxuna bilmədi: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "Daxili brauzer başladıla bilmədi: {}"
+
+msgid "Could not write the export: {}"
+msgstr "Eksport yazıla bilmədi: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Hələ daxil olmuş sessiya tapılmadı. Girişi tamamlayın və yenidən cəhd edin."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "Girişiniz təhlükəsiz saxlanıla bilmədi. TokenMon məlumatları heç vaxt şifrələnmədən saxlamır. Windows hesabınızın Data Protection istifadə edə bildiyini yoxlayın və yenidən cəhd edin."
+
+msgid "Credit Budget"
+msgstr "Kredit büdcəsi"
+
+msgid "Credit limit"
+msgstr "Kredit limiti"
+
+msgid "Credits purchased"
+msgstr "Alınmış kreditlər"
+
+msgid "Credits used"
+msgstr "İstifadə olunmuş kreditlər"
+
+msgid "Cursor dashboard"
+msgstr "Cursor paneli"
+
+msgid "Cut"
+msgstr "Kəs"
+
+msgid "Daily"
+msgstr "Gündəlik"
+
+msgid "Daily Budget"
+msgstr "Gündəlik büdcə"
+
+msgid "Dark"
+msgstr "Tünd"
+
+msgid "Data"
+msgstr "Məlumat"
+
+msgid "Dec"
+msgstr "Dek"
+
+msgid "December"
+msgstr "Dekabr"
+
+msgid "Down {}, {}"
+msgstr "Aşağı {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "TokenMon {} yüklə, yoxla və quraşdır"
+
+msgid "Edit"
+msgstr "Redaktə"
+
+msgid "Empty usage response from Grok."
+msgstr "Grok-dan boş istifadə cavabı."
+
+msgid "Enter an OpenRouter API key."
+msgstr "OpenRouter API açarı daxil edin."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Yerli sessiyalar əsasında təxmin edilib — konsol dəqiqliyi üçün daxil olun."
+
+msgid "Expanded"
+msgstr "Genişləndirilmiş"
+
+msgid "Expected JSON object"
+msgstr "JSON obyekti gözlənilirdi"
+
+msgid "Expected events JSON object"
+msgstr "Hadisələr JSON obyekti gözlənilirdi"
+
+msgid "Export history"
+msgstr "Tarixçəni ixrac et"
+
+msgid "Feb"
+msgstr "Fev"
+
+msgid "February"
+msgstr "Fevral"
+
+msgid "Finish Sign-In"
+msgstr "Girişi tamamla"
+
+msgid "Finishing sign-in…"
+msgstr "Giriş tamamlanır…"
+
+msgid "Finishing…"
+msgstr "Tamamlanır…"
+
+msgid "Forward →"
+msgstr "İrəli →"
+
+msgid "Fri"
+msgstr "C.a."
+
+msgid "Friday"
+msgstr "Cümə"
+
+msgid "General"
+msgstr "Ümumi"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot bu Cursor hesabında əlçatan deyil."
+
+msgid "Grok categories"
+msgstr "Grok kateqoriyaları"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot Cursor hesabınızdan istifadə edir."
+
+msgid "Group chats"
+msgstr "Qrup çatları"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "Tarixçə yaddaşı əlçatan deyil — istifadə yalnız bu sessiya üçün saxlanılır və yenidən açıldıqda itəcək."
+
+msgid "Hourly"
+msgstr "Saatlıq"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Giriş"
+
+msgid "Input tokens"
+msgstr "Giriş tokenləri"
+
+msgid "Installing TokenMon {}"
+msgstr "TokenMon {} quraşdırılır"
+
+msgid "Installing update…"
+msgstr "Yeniləmə quraşdırılır…"
+
+msgid "Jan"
+msgstr "Yan"
+
+msgid "January"
+msgstr "Yanvar"
+
+msgid "Jul"
+msgstr "İyl"
+
+msgid "July"
+msgstr "İyul"
+
+msgid "Jun"
+msgstr "İyn"
+
+msgid "June"
+msgstr "İyun"
+
+msgid "Key limit"
+msgstr "Açar limiti"
+
+msgid "Key spending limit"
+msgstr "Açarın xərcləmə limiti"
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "Last refresh: {}"
+msgstr "Son yenilənmə: {}"
+
+msgid "Launch at Login"
+msgstr "Girişdə başlat"
+
+msgid "Light"
+msgstr "Açıq"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Limitə çatıldı · Sıfırlanma vaxtı keçib"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Limitə çatıldı · Sıfırlanma vaxtı əlçatan deyil"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Limitə çatıldı · Bir dəqiqədən az müddətə sıfırlanır"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Limitə çatıldı · {} sonra sıfırlanır"
+
+msgid "Limit reached · Window not reported"
+msgstr "Limitə çatıldı · Pəncərə bildirilməyib"
+
+msgid "Local estimate"
+msgstr "Yerli təxmin"
+
+msgid "Local history"
+msgstr "Yerli tarixçə"
+
+msgid "Malformed response body"
+msgstr "Cavab gövdəsi yanlışdır"
+
+msgid "Malformed session payload"
+msgstr "Sessiya məlumatı yanlışdır"
+
+msgid "Mar"
+msgstr "Mar"
+
+msgid "March"
+msgstr "Mart"
+
+msgid "May"
+msgstr "May"
+
+msgid "Menu Bar"
+msgstr "Menyu paneli"
+
+msgid "Mixed"
+msgstr "Qarışıq"
+
+msgid "Models This Month"
+msgstr "Bu ayın modelləri"
+
+msgid "Mon"
+msgstr "B.e."
+
+msgid "Monday"
+msgstr "Bazar ertəsi"
+
+msgid "Monthly"
+msgstr "Aylıq"
+
+msgid "Monthly spend"
+msgstr "Aylıq xərc"
+
+msgid "Network error: {}"
+msgstr "Şəbəkə xətası: {}"
+
+msgid "New this month"
+msgstr "Bu ay yeni"
+
+msgid "Next expires {}"
+msgstr "Növbəti bitmə: {}"
+
+msgid "Next week"
+msgstr "Gələn həftə"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "ChatGPT sessiya kukisi tapılmadı. chatgpt.com saytında girişi tamamlayın, sonra \"Sessiyanı tut\" düyməsini basın."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Claude sessiya kukisi tapılmadı. claude.ai saytında girişi tamamlayın, sonra \"Sessiyanı tut\" düyməsini basın."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Cursor sessiya kukisi tapılmadı. İstifadə paneli görünənə qədər girişi tamamlayın, sonra \"Sessiyanı tut\" düyməsini basın."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "Bu hesabda Go abunəliyi yoxdur (və ya Go yerini başqa üzv tutur)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "Bu hesabda Grok Bot limiti yoxdur. Grokbot üçün onu daxil edən Cursor və ya SuperGrok planı lazımdır."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Bu gün hələ Grok, Grokbot, OpenCode, Cursor və ya Claude fəaliyyəti yoxdur."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "OpenCode konsol sessiya kukisi tapılmadı. Konsol görünənə qədər girişi tamamlayın, sonra \"Girişi tamamla\" düyməsini basın."
+
+msgid "No OpenCode workspace on this account."
+msgstr "Bu hesabda OpenCode iş sahəsi yoxdur."
+
+msgid "No activity recorded on this day."
+msgstr "Bu gün üçün fəaliyyət qeydə alınmayıb."
+
+msgid "No budget"
+msgstr "Büdcə yoxdur"
+
+msgid "No credit limit"
+msgstr "Kredit limiti yoxdur"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Kredit limiti yoxdur — bu açarda {} xərclənib"
+
+msgid "No installer was published — opening the release page."
+msgstr "Quraşdırıcı dərc edilməyib — buraxılış səhifəsi açılır."
+
+msgid "No price"
+msgstr "Qiymət yoxdur"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "Sessiya kukiləri tapılmadı. Girişi tamamlayın, sonra \"Sessiyanı tut\" düyməsini basın."
+
+msgid "No usage data yet."
+msgstr "Hələ istifadə məlumatı yoxdur."
+
+msgid "No usage in last 5h"
+msgstr "Son 5 saatda istifadə yoxdur"
+
+msgid "No usage recorded {}"
+msgstr "{} istifadə qeydə alınmayıb"
+
+msgid "No usage yet · {}% today"
+msgstr "Hələ istifadə yoxdur · bu gün {}%"
+
+msgid "No usage yet · {}%/day"
+msgstr "Hələ istifadə yoxdur · {}%/gün"
+
+msgid "No {} data yet"
+msgstr "Hələ {} məlumatı yoxdur"
+
+msgid "No {} history"
+msgstr "{} tarixçəsi yoxdur"
+
+msgid "No {} history (recorded since {})"
+msgstr "{} tarixçəsi yoxdur ({} tarixindən qeydə alınır)"
+
+msgid "None"
+msgstr "Heç biri"
+
+msgid "Not connected"
+msgstr "Qoşulmayıb"
+
+msgid "Not signed in"
+msgstr "Daxil olunmayıb"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "İstifadə həddi aşdıqda bildir"
+
+msgid "Nov"
+msgstr "Noy"
+
+msgid "November"
+msgstr "Noyabr"
+
+msgid "Oct"
+msgstr "Okt"
+
+msgid "October"
+msgstr "Oktyabr"
+
+msgid "On pace: nothing extra to use today"
+msgstr "Gediş qaydasındadır: bu gün əlavə istifadə üçün heç nə yoxdur"
+
+msgid "Open Overview"
+msgstr "İcmalı aç"
+
+msgid "Open {}"
+msgstr "{} aç"
+
+msgid "OpenCode console"
+msgstr "OpenCode konsolu"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "OpenCode istifadə bazası {} ünvanında tapılmadı. İstifadəni izləmək üçün OpenCode quraşdırın və istifadə edin."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter API açarını rədd etdi. Onu yoxlayın və ya dəyişin."
+
+msgid "Other"
+msgstr "Digər"
+
+msgid "Output"
+msgstr "Çıxış"
+
+msgid "Output tokens"
+msgstr "Çıxış tokenləri"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "{}% artıq: bütün ay çatması üçün azaldın"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "{}% artıq: bütün həftə çatması üçün azaldın"
+
+msgid "Over today's allowance"
+msgstr "Bugünkü limiti aşıb"
+
+msgid "Paste"
+msgstr "Yapışdır"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "API açarını yapışdırın (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Alınmış kreditlərə qarşı xərcləri izləmək üçün OpenRouter API açarını yapışdırın."
+
+msgid "Previous week"
+msgstr "Keçən həftə"
+
+msgid "Providers"
+msgstr "Provayderlər"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "Xəbərdarlığın izlədiyi provayderlər arxa planda yenilənməyə davam edir."
+
+msgid "Quit TokenMon"
+msgstr "TokenMon-dan çıx"
+
+msgid "Rate limited. Retrying later."
+msgstr "Sorğu limiti aşıldı. Sonra yenidən cəhd olunacaq."
+
+msgid "Re-authenticate…"
+msgstr "Yenidən doğrula…"
+
+msgid "Refresh"
+msgstr "Yenilə"
+
+msgid "Refreshing…"
+msgstr "Yenilənir…"
+
+msgid "Release carries no usable version tag"
+msgstr "Buraxılışda istifadə oluna bilən versiya teqi yoxdur"
+
+msgid "Release payload is too large"
+msgstr "Buraxılış məlumatı çox böyükdür"
+
+msgid "Reload"
+msgstr "Yenidən yüklə"
+
+msgid "Remaining"
+msgstr "Qalan"
+
+msgid "Replace API Key…"
+msgstr "API açarını dəyişdir…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "Sorğu bot qorumasına görə bloklandı (HTTP {}). Yenidən cəhd olunur."
+
+msgid "Request cancelled"
+msgstr "Sorğu ləğv edildi"
+
+msgid "Resets 1 hour ago"
+msgstr "1 saat əvvəl sıfırlanıb"
+
+msgid "Resets 1 minute ago"
+msgstr "1 dəqiqə əvvəl sıfırlanıb"
+
+msgid "Resets 1 second ago"
+msgstr "1 saniyə əvvəl sıfırlanıb"
+
+msgid "Resets available"
+msgstr "Sıfırlama mümkündür"
+
+msgid "Resets in 1 hour"
+msgstr "1 saat sonra sıfırlanır"
+
+msgid "Resets in 1 minute"
+msgstr "1 dəqiqə sonra sıfırlanır"
+
+msgid "Resets in 1 second"
+msgstr "1 saniyə sonra sıfırlanır"
+
+msgid "Resets in {} days"
+msgstr "{} gün sonra sıfırlanır"
+
+msgid "Resets in {} hours"
+msgstr "{} saat sonra sıfırlanır"
+
+msgid "Resets in {} minutes"
+msgstr "{} dəqiqə sonra sıfırlanır"
+
+msgid "Resets in {} seconds"
+msgstr "{} saniyə sonra sıfırlanır"
+
+msgid "Resets now"
+msgstr "İndi sıfırlanır"
+
+msgid "Resets tomorrow"
+msgstr "Sabah sıfırlanır"
+
+msgid "Resets yesterday"
+msgstr "Dünən sıfırlanıb"
+
+msgid "Resets {}"
+msgstr "Sıfırlanma: {}"
+
+msgid "Resets {} days ago"
+msgstr "{} gün əvvəl sıfırlanıb"
+
+msgid "Resets {} hours ago"
+msgstr "{} saat əvvəl sıfırlanıb"
+
+msgid "Resets {} minutes ago"
+msgstr "{} dəqiqə əvvəl sıfırlanıb"
+
+msgid "Resets {} seconds ago"
+msgstr "{} saniyə əvvəl sıfırlanıb"
+
+msgid "Response error: {}"
+msgstr "Cavab xətası: {}"
+
+msgid "Response too large"
+msgstr "Cavab çox böyükdür"
+
+msgid "Routines"
+msgstr "Rutinlər"
+
+msgid "Same as {}"
+msgstr "{} ilə eyni"
+
+msgid "Sat"
+msgstr "Şən"
+
+msgid "Saturday"
+msgstr "Şənbə"
+
+msgid "Save"
+msgstr "Yadda saxla"
+
+msgid "Save Key"
+msgstr "Açarı saxla"
+
+msgid "Saved usage-limit resets"
+msgstr "Saxlanmış istifadə limiti sıfırlamaları"
+
+msgid "Select All"
+msgstr "Hamısını seç"
+
+msgid "Sep"
+msgstr "Sen"
+
+msgid "September"
+msgstr "Sentyabr"
+
+msgid "Session expired. Please sign in again."
+msgstr "Sessiyanın vaxtı bitdi. Yenidən daxil olun."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "Sessiyanın vaxtı bitdi. İstifadəni yükləmək üçün yenidən daxil olun."
+
+msgid "Session expired. Sign in again."
+msgstr "Sessiyanın vaxtı bitdi. Yenidən daxil olun."
+
+msgid "Settings"
+msgstr "Parametrlər"
+
+msgid "Settings…"
+msgstr "Parametrlər…"
+
+msgid "Show TokenMon"
+msgstr "TokenMon-u göstər"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "TokenMon-u masaüstünün sağ klik menyusunda göstər"
+
+msgid "Show less"
+msgstr "Daha az göstər"
+
+msgid "Show selected provider only"
+msgstr "Yalnız seçilmiş provayderi göstər"
+
+msgid "Showing data from {} ago."
+msgstr "Məlumat {} əvvələ aiddir."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Yerli təxmin göstərilir. Rəsmi Go istifadəsi üçün OpenCode-a daxil olun."
+
+msgid "Sign In Again…"
+msgstr "Yenidən daxil ol…"
+
+msgid "Sign In to {}…"
+msgstr "{} hesabına daxil ol…"
+
+msgid "Sign In…"
+msgstr "Daxil ol…"
+
+msgid "Sign Out"
+msgstr "Çıx"
+
+msgid "Sign in to ChatGPT"
+msgstr "ChatGPT-yə daxil ol"
+
+msgid "Sign in to Claude"
+msgstr "Claude-a daxil ol"
+
+msgid "Sign in to Cursor"
+msgstr "Cursor-a daxil ol"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Grokbot limitini yükləmək üçün Cursor-a daxil olun."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "Həftəlik Grokbot limitini yükləmək üçün Cursor-a daxil olun. SuperGrok planı ödəsə belə, Grokbot Cursor vasitəsilə hesablanır."
+
+msgid "Sign in to Grok"
+msgstr "Grok-a daxil ol"
+
+msgid "Sign in to OpenCode"
+msgstr "OpenCode-a daxil ol"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "5 saatlıq və həftəlik Codex istifadəsini yükləmək üçün chatgpt.com saytına daxil olun."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "5 saatlıq və həftəlik istifadəni yükləmək üçün claude.ai saytına daxil olun."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Ümumi, Avto və API istifadəsini yükləmək üçün cursor.com saytına daxil olun."
+
+msgid "Sign in to load usage."
+msgstr "İstifadəni yükləmək üçün daxil olun."
+
+msgid "Sign in to load your usage."
+msgstr "İstifadənizi yükləmək üçün daxil olun."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Rəsmi Go istifadəsini yükləmək üçün OpenCode konsoluna daxil olun."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "Rəsmi sürüşən, həftəlik və aylıq istifadəni yükləmək üçün OpenCode konsoluna daxil olun."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "OpenCode konsoluna daxil olun. İş sahənizə çatdıqda bu pəncərə özü bağlanacaq."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "ChatGPT hesabınıza daxil olun. chatgpt.com saytına qayıtdıqda bu pəncərə özü bağlanacaq."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Claude hesabınıza daxil olun. claude.ai saytına qayıtdıqda bu pəncərə özü bağlanacaq."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Cursor hesabınıza daxil olun. Panelə çatdıqda bu pəncərə özü bağlanacaq."
+
+msgid "Sign in to {} to load usage."
+msgstr "İstifadəni yükləmək üçün {} hesabına daxil olun."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Grok / xAI hesabınızla daxil olun. grok.com saytına qayıtdıqda bu pəncərə özü bağlanacaq."
+
+msgid "Sign out"
+msgstr "Çıx"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "Giriş pəncərəsi açıla bilmədi: giriş konfiqurasiyası yanlışdır ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "Giriş pəncərəsi açıla bilmədi: Microsoft Edge WebView2 Runtime yoxdur və ya başlamadı. Onu {} ünvanından quraşdırın və yenidən cəhd edin."
+
+msgid "Sign-in is not available on this system."
+msgstr "Giriş bu sistemdə əlçatan deyil."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "Sessiya tokeni əvəzinə giriş səhifəsi qaytarıldı"
+
+msgid "Sign-in popup"
+msgstr "Giriş pəncərəsi"
+
+msgid "Signature verification is only available on Windows."
+msgstr "İmza yoxlaması yalnız Windows-da mümkündür."
+
+msgid "Signed In"
+msgstr "Daxil olunub"
+
+msgid "Signed in"
+msgstr "Daxil olunub"
+
+msgid "Signed in as {}"
+msgstr "{} kimi daxil olunub"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Daxil olunub — istifadə məlumatı gözlənilir."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "Daxil olmusunuz? Tamamlamaq üçün \"Girişi tamamla\" seçin."
+
+msgid "Spend this month"
+msgstr "Bu ay xərc"
+
+msgid "Spent today"
+msgstr "Bu gün xərclənib"
+
+msgid "Startup and Appearance"
+msgstr "Başlanğıc və görünüş"
+
+msgid "Stats"
+msgstr "Statistika"
+
+msgid "Stop"
+msgstr "Dayandır"
+
+msgid "Sun"
+msgstr "B."
+
+msgid "Sunday"
+msgstr "Bazar"
+
+msgid "SuperGrok Categories"
+msgstr "SuperGrok kateqoriyaları"
+
+msgid "SuperGrok History"
+msgstr "SuperGrok tarixçəsi"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "System default"
+msgstr "Sistem defoltu"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "Bu OpenRouter açarına bənzəmir (sk-or-… gözlənilirdi)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "OpenCode konsolu bu iş sahəsinə girişi rədd etdi."
+
+msgid "The app has no folder."
+msgstr "Tətbiqin qovluğu yoxdur."
+
+msgid "The download does not declare a readable version."
+msgstr "Yüklənmiş fayl oxuna bilən versiya göstərmir."
+
+msgid "The download does not match the release checksum."
+msgstr "Yüklənmiş fayl buraxılışın yoxlama cəminə uyğun gəlmir."
+
+msgid "The download has no readable Info.plist."
+msgstr "Yüklənmiş faylda oxuna bilən Info.plist yoxdur."
+
+msgid "The download is not TokenMon."
+msgstr "Yüklənmiş fayl TokenMon deyil."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "Yüklənmiş fayl eyni developer tərəfindən imzalanmış TokenMon tətbiqi deyil."
+
+msgid "The download is not a Windows installer."
+msgstr "Yüklənmiş fayl Windows quraşdırıcısı deyil."
+
+msgid "The download is not a Windows program."
+msgstr "Yüklənmiş fayl Windows proqramı deyil."
+
+msgid "The download is not newer than this version."
+msgstr "Yüklənmiş fayl bu versiyadan yeni deyil."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "Yüklənmiş fayl etibarlı nəşriyyatçı tərəfindən imzalanmayıb."
+
+msgid "The download is not the version the release announced."
+msgstr "Yüklənmiş fayl buraxılışda elan edilən versiya deyil."
+
+msgid "The executable has no folder."
+msgstr "İcra faylının qovluğu yoxdur."
+
+msgid "The installer could not be read."
+msgstr "Quraşdırıcı oxuna bilmədi."
+
+msgid "The installer does not declare a readable version."
+msgstr "Quraşdırıcı oxuna bilən versiya göstərmir."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "Menyu paneli yalnız aktiv provayderin nişanını, faizini və istifadə çubuğunu göstərir."
+
+msgid "The package changed after it was verified."
+msgstr "Paket yoxlandıqdan sonra dəyişdi."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "Buraxılış faylı GitHub-da yerləşdirilməyib."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "Buraxılış faylı bu layihənin GitHub buraxılışlarından deyil."
+
+msgid "The release file is unexpectedly large."
+msgstr "Buraxılış faylı gözlənilmədən böyükdür."
+
+msgid "The release file was not available."
+msgstr "Buraxılış faylı əlçatan deyildi."
+
+msgid "The release has no app zip."
+msgstr "Buraxılışda tətbiq zip faylı yoxdur."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "Buraxılışda yoxlanacaq yoxlama cəmi yoxdur — buraxılış səhifəsi açılır."
+
+msgid "The release zip contains a symbolic link."
+msgstr "Buraxılış zip faylında simvolik keçid var."
+
+msgid "The release zip contains an unsafe path."
+msgstr "Buraxılış zip faylında təhlükəli yol var."
+
+msgid "The release zip could not be opened."
+msgstr "Buraxılış zip faylı açıla bilmədi."
+
+msgid "The release zip could not be read."
+msgstr "Buraxılış zip faylı oxuna bilmədi."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "Buraxılış zip faylının üst səviyyəsində {} yoxdur."
+
+msgid "The release zip has too many files."
+msgstr "Buraxılış zip faylında çox fayl var."
+
+msgid "The release zip is unexpectedly large."
+msgstr "Buraxılış zip faylı gözlənilmədən böyükdür."
+
+msgid "The signature could not be checked."
+msgstr "İmza yoxlanıla bilmədi."
+
+msgid "The update failed verification: {}"
+msgstr "Yeniləmə yoxlamadan keçmədi: {}"
+
+msgid "Theme"
+msgstr "Mövzu"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "Bu quruluşda yoxlamaq üçün versiya nömrəsi yoxdur — buraxılış səhifəsi açılır."
+
+msgid "This build has no version number to compare."
+msgstr "Bu quruluşda müqayisə üçün versiya nömrəsi yoxdur."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "Bu açarın kredit limiti yoxdur, ona görə istifadə yalnız xərc kimi göstərilir."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "Bu planda daxil olan Bot limiti yoxdur — istifadə tələbə görə ödənilir."
+
+msgid "This {}"
+msgstr "Bu {}"
+
+msgid "Thu"
+msgstr "C.a."
+
+msgid "Thursday"
+msgstr "Cümə axşamı"
+
+msgid "TokenMon Alert"
+msgstr "TokenMon xəbərdarlığı"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon bu qovluqdan özünü əvəz edə bilmir."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon tepsi nişanını yarada bilmədi ({}).\n\nWindows Explorer hələ başlayırsa, bir az sonra TokenMon-u yenidən başladın. Jurnal {} ünvanındadır."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon özünü qura bilmədi ({}).\n\nJurnal {} ünvanındadır."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon tək nüsxə kanalını qura bilmədi ({}).\n\nJurnal {} ünvanındadır."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon başlaya bilmədi"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon-un serverləri yoxdur və şifrələrinizi heç vaxt oxumur və saxlamır. Daxil olarkən girişinizi provayderin öz səhifəsi idarə edir; TokenMon yalnız lazım olan sessiyanı saxlayır, həmişə bu kompüterdə %LOCALAPPDATA%\\TokenMon qovluğunda Windows hesabınızla (Windows Data Protection) şifrələnmiş şəkildə. O, yalnız aid olduğu provayderə göndərilir və çıxış etdikdə silinir."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} quraşdırıldı. Tamamlamaq üçün TokenMon-dan çıxıb yenidən açın."
+
+msgid "Tokens this month"
+msgstr "Bu ay tokenlər"
+
+msgid "Top Models by Spend"
+msgstr "Xərcə görə ən çox istifadə olunan modellər"
+
+msgid "Total"
+msgstr "Cəmi"
+
+msgid "Total spend"
+msgstr "Ümumi xərc"
+
+msgid "Total spent"
+msgstr "Cəmi xərclənib"
+
+msgid "Total tokens"
+msgstr "Cəmi tokenlər"
+
+msgid "Try Again"
+msgstr "Yenidən cəhd et"
+
+msgid "Tue"
+msgstr "Ç.a."
+
+msgid "Tuesday"
+msgstr "Çərşənbə axşamı"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Menyuda tabını göstərmək üçün provayderi aktivləşdirin. Tabların, İcmal kartlarının və menyu paneli qrafiklərinin sırasını təyin etmək üçün sətri sürükləyin."
+
+msgid "Undo"
+msgstr "Geri al"
+
+msgid "Unexpected HTML response"
+msgstr "Gözlənilməz HTML cavabı"
+
+msgid "Unexpected release payload"
+msgstr "Gözlənilməz buraxılış məlumatı"
+
+msgid "Unrecognized Go status response."
+msgstr "Tanınmayan Go status cavabı."
+
+msgid "Up {}, {}"
+msgstr "Yuxarı {}, {}"
+
+msgid "Update available"
+msgstr "Yeniləmə mövcuddur"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "Yeniləmə yoxlaması uğursuz oldu: GitHub sorğu limiti aşıldı; sonra yenidən cəhd olunacaq"
+
+msgid "Update check failed: {}"
+msgstr "Yeniləmə yoxlaması uğursuz oldu: {}"
+
+msgid "Update to {}…"
+msgstr "{} versiyasına yenilə…"
+
+msgid "Updates"
+msgstr "Yeniləmələr"
+
+msgid "Usage Breakdown"
+msgstr "İstifadə bölgüsü"
+
+msgid "Usage Pool Monthly"
+msgstr "Aylıq istifadə hovuzu"
+
+msgid "Usage Pool Weekly"
+msgstr "Həftəlik istifadə hovuzu"
+
+msgid "Usage Pool {}"
+msgstr "İstifadə hovuzu {}"
+
+msgid "Usage Today"
+msgstr "Bu gün istifadə"
+
+msgid "Usage Yesterday"
+msgstr "Dünən istifadə"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "İstifadə sorğusu uğursuz oldu (HTTP {})."
+
+msgid "Usage {}"
+msgstr "İstifadə {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Bütün ay çatması üçün bu gün daha {}%-ə qədər istifadə edə bilərsiniz"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Bütün həftə çatması üçün bu gün daha {}%-ə qədər istifadə edə bilərsiniz"
+
+msgid "Version {}"
+msgstr "Versiya {}"
+
+msgid "View all"
+msgstr "Hamısına bax"
+
+msgid "Voice"
+msgstr "Səs"
+
+msgid "Wed"
+msgstr "Çə."
+
+msgid "Wednesday"
+msgstr "Çərşənbə"
+
+msgid "Weekly"
+msgstr "Həftəlik"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "Həftəlik SuperGrok istifadəsi {}%-dir (hədd {}%)."
+
+msgid "Weekly · {}"
+msgstr "Həftəlik · {}"
+
+msgid "While idle"
+msgstr "Boş olduqda"
+
+msgid "While menu is open"
+msgstr "Menyu açıq olduqda"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows bu imzasız yüklənmiş faylın açılmasını bloklayacaq."
+
+msgid "Yes"
+msgstr "Bəli"
+
+msgid "You"
+msgstr "Siz"
+
+msgid "You're up to date."
+msgstr "Ən son versiyadan istifadə edirsiniz."
+
+msgid "about {}"
+msgstr "təxminən {}"
+
+msgid "no listed price"
+msgstr "qiymət göstərilməyib"
+
+msgid "on this {}"
+msgstr "bu {} üzərində"
+
+msgid "revealed"
+msgstr "göstərildi"
+
+msgid "tokens"
+msgstr "token"
+
+msgid "tokens on this {}"
+msgstr "bu {} üzərindəki tokenlər"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "{} sütun qrafiki"
+
+msgid "{} days"
+msgstr "{} gün"
+
+msgid "{} hours"
+msgstr "{} saat"
+
+msgid "{} hr"
+msgstr "{} saat"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} sorğuları məhdudlaşdırır. Sonra yenidən cəhd olunacaq."
+
+msgid "{} less than {}"
+msgstr "{} {} dəyərindən az"
+
+msgid "{} min"
+msgstr "{} dəq"
+
+msgid "{} minutes"
+msgstr "{} dəqiqə"
+
+msgid "{} more than {}"
+msgstr "{} {} dəyərindən çox"
+
+msgid "{} network error: {}"
+msgstr "{} şəbəkə xətası: {}"
+
+msgid "{} of credits left"
+msgstr "{} kredit qalıb"
+
+msgid "{} of {} · {} left"
+msgstr "{} / {} · {} qalıb"
+
+msgid "{} on this {}"
+msgstr "{} bu {} üzərində"
+
+msgid "{} response error: {}"
+msgstr "{} cavab xətası: {}"
+
+msgid "{} sec"
+msgstr "{} san"
+
+msgid "{} session expired. Sign in again."
+msgstr "{} sessiyasının vaxtı bitdi. Yenidən daxil olun."
+
+msgid "{} tokens"
+msgstr "{} token"
+
+msgid "{} tokens on this {}"
+msgstr "{} token bu {} üzərində"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "{} istifadəsi {}%-dir (hədd {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} / {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} / {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "5 saatlıq pəncərənin {} {}%-i"
+
+msgid "{} {}% of weekly"
+msgstr "həftəlik limitin {} {}%-i"
+
+msgid "{} {}% of weekly share"
+msgstr "həftəlik payın {} {}%-i"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{}% istifadə olunub"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "aylığın {}%-i · gündəlik limitin {}%-i"
+
+msgid "{}% of the previous monthly pool"
+msgstr "əvvəlki aylıq hovuzun {}%-i"
+
+msgid "{}% of the previous weekly pool"
+msgstr "əvvəlki həftəlik hovuzun {}%-i"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "həftəlik limitin {}%-i · gündəlik limitin {}%-i"
+
+msgid "{}, about {}"
+msgstr "{}, təxminən {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "{} günlük pəncərə"
+
+msgid "{}-Hour Window"
+msgstr "{} saatlıq pəncərə"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} token"
+
+msgid "{}a"
+msgstr "{}a"
+
+msgid "{}p"
+msgstr "{}p"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Kreditlər"
+
+msgid "— Monthly"
+msgstr "— Aylıq"
+
+msgid "— Weekly"
+msgstr "— Həftəlik"
+
+msgid "← Back"
+msgstr "← Geri"

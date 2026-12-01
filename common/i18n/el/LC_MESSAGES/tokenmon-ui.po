@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0% του ημερήσιου ορίου {}%"
+
+msgid "1 day"
+msgstr "1 ημέρα"
+
+msgid "1 hour"
+msgstr "1 ώρα"
+
+msgid "1 minute"
+msgstr "1 λεπτό"
+
+msgid "5-Hour"
+msgstr "5ωρο"
+
+msgid "5-Hour Window"
+msgstr "Παράθυρο 5 ωρών"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (άλλα μοντέλα)"
+
+msgid "Account credits"
+msgstr "Πίστωση λογαριασμού"
+
+msgid "Accounts"
+msgstr "Λογαριασμοί"
+
+msgid "Add Key"
+msgstr "Προσθήκη κλειδιού"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "Προσθέστε ένα κλειδί API του OpenRouter για φόρτωση της χρήσης."
+
+msgid "Alert at {}%"
+msgstr "Ειδοποίηση στο {}%"
+
+msgid "Alerts"
+msgstr "Ειδοποιήσεις"
+
+msgid "Apr"
+msgstr "Απρ"
+
+msgid "April"
+msgstr "Απρίλιος"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "Θέλετε σίγουρα να κλείσετε το TokenMon;"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "Θέλετε σίγουρα να αποσυνδεθείτε από το {};"
+
+msgid "Aug"
+msgstr "Αύγ"
+
+msgid "August"
+msgstr "Αύγουστος"
+
+msgid "Auto"
+msgstr "Αυτόματο"
+
+msgid "Auto + Composer"
+msgstr "Αυτόματο + Composer"
+
+msgid "Back"
+msgstr "Πίσω"
+
+msgid "Back to the sign-in page"
+msgstr "Πίσω στη σελίδα σύνδεσης"
+
+msgid "Bars update between polls · week totals above"
+msgstr "Οι γραμμές ενημερώνονται μεταξύ ελέγχων · σύνολα εβδομάδας παραπάνω"
+
+msgid "Bot to Bot"
+msgstr "Bot σε Bot"
+
+msgid "Cache read"
+msgstr "Ανάγνωση cache"
+
+msgid "Cache write"
+msgstr "Εγγραφή cache"
+
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Κατηγορίες που εμφανίζονται στην ανάλυση Grok."
+
+msgid "Chat"
+msgstr "Συνομιλία"
+
+msgid "Check automatically"
+msgstr "Αυτόματος έλεγχος"
+
+msgid "Check for Updates"
+msgstr "Έλεγχος για ενημερώσεις"
+
+msgid "Checking for updates…"
+msgstr "Έλεγχος για ενημερώσεις…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "Ελέγχει στο GitHub για νεότερη έκδοση. Η ενημέρωση κατεβάζει την έκδοση και αντικαθιστά αυτό το αντίγραφο του TokenMon."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Επιλέξτε ποια γραφήματα παραμένουν καρφιτσωμένα στη γραμμή μενού."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "Το αναγνωριστικό οργανισμού Claude δεν βρέθηκε στη συνεδρία. Συνδεθείτε ξανά."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Η εκκαθάριση του ιστορικού δεν επαναφέρει την εβδομαδιαία δεξαμενή του SuperGrok."
+
+msgid "Clear…"
+msgstr "Εκκαθάριση…"
+
+msgid "Close popup"
+msgstr "Κλείσιμο αναδυόμενου παραθύρου"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "Η πρόσβαση στο Codex είναι προς το παρόν αποκλεισμένη για αυτόν τον λογαριασμό."
+
+msgid "Collapsed"
+msgstr "Συμπτυγμένο"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Ολοκληρώστε τη σύνδεση στο παραπάνω αναδυόμενο παράθυρο."
+
+msgid "Connected with an API key"
+msgstr "Συνδέθηκε με κλειδί API"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "Η λήψη από την κονσόλα απέτυχε — εμφανίζεται τοπική εκτίμηση."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "Η συνεδρία της κονσόλας έληξε — εμφανίζεται τοπική εκτίμηση. Συνδεθείτε ξανά για επίσημα στοιχεία."
+
+msgid "Copy"
+msgstr "Αντιγραφή"
+
+msgid "Could not build the window: {}"
+msgstr "Δεν ήταν δυνατή η δημιουργία του παραθύρου: {}"
+
+msgid "Could not download the update: {}"
+msgstr "Δεν ήταν δυνατή η λήψη της ενημέρωσης: {}"
+
+msgid "Could not install the update: {}"
+msgstr "Δεν ήταν δυνατή η εγκατάσταση της ενημέρωσης: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "Δεν ήταν δυνατό το άνοιγμα της βάσης δεδομένων χρήσης του OpenCode: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "Δεν ήταν δυνατή η ανάλυση της απάντησης χρήσης: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "Δεν ήταν δυνατή η ανάγνωση της χρήσης του OpenCode: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "Δεν ήταν δυνατή η ανάγνωση των χώρων εργασίας του OpenCode."
+
+msgid "Could not read local OpenCode usage."
+msgstr "Δεν ήταν δυνατή η ανάγνωση της τοπικής χρήσης του OpenCode."
+
+msgid "Could not read the update: {}"
+msgstr "Δεν ήταν δυνατή η ανάγνωση της ενημέρωσης: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "Δεν ήταν δυνατή η εκκίνηση του ενσωματωμένου προγράμματος περιήγησης: {}"
+
+msgid "Could not write the export: {}"
+msgstr "Δεν ήταν δυνατή η εγγραφή της εξαγωγής: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Δεν βρέθηκε ακόμη συνδεδεμένη συνεδρία. Ολοκληρώστε τη σύνδεση και δοκιμάστε ξανά."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "Δεν ήταν δυνατή η ασφαλής αποθήκευση της σύνδεσής σας. Το TokenMon δεν αποθηκεύει ποτέ διαπιστευτήρια χωρίς κρυπτογράφηση. Ελέγξτε ότι ο λογαριασμός σας στα Windows μπορεί να χρησιμοποιεί την Προστασία δεδομένων και δοκιμάστε ξανά."
+
+msgid "Credit Budget"
+msgstr "Προϋπολογισμός πιστώσεων"
+
+msgid "Credit limit"
+msgstr "Όριο πιστώσεων"
+
+msgid "Credits purchased"
+msgstr "Πιστώσεις που αγοράστηκαν"
+
+msgid "Credits used"
+msgstr "Πιστώσεις που χρησιμοποιήθηκαν"
+
+msgid "Cursor dashboard"
+msgstr "Πίνακας ελέγχου Cursor"
+
+msgid "Cut"
+msgstr "Αποκοπή"
+
+msgid "Daily"
+msgstr "Ημερήσιο"
+
+msgid "Daily Budget"
+msgstr "Ημερήσιος προϋπολογισμός"
+
+msgid "Dark"
+msgstr "Σκούρο"
+
+msgid "Data"
+msgstr "Δεδομένα"
+
+msgid "Dec"
+msgstr "Δεκ"
+
+msgid "December"
+msgstr "Δεκέμβριος"
+
+msgid "Down {}, {}"
+msgstr "Πτώση {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Λήψη, επαλήθευση και εγκατάσταση του TokenMon {}"
+
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+msgid "Empty usage response from Grok."
+msgstr "Κενή απάντηση χρήσης από το Grok."
+
+msgid "Enter an OpenRouter API key."
+msgstr "Εισαγάγετε ένα κλειδί API του OpenRouter."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Εκτίμηση από τοπικές συνεδρίες — συνδεθείτε για ακρίβεια κονσόλας."
+
+msgid "Expanded"
+msgstr "Ανεπτυγμένο"
+
+msgid "Expected JSON object"
+msgstr "Αναμενόταν αντικείμενο JSON"
+
+msgid "Expected events JSON object"
+msgstr "Αναμενόταν αντικείμενο JSON συμβάντων"
+
+msgid "Export history"
+msgstr "Εξαγωγή ιστορικού"
+
+msgid "Feb"
+msgstr "Φεβ"
+
+msgid "February"
+msgstr "Φεβρουάριος"
+
+msgid "Finish Sign-In"
+msgstr "Ολοκλήρωση σύνδεσης"
+
+msgid "Finishing sign-in…"
+msgstr "Ολοκλήρωση σύνδεσης…"
+
+msgid "Finishing…"
+msgstr "Ολοκλήρωση…"
+
+msgid "Forward →"
+msgstr "Εμπρός →"
+
+msgid "Fri"
+msgstr "Παρ"
+
+msgid "Friday"
+msgstr "Παρασκευή"
+
+msgid "General"
+msgstr "Γενικά"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Το Grok Bot δεν είναι διαθέσιμο σε αυτόν τον λογαριασμό Cursor."
+
+msgid "Grok categories"
+msgstr "Κατηγορίες Grok"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Το Grokbot χρησιμοποιεί τον λογαριασμό σας Cursor."
+
+msgid "Group chats"
+msgstr "Ομαδικές συνομιλίες"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "Η αποθήκευση ιστορικού δεν είναι διαθέσιμη — η χρήση διατηρείται μόνο για αυτήν τη συνεδρία και θα χαθεί μετά την επανεκκίνηση."
+
+msgid "Hourly"
+msgstr "Ωριαίο"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Είσοδος"
+
+msgid "Input tokens"
+msgstr "Tokens εισόδου"
+
+msgid "Installing TokenMon {}"
+msgstr "Εγκατάσταση του TokenMon {}"
+
+msgid "Installing update…"
+msgstr "Εγκατάσταση ενημέρωσης…"
+
+msgid "Jan"
+msgstr "Ιαν"
+
+msgid "January"
+msgstr "Ιανουάριος"
+
+msgid "Jul"
+msgstr "Ιουλ"
+
+msgid "July"
+msgstr "Ιούλιος"
+
+msgid "Jun"
+msgstr "Ιουν"
+
+msgid "June"
+msgstr "Ιούνιος"
+
+msgid "Key limit"
+msgstr "Όριο κλειδιού"
+
+msgid "Key spending limit"
+msgstr "Όριο δαπανών κλειδιού"
+
+msgid "Language"
+msgstr "Γλώσσα"
+
+msgid "Last refresh: {}"
+msgstr "Τελευταία ανανέωση: {}"
+
+msgid "Launch at Login"
+msgstr "Εκκίνηση κατά τη σύνδεση"
+
+msgid "Light"
+msgstr "Φωτεινό"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Το όριο συμπληρώθηκε · Η ώρα επαναφοράς πέρασε"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Το όριο συμπληρώθηκε · Η ώρα επαναφοράς δεν είναι διαθέσιμη"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Το όριο συμπληρώθηκε · Επαναφορά σε λιγότερο από ένα λεπτό"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Το όριο συμπληρώθηκε · Επαναφορά σε {}"
+
+msgid "Limit reached · Window not reported"
+msgstr "Το όριο συμπληρώθηκε · Το παράθυρο δεν αναφέρθηκε"
+
+msgid "Local estimate"
+msgstr "Τοπική εκτίμηση"
+
+msgid "Local history"
+msgstr "Τοπικό ιστορικό"
+
+msgid "Malformed response body"
+msgstr "Μη έγκυρο σώμα απάντησης"
+
+msgid "Malformed session payload"
+msgstr "Μη έγκυρα δεδομένα συνεδρίας"
+
+msgid "Mar"
+msgstr "Μαρ"
+
+msgid "March"
+msgstr "Μάρτιος"
+
+msgid "May"
+msgstr "Μάιος"
+
+msgid "Menu Bar"
+msgstr "Γραμμή μενού"
+
+msgid "Mixed"
+msgstr "Μικτό"
+
+msgid "Models This Month"
+msgstr "Μοντέλα αυτού του μήνα"
+
+msgid "Mon"
+msgstr "Δευ"
+
+msgid "Monday"
+msgstr "Δευτέρα"
+
+msgid "Monthly"
+msgstr "Μηνιαίο"
+
+msgid "Monthly spend"
+msgstr "Μηνιαίες δαπάνες"
+
+msgid "Network error: {}"
+msgstr "Σφάλμα δικτύου: {}"
+
+msgid "New this month"
+msgstr "Νέο αυτόν τον μήνα"
+
+msgid "Next expires {}"
+msgstr "Επόμενη λήξη {}"
+
+msgid "Next week"
+msgstr "Επόμενη εβδομάδα"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "Δεν βρέθηκε cookie συνεδρίας ChatGPT. Ολοκληρώστε τη σύνδεση στο chatgpt.com και πατήστε Λήψη συνεδρίας."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Δεν βρέθηκε cookie συνεδρίας Claude. Ολοκληρώστε τη σύνδεση στο claude.ai και πατήστε Λήψη συνεδρίας."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Δεν βρέθηκε cookie συνεδρίας Cursor. Συνεχίστε τη σύνδεση μέχρι να δείτε τον πίνακα χρήσης και πατήστε Λήψη συνεδρίας."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "Δεν υπάρχει συνδρομή Go σε αυτόν τον λογαριασμό (ή τη θέση Go την έχει άλλο μέλος)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "Δεν υπάρχει όριο Grok Bot σε αυτόν τον λογαριασμό. Το Grokbot απαιτεί πρόγραμμα Cursor ή SuperGrok που το περιλαμβάνει."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Δεν υπάρχει ακόμη δραστηριότητα Grok, Grokbot, OpenCode, Cursor ή Claude σήμερα."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "Δεν βρέθηκε cookie συνεδρίας της κονσόλας OpenCode. Συνεχίστε τη σύνδεση μέχρι να δείτε την κονσόλα και πατήστε Ολοκλήρωση σύνδεσης."
+
+msgid "No OpenCode workspace on this account."
+msgstr "Δεν υπάρχει χώρος εργασίας OpenCode σε αυτόν τον λογαριασμό."
+
+msgid "No activity recorded on this day."
+msgstr "Δεν καταγράφηκε δραστηριότητα αυτήν την ημέρα."
+
+msgid "No budget"
+msgstr "Χωρίς προϋπολογισμό"
+
+msgid "No credit limit"
+msgstr "Χωρίς όριο πιστώσεων"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Χωρίς όριο πιστώσεων — {} δαπανήθηκαν με αυτό το κλειδί"
+
+msgid "No installer was published — opening the release page."
+msgstr "Δεν δημοσιεύτηκε πρόγραμμα εγκατάστασης — ανοίγει η σελίδα της έκδοσης."
+
+msgid "No price"
+msgstr "Χωρίς τιμή"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "Δεν βρέθηκαν cookies συνεδρίας. Ολοκληρώστε τη σύνδεση και πατήστε Λήψη συνεδρίας."
+
+msgid "No usage data yet."
+msgstr "Δεν υπάρχουν ακόμη δεδομένα χρήσης."
+
+msgid "No usage in last 5h"
+msgstr "Καμία χρήση τις τελευταίες 5 ώρες"
+
+msgid "No usage recorded {}"
+msgstr "Δεν καταγράφηκε χρήση {}"
+
+msgid "No usage yet · {}% today"
+msgstr "Καμία χρήση ακόμη · {}% σήμερα"
+
+msgid "No usage yet · {}%/day"
+msgstr "Καμία χρήση ακόμη · {}%/ημέρα"
+
+msgid "No {} data yet"
+msgstr "Δεν υπάρχουν ακόμη δεδομένα {}"
+
+msgid "No {} history"
+msgstr "Κανένα ιστορικό {}"
+
+msgid "No {} history (recorded since {})"
+msgstr "Κανένα ιστορικό {} (καταγραφή από {})"
+
+msgid "None"
+msgstr "Κανένα"
+
+msgid "Not connected"
+msgstr "Χωρίς σύνδεση"
+
+msgid "Not signed in"
+msgstr "Δεν έχει γίνει σύνδεση"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "Ειδοποίηση όταν η χρήση υπερβαίνει το όριο"
+
+msgid "Nov"
+msgstr "Νοέ"
+
+msgid "November"
+msgstr "Νοέμβριος"
+
+msgid "Oct"
+msgstr "Οκτ"
+
+msgid "October"
+msgstr "Οκτώβριος"
+
+msgid "On pace: nothing extra to use today"
+msgstr "Στον ρυθμό: τίποτα επιπλέον για σήμερα"
+
+msgid "Open Overview"
+msgstr "Άνοιγμα επισκόπησης"
+
+msgid "Open {}"
+msgstr "Άνοιγμα {}"
+
+msgid "OpenCode console"
+msgstr "Κονσόλα OpenCode"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "Η βάση δεδομένων χρήσης του OpenCode δεν βρέθηκε στο {}. Εγκαταστήστε και χρησιμοποιήστε το OpenCode για να παρακολουθείτε τη χρήση."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "Το OpenRouter απέρριψε το κλειδί API. Ελέγξτε το ή αντικαταστήστε το."
+
+msgid "Other"
+msgstr "Άλλα"
+
+msgid "Output"
+msgstr "Έξοδος"
+
+msgid "Output tokens"
+msgstr "Tokens εξόδου"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "Υπέρβαση κατά {}%: μειώστε τον ρυθμό για να φτάσετε μέχρι το τέλος του μήνα"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "Υπέρβαση κατά {}%: μειώστε τον ρυθμό για να φτάσετε μέχρι το τέλος της εβδομάδας"
+
+msgid "Over today's allowance"
+msgstr "Υπέρβαση του σημερινού ορίου"
+
+msgid "Paste"
+msgstr "Επικόλληση"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "Επικολλήστε ένα κλειδί API (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Επικολλήστε ένα κλειδί API του OpenRouter για να παρακολουθείτε τις δαπάνες σε σχέση με τις πιστώσεις που αγοράσατε."
+
+msgid "Previous week"
+msgstr "Προηγούμενη εβδομάδα"
+
+msgid "Providers"
+msgstr "Πάροχοι"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "Οι πάροχοι που παρακολουθεί η ειδοποίηση συνεχίζουν να ανανεώνονται στο παρασκήνιο."
+
+msgid "Quit TokenMon"
+msgstr "Έξοδος από το TokenMon"
+
+msgid "Rate limited. Retrying later."
+msgstr "Περιορισμός ρυθμού αιτημάτων. Νέα προσπάθεια αργότερα."
+
+msgid "Re-authenticate…"
+msgstr "Εκ νέου έλεγχος ταυτότητας…"
+
+msgid "Refresh"
+msgstr "Ανανέωση"
+
+msgid "Refreshing…"
+msgstr "Ανανέωση…"
+
+msgid "Release carries no usable version tag"
+msgstr "Η έκδοση δεν έχει χρησιμοποιήσιμη ετικέτα έκδοσης"
+
+msgid "Release payload is too large"
+msgstr "Τα δεδομένα της έκδοσης είναι πολύ μεγάλα"
+
+msgid "Reload"
+msgstr "Επαναφόρτωση"
+
+msgid "Remaining"
+msgstr "Υπόλοιπο"
+
+msgid "Replace API Key…"
+msgstr "Αντικατάσταση κλειδιού API…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "Το αίτημα αποκλείστηκε από έλεγχο προστασίας από bots (HTTP {}). Γίνεται νέα προσπάθεια."
+
+msgid "Request cancelled"
+msgstr "Το αίτημα ακυρώθηκε"
+
+msgid "Resets 1 hour ago"
+msgstr "Επαναφέρθηκε πριν από 1 ώρα"
+
+msgid "Resets 1 minute ago"
+msgstr "Επαναφέρθηκε πριν από 1 λεπτό"
+
+msgid "Resets 1 second ago"
+msgstr "Επαναφέρθηκε πριν από 1 δευτερόλεπτο"
+
+msgid "Resets available"
+msgstr "Διαθέσιμες επαναφορές"
+
+msgid "Resets in 1 hour"
+msgstr "Επαναφορά σε 1 ώρα"
+
+msgid "Resets in 1 minute"
+msgstr "Επαναφορά σε 1 λεπτό"
+
+msgid "Resets in 1 second"
+msgstr "Επαναφορά σε 1 δευτερόλεπτο"
+
+msgid "Resets in {} days"
+msgstr "Επαναφορά σε {} ημέρες"
+
+msgid "Resets in {} hours"
+msgstr "Επαναφορά σε {} ώρες"
+
+msgid "Resets in {} minutes"
+msgstr "Επαναφορά σε {} λεπτά"
+
+msgid "Resets in {} seconds"
+msgstr "Επαναφορά σε {} δευτερόλεπτα"
+
+msgid "Resets now"
+msgstr "Επαναφορά τώρα"
+
+msgid "Resets tomorrow"
+msgstr "Επαναφορά αύριο"
+
+msgid "Resets yesterday"
+msgstr "Επαναφέρθηκε χθες"
+
+msgid "Resets {}"
+msgstr "Επαναφορά: {}"
+
+msgid "Resets {} days ago"
+msgstr "Επαναφέρθηκε πριν από {} ημέρες"
+
+msgid "Resets {} hours ago"
+msgstr "Επαναφέρθηκε πριν από {} ώρες"
+
+msgid "Resets {} minutes ago"
+msgstr "Επαναφέρθηκε πριν από {} λεπτά"
+
+msgid "Resets {} seconds ago"
+msgstr "Επαναφέρθηκε πριν από {} δευτερόλεπτα"
+
+msgid "Response error: {}"
+msgstr "Σφάλμα απάντησης: {}"
+
+msgid "Response too large"
+msgstr "Η απάντηση είναι πολύ μεγάλη"
+
+msgid "Routines"
+msgstr "Ρουτίνες"
+
+msgid "Same as {}"
+msgstr "Ίδιο με {}"
+
+msgid "Sat"
+msgstr "Σάβ"
+
+msgid "Saturday"
+msgstr "Σάββατο"
+
+msgid "Save"
+msgstr "Αποθήκευση"
+
+msgid "Save Key"
+msgstr "Αποθήκευση κλειδιού"
+
+msgid "Saved usage-limit resets"
+msgstr "Αποθηκευμένες επαναφορές ορίου χρήσης"
+
+msgid "Select All"
+msgstr "Επιλογή όλων"
+
+msgid "Sep"
+msgstr "Σεπ"
+
+msgid "September"
+msgstr "Σεπτέμβριος"
+
+msgid "Session expired. Please sign in again."
+msgstr "Η συνεδρία έληξε. Συνδεθείτε ξανά."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "Η συνεδρία έληξε. Συνδεθείτε ξανά για φόρτωση της χρήσης."
+
+msgid "Session expired. Sign in again."
+msgstr "Η συνεδρία έληξε. Συνδεθείτε ξανά."
+
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+msgid "Settings…"
+msgstr "Ρυθμίσεις…"
+
+msgid "Show TokenMon"
+msgstr "Εμφάνιση του TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "Εμφάνιση του TokenMon στο μενού δεξιού κλικ της επιφάνειας εργασίας"
+
+msgid "Show less"
+msgstr "Λιγότερα"
+
+msgid "Show selected provider only"
+msgstr "Εμφάνιση μόνο του επιλεγμένου παρόχου"
+
+msgid "Showing data from {} ago."
+msgstr "Εμφανίζονται δεδομένα από {} πριν."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Εμφανίζεται τοπική εκτίμηση. Συνδεθείτε στο OpenCode για επίσημη χρήση Go."
+
+msgid "Sign In Again…"
+msgstr "Σύνδεση ξανά…"
+
+msgid "Sign In to {}…"
+msgstr "Σύνδεση στο {}…"
+
+msgid "Sign In…"
+msgstr "Σύνδεση…"
+
+msgid "Sign Out"
+msgstr "Αποσύνδεση"
+
+msgid "Sign in to ChatGPT"
+msgstr "Σύνδεση στο ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "Σύνδεση στο Claude"
+
+msgid "Sign in to Cursor"
+msgstr "Σύνδεση στο Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Συνδεθείτε στο Cursor για φόρτωση του ορίου Grokbot."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "Συνδεθείτε στο Cursor για φόρτωση του εβδομαδιαίου ορίου Grokbot. Το Grokbot χρεώνεται μέσω του Cursor ακόμη και όταν το πληρώνει πρόγραμμα SuperGrok."
+
+msgid "Sign in to Grok"
+msgstr "Σύνδεση στο Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "Σύνδεση στο OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "Συνδεθείτε στο chatgpt.com για φόρτωση της χρήσης Codex 5 ωρών και εβδομάδας."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "Συνδεθείτε στο claude.ai για φόρτωση της χρήσης 5 ωρών και εβδομάδας."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Συνδεθείτε στο cursor.com για φόρτωση της χρήσης Σύνολο, Αυτόματο και API."
+
+msgid "Sign in to load usage."
+msgstr "Συνδεθείτε για φόρτωση της χρήσης."
+
+msgid "Sign in to load your usage."
+msgstr "Συνδεθείτε για φόρτωση της χρήσης σας."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Συνδεθείτε στην κονσόλα OpenCode για φόρτωση της επίσημης χρήσης Go."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "Συνδεθείτε στην κονσόλα OpenCode για φόρτωση της επίσημης κυλιόμενης, εβδομαδιαίας και μηνιαίας χρήσης."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "Συνδεθείτε στην κονσόλα OpenCode. Αυτό το παράθυρο κλείνει μόνο του μόλις φτάσετε στον χώρο εργασίας σας."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "Συνδεθείτε στον λογαριασμό σας ChatGPT. Αυτό το παράθυρο κλείνει μόνο του μόλις επιστρέψετε στο chatgpt.com."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Συνδεθείτε στον λογαριασμό σας Claude. Αυτό το παράθυρο κλείνει μόνο του μόλις επιστρέψετε στο claude.ai."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Συνδεθείτε στον λογαριασμό σας Cursor. Αυτό το παράθυρο κλείνει μόνο του μόλις φτάσετε στον πίνακα ελέγχου."
+
+msgid "Sign in to {} to load usage."
+msgstr "Συνδεθείτε στο {} για φόρτωση της χρήσης."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Συνδεθείτε με τον λογαριασμό σας Grok / xAI. Αυτό το παράθυρο κλείνει μόνο του μόλις επιστρέψετε στο grok.com."
+
+msgid "Sign out"
+msgstr "Αποσύνδεση"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "Δεν ήταν δυνατό το άνοιγμα της σύνδεσης: μη έγκυρη διαμόρφωση σύνδεσης ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "Δεν ήταν δυνατό το άνοιγμα της σύνδεσης: το Microsoft Edge WebView2 Runtime λείπει ή απέτυχε να ξεκινήσει. Εγκαταστήστε το από το {} και δοκιμάστε ξανά."
+
+msgid "Sign-in is not available on this system."
+msgstr "Η σύνδεση δεν είναι διαθέσιμη σε αυτό το σύστημα."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "Επιστράφηκε η σελίδα σύνδεσης αντί για διακριτικό συνεδρίας"
+
+msgid "Sign-in popup"
+msgstr "Αναδυόμενο παράθυρο σύνδεσης"
+
+msgid "Signature verification is only available on Windows."
+msgstr "Η επαλήθευση υπογραφής είναι διαθέσιμη μόνο στα Windows."
+
+msgid "Signed In"
+msgstr "Συνδεδεμένος"
+
+msgid "Signed in"
+msgstr "Συνδεδεμένος"
+
+msgid "Signed in as {}"
+msgstr "Συνδεδεμένος ως {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Συνδεθήκατε — αναμονή δεδομένων χρήσης."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "Συνδεθήκατε; Επιλέξτε Ολοκλήρωση σύνδεσης για να τελειώσετε."
+
+msgid "Spend this month"
+msgstr "Δαπάνες αυτού του μήνα"
+
+msgid "Spent today"
+msgstr "Δαπάνες σήμερα"
+
+msgid "Startup and Appearance"
+msgstr "Εκκίνηση και εμφάνιση"
+
+msgid "Stats"
+msgstr "Στατιστικά"
+
+msgid "Stop"
+msgstr "Διακοπή"
+
+msgid "Sun"
+msgstr "Κυρ"
+
+msgid "Sunday"
+msgstr "Κυριακή"
+
+msgid "SuperGrok Categories"
+msgstr "Κατηγορίες SuperGrok"
+
+msgid "SuperGrok History"
+msgstr "Ιστορικό SuperGrok"
+
+msgid "System"
+msgstr "Σύστημα"
+
+msgid "System default"
+msgstr "Προεπιλογή συστήματος"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "Αυτό δεν μοιάζει με κλειδί OpenRouter (αναμενόταν sk-or-…)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "Η κονσόλα OpenCode απέρριψε την πρόσβαση σε αυτόν τον χώρο εργασίας."
+
+msgid "The app has no folder."
+msgstr "Η εφαρμογή δεν έχει φάκελο."
+
+msgid "The download does not declare a readable version."
+msgstr "Η λήψη δεν δηλώνει αναγνώσιμη έκδοση."
+
+msgid "The download does not match the release checksum."
+msgstr "Η λήψη δεν ταιριάζει με το άθροισμα ελέγχου της έκδοσης."
+
+msgid "The download has no readable Info.plist."
+msgstr "Η λήψη δεν περιέχει αναγνώσιμο Info.plist."
+
+msgid "The download is not TokenMon."
+msgstr "Η λήψη δεν είναι το TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "Η λήψη δεν είναι εφαρμογή TokenMon υπογεγραμμένη από τον ίδιο προγραμματιστή."
+
+msgid "The download is not a Windows installer."
+msgstr "Η λήψη δεν είναι πρόγραμμα εγκατάστασης Windows."
+
+msgid "The download is not a Windows program."
+msgstr "Η λήψη δεν είναι πρόγραμμα Windows."
+
+msgid "The download is not newer than this version."
+msgstr "Η λήψη δεν είναι νεότερη από αυτήν την έκδοση."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "Η λήψη δεν είναι υπογεγραμμένη από αξιόπιστο εκδότη."
+
+msgid "The download is not the version the release announced."
+msgstr "Η λήψη δεν είναι η έκδοση που ανακοινώθηκε."
+
+msgid "The executable has no folder."
+msgstr "Το εκτελέσιμο δεν έχει φάκελο."
+
+msgid "The installer could not be read."
+msgstr "Δεν ήταν δυνατή η ανάγνωση του προγράμματος εγκατάστασης."
+
+msgid "The installer does not declare a readable version."
+msgstr "Το πρόγραμμα εγκατάστασης δεν δηλώνει αναγνώσιμη έκδοση."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "Η γραμμή μενού εμφανίζει μόνο το εικονίδιο, το ποσοστό και τη γραμμή χρήσης του ενεργού παρόχου."
+
+msgid "The package changed after it was verified."
+msgstr "Το πακέτο άλλαξε μετά την επαλήθευση."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "Το αρχείο έκδοσης δεν φιλοξενείται στο GitHub."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "Το αρχείο έκδοσης δεν ανήκει στις εκδόσεις GitHub αυτού του έργου."
+
+msgid "The release file is unexpectedly large."
+msgstr "Το αρχείο έκδοσης είναι απροσδόκητα μεγάλο."
+
+msgid "The release file was not available."
+msgstr "Το αρχείο έκδοσης δεν ήταν διαθέσιμο."
+
+msgid "The release has no app zip."
+msgstr "Η έκδοση δεν έχει zip εφαρμογής."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "Η έκδοση δεν έχει άθροισμα ελέγχου για επαλήθευση — ανοίγει η σελίδα της έκδοσης."
+
+msgid "The release zip contains a symbolic link."
+msgstr "Το zip της έκδοσης περιέχει συμβολικό σύνδεσμο."
+
+msgid "The release zip contains an unsafe path."
+msgstr "Το zip της έκδοσης περιέχει μη ασφαλή διαδρομή."
+
+msgid "The release zip could not be opened."
+msgstr "Δεν ήταν δυνατό το άνοιγμα του zip της έκδοσης."
+
+msgid "The release zip could not be read."
+msgstr "Δεν ήταν δυνατή η ανάγνωση του zip της έκδοσης."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "Το zip της έκδοσης δεν περιέχει το {} στο ανώτατο επίπεδο."
+
+msgid "The release zip has too many files."
+msgstr "Το zip της έκδοσης έχει πάρα πολλά αρχεία."
+
+msgid "The release zip is unexpectedly large."
+msgstr "Το zip της έκδοσης είναι απροσδόκητα μεγάλο."
+
+msgid "The signature could not be checked."
+msgstr "Δεν ήταν δυνατός ο έλεγχος της υπογραφής."
+
+msgid "The update failed verification: {}"
+msgstr "Η ενημέρωση απέτυχε στην επαλήθευση: {}"
+
+msgid "Theme"
+msgstr "Θέμα"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "Αυτή η έκδοση δεν έχει αριθμό έκδοσης για έλεγχο — ανοίγει η σελίδα της έκδοσης."
+
+msgid "This build has no version number to compare."
+msgstr "Αυτή η έκδοση δεν έχει αριθμό έκδοσης για σύγκριση."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "Αυτό το κλειδί δεν έχει όριο πιστώσεων, επομένως η χρήση εμφανίζεται μόνο ως δαπάνη."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "Αυτό το πρόγραμμα δεν περιλαμβάνει όριο Bot — η χρήση χρεώνεται κατά παραγγελία."
+
+msgid "This {}"
+msgstr "Αυτός ο {}"
+
+msgid "Thu"
+msgstr "Πέμ"
+
+msgid "Thursday"
+msgstr "Πέμπτη"
+
+msgid "TokenMon Alert"
+msgstr "Ειδοποίηση TokenMon"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "Το TokenMon δεν μπορεί να αντικαταστήσει τον εαυτό του από αυτόν τον φάκελο."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "Το TokenMon δεν μπόρεσε να δημιουργήσει το εικονίδιο περιοχής ειδοποιήσεων ({}).\n\nΑν η Εξερεύνηση των Windows εκκινείται ακόμη, ξεκινήστε ξανά το TokenMon σε λίγο. Το αρχείο καταγραφής βρίσκεται στο {}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "Το TokenMon δεν μπόρεσε να ρυθμιστεί ({}).\n\nΤο αρχείο καταγραφής βρίσκεται στο {}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "Το TokenMon δεν μπόρεσε να ρυθμίσει το κανάλι μοναδικής παρουσίας ({}).\n\nΤο αρχείο καταγραφής βρίσκεται στο {}."
+
+msgid "TokenMon could not start"
+msgstr "Το TokenMon δεν μπόρεσε να ξεκινήσει"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "Το TokenMon δεν έχει διακομιστές και δεν διαβάζει ούτε αποθηκεύει ποτέ τους κωδικούς πρόσβασής σας. Όταν συνδέεστε, τη σύνδεση χειρίζεται η δική του σελίδα του παρόχου· το TokenMon κρατά μόνο τη συνεδρία που χρειάζεται, πάντα κρυπτογραφημένη με τον λογαριασμό σας στα Windows (Προστασία δεδομένων των Windows) σε αυτόν τον υπολογιστή, στο %LOCALAPPDATA%\\TokenMon. Αποστέλλεται μόνο στον πάροχο στον οποίο ανήκει και η αποσύνδεση τη διαγράφει."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "Το TokenMon {} εγκαταστάθηκε. Κλείστε και ανοίξτε ξανά το TokenMon για να ολοκληρωθεί."
+
+msgid "Tokens this month"
+msgstr "Tokens αυτού του μήνα"
+
+msgid "Top Models by Spend"
+msgstr "Κορυφαία μοντέλα ανά δαπάνη"
+
+msgid "Total"
+msgstr "Σύνολο"
+
+msgid "Total spend"
+msgstr "Συνολικές δαπάνες"
+
+msgid "Total spent"
+msgstr "Συνολικά δαπανήθηκαν"
+
+msgid "Total tokens"
+msgstr "Σύνολο tokens"
+
+msgid "Try Again"
+msgstr "Δοκιμή ξανά"
+
+msgid "Tue"
+msgstr "Τρί"
+
+msgid "Tuesday"
+msgstr "Τρίτη"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Ενεργοποιήστε έναν πάροχο για να εμφανίζεται η καρτέλα του στο μενού. Σύρετε μια γραμμή για να ορίσετε τη σειρά των καρτελών, των καρτών της Επισκόπησης και των γραφημάτων της γραμμής μενού."
+
+msgid "Undo"
+msgstr "Αναίρεση"
+
+msgid "Unexpected HTML response"
+msgstr "Μη αναμενόμενη απάντηση HTML"
+
+msgid "Unexpected release payload"
+msgstr "Μη αναμενόμενα δεδομένα έκδοσης"
+
+msgid "Unrecognized Go status response."
+msgstr "Μη αναγνωρίσιμη απάντηση κατάστασης Go."
+
+msgid "Up {}, {}"
+msgstr "Άνοδος {}, {}"
+
+msgid "Update available"
+msgstr "Διαθέσιμη ενημέρωση"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "Ο έλεγχος ενημέρωσης απέτυχε: επιτεύχθηκε το όριο ρυθμού του GitHub· θα γίνει νέα προσπάθεια αργότερα"
+
+msgid "Update check failed: {}"
+msgstr "Ο έλεγχος ενημέρωσης απέτυχε: {}"
+
+msgid "Update to {}…"
+msgstr "Ενημέρωση σε {}…"
+
+msgid "Updates"
+msgstr "Ενημερώσεις"
+
+msgid "Usage Breakdown"
+msgstr "Ανάλυση χρήσης"
+
+msgid "Usage Pool Monthly"
+msgstr "Μηνιαία δεξαμενή χρήσης"
+
+msgid "Usage Pool Weekly"
+msgstr "Εβδομαδιαία δεξαμενή χρήσης"
+
+msgid "Usage Pool {}"
+msgstr "Δεξαμενή χρήσης {}"
+
+msgid "Usage Today"
+msgstr "Χρήση σήμερα"
+
+msgid "Usage Yesterday"
+msgstr "Χρήση χθες"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "Το αίτημα χρήσης απέτυχε (HTTP {})."
+
+msgid "Usage {}"
+msgstr "Χρήση {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Μπορείτε να χρησιμοποιήσετε έως {}% περισσότερο σήμερα για να φτάσετε μέχρι το τέλος του μήνα"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Μπορείτε να χρησιμοποιήσετε έως {}% περισσότερο σήμερα για να φτάσετε μέχρι το τέλος της εβδομάδας"
+
+msgid "Version {}"
+msgstr "Έκδοση {}"
+
+msgid "View all"
+msgstr "Προβολή όλων"
+
+msgid "Voice"
+msgstr "Φωνή"
+
+msgid "Wed"
+msgstr "Τετ"
+
+msgid "Wednesday"
+msgstr "Τετάρτη"
+
+msgid "Weekly"
+msgstr "Εβδομαδιαίο"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "Η εβδομαδιαία χρήση SuperGrok είναι στο {}% (όριο {}%)."
+
+msgid "Weekly · {}"
+msgstr "Εβδομαδιαίο · {}"
+
+msgid "While idle"
+msgstr "Σε αδράνεια"
+
+msgid "While menu is open"
+msgstr "Όταν το μενού είναι ανοιχτό"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Τα Windows θα εμπόδιζαν το άνοιγμα αυτής της μη υπογεγραμμένης λήψης."
+
+msgid "Yes"
+msgstr "Ναι"
+
+msgid "You"
+msgstr "Εσείς"
+
+msgid "You're up to date."
+msgstr "Έχετε την πιο πρόσφατη έκδοση."
+
+msgid "about {}"
+msgstr "περίπου {}"
+
+msgid "no listed price"
+msgstr "χωρίς καταχωρισμένη τιμή"
+
+msgid "on this {}"
+msgstr "σε αυτόν τον {}"
+
+msgid "revealed"
+msgstr "αποκαλύφθηκε"
+
+msgid "tokens"
+msgstr "tokens"
+
+msgid "tokens on this {}"
+msgstr "tokens σε αυτόν τον {}"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "Γράφημα ράβδων {}"
+
+msgid "{} days"
+msgstr "{} ημέρες"
+
+msgid "{} hours"
+msgstr "{} ώρες"
+
+msgid "{} hr"
+msgstr "{} ώ"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "Το {} περιορίζει τα αιτήματα. Νέα προσπάθεια αργότερα."
+
+msgid "{} less than {}"
+msgstr "{} λιγότερο από {}"
+
+msgid "{} min"
+msgstr "{} λ"
+
+msgid "{} minutes"
+msgstr "{} λεπτά"
+
+msgid "{} more than {}"
+msgstr "{} περισσότερο από {}"
+
+msgid "{} network error: {}"
+msgstr "Σφάλμα δικτύου {}: {}"
+
+msgid "{} of credits left"
+msgstr "{} πιστώσεις απομένουν"
+
+msgid "{} of {} · {} left"
+msgstr "{} από {} · {} απομένουν"
+
+msgid "{} on this {}"
+msgstr "{} σε αυτόν τον {}"
+
+msgid "{} response error: {}"
+msgstr "Σφάλμα απάντησης {}: {}"
+
+msgid "{} sec"
+msgstr "{} δ"
+
+msgid "{} session expired. Sign in again."
+msgstr "Η συνεδρία {} έληξε. Συνδεθείτε ξανά."
+
+msgid "{} tokens"
+msgstr "{} tokens"
+
+msgid "{} tokens on this {}"
+msgstr "{} tokens σε αυτόν τον {}"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "Η χρήση {} είναι στο {}% (όριο {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} έναντι {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} έναντι {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% του παραθύρου 5 ωρών"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% του εβδομαδιαίου"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% του εβδομαδιαίου μεριδίου"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{}% σε χρήση"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{}% του μηνιαίου · {}% του ημερήσιου ορίου"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{}% της προηγούμενης μηνιαίας δεξαμενής"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{}% της προηγούμενης εβδομαδιαίας δεξαμενής"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{}% του εβδομαδιαίου · {}% του ημερήσιου ορίου"
+
+msgid "{}, about {}"
+msgstr "{}, περίπου {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "Παράθυρο {} ημερών"
+
+msgid "{}-Hour Window"
+msgstr "Παράθυρο {} ωρών"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} tokens"
+
+msgid "{}a"
+msgstr "{}π"
+
+msgid "{}p"
+msgstr "{}μ"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Πιστώσεις"
+
+msgid "— Monthly"
+msgstr "— Μηνιαίο"
+
+msgid "— Weekly"
+msgstr "— Εβδομαδιαίο"
+
+msgid "← Back"
+msgstr "← Πίσω"

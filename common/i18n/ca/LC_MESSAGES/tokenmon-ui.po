@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ca\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0% de l'assignació diària de {}%"
+
+msgid "1 day"
+msgstr "1 dia"
+
+msgid "1 hour"
+msgstr "1 hora"
+
+msgid "1 minute"
+msgstr "1 minut"
+
+msgid "5-Hour"
+msgstr "5 hores"
+
+msgid "5-Hour Window"
+msgstr "Finestra de 5 hores"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (altres models)"
+
+msgid "Account credits"
+msgstr "Crèdits del compte"
+
+msgid "Accounts"
+msgstr "Comptes"
+
+msgid "Add Key"
+msgstr "Afegeix la clau"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "Afegiu una clau d'API d'OpenRouter per carregar l'ús."
+
+msgid "Alert at {}%"
+msgstr "Alerta al {}%"
+
+msgid "Alerts"
+msgstr "Alertes"
+
+msgid "Apr"
+msgstr "abr."
+
+msgid "April"
+msgstr "abril"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "Segur que voleu sortir de TokenMon?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "Segur que voleu tancar la sessió de {}?"
+
+msgid "Aug"
+msgstr "ag."
+
+msgid "August"
+msgstr "agost"
+
+msgid "Auto"
+msgstr "Automàtic"
+
+msgid "Auto + Composer"
+msgstr "Auto + Composer"
+
+msgid "Back"
+msgstr "Enrere"
+
+msgid "Back to the sign-in page"
+msgstr "Torna a la pàgina d'inici de sessió"
+
+msgid "Bars update between polls · week totals above"
+msgstr "Les barres s'actualitzen entre consultes · totals setmanals a dalt"
+
+msgid "Bot to Bot"
+msgstr "Bot a bot"
+
+msgid "Cache read"
+msgstr "Lectura de memòria cau"
+
+msgid "Cache write"
+msgstr "Escriptura a la memòria cau"
+
+msgid "Cancel"
+msgstr "Cancel·la"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Categories que es mostren al desglossament de Grok."
+
+msgid "Chat"
+msgstr "Xat"
+
+msgid "Check automatically"
+msgstr "Comprova automàticament"
+
+msgid "Check for Updates"
+msgstr "Cerca actualitzacions"
+
+msgid "Checking for updates…"
+msgstr "S'estan cercant actualitzacions…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "Comprova si hi ha una versió nova a GitHub. Actualitza descarrega la versió i substitueix aquesta còpia de TokenMon."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Trieu quins gràfics es queden fixats a la barra de menús."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "No s'ha trobat l'identificador de l'organització de Claude a la sessió. Torneu a iniciar la sessió."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Esborrar l'historial no restableix la reserva setmanal de SuperGrok."
+
+msgid "Clear…"
+msgstr "Esborra…"
+
+msgid "Close popup"
+msgstr "Tanca la finestra emergent"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "L'accés a Codex està bloquejat actualment per a aquest compte."
+
+msgid "Collapsed"
+msgstr "Replegat"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Completeu l'inici de sessió a la finestra emergent de dalt."
+
+msgid "Connected with an API key"
+msgstr "Connectat amb una clau d'API"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "No s'ha pogut obtenir les dades de la consola — es mostra una estimació local."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "La sessió de la consola ha caducat — es mostra una estimació local. Torneu a iniciar la sessió per veure les xifres oficials."
+
+msgid "Copy"
+msgstr "Copia"
+
+msgid "Could not build the window: {}"
+msgstr "No s'ha pogut crear la finestra: {}"
+
+msgid "Could not download the update: {}"
+msgstr "No s'ha pogut baixar l'actualització: {}"
+
+msgid "Could not install the update: {}"
+msgstr "No s'ha pogut instal·lar l'actualització: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "No s'ha pogut obrir la base de dades d'ús d'OpenCode: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "No s'ha pogut analitzar la resposta d'ús: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "No s'ha pogut llegir l'ús d'OpenCode: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "No s'han pogut llegir els espais de treball d'OpenCode."
+
+msgid "Could not read local OpenCode usage."
+msgstr "No s'ha pogut llegir l'ús local d'OpenCode."
+
+msgid "Could not read the update: {}"
+msgstr "No s'ha pogut llegir l'actualització: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "No s'ha pogut iniciar el navegador incrustat: {}"
+
+msgid "Could not write the export: {}"
+msgstr "No s'ha pogut escriure l'exportació: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Encara no s'ha trobat cap sessió iniciada. Acabeu d'iniciar la sessió i torneu-ho a provar."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "No s'ha pogut desar la sessió de manera segura. TokenMon mai desa credencials sense xifrar. Comproveu que el vostre compte de Windows pugui usar la protecció de dades i torneu-ho a provar."
+
+msgid "Credit Budget"
+msgstr "Pressupost de crèdit"
+
+msgid "Credit limit"
+msgstr "Límit de crèdit"
+
+msgid "Credits purchased"
+msgstr "Crèdits comprats"
+
+msgid "Credits used"
+msgstr "Crèdits usats"
+
+msgid "Cursor dashboard"
+msgstr "Tauler de Cursor"
+
+msgid "Cut"
+msgstr "Retalla"
+
+msgid "Daily"
+msgstr "Diari"
+
+msgid "Daily Budget"
+msgstr "Pressupost diari"
+
+msgid "Dark"
+msgstr "Fosc"
+
+msgid "Data"
+msgstr "Dades"
+
+msgid "Dec"
+msgstr "des."
+
+msgid "December"
+msgstr "desembre"
+
+msgid "Down {}, {}"
+msgstr "Baixa {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Baixa, verifica i instal·la TokenMon {}"
+
+msgid "Edit"
+msgstr "Edita"
+
+msgid "Empty usage response from Grok."
+msgstr "Resposta d'ús buida de Grok."
+
+msgid "Enter an OpenRouter API key."
+msgstr "Introduïu una clau d'API d'OpenRouter."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Estimat a partir de les sessions locals — inicieu la sessió per obtenir la precisió de la consola."
+
+msgid "Expanded"
+msgstr "Desplegat"
+
+msgid "Expected JSON object"
+msgstr "S'esperava un objecte JSON"
+
+msgid "Expected events JSON object"
+msgstr "S'esperava un objecte JSON d'esdeveniments"
+
+msgid "Export history"
+msgstr "Exporta l'historial"
+
+msgid "Feb"
+msgstr "febr."
+
+msgid "February"
+msgstr "febrer"
+
+msgid "Finish Sign-In"
+msgstr "Acaba l'inici de sessió"
+
+msgid "Finishing sign-in…"
+msgstr "S'està acabant l'inici de sessió…"
+
+msgid "Finishing…"
+msgstr "S'està acabant…"
+
+msgid "Forward →"
+msgstr "Endavant →"
+
+msgid "Fri"
+msgstr "dv."
+
+msgid "Friday"
+msgstr "divendres"
+
+msgid "General"
+msgstr "General"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot no està disponible en aquest compte de Cursor."
+
+msgid "Grok categories"
+msgstr "Categories de Grok"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot usa el vostre compte de Cursor."
+
+msgid "Group chats"
+msgstr "Xats de grup"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "L'emmagatzematge de l'historial no està disponible — l'ús es conserva només durant aquesta sessió i es perdrà en tornar a obrir l'aplicació."
+
+msgid "Hourly"
+msgstr "Per hores"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Entrada"
+
+msgid "Input tokens"
+msgstr "Tokens d'entrada"
+
+msgid "Installing TokenMon {}"
+msgstr "S'està instal·lant TokenMon {}"
+
+msgid "Installing update…"
+msgstr "S'està instal·lant l'actualització…"
+
+msgid "Jan"
+msgstr "gen."
+
+msgid "January"
+msgstr "gener"
+
+msgid "Jul"
+msgstr "jul."
+
+msgid "July"
+msgstr "juliol"
+
+msgid "Jun"
+msgstr "juny"
+
+msgid "June"
+msgstr "juny"
+
+msgid "Key limit"
+msgstr "Límit de la clau"
+
+msgid "Key spending limit"
+msgstr "Límit de despesa de la clau"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Last refresh: {}"
+msgstr "Última actualització: {}"
+
+msgid "Launch at Login"
+msgstr "Inicia en iniciar la sessió"
+
+msgid "Light"
+msgstr "Clar"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Límit assolit · L'hora de restabliment ja ha passat"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Límit assolit · Hora de restabliment no disponible"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Límit assolit · Es restableix d'aquí a menys d'un minut"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Límit assolit · Es restableix d'aquí a {}"
+
+msgid "Limit reached · Window not reported"
+msgstr "Límit assolit · Finestra no informada"
+
+msgid "Local estimate"
+msgstr "Estimació local"
+
+msgid "Local history"
+msgstr "Historial local"
+
+msgid "Malformed response body"
+msgstr "Cos de la resposta mal format"
+
+msgid "Malformed session payload"
+msgstr "Dades de sessió mal formades"
+
+msgid "Mar"
+msgstr "març"
+
+msgid "March"
+msgstr "març"
+
+msgid "May"
+msgstr "maig"
+
+msgid "Menu Bar"
+msgstr "Barra de menús"
+
+msgid "Mixed"
+msgstr "Mixt"
+
+msgid "Models This Month"
+msgstr "Models d'aquest mes"
+
+msgid "Mon"
+msgstr "dl."
+
+msgid "Monday"
+msgstr "dilluns"
+
+msgid "Monthly"
+msgstr "Mensual"
+
+msgid "Monthly spend"
+msgstr "Despesa mensual"
+
+msgid "Network error: {}"
+msgstr "Error de xarxa: {}"
+
+msgid "New this month"
+msgstr "Nou aquest mes"
+
+msgid "Next expires {}"
+msgstr "El següent caduca {}"
+
+msgid "Next week"
+msgstr "Setmana vinent"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "No s'ha trobat cap galeta de sessió de ChatGPT. Acabeu d'iniciar la sessió a chatgpt.com i feu clic a Captura la sessió."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "No s'ha trobat cap galeta de sessió de Claude. Acabeu d'iniciar la sessió a claude.ai i feu clic a Captura la sessió."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "No s'ha trobat cap galeta de sessió de Cursor. Seguiu iniciant la sessió fins que vegeu el tauler d'ús i feu clic a Captura la sessió."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "Aquest compte no té cap subscripció a Go (o un altre membre ocupa el lloc de Go)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "Aquest compte no té assignació de Grok Bot. Grokbot necessita un pla de Cursor o SuperGrok que l'inclogui."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Encara no hi ha activitat de Grok, Grokbot, OpenCode, Cursor ni Claude avui."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "No s'ha trobat cap galeta de sessió de la consola d'OpenCode. Seguiu iniciant la sessió fins que vegeu la consola i feu clic a Acaba l'inici de sessió."
+
+msgid "No OpenCode workspace on this account."
+msgstr "Aquest compte no té cap espai de treball d'OpenCode."
+
+msgid "No activity recorded on this day."
+msgstr "No hi ha activitat registrada aquest dia."
+
+msgid "No budget"
+msgstr "Sense pressupost"
+
+msgid "No credit limit"
+msgstr "Sense límit de crèdit"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Sense límit de crèdit — {} gastats amb aquesta clau"
+
+msgid "No installer was published — opening the release page."
+msgstr "No s'ha publicat cap instal·lador — s'obre la pàgina de la versió."
+
+msgid "No price"
+msgstr "Sense preu"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "No s'ha trobat cap galeta de sessió. Acabeu d'iniciar la sessió i feu clic a Captura la sessió."
+
+msgid "No usage data yet."
+msgstr "Encara no hi ha dades d'ús."
+
+msgid "No usage in last 5h"
+msgstr "Sense ús en les últimes 5 h"
+
+msgid "No usage recorded {}"
+msgstr "Sense ús registrat {}"
+
+msgid "No usage yet · {}% today"
+msgstr "Encara sense ús · {}% avui"
+
+msgid "No usage yet · {}%/day"
+msgstr "Encara sense ús · {}%/dia"
+
+msgid "No {} data yet"
+msgstr "Encara no hi ha dades de {}"
+
+msgid "No {} history"
+msgstr "Sense historial de {}"
+
+msgid "No {} history (recorded since {})"
+msgstr "Sense historial de {} (registrat des de {})"
+
+msgid "None"
+msgstr "Cap"
+
+msgid "Not connected"
+msgstr "No connectat"
+
+msgid "Not signed in"
+msgstr "Sessió no iniciada"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "Notifica quan l'ús superi el llindar"
+
+msgid "Nov"
+msgstr "nov."
+
+msgid "November"
+msgstr "novembre"
+
+msgid "Oct"
+msgstr "oct."
+
+msgid "October"
+msgstr "octubre"
+
+msgid "On pace: nothing extra to use today"
+msgstr "Al ritme: res més per usar avui"
+
+msgid "Open Overview"
+msgstr "Obre el resum"
+
+msgid "Open {}"
+msgstr "Obre {}"
+
+msgid "OpenCode console"
+msgstr "Consola d'OpenCode"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "No s'ha trobat la base de dades d'ús d'OpenCode a {}. Instal·leu i feu servir OpenCode per fer el seguiment de l'ús."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter ha rebutjat la clau d'API. Comproveu-la o substituïu-la."
+
+msgid "Other"
+msgstr "Altres"
+
+msgid "Output"
+msgstr "Sortida"
+
+msgid "Output tokens"
+msgstr "Tokens de sortida"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "Excés del {}%: reduïu el ritme per arribar a final de mes"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "Excés del {}%: reduïu el ritme per arribar a final de setmana"
+
+msgid "Over today's allowance"
+msgstr "Per sobre de l'assignació d'avui"
+
+msgid "Paste"
+msgstr "Enganxa"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "Enganxeu una clau d'API (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Enganxeu una clau d'API d'OpenRouter per fer el seguiment de la despesa respecte als crèdits comprats."
+
+msgid "Previous week"
+msgstr "Setmana anterior"
+
+msgid "Providers"
+msgstr "Proveïdors"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "Els proveïdors que vigila l'alerta continuen actualitzant-se en segon pla."
+
+msgid "Quit TokenMon"
+msgstr "Surt de TokenMon"
+
+msgid "Rate limited. Retrying later."
+msgstr "Límit de peticions superat. Es tornarà a provar més tard."
+
+msgid "Re-authenticate…"
+msgstr "Torna a autenticar…"
+
+msgid "Refresh"
+msgstr "Actualitza"
+
+msgid "Refreshing…"
+msgstr "S'està actualitzant…"
+
+msgid "Release carries no usable version tag"
+msgstr "La versió no porta cap etiqueta de versió utilitzable"
+
+msgid "Release payload is too large"
+msgstr "La càrrega de la versió és massa gran"
+
+msgid "Reload"
+msgstr "Torna a carregar"
+
+msgid "Remaining"
+msgstr "Restant"
+
+msgid "Replace API Key…"
+msgstr "Substitueix la clau d'API…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "Petició bloquejada per una comprovació de protecció contra bots (HTTP {}). Es tornarà a provar."
+
+msgid "Request cancelled"
+msgstr "Petició cancel·lada"
+
+msgid "Resets 1 hour ago"
+msgstr "Es va restablir fa 1 hora"
+
+msgid "Resets 1 minute ago"
+msgstr "Es va restablir fa 1 minut"
+
+msgid "Resets 1 second ago"
+msgstr "Es va restablir fa 1 segon"
+
+msgid "Resets available"
+msgstr "Restabliments disponibles"
+
+msgid "Resets in 1 hour"
+msgstr "Es restableix d'aquí a 1 hora"
+
+msgid "Resets in 1 minute"
+msgstr "Es restableix d'aquí a 1 minut"
+
+msgid "Resets in 1 second"
+msgstr "Es restableix d'aquí a 1 segon"
+
+msgid "Resets in {} days"
+msgstr "Es restableix d'aquí a {} dies"
+
+msgid "Resets in {} hours"
+msgstr "Es restableix d'aquí a {} hores"
+
+msgid "Resets in {} minutes"
+msgstr "Es restableix d'aquí a {} minuts"
+
+msgid "Resets in {} seconds"
+msgstr "Es restableix d'aquí a {} segons"
+
+msgid "Resets now"
+msgstr "Es restableix ara"
+
+msgid "Resets tomorrow"
+msgstr "Es restableix demà"
+
+msgid "Resets yesterday"
+msgstr "Es va restablir ahir"
+
+msgid "Resets {}"
+msgstr "Es restableix {}"
+
+msgid "Resets {} days ago"
+msgstr "Es va restablir fa {} dies"
+
+msgid "Resets {} hours ago"
+msgstr "Es va restablir fa {} hores"
+
+msgid "Resets {} minutes ago"
+msgstr "Es va restablir fa {} minuts"
+
+msgid "Resets {} seconds ago"
+msgstr "Es va restablir fa {} segons"
+
+msgid "Response error: {}"
+msgstr "Error de resposta: {}"
+
+msgid "Response too large"
+msgstr "Resposta massa gran"
+
+msgid "Routines"
+msgstr "Rutines"
+
+msgid "Same as {}"
+msgstr "Igual que {}"
+
+msgid "Sat"
+msgstr "ds."
+
+msgid "Saturday"
+msgstr "dissabte"
+
+msgid "Save"
+msgstr "Desa"
+
+msgid "Save Key"
+msgstr "Desa la clau"
+
+msgid "Saved usage-limit resets"
+msgstr "Restabliments de límit d'ús desats"
+
+msgid "Select All"
+msgstr "Selecciona-ho tot"
+
+msgid "Sep"
+msgstr "set."
+
+msgid "September"
+msgstr "setembre"
+
+msgid "Session expired. Please sign in again."
+msgstr "La sessió ha caducat. Torneu a iniciar la sessió."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "La sessió ha caducat. Torneu a iniciar la sessió per carregar l'ús."
+
+msgid "Session expired. Sign in again."
+msgstr "La sessió ha caducat. Torneu a iniciar la sessió."
+
+msgid "Settings"
+msgstr "Configuració"
+
+msgid "Settings…"
+msgstr "Configuració…"
+
+msgid "Show TokenMon"
+msgstr "Mostra TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "Mostra TokenMon al menú contextual de l'escriptori"
+
+msgid "Show less"
+msgstr "Mostra'n menys"
+
+msgid "Show selected provider only"
+msgstr "Mostra només el proveïdor seleccionat"
+
+msgid "Showing data from {} ago."
+msgstr "Es mostren dades de fa {}."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Es mostra una estimació local. Inicieu la sessió a OpenCode per veure l'ús oficial de Go."
+
+msgid "Sign In Again…"
+msgstr "Torna a iniciar la sessió…"
+
+msgid "Sign In to {}…"
+msgstr "Inicia la sessió a {}…"
+
+msgid "Sign In…"
+msgstr "Inicia la sessió…"
+
+msgid "Sign Out"
+msgstr "Tanca la sessió"
+
+msgid "Sign in to ChatGPT"
+msgstr "Inicia la sessió a ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "Inicia la sessió a Claude"
+
+msgid "Sign in to Cursor"
+msgstr "Inicia la sessió a Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Inicieu la sessió a Cursor per carregar l'assignació de Grokbot."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "Inicieu la sessió a Cursor per carregar l'assignació setmanal de Grokbot. Grokbot es factura a través de Cursor encara que l'abone un pla de SuperGrok."
+
+msgid "Sign in to Grok"
+msgstr "Inicia la sessió a Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "Inicia la sessió a OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "Inicieu la sessió a chatgpt.com per carregar l'ús de Codex de 5 hores i setmanal."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "Inicieu la sessió a claude.ai per carregar l'ús de 5 hores i setmanal."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Inicieu la sessió a cursor.com per carregar l'ús Total, Auto i API."
+
+msgid "Sign in to load usage."
+msgstr "Inicieu la sessió per carregar l'ús."
+
+msgid "Sign in to load your usage."
+msgstr "Inicieu la sessió per carregar el vostre ús."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Inicieu la sessió a la consola d'OpenCode per carregar l'ús oficial de Go."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "Inicieu la sessió a la consola d'OpenCode per carregar l'ús oficial continu, setmanal i mensual."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "Inicieu la sessió a la consola d'OpenCode. Aquesta finestra s'acaba sola quan arribeu al vostre espai de treball."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "Inicieu la sessió al vostre compte de ChatGPT. Aquesta finestra s'acaba sola quan torneu a chatgpt.com."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Inicieu la sessió al vostre compte de Claude. Aquesta finestra s'acaba sola quan torneu a claude.ai."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Inicieu la sessió al vostre compte de Cursor. Aquesta finestra s'acaba sola quan arribeu al tauler."
+
+msgid "Sign in to {} to load usage."
+msgstr "Inicieu la sessió a {} per carregar l'ús."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Inicieu la sessió amb el vostre compte de Grok / xAI. Aquesta finestra s'acaba sola quan torneu a grok.com."
+
+msgid "Sign out"
+msgstr "Tanca la sessió"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "No s'ha pogut obrir l'inici de sessió: configuració d'inici de sessió no vàlida ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "No s'ha pogut obrir l'inici de sessió: falta Microsoft Edge WebView2 Runtime o no s'ha pogut iniciar. Instal·leu-lo des de {} i torneu-ho a provar."
+
+msgid "Sign-in is not available on this system."
+msgstr "L'inici de sessió no està disponible en aquest sistema."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "S'ha retornat la pàgina d'inici de sessió en lloc d'un testimoni de sessió"
+
+msgid "Sign-in popup"
+msgstr "Finestra d'inici de sessió"
+
+msgid "Signature verification is only available on Windows."
+msgstr "La verificació de la signatura només està disponible a Windows."
+
+msgid "Signed In"
+msgstr "Sessió iniciada"
+
+msgid "Signed in"
+msgstr "Sessió iniciada"
+
+msgid "Signed in as {}"
+msgstr "Sessió iniciada com a {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Sessió iniciada — s'esperen les dades d'ús."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "Heu iniciat la sessió? Trieu Acaba l'inici de sessió per completar-ho."
+
+msgid "Spend this month"
+msgstr "Despesa d'aquest mes"
+
+msgid "Spent today"
+msgstr "Despesa d'avui"
+
+msgid "Startup and Appearance"
+msgstr "Inici i aparença"
+
+msgid "Stats"
+msgstr "Estadístiques"
+
+msgid "Stop"
+msgstr "Atura"
+
+msgid "Sun"
+msgstr "dg."
+
+msgid "Sunday"
+msgstr "diumenge"
+
+msgid "SuperGrok Categories"
+msgstr "Categories de SuperGrok"
+
+msgid "SuperGrok History"
+msgstr "Historial de SuperGrok"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "System default"
+msgstr "Predeterminat del sistema"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "Això no sembla una clau d'OpenRouter (s'esperava sk-or-…)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "La consola d'OpenCode ha denegat l'accés a aquest espai de treball."
+
+msgid "The app has no folder."
+msgstr "L'aplicació no té carpeta."
+
+msgid "The download does not declare a readable version."
+msgstr "La baixada no declara cap versió llegible."
+
+msgid "The download does not match the release checksum."
+msgstr "La baixada no coincideix amb la suma de verificació de la versió."
+
+msgid "The download has no readable Info.plist."
+msgstr "La baixada no té cap Info.plist llegible."
+
+msgid "The download is not TokenMon."
+msgstr "La baixada no és TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "La baixada no és una aplicació TokenMon signada pel mateix desenvolupador."
+
+msgid "The download is not a Windows installer."
+msgstr "La baixada no és un instal·lador de Windows."
+
+msgid "The download is not a Windows program."
+msgstr "La baixada no és un programa de Windows."
+
+msgid "The download is not newer than this version."
+msgstr "La baixada no és més recent que aquesta versió."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "La baixada no està signada per un editor de confiança."
+
+msgid "The download is not the version the release announced."
+msgstr "La baixada no és la versió que va anunciar la publicació."
+
+msgid "The executable has no folder."
+msgstr "L'executable no té carpeta."
+
+msgid "The installer could not be read."
+msgstr "No s'ha pogut llegir l'instal·lador."
+
+msgid "The installer does not declare a readable version."
+msgstr "L'instal·lador no declara cap versió llegible."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "La barra de menús només mostra la icona, el percentatge i la barra d'ús del proveïdor actiu."
+
+msgid "The package changed after it was verified."
+msgstr "El paquet ha canviat després de ser verificat."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "El fitxer de la versió no està allotjat a GitHub."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "El fitxer de la versió no és d'una de les versions de GitHub d'aquest projecte."
+
+msgid "The release file is unexpectedly large."
+msgstr "El fitxer de la versió és inesperadament gran."
+
+msgid "The release file was not available."
+msgstr "El fitxer de la versió no estava disponible."
+
+msgid "The release has no app zip."
+msgstr "La versió no té cap zip de l'aplicació."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "La versió no té cap suma de verificació — s'obre la pàgina de la versió."
+
+msgid "The release zip contains a symbolic link."
+msgstr "El zip de la versió conté un enllaç simbòlic."
+
+msgid "The release zip contains an unsafe path."
+msgstr "El zip de la versió conté una ruta insegura."
+
+msgid "The release zip could not be opened."
+msgstr "No s'ha pogut obrir el zip de la versió."
+
+msgid "The release zip could not be read."
+msgstr "No s'ha pogut llegir el zip de la versió."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "El zip de la versió no conté {} al nivell superior."
+
+msgid "The release zip has too many files."
+msgstr "El zip de la versió té massa fitxers."
+
+msgid "The release zip is unexpectedly large."
+msgstr "El zip de la versió és inesperadament gran."
+
+msgid "The signature could not be checked."
+msgstr "No s'ha pogut comprovar la signatura."
+
+msgid "The update failed verification: {}"
+msgstr "L'actualització no ha superat la verificació: {}"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "Aquesta compilació no té número de versió per comparar — s'obre la pàgina de la versió."
+
+msgid "This build has no version number to compare."
+msgstr "Aquesta compilació no té número de versió per comparar."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "Aquesta clau no té límit de crèdit, de manera que l'ús es mostra només com a despesa."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "Aquest pla no inclou assignació de Bot — l'ús es factura sota demanda."
+
+msgid "This {}"
+msgstr "Aquest {}"
+
+msgid "Thu"
+msgstr "dj."
+
+msgid "Thursday"
+msgstr "dijous"
+
+msgid "TokenMon Alert"
+msgstr "Alerta de TokenMon"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon no es pot substituir des d'aquesta carpeta."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon no ha pogut crear la icona de la safata ({}).\n\nSi l'Explorador de Windows encara s'està iniciant, torneu a iniciar TokenMon d'aquí a un moment. El registre és a {}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon no ha pogut configurar-se ({}).\n\nEl registre és a {}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon no ha pogut configurar el canal d'instància única ({}).\n\nEl registre és a {}."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon no s'ha pogut iniciar"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon no té servidors i mai llegeix ni desa les vostres contrasenyes. Quan inicieu la sessió, la pàgina del mateix proveïdor gestiona el vostre accés; TokenMon només conserva la sessió que necessita, sempre xifrada amb el vostre compte de Windows (Windows Data Protection) en aquest PC a %LOCALAPPDATA%\\TokenMon. Només s'envia al proveïdor al qual pertany, i en tancar la sessió s'elimina."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} està instal·lat. Sortiu de TokenMon i torneu-lo a obrir per acabar."
+
+msgid "Tokens this month"
+msgstr "Tokens d'aquest mes"
+
+msgid "Top Models by Spend"
+msgstr "Models amb més despesa"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Total spend"
+msgstr "Despesa total"
+
+msgid "Total spent"
+msgstr "Total gastat"
+
+msgid "Total tokens"
+msgstr "Total de tokens"
+
+msgid "Try Again"
+msgstr "Torna-ho a provar"
+
+msgid "Tue"
+msgstr "dt."
+
+msgid "Tuesday"
+msgstr "dimarts"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Activeu un proveïdor per mostrar-ne la pestanya al menú. Arrossegueu una fila per definir l'ordre de les pestanyes, les targetes del resum i els gràfics de la barra de menús."
+
+msgid "Undo"
+msgstr "Desfés"
+
+msgid "Unexpected HTML response"
+msgstr "Resposta HTML inesperada"
+
+msgid "Unexpected release payload"
+msgstr "Càrrega de la versió inesperada"
+
+msgid "Unrecognized Go status response."
+msgstr "Resposta d'estat de Go no reconeguda."
+
+msgid "Up {}, {}"
+msgstr "Puja {}, {}"
+
+msgid "Update available"
+msgstr "Actualització disponible"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "Ha fallat la comprovació d'actualitzacions: s'ha assolit el límit de peticions de GitHub; es tornarà a provar més tard"
+
+msgid "Update check failed: {}"
+msgstr "Ha fallat la comprovació d'actualitzacions: {}"
+
+msgid "Update to {}…"
+msgstr "Actualitza a {}…"
+
+msgid "Updates"
+msgstr "Actualitzacions"
+
+msgid "Usage Breakdown"
+msgstr "Desglossament de l'ús"
+
+msgid "Usage Pool Monthly"
+msgstr "Reserva d'ús mensual"
+
+msgid "Usage Pool Weekly"
+msgstr "Reserva d'ús setmanal"
+
+msgid "Usage Pool {}"
+msgstr "Reserva d'ús {}"
+
+msgid "Usage Today"
+msgstr "Ús d'avui"
+
+msgid "Usage Yesterday"
+msgstr "Ús d'ahir"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "La petició d'ús ha fallat (HTTP {})."
+
+msgid "Usage {}"
+msgstr "Ús {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Podeu usar fins a un {}% més avui per arribar a final de mes"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Podeu usar fins a un {}% més avui per arribar a final de setmana"
+
+msgid "Version {}"
+msgstr "Versió {}"
+
+msgid "View all"
+msgstr "Mostra-ho tot"
+
+msgid "Voice"
+msgstr "Veu"
+
+msgid "Wed"
+msgstr "dc."
+
+msgid "Wednesday"
+msgstr "dimecres"
+
+msgid "Weekly"
+msgstr "Setmanal"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "L'ús setmanal de SuperGrok és del {}% (llindar {}%)."
+
+msgid "Weekly · {}"
+msgstr "Setmanal · {}"
+
+msgid "While idle"
+msgstr "En repòs"
+
+msgid "While menu is open"
+msgstr "Mentre el menú és obert"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows bloquejaria l'obertura d'aquesta baixada sense signar."
+
+msgid "Yes"
+msgstr "Sí"
+
+msgid "You"
+msgstr "Tu"
+
+msgid "You're up to date."
+msgstr "Esteu al dia."
+
+msgid "about {}"
+msgstr "uns {}"
+
+msgid "no listed price"
+msgstr "sense preu a la llista"
+
+msgid "on this {}"
+msgstr "en aquest {}"
+
+msgid "revealed"
+msgstr "revelat"
+
+msgid "tokens"
+msgstr "tokens"
+
+msgid "tokens on this {}"
+msgstr "tokens en aquest {}"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "Gràfic de barres de {}"
+
+msgid "{} days"
+msgstr "{} dies"
+
+msgid "{} hours"
+msgstr "{} hores"
+
+msgid "{} hr"
+msgstr "{} h"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} està limitant les peticions. Es tornarà a provar més tard."
+
+msgid "{} less than {}"
+msgstr "{} menys que {}"
+
+msgid "{} min"
+msgstr "{} min"
+
+msgid "{} minutes"
+msgstr "{} minuts"
+
+msgid "{} more than {}"
+msgstr "{} més que {}"
+
+msgid "{} network error: {}"
+msgstr "Error de xarxa de {}: {}"
+
+msgid "{} of credits left"
+msgstr "Queden {} de crèdit"
+
+msgid "{} of {} · {} left"
+msgstr "{} de {} · {} restants"
+
+msgid "{} on this {}"
+msgstr "{} en aquest {}"
+
+msgid "{} response error: {}"
+msgstr "Error de resposta de {}: {}"
+
+msgid "{} sec"
+msgstr "{} s"
+
+msgid "{} session expired. Sign in again."
+msgstr "La sessió de {} ha caducat. Torneu a iniciar la sessió."
+
+msgid "{} tokens"
+msgstr "{} tokens"
+
+msgid "{} tokens on this {}"
+msgstr "{} tokens en aquest {}"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "L'ús de {} és del {}% (llindar {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} vs {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} vs {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% de la finestra de 5 hores"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% del setmanal"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% de la quota setmanal"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{}% usat"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{}% del mensual · {}% de l'assignació diària"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{}% de la reserva mensual anterior"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{}% de la reserva setmanal anterior"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{}% del setmanal · {}% de l'assignació diària"
+
+msgid "{}, about {}"
+msgstr "{}, uns {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "Finestra de {} dies"
+
+msgid "{}-Hour Window"
+msgstr "Finestra de {} hores"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} tokens"
+
+msgid "{}a"
+msgstr "{}a"
+
+msgid "{}p"
+msgstr "{}p"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Crèdits"
+
+msgid "— Monthly"
+msgstr "— Mensual"
+
+msgid "— Weekly"
+msgstr "— Setmanal"
+
+msgid "← Back"
+msgstr "← Enrere"

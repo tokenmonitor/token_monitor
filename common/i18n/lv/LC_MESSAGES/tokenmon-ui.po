@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lv\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0% no dienas limita ({}%)"
+
+msgid "1 day"
+msgstr "1 diena"
+
+msgid "1 hour"
+msgstr "1 stunda"
+
+msgid "1 minute"
+msgstr "1 minūte"
+
+msgid "5-Hour"
+msgstr "5 stundas"
+
+msgid "5-Hour Window"
+msgstr "5 stundu logs"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (citi modeļi)"
+
+msgid "Account credits"
+msgstr "Konta kredīts"
+
+msgid "Accounts"
+msgstr "Konti"
+
+msgid "Add Key"
+msgstr "Pievienot atslēgu"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "Pievienojiet OpenRouter API atslēgu, lai ielādētu lietojumu."
+
+msgid "Alert at {}%"
+msgstr "Brīdināt pie {}%"
+
+msgid "Alerts"
+msgstr "Brīdinājumi"
+
+msgid "Apr"
+msgstr "apr"
+
+msgid "April"
+msgstr "aprīlis"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "Vai tiešām vēlaties iziet no TokenMon?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "Vai tiešām vēlaties izrakstīties no {}?"
+
+msgid "Aug"
+msgstr "aug"
+
+msgid "August"
+msgstr "augusts"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Auto + Composer"
+msgstr "Auto + Composer"
+
+msgid "Back"
+msgstr "Atpakaļ"
+
+msgid "Back to the sign-in page"
+msgstr "Atpakaļ uz pieteikšanās lapu"
+
+msgid "Bars update between polls · week totals above"
+msgstr "Joslas atjaunojas starp pieprasījumiem · nedēļas kopsummas augšā"
+
+msgid "Bot to Bot"
+msgstr "Bots botam"
+
+msgid "Cache read"
+msgstr "Kešatmiņas lasīšana"
+
+msgid "Cache write"
+msgstr "Kešatmiņas rakstīšana"
+
+msgid "Cancel"
+msgstr "Atcelt"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Kategorijas, kas tiek rādītas Grok sadalījumā."
+
+msgid "Chat"
+msgstr "Tērzēšana"
+
+msgid "Check automatically"
+msgstr "Pārbaudīt automātiski"
+
+msgid "Check for Updates"
+msgstr "Meklēt atjauninājumus"
+
+msgid "Checking for updates…"
+msgstr "Meklē atjauninājumus…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "Pārbauda, vai GitHub ir jaunāka versija. Atjaunināšana lejupielādē versiju un aizstāj šo TokenMon kopiju."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Izvēlieties, kuri grafiki paliek piespraustie izvēlņu joslā."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "Sesijā nav atrasts Claude organizācijas ID. Pieteikties vēlreiz."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Vēstures notīrīšana neatiestata jūsu SuperGrok nedēļas kvotu."
+
+msgid "Clear…"
+msgstr "Notīrīt…"
+
+msgid "Close popup"
+msgstr "Aizvērt uznirstošo logu"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "Codex piekļuve šim kontam pašlaik ir bloķēta."
+
+msgid "Collapsed"
+msgstr "Sakļauts"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Pabeidziet pieteikšanos uznirstošajā logā augstāk."
+
+msgid "Connected with an API key"
+msgstr "Savienots ar API atslēgu"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "Konsoles pieprasījums neizdevās — tiek rādīts vietējais novērtējums."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "Konsoles sesija beigusies — tiek rādīts vietējais novērtējums. Pieteikties vēlreiz, lai redzētu oficiālos skaitļus."
+
+msgid "Copy"
+msgstr "Kopēt"
+
+msgid "Could not build the window: {}"
+msgstr "Neizdevās izveidot logu: {}"
+
+msgid "Could not download the update: {}"
+msgstr "Neizdevās lejupielādēt atjauninājumu: {}"
+
+msgid "Could not install the update: {}"
+msgstr "Neizdevās instalēt atjauninājumu: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "Neizdevās atvērt OpenCode lietojuma datubāzi: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "Neizdevās apstrādāt lietojuma atbildi: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "Neizdevās nolasīt OpenCode lietojumu: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "Neizdevās nolasīt OpenCode darbvietas."
+
+msgid "Could not read local OpenCode usage."
+msgstr "Neizdevās nolasīt vietējo OpenCode lietojumu."
+
+msgid "Could not read the update: {}"
+msgstr "Neizdevās nolasīt atjauninājumu: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "Neizdevās startēt iegulto pārlūku: {}"
+
+msgid "Could not write the export: {}"
+msgstr "Neizdevās ierakstīt eksportu: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Pieteikta sesija vēl nav atrasta. Pabeidziet pieteikšanos un mēģiniet vēlreiz."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "Neizdevās droši saglabāt jūsu pieteikšanos. TokenMon nekad nesaglabā akreditācijas datus nešifrētus. Pārbaudiet, vai jūsu Windows konts var izmantot datu aizsardzību, un mēģiniet vēlreiz."
+
+msgid "Credit Budget"
+msgstr "Kredīta budžets"
+
+msgid "Credit limit"
+msgstr "Kredīta limits"
+
+msgid "Credits purchased"
+msgstr "Nopirktais kredīts"
+
+msgid "Credits used"
+msgstr "Izmantotais kredīts"
+
+msgid "Cursor dashboard"
+msgstr "Cursor informācijas panelis"
+
+msgid "Cut"
+msgstr "Izgriezt"
+
+msgid "Daily"
+msgstr "Dienas"
+
+msgid "Daily Budget"
+msgstr "Dienas budžets"
+
+msgid "Dark"
+msgstr "Tumšs"
+
+msgid "Data"
+msgstr "Dati"
+
+msgid "Dec"
+msgstr "dec"
+
+msgid "December"
+msgstr "decembris"
+
+msgid "Down {}, {}"
+msgstr "Samazinājums {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Lejupielādēt, pārbaudīt un instalēt TokenMon {}"
+
+msgid "Edit"
+msgstr "Rediģēt"
+
+msgid "Empty usage response from Grok."
+msgstr "Tukša lietojuma atbilde no Grok."
+
+msgid "Enter an OpenRouter API key."
+msgstr "Ievadiet OpenRouter API atslēgu."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Aprēķināts pēc vietējām sesijām — pieteikties, lai iegūtu konsoles precizitāti."
+
+msgid "Expanded"
+msgstr "Izvērsts"
+
+msgid "Expected JSON object"
+msgstr "Gaidīts JSON objekts"
+
+msgid "Expected events JSON object"
+msgstr "Gaidīts notikumu JSON objekts"
+
+msgid "Export history"
+msgstr "Eksportēt vēsturi"
+
+msgid "Feb"
+msgstr "feb"
+
+msgid "February"
+msgstr "februāris"
+
+msgid "Finish Sign-In"
+msgstr "Pabeigt pieteikšanos"
+
+msgid "Finishing sign-in…"
+msgstr "Pabeidz pieteikšanos…"
+
+msgid "Finishing…"
+msgstr "Pabeidz…"
+
+msgid "Forward →"
+msgstr "Uz priekšu →"
+
+msgid "Fri"
+msgstr "Pk"
+
+msgid "Friday"
+msgstr "piektdiena"
+
+msgid "General"
+msgstr "Vispārīgi"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot šajā Cursor kontā nav pieejams."
+
+msgid "Grok categories"
+msgstr "Grok kategorijas"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot izmanto jūsu Cursor kontu."
+
+msgid "Group chats"
+msgstr "Grupu tērzēšanas"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "Vēstures krātuve nav pieejama — lietojums tiek saglabāts tikai šai sesijai un pēc atkārtotas palaišanas tiks zaudēts."
+
+msgid "Hourly"
+msgstr "Stundas"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Ievade"
+
+msgid "Input tokens"
+msgstr "Ievades tokeni"
+
+msgid "Installing TokenMon {}"
+msgstr "Instalē TokenMon {}"
+
+msgid "Installing update…"
+msgstr "Instalē atjauninājumu…"
+
+msgid "Jan"
+msgstr "jan"
+
+msgid "January"
+msgstr "janvāris"
+
+msgid "Jul"
+msgstr "jūl"
+
+msgid "July"
+msgstr "jūlijs"
+
+msgid "Jun"
+msgstr "jūn"
+
+msgid "June"
+msgstr "jūnijs"
+
+msgid "Key limit"
+msgstr "Atslēgas limits"
+
+msgid "Key spending limit"
+msgstr "Atslēgas tēriņu limits"
+
+msgid "Language"
+msgstr "Valoda"
+
+msgid "Last refresh: {}"
+msgstr "Pēdējais atjauninājums: {}"
+
+msgid "Launch at Login"
+msgstr "Palaist pēc pieteikšanās"
+
+msgid "Light"
+msgstr "Gaišs"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Limits sasniegts · Atiestatīšanas laiks pagājis"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Limits sasniegts · Atiestatīšanas laiks nav pieejams"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Limits sasniegts · Atiestatīsies pēc mazāk nekā minūtes"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Limits sasniegts · Atiestatīsies pēc {}"
+
+msgid "Limit reached · Window not reported"
+msgstr "Limits sasniegts · Logs nav norādīts"
+
+msgid "Local estimate"
+msgstr "Vietējais novērtējums"
+
+msgid "Local history"
+msgstr "Vietējā vēsture"
+
+msgid "Malformed response body"
+msgstr "Nepareizi veidots atbildes saturs"
+
+msgid "Malformed session payload"
+msgstr "Nepareizi veidoti sesijas dati"
+
+msgid "Mar"
+msgstr "mar"
+
+msgid "March"
+msgstr "marts"
+
+msgid "May"
+msgstr "maijs"
+
+msgid "Menu Bar"
+msgstr "Izvēlņu josla"
+
+msgid "Mixed"
+msgstr "Jaukts"
+
+msgid "Models This Month"
+msgstr "Šī mēneša modeļi"
+
+msgid "Mon"
+msgstr "Pr"
+
+msgid "Monday"
+msgstr "pirmdiena"
+
+msgid "Monthly"
+msgstr "Mēneša"
+
+msgid "Monthly spend"
+msgstr "Mēneša tēriņi"
+
+msgid "Network error: {}"
+msgstr "Tīkla kļūda: {}"
+
+msgid "New this month"
+msgstr "Jauns šomēnes"
+
+msgid "Next expires {}"
+msgstr "Nākamais beigsies {}"
+
+msgid "Next week"
+msgstr "Nākamā nedēļa"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "ChatGPT sesijas sīkfails nav atrasts. Pabeidziet pieteikšanos vietnē chatgpt.com un noklikšķiniet uz Tvert sesiju."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Claude sesijas sīkfails nav atrasts. Pabeidziet pieteikšanos vietnē claude.ai un noklikšķiniet uz Tvert sesiju."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Cursor sesijas sīkfails nav atrasts. Piesakieties, līdz redzat lietojuma informācijas paneli, un noklikšķiniet uz Tvert sesiju."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "Šim kontam nav Go abonementa (vai Go vietu aizņem cits dalībnieks)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "Šim kontam nav Grok Bot limita. Grokbot nepieciešams Cursor vai SuperGrok plāns, kas to ietver."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Šodien vēl nav Grok, Grokbot, OpenCode, Cursor vai Claude aktivitātes."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "OpenCode konsoles sesijas sīkfails nav atrasts. Piesakieties, līdz redzat konsoli, un noklikšķiniet uz Pabeigt pieteikšanos."
+
+msgid "No OpenCode workspace on this account."
+msgstr "Šim kontam nav OpenCode darbvietas."
+
+msgid "No activity recorded on this day."
+msgstr "Šajā dienā nav reģistrētas aktivitātes."
+
+msgid "No budget"
+msgstr "Nav budžeta"
+
+msgid "No credit limit"
+msgstr "Nav kredīta limita"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Nav kredīta limita — ar šo atslēgu iztērēts {}"
+
+msgid "No installer was published — opening the release page."
+msgstr "Instalētājs nav publicēts — tiek atvērta laidiena lapa."
+
+msgid "No price"
+msgstr "Nav cenas"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "Sesijas sīkfaili nav atrasti. Pabeidziet pieteikšanos un noklikšķiniet uz Tvert sesiju."
+
+msgid "No usage data yet."
+msgstr "Lietojuma datu vēl nav."
+
+msgid "No usage in last 5h"
+msgstr "Pēdējās 5 h lietojuma nav"
+
+msgid "No usage recorded {}"
+msgstr "Lietojums nav reģistrēts {}"
+
+msgid "No usage yet · {}% today"
+msgstr "Lietojuma vēl nav · {}% šodien"
+
+msgid "No usage yet · {}%/day"
+msgstr "Lietojuma vēl nav · {}%/dienā"
+
+msgid "No {} data yet"
+msgstr "{} datu vēl nav"
+
+msgid "No {} history"
+msgstr "Nav {} vēstures"
+
+msgid "No {} history (recorded since {})"
+msgstr "Nav {} vēstures (reģistrēts kopš {})"
+
+msgid "None"
+msgstr "Nav"
+
+msgid "Not connected"
+msgstr "Nav savienots"
+
+msgid "Not signed in"
+msgstr "Nav pieteicies"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "Paziņot, kad lietojums pārsniedz slieksni"
+
+msgid "Nov"
+msgstr "nov"
+
+msgid "November"
+msgstr "novembris"
+
+msgid "Oct"
+msgstr "okt"
+
+msgid "October"
+msgstr "oktobris"
+
+msgid "On pace: nothing extra to use today"
+msgstr "Pēc plāna: šodien nekā papildu izmantot nevar"
+
+msgid "Open Overview"
+msgstr "Atvērt pārskatu"
+
+msgid "Open {}"
+msgstr "Atvērt {}"
+
+msgid "OpenCode console"
+msgstr "OpenCode konsole"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "OpenCode lietojuma datubāze nav atrasta vietā {}. Instalējiet un izmantojiet OpenCode, lai sekotu lietojumam."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter noraidīja API atslēgu. Pārbaudiet vai nomainiet to."
+
+msgid "Other"
+msgstr "Cits"
+
+msgid "Output"
+msgstr "Izvade"
+
+msgid "Output tokens"
+msgstr "Izvades tokeni"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "Pārsniegts par {}%: samaziniet tempu, lai pietiktu līdz mēneša beigām"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "Pārsniegts par {}%: samaziniet tempu, lai pietiktu līdz nedēļas beigām"
+
+msgid "Over today's allowance"
+msgstr "Virs šodienas limita"
+
+msgid "Paste"
+msgstr "Ielīmēt"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "Ielīmējiet API atslēgu (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Ielīmējiet OpenRouter API atslēgu, lai sekotu tēriņiem pret nopirkto kredītu."
+
+msgid "Previous week"
+msgstr "Iepriekšējā nedēļa"
+
+msgid "Providers"
+msgstr "Pakalpojumu sniedzēji"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "Pakalpojumu sniedzēji, kurus brīdinājums uzrauga, turpina atjaunoties fonā."
+
+msgid "Quit TokenMon"
+msgstr "Iziet no TokenMon"
+
+msgid "Rate limited. Retrying later."
+msgstr "Pieprasījumu skaits ierobežots. Vēlāk tiks mēģināts vēlreiz."
+
+msgid "Re-authenticate…"
+msgstr "Autentificēties vēlreiz…"
+
+msgid "Refresh"
+msgstr "Atsvaidzināt"
+
+msgid "Refreshing…"
+msgstr "Atsvaidzina…"
+
+msgid "Release carries no usable version tag"
+msgstr "Laidienam nav izmantojamas versijas atzīmes"
+
+msgid "Release payload is too large"
+msgstr "Laidiena saturs ir pārāk liels"
+
+msgid "Reload"
+msgstr "Pārlādēt"
+
+msgid "Remaining"
+msgstr "Atlicis"
+
+msgid "Replace API Key…"
+msgstr "Aizstāt API atslēgu…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "Pieprasījumu bloķēja robotu aizsardzības pārbaude (HTTP {}). Tiks mēģināts vēlreiz."
+
+msgid "Request cancelled"
+msgstr "Pieprasījums atcelts"
+
+msgid "Resets 1 hour ago"
+msgstr "Atiestatījās pirms 1 stundas"
+
+msgid "Resets 1 minute ago"
+msgstr "Atiestatījās pirms 1 minūtes"
+
+msgid "Resets 1 second ago"
+msgstr "Atiestatījās pirms 1 sekundes"
+
+msgid "Resets available"
+msgstr "Pieejami atiestatījumi"
+
+msgid "Resets in 1 hour"
+msgstr "Atiestatīsies pēc 1 stundas"
+
+msgid "Resets in 1 minute"
+msgstr "Atiestatīsies pēc 1 minūtes"
+
+msgid "Resets in 1 second"
+msgstr "Atiestatīsies pēc 1 sekundes"
+
+msgid "Resets in {} days"
+msgstr "Atiestatīsies pēc {} d."
+
+msgid "Resets in {} hours"
+msgstr "Atiestatīsies pēc {} st."
+
+msgid "Resets in {} minutes"
+msgstr "Atiestatīsies pēc {} min"
+
+msgid "Resets in {} seconds"
+msgstr "Atiestatīsies pēc {} s"
+
+msgid "Resets now"
+msgstr "Atiestatās tagad"
+
+msgid "Resets tomorrow"
+msgstr "Atiestatīsies rīt"
+
+msgid "Resets yesterday"
+msgstr "Atiestatījās vakar"
+
+msgid "Resets {}"
+msgstr "Atiestatīsies {}"
+
+msgid "Resets {} days ago"
+msgstr "Atiestatījās pirms {} d."
+
+msgid "Resets {} hours ago"
+msgstr "Atiestatījās pirms {} st."
+
+msgid "Resets {} minutes ago"
+msgstr "Atiestatījās pirms {} min"
+
+msgid "Resets {} seconds ago"
+msgstr "Atiestatījās pirms {} s"
+
+msgid "Response error: {}"
+msgstr "Atbildes kļūda: {}"
+
+msgid "Response too large"
+msgstr "Atbilde ir pārāk liela"
+
+msgid "Routines"
+msgstr "Rutīnas"
+
+msgid "Same as {}"
+msgstr "Tāpat kā {}"
+
+msgid "Sat"
+msgstr "Se"
+
+msgid "Saturday"
+msgstr "sestdiena"
+
+msgid "Save"
+msgstr "Saglabāt"
+
+msgid "Save Key"
+msgstr "Saglabāt atslēgu"
+
+msgid "Saved usage-limit resets"
+msgstr "Saglabātie lietojuma limita atiestatījumi"
+
+msgid "Select All"
+msgstr "Atlasīt visu"
+
+msgid "Sep"
+msgstr "sep"
+
+msgid "September"
+msgstr "septembris"
+
+msgid "Session expired. Please sign in again."
+msgstr "Sesija beigusies. Pieteikties vēlreiz."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "Sesija beigusies. Pieteikties vēlreiz, lai ielādētu lietojumu."
+
+msgid "Session expired. Sign in again."
+msgstr "Sesija beigusies. Pieteikties vēlreiz."
+
+msgid "Settings"
+msgstr "Iestatījumi"
+
+msgid "Settings…"
+msgstr "Iestatījumi…"
+
+msgid "Show TokenMon"
+msgstr "Rādīt TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "Rādīt TokenMon darbvirsmas labā klikšķa izvēlnē"
+
+msgid "Show less"
+msgstr "Rādīt mazāk"
+
+msgid "Show selected provider only"
+msgstr "Rādīt tikai atlasīto pakalpojumu sniedzēju"
+
+msgid "Showing data from {} ago."
+msgstr "Tiek rādīti dati no pirms {}."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Tiek rādīts vietējais novērtējums. Piesakieties OpenCode, lai iegūtu oficiālo Go lietojumu."
+
+msgid "Sign In Again…"
+msgstr "Pieteikties vēlreiz…"
+
+msgid "Sign In to {}…"
+msgstr "Pieteikties {}…"
+
+msgid "Sign In…"
+msgstr "Pieteikties…"
+
+msgid "Sign Out"
+msgstr "Izrakstīties"
+
+msgid "Sign in to ChatGPT"
+msgstr "Pieteikties ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "Pieteikties Claude"
+
+msgid "Sign in to Cursor"
+msgstr "Pieteikties Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Piesakieties Cursor, lai ielādētu Grokbot limitu."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "Piesakieties Cursor, lai ielādētu Grokbot nedēļas limitu. Grokbot tiek rēķināts caur Cursor pat tad, ja to apmaksā SuperGrok plāns."
+
+msgid "Sign in to Grok"
+msgstr "Pieteikties Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "Pieteikties OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "Piesakieties vietnē chatgpt.com, lai ielādētu 5 stundu un nedēļas Codex lietojumu."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "Piesakieties vietnē claude.ai, lai ielādētu 5 stundu un nedēļas lietojumu."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Piesakieties vietnē cursor.com, lai ielādētu Kopējo, Auto un API lietojumu."
+
+msgid "Sign in to load usage."
+msgstr "Pieteikties, lai ielādētu lietojumu."
+
+msgid "Sign in to load your usage."
+msgstr "Pieteikties, lai ielādētu jūsu lietojumu."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Piesakieties OpenCode konsolē, lai ielādētu oficiālo Go lietojumu."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "Piesakieties OpenCode konsolē, lai ielādētu oficiālo ritošo, nedēļas un mēneša lietojumu."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "Piesakieties OpenCode konsolē. Šis logs pabeigsies pats, kad nonāksiet savā darbvietā."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "Piesakieties savā ChatGPT kontā. Šis logs pabeigsies pats, kad atgriezīsieties vietnē chatgpt.com."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Piesakieties savā Claude kontā. Šis logs pabeigsies pats, kad atgriezīsieties vietnē claude.ai."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Piesakieties savā Cursor kontā. Šis logs pabeigsies pats, kad nonāksiet informācijas panelī."
+
+msgid "Sign in to {} to load usage."
+msgstr "Piesakieties {}, lai ielādētu lietojumu."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Piesakieties ar savu Grok / xAI kontu. Šis logs pabeigsies pats, kad atgriezīsieties vietnē grok.com."
+
+msgid "Sign out"
+msgstr "Izrakstīties"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "Pieteikšanos neizdevās atvērt: nederīga pieteikšanās konfigurācija ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "Pieteikšanos neizdevās atvērt: Microsoft Edge WebView2 Runtime trūkst vai neizdevās startēt. Instalējiet to no {} un mēģiniet vēlreiz."
+
+msgid "Sign-in is not available on this system."
+msgstr "Pieteikšanās šajā sistēmā nav pieejama."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "Sesijas pilnvaras vietā atgriezta pieteikšanās lapa"
+
+msgid "Sign-in popup"
+msgstr "Pieteikšanās uznirstošais logs"
+
+msgid "Signature verification is only available on Windows."
+msgstr "Parakstu pārbaude ir pieejama tikai sistēmā Windows."
+
+msgid "Signed In"
+msgstr "Pieteicies"
+
+msgid "Signed in"
+msgstr "Pieteicies"
+
+msgid "Signed in as {}"
+msgstr "Pieteicies kā {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Pieteicies — gaida lietojuma datus."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "Pieteicies? Lai pabeigtu, izvēlieties Pabeigt pieteikšanos."
+
+msgid "Spend this month"
+msgstr "Šī mēneša tēriņi"
+
+msgid "Spent today"
+msgstr "Šodien iztērēts"
+
+msgid "Startup and Appearance"
+msgstr "Palaišana un izskats"
+
+msgid "Stats"
+msgstr "Statistika"
+
+msgid "Stop"
+msgstr "Apturēt"
+
+msgid "Sun"
+msgstr "Sv"
+
+msgid "Sunday"
+msgstr "svētdiena"
+
+msgid "SuperGrok Categories"
+msgstr "SuperGrok kategorijas"
+
+msgid "SuperGrok History"
+msgstr "SuperGrok vēsture"
+
+msgid "System"
+msgstr "Sistēma"
+
+msgid "System default"
+msgstr "Sistēmas noklusējums"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "Tā neizskatās pēc OpenRouter atslēgas (gaidīts sk-or-…)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "OpenCode konsole liedza piekļuvi šai darbvietai."
+
+msgid "The app has no folder."
+msgstr "Lietotnei nav mapes."
+
+msgid "The download does not declare a readable version."
+msgstr "Lejupielāde nenorāda lasāmu versiju."
+
+msgid "The download does not match the release checksum."
+msgstr "Lejupielāde neatbilst laidiena kontrolsummai."
+
+msgid "The download has no readable Info.plist."
+msgstr "Lejupielādei nav lasāma Info.plist."
+
+msgid "The download is not TokenMon."
+msgstr "Lejupielāde nav TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "Lejupielāde nav TokenMon lietotne, ko parakstījis tas pats izstrādātājs."
+
+msgid "The download is not a Windows installer."
+msgstr "Lejupielāde nav Windows instalētājs."
+
+msgid "The download is not a Windows program."
+msgstr "Lejupielāde nav Windows programma."
+
+msgid "The download is not newer than this version."
+msgstr "Lejupielāde nav jaunāka par šo versiju."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "Lejupielādi nav parakstījis uzticams izdevējs."
+
+msgid "The download is not the version the release announced."
+msgstr "Lejupielāde nav laidienā paziņotā versija."
+
+msgid "The executable has no folder."
+msgstr "Izpildāmajam failam nav mapes."
+
+msgid "The installer could not be read."
+msgstr "Instalētāju neizdevās nolasīt."
+
+msgid "The installer does not declare a readable version."
+msgstr "Instalētājs nenorāda lasāmu versiju."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "Izvēlņu joslā tiek rādīta tikai aktīvā pakalpojumu sniedzēja ikona, procenti un lietojuma josla."
+
+msgid "The package changed after it was verified."
+msgstr "Pakotne mainījās pēc pārbaudes."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "Laidiena fails nav izvietots GitHub."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "Laidiena fails nav no šī projekta GitHub laidieniem."
+
+msgid "The release file is unexpectedly large."
+msgstr "Laidiena fails ir negaidīti liels."
+
+msgid "The release file was not available."
+msgstr "Laidiena fails nebija pieejams."
+
+msgid "The release has no app zip."
+msgstr "Laidienam nav lietotnes zip faila."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "Laidienam nav kontrolsummas, ko pārbaudīt — tiek atvērta laidiena lapa."
+
+msgid "The release zip contains a symbolic link."
+msgstr "Laidiena zip satur simbolisko saiti."
+
+msgid "The release zip contains an unsafe path."
+msgstr "Laidiena zip satur nedrošu ceļu."
+
+msgid "The release zip could not be opened."
+msgstr "Laidiena zip neizdevās atvērt."
+
+msgid "The release zip could not be read."
+msgstr "Laidiena zip neizdevās nolasīt."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "Laidiena zip augšējā līmenī nesatur {}."
+
+msgid "The release zip has too many files."
+msgstr "Laidiena zip ir pārāk daudz failu."
+
+msgid "The release zip is unexpectedly large."
+msgstr "Laidiena zip ir negaidīti liels."
+
+msgid "The signature could not be checked."
+msgstr "Parakstu neizdevās pārbaudīt."
+
+msgid "The update failed verification: {}"
+msgstr "Atjauninājums neizturēja pārbaudi: {}"
+
+msgid "Theme"
+msgstr "Motīvs"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "Šim būvējumam nav versijas numura, ar ko salīdzināt — tiek atvērta laidiena lapa."
+
+msgid "This build has no version number to compare."
+msgstr "Šim būvējumam nav versijas numura, ko salīdzināt."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "Šai atslēgai nav kredīta limita, tāpēc lietojums tiek rādīts tikai kā tēriņi."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "Šajā plānā nav iekļauts Bot limits — lietojums tiek rēķināts pēc pieprasījuma."
+
+msgid "This {}"
+msgstr "Šis {}"
+
+msgid "Thu"
+msgstr "Ce"
+
+msgid "Thursday"
+msgstr "ceturtdiena"
+
+msgid "TokenMon Alert"
+msgstr "TokenMon brīdinājums"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon nevar aizstāt sevi no šīs mapes."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon neizdevās izveidot paplašinājuma ikonu ({}).\n\nJa Windows Explorer vēl startē, pēc brīža palaidiet TokenMon vēlreiz. Žurnāls atrodas {}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon neizdevās sevi iestatīt ({}).\n\nŽurnāls atrodas {}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon neizdevās iestatīt vienas instances kanālu ({}).\n\nŽurnāls atrodas {}."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon neizdevās startēt"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon nav serveru un tas nekad nelasa un nesaglabā jūsu paroles. Kad piesakāties, jūsu pieteikšanos apstrādā paša pakalpojumu sniedzēja lapa; TokenMon saglabā tikai nepieciešamo sesiju, vienmēr šifrētu ar jūsu Windows kontu (Windows Data Protection) šajā datorā mapē %LOCALAPPDATA%\\TokenMon. Tā tiek sūtīta tikai tam pakalpojumu sniedzējam, kuram tā pieder, un, izrakstoties, tā tiek dzēsta."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} ir instalēts. Iziet no TokenMon un atveriet to vēlreiz, lai pabeigtu."
+
+msgid "Tokens this month"
+msgstr "Šī mēneša tokeni"
+
+msgid "Top Models by Spend"
+msgstr "Modeļi ar lielākajiem tēriņiem"
+
+msgid "Total"
+msgstr "Kopā"
+
+msgid "Total spend"
+msgstr "Kopējie tēriņi"
+
+msgid "Total spent"
+msgstr "Kopā iztērēts"
+
+msgid "Total tokens"
+msgstr "Tokeni kopā"
+
+msgid "Try Again"
+msgstr "Mēģināt vēlreiz"
+
+msgid "Tue"
+msgstr "Ot"
+
+msgid "Tuesday"
+msgstr "otrdiena"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Ieslēdziet pakalpojumu sniedzēju, lai izvēlnē rādītu tā cilni. Velciet rindu, lai iestatītu cilņu, pārskata kartīšu un izvēlņu joslas grafiku secību."
+
+msgid "Undo"
+msgstr "Atsaukt"
+
+msgid "Unexpected HTML response"
+msgstr "Neparedzēta HTML atbilde"
+
+msgid "Unexpected release payload"
+msgstr "Neparedzēts laidiena saturs"
+
+msgid "Unrecognized Go status response."
+msgstr "Neatpazīta Go statusa atbilde."
+
+msgid "Up {}, {}"
+msgstr "Pieaugums {}, {}"
+
+msgid "Update available"
+msgstr "Pieejams atjauninājums"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "Atjauninājumu pārbaude neizdevās: sasniegts GitHub pieprasījumu limits; vēlāk tiks mēģināts vēlreiz"
+
+msgid "Update check failed: {}"
+msgstr "Atjauninājumu pārbaude neizdevās: {}"
+
+msgid "Update to {}…"
+msgstr "Atjaunināt uz {}…"
+
+msgid "Updates"
+msgstr "Atjauninājumi"
+
+msgid "Usage Breakdown"
+msgstr "Lietojuma sadalījums"
+
+msgid "Usage Pool Monthly"
+msgstr "Lietojuma kvota mēnesī"
+
+msgid "Usage Pool Weekly"
+msgstr "Lietojuma kvota nedēļā"
+
+msgid "Usage Pool {}"
+msgstr "Lietojuma kvota {}"
+
+msgid "Usage Today"
+msgstr "Lietojums šodien"
+
+msgid "Usage Yesterday"
+msgstr "Lietojums vakar"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "Lietojuma pieprasījums neizdevās (HTTP {})."
+
+msgid "Usage {}"
+msgstr "Lietojums {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Šodien varat izmantot līdz {}% vairāk, lai pietiktu līdz mēneša beigām"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Šodien varat izmantot līdz {}% vairāk, lai pietiktu līdz nedēļas beigām"
+
+msgid "Version {}"
+msgstr "Versija {}"
+
+msgid "View all"
+msgstr "Skatīt visu"
+
+msgid "Voice"
+msgstr "Balss"
+
+msgid "Wed"
+msgstr "Tr"
+
+msgid "Wednesday"
+msgstr "trešdiena"
+
+msgid "Weekly"
+msgstr "Nedēļas"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "SuperGrok nedēļas lietojums ir {}% (slieksnis {}%)."
+
+msgid "Weekly · {}"
+msgstr "Nedēļas · {}"
+
+msgid "While idle"
+msgstr "Kad dīkstāvē"
+
+msgid "While menu is open"
+msgstr "Kamēr izvēlne ir atvērta"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows bloķētu šīs neparakstītās lejupielādes atvēršanu."
+
+msgid "Yes"
+msgstr "Jā"
+
+msgid "You"
+msgstr "Jūs"
+
+msgid "You're up to date."
+msgstr "Jums ir jaunākā versija."
+
+msgid "about {}"
+msgstr "apmēram {}"
+
+msgid "no listed price"
+msgstr "cena nav norādīta"
+
+msgid "on this {}"
+msgstr "šajā {}"
+
+msgid "revealed"
+msgstr "atklāts"
+
+msgid "tokens"
+msgstr "tokeni"
+
+msgid "tokens on this {}"
+msgstr "tokeni šajā {}"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "{} joslu grafiks"
+
+msgid "{} days"
+msgstr "{} d."
+
+msgid "{} hours"
+msgstr "{} st."
+
+msgid "{} hr"
+msgstr "{} st."
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} ierobežo pieprasījumus. Vēlāk tiks mēģināts vēlreiz."
+
+msgid "{} less than {}"
+msgstr "{} mazāk nekā {}"
+
+msgid "{} min"
+msgstr "{} min"
+
+msgid "{} minutes"
+msgstr "{} min"
+
+msgid "{} more than {}"
+msgstr "{} vairāk nekā {}"
+
+msgid "{} network error: {}"
+msgstr "{} tīkla kļūda: {}"
+
+msgid "{} of credits left"
+msgstr "Atlicis kredīts: {}"
+
+msgid "{} of {} · {} left"
+msgstr "{} no {} · atlicis {}"
+
+msgid "{} on this {}"
+msgstr "{} šajā {}"
+
+msgid "{} response error: {}"
+msgstr "{} atbildes kļūda: {}"
+
+msgid "{} sec"
+msgstr "{} s"
+
+msgid "{} session expired. Sign in again."
+msgstr "{} sesija beigusies. Pieteikties vēlreiz."
+
+msgid "{} tokens"
+msgstr "{} tokeni"
+
+msgid "{} tokens on this {}"
+msgstr "{} tokeni šajā {}"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "{} lietojums ir {}% (slieksnis {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} pret {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} pret {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% no 5 stundu loga"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% no nedēļas"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% no nedēļas daļas"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{}% izmantots"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{}% no mēneša · {}% no dienas limita"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{}% no iepriekšējās mēneša kvotas"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{}% no iepriekšējās nedēļas kvotas"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{}% no nedēļas · {}% no dienas limita"
+
+msgid "{}, about {}"
+msgstr "{}, apmēram {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "{} dienu logs"
+
+msgid "{}-Hour Window"
+msgstr "{} stundu logs"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} tokeni"
+
+msgid "{}a"
+msgstr "{}a"
+
+msgid "{}p"
+msgstr "{}p"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Kredīts"
+
+msgid "— Monthly"
+msgstr "— Mēneša"
+
+msgid "— Weekly"
+msgstr "— Nedēļas"
+
+msgid "← Back"
+msgstr "← Atpakaļ"

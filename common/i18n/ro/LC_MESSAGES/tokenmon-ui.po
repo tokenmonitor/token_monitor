@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0% din alocația zilnică de {}%"
+
+msgid "1 day"
+msgstr "1 zi"
+
+msgid "1 hour"
+msgstr "1 oră"
+
+msgid "1 minute"
+msgstr "1 minut"
+
+msgid "5-Hour"
+msgstr "5 ore"
+
+msgid "5-Hour Window"
+msgstr "Fereastră de 5 ore"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (alte modele)"
+
+msgid "Account credits"
+msgstr "Credite cont"
+
+msgid "Accounts"
+msgstr "Conturi"
+
+msgid "Add Key"
+msgstr "Adaugă cheia"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "Adăugați o cheie API OpenRouter pentru a încărca utilizarea."
+
+msgid "Alert at {}%"
+msgstr "Alertă la {}%"
+
+msgid "Alerts"
+msgstr "Alerte"
+
+msgid "Apr"
+msgstr "Apr"
+
+msgid "April"
+msgstr "aprilie"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "Sigur doriți să închideți TokenMon?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "Sigur doriți să vă deconectați de la {}?"
+
+msgid "Aug"
+msgstr "Aug"
+
+msgid "August"
+msgstr "august"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Auto + Composer"
+msgstr "Auto + Composer"
+
+msgid "Back"
+msgstr "Înapoi"
+
+msgid "Back to the sign-in page"
+msgstr "Înapoi la pagina de conectare"
+
+msgid "Bars update between polls · week totals above"
+msgstr "Barele se actualizează între interogări · totalurile săptămânii mai sus"
+
+msgid "Bot to Bot"
+msgstr "Bot la bot"
+
+msgid "Cache read"
+msgstr "Citire din cache"
+
+msgid "Cache write"
+msgstr "Scriere în cache"
+
+msgid "Cancel"
+msgstr "Anulează"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Categoriile afișate în detalierea Grok."
+
+msgid "Chat"
+msgstr "Chat"
+
+msgid "Check automatically"
+msgstr "Verifică automat"
+
+msgid "Check for Updates"
+msgstr "Caută actualizări"
+
+msgid "Checking for updates…"
+msgstr "Se caută actualizări…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "Verifică pe GitHub dacă există o versiune mai nouă. Actualizarea descarcă versiunea și înlocuiește această copie a TokenMon."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Alegeți ce grafice rămân fixate în bara de meniu."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "ID-ul organizației Claude nu a fost găsit în sesiune. Conectați-vă din nou."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Ștergerea istoricului nu resetează grupul săptămânal SuperGrok."
+
+msgid "Clear…"
+msgstr "Șterge…"
+
+msgid "Close popup"
+msgstr "Închide fereastra"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "Accesul Codex este blocat momentan pentru acest cont."
+
+msgid "Collapsed"
+msgstr "Restrâns"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Finalizați conectarea în fereastra de mai sus."
+
+msgid "Connected with an API key"
+msgstr "Conectat cu o cheie API"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "Preluarea din consolă a eșuat — se afișează estimarea locală."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "Sesiunea consolei a expirat — se afișează estimarea locală. Conectați-vă din nou pentru cifrele oficiale."
+
+msgid "Copy"
+msgstr "Copiază"
+
+msgid "Could not build the window: {}"
+msgstr "Nu s-a putut crea fereastra: {}"
+
+msgid "Could not download the update: {}"
+msgstr "Nu s-a putut descărca actualizarea: {}"
+
+msgid "Could not install the update: {}"
+msgstr "Nu s-a putut instala actualizarea: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "Nu s-a putut deschide baza de date de utilizare OpenCode: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "Nu s-a putut analiza răspunsul de utilizare: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "Nu s-a putut citi utilizarea OpenCode: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "Nu s-au putut citi spațiile de lucru OpenCode."
+
+msgid "Could not read local OpenCode usage."
+msgstr "Nu s-a putut citi utilizarea locală OpenCode."
+
+msgid "Could not read the update: {}"
+msgstr "Nu s-a putut citi actualizarea: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "Nu s-a putut porni browserul încorporat: {}"
+
+msgid "Could not write the export: {}"
+msgstr "Nu s-a putut scrie exportul: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Nu s-a găsit încă o sesiune conectată. Finalizați conectarea, apoi încercați din nou."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "Datele de conectare nu au putut fi salvate în siguranță. TokenMon nu stochează niciodată datele de autentificare necriptate. Verificați dacă contul dvs. Windows poate folosi Data Protection, apoi încercați din nou."
+
+msgid "Credit Budget"
+msgstr "Buget de credite"
+
+msgid "Credit limit"
+msgstr "Limită de credite"
+
+msgid "Credits purchased"
+msgstr "Credite achiziționate"
+
+msgid "Credits used"
+msgstr "Credite folosite"
+
+msgid "Cursor dashboard"
+msgstr "Panou Cursor"
+
+msgid "Cut"
+msgstr "Decupează"
+
+msgid "Daily"
+msgstr "Zilnic"
+
+msgid "Daily Budget"
+msgstr "Buget zilnic"
+
+msgid "Dark"
+msgstr "Întunecat"
+
+msgid "Data"
+msgstr "Date"
+
+msgid "Dec"
+msgstr "Dec"
+
+msgid "December"
+msgstr "decembrie"
+
+msgid "Down {}, {}"
+msgstr "Scădere {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Descarcă, verifică și instalează TokenMon {}"
+
+msgid "Edit"
+msgstr "Editare"
+
+msgid "Empty usage response from Grok."
+msgstr "Răspuns de utilizare gol de la Grok."
+
+msgid "Enter an OpenRouter API key."
+msgstr "Introduceți o cheie API OpenRouter."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Estimat din sesiunile locale — conectați-vă pentru precizia consolei."
+
+msgid "Expanded"
+msgstr "Extins"
+
+msgid "Expected JSON object"
+msgstr "Se aștepta un obiect JSON"
+
+msgid "Expected events JSON object"
+msgstr "Se aștepta un obiect JSON de evenimente"
+
+msgid "Export history"
+msgstr "Exportă istoricul"
+
+msgid "Feb"
+msgstr "Feb"
+
+msgid "February"
+msgstr "februarie"
+
+msgid "Finish Sign-In"
+msgstr "Finalizează conectarea"
+
+msgid "Finishing sign-in…"
+msgstr "Se finalizează conectarea…"
+
+msgid "Finishing…"
+msgstr "Se finalizează…"
+
+msgid "Forward →"
+msgstr "Înainte →"
+
+msgid "Fri"
+msgstr "Vin"
+
+msgid "Friday"
+msgstr "vineri"
+
+msgid "General"
+msgstr "General"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot nu este disponibil pe acest cont Cursor."
+
+msgid "Grok categories"
+msgstr "Categorii Grok"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot folosește contul dvs. Cursor."
+
+msgid "Group chats"
+msgstr "Chaturi de grup"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "Stocarea istoricului nu este disponibilă — utilizarea este păstrată doar pentru această sesiune și se pierde la repornire."
+
+msgid "Hourly"
+msgstr "Orar"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Intrare"
+
+msgid "Input tokens"
+msgstr "Tokenuri de intrare"
+
+msgid "Installing TokenMon {}"
+msgstr "Se instalează TokenMon {}"
+
+msgid "Installing update…"
+msgstr "Se instalează actualizarea…"
+
+msgid "Jan"
+msgstr "Ian"
+
+msgid "January"
+msgstr "ianuarie"
+
+msgid "Jul"
+msgstr "Iul"
+
+msgid "July"
+msgstr "iulie"
+
+msgid "Jun"
+msgstr "Iun"
+
+msgid "June"
+msgstr "iunie"
+
+msgid "Key limit"
+msgstr "Limita cheii"
+
+msgid "Key spending limit"
+msgstr "Limita de cheltuieli a cheii"
+
+msgid "Language"
+msgstr "Limbă"
+
+msgid "Last refresh: {}"
+msgstr "Ultima reîmprospătare: {}"
+
+msgid "Launch at Login"
+msgstr "Pornește la autentificare"
+
+msgid "Light"
+msgstr "Luminos"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Limită atinsă · Ora resetării a trecut"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Limită atinsă · Ora resetării indisponibilă"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Limită atinsă · Se resetează în mai puțin de un minut"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Limită atinsă · Se resetează în {}"
+
+msgid "Limit reached · Window not reported"
+msgstr "Limită atinsă · Fereastra nu a fost raportată"
+
+msgid "Local estimate"
+msgstr "Estimare locală"
+
+msgid "Local history"
+msgstr "Istoric local"
+
+msgid "Malformed response body"
+msgstr "Corp de răspuns malformat"
+
+msgid "Malformed session payload"
+msgstr "Date de sesiune malformate"
+
+msgid "Mar"
+msgstr "Mar"
+
+msgid "March"
+msgstr "martie"
+
+msgid "May"
+msgstr "Mai"
+
+msgid "Menu Bar"
+msgstr "Bară de meniu"
+
+msgid "Mixed"
+msgstr "Mixt"
+
+msgid "Models This Month"
+msgstr "Modele luna aceasta"
+
+msgid "Mon"
+msgstr "Lun"
+
+msgid "Monday"
+msgstr "luni"
+
+msgid "Monthly"
+msgstr "Lunar"
+
+msgid "Monthly spend"
+msgstr "Cheltuieli lunare"
+
+msgid "Network error: {}"
+msgstr "Eroare de rețea: {}"
+
+msgid "New this month"
+msgstr "Nou luna aceasta"
+
+msgid "Next expires {}"
+msgstr "Următoarea expirare {}"
+
+msgid "Next week"
+msgstr "Săptămâna viitoare"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "Nu s-a găsit cookie-ul de sesiune ChatGPT. Finalizați conectarea pe chatgpt.com, apoi faceți clic pe Capturează sesiunea."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Nu s-a găsit cookie-ul de sesiune Claude. Finalizați conectarea pe claude.ai, apoi faceți clic pe Capturează sesiunea."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Nu s-a găsit cookie-ul de sesiune Cursor. Continuați conectarea până vedeți panoul de utilizare, apoi faceți clic pe Capturează sesiunea."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "Acest cont nu are abonament Go (sau locul Go este deținut de alt membru)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "Acest cont nu are alocație Grok Bot. Grokbot necesită un plan Cursor sau SuperGrok care o include."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Încă nu există activitate Grok, Grokbot, OpenCode, Cursor sau Claude astăzi."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "Nu s-a găsit cookie-ul de sesiune al consolei OpenCode. Continuați conectarea până vedeți consola, apoi faceți clic pe Finalizează conectarea."
+
+msgid "No OpenCode workspace on this account."
+msgstr "Acest cont nu are spațiu de lucru OpenCode."
+
+msgid "No activity recorded on this day."
+msgstr "Nicio activitate înregistrată în această zi."
+
+msgid "No budget"
+msgstr "Fără buget"
+
+msgid "No credit limit"
+msgstr "Fără limită de credite"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Fără limită de credite — {} cheltuiți cu această cheie"
+
+msgid "No installer was published — opening the release page."
+msgstr "Nu a fost publicat niciun program de instalare — se deschide pagina versiunii."
+
+msgid "No price"
+msgstr "Fără preț"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "Nu s-au găsit cookie-uri de sesiune. Finalizați conectarea, apoi faceți clic pe Capturează sesiunea."
+
+msgid "No usage data yet."
+msgstr "Încă nu există date de utilizare."
+
+msgid "No usage in last 5h"
+msgstr "Nicio utilizare în ultimele 5 ore"
+
+msgid "No usage recorded {}"
+msgstr "Nicio utilizare înregistrată {}"
+
+msgid "No usage yet · {}% today"
+msgstr "Încă nicio utilizare · {}% astăzi"
+
+msgid "No usage yet · {}%/day"
+msgstr "Încă nicio utilizare · {}%/zi"
+
+msgid "No {} data yet"
+msgstr "Încă nu există date {}"
+
+msgid "No {} history"
+msgstr "Niciun istoric {}"
+
+msgid "No {} history (recorded since {})"
+msgstr "Niciun istoric {} (înregistrat din {})"
+
+msgid "None"
+msgstr "Niciunul"
+
+msgid "Not connected"
+msgstr "Neconectat"
+
+msgid "Not signed in"
+msgstr "Neautentificat"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "Notifică când utilizarea depășește pragul"
+
+msgid "Nov"
+msgstr "Noi"
+
+msgid "November"
+msgstr "noiembrie"
+
+msgid "Oct"
+msgstr "Oct"
+
+msgid "October"
+msgstr "octombrie"
+
+msgid "On pace: nothing extra to use today"
+msgstr "La ritm: nimic în plus de folosit astăzi"
+
+msgid "Open Overview"
+msgstr "Deschide Prezentarea generală"
+
+msgid "Open {}"
+msgstr "Deschide {}"
+
+msgid "OpenCode console"
+msgstr "Consola OpenCode"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "Baza de date de utilizare OpenCode nu a fost găsită la {}. Instalați și folosiți OpenCode pentru a urmări utilizarea."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter a respins cheia API. Verificați-o sau înlocuiți-o."
+
+msgid "Other"
+msgstr "Altele"
+
+msgid "Output"
+msgstr "Ieșire"
+
+msgid "Output tokens"
+msgstr "Tokenuri de ieșire"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "Depășit cu {}%: încetiniți pentru a ajunge pe toată luna"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "Depășit cu {}%: încetiniți pentru a ajunge pe toată săptămâna"
+
+msgid "Over today's allowance"
+msgstr "Alocația de astăzi a fost depășită"
+
+msgid "Paste"
+msgstr "Lipește"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "Lipiți o cheie API (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Lipiți o cheie API OpenRouter pentru a urmări cheltuielile față de creditele achiziționate."
+
+msgid "Previous week"
+msgstr "Săptămâna trecută"
+
+msgid "Providers"
+msgstr "Furnizori"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "Furnizorii urmăriți de alertă continuă să se actualizeze în fundal."
+
+msgid "Quit TokenMon"
+msgstr "Închide TokenMon"
+
+msgid "Rate limited. Retrying later."
+msgstr "Limită de cereri atinsă. Se va reîncerca mai târziu."
+
+msgid "Re-authenticate…"
+msgstr "Reautentificare…"
+
+msgid "Refresh"
+msgstr "Reîmprospătează"
+
+msgid "Refreshing…"
+msgstr "Se reîmprospătează…"
+
+msgid "Release carries no usable version tag"
+msgstr "Versiunea nu are o etichetă de versiune utilizabilă"
+
+msgid "Release payload is too large"
+msgstr "Datele versiunii sunt prea mari"
+
+msgid "Reload"
+msgstr "Reîncarcă"
+
+msgid "Remaining"
+msgstr "Rămas"
+
+msgid "Replace API Key…"
+msgstr "Înlocuiește cheia API…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "Cererea a fost blocată de o verificare anti-bot (HTTP {}). Se reîncearcă."
+
+msgid "Request cancelled"
+msgstr "Cerere anulată"
+
+msgid "Resets 1 hour ago"
+msgstr "S-a resetat acum 1 oră"
+
+msgid "Resets 1 minute ago"
+msgstr "S-a resetat acum 1 minut"
+
+msgid "Resets 1 second ago"
+msgstr "S-a resetat acum 1 secundă"
+
+msgid "Resets available"
+msgstr "Resetări disponibile"
+
+msgid "Resets in 1 hour"
+msgstr "Se resetează în 1 oră"
+
+msgid "Resets in 1 minute"
+msgstr "Se resetează în 1 minut"
+
+msgid "Resets in 1 second"
+msgstr "Se resetează în 1 secundă"
+
+msgid "Resets in {} days"
+msgstr "Se resetează în {} zile"
+
+msgid "Resets in {} hours"
+msgstr "Se resetează în {} ore"
+
+msgid "Resets in {} minutes"
+msgstr "Se resetează în {} minute"
+
+msgid "Resets in {} seconds"
+msgstr "Se resetează în {} secunde"
+
+msgid "Resets now"
+msgstr "Se resetează acum"
+
+msgid "Resets tomorrow"
+msgstr "Se resetează mâine"
+
+msgid "Resets yesterday"
+msgstr "S-a resetat ieri"
+
+msgid "Resets {}"
+msgstr "Se resetează {}"
+
+msgid "Resets {} days ago"
+msgstr "S-a resetat acum {} zile"
+
+msgid "Resets {} hours ago"
+msgstr "S-a resetat acum {} ore"
+
+msgid "Resets {} minutes ago"
+msgstr "S-a resetat acum {} minute"
+
+msgid "Resets {} seconds ago"
+msgstr "S-a resetat acum {} secunde"
+
+msgid "Response error: {}"
+msgstr "Eroare de răspuns: {}"
+
+msgid "Response too large"
+msgstr "Răspuns prea mare"
+
+msgid "Routines"
+msgstr "Rutine"
+
+msgid "Same as {}"
+msgstr "La fel ca {}"
+
+msgid "Sat"
+msgstr "Sâm"
+
+msgid "Saturday"
+msgstr "sâmbătă"
+
+msgid "Save"
+msgstr "Salvează"
+
+msgid "Save Key"
+msgstr "Salvează cheia"
+
+msgid "Saved usage-limit resets"
+msgstr "Resetări salvate ale limitei de utilizare"
+
+msgid "Select All"
+msgstr "Selectează tot"
+
+msgid "Sep"
+msgstr "Sep"
+
+msgid "September"
+msgstr "septembrie"
+
+msgid "Session expired. Please sign in again."
+msgstr "Sesiunea a expirat. Conectați-vă din nou."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "Sesiunea a expirat. Conectați-vă din nou pentru a încărca utilizarea."
+
+msgid "Session expired. Sign in again."
+msgstr "Sesiunea a expirat. Conectați-vă din nou."
+
+msgid "Settings"
+msgstr "Setări"
+
+msgid "Settings…"
+msgstr "Setări…"
+
+msgid "Show TokenMon"
+msgstr "Afișează TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "Afișează TokenMon în meniul contextual al desktopului"
+
+msgid "Show less"
+msgstr "Mai puțin"
+
+msgid "Show selected provider only"
+msgstr "Afișează doar furnizorul selectat"
+
+msgid "Showing data from {} ago."
+msgstr "Se afișează date de acum {}."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Se afișează estimarea locală. Conectați-vă la OpenCode pentru utilizarea oficială Go."
+
+msgid "Sign In Again…"
+msgstr "Conectare din nou…"
+
+msgid "Sign In to {}…"
+msgstr "Conectare la {}…"
+
+msgid "Sign In…"
+msgstr "Conectare…"
+
+msgid "Sign Out"
+msgstr "Deconectare"
+
+msgid "Sign in to ChatGPT"
+msgstr "Conectare la ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "Conectare la Claude"
+
+msgid "Sign in to Cursor"
+msgstr "Conectare la Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Conectați-vă la Cursor pentru a încărca alocația Grokbot."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "Conectați-vă la Cursor pentru a încărca alocația săptămânală Grokbot. Grokbot este facturat prin Cursor chiar dacă un plan SuperGrok îl plătește."
+
+msgid "Sign in to Grok"
+msgstr "Conectare la Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "Conectare la OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "Conectați-vă la chatgpt.com pentru a încărca utilizarea Codex pe 5 ore și săptămânală."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "Conectați-vă la claude.ai pentru a încărca utilizarea pe 5 ore și săptămânală."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Conectați-vă la cursor.com pentru a încărca utilizarea Total, Auto și API."
+
+msgid "Sign in to load usage."
+msgstr "Conectați-vă pentru a încărca utilizarea."
+
+msgid "Sign in to load your usage."
+msgstr "Conectați-vă pentru a încărca utilizarea dvs."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Conectați-vă la consola OpenCode pentru a încărca utilizarea oficială Go."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "Conectați-vă la consola OpenCode pentru a încărca utilizarea oficială continuă, săptămânală și lunară."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "Conectați-vă la consola OpenCode. Această fereastră se închide singură după ce ajungeți în spațiul de lucru."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "Conectați-vă la contul ChatGPT. Această fereastră se închide singură după ce reveniți pe chatgpt.com."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Conectați-vă la contul Claude. Această fereastră se închide singură după ce reveniți pe claude.ai."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Conectați-vă la contul Cursor. Această fereastră se închide singură după ce ajungeți în panou."
+
+msgid "Sign in to {} to load usage."
+msgstr "Conectați-vă la {} pentru a încărca utilizarea."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Conectați-vă cu contul Grok / xAI. Această fereastră se închide singură după ce reveniți pe grok.com."
+
+msgid "Sign out"
+msgstr "Deconectare"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "Conectarea nu s-a putut deschide: configurație de conectare nevalidă ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "Conectarea nu s-a putut deschide: Microsoft Edge WebView2 Runtime lipsește sau nu a pornit. Instalați-l de la {} și încercați din nou."
+
+msgid "Sign-in is not available on this system."
+msgstr "Conectarea nu este disponibilă pe acest sistem."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "S-a returnat pagina de conectare în loc de un token de sesiune"
+
+msgid "Sign-in popup"
+msgstr "Fereastră de conectare"
+
+msgid "Signature verification is only available on Windows."
+msgstr "Verificarea semnăturii este disponibilă doar pe Windows."
+
+msgid "Signed In"
+msgstr "Conectat"
+
+msgid "Signed in"
+msgstr "Conectat"
+
+msgid "Signed in as {}"
+msgstr "Conectat ca {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Conectat — se așteaptă datele de utilizare."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "V-ați conectat? Alegeți Finalizează conectarea pentru a încheia."
+
+msgid "Spend this month"
+msgstr "Cheltuieli luna aceasta"
+
+msgid "Spent today"
+msgstr "Cheltuit astăzi"
+
+msgid "Startup and Appearance"
+msgstr "Pornire și aspect"
+
+msgid "Stats"
+msgstr "Statistici"
+
+msgid "Stop"
+msgstr "Oprește"
+
+msgid "Sun"
+msgstr "Dum"
+
+msgid "Sunday"
+msgstr "duminică"
+
+msgid "SuperGrok Categories"
+msgstr "Categorii SuperGrok"
+
+msgid "SuperGrok History"
+msgstr "Istoric SuperGrok"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "System default"
+msgstr "Implicit sistem"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "Aceasta nu pare o cheie OpenRouter (se aștepta sk-or-…)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "Consola OpenCode a refuzat accesul la acest spațiu de lucru."
+
+msgid "The app has no folder."
+msgstr "Aplicația nu are dosar."
+
+msgid "The download does not declare a readable version."
+msgstr "Descărcarea nu declară o versiune lizibilă."
+
+msgid "The download does not match the release checksum."
+msgstr "Descărcarea nu corespunde sumei de control a versiunii."
+
+msgid "The download has no readable Info.plist."
+msgstr "Descărcarea nu are un Info.plist lizibil."
+
+msgid "The download is not TokenMon."
+msgstr "Descărcarea nu este TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "Descărcarea nu este o aplicație TokenMon semnată de același dezvoltator."
+
+msgid "The download is not a Windows installer."
+msgstr "Descărcarea nu este un program de instalare Windows."
+
+msgid "The download is not a Windows program."
+msgstr "Descărcarea nu este un program Windows."
+
+msgid "The download is not newer than this version."
+msgstr "Descărcarea nu este mai nouă decât această versiune."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "Descărcarea nu este semnată de un editor de încredere."
+
+msgid "The download is not the version the release announced."
+msgstr "Descărcarea nu este versiunea anunțată de lansare."
+
+msgid "The executable has no folder."
+msgstr "Executabilul nu are dosar."
+
+msgid "The installer could not be read."
+msgstr "Programul de instalare nu a putut fi citit."
+
+msgid "The installer does not declare a readable version."
+msgstr "Programul de instalare nu declară o versiune lizibilă."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "Bara de meniu arată doar pictograma, procentul și bara de utilizare ale furnizorului activ."
+
+msgid "The package changed after it was verified."
+msgstr "Pachetul s-a modificat după verificare."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "Fișierul versiunii nu este găzduit pe GitHub."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "Fișierul versiunii nu aparține versiunilor GitHub ale acestui proiect."
+
+msgid "The release file is unexpectedly large."
+msgstr "Fișierul versiunii este neașteptat de mare."
+
+msgid "The release file was not available."
+msgstr "Fișierul versiunii nu a fost disponibil."
+
+msgid "The release has no app zip."
+msgstr "Versiunea nu are arhivă zip a aplicației."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "Versiunea nu are sumă de control de verificat — se deschide pagina versiunii."
+
+msgid "The release zip contains a symbolic link."
+msgstr "Arhiva zip a versiunii conține o legătură simbolică."
+
+msgid "The release zip contains an unsafe path."
+msgstr "Arhiva zip a versiunii conține o cale nesigură."
+
+msgid "The release zip could not be opened."
+msgstr "Arhiva zip a versiunii nu a putut fi deschisă."
+
+msgid "The release zip could not be read."
+msgstr "Arhiva zip a versiunii nu a putut fi citită."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "Arhiva zip a versiunii nu conține {} la nivelul superior."
+
+msgid "The release zip has too many files."
+msgstr "Arhiva zip a versiunii are prea multe fișiere."
+
+msgid "The release zip is unexpectedly large."
+msgstr "Arhiva zip a versiunii este neașteptat de mare."
+
+msgid "The signature could not be checked."
+msgstr "Semnătura nu a putut fi verificată."
+
+msgid "The update failed verification: {}"
+msgstr "Actualizarea a eșuat la verificare: {}"
+
+msgid "Theme"
+msgstr "Temă"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "Această versiune nu are număr de versiune de comparat — se deschide pagina versiunii."
+
+msgid "This build has no version number to compare."
+msgstr "Această versiune nu are număr de versiune de comparat."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "Această cheie nu are limită de credite, deci utilizarea apare doar ca cheltuieli."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "Acest plan nu include alocație Bot — utilizarea se facturează la cerere."
+
+msgid "This {}"
+msgstr "Acest {}"
+
+msgid "Thu"
+msgstr "Joi"
+
+msgid "Thursday"
+msgstr "joi"
+
+msgid "TokenMon Alert"
+msgstr "Alertă TokenMon"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon nu se poate înlocui din acest dosar."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon nu a putut crea pictograma din bara de sistem ({}).\n\nDacă Windows Explorer încă pornește, porniți din nou TokenMon peste un moment. Jurnalul se află în {}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon nu s-a putut configura ({}).\n\nJurnalul se află în {}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon nu a putut configura canalul de instanță unică ({}).\n\nJurnalul se află în {}."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon nu a putut porni"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon nu are servere și nu citește și nu stochează niciodată parolele dvs. Când vă conectați, pagina furnizorului se ocupă de autentificare; TokenMon păstrează doar sesiunea de care are nevoie, întotdeauna criptată cu contul dvs. Windows (Windows Data Protection), pe acest PC, în %LOCALAPPDATA%\\TokenMon. Este trimisă numai furnizorului căruia îi aparține, iar deconectarea o șterge."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} este instalat. Închideți și redeschideți TokenMon pentru a termina."
+
+msgid "Tokens this month"
+msgstr "Tokenuri luna aceasta"
+
+msgid "Top Models by Spend"
+msgstr "Cele mai costisitoare modele"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Total spend"
+msgstr "Cheltuieli totale"
+
+msgid "Total spent"
+msgstr "Total cheltuit"
+
+msgid "Total tokens"
+msgstr "Total tokenuri"
+
+msgid "Try Again"
+msgstr "Încearcă din nou"
+
+msgid "Tue"
+msgstr "Mar"
+
+msgid "Tuesday"
+msgstr "marți"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Activați un furnizor pentru a-i afișa fila în meniu. Trageți un rând pentru a stabili ordinea filelor, a cardurilor din Prezentarea generală și a graficelor din bara de meniu."
+
+msgid "Undo"
+msgstr "Anulează acțiunea"
+
+msgid "Unexpected HTML response"
+msgstr "Răspuns HTML neașteptat"
+
+msgid "Unexpected release payload"
+msgstr "Date de versiune neașteptate"
+
+msgid "Unrecognized Go status response."
+msgstr "Răspuns de stare Go nerecunoscut."
+
+msgid "Up {}, {}"
+msgstr "Creștere {}, {}"
+
+msgid "Update available"
+msgstr "Actualizare disponibilă"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "Verificarea actualizării a eșuat: limita de cereri GitHub a fost atinsă; se va reîncerca mai târziu"
+
+msgid "Update check failed: {}"
+msgstr "Verificarea actualizării a eșuat: {}"
+
+msgid "Update to {}…"
+msgstr "Actualizează la {}…"
+
+msgid "Updates"
+msgstr "Actualizări"
+
+msgid "Usage Breakdown"
+msgstr "Detaliere utilizare"
+
+msgid "Usage Pool Monthly"
+msgstr "Grup de utilizare lunar"
+
+msgid "Usage Pool Weekly"
+msgstr "Grup de utilizare săptămânal"
+
+msgid "Usage Pool {}"
+msgstr "Grup de utilizare {}"
+
+msgid "Usage Today"
+msgstr "Utilizare astăzi"
+
+msgid "Usage Yesterday"
+msgstr "Utilizare ieri"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "Cererea de utilizare a eșuat (HTTP {})."
+
+msgid "Usage {}"
+msgstr "Utilizare {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Puteți folosi astăzi până la {}% în plus pentru a ajunge pe toată luna"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Puteți folosi astăzi până la {}% în plus pentru a ajunge pe toată săptămâna"
+
+msgid "Version {}"
+msgstr "Versiunea {}"
+
+msgid "View all"
+msgstr "Vezi tot"
+
+msgid "Voice"
+msgstr "Voce"
+
+msgid "Wed"
+msgstr "Mie"
+
+msgid "Wednesday"
+msgstr "miercuri"
+
+msgid "Weekly"
+msgstr "Săptămânal"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "Utilizarea săptămânală SuperGrok este la {}% (prag {}%)."
+
+msgid "Weekly · {}"
+msgstr "Săptămânal · {}"
+
+msgid "While idle"
+msgstr "În repaus"
+
+msgid "While menu is open"
+msgstr "Cât timp meniul e deschis"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows ar bloca deschiderea acestei descărcări nesemnate."
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "You"
+msgstr "Dvs."
+
+msgid "You're up to date."
+msgstr "Sunteți la zi."
+
+msgid "about {}"
+msgstr "aprox. {}"
+
+msgid "no listed price"
+msgstr "fără preț listat"
+
+msgid "on this {}"
+msgstr "pe acest {}"
+
+msgid "revealed"
+msgstr "dezvăluit"
+
+msgid "tokens"
+msgstr "tokenuri"
+
+msgid "tokens on this {}"
+msgstr "tokenuri pe acest {}"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "Grafic cu bare {}"
+
+msgid "{} days"
+msgstr "{} zile"
+
+msgid "{} hours"
+msgstr "{} ore"
+
+msgid "{} hr"
+msgstr "{} h"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} limitează cererile. Se va reîncerca mai târziu."
+
+msgid "{} less than {}"
+msgstr "{} mai puțin de {}"
+
+msgid "{} min"
+msgstr "{} min"
+
+msgid "{} minutes"
+msgstr "{} minute"
+
+msgid "{} more than {}"
+msgstr "{} mai mult de {}"
+
+msgid "{} network error: {}"
+msgstr "{} eroare de rețea: {}"
+
+msgid "{} of credits left"
+msgstr "{} de credite rămase"
+
+msgid "{} of {} · {} left"
+msgstr "{} din {} · {} rămase"
+
+msgid "{} on this {}"
+msgstr "{} pe acest {}"
+
+msgid "{} response error: {}"
+msgstr "{} eroare de răspuns: {}"
+
+msgid "{} sec"
+msgstr "{} sec"
+
+msgid "{} session expired. Sign in again."
+msgstr "Sesiunea {} a expirat. Conectați-vă din nou."
+
+msgid "{} tokens"
+msgstr "{} tokenuri"
+
+msgid "{} tokens on this {}"
+msgstr "{} tokenuri pe acest {}"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "Utilizarea {} este la {}% (prag {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} vs {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} vs {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% din fereastra de 5 ore"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% din cel săptămânal"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% din cota săptămânală"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{}% folosit"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{}% din cel lunar · {}% din alocația zilnică"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{}% din grupul lunar anterior"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{}% din grupul săptămânal anterior"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{}% din cel săptămânal · {}% din alocația zilnică"
+
+msgid "{}, about {}"
+msgstr "{}, aprox. {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "Fereastră de {} zile"
+
+msgid "{}-Hour Window"
+msgstr "Fereastră de {} ore"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} tokenuri"
+
+msgid "{}a"
+msgstr "{}a"
+
+msgid "{}p"
+msgstr "{}p"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Credite"
+
+msgid "— Monthly"
+msgstr "— Lunar"
+
+msgid "— Weekly"
+msgstr "— Săptămânal"
+
+msgid "← Back"
+msgstr "← Înapoi"

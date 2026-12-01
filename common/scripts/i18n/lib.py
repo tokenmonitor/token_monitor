@@ -84,6 +84,8 @@ def parse_po(path):
 
     def flush():
         nonlocal cur_id, cur_str, fuzzy
+        if cur_id is None:
+            return
         if cur_id:
             if fuzzy:
                 fuzzy_ids.add(cur_id)

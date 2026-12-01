@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "1日の許容量 {}% のうち 0%"
+
+msgid "1 day"
+msgstr "1日"
+
+msgid "1 hour"
+msgstr "1時間"
+
+msgid "1 minute"
+msgstr "1分"
+
+msgid "5-Hour"
+msgstr "5時間"
+
+msgid "5-Hour Window"
+msgstr "5時間ウィンドウ"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API(その他のモデル)"
+
+msgid "Account credits"
+msgstr "アカウントクレジット"
+
+msgid "Accounts"
+msgstr "アカウント"
+
+msgid "Add Key"
+msgstr "キーを追加"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "使用状況を読み込むには、OpenRouter の API キーを追加してください。"
+
+msgid "Alert at {}%"
+msgstr "{}% でアラート"
+
+msgid "Alerts"
+msgstr "アラート"
+
+msgid "Apr"
+msgstr "4月"
+
+msgid "April"
+msgstr "4月"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "TokenMon を終了してもよろしいですか?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "{} からサインアウトしてもよろしいですか?"
+
+msgid "Aug"
+msgstr "8月"
+
+msgid "August"
+msgstr "8月"
+
+msgid "Auto"
+msgstr "自動"
+
+msgid "Auto + Composer"
+msgstr "自動 + Composer"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Back to the sign-in page"
+msgstr "サインインページに戻る"
+
+msgid "Bars update between polls · week totals above"
+msgstr "バーはポーリングの間にも更新されます · 上は週間合計"
+
+msgid "Bot to Bot"
+msgstr "ボット間"
+
+msgid "Cache read"
+msgstr "キャッシュ読み取り"
+
+msgid "Cache write"
+msgstr "キャッシュ書き込み"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Grok の内訳に表示するカテゴリ。"
+
+msgid "Chat"
+msgstr "チャット"
+
+msgid "Check automatically"
+msgstr "自動的に確認"
+
+msgid "Check for Updates"
+msgstr "アップデートを確認"
+
+msgid "Checking for updates…"
+msgstr "アップデートを確認中…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "GitHub で新しいリリースを確認します。「アップデート」を選ぶとリリースをダウンロードし、この TokenMon を置き換えます。"
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "メニューバーに固定表示するグラフを選択します。"
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "セッションに Claude の組織 ID が見つかりません。もう一度サインインしてください。"
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "履歴を消去しても、SuperGrok の週間プールはリセットされません。"
+
+msgid "Clear…"
+msgstr "消去…"
+
+msgid "Close popup"
+msgstr "ポップアップを閉じる"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "現在、このアカウントでは Codex へのアクセスがブロックされています。"
+
+msgid "Collapsed"
+msgstr "折りたたみ"
+
+msgid "Complete sign-in in the popup above."
+msgstr "上のポップアップでサインインを完了してください。"
+
+msgid "Connected with an API key"
+msgstr "API キーで接続済み"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "コンソールの取得に失敗しました — ローカルの推定値を表示しています。"
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "コンソールのセッションが期限切れです — ローカルの推定値を表示しています。正確な数値を表示するには、もう一度サインインしてください。"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Could not build the window: {}"
+msgstr "ウインドウを作成できませんでした: {}"
+
+msgid "Could not download the update: {}"
+msgstr "アップデートをダウンロードできませんでした: {}"
+
+msgid "Could not install the update: {}"
+msgstr "アップデートをインストールできませんでした: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "OpenCode の使用状況データベースを開けませんでした: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "使用状況の応答を解析できませんでした: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "OpenCode の使用状況を読み取れませんでした: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "OpenCode のワークスペースを読み取れませんでした。"
+
+msgid "Could not read local OpenCode usage."
+msgstr "ローカルの OpenCode 使用状況を読み取れませんでした。"
+
+msgid "Could not read the update: {}"
+msgstr "アップデート情報を読み取れませんでした: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "組み込みブラウザを起動できませんでした: {}"
+
+msgid "Could not write the export: {}"
+msgstr "エクスポートを書き込めませんでした: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "サインイン済みのセッションがまだ見つかりません。サインインを完了してから、もう一度お試しください。"
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "サインイン情報を安全に保存できませんでした。TokenMon は認証情報を暗号化せずに保存することはありません。Windows アカウントでデータ保護を使用できるか確認し、もう一度お試しください。"
+
+msgid "Credit Budget"
+msgstr "クレジット予算"
+
+msgid "Credit limit"
+msgstr "クレジット上限"
+
+msgid "Credits purchased"
+msgstr "購入したクレジット"
+
+msgid "Credits used"
+msgstr "使用済みクレジット"
+
+msgid "Cursor dashboard"
+msgstr "Cursor ダッシュボード"
+
+msgid "Cut"
+msgstr "切り取り"
+
+msgid "Daily"
+msgstr "日次"
+
+msgid "Daily Budget"
+msgstr "1日の予算"
+
+msgid "Dark"
+msgstr "ダーク"
+
+msgid "Data"
+msgstr "データ"
+
+msgid "Dec"
+msgstr "12月"
+
+msgid "December"
+msgstr "12月"
+
+msgid "Down {}, {}"
+msgstr "{}、{} 減"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "TokenMon {} をダウンロード、検証、インストール"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Empty usage response from Grok."
+msgstr "Grok からの使用状況の応答が空です。"
+
+msgid "Enter an OpenRouter API key."
+msgstr "OpenRouter の API キーを入力してください。"
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "ローカルセッションからの推定値です — コンソールの正確な値を表示するにはサインインしてください。"
+
+msgid "Expanded"
+msgstr "展開"
+
+msgid "Expected JSON object"
+msgstr "JSON オブジェクトが必要です"
+
+msgid "Expected events JSON object"
+msgstr "イベントの JSON オブジェクトが必要です"
+
+msgid "Export history"
+msgstr "履歴を書き出す"
+
+msgid "Feb"
+msgstr "2月"
+
+msgid "February"
+msgstr "2月"
+
+msgid "Finish Sign-In"
+msgstr "サインインを完了"
+
+msgid "Finishing sign-in…"
+msgstr "サインインを完了しています…"
+
+msgid "Finishing…"
+msgstr "完了しています…"
+
+msgid "Forward →"
+msgstr "進む →"
+
+msgid "Fri"
+msgstr "金"
+
+msgid "Friday"
+msgstr "金曜日"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "この Cursor アカウントでは Grok Bot は利用できません。"
+
+msgid "Grok categories"
+msgstr "Grok のカテゴリ"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot は Cursor アカウントを使用します。"
+
+msgid "Group chats"
+msgstr "グループチャット"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "履歴ストレージを利用できません — 使用状況はこのセッションでのみ保持され、再起動すると失われます。"
+
+msgid "Hourly"
+msgstr "毎時"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "入力"
+
+msgid "Input tokens"
+msgstr "入力トークン"
+
+msgid "Installing TokenMon {}"
+msgstr "TokenMon {} をインストールしています"
+
+msgid "Installing update…"
+msgstr "アップデートをインストールしています…"
+
+msgid "Jan"
+msgstr "1月"
+
+msgid "January"
+msgstr "1月"
+
+msgid "Jul"
+msgstr "7月"
+
+msgid "July"
+msgstr "7月"
+
+msgid "Jun"
+msgstr "6月"
+
+msgid "June"
+msgstr "6月"
+
+msgid "Key limit"
+msgstr "キーの上限"
+
+msgid "Key spending limit"
+msgstr "キーの支出上限"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Last refresh: {}"
+msgstr "最終更新: {}"
+
+msgid "Launch at Login"
+msgstr "ログイン時に起動"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "Limit reached · Reset time passed"
+msgstr "上限に達しました · リセット時刻を過ぎています"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "上限に達しました · リセット時刻は不明です"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "上限に達しました · 1分以内にリセット"
+
+msgid "Limit reached · Resets in {}"
+msgstr "上限に達しました · {}後にリセット"
+
+msgid "Limit reached · Window not reported"
+msgstr "上限に達しました · ウインドウは報告されていません"
+
+msgid "Local estimate"
+msgstr "ローカル推定"
+
+msgid "Local history"
+msgstr "ローカル履歴"
+
+msgid "Malformed response body"
+msgstr "不正な形式の応答本文"
+
+msgid "Malformed session payload"
+msgstr "不正な形式のセッションペイロード"
+
+msgid "Mar"
+msgstr "3月"
+
+msgid "March"
+msgstr "3月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "Menu Bar"
+msgstr "メニューバー"
+
+msgid "Mixed"
+msgstr "混合"
+
+msgid "Models This Month"
+msgstr "今月のモデル"
+
+msgid "Mon"
+msgstr "月"
+
+msgid "Monday"
+msgstr "月曜日"
+
+msgid "Monthly"
+msgstr "月次"
+
+msgid "Monthly spend"
+msgstr "月間支出"
+
+msgid "Network error: {}"
+msgstr "ネットワークエラー: {}"
+
+msgid "New this month"
+msgstr "今月の新規"
+
+msgid "Next expires {}"
+msgstr "次の期限 {}"
+
+msgid "Next week"
+msgstr "来週"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "ChatGPT のセッション Cookie が見つかりません。chatgpt.com でのサインインを完了してから、「セッションを取得」をクリックしてください。"
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Claude のセッション Cookie が見つかりません。claude.ai でのサインインを完了してから、「セッションを取得」をクリックしてください。"
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Cursor のセッション Cookie が見つかりません。使用状況ダッシュボードが表示されるまでサインインしてから、「セッションを取得」をクリックしてください。"
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "このアカウントには Go サブスクリプションがありません(または別のメンバーが Go の枠を持っています)。"
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "このアカウントには Grok Bot の許容量がありません。Grokbot には、それを含む Cursor または SuperGrok プランが必要です。"
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "今日はまだ Grok、Grokbot、OpenCode、Cursor、Claude のアクティビティはありません。"
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "OpenCode コンソールのセッション Cookie が見つかりません。コンソールが表示されるまでサインインしてから、「サインインを完了」をクリックしてください。"
+
+msgid "No OpenCode workspace on this account."
+msgstr "このアカウントには OpenCode のワークスペースがありません。"
+
+msgid "No activity recorded on this day."
+msgstr "この日のアクティビティは記録されていません。"
+
+msgid "No budget"
+msgstr "予算なし"
+
+msgid "No credit limit"
+msgstr "クレジット上限なし"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "クレジット上限なし — このキーで {} 使用"
+
+msgid "No installer was published — opening the release page."
+msgstr "インストーラが公開されていません — リリースページを開きます。"
+
+msgid "No price"
+msgstr "価格なし"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "セッション Cookie が見つかりません。サインインを完了してから、「セッションを取得」をクリックしてください。"
+
+msgid "No usage data yet."
+msgstr "使用状況データはまだありません。"
+
+msgid "No usage in last 5h"
+msgstr "過去5時間の使用なし"
+
+msgid "No usage recorded {}"
+msgstr "{}の使用記録はありません"
+
+msgid "No usage yet · {}% today"
+msgstr "使用なし · 今日 {}%"
+
+msgid "No usage yet · {}%/day"
+msgstr "使用なし · {}%/日"
+
+msgid "No {} data yet"
+msgstr "{} のデータはまだありません"
+
+msgid "No {} history"
+msgstr "{} の履歴がありません"
+
+msgid "No {} history (recorded since {})"
+msgstr "{} の履歴がありません({} 以降の記録)"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Not connected"
+msgstr "未接続"
+
+msgid "Not signed in"
+msgstr "未サインイン"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "使用量がしきい値を超えたら通知"
+
+msgid "Nov"
+msgstr "11月"
+
+msgid "November"
+msgstr "11月"
+
+msgid "Oct"
+msgstr "10月"
+
+msgid "October"
+msgstr "10月"
+
+msgid "On pace: nothing extra to use today"
+msgstr "ペース通りです: 今日は追加で使える分はありません"
+
+msgid "Open Overview"
+msgstr "概要を開く"
+
+msgid "Open {}"
+msgstr "{} を開く"
+
+msgid "OpenCode console"
+msgstr "OpenCode コンソール"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "{} に OpenCode の使用状況データベースが見つかりません。OpenCode をインストールして使用すると、使用状況を追跡できます。"
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter が API キーを拒否しました。キーを確認するか、置き換えてください。"
+
+msgid "Other"
+msgstr "その他"
+
+msgid "Output"
+msgstr "出力"
+
+msgid "Output tokens"
+msgstr "出力トークン"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "{}% 超過: 今月もたせるには控えめに"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "{}% 超過: 今週もたせるには控えめに"
+
+msgid "Over today's allowance"
+msgstr "今日の許容量を超過"
+
+msgid "Paste"
+msgstr "貼り付け"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "API キーを貼り付け (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "購入したクレジットに対する支出を追跡するには、OpenRouter の API キーを貼り付けてください。"
+
+msgid "Previous week"
+msgstr "先週"
+
+msgid "Providers"
+msgstr "プロバイダ"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "アラートの対象プロバイダはバックグラウンドで更新され続けます。"
+
+msgid "Quit TokenMon"
+msgstr "TokenMon を終了"
+
+msgid "Rate limited. Retrying later."
+msgstr "レート制限中です。後で再試行します。"
+
+msgid "Re-authenticate…"
+msgstr "再認証…"
+
+msgid "Refresh"
+msgstr "更新"
+
+msgid "Refreshing…"
+msgstr "更新中…"
+
+msgid "Release carries no usable version tag"
+msgstr "リリースに使用可能なバージョンタグがありません"
+
+msgid "Release payload is too large"
+msgstr "リリースのペイロードが大きすぎます"
+
+msgid "Reload"
+msgstr "再読み込み"
+
+msgid "Remaining"
+msgstr "残り"
+
+msgid "Replace API Key…"
+msgstr "API キーを置き換え…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "ボット対策チェックによりリクエストがブロックされました (HTTP {})。再試行します。"
+
+msgid "Request cancelled"
+msgstr "リクエストはキャンセルされました"
+
+msgid "Resets 1 hour ago"
+msgstr "1時間前にリセット"
+
+msgid "Resets 1 minute ago"
+msgstr "1分前にリセット"
+
+msgid "Resets 1 second ago"
+msgstr "1秒前にリセット"
+
+msgid "Resets available"
+msgstr "リセット可能"
+
+msgid "Resets in 1 hour"
+msgstr "1時間後にリセット"
+
+msgid "Resets in 1 minute"
+msgstr "1分後にリセット"
+
+msgid "Resets in 1 second"
+msgstr "1秒後にリセット"
+
+msgid "Resets in {} days"
+msgstr "{}日後にリセット"
+
+msgid "Resets in {} hours"
+msgstr "{}時間後にリセット"
+
+msgid "Resets in {} minutes"
+msgstr "{}分後にリセット"
+
+msgid "Resets in {} seconds"
+msgstr "{}秒後にリセット"
+
+msgid "Resets now"
+msgstr "今すぐリセット"
+
+msgid "Resets tomorrow"
+msgstr "明日リセット"
+
+msgid "Resets yesterday"
+msgstr "昨日リセット"
+
+msgid "Resets {}"
+msgstr "{} にリセット"
+
+msgid "Resets {} days ago"
+msgstr "{}日前にリセット"
+
+msgid "Resets {} hours ago"
+msgstr "{}時間前にリセット"
+
+msgid "Resets {} minutes ago"
+msgstr "{}分前にリセット"
+
+msgid "Resets {} seconds ago"
+msgstr "{}秒前にリセット"
+
+msgid "Response error: {}"
+msgstr "応答エラー: {}"
+
+msgid "Response too large"
+msgstr "応答が大きすぎます"
+
+msgid "Routines"
+msgstr "ルーティン"
+
+msgid "Same as {}"
+msgstr "{} と同じ"
+
+msgid "Sat"
+msgstr "土"
+
+msgid "Saturday"
+msgstr "土曜日"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Save Key"
+msgstr "キーを保存"
+
+msgid "Saved usage-limit resets"
+msgstr "保存済みの使用上限リセット"
+
+msgid "Select All"
+msgstr "すべてを選択"
+
+msgid "Sep"
+msgstr "9月"
+
+msgid "September"
+msgstr "9月"
+
+msgid "Session expired. Please sign in again."
+msgstr "セッションの期限が切れました。もう一度サインインしてください。"
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "セッションの期限が切れました。使用状況を読み込むには、もう一度サインインしてください。"
+
+msgid "Session expired. Sign in again."
+msgstr "セッションの期限が切れました。もう一度サインインしてください。"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Settings…"
+msgstr "設定…"
+
+msgid "Show TokenMon"
+msgstr "TokenMon を表示"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "デスクトップの右クリックメニューに TokenMon を表示"
+
+msgid "Show less"
+msgstr "表示を減らす"
+
+msgid "Show selected provider only"
+msgstr "選択したプロバイダのみ表示"
+
+msgid "Showing data from {} ago."
+msgstr "{}前のデータを表示しています。"
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "ローカルの推定値を表示しています。OpenCode Go の正式な使用状況を表示するには OpenCode にサインインしてください。"
+
+msgid "Sign In Again…"
+msgstr "もう一度サインイン…"
+
+msgid "Sign In to {}…"
+msgstr "{} にサインイン…"
+
+msgid "Sign In…"
+msgstr "サインイン…"
+
+msgid "Sign Out"
+msgstr "サインアウト"
+
+msgid "Sign in to ChatGPT"
+msgstr "ChatGPT にサインイン"
+
+msgid "Sign in to Claude"
+msgstr "Claude にサインイン"
+
+msgid "Sign in to Cursor"
+msgstr "Cursor にサインイン"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Grokbot の許容量を読み込むには、Cursor にサインインしてください。"
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "週間の Grokbot 許容量を読み込むには、Cursor にサインインしてください。SuperGrok プランが支払う場合でも、Grokbot は Cursor 経由で課金されます。"
+
+msgid "Sign in to Grok"
+msgstr "Grok にサインイン"
+
+msgid "Sign in to OpenCode"
+msgstr "OpenCode にサインイン"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "5時間および週間の Codex 使用状況を読み込むには、chatgpt.com にサインインしてください。"
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "5時間および週間の使用状況を読み込むには、claude.ai にサインインしてください。"
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Total、Auto、API の使用状況を読み込むには、cursor.com にサインインしてください。"
+
+msgid "Sign in to load usage."
+msgstr "使用状況を読み込むにはサインインしてください。"
+
+msgid "Sign in to load your usage."
+msgstr "使用状況を読み込むにはサインインしてください。"
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "OpenCode Go の正式な使用状況を読み込むには、OpenCode コンソールにサインインしてください。"
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "ローリング、週間、月間の正式な使用状況を読み込むには、OpenCode コンソールにサインインしてください。"
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "OpenCode コンソールにサインインしてください。ワークスペースに到達すると、このウインドウは自動的に完了します。"
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "ChatGPT アカウントにサインインしてください。chatgpt.com に戻ると、このウインドウは自動的に完了します。"
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Claude アカウントにサインインしてください。claude.ai に戻ると、このウインドウは自動的に完了します。"
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Cursor アカウントにサインインしてください。ダッシュボードに到達すると、このウインドウは自動的に完了します。"
+
+msgid "Sign in to {} to load usage."
+msgstr "使用状況を読み込むには {} にサインインしてください。"
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Grok / xAI アカウントでサインインしてください。grok.com に戻ると、このウインドウは自動的に完了します。"
+
+msgid "Sign out"
+msgstr "サインアウト"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "サインインを開けませんでした: サインインの構成が無効です ({})。"
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "サインインを開けませんでした: Microsoft Edge WebView2 Runtime が見つからないか、起動に失敗しました。{} からインストールして、もう一度お試しください。"
+
+msgid "Sign-in is not available on this system."
+msgstr "このシステムではサインインを利用できません。"
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "セッショントークンではなくサインインページが返されました"
+
+msgid "Sign-in popup"
+msgstr "サインインポップアップ"
+
+msgid "Signature verification is only available on Windows."
+msgstr "署名の検証は Windows でのみ利用できます。"
+
+msgid "Signed In"
+msgstr "サインイン済み"
+
+msgid "Signed in"
+msgstr "サインイン済み"
+
+msgid "Signed in as {}"
+msgstr "{} としてサインイン中"
+
+msgid "Signed in — waiting for usage data."
+msgstr "サインイン済み — 使用状況データを待っています。"
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "サインインしましたか? 「サインインを完了」を選択して完了してください。"
+
+msgid "Spend this month"
+msgstr "今月の支出"
+
+msgid "Spent today"
+msgstr "今日の支出"
+
+msgid "Startup and Appearance"
+msgstr "起動と外観"
+
+msgid "Stats"
+msgstr "統計"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Sun"
+msgstr "日"
+
+msgid "Sunday"
+msgstr "日曜日"
+
+msgid "SuperGrok Categories"
+msgstr "SuperGrok カテゴリ"
+
+msgid "SuperGrok History"
+msgstr "SuperGrok 履歴"
+
+msgid "System"
+msgstr "システム"
+
+msgid "System default"
+msgstr "システムの既定"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "OpenRouter のキーではないようです (sk-or-… で始まる必要があります)。"
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "OpenCode コンソールがこのワークスペースへのアクセスを拒否しました。"
+
+msgid "The app has no folder."
+msgstr "アプリにフォルダがありません。"
+
+msgid "The download does not declare a readable version."
+msgstr "ダウンロードに読み取り可能なバージョンが宣言されていません。"
+
+msgid "The download does not match the release checksum."
+msgstr "ダウンロードがリリースのチェックサムと一致しません。"
+
+msgid "The download has no readable Info.plist."
+msgstr "ダウンロードに読み取り可能な Info.plist がありません。"
+
+msgid "The download is not TokenMon."
+msgstr "ダウンロードは TokenMon ではありません。"
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "ダウンロードは同じデベロッパが署名した TokenMon アプリではありません。"
+
+msgid "The download is not a Windows installer."
+msgstr "ダウンロードは Windows インストーラではありません。"
+
+msgid "The download is not a Windows program."
+msgstr "ダウンロードは Windows プログラムではありません。"
+
+msgid "The download is not newer than this version."
+msgstr "ダウンロードはこのバージョンより新しくありません。"
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "ダウンロードは信頼できる発行元によって署名されていません。"
+
+msgid "The download is not the version the release announced."
+msgstr "ダウンロードはリリースで告知されたバージョンではありません。"
+
+msgid "The executable has no folder."
+msgstr "実行ファイルにフォルダがありません。"
+
+msgid "The installer could not be read."
+msgstr "インストーラを読み取れませんでした。"
+
+msgid "The installer does not declare a readable version."
+msgstr "インストーラに読み取り可能なバージョンが宣言されていません。"
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "メニューバーには、アクティブなプロバイダのアイコン、パーセンテージ、使用量バーのみ表示されます。"
+
+msgid "The package changed after it was verified."
+msgstr "検証後にパッケージが変更されました。"
+
+msgid "The release file is not hosted on GitHub."
+msgstr "リリースファイルは GitHub でホストされていません。"
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "リリースファイルはこのプロジェクトの GitHub リリースのものではありません。"
+
+msgid "The release file is unexpectedly large."
+msgstr "リリースファイルが予想外に大きいです。"
+
+msgid "The release file was not available."
+msgstr "リリースファイルを取得できませんでした。"
+
+msgid "The release has no app zip."
+msgstr "リリースにアプリの zip がありません。"
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "リリースに検証用のチェックサムがありません — リリースページを開きます。"
+
+msgid "The release zip contains a symbolic link."
+msgstr "リリースの zip にシンボリックリンクが含まれています。"
+
+msgid "The release zip contains an unsafe path."
+msgstr "リリースの zip に安全でないパスが含まれています。"
+
+msgid "The release zip could not be opened."
+msgstr "リリースの zip を開けませんでした。"
+
+msgid "The release zip could not be read."
+msgstr "リリースの zip を読み取れませんでした。"
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "リリースの zip の最上位に {} が含まれていません。"
+
+msgid "The release zip has too many files."
+msgstr "リリースの zip のファイル数が多すぎます。"
+
+msgid "The release zip is unexpectedly large."
+msgstr "リリースの zip が予想外に大きいです。"
+
+msgid "The signature could not be checked."
+msgstr "署名を確認できませんでした。"
+
+msgid "The update failed verification: {}"
+msgstr "アップデートの検証に失敗しました: {}"
+
+msgid "Theme"
+msgstr "テーマ"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "このビルドには確認用のバージョン番号がありません — リリースページを開きます。"
+
+msgid "This build has no version number to compare."
+msgstr "このビルドには比較用のバージョン番号がありません。"
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "このキーにはクレジット上限がないため、使用状況は支出としてのみ表示されます。"
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "このプランには Bot の許容量が含まれていません — 使用分は従量課金されます。"
+
+msgid "This {}"
+msgstr "この{}"
+
+msgid "Thu"
+msgstr "木"
+
+msgid "Thursday"
+msgstr "木曜日"
+
+msgid "TokenMon Alert"
+msgstr "TokenMon アラート"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon はこのフォルダから自身を置き換えることができません。"
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon がトレイアイコンを作成できませんでした ({})。\n\nWindows エクスプローラがまだ起動中の場合は、しばらくしてからもう一度 TokenMon を起動してください。ログは {} にあります。"
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon をセットアップできませんでした ({})。\n\nログは {} にあります。"
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon が単一インスタンス用のチャネルをセットアップできませんでした ({})。\n\nログは {} にあります。"
+
+msgid "TokenMon could not start"
+msgstr "TokenMon を起動できませんでした"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon にはサーバがなく、パスワードの読み取りや保存は一切行いません。サインインすると、ログインはプロバイダ自身のページで処理され、TokenMon は必要なセッションのみを、この PC の %LOCALAPPDATA%\\TokenMon に Windows アカウント (Windows データ保護) で常に暗号化して保持します。セッションは所属するプロバイダにのみ送信され、サインアウトすると削除されます。"
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} をインストールしました。完了するには TokenMon を終了して再度開いてください。"
+
+msgid "Tokens this month"
+msgstr "今月のトークン"
+
+msgid "Top Models by Spend"
+msgstr "支出の多いモデル"
+
+msgid "Total"
+msgstr "合計"
+
+msgid "Total spend"
+msgstr "合計支出"
+
+msgid "Total spent"
+msgstr "合計支出"
+
+msgid "Total tokens"
+msgstr "合計トークン"
+
+msgid "Try Again"
+msgstr "再試行"
+
+msgid "Tue"
+msgstr "火"
+
+msgid "Tuesday"
+msgstr "火曜日"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "プロバイダをオンにすると、そのタブがメニューに表示されます。行をドラッグして、タブ、概要カード、メニューバーグラフの順序を設定できます。"
+
+msgid "Undo"
+msgstr "元に戻す"
+
+msgid "Unexpected HTML response"
+msgstr "予期しない HTML 応答"
+
+msgid "Unexpected release payload"
+msgstr "予期しないリリースペイロード"
+
+msgid "Unrecognized Go status response."
+msgstr "認識できない Go ステータス応答です。"
+
+msgid "Up {}, {}"
+msgstr "{}、{} 増"
+
+msgid "Update available"
+msgstr "アップデートあり"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "アップデートの確認に失敗しました: GitHub のレート制限に達しました。後で再試行します"
+
+msgid "Update check failed: {}"
+msgstr "アップデートの確認に失敗しました: {}"
+
+msgid "Update to {}…"
+msgstr "{} にアップデート…"
+
+msgid "Updates"
+msgstr "アップデート"
+
+msgid "Usage Breakdown"
+msgstr "使用状況の内訳"
+
+msgid "Usage Pool Monthly"
+msgstr "使用プール(月間)"
+
+msgid "Usage Pool Weekly"
+msgstr "使用プール(週間)"
+
+msgid "Usage Pool {}"
+msgstr "使用プール {}"
+
+msgid "Usage Today"
+msgstr "今日の使用量"
+
+msgid "Usage Yesterday"
+msgstr "昨日の使用量"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "使用状況のリクエストに失敗しました (HTTP {})。"
+
+msgid "Usage {}"
+msgstr "使用状況 {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "今月もたせるには、今日はあと {}% まで使えます"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "今週もたせるには、今日はあと {}% まで使えます"
+
+msgid "Version {}"
+msgstr "バージョン {}"
+
+msgid "View all"
+msgstr "すべて表示"
+
+msgid "Voice"
+msgstr "音声"
+
+msgid "Wed"
+msgstr "水"
+
+msgid "Wednesday"
+msgstr "水曜日"
+
+msgid "Weekly"
+msgstr "週次"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "SuperGrok の週間使用量が {}% です (しきい値 {}%)。"
+
+msgid "Weekly · {}"
+msgstr "週間 · {}"
+
+msgid "While idle"
+msgstr "アイドル時"
+
+msgid "While menu is open"
+msgstr "メニューを開いている間"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "署名のないこのダウンロードは、Windows によって開くことがブロックされます。"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "You"
+msgstr "あなた"
+
+msgid "You're up to date."
+msgstr "最新の状態です。"
+
+msgid "about {}"
+msgstr "約{}"
+
+msgid "no listed price"
+msgstr "価格の記載なし"
+
+msgid "on this {}"
+msgstr "この{}上"
+
+msgid "revealed"
+msgstr "表示済み"
+
+msgid "tokens"
+msgstr "トークン"
+
+msgid "tokens on this {}"
+msgstr "この{}上のトークン"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "{} 棒グラフ"
+
+msgid "{} days"
+msgstr "{}日"
+
+msgid "{} hours"
+msgstr "{}時間"
+
+msgid "{} hr"
+msgstr "{}時間"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} がリクエストをレート制限しています。後で再試行します。"
+
+msgid "{} less than {}"
+msgstr "{} は {} 未満"
+
+msgid "{} min"
+msgstr "{}分"
+
+msgid "{} minutes"
+msgstr "{}分"
+
+msgid "{} more than {}"
+msgstr "{} は {} 超"
+
+msgid "{} network error: {}"
+msgstr "{} ネットワークエラー: {}"
+
+msgid "{} of credits left"
+msgstr "クレジット残り {}"
+
+msgid "{} of {} · {} left"
+msgstr "{} / {} · 残り {}"
+
+msgid "{} on this {}"
+msgstr "{}(この{}上)"
+
+msgid "{} response error: {}"
+msgstr "{} の応答エラー: {}"
+
+msgid "{} sec"
+msgstr "{}秒"
+
+msgid "{} session expired. Sign in again."
+msgstr "{} のセッションの期限が切れました。もう一度サインインしてください。"
+
+msgid "{} tokens"
+msgstr "{} トークン"
+
+msgid "{} tokens on this {}"
+msgstr "{}トークン(この{}上)"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "{} の使用量が {}% です (しきい値 {}%)。"
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} vs {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} vs {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% (5時間ウィンドウ)"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% (週間)"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% (週間シェア)"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{}% 使用済み"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "月間の {}% · 1日の許容量の {}%"
+
+msgid "{}% of the previous monthly pool"
+msgstr "前月のプールの {}%"
+
+msgid "{}% of the previous weekly pool"
+msgstr "前週のプールの {}%"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "週間の {}% · 1日の許容量の {}%"
+
+msgid "{}, about {}"
+msgstr "{}、約{}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "{}日ウィンドウ"
+
+msgid "{}-Hour Window"
+msgstr "{}時間ウィンドウ"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} トークン"
+
+msgid "{}a"
+msgstr "午前{}"
+
+msgid "{}p"
+msgstr "午後{}"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— クレジット"
+
+msgid "— Monthly"
+msgstr "— 月間"
+
+msgid "— Weekly"
+msgstr "— 週間"
+
+msgid "← Back"
+msgstr "← 戻る"

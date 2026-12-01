@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hi\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "{}% दैनिक सीमा में से 0%"
+
+msgid "1 day"
+msgstr "1 दिन"
+
+msgid "1 hour"
+msgstr "1 घंटा"
+
+msgid "1 minute"
+msgstr "1 मिनट"
+
+msgid "5-Hour"
+msgstr "5 घंटे"
+
+msgid "5-Hour Window"
+msgstr "5 घंटे की विंडो"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (अन्य मॉडल)"
+
+msgid "Account credits"
+msgstr "खाता क्रेडिट"
+
+msgid "Accounts"
+msgstr "खाते"
+
+msgid "Add Key"
+msgstr "कुंजी जोड़ें"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "उपयोग लोड करने के लिए OpenRouter API कुंजी जोड़ें।"
+
+msgid "Alert at {}%"
+msgstr "{}% पर अलर्ट"
+
+msgid "Alerts"
+msgstr "अलर्ट"
+
+msgid "Apr"
+msgstr "अप्रै॰"
+
+msgid "April"
+msgstr "अप्रैल"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "क्या आप वाकई TokenMon बंद करना चाहते हैं?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "क्या आप वाकई {} से साइन आउट करना चाहते हैं?"
+
+msgid "Aug"
+msgstr "अग॰"
+
+msgid "August"
+msgstr "अगस्त"
+
+msgid "Auto"
+msgstr "ऑटो"
+
+msgid "Auto + Composer"
+msgstr "ऑटो + Composer"
+
+msgid "Back"
+msgstr "वापस"
+
+msgid "Back to the sign-in page"
+msgstr "साइन-इन पेज पर वापस जाएँ"
+
+msgid "Bars update between polls · week totals above"
+msgstr "बार पोल के बीच अपडेट होते हैं · ऊपर सप्ताह का कुल उपयोग"
+
+msgid "Bot to Bot"
+msgstr "बॉट से बॉट"
+
+msgid "Cache read"
+msgstr "कैश रीड"
+
+msgid "Cache write"
+msgstr "कैश राइट"
+
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Grok ब्रेकडाउन में दिखाई जाने वाली श्रेणियाँ।"
+
+msgid "Chat"
+msgstr "चैट"
+
+msgid "Check automatically"
+msgstr "अपने आप जाँचें"
+
+msgid "Check for Updates"
+msgstr "अपडेट जाँचें"
+
+msgid "Checking for updates…"
+msgstr "अपडेट जाँचे जा रहे हैं…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "GitHub पर नए रिलीज़ की जाँच करता है। अपडेट रिलीज़ डाउनलोड करता है और TokenMon की इस प्रति को बदल देता है।"
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "चुनें कि कौन-से ग्राफ़ मेन्यू बार में पिन रहें।"
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "सत्र में Claude संगठन आईडी नहीं मिली। फिर से साइन इन करें।"
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "इतिहास साफ़ करने से आपका SuperGrok साप्ताहिक पूल रीसेट नहीं होता।"
+
+msgid "Clear…"
+msgstr "साफ़ करें…"
+
+msgid "Close popup"
+msgstr "पॉपअप बंद करें"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "इस खाते के लिए Codex का एक्सेस फ़िलहाल बंद है।"
+
+msgid "Collapsed"
+msgstr "संक्षिप्त"
+
+msgid "Complete sign-in in the popup above."
+msgstr "ऊपर पॉपअप में साइन-इन पूरा करें।"
+
+msgid "Connected with an API key"
+msgstr "API कुंजी से कनेक्ट किया गया"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "Console से डेटा नहीं मिल सका — स्थानीय अनुमान दिखाया जा रहा है।"
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "Console सत्र समाप्त हो गया — स्थानीय अनुमान दिखाया जा रहा है। आधिकारिक आँकड़ों के लिए फिर से साइन इन करें।"
+
+msgid "Copy"
+msgstr "कॉपी करें"
+
+msgid "Could not build the window: {}"
+msgstr "विंडो नहीं बनाई जा सकी: {}"
+
+msgid "Could not download the update: {}"
+msgstr "अपडेट डाउनलोड नहीं हो सका: {}"
+
+msgid "Could not install the update: {}"
+msgstr "अपडेट इंस्टॉल नहीं हो सका: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "OpenCode उपयोग डेटाबेस नहीं खुल सका: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "उपयोग प्रतिक्रिया पार्स नहीं हो सकी: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "OpenCode उपयोग नहीं पढ़ा जा सका: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "OpenCode वर्कस्पेस नहीं पढ़े जा सके।"
+
+msgid "Could not read local OpenCode usage."
+msgstr "स्थानीय OpenCode उपयोग नहीं पढ़ा जा सका।"
+
+msgid "Could not read the update: {}"
+msgstr "अपडेट नहीं पढ़ा जा सका: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "एम्बेडेड ब्राउज़र शुरू नहीं हो सका: {}"
+
+msgid "Could not write the export: {}"
+msgstr "एक्सपोर्ट नहीं लिखा जा सका: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "अभी तक साइन-इन किया हुआ सत्र नहीं मिला। साइन-इन पूरा करें, फिर दोबारा कोशिश करें।"
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "आपका साइन-इन सुरक्षित रूप से सहेजा नहीं जा सका। TokenMon कभी भी क्रेडेंशियल बिना एन्क्रिप्शन के संग्रहीत नहीं करता। जाँच लें कि आपका Windows खाता डेटा प्रोटेक्शन का उपयोग कर सकता है, फिर दोबारा कोशिश करें।"
+
+msgid "Credit Budget"
+msgstr "क्रेडिट बजट"
+
+msgid "Credit limit"
+msgstr "क्रेडिट सीमा"
+
+msgid "Credits purchased"
+msgstr "खरीदे गए क्रेडिट"
+
+msgid "Credits used"
+msgstr "उपयोग किए गए क्रेडिट"
+
+msgid "Cursor dashboard"
+msgstr "Cursor डैशबोर्ड"
+
+msgid "Cut"
+msgstr "कट करें"
+
+msgid "Daily"
+msgstr "दैनिक"
+
+msgid "Daily Budget"
+msgstr "दैनिक बजट"
+
+msgid "Dark"
+msgstr "गहरा"
+
+msgid "Data"
+msgstr "डेटा"
+
+msgid "Dec"
+msgstr "दिस॰"
+
+msgid "December"
+msgstr "दिसंबर"
+
+msgid "Down {}, {}"
+msgstr "कमी {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "TokenMon {} डाउनलोड, सत्यापित और इंस्टॉल करें"
+
+msgid "Edit"
+msgstr "संपादित करें"
+
+msgid "Empty usage response from Grok."
+msgstr "Grok से खाली उपयोग प्रतिक्रिया मिली।"
+
+msgid "Enter an OpenRouter API key."
+msgstr "OpenRouter API कुंजी दर्ज करें।"
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "स्थानीय सत्रों से अनुमानित — Console जैसी सटीकता के लिए साइन इन करें।"
+
+msgid "Expanded"
+msgstr "विस्तृत"
+
+msgid "Expected JSON object"
+msgstr "JSON ऑब्जेक्ट अपेक्षित था"
+
+msgid "Expected events JSON object"
+msgstr "इवेंट का JSON ऑब्जेक्ट अपेक्षित था"
+
+msgid "Export history"
+msgstr "इतिहास एक्सपोर्ट करें"
+
+msgid "Feb"
+msgstr "फ़र॰"
+
+msgid "February"
+msgstr "फ़रवरी"
+
+msgid "Finish Sign-In"
+msgstr "साइन-इन पूरा करें"
+
+msgid "Finishing sign-in…"
+msgstr "साइन-इन पूरा किया जा रहा है…"
+
+msgid "Finishing…"
+msgstr "पूरा किया जा रहा है…"
+
+msgid "Forward →"
+msgstr "आगे →"
+
+msgid "Fri"
+msgstr "शुक्र"
+
+msgid "Friday"
+msgstr "शुक्रवार"
+
+msgid "General"
+msgstr "सामान्य"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "इस Cursor खाते पर Grok Bot उपलब्ध नहीं है।"
+
+msgid "Grok categories"
+msgstr "Grok श्रेणियाँ"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot आपके Cursor खाते का उपयोग करता है।"
+
+msgid "Group chats"
+msgstr "ग्रुप चैट"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "इतिहास संग्रहण उपलब्ध नहीं है — उपयोग केवल इस सत्र के लिए रखा गया है और दोबारा शुरू करने पर नहीं बचेगा।"
+
+msgid "Hourly"
+msgstr "प्रति घंटा"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "इनपुट"
+
+msgid "Input tokens"
+msgstr "इनपुट टोकन"
+
+msgid "Installing TokenMon {}"
+msgstr "TokenMon {} इंस्टॉल हो रहा है"
+
+msgid "Installing update…"
+msgstr "अपडेट इंस्टॉल हो रहा है…"
+
+msgid "Jan"
+msgstr "जन॰"
+
+msgid "January"
+msgstr "जनवरी"
+
+msgid "Jul"
+msgstr "जुला॰"
+
+msgid "July"
+msgstr "जुलाई"
+
+msgid "Jun"
+msgstr "जून"
+
+msgid "June"
+msgstr "जून"
+
+msgid "Key limit"
+msgstr "कुंजी की सीमा"
+
+msgid "Key spending limit"
+msgstr "कुंजी की खर्च सीमा"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Last refresh: {}"
+msgstr "पिछला रीफ़्रेश: {}"
+
+msgid "Launch at Login"
+msgstr "लॉगिन पर शुरू करें"
+
+msgid "Light"
+msgstr "हल्का"
+
+msgid "Limit reached · Reset time passed"
+msgstr "सीमा पूरी हुई · रीसेट का समय बीत चुका है"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "सीमा पूरी हुई · रीसेट का समय उपलब्ध नहीं"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "सीमा पूरी हुई · एक मिनट से कम में रीसेट होगा"
+
+msgid "Limit reached · Resets in {}"
+msgstr "सीमा पूरी हुई · {} में रीसेट होगा"
+
+msgid "Limit reached · Window not reported"
+msgstr "सीमा पूरी हुई · विंडो की जानकारी नहीं मिली"
+
+msgid "Local estimate"
+msgstr "स्थानीय अनुमान"
+
+msgid "Local history"
+msgstr "स्थानीय इतिहास"
+
+msgid "Malformed response body"
+msgstr "गलत प्रतिक्रिया बॉडी"
+
+msgid "Malformed session payload"
+msgstr "गलत सत्र पेलोड"
+
+msgid "Mar"
+msgstr "मार्च"
+
+msgid "March"
+msgstr "मार्च"
+
+msgid "May"
+msgstr "मई"
+
+msgid "Menu Bar"
+msgstr "मेन्यू बार"
+
+msgid "Mixed"
+msgstr "मिश्रित"
+
+msgid "Models This Month"
+msgstr "इस महीने के मॉडल"
+
+msgid "Mon"
+msgstr "सोम"
+
+msgid "Monday"
+msgstr "सोमवार"
+
+msgid "Monthly"
+msgstr "मासिक"
+
+msgid "Monthly spend"
+msgstr "मासिक खर्च"
+
+msgid "Network error: {}"
+msgstr "नेटवर्क त्रुटि: {}"
+
+msgid "New this month"
+msgstr "इस महीने नया"
+
+msgid "Next expires {}"
+msgstr "अगली समाप्ति {}"
+
+msgid "Next week"
+msgstr "अगला सप्ताह"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "ChatGPT सत्र कुकी नहीं मिली। chatgpt.com पर साइन-इन पूरा करें, फिर सत्र कैप्चर करें पर क्लिक करें।"
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Claude सत्र कुकी नहीं मिली। claude.ai पर साइन-इन पूरा करें, फिर सत्र कैप्चर करें पर क्लिक करें।"
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Cursor सत्र कुकी नहीं मिली। उपयोग डैशबोर्ड दिखने तक साइन-इन पूरा करें, फिर सत्र कैप्चर करें पर क्लिक करें।"
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "इस खाते पर Go सब्सक्रिप्शन नहीं है (या Go सीट किसी अन्य सदस्य के पास है)।"
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "इस खाते पर Grok Bot की सीमा नहीं है। Grokbot के लिए ऐसा Cursor या SuperGrok प्लान चाहिए जिसमें यह शामिल हो।"
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "आज अभी तक Grok, Grokbot, OpenCode, Cursor या Claude की कोई गतिविधि नहीं है।"
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "OpenCode कंसोल सत्र कुकी नहीं मिली। कंसोल दिखने तक साइन-इन पूरा करें, फिर साइन-इन पूरा करें पर क्लिक करें।"
+
+msgid "No OpenCode workspace on this account."
+msgstr "इस खाते पर कोई OpenCode वर्कस्पेस नहीं है।"
+
+msgid "No activity recorded on this day."
+msgstr "इस दिन कोई गतिविधि दर्ज नहीं हुई।"
+
+msgid "No budget"
+msgstr "कोई बजट नहीं"
+
+msgid "No credit limit"
+msgstr "कोई क्रेडिट सीमा नहीं"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "कोई क्रेडिट सीमा नहीं — इस कुंजी पर {} खर्च हुआ"
+
+msgid "No installer was published — opening the release page."
+msgstr "कोई इंस्टॉलर प्रकाशित नहीं हुआ — रिलीज़ पेज खोला जा रहा है।"
+
+msgid "No price"
+msgstr "कोई मूल्य नहीं"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "कोई सत्र कुकी नहीं मिली। साइन-इन पूरा करें, फिर सत्र कैप्चर करें पर क्लिक करें।"
+
+msgid "No usage data yet."
+msgstr "अभी तक कोई उपयोग डेटा नहीं।"
+
+msgid "No usage in last 5h"
+msgstr "पिछले 5 घंटे में कोई उपयोग नहीं"
+
+msgid "No usage recorded {}"
+msgstr "कोई उपयोग दर्ज नहीं {}"
+
+msgid "No usage yet · {}% today"
+msgstr "अभी तक कोई उपयोग नहीं · आज {}%"
+
+msgid "No usage yet · {}%/day"
+msgstr "अभी तक कोई उपयोग नहीं · {}%/दिन"
+
+msgid "No {} data yet"
+msgstr "अभी तक {} का कोई डेटा नहीं"
+
+msgid "No {} history"
+msgstr "{} का कोई इतिहास नहीं"
+
+msgid "No {} history (recorded since {})"
+msgstr "{} का कोई इतिहास नहीं ({} से दर्ज)"
+
+msgid "None"
+msgstr "कोई नहीं"
+
+msgid "Not connected"
+msgstr "कनेक्ट नहीं है"
+
+msgid "Not signed in"
+msgstr "साइन इन नहीं है"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "उपयोग सीमा पार होने पर सूचित करें"
+
+msgid "Nov"
+msgstr "नव॰"
+
+msgid "November"
+msgstr "नवंबर"
+
+msgid "Oct"
+msgstr "अक्टू॰"
+
+msgid "October"
+msgstr "अक्टूबर"
+
+msgid "On pace: nothing extra to use today"
+msgstr "गति के अनुसार: आज और उपयोग करने की ज़रूरत नहीं"
+
+msgid "Open Overview"
+msgstr "ओवरव्यू खोलें"
+
+msgid "Open {}"
+msgstr "{} खोलें"
+
+msgid "OpenCode console"
+msgstr "OpenCode कंसोल"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "{} पर OpenCode उपयोग डेटाबेस नहीं मिला। उपयोग ट्रैक करने के लिए OpenCode इंस्टॉल करके इस्तेमाल करें।"
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter ने API कुंजी अस्वीकार कर दी। इसे जाँचें या बदलें।"
+
+msgid "Other"
+msgstr "अन्य"
+
+msgid "Output"
+msgstr "आउटपुट"
+
+msgid "Output tokens"
+msgstr "आउटपुट टोकन"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "{}% अधिक: पूरे महीने चलाने के लिए उपयोग घटाएँ"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "{}% अधिक: पूरे सप्ताह चलाने के लिए उपयोग घटाएँ"
+
+msgid "Over today's allowance"
+msgstr "आज की सीमा से अधिक"
+
+msgid "Paste"
+msgstr "पेस्ट करें"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "API कुंजी पेस्ट करें (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "खरीदे गए क्रेडिट के मुकाबले खर्च ट्रैक करने के लिए OpenRouter API कुंजी पेस्ट करें।"
+
+msgid "Previous week"
+msgstr "पिछला सप्ताह"
+
+msgid "Providers"
+msgstr "प्रदाता"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "अलर्ट जिन प्रदाताओं पर नज़र रखता है, वे बैकग्राउंड में रीफ़्रेश होते रहते हैं।"
+
+msgid "Quit TokenMon"
+msgstr "TokenMon बंद करें"
+
+msgid "Rate limited. Retrying later."
+msgstr "दर सीमित की गई। बाद में फिर कोशिश की जाएगी।"
+
+msgid "Re-authenticate…"
+msgstr "फिर से प्रमाणित करें…"
+
+msgid "Refresh"
+msgstr "रीफ़्रेश करें"
+
+msgid "Refreshing…"
+msgstr "रीफ़्रेश हो रहा है…"
+
+msgid "Release carries no usable version tag"
+msgstr "रिलीज़ में उपयोग योग्य संस्करण टैग नहीं है"
+
+msgid "Release payload is too large"
+msgstr "रिलीज़ पेलोड बहुत बड़ा है"
+
+msgid "Reload"
+msgstr "रीलोड करें"
+
+msgid "Remaining"
+msgstr "शेष"
+
+msgid "Replace API Key…"
+msgstr "API कुंजी बदलें…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "बॉट-सुरक्षा जाँच ने अनुरोध रोक दिया (HTTP {})। फिर कोशिश की जाएगी।"
+
+msgid "Request cancelled"
+msgstr "अनुरोध रद्द किया गया"
+
+msgid "Resets 1 hour ago"
+msgstr "1 घंटा पहले रीसेट हुआ"
+
+msgid "Resets 1 minute ago"
+msgstr "1 मिनट पहले रीसेट हुआ"
+
+msgid "Resets 1 second ago"
+msgstr "1 सेकंड पहले रीसेट हुआ"
+
+msgid "Resets available"
+msgstr "रीसेट उपलब्ध है"
+
+msgid "Resets in 1 hour"
+msgstr "1 घंटे में रीसेट होगा"
+
+msgid "Resets in 1 minute"
+msgstr "1 मिनट में रीसेट होगा"
+
+msgid "Resets in 1 second"
+msgstr "1 सेकंड में रीसेट होगा"
+
+msgid "Resets in {} days"
+msgstr "{} दिन में रीसेट होगा"
+
+msgid "Resets in {} hours"
+msgstr "{} घंटे में रीसेट होगा"
+
+msgid "Resets in {} minutes"
+msgstr "{} मिनट में रीसेट होगा"
+
+msgid "Resets in {} seconds"
+msgstr "{} सेकंड में रीसेट होगा"
+
+msgid "Resets now"
+msgstr "अभी रीसेट हो रहा है"
+
+msgid "Resets tomorrow"
+msgstr "कल रीसेट होगा"
+
+msgid "Resets yesterday"
+msgstr "कल रीसेट हुआ"
+
+msgid "Resets {}"
+msgstr "रीसेट {}"
+
+msgid "Resets {} days ago"
+msgstr "{} दिन पहले रीसेट हुआ"
+
+msgid "Resets {} hours ago"
+msgstr "{} घंटे पहले रीसेट हुआ"
+
+msgid "Resets {} minutes ago"
+msgstr "{} मिनट पहले रीसेट हुआ"
+
+msgid "Resets {} seconds ago"
+msgstr "{} सेकंड पहले रीसेट हुआ"
+
+msgid "Response error: {}"
+msgstr "प्रतिक्रिया त्रुटि: {}"
+
+msgid "Response too large"
+msgstr "प्रतिक्रिया बहुत बड़ी है"
+
+msgid "Routines"
+msgstr "रूटीन"
+
+msgid "Same as {}"
+msgstr "{} जैसा"
+
+msgid "Sat"
+msgstr "शनि"
+
+msgid "Saturday"
+msgstr "शनिवार"
+
+msgid "Save"
+msgstr "सहेजें"
+
+msgid "Save Key"
+msgstr "कुंजी सहेजें"
+
+msgid "Saved usage-limit resets"
+msgstr "सहेजे गए उपयोग-सीमा रीसेट"
+
+msgid "Select All"
+msgstr "सभी चुनें"
+
+msgid "Sep"
+msgstr "सित॰"
+
+msgid "September"
+msgstr "सितंबर"
+
+msgid "Session expired. Please sign in again."
+msgstr "सत्र समाप्त हो गया। कृपया फिर से साइन इन करें।"
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "सत्र समाप्त हो गया। उपयोग लोड करने के लिए फिर से साइन इन करें।"
+
+msgid "Session expired. Sign in again."
+msgstr "सत्र समाप्त हो गया। फिर से साइन इन करें।"
+
+msgid "Settings"
+msgstr "सेटिंग"
+
+msgid "Settings…"
+msgstr "सेटिंग…"
+
+msgid "Show TokenMon"
+msgstr "TokenMon दिखाएँ"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "डेस्कटॉप के राइट-क्लिक मेन्यू में TokenMon दिखाएँ"
+
+msgid "Show less"
+msgstr "कम दिखाएँ"
+
+msgid "Show selected provider only"
+msgstr "केवल चुना हुआ प्रदाता दिखाएँ"
+
+msgid "Showing data from {} ago."
+msgstr "{} पहले का डेटा दिखाया जा रहा है।"
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "स्थानीय अनुमान दिखाया जा रहा है। Go के आधिकारिक उपयोग के लिए OpenCode में साइन इन करें।"
+
+msgid "Sign In Again…"
+msgstr "फिर से साइन इन करें…"
+
+msgid "Sign In to {}…"
+msgstr "{} में साइन इन करें…"
+
+msgid "Sign In…"
+msgstr "साइन इन करें…"
+
+msgid "Sign Out"
+msgstr "साइन आउट करें"
+
+msgid "Sign in to ChatGPT"
+msgstr "ChatGPT में साइन इन करें"
+
+msgid "Sign in to Claude"
+msgstr "Claude में साइन इन करें"
+
+msgid "Sign in to Cursor"
+msgstr "Cursor में साइन इन करें"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "अपनी Grokbot सीमा लोड करने के लिए Cursor में साइन इन करें।"
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "अपनी साप्ताहिक Grokbot सीमा लोड करने के लिए Cursor में साइन इन करें। SuperGrok प्लान से भुगतान होने पर भी Grokbot का बिल Cursor के ज़रिए बनता है।"
+
+msgid "Sign in to Grok"
+msgstr "Grok में साइन इन करें"
+
+msgid "Sign in to OpenCode"
+msgstr "OpenCode में साइन इन करें"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "अपना 5 घंटे और साप्ताहिक Codex उपयोग लोड करने के लिए chatgpt.com में साइन इन करें।"
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "अपना 5 घंटे और साप्ताहिक उपयोग लोड करने के लिए claude.ai में साइन इन करें।"
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "कुल, Auto और API उपयोग लोड करने के लिए cursor.com में साइन इन करें।"
+
+msgid "Sign in to load usage."
+msgstr "उपयोग लोड करने के लिए साइन इन करें।"
+
+msgid "Sign in to load your usage."
+msgstr "अपना उपयोग लोड करने के लिए साइन इन करें।"
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Go का आधिकारिक उपयोग लोड करने के लिए OpenCode कंसोल में साइन इन करें।"
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "आधिकारिक रोलिंग, साप्ताहिक और मासिक उपयोग लोड करने के लिए OpenCode कंसोल में साइन इन करें।"
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "OpenCode कंसोल में साइन इन करें। आपके वर्कस्पेस पर पहुँचते ही यह विंडो अपने आप पूरी हो जाएगी।"
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "अपने ChatGPT खाते में साइन इन करें। chatgpt.com पर लौटते ही यह विंडो अपने आप पूरी हो जाएगी।"
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "अपने Claude खाते में साइन इन करें। claude.ai पर लौटते ही यह विंडो अपने आप पूरी हो जाएगी।"
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "अपने Cursor खाते में साइन इन करें। डैशबोर्ड पर पहुँचते ही यह विंडो अपने आप पूरी हो जाएगी।"
+
+msgid "Sign in to {} to load usage."
+msgstr "उपयोग लोड करने के लिए {} में साइन इन करें।"
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "अपने Grok / xAI खाते से साइन इन करें। grok.com पर लौटते ही यह विंडो अपने आप पूरी हो जाएगी।"
+
+msgid "Sign out"
+msgstr "साइन आउट"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "साइन-इन नहीं खुल सका: साइन-इन कॉन्फ़िगरेशन अमान्य है ({})।"
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "साइन-इन नहीं खुल सका: Microsoft Edge WebView2 Runtime मौजूद नहीं है या शुरू नहीं हो सका। इसे {} से इंस्टॉल करें और दोबारा कोशिश करें।"
+
+msgid "Sign-in is not available on this system."
+msgstr "इस सिस्टम पर साइन-इन उपलब्ध नहीं है।"
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "सत्र टोकन के बजाय साइन-इन पेज लौटा"
+
+msgid "Sign-in popup"
+msgstr "साइन-इन पॉपअप"
+
+msgid "Signature verification is only available on Windows."
+msgstr "हस्ताक्षर सत्यापन केवल Windows पर उपलब्ध है।"
+
+msgid "Signed In"
+msgstr "साइन इन है"
+
+msgid "Signed in"
+msgstr "साइन इन है"
+
+msgid "Signed in as {}"
+msgstr "{} के रूप में साइन इन"
+
+msgid "Signed in — waiting for usage data."
+msgstr "साइन इन हो गया — उपयोग डेटा की प्रतीक्षा है।"
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "साइन इन हो गया? पूरा करने के लिए साइन-इन पूरा करें चुनें।"
+
+msgid "Spend this month"
+msgstr "इस महीने का खर्च"
+
+msgid "Spent today"
+msgstr "आज का खर्च"
+
+msgid "Startup and Appearance"
+msgstr "स्टार्टअप और दिखावट"
+
+msgid "Stats"
+msgstr "आँकड़े"
+
+msgid "Stop"
+msgstr "रोकें"
+
+msgid "Sun"
+msgstr "रवि"
+
+msgid "Sunday"
+msgstr "रविवार"
+
+msgid "SuperGrok Categories"
+msgstr "SuperGrok श्रेणियाँ"
+
+msgid "SuperGrok History"
+msgstr "SuperGrok इतिहास"
+
+msgid "System"
+msgstr "सिस्टम"
+
+msgid "System default"
+msgstr "सिस्टम डिफ़ॉल्ट"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "यह OpenRouter कुंजी जैसी नहीं लगती (sk-or-… अपेक्षित है)।"
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "OpenCode कंसोल ने इस वर्कस्पेस का एक्सेस अस्वीकार कर दिया।"
+
+msgid "The app has no folder."
+msgstr "ऐप का कोई फ़ोल्डर नहीं है।"
+
+msgid "The download does not declare a readable version."
+msgstr "डाउनलोड में पढ़ने योग्य संस्करण नहीं है।"
+
+msgid "The download does not match the release checksum."
+msgstr "डाउनलोड रिलीज़ चेकसम से मेल नहीं खाता।"
+
+msgid "The download has no readable Info.plist."
+msgstr "डाउनलोड में पढ़ने योग्य Info.plist नहीं है।"
+
+msgid "The download is not TokenMon."
+msgstr "डाउनलोड TokenMon नहीं है।"
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "डाउनलोड उसी डेवलपर द्वारा हस्ताक्षरित TokenMon ऐप नहीं है।"
+
+msgid "The download is not a Windows installer."
+msgstr "डाउनलोड Windows इंस्टॉलर नहीं है।"
+
+msgid "The download is not a Windows program."
+msgstr "डाउनलोड Windows प्रोग्राम नहीं है।"
+
+msgid "The download is not newer than this version."
+msgstr "डाउनलोड इस संस्करण से नया नहीं है।"
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "डाउनलोड किसी विश्वसनीय प्रकाशक द्वारा हस्ताक्षरित नहीं है।"
+
+msgid "The download is not the version the release announced."
+msgstr "डाउनलोड वह संस्करण नहीं है जिसकी रिलीज़ ने घोषणा की थी।"
+
+msgid "The executable has no folder."
+msgstr "एक्ज़ीक्यूटेबल का कोई फ़ोल्डर नहीं है।"
+
+msgid "The installer could not be read."
+msgstr "इंस्टॉलर पढ़ा नहीं जा सका।"
+
+msgid "The installer does not declare a readable version."
+msgstr "इंस्टॉलर में पढ़ने योग्य संस्करण नहीं है।"
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "मेन्यू बार में केवल सक्रिय प्रदाता का आइकन, प्रतिशत और उपयोग बार दिखता है।"
+
+msgid "The package changed after it was verified."
+msgstr "सत्यापन के बाद पैकेज बदल गया।"
+
+msgid "The release file is not hosted on GitHub."
+msgstr "रिलीज़ फ़ाइल GitHub पर होस्ट नहीं है।"
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "रिलीज़ फ़ाइल इस प्रोजेक्ट के GitHub रिलीज़ में से नहीं है।"
+
+msgid "The release file is unexpectedly large."
+msgstr "रिलीज़ फ़ाइल अपेक्षा से बहुत बड़ी है।"
+
+msgid "The release file was not available."
+msgstr "रिलीज़ फ़ाइल उपलब्ध नहीं थी।"
+
+msgid "The release has no app zip."
+msgstr "रिलीज़ में ऐप zip नहीं है।"
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "रिलीज़ में सत्यापन के लिए चेकसम नहीं है — रिलीज़ पेज खोला जा रहा है।"
+
+msgid "The release zip contains a symbolic link."
+msgstr "रिलीज़ zip में सिमलिंक है।"
+
+msgid "The release zip contains an unsafe path."
+msgstr "रिलीज़ zip में असुरक्षित पाथ है।"
+
+msgid "The release zip could not be opened."
+msgstr "रिलीज़ zip खोला नहीं जा सका।"
+
+msgid "The release zip could not be read."
+msgstr "रिलीज़ zip पढ़ा नहीं जा सका।"
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "रिलीज़ zip के शीर्ष स्तर पर {} नहीं है।"
+
+msgid "The release zip has too many files."
+msgstr "रिलीज़ zip में बहुत ज़्यादा फ़ाइलें हैं।"
+
+msgid "The release zip is unexpectedly large."
+msgstr "रिलीज़ zip अपेक्षा से बहुत बड़ा है।"
+
+msgid "The signature could not be checked."
+msgstr "हस्ताक्षर की जाँच नहीं हो सकी।"
+
+msgid "The update failed verification: {}"
+msgstr "अपडेट का सत्यापन विफल रहा: {}"
+
+msgid "Theme"
+msgstr "थीम"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "इस बिल्ड में तुलना के लिए संस्करण संख्या नहीं है — रिलीज़ पेज खोला जा रहा है।"
+
+msgid "This build has no version number to compare."
+msgstr "इस बिल्ड में तुलना के लिए संस्करण संख्या नहीं है।"
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "इस कुंजी की कोई क्रेडिट सीमा नहीं है, इसलिए उपयोग केवल खर्च के रूप में दिखता है।"
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "इस प्लान में Bot की सीमा शामिल नहीं है — उपयोग का बिल मांग के अनुसार बनता है।"
+
+msgid "This {}"
+msgstr "यह {}"
+
+msgid "Thu"
+msgstr "गुरु"
+
+msgid "Thursday"
+msgstr "गुरुवार"
+
+msgid "TokenMon Alert"
+msgstr "TokenMon अलर्ट"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon इस फ़ोल्डर से खुद को बदल नहीं सकता।"
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon ट्रे आइकन नहीं बना सका ({}).\n\nयदि Windows Explorer अभी शुरू हो रहा है, तो थोड़ी देर बाद TokenMon फिर से शुरू करें। लॉग {} में है।"
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon खुद को सेट अप नहीं कर सका ({}).\n\nलॉग {} में है।"
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon अपना सिंगल-इंस्टेंस चैनल सेट अप नहीं कर सका ({}).\n\nलॉग {} में है।"
+
+msgid "TokenMon could not start"
+msgstr "TokenMon शुरू नहीं हो सका"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon के पास कोई सर्वर नहीं है और यह आपके पासवर्ड कभी नहीं पढ़ता या संग्रहीत करता। साइन इन करते समय आपका लॉगिन प्रदाता का अपना पेज संभालता है; TokenMon केवल वही सत्र रखता है जिसकी उसे ज़रूरत है, जो इस PC पर %LOCALAPPDATA%\\TokenMon में हमेशा आपके Windows खाते (Windows डेटा प्रोटेक्शन) से एन्क्रिप्टेड रहता है। यह केवल उसी प्रदाता को भेजा जाता है जिसका वह है, और साइन आउट करने पर हटा दिया जाता है।"
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} इंस्टॉल हो गया है। पूरा करने के लिए TokenMon बंद करके दोबारा खोलें।"
+
+msgid "Tokens this month"
+msgstr "इस महीने के टोकन"
+
+msgid "Top Models by Spend"
+msgstr "खर्च के अनुसार शीर्ष मॉडल"
+
+msgid "Total"
+msgstr "कुल"
+
+msgid "Total spend"
+msgstr "कुल खर्च"
+
+msgid "Total spent"
+msgstr "कुल खर्च किया गया"
+
+msgid "Total tokens"
+msgstr "कुल टोकन"
+
+msgid "Try Again"
+msgstr "फिर कोशिश करें"
+
+msgid "Tue"
+msgstr "मंगल"
+
+msgid "Tuesday"
+msgstr "मंगलवार"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "मेन्यू में किसी प्रदाता का टैब दिखाने के लिए उसे चालू करें। टैब, ओवरव्यू कार्ड और मेन्यू बार ग्राफ़ का क्रम तय करने के लिए पंक्ति को खींचें।"
+
+msgid "Undo"
+msgstr "पूर्ववत करें"
+
+msgid "Unexpected HTML response"
+msgstr "अप्रत्याशित HTML प्रतिक्रिया"
+
+msgid "Unexpected release payload"
+msgstr "अप्रत्याशित रिलीज़ पेलोड"
+
+msgid "Unrecognized Go status response."
+msgstr "Go स्थिति प्रतिक्रिया पहचानी नहीं गई।"
+
+msgid "Up {}, {}"
+msgstr "वृद्धि {}, {}"
+
+msgid "Update available"
+msgstr "अपडेट उपलब्ध है"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "अपडेट जाँच विफल: GitHub की दर सीमा पूरी हो गई; बाद में फिर कोशिश की जाएगी"
+
+msgid "Update check failed: {}"
+msgstr "अपडेट जाँच विफल: {}"
+
+msgid "Update to {}…"
+msgstr "{} पर अपडेट करें…"
+
+msgid "Updates"
+msgstr "अपडेट"
+
+msgid "Usage Breakdown"
+msgstr "उपयोग ब्रेकडाउन"
+
+msgid "Usage Pool Monthly"
+msgstr "मासिक उपयोग पूल"
+
+msgid "Usage Pool Weekly"
+msgstr "साप्ताहिक उपयोग पूल"
+
+msgid "Usage Pool {}"
+msgstr "{} उपयोग पूल"
+
+msgid "Usage Today"
+msgstr "आज का उपयोग"
+
+msgid "Usage Yesterday"
+msgstr "कल का उपयोग"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "उपयोग अनुरोध विफल रहा (HTTP {})।"
+
+msgid "Usage {}"
+msgstr "{} उपयोग"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "पूरा महीना चलाने के लिए आज {}% तक और उपयोग कर सकते हैं"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "पूरा सप्ताह चलाने के लिए आज {}% तक और उपयोग कर सकते हैं"
+
+msgid "Version {}"
+msgstr "संस्करण {}"
+
+msgid "View all"
+msgstr "सभी देखें"
+
+msgid "Voice"
+msgstr "वॉइस"
+
+msgid "Wed"
+msgstr "बुध"
+
+msgid "Wednesday"
+msgstr "बुधवार"
+
+msgid "Weekly"
+msgstr "साप्ताहिक"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "साप्ताहिक SuperGrok उपयोग {}% है (सीमा {}%)।"
+
+msgid "Weekly · {}"
+msgstr "साप्ताहिक · {}"
+
+msgid "While idle"
+msgstr "निष्क्रिय रहने पर"
+
+msgid "While menu is open"
+msgstr "मेन्यू खुला होने पर"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows इस अहस्ताक्षरित डाउनलोड को खुलने से रोक देगा।"
+
+msgid "Yes"
+msgstr "हाँ"
+
+msgid "You"
+msgstr "आप"
+
+msgid "You're up to date."
+msgstr "आप अप-टू-डेट हैं।"
+
+msgid "about {}"
+msgstr "लगभग {}"
+
+msgid "no listed price"
+msgstr "कोई सूचीबद्ध मूल्य नहीं"
+
+msgid "on this {}"
+msgstr "इस {} पर"
+
+msgid "revealed"
+msgstr "प्रकट"
+
+msgid "tokens"
+msgstr "टोकन"
+
+msgid "tokens on this {}"
+msgstr "इस {} पर टोकन"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "{} बार ग्राफ़"
+
+msgid "{} days"
+msgstr "{} दिन"
+
+msgid "{} hours"
+msgstr "{} घंटे"
+
+msgid "{} hr"
+msgstr "{} घं"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} अनुरोधों की दर सीमित कर रहा है। बाद में फिर कोशिश की जाएगी।"
+
+msgid "{} less than {}"
+msgstr "{} {} से कम"
+
+msgid "{} min"
+msgstr "{} मिनट"
+
+msgid "{} minutes"
+msgstr "{} मिनट"
+
+msgid "{} more than {}"
+msgstr "{} {} से अधिक"
+
+msgid "{} network error: {}"
+msgstr "{} नेटवर्क त्रुटि: {}"
+
+msgid "{} of credits left"
+msgstr "{} क्रेडिट शेष"
+
+msgid "{} of {} · {} left"
+msgstr "{} में से {} · {} शेष"
+
+msgid "{} on this {}"
+msgstr "{} इस {} पर"
+
+msgid "{} response error: {}"
+msgstr "{} प्रतिक्रिया त्रुटि: {}"
+
+msgid "{} sec"
+msgstr "{} सेक"
+
+msgid "{} session expired. Sign in again."
+msgstr "{} सत्र समाप्त हो गया। फिर से साइन इन करें।"
+
+msgid "{} tokens"
+msgstr "{} टोकन"
+
+msgid "{} tokens on this {}"
+msgstr "{} टोकन इस {} पर"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "{} उपयोग {}% है (सीमा {}%)।"
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} बनाम {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} बनाम {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% (5 घंटे की विंडो)"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% (साप्ताहिक)"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% (साप्ताहिक हिस्सा)"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{}% उपयोग किया"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "मासिक का {}% · दैनिक सीमा का {}%"
+
+msgid "{}% of the previous monthly pool"
+msgstr "पिछले मासिक पूल का {}%"
+
+msgid "{}% of the previous weekly pool"
+msgstr "पिछले साप्ताहिक पूल का {}%"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "साप्ताहिक का {}% · दैनिक सीमा का {}%"
+
+msgid "{}, about {}"
+msgstr "{}, लगभग {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "{} दिन की विंडो"
+
+msgid "{}-Hour Window"
+msgstr "{} घंटे की विंडो"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} टोकन"
+
+msgid "{}a"
+msgstr "{} पूर्वा॰"
+
+msgid "{}p"
+msgstr "{} अपरा॰"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— क्रेडिट"
+
+msgid "— Monthly"
+msgstr "— मासिक"
+
+msgid "— Weekly"
+msgstr "— साप्ताहिक"
+
+msgid "← Back"
+msgstr "← वापस"

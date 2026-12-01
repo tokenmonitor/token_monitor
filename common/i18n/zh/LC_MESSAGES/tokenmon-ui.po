@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "每日额度 {}% 中已用 0%"
+
+msgid "1 day"
+msgstr "1 天"
+
+msgid "1 hour"
+msgstr "1 小时"
+
+msgid "1 minute"
+msgstr "1 分钟"
+
+msgid "5-Hour"
+msgstr "5 小时"
+
+msgid "5-Hour Window"
+msgstr "5 小时窗口"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API(其他模型)"
+
+msgid "Account credits"
+msgstr "账户额度"
+
+msgid "Accounts"
+msgstr "账户"
+
+msgid "Add Key"
+msgstr "添加密钥"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "添加 OpenRouter API 密钥以加载用量。"
+
+msgid "Alert at {}%"
+msgstr "达到 {}% 时提醒"
+
+msgid "Alerts"
+msgstr "提醒"
+
+msgid "Apr"
+msgstr "4月"
+
+msgid "April"
+msgstr "四月"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "确定要退出 TokenMon 吗?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "确定要退出 {} 的登录吗?"
+
+msgid "Aug"
+msgstr "8月"
+
+msgid "August"
+msgstr "八月"
+
+msgid "Auto"
+msgstr "自动"
+
+msgid "Auto + Composer"
+msgstr "自动 + Composer"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Back to the sign-in page"
+msgstr "返回登录页面"
+
+msgid "Bars update between polls · week totals above"
+msgstr "条形图在轮询之间更新 · 上方为本周合计"
+
+msgid "Bot to Bot"
+msgstr "机器人对机器人"
+
+msgid "Cache read"
+msgstr "缓存读取"
+
+msgid "Cache write"
+msgstr "缓存写入"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "在 Grok 明细中显示的类别。"
+
+msgid "Chat"
+msgstr "聊天"
+
+msgid "Check automatically"
+msgstr "自动检查"
+
+msgid "Check for Updates"
+msgstr "检查更新"
+
+msgid "Checking for updates…"
+msgstr "正在检查更新…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "检查 GitHub 上是否有新版本。点击“更新”将下载该版本并替换当前的 TokenMon。"
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "选择要固定在菜单栏中的图表。"
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "会话中未找到 Claude 组织 ID。请重新登录。"
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "清除历史记录不会重置您的 SuperGrok 每周用量池。"
+
+msgid "Clear…"
+msgstr "清除…"
+
+msgid "Close popup"
+msgstr "关闭弹窗"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "此账户目前被禁止访问 Codex。"
+
+msgid "Collapsed"
+msgstr "已折叠"
+
+msgid "Complete sign-in in the popup above."
+msgstr "请在上方弹窗中完成登录。"
+
+msgid "Connected with an API key"
+msgstr "已通过 API 密钥连接"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "获取控制台数据失败 — 显示本地估算值。"
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "控制台会话已过期 — 显示本地估算值。请重新登录以获取官方数据。"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Could not build the window: {}"
+msgstr "无法创建窗口:{}"
+
+msgid "Could not download the update: {}"
+msgstr "无法下载更新:{}"
+
+msgid "Could not install the update: {}"
+msgstr "无法安装更新:{}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "无法打开 OpenCode 用量数据库:{}"
+
+msgid "Could not parse usage response: {}"
+msgstr "无法解析用量响应:{}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "无法读取 OpenCode 用量:{}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "无法读取 OpenCode 工作区。"
+
+msgid "Could not read local OpenCode usage."
+msgstr "无法读取本地 OpenCode 用量。"
+
+msgid "Could not read the update: {}"
+msgstr "无法读取更新:{}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "无法启动内嵌浏览器:{}"
+
+msgid "Could not write the export: {}"
+msgstr "无法写入导出文件:{}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "尚未找到已登录的会话。请先完成登录,然后重试。"
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "无法安全地保存您的登录信息。TokenMon 绝不会以未加密方式存储凭据。请检查您的 Windows 账户是否可使用数据保护,然后重试。"
+
+msgid "Credit Budget"
+msgstr "额度预算"
+
+msgid "Credit limit"
+msgstr "额度上限"
+
+msgid "Credits purchased"
+msgstr "已购买额度"
+
+msgid "Credits used"
+msgstr "已用额度"
+
+msgid "Cursor dashboard"
+msgstr "Cursor 控制面板"
+
+msgid "Cut"
+msgstr "剪切"
+
+msgid "Daily"
+msgstr "每日"
+
+msgid "Daily Budget"
+msgstr "每日预算"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Data"
+msgstr "数据"
+
+msgid "Dec"
+msgstr "12月"
+
+msgid "December"
+msgstr "十二月"
+
+msgid "Down {}, {}"
+msgstr "下降 {},{}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "下载、验证并安装 TokenMon {}"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Empty usage response from Grok."
+msgstr "Grok 返回的用量响应为空。"
+
+msgid "Enter an OpenRouter API key."
+msgstr "请输入 OpenRouter API 密钥。"
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "根据本地会话估算 — 登录以获取控制台的准确数据。"
+
+msgid "Expanded"
+msgstr "已展开"
+
+msgid "Expected JSON object"
+msgstr "应为 JSON 对象"
+
+msgid "Expected events JSON object"
+msgstr "应为事件 JSON 对象"
+
+msgid "Export history"
+msgstr "导出历史记录"
+
+msgid "Feb"
+msgstr "2月"
+
+msgid "February"
+msgstr "二月"
+
+msgid "Finish Sign-In"
+msgstr "完成登录"
+
+msgid "Finishing sign-in…"
+msgstr "正在完成登录…"
+
+msgid "Finishing…"
+msgstr "正在完成…"
+
+msgid "Forward →"
+msgstr "前进 →"
+
+msgid "Fri"
+msgstr "周五"
+
+msgid "Friday"
+msgstr "星期五"
+
+msgid "General"
+msgstr "通用"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "此 Cursor 账户无法使用 Grok Bot。"
+
+msgid "Grok categories"
+msgstr "Grok 类别"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot 使用您的 Cursor 账户。"
+
+msgid "Group chats"
+msgstr "群聊"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "历史记录存储不可用 — 用量仅在本次会话中保留,重新启动后将丢失。"
+
+msgid "Hourly"
+msgstr "每小时"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "输入"
+
+msgid "Input tokens"
+msgstr "输入 tokens"
+
+msgid "Installing TokenMon {}"
+msgstr "正在安装 TokenMon {}"
+
+msgid "Installing update…"
+msgstr "正在安装更新…"
+
+msgid "Jan"
+msgstr "1月"
+
+msgid "January"
+msgstr "一月"
+
+msgid "Jul"
+msgstr "7月"
+
+msgid "July"
+msgstr "七月"
+
+msgid "Jun"
+msgstr "6月"
+
+msgid "June"
+msgstr "六月"
+
+msgid "Key limit"
+msgstr "密钥上限"
+
+msgid "Key spending limit"
+msgstr "密钥支出上限"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Last refresh: {}"
+msgstr "上次刷新:{}"
+
+msgid "Launch at Login"
+msgstr "登录时启动"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "Limit reached · Reset time passed"
+msgstr "已达上限 · 重置时间已过"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "已达上限 · 重置时间不可用"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "已达上限 · 不到 1 分钟后重置"
+
+msgid "Limit reached · Resets in {}"
+msgstr "已达上限 · {}后重置"
+
+msgid "Limit reached · Window not reported"
+msgstr "已达上限 · 未报告窗口"
+
+msgid "Local estimate"
+msgstr "本地估算"
+
+msgid "Local history"
+msgstr "本地历史记录"
+
+msgid "Malformed response body"
+msgstr "响应正文格式错误"
+
+msgid "Malformed session payload"
+msgstr "会话数据格式错误"
+
+msgid "Mar"
+msgstr "3月"
+
+msgid "March"
+msgstr "三月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "Menu Bar"
+msgstr "菜单栏"
+
+msgid "Mixed"
+msgstr "混合"
+
+msgid "Models This Month"
+msgstr "本月模型"
+
+msgid "Mon"
+msgstr "周一"
+
+msgid "Monday"
+msgstr "星期一"
+
+msgid "Monthly"
+msgstr "每月"
+
+msgid "Monthly spend"
+msgstr "每月支出"
+
+msgid "Network error: {}"
+msgstr "网络错误:{}"
+
+msgid "New this month"
+msgstr "本月新增"
+
+msgid "Next expires {}"
+msgstr "下次到期 {}"
+
+msgid "Next week"
+msgstr "下周"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "未找到 ChatGPT 会话 Cookie。请先在 chatgpt.com 完成登录,然后点击“捕获会话”。"
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "未找到 Claude 会话 Cookie。请先在 claude.ai 完成登录,然后点击“捕获会话”。"
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "未找到 Cursor 会话 Cookie。请登录直到看到用量控制面板,然后点击“捕获会话”。"
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "此账户没有 Go 订阅(或其他成员占用了 Go 席位)。"
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "此账户没有 Grok Bot 额度。Grokbot 需要包含它的 Cursor 或 SuperGrok 方案。"
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "今天还没有 Grok、Grokbot、OpenCode、Cursor 或 Claude 的活动。"
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "未找到 OpenCode 控制台会话 Cookie。请登录直到看到控制台,然后点击“完成登录”。"
+
+msgid "No OpenCode workspace on this account."
+msgstr "此账户没有 OpenCode 工作区。"
+
+msgid "No activity recorded on this day."
+msgstr "这一天没有活动记录。"
+
+msgid "No budget"
+msgstr "无预算"
+
+msgid "No credit limit"
+msgstr "无额度上限"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "无额度上限 — 此密钥已花费 {}"
+
+msgid "No installer was published — opening the release page."
+msgstr "未发布安装程序 — 正在打开发布页面。"
+
+msgid "No price"
+msgstr "无价格"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "未找到会话 Cookie。请先完成登录,然后点击“捕获会话”。"
+
+msgid "No usage data yet."
+msgstr "暂无用量数据。"
+
+msgid "No usage in last 5h"
+msgstr "过去 5 小时无用量"
+
+msgid "No usage recorded {}"
+msgstr "{}无用量记录"
+
+msgid "No usage yet · {}% today"
+msgstr "暂无用量 · 今日 {}%"
+
+msgid "No usage yet · {}%/day"
+msgstr "暂无用量 · {}%/天"
+
+msgid "No {} data yet"
+msgstr "暂无{}数据"
+
+msgid "No {} history"
+msgstr "无{}历史记录"
+
+msgid "No {} history (recorded since {})"
+msgstr "无{}历史记录(自 {} 起记录)"
+
+msgid "None"
+msgstr "无"
+
+msgid "Not connected"
+msgstr "未连接"
+
+msgid "Not signed in"
+msgstr "未登录"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "用量超过阈值时通知"
+
+msgid "Nov"
+msgstr "11月"
+
+msgid "November"
+msgstr "十一月"
+
+msgid "Oct"
+msgstr "10月"
+
+msgid "October"
+msgstr "十月"
+
+msgid "On pace: nothing extra to use today"
+msgstr "进度正常:今天无需额外使用"
+
+msgid "Open Overview"
+msgstr "打开概览"
+
+msgid "Open {}"
+msgstr "打开 {}"
+
+msgid "OpenCode console"
+msgstr "OpenCode 控制台"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "在 {} 未找到 OpenCode 用量数据库。请安装并使用 OpenCode 以跟踪用量。"
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter 拒绝了该 API 密钥。请检查或更换密钥。"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Output"
+msgstr "输出"
+
+msgid "Output tokens"
+msgstr "输出 tokens"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "超出 {}%:请减少使用以撑过本月"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "超出 {}%:请减少使用以撑过本周"
+
+msgid "Over today's allowance"
+msgstr "超出今日额度"
+
+msgid "Paste"
+msgstr "粘贴"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "粘贴 API 密钥 (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "粘贴 OpenRouter API 密钥,以对照已购买额度跟踪支出。"
+
+msgid "Previous week"
+msgstr "上周"
+
+msgid "Providers"
+msgstr "提供商"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "提醒所监视的提供商会在后台持续刷新。"
+
+msgid "Quit TokenMon"
+msgstr "退出 TokenMon"
+
+msgid "Rate limited. Retrying later."
+msgstr "请求受限。稍后重试。"
+
+msgid "Re-authenticate…"
+msgstr "重新验证…"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Refreshing…"
+msgstr "正在刷新…"
+
+msgid "Release carries no usable version tag"
+msgstr "发布版本没有可用的版本标签"
+
+msgid "Release payload is too large"
+msgstr "发布数据过大"
+
+msgid "Reload"
+msgstr "重新加载"
+
+msgid "Remaining"
+msgstr "剩余"
+
+msgid "Replace API Key…"
+msgstr "更换 API 密钥…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "请求被机器人防护检查拦截 (HTTP {})。正在重试。"
+
+msgid "Request cancelled"
+msgstr "请求已取消"
+
+msgid "Resets 1 hour ago"
+msgstr "1 小时前重置"
+
+msgid "Resets 1 minute ago"
+msgstr "1 分钟前重置"
+
+msgid "Resets 1 second ago"
+msgstr "1 秒前重置"
+
+msgid "Resets available"
+msgstr "可重置"
+
+msgid "Resets in 1 hour"
+msgstr "1 小时后重置"
+
+msgid "Resets in 1 minute"
+msgstr "1 分钟后重置"
+
+msgid "Resets in 1 second"
+msgstr "1 秒后重置"
+
+msgid "Resets in {} days"
+msgstr "{} 天后重置"
+
+msgid "Resets in {} hours"
+msgstr "{} 小时后重置"
+
+msgid "Resets in {} minutes"
+msgstr "{} 分钟后重置"
+
+msgid "Resets in {} seconds"
+msgstr "{} 秒后重置"
+
+msgid "Resets now"
+msgstr "立即重置"
+
+msgid "Resets tomorrow"
+msgstr "明天重置"
+
+msgid "Resets yesterday"
+msgstr "昨天重置"
+
+msgid "Resets {}"
+msgstr "{}重置"
+
+msgid "Resets {} days ago"
+msgstr "{} 天前重置"
+
+msgid "Resets {} hours ago"
+msgstr "{} 小时前重置"
+
+msgid "Resets {} minutes ago"
+msgstr "{} 分钟前重置"
+
+msgid "Resets {} seconds ago"
+msgstr "{} 秒前重置"
+
+msgid "Response error: {}"
+msgstr "响应错误:{}"
+
+msgid "Response too large"
+msgstr "响应过大"
+
+msgid "Routines"
+msgstr "例程"
+
+msgid "Same as {}"
+msgstr "与 {} 相同"
+
+msgid "Sat"
+msgstr "周六"
+
+msgid "Saturday"
+msgstr "星期六"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Save Key"
+msgstr "保存密钥"
+
+msgid "Saved usage-limit resets"
+msgstr "已保存的用量上限重置"
+
+msgid "Select All"
+msgstr "全选"
+
+msgid "Sep"
+msgstr "9月"
+
+msgid "September"
+msgstr "九月"
+
+msgid "Session expired. Please sign in again."
+msgstr "会话已过期。请重新登录。"
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "会话已过期。请重新登录以加载用量。"
+
+msgid "Session expired. Sign in again."
+msgstr "会话已过期。请重新登录。"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Settings…"
+msgstr "设置…"
+
+msgid "Show TokenMon"
+msgstr "显示 TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "在桌面右键菜单中显示 TokenMon"
+
+msgid "Show less"
+msgstr "收起"
+
+msgid "Show selected provider only"
+msgstr "仅显示所选提供商"
+
+msgid "Showing data from {} ago."
+msgstr "显示的是 {}前的数据。"
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "显示本地估算值。请登录 OpenCode 以获取官方 Go 用量。"
+
+msgid "Sign In Again…"
+msgstr "重新登录…"
+
+msgid "Sign In to {}…"
+msgstr "登录 {}…"
+
+msgid "Sign In…"
+msgstr "登录…"
+
+msgid "Sign Out"
+msgstr "退出登录"
+
+msgid "Sign in to ChatGPT"
+msgstr "登录 ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "登录 Claude"
+
+msgid "Sign in to Cursor"
+msgstr "登录 Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "登录 Cursor 以加载您的 Grokbot 额度。"
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "登录 Cursor 以加载您的每周 Grokbot 额度。即使由 SuperGrok 方案支付,Grokbot 也通过 Cursor 计费。"
+
+msgid "Sign in to Grok"
+msgstr "登录 Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "登录 OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "登录 chatgpt.com 以加载您的 5 小时和每周 Codex 用量。"
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "登录 claude.ai 以加载您的 5 小时和每周用量。"
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "登录 cursor.com 以加载 Total、Auto 和 API 用量。"
+
+msgid "Sign in to load usage."
+msgstr "登录以加载用量。"
+
+msgid "Sign in to load your usage."
+msgstr "登录以加载您的用量。"
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "登录 OpenCode 控制台以加载官方 Go 用量。"
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "登录 OpenCode 控制台以加载官方滚动、每周和每月用量。"
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "请登录 OpenCode 控制台。进入工作区后,此窗口将自动完成。"
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "请登录您的 ChatGPT 账户。返回 chatgpt.com 后,此窗口将自动完成。"
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "请登录您的 Claude 账户。返回 claude.ai 后,此窗口将自动完成。"
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "请登录您的 Cursor 账户。进入控制面板后,此窗口将自动完成。"
+
+msgid "Sign in to {} to load usage."
+msgstr "登录 {} 以加载用量。"
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "请使用您的 Grok / xAI 账户登录。返回 grok.com 后,此窗口将自动完成。"
+
+msgid "Sign out"
+msgstr "退出登录"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "无法打开登录:登录配置无效 ({})。"
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "无法打开登录:缺少 Microsoft Edge WebView2 运行时,或其启动失败。请从 {} 安装后重试。"
+
+msgid "Sign-in is not available on this system."
+msgstr "此系统不支持登录。"
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "返回的是登录页面,而不是会话令牌"
+
+msgid "Sign-in popup"
+msgstr "登录弹窗"
+
+msgid "Signature verification is only available on Windows."
+msgstr "签名验证仅在 Windows 上可用。"
+
+msgid "Signed In"
+msgstr "已登录"
+
+msgid "Signed in"
+msgstr "已登录"
+
+msgid "Signed in as {}"
+msgstr "已登录为 {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "已登录 — 正在等待用量数据。"
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "已登录?请选择“完成登录”以完成。"
+
+msgid "Spend this month"
+msgstr "本月支出"
+
+msgid "Spent today"
+msgstr "今日支出"
+
+msgid "Startup and Appearance"
+msgstr "启动与外观"
+
+msgid "Stats"
+msgstr "统计"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Sun"
+msgstr "周日"
+
+msgid "Sunday"
+msgstr "星期日"
+
+msgid "SuperGrok Categories"
+msgstr "SuperGrok 类别"
+
+msgid "SuperGrok History"
+msgstr "SuperGrok 历史记录"
+
+msgid "System"
+msgstr "系统"
+
+msgid "System default"
+msgstr "系统默认"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "这看起来不是 OpenRouter 密钥(应以 sk-or-… 开头)。"
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "OpenCode 控制台拒绝访问此工作区。"
+
+msgid "The app has no folder."
+msgstr "应用没有所在文件夹。"
+
+msgid "The download does not declare a readable version."
+msgstr "下载内容未声明可读取的版本。"
+
+msgid "The download does not match the release checksum."
+msgstr "下载内容与发布版本的校验和不匹配。"
+
+msgid "The download has no readable Info.plist."
+msgstr "下载内容中没有可读取的 Info.plist。"
+
+msgid "The download is not TokenMon."
+msgstr "下载内容不是 TokenMon。"
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "下载内容不是由同一开发者签名的 TokenMon 应用。"
+
+msgid "The download is not a Windows installer."
+msgstr "下载内容不是 Windows 安装程序。"
+
+msgid "The download is not a Windows program."
+msgstr "下载内容不是 Windows 程序。"
+
+msgid "The download is not newer than this version."
+msgstr "下载内容不比当前版本新。"
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "下载内容未由受信任的发布者签名。"
+
+msgid "The download is not the version the release announced."
+msgstr "下载内容不是发布版本所公布的版本。"
+
+msgid "The executable has no folder."
+msgstr "可执行文件没有所在文件夹。"
+
+msgid "The installer could not be read."
+msgstr "无法读取安装程序。"
+
+msgid "The installer does not declare a readable version."
+msgstr "安装程序未声明可读取的版本。"
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "菜单栏仅显示当前提供商的图标、百分比和用量条。"
+
+msgid "The package changed after it was verified."
+msgstr "软件包在验证后发生了更改。"
+
+msgid "The release file is not hosted on GitHub."
+msgstr "发布文件未托管在 GitHub 上。"
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "发布文件不属于此项目的 GitHub 发布版本。"
+
+msgid "The release file is unexpectedly large."
+msgstr "发布文件异常庞大。"
+
+msgid "The release file was not available."
+msgstr "发布文件不可用。"
+
+msgid "The release has no app zip."
+msgstr "发布版本没有应用 zip。"
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "发布版本没有可验证的校验和 — 正在打开发布页面。"
+
+msgid "The release zip contains a symbolic link."
+msgstr "发布 zip 包含符号链接。"
+
+msgid "The release zip contains an unsafe path."
+msgstr "发布 zip 包含不安全的路径。"
+
+msgid "The release zip could not be opened."
+msgstr "无法打开发布 zip。"
+
+msgid "The release zip could not be read."
+msgstr "无法读取发布 zip。"
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "发布 zip 的顶层不包含 {}。"
+
+msgid "The release zip has too many files."
+msgstr "发布 zip 的文件过多。"
+
+msgid "The release zip is unexpectedly large."
+msgstr "发布 zip 异常庞大。"
+
+msgid "The signature could not be checked."
+msgstr "无法检查签名。"
+
+msgid "The update failed verification: {}"
+msgstr "更新验证失败:{}"
+
+msgid "Theme"
+msgstr "主题"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "此版本没有可供检查的版本号 — 正在打开发布页面。"
+
+msgid "This build has no version number to compare."
+msgstr "此版本没有可供比较的版本号。"
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "此密钥没有额度上限,因此用量仅显示为支出。"
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "此方案不含 Bot 额度 — 用量按需计费。"
+
+msgid "This {}"
+msgstr "此{}"
+
+msgid "Thu"
+msgstr "周四"
+
+msgid "Thursday"
+msgstr "星期四"
+
+msgid "TokenMon Alert"
+msgstr "TokenMon 提醒"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon 无法从此文件夹替换自身。"
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon 无法创建托盘图标 ({})。\n\n如果 Windows 资源管理器仍在启动,请稍后再次启动 TokenMon。日志位于 {}。"
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon 无法完成设置 ({})。\n\n日志位于 {}。"
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon 无法设置单实例通道 ({})。\n\n日志位于 {}。"
+
+msgid "TokenMon could not start"
+msgstr "TokenMon 无法启动"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon 没有服务器,也绝不会读取或存储您的密码。登录时,由提供商自己的页面处理您的登录;TokenMon 仅保留所需的会话,并始终使用您的 Windows 账户(Windows 数据保护)加密保存在此电脑的 %LOCALAPPDATA%\\TokenMon 中。该会话只会发送给其所属的提供商,退出登录后即被删除。"
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} 已安装。请退出并重新打开 TokenMon 以完成。"
+
+msgid "Tokens this month"
+msgstr "本月 tokens"
+
+msgid "Top Models by Spend"
+msgstr "支出最高的模型"
+
+msgid "Total"
+msgstr "总计"
+
+msgid "Total spend"
+msgstr "总支出"
+
+msgid "Total spent"
+msgstr "总支出"
+
+msgid "Total tokens"
+msgstr "总 tokens"
+
+msgid "Try Again"
+msgstr "重试"
+
+msgid "Tue"
+msgstr "周二"
+
+msgid "Tuesday"
+msgstr "星期二"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "开启提供商即可在菜单中显示其标签页。拖动行可设置标签页、概览卡片和菜单栏图表的顺序。"
+
+msgid "Undo"
+msgstr "撤销"
+
+msgid "Unexpected HTML response"
+msgstr "意外的 HTML 响应"
+
+msgid "Unexpected release payload"
+msgstr "意外的发布数据"
+
+msgid "Unrecognized Go status response."
+msgstr "无法识别的 Go 状态响应。"
+
+msgid "Up {}, {}"
+msgstr "上升 {},{}"
+
+msgid "Update available"
+msgstr "有可用更新"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "检查更新失败:已达到 GitHub 速率限制;稍后将重试"
+
+msgid "Update check failed: {}"
+msgstr "检查更新失败:{}"
+
+msgid "Update to {}…"
+msgstr "更新到 {}…"
+
+msgid "Updates"
+msgstr "更新"
+
+msgid "Usage Breakdown"
+msgstr "用量明细"
+
+msgid "Usage Pool Monthly"
+msgstr "用量池 每月"
+
+msgid "Usage Pool Weekly"
+msgstr "用量池 每周"
+
+msgid "Usage Pool {}"
+msgstr "用量池 {}"
+
+msgid "Usage Today"
+msgstr "今日用量"
+
+msgid "Usage Yesterday"
+msgstr "昨日用量"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "用量请求失败 (HTTP {})。"
+
+msgid "Usage {}"
+msgstr "用量 {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "为撑过本月,今天最多还可多用 {}%"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "为撑过本周,今天最多还可多用 {}%"
+
+msgid "Version {}"
+msgstr "版本 {}"
+
+msgid "View all"
+msgstr "查看全部"
+
+msgid "Voice"
+msgstr "语音"
+
+msgid "Wed"
+msgstr "周三"
+
+msgid "Wednesday"
+msgstr "星期三"
+
+msgid "Weekly"
+msgstr "每周"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "SuperGrok 每周用量已达 {}%(阈值 {}%)。"
+
+msgid "Weekly · {}"
+msgstr "每周 · {}"
+
+msgid "While idle"
+msgstr "空闲时"
+
+msgid "While menu is open"
+msgstr "菜单打开时"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows 会阻止打开此未签名的下载内容。"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "You"
+msgstr "您"
+
+msgid "You're up to date."
+msgstr "已是最新版本。"
+
+msgid "about {}"
+msgstr "约 {}"
+
+msgid "no listed price"
+msgstr "无标价"
+
+msgid "on this {}"
+msgstr "在此{}上"
+
+msgid "revealed"
+msgstr "已显示"
+
+msgid "tokens"
+msgstr "tokens"
+
+msgid "tokens on this {}"
+msgstr "此{}上的令牌"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "{} 条形图"
+
+msgid "{} days"
+msgstr "{} 天"
+
+msgid "{} hours"
+msgstr "{} 小时"
+
+msgid "{} hr"
+msgstr "{} 小时"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} 正在限制请求速率。稍后重试。"
+
+msgid "{} less than {}"
+msgstr "{} 少于 {}"
+
+msgid "{} min"
+msgstr "{} 分钟"
+
+msgid "{} minutes"
+msgstr "{} 分钟"
+
+msgid "{} more than {}"
+msgstr "{} 多于 {}"
+
+msgid "{} network error: {}"
+msgstr "{} 网络错误:{}"
+
+msgid "{} of credits left"
+msgstr "剩余额度 {}"
+
+msgid "{} of {} · {} left"
+msgstr "{} / {} · 剩余 {}"
+
+msgid "{} on this {}"
+msgstr "{}(此{}上)"
+
+msgid "{} response error: {}"
+msgstr "{} 响应错误:{}"
+
+msgid "{} sec"
+msgstr "{} 秒"
+
+msgid "{} session expired. Sign in again."
+msgstr "{} 会话已过期。请重新登录。"
+
+msgid "{} tokens"
+msgstr "{} tokens"
+
+msgid "{} tokens on this {}"
+msgstr "{}个令牌(此{}上)"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "{} 用量已达 {}%(阈值 {}%)。"
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} vs {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} vs {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}%(5 小时窗口)"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}%(每周)"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}%(每周份额)"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "已用 {}%"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "每月 {}% · 每日额度 {}%"
+
+msgid "{}% of the previous monthly pool"
+msgstr "占上个月用量池的 {}%"
+
+msgid "{}% of the previous weekly pool"
+msgstr "占上周用量池的 {}%"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "每周 {}% · 每日额度 {}%"
+
+msgid "{}, about {}"
+msgstr "{},约 {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "{} 天窗口"
+
+msgid "{}-Hour Window"
+msgstr "{} 小时窗口"
+
+msgid "{}: {} tokens"
+msgstr "{}:{} tokens"
+
+msgid "{}a"
+msgstr "上午 {}"
+
+msgid "{}p"
+msgstr "下午 {}"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— 额度"
+
+msgid "— Monthly"
+msgstr "— 每月"
+
+msgid "— Weekly"
+msgstr "— 每周"
+
+msgid "← Back"
+msgstr "← 返回"

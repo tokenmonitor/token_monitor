@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mk\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0% од дневниот лимит од {}%"
+
+msgid "1 day"
+msgstr "1 ден"
+
+msgid "1 hour"
+msgstr "1 час"
+
+msgid "1 minute"
+msgstr "1 минута"
+
+msgid "5-Hour"
+msgstr "5 часа"
+
+msgid "5-Hour Window"
+msgstr "5-часовен прозорец"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (други модели)"
+
+msgid "Account credits"
+msgstr "Кредити на сметката"
+
+msgid "Accounts"
+msgstr "Сметки"
+
+msgid "Add Key"
+msgstr "Додај клуч"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "Додајте OpenRouter API-клуч за да се вчита користењето."
+
+msgid "Alert at {}%"
+msgstr "Предупреди на {}%"
+
+msgid "Alerts"
+msgstr "Предупредувања"
+
+msgid "Apr"
+msgstr "апр"
+
+msgid "April"
+msgstr "април"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "Дали сте сигурни дека сакате да излезете од TokenMon?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "Дали сте сигурни дека сакате да се одјавите од {}?"
+
+msgid "Aug"
+msgstr "авг"
+
+msgid "August"
+msgstr "август"
+
+msgid "Auto"
+msgstr "Автоматски"
+
+msgid "Auto + Composer"
+msgstr "Auto + Composer"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Back to the sign-in page"
+msgstr "Назад на страницата за најава"
+
+msgid "Bars update between polls · week totals above"
+msgstr "Лентите се освежуваат меѓу проверките · збировите за неделата горе"
+
+msgid "Bot to Bot"
+msgstr "Бот до бот"
+
+msgid "Cache read"
+msgstr "Читање од кешот"
+
+msgid "Cache write"
+msgstr "Запишување во кешот"
+
+msgid "Cancel"
+msgstr "Откажи"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Категории прикажани во поделбата на Grok."
+
+msgid "Chat"
+msgstr "Разговор"
+
+msgid "Check automatically"
+msgstr "Проверувај автоматски"
+
+msgid "Check for Updates"
+msgstr "Провери за ажурирања"
+
+msgid "Checking for updates…"
+msgstr "Се проверува за ажурирања…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "Проверува дали има поново издание на GitHub. Ажурирај го презема изданието и ја заменува оваа копија на TokenMon."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Изберете кои графикони остануваат закачени во лентата со мени."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "Не е пронајден ID на организацијата на Claude во сесијата. Најавете се повторно."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Бришењето на историјата не ја ресетира неделната квота на SuperGrok."
+
+msgid "Clear…"
+msgstr "Исчисти…"
+
+msgid "Close popup"
+msgstr "Затвори го скокачкиот прозорец"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "Пристапот до Codex моментално е блокиран за оваа сметка."
+
+msgid "Collapsed"
+msgstr "Собрано"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Завршете ја најавата во скокачкиот прозорец горе."
+
+msgid "Connected with an API key"
+msgstr "Поврзано со API-клуч"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "Барањето до конзолата не успеа — се прикажува локална проценка."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "Сесијата на конзолата истече — се прикажува локална проценка. Најавете се повторно за официјални бројки."
+
+msgid "Copy"
+msgstr "Копирај"
+
+msgid "Could not build the window: {}"
+msgstr "Не може да се создаде прозорецот: {}"
+
+msgid "Could not download the update: {}"
+msgstr "Не може да се преземе ажурирањето: {}"
+
+msgid "Could not install the update: {}"
+msgstr "Не може да се инсталира ажурирањето: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "Не може да се отвори базата на користење на OpenCode: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "Не може да се обработи одговорот за користење: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "Не може да се прочита користењето на OpenCode: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "Не можат да се прочитаат работните простори на OpenCode."
+
+msgid "Could not read local OpenCode usage."
+msgstr "Не може да се прочита локалното користење на OpenCode."
+
+msgid "Could not read the update: {}"
+msgstr "Не може да се прочита ажурирањето: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "Не може да се стартува вградениот прелистувач: {}"
+
+msgid "Could not write the export: {}"
+msgstr "Не може да се запише извозот: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Сѐ уште не е пронајдена најавена сесија. Завршете ја најавата, па обидете се повторно."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "Најавата не можеше безбедно да се зачува. TokenMon никогаш не чува податоци за најава некриптирани. Проверете дали вашата сметка на Windows може да користи заштита на податоци, па обидете се повторно."
+
+msgid "Credit Budget"
+msgstr "Буџет за кредити"
+
+msgid "Credit limit"
+msgstr "Лимит на кредити"
+
+msgid "Credits purchased"
+msgstr "Купени кредити"
+
+msgid "Credits used"
+msgstr "Искористени кредити"
+
+msgid "Cursor dashboard"
+msgstr "Контролна табла на Cursor"
+
+msgid "Cut"
+msgstr "Исечи"
+
+msgid "Daily"
+msgstr "Дневно"
+
+msgid "Daily Budget"
+msgstr "Дневен буџет"
+
+msgid "Dark"
+msgstr "Темна"
+
+msgid "Data"
+msgstr "Податоци"
+
+msgid "Dec"
+msgstr "дек"
+
+msgid "December"
+msgstr "декември"
+
+msgid "Down {}, {}"
+msgstr "Надолу {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Преземи, провери и инсталирај TokenMon {}"
+
+msgid "Edit"
+msgstr "Уреди"
+
+msgid "Empty usage response from Grok."
+msgstr "Празен одговор за користење од Grok."
+
+msgid "Enter an OpenRouter API key."
+msgstr "Внесете OpenRouter API-клуч."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Проценето од локални сесии — најавете се за точност од конзолата."
+
+msgid "Expanded"
+msgstr "Проширено"
+
+msgid "Expected JSON object"
+msgstr "Се очекуваше JSON-објект"
+
+msgid "Expected events JSON object"
+msgstr "Се очекуваше JSON-објект со настани"
+
+msgid "Export history"
+msgstr "Извези историја"
+
+msgid "Feb"
+msgstr "фев"
+
+msgid "February"
+msgstr "февруари"
+
+msgid "Finish Sign-In"
+msgstr "Заврши ја најавата"
+
+msgid "Finishing sign-in…"
+msgstr "Најавата се завршува…"
+
+msgid "Finishing…"
+msgstr "Се завршува…"
+
+msgid "Forward →"
+msgstr "Напред →"
+
+msgid "Fri"
+msgstr "пет"
+
+msgid "Friday"
+msgstr "петок"
+
+msgid "General"
+msgstr "Општо"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot не е достапен на оваа сметка на Cursor."
+
+msgid "Grok categories"
+msgstr "Категории на Grok"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot ја користи вашата сметка на Cursor."
+
+msgid "Group chats"
+msgstr "Групни разговори"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "Складирањето на историјата не е достапно — користењето се чува само за оваа сесија и ќе се изгуби при повторно стартување."
+
+msgid "Hourly"
+msgstr "По час"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Внес"
+
+msgid "Input tokens"
+msgstr "Токени на внес"
+
+msgid "Installing TokenMon {}"
+msgstr "Се инсталира TokenMon {}"
+
+msgid "Installing update…"
+msgstr "Се инсталира ажурирањето…"
+
+msgid "Jan"
+msgstr "јан"
+
+msgid "January"
+msgstr "јануари"
+
+msgid "Jul"
+msgstr "јул"
+
+msgid "July"
+msgstr "јули"
+
+msgid "Jun"
+msgstr "јун"
+
+msgid "June"
+msgstr "јуни"
+
+msgid "Key limit"
+msgstr "Лимит на клучот"
+
+msgid "Key spending limit"
+msgstr "Лимит на трошење на клучот"
+
+msgid "Language"
+msgstr "Јазик"
+
+msgid "Last refresh: {}"
+msgstr "Последно освежување: {}"
+
+msgid "Launch at Login"
+msgstr "Стартувај при најава"
+
+msgid "Light"
+msgstr "Светла"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Лимитот е достигнат · Времето за ресетирање поминало"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Лимитот е достигнат · Времето за ресетирање не е достапно"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Лимитот е достигнат · Ресетирање за помалку од минута"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Лимитот е достигнат · Ресетирање за {}"
+
+msgid "Limit reached · Window not reported"
+msgstr "Лимитот е достигнат · Прозорецот не е пријавен"
+
+msgid "Local estimate"
+msgstr "Локална проценка"
+
+msgid "Local history"
+msgstr "Локална историја"
+
+msgid "Malformed response body"
+msgstr "Неисправна содржина на одговорот"
+
+msgid "Malformed session payload"
+msgstr "Неисправни податоци за сесијата"
+
+msgid "Mar"
+msgstr "мар"
+
+msgid "March"
+msgstr "март"
+
+msgid "May"
+msgstr "мај"
+
+msgid "Menu Bar"
+msgstr "Лента со мени"
+
+msgid "Mixed"
+msgstr "Мешано"
+
+msgid "Models This Month"
+msgstr "Модели овој месец"
+
+msgid "Mon"
+msgstr "пон"
+
+msgid "Monday"
+msgstr "понеделник"
+
+msgid "Monthly"
+msgstr "Месечно"
+
+msgid "Monthly spend"
+msgstr "Месечно трошење"
+
+msgid "Network error: {}"
+msgstr "Мрежна грешка: {}"
+
+msgid "New this month"
+msgstr "Ново овој месец"
+
+msgid "Next expires {}"
+msgstr "Следното истекува {}"
+
+msgid "Next week"
+msgstr "Следна недела"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "Не е пронајден колаче за сесија на ChatGPT. Завршете ја најавата на chatgpt.com, па кликнете Фати сесија."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Не е пронајден колаче за сесија на Claude. Завршете ја најавата на claude.ai, па кликнете Фати сесија."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Не е пронајден колаче за сесија на Cursor. Најавувајте се додека не ја видите контролната табла за користење, па кликнете Фати сесија."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "Оваа сметка нема претплата за Go (или местото за Go го држи друг член)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "Оваа сметка нема дозвола за Grok Bot. Grokbot бара план на Cursor или SuperGrok што го вклучува."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Денес сѐ уште нема активност на Grok, Grokbot, OpenCode, Cursor или Claude."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "Не е пронајден колаче за сесија на конзолата на OpenCode. Најавувајте се додека не ја видите конзолата, па кликнете Заврши ја најавата."
+
+msgid "No OpenCode workspace on this account."
+msgstr "Оваа сметка нема работен простор на OpenCode."
+
+msgid "No activity recorded on this day."
+msgstr "Нема забележана активност на овој ден."
+
+msgid "No budget"
+msgstr "Нема буџет"
+
+msgid "No credit limit"
+msgstr "Нема лимит на кредити"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Нема лимит на кредити — {} потрошени со овој клуч"
+
+msgid "No installer was published — opening the release page."
+msgstr "Не е објавен инсталатор — се отвора страницата на изданието."
+
+msgid "No price"
+msgstr "Нема цена"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "Не се пронајдени колачиња за сесија. Завршете ја најавата, па кликнете Фати сесија."
+
+msgid "No usage data yet."
+msgstr "Сѐ уште нема податоци за користење."
+
+msgid "No usage in last 5h"
+msgstr "Нема користење во последните 5 ч"
+
+msgid "No usage recorded {}"
+msgstr "Нема забележано користење {}"
+
+msgid "No usage yet · {}% today"
+msgstr "Сѐ уште нема користење · {}% денес"
+
+msgid "No usage yet · {}%/day"
+msgstr "Сѐ уште нема користење · {}%/ден"
+
+msgid "No {} data yet"
+msgstr "Сѐ уште нема податоци за {}"
+
+msgid "No {} history"
+msgstr "Нема историја за {}"
+
+msgid "No {} history (recorded since {})"
+msgstr "Нема историја за {} (бележено од {})"
+
+msgid "None"
+msgstr "Нема"
+
+msgid "Not connected"
+msgstr "Не е поврзано"
+
+msgid "Not signed in"
+msgstr "Не сте најавени"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "Извести кога користењето ќе го надмине прагот"
+
+msgid "Nov"
+msgstr "ное"
+
+msgid "November"
+msgstr "ноември"
+
+msgid "Oct"
+msgstr "окт"
+
+msgid "October"
+msgstr "октомври"
+
+msgid "On pace: nothing extra to use today"
+msgstr "Според темпото: денес нема дополнително за користење"
+
+msgid "Open Overview"
+msgstr "Отвори преглед"
+
+msgid "Open {}"
+msgstr "Отвори {}"
+
+msgid "OpenCode console"
+msgstr "Конзола на OpenCode"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "Базата на користење на OpenCode не е пронајдена на {}. Инсталирајте го и користете го OpenCode за да се следи користењето."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter го одби API-клучот. Проверете го или заменете го."
+
+msgid "Other"
+msgstr "Друго"
+
+msgid "Output"
+msgstr "Излез"
+
+msgid "Output tokens"
+msgstr "Токени на излез"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "Надминато за {}%: забавете за да ви стигне до крајот на месецот"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "Надминато за {}%: забавете за да ви стигне до крајот на неделата"
+
+msgid "Over today's allowance"
+msgstr "Над денешниот лимит"
+
+msgid "Paste"
+msgstr "Залепи"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "Залепете API-клуч (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Залепете OpenRouter API-клуч за да го следите трошењето наспроти купените кредити."
+
+msgid "Previous week"
+msgstr "Претходна недела"
+
+msgid "Providers"
+msgstr "Провајдери"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "Провајдерите што ги следи предупредувањето продолжуваат да се освежуваат во заднина."
+
+msgid "Quit TokenMon"
+msgstr "Излези од TokenMon"
+
+msgid "Rate limited. Retrying later."
+msgstr "Ограничен број барања. Повторно обидување подоцна."
+
+msgid "Re-authenticate…"
+msgstr "Повторно автентицирај…"
+
+msgid "Refresh"
+msgstr "Освежи"
+
+msgid "Refreshing…"
+msgstr "Се освежува…"
+
+msgid "Release carries no usable version tag"
+msgstr "Изданието нема употреблива ознака за верзија"
+
+msgid "Release payload is too large"
+msgstr "Содржината на изданието е преголема"
+
+msgid "Reload"
+msgstr "Вчитај повторно"
+
+msgid "Remaining"
+msgstr "Преостанато"
+
+msgid "Replace API Key…"
+msgstr "Замени API-клуч…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "Барањето е блокирано од проверка за заштита од ботови (HTTP {}). Повторно обидување."
+
+msgid "Request cancelled"
+msgstr "Барањето е откажано"
+
+msgid "Resets 1 hour ago"
+msgstr "Ресетирано пред 1 час"
+
+msgid "Resets 1 minute ago"
+msgstr "Ресетирано пред 1 минута"
+
+msgid "Resets 1 second ago"
+msgstr "Ресетирано пред 1 секунда"
+
+msgid "Resets available"
+msgstr "Достапни ресетирања"
+
+msgid "Resets in 1 hour"
+msgstr "Ресетирање за 1 час"
+
+msgid "Resets in 1 minute"
+msgstr "Ресетирање за 1 минута"
+
+msgid "Resets in 1 second"
+msgstr "Ресетирање за 1 секунда"
+
+msgid "Resets in {} days"
+msgstr "Ресетирање за {} дена"
+
+msgid "Resets in {} hours"
+msgstr "Ресетирање за {} часа"
+
+msgid "Resets in {} minutes"
+msgstr "Ресетирање за {} минути"
+
+msgid "Resets in {} seconds"
+msgstr "Ресетирање за {} секунди"
+
+msgid "Resets now"
+msgstr "Ресетирање сега"
+
+msgid "Resets tomorrow"
+msgstr "Ресетирање утре"
+
+msgid "Resets yesterday"
+msgstr "Ресетирано вчера"
+
+msgid "Resets {}"
+msgstr "Ресетирање {}"
+
+msgid "Resets {} days ago"
+msgstr "Ресетирано пред {} дена"
+
+msgid "Resets {} hours ago"
+msgstr "Ресетирано пред {} часа"
+
+msgid "Resets {} minutes ago"
+msgstr "Ресетирано пред {} минути"
+
+msgid "Resets {} seconds ago"
+msgstr "Ресетирано пред {} секунди"
+
+msgid "Response error: {}"
+msgstr "Грешка во одговорот: {}"
+
+msgid "Response too large"
+msgstr "Одговорот е преголем"
+
+msgid "Routines"
+msgstr "Рутини"
+
+msgid "Same as {}"
+msgstr "Исто како {}"
+
+msgid "Sat"
+msgstr "саб"
+
+msgid "Saturday"
+msgstr "сабота"
+
+msgid "Save"
+msgstr "Зачувај"
+
+msgid "Save Key"
+msgstr "Зачувај клуч"
+
+msgid "Saved usage-limit resets"
+msgstr "Зачувани ресетирања на лимитот за користење"
+
+msgid "Select All"
+msgstr "Избери сè"
+
+msgid "Sep"
+msgstr "сеп"
+
+msgid "September"
+msgstr "септември"
+
+msgid "Session expired. Please sign in again."
+msgstr "Сесијата истече. Најавете се повторно."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "Сесијата истече. Најавете се повторно за да се вчита користењето."
+
+msgid "Session expired. Sign in again."
+msgstr "Сесијата истече. Најавете се повторно."
+
+msgid "Settings"
+msgstr "Поставки"
+
+msgid "Settings…"
+msgstr "Поставки…"
+
+msgid "Show TokenMon"
+msgstr "Прикажи го TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "Прикажи го TokenMon во менито на десен клик на работната површина"
+
+msgid "Show less"
+msgstr "Прикажи помалку"
+
+msgid "Show selected provider only"
+msgstr "Прикажи само избран провајдер"
+
+msgid "Showing data from {} ago."
+msgstr "Се прикажуваат податоци од пред {}."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Се прикажува локална проценка. Најавете се во OpenCode за официјално користење на Go."
+
+msgid "Sign In Again…"
+msgstr "Најави се повторно…"
+
+msgid "Sign In to {}…"
+msgstr "Најави се на {}…"
+
+msgid "Sign In…"
+msgstr "Најави се…"
+
+msgid "Sign Out"
+msgstr "Одјави се"
+
+msgid "Sign in to ChatGPT"
+msgstr "Најави се на ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "Најави се на Claude"
+
+msgid "Sign in to Cursor"
+msgstr "Најави се на Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Најавете се на Cursor за да се вчита вашата дозвола за Grokbot."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "Најавете се на Cursor за да се вчита неделната дозвола за Grokbot. Grokbot се наплатува преку Cursor дури и кога го плаќа планот на SuperGrok."
+
+msgid "Sign in to Grok"
+msgstr "Најави се на Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "Најави се на OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "Најавете се на chatgpt.com за да се вчита 5-часовното и неделното користење на Codex."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "Најавете се на claude.ai за да се вчита 5-часовното и неделното користење."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Најавете се на cursor.com за да се вчита користењето Вкупно, Auto и API."
+
+msgid "Sign in to load usage."
+msgstr "Најавете се за да се вчита користењето."
+
+msgid "Sign in to load your usage."
+msgstr "Најавете се за да се вчита вашето користење."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Најавете се на конзолата на OpenCode за да се вчита официјалното користење на Go."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "Најавете се на конзолата на OpenCode за да се вчита официјалното подвижно, неделно и месечно користење."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "Најавете се на конзолата на OpenCode. Овој прозорец се завршува сам штом ќе стигнете до вашиот работен простор."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "Најавете се на вашата сметка на ChatGPT. Овој прозорец се завршува сам штом ќе се вратите на chatgpt.com."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Најавете се на вашата сметка на Claude. Овој прозорец се завршува сам штом ќе се вратите на claude.ai."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Најавете се на вашата сметка на Cursor. Овој прозорец се завршува сам штом ќе стигнете до контролната табла."
+
+msgid "Sign in to {} to load usage."
+msgstr "Најавете се на {} за да се вчита користењето."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Најавете се со вашата сметка на Grok / xAI. Овој прозорец се завршува сам штом ќе се вратите на grok.com."
+
+msgid "Sign out"
+msgstr "Одјави се"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "Најавата не можеше да се отвори: неважечка конфигурација за најава ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "Најавата не можеше да се отвори: Microsoft Edge WebView2 Runtime недостасува или не успеа да стартува. Инсталирајте го од {} и обидете се повторно."
+
+msgid "Sign-in is not available on this system."
+msgstr "Најавата не е достапна на овој систем."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "Наместо токен на сесија се врати страницата за најава"
+
+msgid "Sign-in popup"
+msgstr "Скокачки прозорец за најава"
+
+msgid "Signature verification is only available on Windows."
+msgstr "Проверката на потписот е достапна само на Windows."
+
+msgid "Signed In"
+msgstr "Најавени"
+
+msgid "Signed in"
+msgstr "Најавени"
+
+msgid "Signed in as {}"
+msgstr "Најавени како {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Најавени — се чека на податоци за користење."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "Најавени? Изберете Заврши ја најавата за да завршите."
+
+msgid "Spend this month"
+msgstr "Трошење овој месец"
+
+msgid "Spent today"
+msgstr "Потрошено денес"
+
+msgid "Startup and Appearance"
+msgstr "Стартување и изглед"
+
+msgid "Stats"
+msgstr "Статистика"
+
+msgid "Stop"
+msgstr "Запри"
+
+msgid "Sun"
+msgstr "нед"
+
+msgid "Sunday"
+msgstr "недела"
+
+msgid "SuperGrok Categories"
+msgstr "Категории на SuperGrok"
+
+msgid "SuperGrok History"
+msgstr "Историја на SuperGrok"
+
+msgid "System"
+msgstr "Систем"
+
+msgid "System default"
+msgstr "Стандардно на системот"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "Ова не изгледа како клуч на OpenRouter (се очекуваше sk-or-…)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "Конзолата на OpenCode го одби пристапот до овој работен простор."
+
+msgid "The app has no folder."
+msgstr "Апликацијата нема папка."
+
+msgid "The download does not declare a readable version."
+msgstr "Преземањето не декларира читлива верзија."
+
+msgid "The download does not match the release checksum."
+msgstr "Преземањето не се совпаѓа со контролната сума на изданието."
+
+msgid "The download has no readable Info.plist."
+msgstr "Преземањето нема читлива Info.plist."
+
+msgid "The download is not TokenMon."
+msgstr "Преземањето не е TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "Преземањето не е апликација TokenMon потпишана од истиот програмер."
+
+msgid "The download is not a Windows installer."
+msgstr "Преземањето не е инсталатор за Windows."
+
+msgid "The download is not a Windows program."
+msgstr "Преземањето не е програма за Windows."
+
+msgid "The download is not newer than this version."
+msgstr "Преземањето не е поново од оваа верзија."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "Преземањето не е потпишано од доверлив издавач."
+
+msgid "The download is not the version the release announced."
+msgstr "Преземањето не е верзијата што ја објави изданието."
+
+msgid "The executable has no folder."
+msgstr "Извршната датотека нема папка."
+
+msgid "The installer could not be read."
+msgstr "Инсталаторот не можеше да се прочита."
+
+msgid "The installer does not declare a readable version."
+msgstr "Инсталаторот не декларира читлива верзија."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "Лентата со мени ги прикажува само иконата, процентот и лентата за користење на активниот провајдер."
+
+msgid "The package changed after it was verified."
+msgstr "Пакетот се промени откако беше проверен."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "Датотеката на изданието не е хостирана на GitHub."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "Датотеката на изданието не е од изданијата на овој проект на GitHub."
+
+msgid "The release file is unexpectedly large."
+msgstr "Датотеката на изданието е неочекувано голема."
+
+msgid "The release file was not available."
+msgstr "Датотеката на изданието не беше достапна."
+
+msgid "The release has no app zip."
+msgstr "Изданието нема zip на апликацијата."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "Изданието нема контролна сума за проверка — се отвора страницата на изданието."
+
+msgid "The release zip contains a symbolic link."
+msgstr "Zip-от на изданието содржи симболична врска."
+
+msgid "The release zip contains an unsafe path."
+msgstr "Zip-от на изданието содржи небезбедна патека."
+
+msgid "The release zip could not be opened."
+msgstr "Zip-от на изданието не можеше да се отвори."
+
+msgid "The release zip could not be read."
+msgstr "Zip-от на изданието не можеше да се прочита."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "Zip-от на изданието не содржи {} на највисокото ниво."
+
+msgid "The release zip has too many files."
+msgstr "Zip-от на изданието има премногу датотеки."
+
+msgid "The release zip is unexpectedly large."
+msgstr "Zip-от на изданието е неочекувано голем."
+
+msgid "The signature could not be checked."
+msgstr "Потписот не можеше да се провери."
+
+msgid "The update failed verification: {}"
+msgstr "Ажурирањето не ја помина проверката: {}"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "Оваа верзија нема број на верзија за споредба — се отвора страницата на изданието."
+
+msgid "This build has no version number to compare."
+msgstr "Оваа верзија нема број на верзија за споредба."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "Овој клуч нема лимит на кредити, па користењето се прикажува само како трошење."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "Овој план нема вклучена дозвола за Bot — користењето се наплатува по потреба."
+
+msgid "This {}"
+msgstr "Овој {}"
+
+msgid "Thu"
+msgstr "чет"
+
+msgid "Thursday"
+msgstr "четврток"
+
+msgid "TokenMon Alert"
+msgstr "Предупредување од TokenMon"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon не може да се замени самиот од оваа папка."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon не можеше да ја создаде иконата во лентата ({}).\n\nАко Windows Explorer сѐ уште стартува, стартувајте го TokenMon повторно по малку. Дневникот е во {}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon не можеше да се постави ({}).\n\nДневникот е во {}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon не можеше да го постави каналот за една инстанца ({}).\n\nДневникот е во {}."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon не можеше да стартува"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon нема сервери и никогаш не ги чита ниту ги чува вашите лозинки. Кога ќе се најавите, страницата на самиот провајдер ја обработува вашата најава; TokenMon ја чува само сесијата што му треба, секогаш криптирана со вашата сметка на Windows (Windows Data Protection) на овој компјутер во %LOCALAPPDATA%\\TokenMon. Се испраќа само до провајдерот на кој му припаѓа, а одјавата ја брише."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} е инсталиран. Излезете од TokenMon и отворете го повторно за да завршите."
+
+msgid "Tokens this month"
+msgstr "Токени овој месец"
+
+msgid "Top Models by Spend"
+msgstr "Најскапи модели"
+
+msgid "Total"
+msgstr "Вкупно"
+
+msgid "Total spend"
+msgstr "Вкупно трошење"
+
+msgid "Total spent"
+msgstr "Вкупно потрошено"
+
+msgid "Total tokens"
+msgstr "Вкупно токени"
+
+msgid "Try Again"
+msgstr "Обиди се повторно"
+
+msgid "Tue"
+msgstr "вто"
+
+msgid "Tuesday"
+msgstr "вторник"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Вклучете провајдер за да се прикаже неговиот таб во менито. Повлечете ред за да го поставите редоследот на табовите, картичките на прегледот и графиконите во лентата со мени."
+
+msgid "Undo"
+msgstr "Врати"
+
+msgid "Unexpected HTML response"
+msgstr "Неочекуван HTML-одговор"
+
+msgid "Unexpected release payload"
+msgstr "Неочекувана содржина на изданието"
+
+msgid "Unrecognized Go status response."
+msgstr "Непрепознаен одговор за статусот на Go."
+
+msgid "Up {}, {}"
+msgstr "Нагоре {}, {}"
+
+msgid "Update available"
+msgstr "Достапно е ажурирање"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "Проверката за ажурирања не успеа: достигнат е лимитот на барања на GitHub; повторно обидување подоцна"
+
+msgid "Update check failed: {}"
+msgstr "Проверката за ажурирања не успеа: {}"
+
+msgid "Update to {}…"
+msgstr "Ажурирај на {}…"
+
+msgid "Updates"
+msgstr "Ажурирања"
+
+msgid "Usage Breakdown"
+msgstr "Поделба на користењето"
+
+msgid "Usage Pool Monthly"
+msgstr "Квота за користење месечно"
+
+msgid "Usage Pool Weekly"
+msgstr "Квота за користење неделно"
+
+msgid "Usage Pool {}"
+msgstr "Квота за користење {}"
+
+msgid "Usage Today"
+msgstr "Користење денес"
+
+msgid "Usage Yesterday"
+msgstr "Користење вчера"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "Барањето за користење не успеа (HTTP {})."
+
+msgid "Usage {}"
+msgstr "Користење {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Денес можете да користите до {}% повеќе за да ви стигне до крајот на месецот"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Денес можете да користите до {}% повеќе за да ви стигне до крајот на неделата"
+
+msgid "Version {}"
+msgstr "Верзија {}"
+
+msgid "View all"
+msgstr "Прикажи сè"
+
+msgid "Voice"
+msgstr "Глас"
+
+msgid "Wed"
+msgstr "сре"
+
+msgid "Wednesday"
+msgstr "среда"
+
+msgid "Weekly"
+msgstr "Неделно"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "Неделното користење на SuperGrok е {}% (праг {}%)."
+
+msgid "Weekly · {}"
+msgstr "Неделно · {}"
+
+msgid "While idle"
+msgstr "Во мирување"
+
+msgid "While menu is open"
+msgstr "Додека менито е отворено"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows би го блокирал отворањето на ова непотпишано преземање."
+
+msgid "Yes"
+msgstr "Да"
+
+msgid "You"
+msgstr "Вие"
+
+msgid "You're up to date."
+msgstr "Ажурирани сте."
+
+msgid "about {}"
+msgstr "околу {}"
+
+msgid "no listed price"
+msgstr "нема наведена цена"
+
+msgid "on this {}"
+msgstr "на овој {}"
+
+msgid "revealed"
+msgstr "откриено"
+
+msgid "tokens"
+msgstr "токени"
+
+msgid "tokens on this {}"
+msgstr "токени на овој {}"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "Столбест графикон за {}"
+
+msgid "{} days"
+msgstr "{} дена"
+
+msgid "{} hours"
+msgstr "{} часа"
+
+msgid "{} hr"
+msgstr "{} ч"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} ги ограничува барањата. Повторно обидување подоцна."
+
+msgid "{} less than {}"
+msgstr "{} помалку од {}"
+
+msgid "{} min"
+msgstr "{} мин"
+
+msgid "{} minutes"
+msgstr "{} минути"
+
+msgid "{} more than {}"
+msgstr "{} повеќе од {}"
+
+msgid "{} network error: {}"
+msgstr "Мрежна грешка на {}: {}"
+
+msgid "{} of credits left"
+msgstr "Преостануваат {} кредити"
+
+msgid "{} of {} · {} left"
+msgstr "{} од {} · преостануваат {}"
+
+msgid "{} on this {}"
+msgstr "{} на овој {}"
+
+msgid "{} response error: {}"
+msgstr "Грешка во одговорот на {}: {}"
+
+msgid "{} sec"
+msgstr "{} сек"
+
+msgid "{} session expired. Sign in again."
+msgstr "Сесијата на {} истече. Најавете се повторно."
+
+msgid "{} tokens"
+msgstr "{} токени"
+
+msgid "{} tokens on this {}"
+msgstr "{} токени на овој {}"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "Користењето на {} е {}% (праг {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} наспроти {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} наспроти {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% од 5-часовниот прозорец"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% од неделното"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% од неделниот удел"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{}% искористено"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{}% од месечното · {}% од дневниот лимит"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{}% од претходната месечна квота"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{}% од претходната неделна квота"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{}% од неделното · {}% од дневниот лимит"
+
+msgid "{}, about {}"
+msgstr "{}, околу {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "{}-дневен прозорец"
+
+msgid "{}-Hour Window"
+msgstr "{}-часовен прозорец"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} токени"
+
+msgid "{}a"
+msgstr "{}a"
+
+msgid "{}p"
+msgstr "{}p"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Кредити"
+
+msgid "— Monthly"
+msgstr "— Месечно"
+
+msgid "— Weekly"
+msgstr "— Неделно"
+
+msgid "← Back"
+msgstr "← Назад"

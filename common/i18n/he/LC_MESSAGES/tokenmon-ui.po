@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: he\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0% מתוך המכסה היומית של {}%"
+
+msgid "1 day"
+msgstr "יום אחד"
+
+msgid "1 hour"
+msgstr "שעה אחת"
+
+msgid "1 minute"
+msgstr "דקה אחת"
+
+msgid "5-Hour"
+msgstr "5 שעות"
+
+msgid "5-Hour Window"
+msgstr "חלון של 5 שעות"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (דגמים אחרים)"
+
+msgid "Account credits"
+msgstr "קרדיט בחשבון"
+
+msgid "Accounts"
+msgstr "חשבונות"
+
+msgid "Add Key"
+msgstr "הוספת מפתח"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "הוסיפו מפתח API של OpenRouter כדי לטעון את השימוש."
+
+msgid "Alert at {}%"
+msgstr "התראה ב-{}%"
+
+msgid "Alerts"
+msgstr "התראות"
+
+msgid "Apr"
+msgstr "אפר׳"
+
+msgid "April"
+msgstr "אפריל"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "האם לצאת מ-TokenMon?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "האם להתנתק מ-{}?"
+
+msgid "Aug"
+msgstr "אוג׳"
+
+msgid "August"
+msgstr "אוגוסט"
+
+msgid "Auto"
+msgstr "אוטומטי"
+
+msgid "Auto + Composer"
+msgstr "אוטומטי + Composer"
+
+msgid "Back"
+msgstr "חזרה"
+
+msgid "Back to the sign-in page"
+msgstr "חזרה לדף הכניסה"
+
+msgid "Bars update between polls · week totals above"
+msgstr "הפסים מתעדכנים בין בדיקות · סיכומי השבוע למעלה"
+
+msgid "Bot to Bot"
+msgstr "בוט לבוט"
+
+msgid "Cache read"
+msgstr "קריאת מטמון"
+
+msgid "Cache write"
+msgstr "כתיבת מטמון"
+
+msgid "Cancel"
+msgstr "ביטול"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "הקטגוריות המוצגות בפירוט של Grok."
+
+msgid "Chat"
+msgstr "צ׳אט"
+
+msgid "Check automatically"
+msgstr "בדיקה אוטומטית"
+
+msgid "Check for Updates"
+msgstr "בדיקת עדכונים"
+
+msgid "Checking for updates…"
+msgstr "בודק עדכונים…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "בודק ב-GitHub אם יש גרסה חדשה יותר. עדכון מוריד את הגרסה ומחליף את עותק ה-TokenMon הזה."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "בחרו אילו גרפים יישארו מוצמדים בשורת התפריטים."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "מזהה הארגון של Claude לא נמצא בהפעלה. היכנסו שוב."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "מחיקת ההיסטוריה אינה מאפסת את המאגר השבועי של SuperGrok."
+
+msgid "Clear…"
+msgstr "ניקוי…"
+
+msgid "Close popup"
+msgstr "סגירת החלון הקופץ"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "הגישה ל-Codex חסומה כעת עבור חשבון זה."
+
+msgid "Collapsed"
+msgstr "מכווץ"
+
+msgid "Complete sign-in in the popup above."
+msgstr "השלימו את הכניסה בחלון הקופץ למעלה."
+
+msgid "Connected with an API key"
+msgstr "מחובר עם מפתח API"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "אחזור נתוני Console נכשל — מוצגת הערכה מקומית."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "ההפעלה ב-Console פגה — מוצגת הערכה מקומית. היכנסו שוב לקבלת המספרים הרשמיים."
+
+msgid "Copy"
+msgstr "העתקה"
+
+msgid "Could not build the window: {}"
+msgstr "לא ניתן היה ליצור את החלון: {}"
+
+msgid "Could not download the update: {}"
+msgstr "לא ניתן היה להוריד את העדכון: {}"
+
+msgid "Could not install the update: {}"
+msgstr "לא ניתן היה להתקין את העדכון: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "לא ניתן היה לפתוח את מסד נתוני השימוש של OpenCode: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "לא ניתן היה לנתח את תגובת השימוש: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "לא ניתן היה לקרוא את השימוש ב-OpenCode: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "לא ניתן היה לקרוא את סביבות העבודה של OpenCode."
+
+msgid "Could not read local OpenCode usage."
+msgstr "לא ניתן היה לקרוא את השימוש המקומי ב-OpenCode."
+
+msgid "Could not read the update: {}"
+msgstr "לא ניתן היה לקרוא את העדכון: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "לא ניתן היה להפעיל את הדפדפן המשובץ: {}"
+
+msgid "Could not write the export: {}"
+msgstr "לא ניתן היה לכתוב את קובץ הייצוא: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "עדיין לא נמצאה הפעלה מחוברת. השלימו את הכניסה ונסו שוב."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "לא ניתן היה לשמור את הכניסה שלכם באופן מאובטח. TokenMon לעולם לא שומר פרטי כניסה ללא הצפנה. ודאו שחשבון ה-Windows שלכם יכול להשתמש בהגנת נתונים ונסו שוב."
+
+msgid "Credit Budget"
+msgstr "תקציב קרדיט"
+
+msgid "Credit limit"
+msgstr "מגבלת קרדיט"
+
+msgid "Credits purchased"
+msgstr "קרדיט שנרכש"
+
+msgid "Credits used"
+msgstr "קרדיט שנוצל"
+
+msgid "Cursor dashboard"
+msgstr "לוח הבקרה של Cursor"
+
+msgid "Cut"
+msgstr "גזירה"
+
+msgid "Daily"
+msgstr "יומי"
+
+msgid "Daily Budget"
+msgstr "תקציב יומי"
+
+msgid "Dark"
+msgstr "כהה"
+
+msgid "Data"
+msgstr "נתונים"
+
+msgid "Dec"
+msgstr "דצמ׳"
+
+msgid "December"
+msgstr "דצמבר"
+
+msgid "Down {}, {}"
+msgstr "ירידה {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "הורדה, אימות והתקנה של TokenMon {}"
+
+msgid "Edit"
+msgstr "עריכה"
+
+msgid "Empty usage response from Grok."
+msgstr "תגובת שימוש ריקה מ-Grok."
+
+msgid "Enter an OpenRouter API key."
+msgstr "הזינו מפתח API של OpenRouter."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "הערכה מתוך הפעלות מקומיות — היכנסו לדיוק של Console."
+
+msgid "Expanded"
+msgstr "מורחב"
+
+msgid "Expected JSON object"
+msgstr "צפוי אובייקט JSON"
+
+msgid "Expected events JSON object"
+msgstr "צפוי אובייקט JSON של אירועים"
+
+msgid "Export history"
+msgstr "ייצוא היסטוריה"
+
+msgid "Feb"
+msgstr "פבר׳"
+
+msgid "February"
+msgstr "פברואר"
+
+msgid "Finish Sign-In"
+msgstr "סיום כניסה"
+
+msgid "Finishing sign-in…"
+msgstr "מסיים כניסה…"
+
+msgid "Finishing…"
+msgstr "מסיים…"
+
+msgid "Forward →"
+msgstr "קדימה →"
+
+msgid "Fri"
+msgstr "ו׳"
+
+msgid "Friday"
+msgstr "יום שישי"
+
+msgid "General"
+msgstr "כללי"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot אינו זמין בחשבון Cursor זה."
+
+msgid "Grok categories"
+msgstr "קטגוריות Grok"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot משתמש בחשבון Cursor שלכם."
+
+msgid "Group chats"
+msgstr "צ׳אטים קבוצתיים"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "אחסון ההיסטוריה אינו זמין — השימוש נשמר להפעלה זו בלבד ולא יישמר לאחר הפעלה מחדש."
+
+msgid "Hourly"
+msgstr "לפי שעה"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "קלט"
+
+msgid "Input tokens"
+msgstr "טוקני קלט"
+
+msgid "Installing TokenMon {}"
+msgstr "מתקין את TokenMon {}"
+
+msgid "Installing update…"
+msgstr "מתקין עדכון…"
+
+msgid "Jan"
+msgstr "ינו׳"
+
+msgid "January"
+msgstr "ינואר"
+
+msgid "Jul"
+msgstr "יולי"
+
+msgid "July"
+msgstr "יולי"
+
+msgid "Jun"
+msgstr "יוני"
+
+msgid "June"
+msgstr "יוני"
+
+msgid "Key limit"
+msgstr "מגבלת מפתח"
+
+msgid "Key spending limit"
+msgstr "מגבלת הוצאה של המפתח"
+
+msgid "Language"
+msgstr "שפה"
+
+msgid "Last refresh: {}"
+msgstr "רענון אחרון: {}"
+
+msgid "Launch at Login"
+msgstr "הפעלה בכניסה"
+
+msgid "Light"
+msgstr "בהיר"
+
+msgid "Limit reached · Reset time passed"
+msgstr "המגבלה הושגה · זמן האיפוס עבר"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "המגבלה הושגה · זמן האיפוס אינו זמין"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "המגבלה הושגה · איפוס בעוד פחות מדקה"
+
+msgid "Limit reached · Resets in {}"
+msgstr "המגבלה הושגה · איפוס בעוד {}"
+
+msgid "Limit reached · Window not reported"
+msgstr "המגבלה הושגה · החלון לא דווח"
+
+msgid "Local estimate"
+msgstr "הערכה מקומית"
+
+msgid "Local history"
+msgstr "היסטוריה מקומית"
+
+msgid "Malformed response body"
+msgstr "גוף תגובה פגום"
+
+msgid "Malformed session payload"
+msgstr "נתוני הפעלה פגומים"
+
+msgid "Mar"
+msgstr "מרץ"
+
+msgid "March"
+msgstr "מרץ"
+
+msgid "May"
+msgstr "מאי"
+
+msgid "Menu Bar"
+msgstr "שורת תפריטים"
+
+msgid "Mixed"
+msgstr "מעורב"
+
+msgid "Models This Month"
+msgstr "דגמים החודש"
+
+msgid "Mon"
+msgstr "ב׳"
+
+msgid "Monday"
+msgstr "יום שני"
+
+msgid "Monthly"
+msgstr "חודשי"
+
+msgid "Monthly spend"
+msgstr "הוצאה חודשית"
+
+msgid "Network error: {}"
+msgstr "שגיאת רשת: {}"
+
+msgid "New this month"
+msgstr "חדש החודש"
+
+msgid "Next expires {}"
+msgstr "הפקיעה הבאה {}"
+
+msgid "Next week"
+msgstr "שבוע הבא"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "לא נמצא עוגיית הפעלה של ChatGPT. השלימו את הכניסה ל-chatgpt.com ולחצו על לכידת הפעלה."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "לא נמצא עוגיית הפעלה של Claude. השלימו את הכניסה ל-claude.ai ולחצו על לכידת הפעלה."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "לא נמצא עוגיית הפעלה של Cursor. המשיכו בכניסה עד שתראו את לוח השימוש ולחצו על לכידת הפעלה."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "אין מנוי Go בחשבון זה (או שחבר אחר מחזיק במושב ה-Go)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "אין מכסת Grok Bot בחשבון זה. Grokbot דורש תוכנית Cursor או SuperGrok הכוללת אותו."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "עדיין אין פעילות של Grok, Grokbot, OpenCode, Cursor או Claude היום."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "לא נמצא עוגיית הפעלה של מסוף OpenCode. המשיכו בכניסה עד שתראו את המסוף ולחצו על סיום כניסה."
+
+msgid "No OpenCode workspace on this account."
+msgstr "אין סביבת עבודה של OpenCode בחשבון זה."
+
+msgid "No activity recorded on this day."
+msgstr "לא נרשמה פעילות ביום זה."
+
+msgid "No budget"
+msgstr "ללא תקציב"
+
+msgid "No credit limit"
+msgstr "ללא מגבלת קרדיט"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "ללא מגבלת קרדיט — הוצאו {} במפתח זה"
+
+msgid "No installer was published — opening the release page."
+msgstr "לא פורסם מתקין — נפתח דף הגרסה."
+
+msgid "No price"
+msgstr "ללא מחיר"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "לא נמצאו עוגיות הפעלה. השלימו את הכניסה ולחצו על לכידת הפעלה."
+
+msgid "No usage data yet."
+msgstr "עדיין אין נתוני שימוש."
+
+msgid "No usage in last 5h"
+msgstr "אין שימוש ב-5 השעות האחרונות"
+
+msgid "No usage recorded {}"
+msgstr "לא נרשם שימוש {}"
+
+msgid "No usage yet · {}% today"
+msgstr "עדיין אין שימוש · {}% היום"
+
+msgid "No usage yet · {}%/day"
+msgstr "עדיין אין שימוש · {}% ליום"
+
+msgid "No {} data yet"
+msgstr "עדיין אין נתוני {}"
+
+msgid "No {} history"
+msgstr "אין היסטוריית {}"
+
+msgid "No {} history (recorded since {})"
+msgstr "אין היסטוריית {} (נרשם מאז {})"
+
+msgid "None"
+msgstr "ללא"
+
+msgid "Not connected"
+msgstr "לא מחובר"
+
+msgid "Not signed in"
+msgstr "לא מחובר לחשבון"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "התראה כשהשימוש חורג מהסף"
+
+msgid "Nov"
+msgstr "נוב׳"
+
+msgid "November"
+msgstr "נובמבר"
+
+msgid "Oct"
+msgstr "אוק׳"
+
+msgid "October"
+msgstr "אוקטובר"
+
+msgid "On pace: nothing extra to use today"
+msgstr "בקצב: אין צורך בשימוש נוסף היום"
+
+msgid "Open Overview"
+msgstr "פתיחת סקירה"
+
+msgid "Open {}"
+msgstr "פתיחת {}"
+
+msgid "OpenCode console"
+msgstr "מסוף OpenCode"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "מסד נתוני השימוש של OpenCode לא נמצא ב-{}. התקינו את OpenCode והשתמשו בו כדי לעקוב אחר השימוש."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter דחה את מפתח ה-API. בדקו אותו או החליפו אותו."
+
+msgid "Other"
+msgstr "אחר"
+
+msgid "Output"
+msgstr "פלט"
+
+msgid "Output tokens"
+msgstr "טוקני פלט"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "חריגה של {}%: האטו כדי שיספיק לכל החודש"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "חריגה של {}%: האטו כדי שיספיק לכל השבוע"
+
+msgid "Over today's allowance"
+msgstr "חריגה ממכסת היום"
+
+msgid "Paste"
+msgstr "הדבקה"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "הדביקו מפתח API (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "הדביקו מפתח API של OpenRouter כדי לעקוב אחר ההוצאה מול הקרדיט שנרכש."
+
+msgid "Previous week"
+msgstr "שבוע קודם"
+
+msgid "Providers"
+msgstr "ספקים"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "ספקים שההתראה עוקבת אחריהם ממשיכים להתרענן ברקע."
+
+msgid "Quit TokenMon"
+msgstr "יציאה מ-TokenMon"
+
+msgid "Rate limited. Retrying later."
+msgstr "מגבלת קצב. ינסה שוב מאוחר יותר."
+
+msgid "Re-authenticate…"
+msgstr "אימות מחדש…"
+
+msgid "Refresh"
+msgstr "רענון"
+
+msgid "Refreshing…"
+msgstr "מרענן…"
+
+msgid "Release carries no usable version tag"
+msgstr "לגרסה אין תג גרסה שמיש"
+
+msgid "Release payload is too large"
+msgstr "נתוני הגרסה גדולים מדי"
+
+msgid "Reload"
+msgstr "טעינה מחדש"
+
+msgid "Remaining"
+msgstr "נותר"
+
+msgid "Replace API Key…"
+msgstr "החלפת מפתח API…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "הבקשה נחסמה על ידי בדיקת הגנה מפני בוטים (HTTP {}). ינסה שוב."
+
+msgid "Request cancelled"
+msgstr "הבקשה בוטלה"
+
+msgid "Resets 1 hour ago"
+msgstr "איפוס לפני שעה"
+
+msgid "Resets 1 minute ago"
+msgstr "איפוס לפני דקה"
+
+msgid "Resets 1 second ago"
+msgstr "איפוס לפני שנייה"
+
+msgid "Resets available"
+msgstr "איפוס זמין"
+
+msgid "Resets in 1 hour"
+msgstr "איפוס בעוד שעה"
+
+msgid "Resets in 1 minute"
+msgstr "איפוס בעוד דקה"
+
+msgid "Resets in 1 second"
+msgstr "איפוס בעוד שנייה"
+
+msgid "Resets in {} days"
+msgstr "איפוס בעוד {} ימים"
+
+msgid "Resets in {} hours"
+msgstr "איפוס בעוד {} שעות"
+
+msgid "Resets in {} minutes"
+msgstr "איפוס בעוד {} דקות"
+
+msgid "Resets in {} seconds"
+msgstr "איפוס בעוד {} שניות"
+
+msgid "Resets now"
+msgstr "איפוס עכשיו"
+
+msgid "Resets tomorrow"
+msgstr "איפוס מחר"
+
+msgid "Resets yesterday"
+msgstr "איפוס אתמול"
+
+msgid "Resets {}"
+msgstr "איפוס {}"
+
+msgid "Resets {} days ago"
+msgstr "איפוס לפני {} ימים"
+
+msgid "Resets {} hours ago"
+msgstr "איפוס לפני {} שעות"
+
+msgid "Resets {} minutes ago"
+msgstr "איפוס לפני {} דקות"
+
+msgid "Resets {} seconds ago"
+msgstr "איפוס לפני {} שניות"
+
+msgid "Response error: {}"
+msgstr "שגיאת תגובה: {}"
+
+msgid "Response too large"
+msgstr "התגובה גדולה מדי"
+
+msgid "Routines"
+msgstr "שגרות"
+
+msgid "Same as {}"
+msgstr "כמו {}"
+
+msgid "Sat"
+msgstr "ש׳"
+
+msgid "Saturday"
+msgstr "שבת"
+
+msgid "Save"
+msgstr "שמירה"
+
+msgid "Save Key"
+msgstr "שמירת מפתח"
+
+msgid "Saved usage-limit resets"
+msgstr "איפוסי מגבלת שימוש שמורים"
+
+msgid "Select All"
+msgstr "בחירת הכול"
+
+msgid "Sep"
+msgstr "ספט׳"
+
+msgid "September"
+msgstr "ספטמבר"
+
+msgid "Session expired. Please sign in again."
+msgstr "ההפעלה פגה. היכנסו שוב."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "ההפעלה פגה. היכנסו שוב כדי לטעון את השימוש."
+
+msgid "Session expired. Sign in again."
+msgstr "ההפעלה פגה. היכנסו שוב."
+
+msgid "Settings"
+msgstr "הגדרות"
+
+msgid "Settings…"
+msgstr "הגדרות…"
+
+msgid "Show TokenMon"
+msgstr "הצגת TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "הצגת TokenMon בתפריט הלחצן הימני בשולחן העבודה"
+
+msgid "Show less"
+msgstr "הצגת פחות"
+
+msgid "Show selected provider only"
+msgstr "הצגת הספק שנבחר בלבד"
+
+msgid "Showing data from {} ago."
+msgstr "מוצגים נתונים מלפני {}."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "מוצגת הערכה מקומית. היכנסו ל-OpenCode לקבלת שימוש רשמי ב-Go."
+
+msgid "Sign In Again…"
+msgstr "כניסה מחדש…"
+
+msgid "Sign In to {}…"
+msgstr "כניסה ל-{}…"
+
+msgid "Sign In…"
+msgstr "כניסה…"
+
+msgid "Sign Out"
+msgstr "התנתקות"
+
+msgid "Sign in to ChatGPT"
+msgstr "כניסה ל-ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "כניסה ל-Claude"
+
+msgid "Sign in to Cursor"
+msgstr "כניסה ל-Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "היכנסו ל-Cursor כדי לטעון את מכסת Grokbot שלכם."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "היכנסו ל-Cursor כדי לטעון את מכסת Grokbot השבועית שלכם. החיוב על Grokbot מתבצע דרך Cursor גם כשתוכנית SuperGrok משלמת עליו."
+
+msgid "Sign in to Grok"
+msgstr "כניסה ל-Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "כניסה ל-OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "היכנסו ל-chatgpt.com כדי לטעון את שימוש ה-Codex ל-5 שעות ולשבוע."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "היכנסו ל-claude.ai כדי לטעון את השימוש שלכם ל-5 שעות ולשבוע."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "היכנסו ל-cursor.com כדי לטעון את השימוש הכולל, Auto ו-API."
+
+msgid "Sign in to load usage."
+msgstr "היכנסו כדי לטעון שימוש."
+
+msgid "Sign in to load your usage."
+msgstr "היכנסו כדי לטעון את השימוש שלכם."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "היכנסו למסוף OpenCode כדי לטעון שימוש רשמי ב-Go."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "היכנסו למסוף OpenCode כדי לטעון שימוש רשמי מתגלגל, שבועי וחודשי."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "היכנסו למסוף OpenCode. חלון זה מסתיים מעצמו כשתגיעו לסביבת העבודה שלכם."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "היכנסו לחשבון ChatGPT שלכם. חלון זה מסתיים מעצמו כשתחזרו ל-chatgpt.com."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "היכנסו לחשבון Claude שלכם. חלון זה מסתיים מעצמו כשתחזרו ל-claude.ai."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "היכנסו לחשבון Cursor שלכם. חלון זה מסתיים מעצמו כשתגיעו ללוח הבקרה."
+
+msgid "Sign in to {} to load usage."
+msgstr "היכנסו ל-{} כדי לטעון שימוש."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "היכנסו עם חשבון Grok / xAI שלכם. חלון זה מסתיים מעצמו כשתחזרו ל-grok.com."
+
+msgid "Sign out"
+msgstr "התנתקות"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "לא ניתן היה לפתוח את הכניסה: תצורת כניסה לא תקינה ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "לא ניתן היה לפתוח את הכניסה: Microsoft Edge WebView2 Runtime חסר או שהפעלתו נכשלה. התקינו אותו מ-{} ונסו שוב."
+
+msgid "Sign-in is not available on this system."
+msgstr "כניסה אינה זמינה במערכת זו."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "הוחזר דף כניסה במקום אסימון הפעלה"
+
+msgid "Sign-in popup"
+msgstr "חלון קופץ לכניסה"
+
+msgid "Signature verification is only available on Windows."
+msgstr "אימות חתימה זמין רק ב-Windows."
+
+msgid "Signed In"
+msgstr "מחובר"
+
+msgid "Signed in"
+msgstr "מחובר"
+
+msgid "Signed in as {}"
+msgstr "מחובר כ-{}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "מחובר — ממתין לנתוני שימוש."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "התחברתם? בחרו סיום כניסה כדי להשלים."
+
+msgid "Spend this month"
+msgstr "הוצאה החודש"
+
+msgid "Spent today"
+msgstr "הוצאה היום"
+
+msgid "Startup and Appearance"
+msgstr "הפעלה ומראה"
+
+msgid "Stats"
+msgstr "סטטיסטיקה"
+
+msgid "Stop"
+msgstr "עצירה"
+
+msgid "Sun"
+msgstr "א׳"
+
+msgid "Sunday"
+msgstr "יום ראשון"
+
+msgid "SuperGrok Categories"
+msgstr "קטגוריות SuperGrok"
+
+msgid "SuperGrok History"
+msgstr "היסטוריית SuperGrok"
+
+msgid "System"
+msgstr "מערכת"
+
+msgid "System default"
+msgstr "ברירת המחדל של המערכת"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "זה לא נראה כמו מפתח OpenRouter (צפוי sk-or-…)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "מסוף OpenCode דחה את הגישה לסביבת עבודה זו."
+
+msgid "The app has no folder."
+msgstr "לאפליקציה אין תיקייה."
+
+msgid "The download does not declare a readable version."
+msgstr "ההורדה אינה מצהירה על גרסה קריאה."
+
+msgid "The download does not match the release checksum."
+msgstr "ההורדה אינה תואמת לסכום הביקורת של הגרסה."
+
+msgid "The download has no readable Info.plist."
+msgstr "להורדה אין Info.plist קריא."
+
+msgid "The download is not TokenMon."
+msgstr "ההורדה אינה TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "ההורדה אינה אפליקציית TokenMon החתומה על ידי אותו מפתח."
+
+msgid "The download is not a Windows installer."
+msgstr "ההורדה אינה מתקין של Windows."
+
+msgid "The download is not a Windows program."
+msgstr "ההורדה אינה תוכנית של Windows."
+
+msgid "The download is not newer than this version."
+msgstr "ההורדה אינה חדשה יותר מגרסה זו."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "ההורדה אינה חתומה על ידי מפרסם מהימן."
+
+msgid "The download is not the version the release announced."
+msgstr "ההורדה אינה הגרסה שהוכרזה."
+
+msgid "The executable has no folder."
+msgstr "לקובץ ההפעלה אין תיקייה."
+
+msgid "The installer could not be read."
+msgstr "לא ניתן היה לקרוא את המתקין."
+
+msgid "The installer does not declare a readable version."
+msgstr "המתקין אינו מצהיר על גרסה קריאה."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "שורת התפריטים מציגה רק את הסמל, האחוז ופס השימוש של הספק הפעיל."
+
+msgid "The package changed after it was verified."
+msgstr "החבילה השתנתה לאחר האימות."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "קובץ הגרסה אינו מאוחסן ב-GitHub."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "קובץ הגרסה אינו אחת מהגרסאות של הפרויקט ב-GitHub."
+
+msgid "The release file is unexpectedly large."
+msgstr "קובץ הגרסה גדול באופן בלתי צפוי."
+
+msgid "The release file was not available."
+msgstr "קובץ הגרסה לא היה זמין."
+
+msgid "The release has no app zip."
+msgstr "בגרסה אין קובץ zip של האפליקציה."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "לגרסה אין סכום ביקורת לאימות — נפתח דף הגרסה."
+
+msgid "The release zip contains a symbolic link."
+msgstr "קובץ ה-zip של הגרסה מכיל קישור סמלי."
+
+msgid "The release zip contains an unsafe path."
+msgstr "קובץ ה-zip של הגרסה מכיל נתיב לא בטוח."
+
+msgid "The release zip could not be opened."
+msgstr "לא ניתן היה לפתוח את קובץ ה-zip של הגרסה."
+
+msgid "The release zip could not be read."
+msgstr "לא ניתן היה לקרוא את קובץ ה-zip של הגרסה."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "קובץ ה-zip של הגרסה אינו מכיל את {} ברמה העליונה."
+
+msgid "The release zip has too many files."
+msgstr "בקובץ ה-zip של הגרסה יש יותר מדי קבצים."
+
+msgid "The release zip is unexpectedly large."
+msgstr "קובץ ה-zip של הגרסה גדול באופן בלתי צפוי."
+
+msgid "The signature could not be checked."
+msgstr "לא ניתן היה לבדוק את החתימה."
+
+msgid "The update failed verification: {}"
+msgstr "אימות העדכון נכשל: {}"
+
+msgid "Theme"
+msgstr "ערכת נושא"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "לגרסה זו אין מספר גרסה להשוואה — נפתח דף הגרסה."
+
+msgid "This build has no version number to compare."
+msgstr "לגרסה זו אין מספר גרסה להשוואה."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "למפתח זה אין מגבלת קרדיט, ולכן השימוש מוצג כהוצאה בלבד."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "בתוכנית זו אין מכסת Bot כלולה — השימוש מחויב לפי דרישה."
+
+msgid "This {}"
+msgstr "{} זה"
+
+msgid "Thu"
+msgstr "ה׳"
+
+msgid "Thursday"
+msgstr "יום חמישי"
+
+msgid "TokenMon Alert"
+msgstr "התראת TokenMon"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon אינו יכול להחליף את עצמו מתיקייה זו."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon לא הצליח ליצור את סמל המגש ({}).\n\nאם סייר Windows עדיין עולה, הפעילו שוב את TokenMon בעוד רגע. היומן נמצא ב-{}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon לא הצליח להגדיר את עצמו ({}).\n\nהיומן נמצא ב-{}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon לא הצליח להגדיר את ערוץ המופע היחיד ({}).\n\nהיומן נמצא ב-{}."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon לא הצליח להתחיל"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "ל-TokenMon אין שרתים והוא לעולם לא קורא או שומר את הסיסמאות שלכם. כשאתם נכנסים, הדף של הספק עצמו מטפל בכניסה; TokenMon שומר רק את ההפעלה שהוא צריך, מוצפנת תמיד עם חשבון ה-Windows שלכם (הגנת נתונים של Windows) במחשב זה ב-%LOCALAPPDATA%\\TokenMon. היא נשלחת רק לספק שאליו היא שייכת, והתנתקות מוחקת אותה."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} הותקן. צאו מ-TokenMon ופתחו אותו מחדש כדי לסיים."
+
+msgid "Tokens this month"
+msgstr "טוקנים החודש"
+
+msgid "Top Models by Spend"
+msgstr "הדגמים המובילים לפי הוצאה"
+
+msgid "Total"
+msgstr "סך הכול"
+
+msgid "Total spend"
+msgstr "סך ההוצאה"
+
+msgid "Total spent"
+msgstr "סך הכול הוצא"
+
+msgid "Total tokens"
+msgstr "סך הטוקנים"
+
+msgid "Try Again"
+msgstr "נסו שוב"
+
+msgid "Tue"
+msgstr "ג׳"
+
+msgid "Tuesday"
+msgstr "יום שלישי"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "הפעילו ספק כדי להציג את הכרטיסייה שלו בתפריט. גררו שורה כדי לקבוע את סדר הכרטיסיות, כרטיסי הסקירה וגרפי שורת התפריטים."
+
+msgid "Undo"
+msgstr "ביטול פעולה"
+
+msgid "Unexpected HTML response"
+msgstr "תגובת HTML בלתי צפויה"
+
+msgid "Unexpected release payload"
+msgstr "נתוני גרסה בלתי צפויים"
+
+msgid "Unrecognized Go status response."
+msgstr "תגובת סטטוס Go לא מזוהה."
+
+msgid "Up {}, {}"
+msgstr "עלייה {}, {}"
+
+msgid "Update available"
+msgstr "יש עדכון זמין"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "בדיקת העדכון נכשלה: הגעתם למגבלת הקצב של GitHub; ינסה שוב מאוחר יותר"
+
+msgid "Update check failed: {}"
+msgstr "בדיקת העדכון נכשלה: {}"
+
+msgid "Update to {}…"
+msgstr "עדכון ל-{}…"
+
+msgid "Updates"
+msgstr "עדכונים"
+
+msgid "Usage Breakdown"
+msgstr "פירוט שימוש"
+
+msgid "Usage Pool Monthly"
+msgstr "מאגר שימוש חודשי"
+
+msgid "Usage Pool Weekly"
+msgstr "מאגר שימוש שבועי"
+
+msgid "Usage Pool {}"
+msgstr "מאגר שימוש {}"
+
+msgid "Usage Today"
+msgstr "שימוש היום"
+
+msgid "Usage Yesterday"
+msgstr "שימוש אתמול"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "בקשת השימוש נכשלה (HTTP {})."
+
+msgid "Usage {}"
+msgstr "שימוש {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "אפשר להשתמש בעד {}% נוספים היום כדי שיספיק לכל החודש"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "אפשר להשתמש בעד {}% נוספים היום כדי שיספיק לכל השבוע"
+
+msgid "Version {}"
+msgstr "גרסה {}"
+
+msgid "View all"
+msgstr "הצגת הכול"
+
+msgid "Voice"
+msgstr "קול"
+
+msgid "Wed"
+msgstr "ד׳"
+
+msgid "Wednesday"
+msgstr "יום רביעי"
+
+msgid "Weekly"
+msgstr "שבועי"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "השימוש השבועי ב-SuperGrok הוא {}% (סף {}%)."
+
+msgid "Weekly · {}"
+msgstr "שבועי · {}"
+
+msgid "While idle"
+msgstr "בזמן חוסר פעילות"
+
+msgid "While menu is open"
+msgstr "כשהתפריט פתוח"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows תחסום את פתיחת ההורדה הלא חתומה הזו."
+
+msgid "Yes"
+msgstr "כן"
+
+msgid "You"
+msgstr "אתם"
+
+msgid "You're up to date."
+msgstr "הכול מעודכן."
+
+msgid "about {}"
+msgstr "כ-{}"
+
+msgid "no listed price"
+msgstr "אין מחיר ברשימה"
+
+msgid "on this {}"
+msgstr "על {} זה"
+
+msgid "revealed"
+msgstr "נחשף"
+
+msgid "tokens"
+msgstr "טוקנים"
+
+msgid "tokens on this {}"
+msgstr "טוקנים על {} זה"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "גרף עמודות של {}"
+
+msgid "{} days"
+msgstr "{} ימים"
+
+msgid "{} hours"
+msgstr "{} שעות"
+
+msgid "{} hr"
+msgstr "{} ש׳"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} מגביל את קצב הבקשות. ינסה שוב מאוחר יותר."
+
+msgid "{} less than {}"
+msgstr "{} פחות מ-{}"
+
+msgid "{} min"
+msgstr "{} דק׳"
+
+msgid "{} minutes"
+msgstr "{} דקות"
+
+msgid "{} more than {}"
+msgstr "{} יותר מ-{}"
+
+msgid "{} network error: {}"
+msgstr "שגיאת רשת ב-{}: {}"
+
+msgid "{} of credits left"
+msgstr "נותרו {} מהקרדיט"
+
+msgid "{} of {} · {} left"
+msgstr "{} מתוך {} · נותרו {}"
+
+msgid "{} on this {}"
+msgstr "{} על {} זה"
+
+msgid "{} response error: {}"
+msgstr "שגיאת תגובה מ-{}: {}"
+
+msgid "{} sec"
+msgstr "{} שנ׳"
+
+msgid "{} session expired. Sign in again."
+msgstr "ההפעלה ב-{} פגה. היכנסו שוב."
+
+msgid "{} tokens"
+msgstr "{} טוקנים"
+
+msgid "{} tokens on this {}"
+msgstr "{} טוקנים על {} זה"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "השימוש ב-{} הוא {}% (סף {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} לעומת {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} לעומת {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% מחלון 5 השעות"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% מהשבועי"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% מהחלק השבועי"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{}% נוצלו"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{}% מהחודשי · {}% מהמכסה היומית"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{}% מהמאגר החודשי הקודם"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{}% מהמאגר השבועי הקודם"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{}% מהשבועי · {}% מהמכסה היומית"
+
+msgid "{}, about {}"
+msgstr "{}, כ-{}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "חלון של {} ימים"
+
+msgid "{}-Hour Window"
+msgstr "חלון של {} שעות"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} טוקנים"
+
+msgid "{}a"
+msgstr "{} לפנה״צ"
+
+msgid "{}p"
+msgstr "{} אחה״צ"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— קרדיט"
+
+msgid "— Monthly"
+msgstr "— חודשי"
+
+msgid "— Weekly"
+msgstr "— שבועי"
+
+msgid "← Back"
+msgstr "← חזרה"

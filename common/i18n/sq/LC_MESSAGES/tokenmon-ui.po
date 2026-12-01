@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sq\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0% e kufirit ditor prej {}%"
+
+msgid "1 day"
+msgstr "1 ditë"
+
+msgid "1 hour"
+msgstr "1 orë"
+
+msgid "1 minute"
+msgstr "1 minutë"
+
+msgid "5-Hour"
+msgstr "5 orë"
+
+msgid "5-Hour Window"
+msgstr "Dritarja 5-orëshe"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (modele të tjera)"
+
+msgid "Account credits"
+msgstr "Kredite të llogarisë"
+
+msgid "Accounts"
+msgstr "Llogaritë"
+
+msgid "Add Key"
+msgstr "Shto çelësin"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "Shtoni një çelës API të OpenRouter për të ngarkuar përdorimin."
+
+msgid "Alert at {}%"
+msgstr "Njofto në {}%"
+
+msgid "Alerts"
+msgstr "Njoftimet"
+
+msgid "Apr"
+msgstr "pri"
+
+msgid "April"
+msgstr "prill"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "A jeni të sigurt që doni të dilni nga TokenMon?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "A jeni të sigurt që doni të dilni nga {}?"
+
+msgid "Aug"
+msgstr "gus"
+
+msgid "August"
+msgstr "gusht"
+
+msgid "Auto"
+msgstr "Automatik"
+
+msgid "Auto + Composer"
+msgstr "Auto + Composer"
+
+msgid "Back"
+msgstr "Prapa"
+
+msgid "Back to the sign-in page"
+msgstr "Prapa te faqja e hyrjes"
+
+msgid "Bars update between polls · week totals above"
+msgstr "Shiritat përditësohen mes kontrolleve · totalet javore sipër"
+
+msgid "Bot to Bot"
+msgstr "Bot me bot"
+
+msgid "Cache read"
+msgstr "Lexim nga cache"
+
+msgid "Cache write"
+msgstr "Shkrim në cache"
+
+msgid "Cancel"
+msgstr "Anulo"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Kategoritë që shfaqen në ndarjen e Grok."
+
+msgid "Chat"
+msgstr "Bisedë"
+
+msgid "Check automatically"
+msgstr "Kontrollo automatikisht"
+
+msgid "Check for Updates"
+msgstr "Kontrollo për përditësime"
+
+msgid "Checking for updates…"
+msgstr "Po kontrollohet për përditësime…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "Kontrollon GitHub për një version më të ri. Përditëso shkarkon versionin dhe e zëvendëson këtë kopje të TokenMon."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Zgjidhni cilat grafikë mbeten të fiksuar në shiritin e menysë."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "ID-ja e organizatës Claude nuk u gjet në sesion. Hyni përsëri."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Pastrimi i historikut nuk e rivendos kuotën javore të SuperGrok."
+
+msgid "Clear…"
+msgstr "Pastro…"
+
+msgid "Close popup"
+msgstr "Mbyll dritaren kërcyese"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "Qasja te Codex është bllokuar aktualisht për këtë llogari."
+
+msgid "Collapsed"
+msgstr "I palosur"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Plotësoni hyrjen në dritaren kërcyese sipër."
+
+msgid "Connected with an API key"
+msgstr "I lidhur me një çelës API"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "Kërkesa te konsola dështoi — po shfaqet një vlerësim lokal."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "Sesioni i konsolës ka skaduar — po shfaqet një vlerësim lokal. Hyni përsëri për shifra zyrtare."
+
+msgid "Copy"
+msgstr "Kopjo"
+
+msgid "Could not build the window: {}"
+msgstr "Dritarja nuk u krijua dot: {}"
+
+msgid "Could not download the update: {}"
+msgstr "Përditësimi nuk u shkarkua dot: {}"
+
+msgid "Could not install the update: {}"
+msgstr "Përditësimi nuk u instalua dot: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "Baza e të dhënave të përdorimit të OpenCode nuk u hap dot: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "Përgjigja e përdorimit nuk u analizua dot: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "Përdorimi i OpenCode nuk u lexua dot: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "Hapësirat e punës të OpenCode nuk u lexuan dot."
+
+msgid "Could not read local OpenCode usage."
+msgstr "Përdorimi lokal i OpenCode nuk u lexua dot."
+
+msgid "Could not read the update: {}"
+msgstr "Përditësimi nuk u lexua dot: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "Shfletuesi i integruar nuk u nis dot: {}"
+
+msgid "Could not write the export: {}"
+msgstr "Eksporti nuk u shkrua dot: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Ende nuk u gjet asnjë sesion i hyrë. Përfundoni hyrjen dhe provoni përsëri."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "Hyrja juaj nuk u ruajt dot në mënyrë të sigurt. TokenMon nuk i ruan kurrë kredencialet të pakriptuara. Kontrolloni që llogaria juaj e Windows mund të përdorë Mbrojtjen e të dhënave dhe provoni përsëri."
+
+msgid "Credit Budget"
+msgstr "Buxheti i kredive"
+
+msgid "Credit limit"
+msgstr "Kufiri i kredive"
+
+msgid "Credits purchased"
+msgstr "Kredite të blera"
+
+msgid "Credits used"
+msgstr "Kredite të përdorura"
+
+msgid "Cursor dashboard"
+msgstr "Paneli i Cursor"
+
+msgid "Cut"
+msgstr "Prit"
+
+msgid "Daily"
+msgstr "Ditor"
+
+msgid "Daily Budget"
+msgstr "Buxheti ditor"
+
+msgid "Dark"
+msgstr "E errët"
+
+msgid "Data"
+msgstr "Të dhëna"
+
+msgid "Dec"
+msgstr "dhj"
+
+msgid "December"
+msgstr "dhjetor"
+
+msgid "Down {}, {}"
+msgstr "Poshtë {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Shkarko, verifiko dhe instalo TokenMon {}"
+
+msgid "Edit"
+msgstr "Redakto"
+
+msgid "Empty usage response from Grok."
+msgstr "Përgjigje e zbrazët e përdorimit nga Grok."
+
+msgid "Enter an OpenRouter API key."
+msgstr "Futni një çelës API të OpenRouter."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Vlerësuar nga sesionet lokale — hyni për saktësinë e konsolës."
+
+msgid "Expanded"
+msgstr "I zgjeruar"
+
+msgid "Expected JSON object"
+msgstr "Pritej objekt JSON"
+
+msgid "Expected events JSON object"
+msgstr "Pritej objekt JSON i ngjarjeve"
+
+msgid "Export history"
+msgstr "Eksporto historikun"
+
+msgid "Feb"
+msgstr "shk"
+
+msgid "February"
+msgstr "shkurt"
+
+msgid "Finish Sign-In"
+msgstr "Përfundo hyrjen"
+
+msgid "Finishing sign-in…"
+msgstr "Po përfundon hyrja…"
+
+msgid "Finishing…"
+msgstr "Po përfundon…"
+
+msgid "Forward →"
+msgstr "Para →"
+
+msgid "Fri"
+msgstr "pre"
+
+msgid "Friday"
+msgstr "e premte"
+
+msgid "General"
+msgstr "Të përgjithshme"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot nuk është i disponueshëm në këtë llogari Cursor."
+
+msgid "Grok categories"
+msgstr "Kategoritë e Grok"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot përdor llogarinë tuaj Cursor."
+
+msgid "Group chats"
+msgstr "Bisedat në grup"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "Ruajtja e historikut nuk është e disponueshme — përdorimi mbahet vetëm për këtë sesion dhe do të humbasë pas rinisjes."
+
+msgid "Hourly"
+msgstr "Çdo orë"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Hyrje"
+
+msgid "Input tokens"
+msgstr "Tokenët e hyrjes"
+
+msgid "Installing TokenMon {}"
+msgstr "Po instalohet TokenMon {}"
+
+msgid "Installing update…"
+msgstr "Po instalohet përditësimi…"
+
+msgid "Jan"
+msgstr "jan"
+
+msgid "January"
+msgstr "janar"
+
+msgid "Jul"
+msgstr "kor"
+
+msgid "July"
+msgstr "korrik"
+
+msgid "Jun"
+msgstr "qer"
+
+msgid "June"
+msgstr "qershor"
+
+msgid "Key limit"
+msgstr "Kufiri i çelësit"
+
+msgid "Key spending limit"
+msgstr "Kufiri i shpenzimeve të çelësit"
+
+msgid "Language"
+msgstr "Gjuha"
+
+msgid "Last refresh: {}"
+msgstr "Rifreskimi i fundit: {}"
+
+msgid "Launch at Login"
+msgstr "Nis me hyrjen"
+
+msgid "Light"
+msgstr "E çelët"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Kufiri u arrit · Koha e rivendosjes ka kaluar"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Kufiri u arrit · Koha e rivendosjes nuk është e disponueshme"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Kufiri u arrit · Rivendoset pas më pak se një minute"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Kufiri u arrit · Rivendoset pas {}"
+
+msgid "Limit reached · Window not reported"
+msgstr "Kufiri u arrit · Dritarja nuk u raportua"
+
+msgid "Local estimate"
+msgstr "Vlerësim lokal"
+
+msgid "Local history"
+msgstr "Historik lokal"
+
+msgid "Malformed response body"
+msgstr "Trup përgjigjeje i keqformuar"
+
+msgid "Malformed session payload"
+msgstr "Të dhëna sesioni të keqformuara"
+
+msgid "Mar"
+msgstr "mar"
+
+msgid "March"
+msgstr "mars"
+
+msgid "May"
+msgstr "maj"
+
+msgid "Menu Bar"
+msgstr "Shiriti i menysë"
+
+msgid "Mixed"
+msgstr "E përzier"
+
+msgid "Models This Month"
+msgstr "Modelet e këtij muaji"
+
+msgid "Mon"
+msgstr "hën"
+
+msgid "Monday"
+msgstr "e hënë"
+
+msgid "Monthly"
+msgstr "Mujor"
+
+msgid "Monthly spend"
+msgstr "Shpenzimet mujore"
+
+msgid "Network error: {}"
+msgstr "Gabim rrjeti: {}"
+
+msgid "New this month"
+msgstr "E re këtë muaj"
+
+msgid "Next expires {}"
+msgstr "Tjetra skadon {}"
+
+msgid "Next week"
+msgstr "Java tjetër"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "Nuk u gjet cookie e sesionit ChatGPT. Përfundoni hyrjen në chatgpt.com, pastaj klikoni Kap sesionin."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Nuk u gjet cookie e sesionit Claude. Përfundoni hyrjen në claude.ai, pastaj klikoni Kap sesionin."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Nuk u gjet cookie e sesionit Cursor. Vazhdoni hyrjen derisa të shihni panelin e përdorimit, pastaj klikoni Kap sesionin."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "Kjo llogari nuk ka abonim Go (ose një anëtar tjetër e mban vendin Go)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "Kjo llogari nuk ka kuotë Grok Bot. Grokbot kërkon një plan Cursor ose SuperGrok që e përfshin."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Ende nuk ka aktivitet Grok, Grokbot, OpenCode, Cursor apo Claude sot."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "Nuk u gjet cookie e sesionit të konsolës OpenCode. Vazhdoni hyrjen derisa të shihni konsolën, pastaj klikoni Përfundo hyrjen."
+
+msgid "No OpenCode workspace on this account."
+msgstr "Kjo llogari nuk ka hapësirë pune OpenCode."
+
+msgid "No activity recorded on this day."
+msgstr "Nuk është regjistruar aktivitet këtë ditë."
+
+msgid "No budget"
+msgstr "Pa buxhet"
+
+msgid "No credit limit"
+msgstr "Pa kufi kredish"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Pa kufi kredish — {} të shpenzuara me këtë çelës"
+
+msgid "No installer was published — opening the release page."
+msgstr "Nuk u publikua asnjë instalues — po hapet faqja e versionit."
+
+msgid "No price"
+msgstr "Pa çmim"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "Nuk u gjetën cookie sesioni. Përfundoni hyrjen, pastaj klikoni Kap sesionin."
+
+msgid "No usage data yet."
+msgstr "Ende nuk ka të dhëna përdorimi."
+
+msgid "No usage in last 5h"
+msgstr "Pa përdorim në 5 orët e fundit"
+
+msgid "No usage recorded {}"
+msgstr "Nuk u regjistrua përdorim {}"
+
+msgid "No usage yet · {}% today"
+msgstr "Ende pa përdorim · {}% sot"
+
+msgid "No usage yet · {}%/day"
+msgstr "Ende pa përdorim · {}%/ditë"
+
+msgid "No {} data yet"
+msgstr "Ende nuk ka të dhëna për {}"
+
+msgid "No {} history"
+msgstr "Pa historik për {}"
+
+msgid "No {} history (recorded since {})"
+msgstr "Pa historik për {} (regjistruar që nga {})"
+
+msgid "None"
+msgstr "Asnjë"
+
+msgid "Not connected"
+msgstr "Pa lidhje"
+
+msgid "Not signed in"
+msgstr "Nuk keni hyrë"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "Njofto kur përdorimi tejkalon pragun"
+
+msgid "Nov"
+msgstr "nën"
+
+msgid "November"
+msgstr "nëntor"
+
+msgid "Oct"
+msgstr "tet"
+
+msgid "October"
+msgstr "tetor"
+
+msgid "On pace: nothing extra to use today"
+msgstr "Në ritëm: sot nuk ka asgjë shtesë për të përdorur"
+
+msgid "Open Overview"
+msgstr "Hap përmbledhjen"
+
+msgid "Open {}"
+msgstr "Hap {}"
+
+msgid "OpenCode console"
+msgstr "Konsola OpenCode"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "Baza e të dhënave të përdorimit të OpenCode nuk u gjet në {}. Instaloni dhe përdorni OpenCode për të ndjekur përdorimin."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter e refuzoi çelësin API. Kontrollojeni ose zëvendësojeni."
+
+msgid "Other"
+msgstr "Tjetër"
+
+msgid "Output"
+msgstr "Dalje"
+
+msgid "Output tokens"
+msgstr "Tokenët e daljes"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "Tejkaluar me {}%: ngadalësoni që të mjaftojë gjer në fund të muajit"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "Tejkaluar me {}%: ngadalësoni që të mjaftojë gjer në fund të javës"
+
+msgid "Over today's allowance"
+msgstr "Mbi kufirin e sotëm"
+
+msgid "Paste"
+msgstr "Ngjit"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "Ngjitni një çelës API (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Ngjitni një çelës API të OpenRouter për të ndjekur shpenzimet kundrejt krediteve të blera."
+
+msgid "Previous week"
+msgstr "Java e kaluar"
+
+msgid "Providers"
+msgstr "Ofruesit"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "Ofruesit që ndjek njoftimi vazhdojnë të rifreskohen në sfond."
+
+msgid "Quit TokenMon"
+msgstr "Dil nga TokenMon"
+
+msgid "Rate limited. Retrying later."
+msgstr "Kërkesat janë të kufizuara. Do të provohet përsëri më vonë."
+
+msgid "Re-authenticate…"
+msgstr "Vërteto përsëri…"
+
+msgid "Refresh"
+msgstr "Rifresko"
+
+msgid "Refreshing…"
+msgstr "Po rifreskohet…"
+
+msgid "Release carries no usable version tag"
+msgstr "Versioni nuk ka etiketë versioni të përdorshme"
+
+msgid "Release payload is too large"
+msgstr "Përmbajtja e versionit është shumë e madhe"
+
+msgid "Reload"
+msgstr "Ringarko"
+
+msgid "Remaining"
+msgstr "Të mbetura"
+
+msgid "Replace API Key…"
+msgstr "Zëvendëso çelësin API…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "Kërkesa u bllokua nga një kontroll kundër robotëve (HTTP {}). Do të provohet përsëri."
+
+msgid "Request cancelled"
+msgstr "Kërkesa u anulua"
+
+msgid "Resets 1 hour ago"
+msgstr "U rivendos para 1 ore"
+
+msgid "Resets 1 minute ago"
+msgstr "U rivendos para 1 minute"
+
+msgid "Resets 1 second ago"
+msgstr "U rivendos para 1 sekonde"
+
+msgid "Resets available"
+msgstr "Rivendosje të disponueshme"
+
+msgid "Resets in 1 hour"
+msgstr "Rivendoset pas 1 ore"
+
+msgid "Resets in 1 minute"
+msgstr "Rivendoset pas 1 minute"
+
+msgid "Resets in 1 second"
+msgstr "Rivendoset pas 1 sekonde"
+
+msgid "Resets in {} days"
+msgstr "Rivendoset pas {} ditësh"
+
+msgid "Resets in {} hours"
+msgstr "Rivendoset pas {} orësh"
+
+msgid "Resets in {} minutes"
+msgstr "Rivendoset pas {} minutash"
+
+msgid "Resets in {} seconds"
+msgstr "Rivendoset pas {} sekondash"
+
+msgid "Resets now"
+msgstr "Rivendoset tani"
+
+msgid "Resets tomorrow"
+msgstr "Rivendoset nesër"
+
+msgid "Resets yesterday"
+msgstr "U rivendos dje"
+
+msgid "Resets {}"
+msgstr "Rivendoset {}"
+
+msgid "Resets {} days ago"
+msgstr "U rivendos para {} ditësh"
+
+msgid "Resets {} hours ago"
+msgstr "U rivendos para {} orësh"
+
+msgid "Resets {} minutes ago"
+msgstr "U rivendos para {} minutash"
+
+msgid "Resets {} seconds ago"
+msgstr "U rivendos para {} sekondash"
+
+msgid "Response error: {}"
+msgstr "Gabim përgjigjeje: {}"
+
+msgid "Response too large"
+msgstr "Përgjigja është shumë e madhe"
+
+msgid "Routines"
+msgstr "Rutina"
+
+msgid "Same as {}"
+msgstr "Njësoj si {}"
+
+msgid "Sat"
+msgstr "sht"
+
+msgid "Saturday"
+msgstr "e shtunë"
+
+msgid "Save"
+msgstr "Ruaj"
+
+msgid "Save Key"
+msgstr "Ruaj çelësin"
+
+msgid "Saved usage-limit resets"
+msgstr "Rivendosjet e ruajtura të kufijve të përdorimit"
+
+msgid "Select All"
+msgstr "Zgjidh të gjitha"
+
+msgid "Sep"
+msgstr "sht"
+
+msgid "September"
+msgstr "shtator"
+
+msgid "Session expired. Please sign in again."
+msgstr "Sesioni ka skaduar. Hyni përsëri."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "Sesioni ka skaduar. Hyni përsëri për të ngarkuar përdorimin."
+
+msgid "Session expired. Sign in again."
+msgstr "Sesioni ka skaduar. Hyni përsëri."
+
+msgid "Settings"
+msgstr "Cilësimet"
+
+msgid "Settings…"
+msgstr "Cilësimet…"
+
+msgid "Show TokenMon"
+msgstr "Shfaq TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "Shfaq TokenMon në menynë e klikimit të djathtë të desktopit"
+
+msgid "Show less"
+msgstr "Shfaq më pak"
+
+msgid "Show selected provider only"
+msgstr "Shfaq vetëm ofruesin e zgjedhur"
+
+msgid "Showing data from {} ago."
+msgstr "Po shfaqen të dhëna nga para {}."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Po shfaqet një vlerësim lokal. Hyni në OpenCode për përdorimin zyrtar të Go."
+
+msgid "Sign In Again…"
+msgstr "Hyr përsëri…"
+
+msgid "Sign In to {}…"
+msgstr "Hyr në {}…"
+
+msgid "Sign In…"
+msgstr "Hyr…"
+
+msgid "Sign Out"
+msgstr "Dil"
+
+msgid "Sign in to ChatGPT"
+msgstr "Hyr në ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "Hyr në Claude"
+
+msgid "Sign in to Cursor"
+msgstr "Hyr në Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Hyni në Cursor për të ngarkuar kuotën tuaj të Grokbot."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "Hyni në Cursor për të ngarkuar kuotën javore të Grokbot. Grokbot faturohet përmes Cursor edhe kur e paguan një plan SuperGrok."
+
+msgid "Sign in to Grok"
+msgstr "Hyr në Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "Hyr në OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "Hyni në chatgpt.com për të ngarkuar përdorimin 5-orësh dhe javor të Codex."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "Hyni në claude.ai për të ngarkuar përdorimin 5-orësh dhe javor."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Hyni në cursor.com për të ngarkuar përdorimin Total, Auto dhe API."
+
+msgid "Sign in to load usage."
+msgstr "Hyni për të ngarkuar përdorimin."
+
+msgid "Sign in to load your usage."
+msgstr "Hyni për të ngarkuar përdorimin tuaj."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Hyni në konsolën OpenCode për të ngarkuar përdorimin zyrtar të Go."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "Hyni në konsolën OpenCode për të ngarkuar përdorimin zyrtar rrotullues, javor dhe mujor."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "Hyni në konsolën OpenCode. Kjo dritare përfundon vetë sapo të arrini në hapësirën tuaj të punës."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "Hyni në llogarinë tuaj ChatGPT. Kjo dritare përfundon vetë sapo të ktheheni në chatgpt.com."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Hyni në llogarinë tuaj Claude. Kjo dritare përfundon vetë sapo të ktheheni në claude.ai."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Hyni në llogarinë tuaj Cursor. Kjo dritare përfundon vetë sapo të arrini në panel."
+
+msgid "Sign in to {} to load usage."
+msgstr "Hyni në {} për të ngarkuar përdorimin."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Hyni me llogarinë tuaj Grok / xAI. Kjo dritare përfundon vetë sapo të ktheheni në grok.com."
+
+msgid "Sign out"
+msgstr "Dil"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "Hyrja nuk u hap dot: konfigurim i pavlefshëm i hyrjes ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "Hyrja nuk u hap dot: Microsoft Edge WebView2 Runtime mungon ose nuk u nis. Instalojeni nga {} dhe provoni përsëri."
+
+msgid "Sign-in is not available on this system."
+msgstr "Hyrja nuk është e disponueshme në këtë sistem."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "U kthye faqja e hyrjes në vend të një tokeni sesioni"
+
+msgid "Sign-in popup"
+msgstr "Dritarja kërcyese e hyrjes"
+
+msgid "Signature verification is only available on Windows."
+msgstr "Verifikimi i nënshkrimit është i disponueshëm vetëm në Windows."
+
+msgid "Signed In"
+msgstr "Keni hyrë"
+
+msgid "Signed in"
+msgstr "Keni hyrë"
+
+msgid "Signed in as {}"
+msgstr "Keni hyrë si {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Keni hyrë — po pritet për të dhënat e përdorimit."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "Keni hyrë? Zgjidhni Përfundo hyrjen për të përfunduar."
+
+msgid "Spend this month"
+msgstr "Shpenzimet këtë muaj"
+
+msgid "Spent today"
+msgstr "Shpenzuar sot"
+
+msgid "Startup and Appearance"
+msgstr "Nisja dhe pamja"
+
+msgid "Stats"
+msgstr "Statistika"
+
+msgid "Stop"
+msgstr "Ndalo"
+
+msgid "Sun"
+msgstr "die"
+
+msgid "Sunday"
+msgstr "e diel"
+
+msgid "SuperGrok Categories"
+msgstr "Kategoritë e SuperGrok"
+
+msgid "SuperGrok History"
+msgstr "Historiku i SuperGrok"
+
+msgid "System"
+msgstr "Sistemi"
+
+msgid "System default"
+msgstr "Parazgjedhja e sistemit"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "Kjo nuk duket si çelës OpenRouter (pritej sk-or-…)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "Konsola OpenCode e mohoi qasjen në këtë hapësirë pune."
+
+msgid "The app has no folder."
+msgstr "Aplikacioni nuk ka dosje."
+
+msgid "The download does not declare a readable version."
+msgstr "Shkarkimi nuk deklaron një version të lexueshëm."
+
+msgid "The download does not match the release checksum."
+msgstr "Shkarkimi nuk përputhet me shumën e kontrollit të versionit."
+
+msgid "The download has no readable Info.plist."
+msgstr "Shkarkimi nuk ka Info.plist të lexueshëm."
+
+msgid "The download is not TokenMon."
+msgstr "Shkarkimi nuk është TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "Shkarkimi nuk është aplikacion TokenMon i nënshkruar nga i njëjti zhvillues."
+
+msgid "The download is not a Windows installer."
+msgstr "Shkarkimi nuk është instalues për Windows."
+
+msgid "The download is not a Windows program."
+msgstr "Shkarkimi nuk është program për Windows."
+
+msgid "The download is not newer than this version."
+msgstr "Shkarkimi nuk është më i ri se ky version."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "Shkarkimi nuk është nënshkruar nga një botues i besuar."
+
+msgid "The download is not the version the release announced."
+msgstr "Shkarkimi nuk është versioni që njoftoi publikimi."
+
+msgid "The executable has no folder."
+msgstr "Ekzekutuesi nuk ka dosje."
+
+msgid "The installer could not be read."
+msgstr "Instaluesi nuk u lexua dot."
+
+msgid "The installer does not declare a readable version."
+msgstr "Instaluesi nuk deklaron një version të lexueshëm."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "Shiriti i menysë shfaq vetëm ikonën, përqindjen dhe shiritin e përdorimit të ofruesit aktiv."
+
+msgid "The package changed after it was verified."
+msgstr "Paketa ndryshoi pasi u verifikua."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "Skedari i versionit nuk është i strehuar në GitHub."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "Skedari i versionit nuk është nga versionet e GitHub të këtij projekti."
+
+msgid "The release file is unexpectedly large."
+msgstr "Skedari i versionit është i papritur i madh."
+
+msgid "The release file was not available."
+msgstr "Skedari i versionit nuk ishte i disponueshëm."
+
+msgid "The release has no app zip."
+msgstr "Versioni nuk ka zip të aplikacionit."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "Versioni nuk ka shumë kontrolli për t'u verifikuar — po hapet faqja e versionit."
+
+msgid "The release zip contains a symbolic link."
+msgstr "Zip-i i versionit përmban një lidhje simbolike."
+
+msgid "The release zip contains an unsafe path."
+msgstr "Zip-i i versionit përmban një shteg të pasigurt."
+
+msgid "The release zip could not be opened."
+msgstr "Zip-i i versionit nuk u hap dot."
+
+msgid "The release zip could not be read."
+msgstr "Zip-i i versionit nuk u lexua dot."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "Zip-i i versionit nuk përmban {} në nivelin e sipërm."
+
+msgid "The release zip has too many files."
+msgstr "Zip-i i versionit ka shumë skedarë."
+
+msgid "The release zip is unexpectedly large."
+msgstr "Zip-i i versionit është i papritur i madh."
+
+msgid "The signature could not be checked."
+msgstr "Nënshkrimi nuk u kontrollua dot."
+
+msgid "The update failed verification: {}"
+msgstr "Përditësimi dështoi në verifikim: {}"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "Ky ndërtim nuk ka numër versioni për krahasim — po hapet faqja e versionit."
+
+msgid "This build has no version number to compare."
+msgstr "Ky ndërtim nuk ka numër versioni për krahasim."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "Ky çelës nuk ka kufi kredish, ndaj përdorimi shfaqet vetëm si shpenzim."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "Ky plan nuk përfshin kuotë Bot — përdorimi faturohet sipas kërkesës."
+
+msgid "This {}"
+msgstr "Ky {}"
+
+msgid "Thu"
+msgstr "enj"
+
+msgid "Thursday"
+msgstr "e enjte"
+
+msgid "TokenMon Alert"
+msgstr "Njoftim nga TokenMon"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon nuk mund të zëvendësojë veten nga kjo dosje."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon nuk e krijoi dot ikonën e shiritit ({}).\n\nNëse Windows Explorer është ende duke u nisur, nisni TokenMon përsëri pas pak. Regjistri është në {}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon nuk u konfigurua dot ({}).\n\nRegjistri është në {}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon nuk e konfiguroi dot kanalin e instancës së vetme ({}).\n\nRegjistri është në {}."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon nuk u nis dot"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon nuk ka serverë dhe nuk i lexon e nuk i ruan kurrë fjalëkalimet tuaja. Kur hyni, faqja e vetë ofruesit e trajton hyrjen tuaj; TokenMon mban vetëm sesionin që i duhet, gjithmonë të enkriptuar me llogarinë tuaj Windows (Windows Data Protection) në këtë PC në %LOCALAPPDATA%\\TokenMon. Dërgohet vetëm te ofruesi të cilit i përket, dhe dalja e fshin."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} është instaluar. Dilni nga TokenMon dhe hapeni përsëri për të përfunduar."
+
+msgid "Tokens this month"
+msgstr "Tokenët këtë muaj"
+
+msgid "Top Models by Spend"
+msgstr "Modelet kryesore sipas shpenzimeve"
+
+msgid "Total"
+msgstr "Totali"
+
+msgid "Total spend"
+msgstr "Shpenzimet totale"
+
+msgid "Total spent"
+msgstr "Totali i shpenzuar"
+
+msgid "Total tokens"
+msgstr "Tokenët gjithsej"
+
+msgid "Try Again"
+msgstr "Provo përsëri"
+
+msgid "Tue"
+msgstr "mar"
+
+msgid "Tuesday"
+msgstr "e martë"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Aktivizoni një ofrues për të shfaqur skedën e tij në meny. Tërhiqni një rresht për të caktuar radhën e skedave, kartave të përmbledhjes dhe grafikëve të shiritit të menysë."
+
+msgid "Undo"
+msgstr "Zhbëj"
+
+msgid "Unexpected HTML response"
+msgstr "Përgjigje HTML e papritur"
+
+msgid "Unexpected release payload"
+msgstr "Përmbajtje e papritur e versionit"
+
+msgid "Unrecognized Go status response."
+msgstr "Përgjigje e panjohur e gjendjes së Go."
+
+msgid "Up {}, {}"
+msgstr "Lart {}, {}"
+
+msgid "Update available"
+msgstr "Ka përditësim"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "Kontrolli i përditësimeve dështoi: u arrit kufiri i kërkesave të GitHub; do të provohet përsëri më vonë"
+
+msgid "Update check failed: {}"
+msgstr "Kontrolli i përditësimeve dështoi: {}"
+
+msgid "Update to {}…"
+msgstr "Përditëso në {}…"
+
+msgid "Updates"
+msgstr "Përditësime"
+
+msgid "Usage Breakdown"
+msgstr "Ndarja e përdorimit"
+
+msgid "Usage Pool Monthly"
+msgstr "Kuota e përdorimit mujore"
+
+msgid "Usage Pool Weekly"
+msgstr "Kuota e përdorimit javore"
+
+msgid "Usage Pool {}"
+msgstr "Kuota e përdorimit {}"
+
+msgid "Usage Today"
+msgstr "Përdorimi sot"
+
+msgid "Usage Yesterday"
+msgstr "Përdorimi dje"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "Kërkesa e përdorimit dështoi (HTTP {})."
+
+msgid "Usage {}"
+msgstr "Përdorimi {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Sot mund të përdorni deri në {}% më shumë që të mjaftojë gjer në fund të muajit"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Sot mund të përdorni deri në {}% më shumë që të mjaftojë gjer në fund të javës"
+
+msgid "Version {}"
+msgstr "Versioni {}"
+
+msgid "View all"
+msgstr "Shiko të gjitha"
+
+msgid "Voice"
+msgstr "Zë"
+
+msgid "Wed"
+msgstr "mër"
+
+msgid "Wednesday"
+msgstr "e mërkurë"
+
+msgid "Weekly"
+msgstr "Javor"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "Përdorimi javor i SuperGrok është {}% (pragu {}%)."
+
+msgid "Weekly · {}"
+msgstr "Javor · {}"
+
+msgid "While idle"
+msgstr "Kur është në pritje"
+
+msgid "While menu is open"
+msgstr "Kur menyja është e hapur"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows do ta bllokonte hapjen e këtij shkarkimi të pa nënshkruar."
+
+msgid "Yes"
+msgstr "Po"
+
+msgid "You"
+msgstr "Ju"
+
+msgid "You're up to date."
+msgstr "Jeni i përditësuar."
+
+msgid "about {}"
+msgstr "rreth {}"
+
+msgid "no listed price"
+msgstr "pa çmim të listuar"
+
+msgid "on this {}"
+msgstr "në këtë {}"
+
+msgid "revealed"
+msgstr "i zbuluar"
+
+msgid "tokens"
+msgstr "tokenë"
+
+msgid "tokens on this {}"
+msgstr "tokenë në këtë {}"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "Grafiku me shirita i {}"
+
+msgid "{} days"
+msgstr "{} ditë"
+
+msgid "{} hours"
+msgstr "{} orë"
+
+msgid "{} hr"
+msgstr "{} orë"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} po kufizon kërkesat. Do të provohet përsëri më vonë."
+
+msgid "{} less than {}"
+msgstr "{} më pak se {}"
+
+msgid "{} min"
+msgstr "{} min"
+
+msgid "{} minutes"
+msgstr "{} minuta"
+
+msgid "{} more than {}"
+msgstr "{} më shumë se {}"
+
+msgid "{} network error: {}"
+msgstr "Gabim rrjeti te {}: {}"
+
+msgid "{} of credits left"
+msgstr "{} kredite të mbetura"
+
+msgid "{} of {} · {} left"
+msgstr "{} nga {} · {} të mbetura"
+
+msgid "{} on this {}"
+msgstr "{} në këtë {}"
+
+msgid "{} response error: {}"
+msgstr "Gabim përgjigjeje te {}: {}"
+
+msgid "{} sec"
+msgstr "{} sek"
+
+msgid "{} session expired. Sign in again."
+msgstr "Sesioni i {} ka skaduar. Hyni përsëri."
+
+msgid "{} tokens"
+msgstr "{} tokenë"
+
+msgid "{} tokens on this {}"
+msgstr "{} tokenë në këtë {}"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "Përdorimi i {} është {}% (pragu {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} kundrejt {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} kundrejt {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% e dritares 5-orëshe"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% e javores"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% e pjesës javore"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{}% e përdorur"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{}% e mujores · {}% e kufirit ditor"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{}% e kuotës mujore të mëparshme"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{}% e kuotës javore të mëparshme"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{}% e javores · {}% e kufirit ditor"
+
+msgid "{}, about {}"
+msgstr "{}, rreth {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "Dritarja {}-ditore"
+
+msgid "{}-Hour Window"
+msgstr "Dritarja {}-orëshe"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} tokenë"
+
+msgid "{}a"
+msgstr "{}a"
+
+msgid "{}p"
+msgstr "{}p"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Kredite"
+
+msgid "— Monthly"
+msgstr "— Mujor"
+
+msgid "— Weekly"
+msgstr "— Javor"
+
+msgid "← Back"
+msgstr "← Prapa"

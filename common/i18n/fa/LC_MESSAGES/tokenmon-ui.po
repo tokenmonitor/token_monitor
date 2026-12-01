@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fa\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0% از سهمیهٔ روزانهٔ {}%"
+
+msgid "1 day"
+msgstr "1 روز"
+
+msgid "1 hour"
+msgstr "1 ساعت"
+
+msgid "1 minute"
+msgstr "1 دقیقه"
+
+msgid "5-Hour"
+msgstr "5 ساعته"
+
+msgid "5-Hour Window"
+msgstr "بازهٔ 5 ساعته"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (مدل‌های دیگر)"
+
+msgid "Account credits"
+msgstr "اعتبار حساب"
+
+msgid "Accounts"
+msgstr "حساب‌ها"
+
+msgid "Add Key"
+msgstr "افزودن کلید"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "برای بارگیری میزان استفاده، یک کلید API از OpenRouter اضافه کنید."
+
+msgid "Alert at {}%"
+msgstr "هشدار در {}%"
+
+msgid "Alerts"
+msgstr "هشدارها"
+
+msgid "Apr"
+msgstr "آور"
+
+msgid "April"
+msgstr "آوریل"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "آیا مطمئنید که می‌خواهید از TokenMon خارج شوید؟"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "آیا مطمئنید که می‌خواهید از حساب {} خارج شوید؟"
+
+msgid "Aug"
+msgstr "اوت"
+
+msgid "August"
+msgstr "اوت"
+
+msgid "Auto"
+msgstr "خودکار"
+
+msgid "Auto + Composer"
+msgstr "خودکار + Composer"
+
+msgid "Back"
+msgstr "بازگشت"
+
+msgid "Back to the sign-in page"
+msgstr "بازگشت به صفحهٔ ورود"
+
+msgid "Bars update between polls · week totals above"
+msgstr "نوارها بین دریافت‌ها به‌روز می‌شوند · مجموع هفته در بالا"
+
+msgid "Bot to Bot"
+msgstr "ربات به ربات"
+
+msgid "Cache read"
+msgstr "خواندن حافظهٔ نهان"
+
+msgid "Cache write"
+msgstr "نوشتن حافظهٔ نهان"
+
+msgid "Cancel"
+msgstr "لغو"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "دسته‌هایی که در تفکیک Grok نمایش داده می‌شوند."
+
+msgid "Chat"
+msgstr "گفتگو"
+
+msgid "Check automatically"
+msgstr "بررسی خودکار"
+
+msgid "Check for Updates"
+msgstr "بررسی به‌روزرسانی"
+
+msgid "Checking for updates…"
+msgstr "در حال بررسی به‌روزرسانی…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "در GitHub نسخهٔ جدیدتر را بررسی می‌کند. به‌روزرسانی، نسخه را دانلود کرده و جایگزین این نسخه از TokenMon می‌کند."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "انتخاب کنید کدام نمودارها در نوار منو سنجاق بمانند."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "شناسهٔ سازمان Claude در نشست پیدا نشد. دوباره وارد شوید."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "پاک کردن تاریخچه، سهمیهٔ هفتگی SuperGrok را بازنشانی نمی‌کند."
+
+msgid "Clear…"
+msgstr "پاک کردن…"
+
+msgid "Close popup"
+msgstr "بستن پنجرهٔ بازشو"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "دسترسی به Codex برای این حساب در حال حاضر مسدود است."
+
+msgid "Collapsed"
+msgstr "جمع‌شده"
+
+msgid "Complete sign-in in the popup above."
+msgstr "ورود را در پنجرهٔ بازشوی بالا کامل کنید."
+
+msgid "Connected with an API key"
+msgstr "متصل با کلید API"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "دریافت اطلاعات Console ناموفق بود — برآورد محلی نمایش داده می‌شود."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "نشست Console منقضی شده است — برآورد محلی نمایش داده می‌شود. برای ارقام رسمی دوباره وارد شوید."
+
+msgid "Copy"
+msgstr "رونوشت"
+
+msgid "Could not build the window: {}"
+msgstr "ساخت پنجره ممکن نشد: {}"
+
+msgid "Could not download the update: {}"
+msgstr "دانلود به‌روزرسانی ممکن نشد: {}"
+
+msgid "Could not install the update: {}"
+msgstr "نصب به‌روزرسانی ممکن نشد: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "بازکردن پایگاه دادهٔ مصرف OpenCode ممکن نشد: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "تجزیهٔ پاسخ مصرف ممکن نشد: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "خواندن مصرف OpenCode ممکن نشد: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "خواندن فضاهای کاری OpenCode ممکن نشد."
+
+msgid "Could not read local OpenCode usage."
+msgstr "خواندن مصرف محلی OpenCode ممکن نشد."
+
+msgid "Could not read the update: {}"
+msgstr "خواندن به‌روزرسانی ممکن نشد: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "راه‌اندازی مرورگر توکار ممکن نشد: {}"
+
+msgid "Could not write the export: {}"
+msgstr "نوشتن فایل خروجی ممکن نشد: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "هنوز نشست واردشده‌ای پیدا نشد. ورود را کامل کنید و دوباره امتحان کنید."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "ذخیرهٔ امن ورود شما ممکن نشد. TokenMon هرگز اطلاعات ورود را بدون رمزگذاری ذخیره نمی‌کند. بررسی کنید که حساب Windows شما می‌تواند از محافظت از داده استفاده کند و دوباره امتحان کنید."
+
+msgid "Credit Budget"
+msgstr "بودجهٔ اعتبار"
+
+msgid "Credit limit"
+msgstr "سقف اعتبار"
+
+msgid "Credits purchased"
+msgstr "اعتبار خریداری‌شده"
+
+msgid "Credits used"
+msgstr "اعتبار مصرف‌شده"
+
+msgid "Cursor dashboard"
+msgstr "داشبورد Cursor"
+
+msgid "Cut"
+msgstr "برش"
+
+msgid "Daily"
+msgstr "روزانه"
+
+msgid "Daily Budget"
+msgstr "بودجهٔ روزانه"
+
+msgid "Dark"
+msgstr "تیره"
+
+msgid "Data"
+msgstr "داده"
+
+msgid "Dec"
+msgstr "دسا"
+
+msgid "December"
+msgstr "دسامبر"
+
+msgid "Down {}, {}"
+msgstr "کاهش {}، {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "دانلود، تأیید و نصب TokenMon {}"
+
+msgid "Edit"
+msgstr "ویرایش"
+
+msgid "Empty usage response from Grok."
+msgstr "پاسخ مصرف خالی از Grok."
+
+msgid "Enter an OpenRouter API key."
+msgstr "یک کلید API از OpenRouter وارد کنید."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "برآورد از نشست‌های محلی — برای دقت Console وارد شوید."
+
+msgid "Expanded"
+msgstr "گسترده"
+
+msgid "Expected JSON object"
+msgstr "شیء JSON انتظار می‌رفت"
+
+msgid "Expected events JSON object"
+msgstr "شیء JSON رویدادها انتظار می‌رفت"
+
+msgid "Export history"
+msgstr "برون‌بری تاریخچه"
+
+msgid "Feb"
+msgstr "فور"
+
+msgid "February"
+msgstr "فوریه"
+
+msgid "Finish Sign-In"
+msgstr "پایان ورود"
+
+msgid "Finishing sign-in…"
+msgstr "در حال پایان دادن به ورود…"
+
+msgid "Finishing…"
+msgstr "در حال پایان…"
+
+msgid "Forward →"
+msgstr "جلو →"
+
+msgid "Fri"
+msgstr "جمع"
+
+msgid "Friday"
+msgstr "جمعه"
+
+msgid "General"
+msgstr "عمومی"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot در این حساب Cursor در دسترس نیست."
+
+msgid "Grok categories"
+msgstr "دسته‌های Grok"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot از حساب Cursor شما استفاده می‌کند."
+
+msgid "Group chats"
+msgstr "گفتگوهای گروهی"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "ذخیرهٔ تاریخچه در دسترس نیست — مصرف فقط برای این نشست نگه داشته می‌شود و پس از راه‌اندازی مجدد از بین می‌رود."
+
+msgid "Hourly"
+msgstr "ساعتی"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "ورودی"
+
+msgid "Input tokens"
+msgstr "توکن‌های ورودی"
+
+msgid "Installing TokenMon {}"
+msgstr "در حال نصب TokenMon {}"
+
+msgid "Installing update…"
+msgstr "در حال نصب به‌روزرسانی…"
+
+msgid "Jan"
+msgstr "ژان"
+
+msgid "January"
+msgstr "ژانویه"
+
+msgid "Jul"
+msgstr "ژوئی"
+
+msgid "July"
+msgstr "ژوئیه"
+
+msgid "Jun"
+msgstr "ژوئن"
+
+msgid "June"
+msgstr "ژوئن"
+
+msgid "Key limit"
+msgstr "سقف کلید"
+
+msgid "Key spending limit"
+msgstr "سقف هزینهٔ کلید"
+
+msgid "Language"
+msgstr "زبان"
+
+msgid "Last refresh: {}"
+msgstr "آخرین تازه‌سازی: {}"
+
+msgid "Launch at Login"
+msgstr "اجرا هنگام ورود"
+
+msgid "Light"
+msgstr "روشن"
+
+msgid "Limit reached · Reset time passed"
+msgstr "سقف پر شد · زمان بازنشانی گذشته است"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "سقف پر شد · زمان بازنشانی در دسترس نیست"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "سقف پر شد · بازنشانی در کمتر از یک دقیقه"
+
+msgid "Limit reached · Resets in {}"
+msgstr "سقف پر شد · بازنشانی تا {} دیگر"
+
+msgid "Limit reached · Window not reported"
+msgstr "سقف پر شد · بازه گزارش نشده است"
+
+msgid "Local estimate"
+msgstr "برآورد محلی"
+
+msgid "Local history"
+msgstr "تاریخچهٔ محلی"
+
+msgid "Malformed response body"
+msgstr "بدنهٔ پاسخ نامعتبر"
+
+msgid "Malformed session payload"
+msgstr "دادهٔ نشست نامعتبر"
+
+msgid "Mar"
+msgstr "مار"
+
+msgid "March"
+msgstr "مارس"
+
+msgid "May"
+msgstr "مه"
+
+msgid "Menu Bar"
+msgstr "نوار منو"
+
+msgid "Mixed"
+msgstr "ترکیبی"
+
+msgid "Models This Month"
+msgstr "مدل‌های این ماه"
+
+msgid "Mon"
+msgstr "دوش"
+
+msgid "Monday"
+msgstr "دوشنبه"
+
+msgid "Monthly"
+msgstr "ماهانه"
+
+msgid "Monthly spend"
+msgstr "هزینهٔ ماهانه"
+
+msgid "Network error: {}"
+msgstr "خطای شبکه: {}"
+
+msgid "New this month"
+msgstr "جدید در این ماه"
+
+msgid "Next expires {}"
+msgstr "انقضای بعدی {}"
+
+msgid "Next week"
+msgstr "هفتهٔ آینده"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "کوکی نشست ChatGPT پیدا نشد. ورود به chatgpt.com را کامل کنید و سپس روی «گرفتن نشست» بزنید."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "کوکی نشست Claude پیدا نشد. ورود به claude.ai را کامل کنید و سپس روی «گرفتن نشست» بزنید."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "کوکی نشست Cursor پیدا نشد. تا دیدن داشبورد مصرف ورود را ادامه دهید و سپس روی «گرفتن نشست» بزنید."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "اشتراک Go در این حساب وجود ندارد (یا عضو دیگری صاحب صندلی Go است)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "سهمیهٔ Grok Bot در این حساب وجود ندارد. Grokbot به طرح Cursor یا SuperGrok نیاز دارد که آن را شامل شود."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "هنوز امروز فعالیتی از Grok، Grokbot، OpenCode، Cursor یا Claude ثبت نشده است."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "کوکی نشست کنسول OpenCode پیدا نشد. تا دیدن کنسول ورود را ادامه دهید و سپس روی «پایان ورود» بزنید."
+
+msgid "No OpenCode workspace on this account."
+msgstr "هیچ فضای کاری OpenCode در این حساب وجود ندارد."
+
+msgid "No activity recorded on this day."
+msgstr "فعالیتی در این روز ثبت نشده است."
+
+msgid "No budget"
+msgstr "بدون بودجه"
+
+msgid "No credit limit"
+msgstr "بدون سقف اعتبار"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "بدون سقف اعتبار — {} برای این کلید هزینه شده است"
+
+msgid "No installer was published — opening the release page."
+msgstr "نصب‌کننده‌ای منتشر نشده است — صفحهٔ انتشار باز می‌شود."
+
+msgid "No price"
+msgstr "بدون قیمت"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "هیچ کوکی نشستی پیدا نشد. ورود را کامل کنید و سپس روی «گرفتن نشست» بزنید."
+
+msgid "No usage data yet."
+msgstr "هنوز دادهٔ مصرفی وجود ندارد."
+
+msgid "No usage in last 5h"
+msgstr "مصرفی در 5 ساعت گذشته نیست"
+
+msgid "No usage recorded {}"
+msgstr "مصرفی ثبت نشده {}"
+
+msgid "No usage yet · {}% today"
+msgstr "هنوز مصرفی نیست · {}% امروز"
+
+msgid "No usage yet · {}%/day"
+msgstr "هنوز مصرفی نیست · {}% در روز"
+
+msgid "No {} data yet"
+msgstr "هنوز دادهٔ {} وجود ندارد"
+
+msgid "No {} history"
+msgstr "تاریخچهٔ {} وجود ندارد"
+
+msgid "No {} history (recorded since {})"
+msgstr "تاریخچهٔ {} وجود ندارد (ثبت از {})"
+
+msgid "None"
+msgstr "هیچ"
+
+msgid "Not connected"
+msgstr "متصل نیست"
+
+msgid "Not signed in"
+msgstr "وارد نشده‌اید"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "اطلاع‌رسانی هنگام عبور مصرف از آستانه"
+
+msgid "Nov"
+msgstr "نوا"
+
+msgid "November"
+msgstr "نوامبر"
+
+msgid "Oct"
+msgstr "اکت"
+
+msgid "October"
+msgstr "اکتبر"
+
+msgid "On pace: nothing extra to use today"
+msgstr "طبق برنامه: امروز چیز اضافه‌ای برای مصرف نیست"
+
+msgid "Open Overview"
+msgstr "باز کردن نمای کلی"
+
+msgid "Open {}"
+msgstr "باز کردن {}"
+
+msgid "OpenCode console"
+msgstr "کنسول OpenCode"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "پایگاه دادهٔ مصرف OpenCode در {} پیدا نشد. برای ردیابی مصرف، OpenCode را نصب و استفاده کنید."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter کلید API را رد کرد. آن را بررسی یا جایگزین کنید."
+
+msgid "Other"
+msgstr "سایر"
+
+msgid "Output"
+msgstr "خروجی"
+
+msgid "Output tokens"
+msgstr "توکن‌های خروجی"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "{}% بیشتر از حد: برای کفایت تا پایان ماه مصرف را کم کنید"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "{}% بیشتر از حد: برای کفایت تا پایان هفته مصرف را کم کنید"
+
+msgid "Over today's allowance"
+msgstr "بیش از سهمیهٔ امروز"
+
+msgid "Paste"
+msgstr "چسباندن"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "یک کلید API بچسبانید (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "برای ردیابی هزینه در برابر اعتبار خریداری‌شده، یک کلید API از OpenRouter بچسبانید."
+
+msgid "Previous week"
+msgstr "هفتهٔ قبل"
+
+msgid "Providers"
+msgstr "ارائه‌دهندگان"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "ارائه‌دهندگانی که هشدار زیر نظر دارد در پس‌زمینه به‌روز می‌شوند."
+
+msgid "Quit TokenMon"
+msgstr "خروج از TokenMon"
+
+msgid "Rate limited. Retrying later."
+msgstr "تعداد درخواست‌ها محدود شده است. بعداً دوباره تلاش می‌شود."
+
+msgid "Re-authenticate…"
+msgstr "احراز هویت مجدد…"
+
+msgid "Refresh"
+msgstr "تازه‌سازی"
+
+msgid "Refreshing…"
+msgstr "در حال تازه‌سازی…"
+
+msgid "Release carries no usable version tag"
+msgstr "نسخه برچسب نسخهٔ قابل‌استفاده ندارد"
+
+msgid "Release payload is too large"
+msgstr "حجم دادهٔ نسخه بیش از حد بزرگ است"
+
+msgid "Reload"
+msgstr "بارگیری مجدد"
+
+msgid "Remaining"
+msgstr "باقی‌مانده"
+
+msgid "Replace API Key…"
+msgstr "جایگزینی کلید API…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "درخواست توسط بررسی محافظت در برابر ربات مسدود شد (HTTP {}). دوباره تلاش می‌شود."
+
+msgid "Request cancelled"
+msgstr "درخواست لغو شد"
+
+msgid "Resets 1 hour ago"
+msgstr "بازنشانی 1 ساعت پیش"
+
+msgid "Resets 1 minute ago"
+msgstr "بازنشانی 1 دقیقه پیش"
+
+msgid "Resets 1 second ago"
+msgstr "بازنشانی 1 ثانیه پیش"
+
+msgid "Resets available"
+msgstr "بازنشانی در دسترس است"
+
+msgid "Resets in 1 hour"
+msgstr "بازنشانی تا 1 ساعت دیگر"
+
+msgid "Resets in 1 minute"
+msgstr "بازنشانی تا 1 دقیقه دیگر"
+
+msgid "Resets in 1 second"
+msgstr "بازنشانی تا 1 ثانیه دیگر"
+
+msgid "Resets in {} days"
+msgstr "بازنشانی تا {} روز دیگر"
+
+msgid "Resets in {} hours"
+msgstr "بازنشانی تا {} ساعت دیگر"
+
+msgid "Resets in {} minutes"
+msgstr "بازنشانی تا {} دقیقه دیگر"
+
+msgid "Resets in {} seconds"
+msgstr "بازنشانی تا {} ثانیه دیگر"
+
+msgid "Resets now"
+msgstr "هم‌اکنون بازنشانی می‌شود"
+
+msgid "Resets tomorrow"
+msgstr "بازنشانی فردا"
+
+msgid "Resets yesterday"
+msgstr "بازنشانی دیروز"
+
+msgid "Resets {}"
+msgstr "بازنشانی {}"
+
+msgid "Resets {} days ago"
+msgstr "بازنشانی {} روز پیش"
+
+msgid "Resets {} hours ago"
+msgstr "بازنشانی {} ساعت پیش"
+
+msgid "Resets {} minutes ago"
+msgstr "بازنشانی {} دقیقه پیش"
+
+msgid "Resets {} seconds ago"
+msgstr "بازنشانی {} ثانیه پیش"
+
+msgid "Response error: {}"
+msgstr "خطای پاسخ: {}"
+
+msgid "Response too large"
+msgstr "پاسخ بیش از حد بزرگ است"
+
+msgid "Routines"
+msgstr "روال‌ها"
+
+msgid "Same as {}"
+msgstr "مانند {}"
+
+msgid "Sat"
+msgstr "شنب"
+
+msgid "Saturday"
+msgstr "شنبه"
+
+msgid "Save"
+msgstr "ذخیره"
+
+msgid "Save Key"
+msgstr "ذخیرهٔ کلید"
+
+msgid "Saved usage-limit resets"
+msgstr "بازنشانی‌های ذخیره‌شدهٔ سقف مصرف"
+
+msgid "Select All"
+msgstr "انتخاب همه"
+
+msgid "Sep"
+msgstr "سپت"
+
+msgid "September"
+msgstr "سپتامبر"
+
+msgid "Session expired. Please sign in again."
+msgstr "نشست منقضی شده است. لطفاً دوباره وارد شوید."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "نشست منقضی شده است. برای بارگیری مصرف دوباره وارد شوید."
+
+msgid "Session expired. Sign in again."
+msgstr "نشست منقضی شده است. دوباره وارد شوید."
+
+msgid "Settings"
+msgstr "تنظیمات"
+
+msgid "Settings…"
+msgstr "تنظیمات…"
+
+msgid "Show TokenMon"
+msgstr "نمایش TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "نمایش TokenMon در منوی کلیک راست دسکتاپ"
+
+msgid "Show less"
+msgstr "نمایش کمتر"
+
+msgid "Show selected provider only"
+msgstr "فقط نمایش ارائه‌دهندهٔ انتخاب‌شده"
+
+msgid "Showing data from {} ago."
+msgstr "نمایش داده‌های {} پیش."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "برآورد محلی نمایش داده می‌شود. برای مصرف رسمی Go وارد OpenCode شوید."
+
+msgid "Sign In Again…"
+msgstr "ورود دوباره…"
+
+msgid "Sign In to {}…"
+msgstr "ورود به {}…"
+
+msgid "Sign In…"
+msgstr "ورود…"
+
+msgid "Sign Out"
+msgstr "خروج از حساب"
+
+msgid "Sign in to ChatGPT"
+msgstr "ورود به ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "ورود به Claude"
+
+msgid "Sign in to Cursor"
+msgstr "ورود به Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "برای بارگیری سهمیهٔ Grokbot وارد Cursor شوید."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "برای بارگیری سهمیهٔ هفتگی Grokbot وارد Cursor شوید. Grokbot از طریق Cursor صورت‌حساب می‌شود، حتی وقتی طرح SuperGrok هزینهٔ آن را می‌پردازد."
+
+msgid "Sign in to Grok"
+msgstr "ورود به Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "ورود به OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "برای بارگیری مصرف 5 ساعته و هفتگی Codex وارد chatgpt.com شوید."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "برای بارگیری مصرف 5 ساعته و هفتگی خود وارد claude.ai شوید."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "برای بارگیری مصرف Total، Auto و API وارد cursor.com شوید."
+
+msgid "Sign in to load usage."
+msgstr "برای بارگیری مصرف وارد شوید."
+
+msgid "Sign in to load your usage."
+msgstr "برای بارگیری مصرف خود وارد شوید."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "برای بارگیری مصرف رسمی Go وارد کنسول OpenCode شوید."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "برای بارگیری مصرف رسمی چرخشی، هفتگی و ماهانه وارد کنسول OpenCode شوید."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "وارد کنسول OpenCode شوید. این پنجره پس از رسیدن به فضای کاری شما خودش کامل می‌شود."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "وارد حساب ChatGPT خود شوید. این پنجره پس از بازگشت به chatgpt.com خودش کامل می‌شود."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "وارد حساب Claude خود شوید. این پنجره پس از بازگشت به claude.ai خودش کامل می‌شود."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "وارد حساب Cursor خود شوید. این پنجره پس از رسیدن به داشبورد خودش کامل می‌شود."
+
+msgid "Sign in to {} to load usage."
+msgstr "برای بارگیری مصرف وارد {} شوید."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "با حساب Grok / xAI خود وارد شوید. این پنجره پس از بازگشت به grok.com خودش کامل می‌شود."
+
+msgid "Sign out"
+msgstr "خروج از حساب"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "ورود باز نشد: پیکربندی ورود نامعتبر است ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "ورود باز نشد: Microsoft Edge WebView2 Runtime موجود نیست یا اجرا نشد. آن را از {} نصب کنید و دوباره امتحان کنید."
+
+msgid "Sign-in is not available on this system."
+msgstr "ورود در این سامانه در دسترس نیست."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "به‌جای توکن نشست، صفحهٔ ورود برگردانده شد"
+
+msgid "Sign-in popup"
+msgstr "پنجرهٔ بازشوی ورود"
+
+msgid "Signature verification is only available on Windows."
+msgstr "تأیید امضا فقط در Windows در دسترس است."
+
+msgid "Signed In"
+msgstr "وارد شده"
+
+msgid "Signed in"
+msgstr "وارد شده"
+
+msgid "Signed in as {}"
+msgstr "وارد شده با {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "وارد شده‌اید — در انتظار دادهٔ مصرف."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "وارد شده‌اید؟ برای تکمیل، «پایان ورود» را انتخاب کنید."
+
+msgid "Spend this month"
+msgstr "هزینهٔ این ماه"
+
+msgid "Spent today"
+msgstr "هزینهٔ امروز"
+
+msgid "Startup and Appearance"
+msgstr "راه‌اندازی و ظاهر"
+
+msgid "Stats"
+msgstr "آمار"
+
+msgid "Stop"
+msgstr "توقف"
+
+msgid "Sun"
+msgstr "یکش"
+
+msgid "Sunday"
+msgstr "یکشنبه"
+
+msgid "SuperGrok Categories"
+msgstr "دسته‌های SuperGrok"
+
+msgid "SuperGrok History"
+msgstr "تاریخچهٔ SuperGrok"
+
+msgid "System"
+msgstr "سیستم"
+
+msgid "System default"
+msgstr "پیش‌فرض سیستم"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "این شبیه کلید OpenRouter نیست (باید با sk-or-… شروع شود)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "کنسول OpenCode دسترسی به این فضای کاری را رد کرد."
+
+msgid "The app has no folder."
+msgstr "برنامه پوشه‌ای ندارد."
+
+msgid "The download does not declare a readable version."
+msgstr "فایل دانلودشده نسخهٔ قابل‌خواندن اعلام نمی‌کند."
+
+msgid "The download does not match the release checksum."
+msgstr "فایل دانلودشده با جمع‌کنترلی نسخه مطابقت ندارد."
+
+msgid "The download has no readable Info.plist."
+msgstr "فایل دانلودشده Info.plist قابل‌خواندن ندارد."
+
+msgid "The download is not TokenMon."
+msgstr "فایل دانلودشده TokenMon نیست."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "فایل دانلودشده برنامهٔ TokenMon امضاشده توسط همان توسعه‌دهنده نیست."
+
+msgid "The download is not a Windows installer."
+msgstr "فایل دانلودشده نصب‌کنندهٔ Windows نیست."
+
+msgid "The download is not a Windows program."
+msgstr "فایل دانلودشده برنامهٔ Windows نیست."
+
+msgid "The download is not newer than this version."
+msgstr "فایل دانلودشده جدیدتر از این نسخه نیست."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "فایل دانلودشده توسط ناشر مورد اعتماد امضا نشده است."
+
+msgid "The download is not the version the release announced."
+msgstr "فایل دانلودشده همان نسخه‌ای نیست که انتشار اعلام کرده بود."
+
+msgid "The executable has no folder."
+msgstr "فایل اجرایی پوشه ندارد."
+
+msgid "The installer could not be read."
+msgstr "خواندن نصب‌کننده ممکن نشد."
+
+msgid "The installer does not declare a readable version."
+msgstr "نصب‌کننده نسخهٔ قابل‌خواندن اعلام نمی‌کند."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "نوار منو فقط نماد، درصد و نوار مصرف ارائه‌دهندهٔ فعال را نشان می‌دهد."
+
+msgid "The package changed after it was verified."
+msgstr "بسته پس از تأیید تغییر کرده است."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "فایل انتشار در GitHub میزبانی نشده است."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "فایل انتشار از نسخه‌های GitHub این پروژه نیست."
+
+msgid "The release file is unexpectedly large."
+msgstr "فایل انتشار به‌طور غیرمنتظره‌ای بزرگ است."
+
+msgid "The release file was not available."
+msgstr "فایل انتشار در دسترس نبود."
+
+msgid "The release has no app zip."
+msgstr "نسخه فایل zip برنامه ندارد."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "نسخه جمع‌کنترلی برای تأیید ندارد — صفحهٔ انتشار باز می‌شود."
+
+msgid "The release zip contains a symbolic link."
+msgstr "فایل zip نسخه شامل پیوند نمادین است."
+
+msgid "The release zip contains an unsafe path."
+msgstr "فایل zip نسخه شامل مسیر ناامن است."
+
+msgid "The release zip could not be opened."
+msgstr "فایل zip نسخه باز نشد."
+
+msgid "The release zip could not be read."
+msgstr "فایل zip نسخه خوانده نشد."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "فایل zip نسخه در سطح بالا شامل {} نیست."
+
+msgid "The release zip has too many files."
+msgstr "فایل zip نسخه فایل‌های بیش از حد دارد."
+
+msgid "The release zip is unexpectedly large."
+msgstr "فایل zip نسخه به‌طور غیرمنتظره‌ای بزرگ است."
+
+msgid "The signature could not be checked."
+msgstr "بررسی امضا ممکن نشد."
+
+msgid "The update failed verification: {}"
+msgstr "تأیید به‌روزرسانی ناموفق بود: {}"
+
+msgid "Theme"
+msgstr "پوسته"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "این بیلد شمارهٔ نسخه‌ای برای مقایسه ندارد — صفحهٔ انتشار باز می‌شود."
+
+msgid "This build has no version number to compare."
+msgstr "این بیلد شمارهٔ نسخه‌ای برای مقایسه ندارد."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "این کلید سقف اعتبار ندارد، بنابراین مصرف فقط به‌صورت هزینه نمایش داده می‌شود."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "این طرح سهمیهٔ Bot ندارد — مصرف به‌صورت درخواستی صورت‌حساب می‌شود."
+
+msgid "This {}"
+msgstr "این {}"
+
+msgid "Thu"
+msgstr "پنج"
+
+msgid "Thursday"
+msgstr "پنجشنبه"
+
+msgid "TokenMon Alert"
+msgstr "هشدار TokenMon"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon نمی‌تواند خودش را از این پوشه جایگزین کند."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon نتوانست نماد نوار وظیفه را بسازد ({}).\n\nاگر Windows Explorer هنوز در حال شروع است، چند لحظهٔ دیگر TokenMon را دوباره اجرا کنید. گزارش در {} است."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon نتوانست خودش را راه‌اندازی کند ({}).\n\nگزارش در {} است."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon نتوانست کانال تک‌نمونه‌ای خود را راه‌اندازی کند ({}).\n\nگزارش در {} است."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon شروع نشد"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon سرور ندارد و هرگز گذرواژه‌های شما را نمی‌خواند یا ذخیره نمی‌کند. هنگام ورود، صفحهٔ خود ارائه‌دهنده ورود شما را انجام می‌دهد؛ TokenMon فقط نشستی را که نیاز دارد نگه می‌دارد، همیشه با حساب Windows شما (محافظت از داده در Windows) روی همین رایانه در %LOCALAPPDATA%\\TokenMon رمزگذاری‌شده. این نشست فقط به ارائه‌دهنده‌ای که به آن تعلق دارد ارسال می‌شود و خروج از حساب آن را حذف می‌کند."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} نصب شد. برای تکمیل، TokenMon را ببندید و دوباره باز کنید."
+
+msgid "Tokens this month"
+msgstr "توکن‌های این ماه"
+
+msgid "Top Models by Spend"
+msgstr "برترین مدل‌ها بر اساس هزینه"
+
+msgid "Total"
+msgstr "مجموع"
+
+msgid "Total spend"
+msgstr "مجموع هزینه"
+
+msgid "Total spent"
+msgstr "مجموع هزینه‌شده"
+
+msgid "Total tokens"
+msgstr "مجموع توکن‌ها"
+
+msgid "Try Again"
+msgstr "تلاش دوباره"
+
+msgid "Tue"
+msgstr "سه‌ش"
+
+msgid "Tuesday"
+msgstr "سه‌شنبه"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "برای نمایش زبانهٔ یک ارائه‌دهنده در منو، آن را روشن کنید. برای تعیین ترتیب زبانه‌ها، کارت‌های نمای کلی و نمودارهای نوار منو، یک ردیف را بکشید."
+
+msgid "Undo"
+msgstr "واگرد"
+
+msgid "Unexpected HTML response"
+msgstr "پاسخ HTML غیرمنتظره"
+
+msgid "Unexpected release payload"
+msgstr "دادهٔ نسخهٔ غیرمنتظره"
+
+msgid "Unrecognized Go status response."
+msgstr "پاسخ وضعیت Go شناسایی نشد."
+
+msgid "Up {}, {}"
+msgstr "افزایش {}، {}"
+
+msgid "Update available"
+msgstr "به‌روزرسانی موجود است"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "بررسی به‌روزرسانی ناموفق بود: به سقف نرخ GitHub رسیده‌ایم؛ بعداً دوباره تلاش می‌شود"
+
+msgid "Update check failed: {}"
+msgstr "بررسی به‌روزرسانی ناموفق بود: {}"
+
+msgid "Update to {}…"
+msgstr "به‌روزرسانی به {}…"
+
+msgid "Updates"
+msgstr "به‌روزرسانی‌ها"
+
+msgid "Usage Breakdown"
+msgstr "تفکیک مصرف"
+
+msgid "Usage Pool Monthly"
+msgstr "مخزن مصرف ماهانه"
+
+msgid "Usage Pool Weekly"
+msgstr "مخزن مصرف هفتگی"
+
+msgid "Usage Pool {}"
+msgstr "مخزن مصرف {}"
+
+msgid "Usage Today"
+msgstr "مصرف امروز"
+
+msgid "Usage Yesterday"
+msgstr "مصرف دیروز"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "درخواست مصرف ناموفق بود (HTTP {})."
+
+msgid "Usage {}"
+msgstr "مصرف {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "امروز تا {}% بیشتر مصرف کنید تا تا پایان ماه کفایت کند"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "امروز تا {}% بیشتر مصرف کنید تا تا پایان هفته کفایت کند"
+
+msgid "Version {}"
+msgstr "نسخهٔ {}"
+
+msgid "View all"
+msgstr "نمایش همه"
+
+msgid "Voice"
+msgstr "صدا"
+
+msgid "Wed"
+msgstr "چها"
+
+msgid "Wednesday"
+msgstr "چهارشنبه"
+
+msgid "Weekly"
+msgstr "هفتگی"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "مصرف هفتگی SuperGrok در {}% است (آستانه {}%)."
+
+msgid "Weekly · {}"
+msgstr "هفتگی · {}"
+
+msgid "While idle"
+msgstr "هنگام بیکاری"
+
+msgid "While menu is open"
+msgstr "هنگام باز بودن منو"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows از باز شدن این فایل دانلودشدهٔ امضانشده جلوگیری می‌کند."
+
+msgid "Yes"
+msgstr "بله"
+
+msgid "You"
+msgstr "شما"
+
+msgid "You're up to date."
+msgstr "نسخهٔ شما به‌روز است."
+
+msgid "about {}"
+msgstr "حدود {}"
+
+msgid "no listed price"
+msgstr "بدون قیمت فهرست‌شده"
+
+msgid "on this {}"
+msgstr "روی این {}"
+
+msgid "revealed"
+msgstr "آشکار"
+
+msgid "tokens"
+msgstr "توکن"
+
+msgid "tokens on this {}"
+msgstr "توکن‌ها روی این {}"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "نمودار میله‌ای {}"
+
+msgid "{} days"
+msgstr "{} روز"
+
+msgid "{} hours"
+msgstr "{} ساعت"
+
+msgid "{} hr"
+msgstr "{} ساعت"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} درخواست‌ها را محدود می‌کند. بعداً دوباره تلاش می‌شود."
+
+msgid "{} less than {}"
+msgstr "{} کمتر از {}"
+
+msgid "{} min"
+msgstr "{} دقیقه"
+
+msgid "{} minutes"
+msgstr "{} دقیقه"
+
+msgid "{} more than {}"
+msgstr "{} بیشتر از {}"
+
+msgid "{} network error: {}"
+msgstr "خطای شبکهٔ {}: {}"
+
+msgid "{} of credits left"
+msgstr "{} اعتبار باقی مانده"
+
+msgid "{} of {} · {} left"
+msgstr "{} از {} · {} باقی‌مانده"
+
+msgid "{} on this {}"
+msgstr "{} روی این {}"
+
+msgid "{} response error: {}"
+msgstr "خطای پاسخ {}: {}"
+
+msgid "{} sec"
+msgstr "{} ثانیه"
+
+msgid "{} session expired. Sign in again."
+msgstr "نشست {} منقضی شده است. دوباره وارد شوید."
+
+msgid "{} tokens"
+msgstr "{} توکن"
+
+msgid "{} tokens on this {}"
+msgstr "{} توکن روی این {}"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "مصرف {} در {}% است (آستانه {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} در برابر {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} در برابر {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% از بازهٔ 5 ساعته"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% از هفتگی"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% از سهم هفتگی"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{}% مصرف‌شده"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{}% از ماهانه · {}% از سهمیهٔ روزانه"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{}% از مخزن ماهانهٔ قبلی"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{}% از مخزن هفتگی قبلی"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{}% از هفتگی · {}% از سهمیهٔ روزانه"
+
+msgid "{}, about {}"
+msgstr "{}، حدود {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}، {}: {} {}، {}"
+
+msgid "{}-Day Window"
+msgstr "بازهٔ {} روزه"
+
+msgid "{}-Hour Window"
+msgstr "بازهٔ {} ساعته"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} توکن"
+
+msgid "{}a"
+msgstr "{} ق.ظ"
+
+msgid "{}p"
+msgstr "{} ب.ظ"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— اعتبار"
+
+msgid "— Monthly"
+msgstr "— ماهانه"
+
+msgid "— Weekly"
+msgstr "— هفتگی"
+
+msgid "← Back"
+msgstr "← بازگشت"

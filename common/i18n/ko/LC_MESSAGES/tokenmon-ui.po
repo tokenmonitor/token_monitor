@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ko\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "일일 허용량 {}% 중 0%"
+
+msgid "1 day"
+msgstr "1일"
+
+msgid "1 hour"
+msgstr "1시간"
+
+msgid "1 minute"
+msgstr "1분"
+
+msgid "5-Hour"
+msgstr "5시간"
+
+msgid "5-Hour Window"
+msgstr "5시간 구간"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API(기타 모델)"
+
+msgid "Account credits"
+msgstr "계정 크레딧"
+
+msgid "Accounts"
+msgstr "계정"
+
+msgid "Add Key"
+msgstr "키 추가"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "사용량을 불러오려면 OpenRouter API 키를 추가하세요."
+
+msgid "Alert at {}%"
+msgstr "{}%에서 알림"
+
+msgid "Alerts"
+msgstr "알림"
+
+msgid "Apr"
+msgstr "4월"
+
+msgid "April"
+msgstr "4월"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "TokenMon을 종료하시겠습니까?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "{}에서 로그아웃하시겠습니까?"
+
+msgid "Aug"
+msgstr "8월"
+
+msgid "August"
+msgstr "8월"
+
+msgid "Auto"
+msgstr "자동"
+
+msgid "Auto + Composer"
+msgstr "자동 + Composer"
+
+msgid "Back"
+msgstr "뒤로"
+
+msgid "Back to the sign-in page"
+msgstr "로그인 페이지로 돌아가기"
+
+msgid "Bars update between polls · week totals above"
+msgstr "막대는 조회 사이에도 업데이트됩니다 · 위는 주간 합계"
+
+msgid "Bot to Bot"
+msgstr "봇 대 봇"
+
+msgid "Cache read"
+msgstr "캐시 읽기"
+
+msgid "Cache write"
+msgstr "캐시 쓰기"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Grok 세부 내역에 표시할 카테고리입니다."
+
+msgid "Chat"
+msgstr "채팅"
+
+msgid "Check automatically"
+msgstr "자동으로 확인"
+
+msgid "Check for Updates"
+msgstr "업데이트 확인"
+
+msgid "Checking for updates…"
+msgstr "업데이트 확인 중…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "GitHub에서 새 릴리스를 확인합니다. 업데이트하면 릴리스를 다운로드하여 현재 TokenMon을 교체합니다."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "메뉴 막대에 고정할 그래프를 선택하세요."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "세션에서 Claude 조직 ID를 찾을 수 없습니다. 다시 로그인하세요."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "기록을 지워도 SuperGrok 주간 풀은 초기화되지 않습니다."
+
+msgid "Clear…"
+msgstr "지우기…"
+
+msgid "Close popup"
+msgstr "팝업 닫기"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "현재 이 계정의 Codex 접근이 차단되어 있습니다."
+
+msgid "Collapsed"
+msgstr "접기"
+
+msgid "Complete sign-in in the popup above."
+msgstr "위의 팝업에서 로그인을 완료하세요."
+
+msgid "Connected with an API key"
+msgstr "API 키로 연결됨"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "콘솔을 가져오지 못했습니다 — 로컬 추정치를 표시합니다."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "콘솔 세션이 만료되었습니다 — 로컬 추정치를 표시합니다. 정확한 수치를 보려면 다시 로그인하세요."
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "Could not build the window: {}"
+msgstr "창을 만들 수 없습니다: {}"
+
+msgid "Could not download the update: {}"
+msgstr "업데이트를 다운로드할 수 없습니다: {}"
+
+msgid "Could not install the update: {}"
+msgstr "업데이트를 설치할 수 없습니다: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "OpenCode 사용량 데이터베이스를 열 수 없습니다: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "사용량 응답을 구문 분석할 수 없습니다: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "OpenCode 사용량을 읽을 수 없습니다: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "OpenCode 작업 공간을 읽을 수 없습니다."
+
+msgid "Could not read local OpenCode usage."
+msgstr "로컬 OpenCode 사용량을 읽을 수 없습니다."
+
+msgid "Could not read the update: {}"
+msgstr "업데이트 정보를 읽을 수 없습니다: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "내장 브라우저를 시작할 수 없습니다: {}"
+
+msgid "Could not write the export: {}"
+msgstr "내보내기 파일을 쓸 수 없습니다: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "로그인된 세션을 아직 찾을 수 없습니다. 로그인을 마친 후 다시 시도하세요."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "로그인 정보를 안전하게 저장할 수 없습니다. TokenMon은 자격 증명을 암호화하지 않고 저장하지 않습니다. Windows 계정에서 데이터 보호를 사용할 수 있는지 확인한 후 다시 시도하세요."
+
+msgid "Credit Budget"
+msgstr "크레딧 예산"
+
+msgid "Credit limit"
+msgstr "크레딧 한도"
+
+msgid "Credits purchased"
+msgstr "구매한 크레딧"
+
+msgid "Credits used"
+msgstr "사용한 크레딧"
+
+msgid "Cursor dashboard"
+msgstr "Cursor 대시보드"
+
+msgid "Cut"
+msgstr "잘라내기"
+
+msgid "Daily"
+msgstr "일간"
+
+msgid "Daily Budget"
+msgstr "일일 예산"
+
+msgid "Dark"
+msgstr "다크"
+
+msgid "Data"
+msgstr "데이터"
+
+msgid "Dec"
+msgstr "12월"
+
+msgid "December"
+msgstr "12월"
+
+msgid "Down {}, {}"
+msgstr "{}, {} 감소"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "TokenMon {} 다운로드, 확인 및 설치"
+
+msgid "Edit"
+msgstr "편집"
+
+msgid "Empty usage response from Grok."
+msgstr "Grok에서 빈 사용량 응답이 왔습니다."
+
+msgid "Enter an OpenRouter API key."
+msgstr "OpenRouter API 키를 입력하세요."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "로컬 세션 기준 추정치입니다 — 콘솔의 정확한 수치를 보려면 로그인하세요."
+
+msgid "Expanded"
+msgstr "펼침"
+
+msgid "Expected JSON object"
+msgstr "JSON 객체가 필요합니다"
+
+msgid "Expected events JSON object"
+msgstr "이벤트 JSON 객체가 필요합니다"
+
+msgid "Export history"
+msgstr "기록 내보내기"
+
+msgid "Feb"
+msgstr "2월"
+
+msgid "February"
+msgstr "2월"
+
+msgid "Finish Sign-In"
+msgstr "로그인 완료"
+
+msgid "Finishing sign-in…"
+msgstr "로그인을 완료하는 중…"
+
+msgid "Finishing…"
+msgstr "완료하는 중…"
+
+msgid "Forward →"
+msgstr "앞으로 →"
+
+msgid "Fri"
+msgstr "금"
+
+msgid "Friday"
+msgstr "금요일"
+
+msgid "General"
+msgstr "일반"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "이 Cursor 계정에서는 Grok Bot을 사용할 수 없습니다."
+
+msgid "Grok categories"
+msgstr "Grok 카테고리"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot은 Cursor 계정을 사용합니다."
+
+msgid "Group chats"
+msgstr "그룹 채팅"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "기록 저장소를 사용할 수 없습니다 — 사용량은 이 세션에서만 유지되며 다시 실행하면 사라집니다."
+
+msgid "Hourly"
+msgstr "시간별"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "입력"
+
+msgid "Input tokens"
+msgstr "입력 토큰"
+
+msgid "Installing TokenMon {}"
+msgstr "TokenMon {} 설치 중"
+
+msgid "Installing update…"
+msgstr "업데이트 설치 중…"
+
+msgid "Jan"
+msgstr "1월"
+
+msgid "January"
+msgstr "1월"
+
+msgid "Jul"
+msgstr "7월"
+
+msgid "July"
+msgstr "7월"
+
+msgid "Jun"
+msgstr "6월"
+
+msgid "June"
+msgstr "6월"
+
+msgid "Key limit"
+msgstr "키 한도"
+
+msgid "Key spending limit"
+msgstr "키 지출 한도"
+
+msgid "Language"
+msgstr "언어"
+
+msgid "Last refresh: {}"
+msgstr "마지막 새로 고침: {}"
+
+msgid "Launch at Login"
+msgstr "로그인 시 실행"
+
+msgid "Light"
+msgstr "라이트"
+
+msgid "Limit reached · Reset time passed"
+msgstr "한도 도달 · 초기화 시간이 지났습니다"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "한도 도달 · 초기화 시간을 알 수 없습니다"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "한도 도달 · 1분 이내에 초기화"
+
+msgid "Limit reached · Resets in {}"
+msgstr "한도 도달 · {} 후 초기화"
+
+msgid "Limit reached · Window not reported"
+msgstr "한도 도달 · 구간 정보가 없습니다"
+
+msgid "Local estimate"
+msgstr "로컬 추정치"
+
+msgid "Local history"
+msgstr "로컬 기록"
+
+msgid "Malformed response body"
+msgstr "잘못된 형식의 응답 본문"
+
+msgid "Malformed session payload"
+msgstr "잘못된 형식의 세션 페이로드"
+
+msgid "Mar"
+msgstr "3월"
+
+msgid "March"
+msgstr "3월"
+
+msgid "May"
+msgstr "5월"
+
+msgid "Menu Bar"
+msgstr "메뉴 막대"
+
+msgid "Mixed"
+msgstr "혼합"
+
+msgid "Models This Month"
+msgstr "이번 달 모델"
+
+msgid "Mon"
+msgstr "월"
+
+msgid "Monday"
+msgstr "월요일"
+
+msgid "Monthly"
+msgstr "월간"
+
+msgid "Monthly spend"
+msgstr "월간 지출"
+
+msgid "Network error: {}"
+msgstr "네트워크 오류: {}"
+
+msgid "New this month"
+msgstr "이번 달 신규"
+
+msgid "Next expires {}"
+msgstr "다음 만료 {}"
+
+msgid "Next week"
+msgstr "다음 주"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "ChatGPT 세션 쿠키를 찾을 수 없습니다. chatgpt.com 로그인을 마친 후 '세션 가져오기'를 클릭하세요."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Claude 세션 쿠키를 찾을 수 없습니다. claude.ai 로그인을 마친 후 '세션 가져오기'를 클릭하세요."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Cursor 세션 쿠키를 찾을 수 없습니다. 사용량 대시보드가 표시될 때까지 로그인한 후 '세션 가져오기'를 클릭하세요."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "이 계정에는 Go 구독이 없습니다(또는 다른 구성원이 Go 좌석을 사용 중입니다)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "이 계정에는 Grok Bot 허용량이 없습니다. Grokbot을 사용하려면 이를 포함하는 Cursor 또는 SuperGrok 플랜이 필요합니다."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "오늘은 아직 Grok, Grokbot, OpenCode, Cursor, Claude 활동이 없습니다."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "OpenCode 콘솔 세션 쿠키를 찾을 수 없습니다. 콘솔이 표시될 때까지 로그인한 후 '로그인 완료'를 클릭하세요."
+
+msgid "No OpenCode workspace on this account."
+msgstr "이 계정에는 OpenCode 작업 공간이 없습니다."
+
+msgid "No activity recorded on this day."
+msgstr "이 날짜에 기록된 활동이 없습니다."
+
+msgid "No budget"
+msgstr "예산 없음"
+
+msgid "No credit limit"
+msgstr "크레딧 한도 없음"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "크레딧 한도 없음 — 이 키로 {} 사용"
+
+msgid "No installer was published — opening the release page."
+msgstr "설치 프로그램이 게시되지 않았습니다 — 릴리스 페이지를 엽니다."
+
+msgid "No price"
+msgstr "가격 없음"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "세션 쿠키를 찾을 수 없습니다. 로그인을 마친 후 '세션 가져오기'를 클릭하세요."
+
+msgid "No usage data yet."
+msgstr "아직 사용량 데이터가 없습니다."
+
+msgid "No usage in last 5h"
+msgstr "최근 5시간 동안 사용량 없음"
+
+msgid "No usage recorded {}"
+msgstr "{} 기록된 사용량 없음"
+
+msgid "No usage yet · {}% today"
+msgstr "사용량 없음 · 오늘 {}%"
+
+msgid "No usage yet · {}%/day"
+msgstr "사용량 없음 · {}%/일"
+
+msgid "No {} data yet"
+msgstr "아직 {} 데이터가 없습니다"
+
+msgid "No {} history"
+msgstr "{} 기록 없음"
+
+msgid "No {} history (recorded since {})"
+msgstr "{} 기록 없음({}부터 기록)"
+
+msgid "None"
+msgstr "없음"
+
+msgid "Not connected"
+msgstr "연결되지 않음"
+
+msgid "Not signed in"
+msgstr "로그인되지 않음"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "사용량이 임계값을 초과하면 알림"
+
+msgid "Nov"
+msgstr "11월"
+
+msgid "November"
+msgstr "11월"
+
+msgid "Oct"
+msgstr "10월"
+
+msgid "October"
+msgstr "10월"
+
+msgid "On pace: nothing extra to use today"
+msgstr "페이스 양호: 오늘 추가로 사용할 양 없음"
+
+msgid "Open Overview"
+msgstr "개요 열기"
+
+msgid "Open {}"
+msgstr "{} 열기"
+
+msgid "OpenCode console"
+msgstr "OpenCode 콘솔"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "{}에서 OpenCode 사용량 데이터베이스를 찾을 수 없습니다. OpenCode를 설치하고 사용하면 사용량을 추적할 수 있습니다."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter에서 API 키를 거부했습니다. 키를 확인하거나 교체하세요."
+
+msgid "Other"
+msgstr "기타"
+
+msgid "Output"
+msgstr "출력"
+
+msgid "Output tokens"
+msgstr "출력 토큰"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "{}% 초과: 이번 달을 버티려면 줄이세요"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "{}% 초과: 이번 주를 버티려면 줄이세요"
+
+msgid "Over today's allowance"
+msgstr "오늘 허용량 초과"
+
+msgid "Paste"
+msgstr "붙여넣기"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "API 키 붙여넣기 (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "구매한 크레딧 대비 지출을 추적하려면 OpenRouter API 키를 붙여넣으세요."
+
+msgid "Previous week"
+msgstr "지난주"
+
+msgid "Providers"
+msgstr "제공업체"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "알림이 감시하는 제공업체는 백그라운드에서 계속 새로 고쳐집니다."
+
+msgid "Quit TokenMon"
+msgstr "TokenMon 종료"
+
+msgid "Rate limited. Retrying later."
+msgstr "요청 한도에 도달했습니다. 나중에 다시 시도합니다."
+
+msgid "Re-authenticate…"
+msgstr "다시 인증…"
+
+msgid "Refresh"
+msgstr "새로 고침"
+
+msgid "Refreshing…"
+msgstr "새로 고치는 중…"
+
+msgid "Release carries no usable version tag"
+msgstr "릴리스에 사용할 수 있는 버전 태그가 없습니다"
+
+msgid "Release payload is too large"
+msgstr "릴리스 페이로드가 너무 큽니다"
+
+msgid "Reload"
+msgstr "다시 로드"
+
+msgid "Remaining"
+msgstr "남음"
+
+msgid "Replace API Key…"
+msgstr "API 키 교체…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "봇 차단 검사로 요청이 차단되었습니다(HTTP {}). 다시 시도합니다."
+
+msgid "Request cancelled"
+msgstr "요청이 취소되었습니다"
+
+msgid "Resets 1 hour ago"
+msgstr "1시간 전에 초기화됨"
+
+msgid "Resets 1 minute ago"
+msgstr "1분 전에 초기화됨"
+
+msgid "Resets 1 second ago"
+msgstr "1초 전에 초기화됨"
+
+msgid "Resets available"
+msgstr "초기화 가능"
+
+msgid "Resets in 1 hour"
+msgstr "1시간 후 초기화"
+
+msgid "Resets in 1 minute"
+msgstr "1분 후 초기화"
+
+msgid "Resets in 1 second"
+msgstr "1초 후 초기화"
+
+msgid "Resets in {} days"
+msgstr "{}일 후 초기화"
+
+msgid "Resets in {} hours"
+msgstr "{}시간 후 초기화"
+
+msgid "Resets in {} minutes"
+msgstr "{}분 후 초기화"
+
+msgid "Resets in {} seconds"
+msgstr "{}초 후 초기화"
+
+msgid "Resets now"
+msgstr "지금 초기화"
+
+msgid "Resets tomorrow"
+msgstr "내일 초기화"
+
+msgid "Resets yesterday"
+msgstr "어제 초기화됨"
+
+msgid "Resets {}"
+msgstr "{} 초기화"
+
+msgid "Resets {} days ago"
+msgstr "{}일 전에 초기화됨"
+
+msgid "Resets {} hours ago"
+msgstr "{}시간 전에 초기화됨"
+
+msgid "Resets {} minutes ago"
+msgstr "{}분 전에 초기화됨"
+
+msgid "Resets {} seconds ago"
+msgstr "{}초 전에 초기화됨"
+
+msgid "Response error: {}"
+msgstr "응답 오류: {}"
+
+msgid "Response too large"
+msgstr "응답이 너무 큽니다"
+
+msgid "Routines"
+msgstr "루틴"
+
+msgid "Same as {}"
+msgstr "{}과(와) 동일"
+
+msgid "Sat"
+msgstr "토"
+
+msgid "Saturday"
+msgstr "토요일"
+
+msgid "Save"
+msgstr "저장"
+
+msgid "Save Key"
+msgstr "키 저장"
+
+msgid "Saved usage-limit resets"
+msgstr "저장된 사용 한도 초기화"
+
+msgid "Select All"
+msgstr "모두 선택"
+
+msgid "Sep"
+msgstr "9월"
+
+msgid "September"
+msgstr "9월"
+
+msgid "Session expired. Please sign in again."
+msgstr "세션이 만료되었습니다. 다시 로그인하세요."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "세션이 만료되었습니다. 사용량을 불러오려면 다시 로그인하세요."
+
+msgid "Session expired. Sign in again."
+msgstr "세션이 만료되었습니다. 다시 로그인하세요."
+
+msgid "Settings"
+msgstr "설정"
+
+msgid "Settings…"
+msgstr "설정…"
+
+msgid "Show TokenMon"
+msgstr "TokenMon 보기"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "데스크탑 오른쪽 클릭 메뉴에 TokenMon 표시"
+
+msgid "Show less"
+msgstr "간단히 보기"
+
+msgid "Show selected provider only"
+msgstr "선택한 제공업체만 표시"
+
+msgid "Showing data from {} ago."
+msgstr "{} 전 데이터를 표시하고 있습니다."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "로컬 추정치를 표시합니다. 공식 OpenCode Go 사용량을 보려면 OpenCode에 로그인하세요."
+
+msgid "Sign In Again…"
+msgstr "다시 로그인…"
+
+msgid "Sign In to {}…"
+msgstr "{}에 로그인…"
+
+msgid "Sign In…"
+msgstr "로그인…"
+
+msgid "Sign Out"
+msgstr "로그아웃"
+
+msgid "Sign in to ChatGPT"
+msgstr "ChatGPT에 로그인"
+
+msgid "Sign in to Claude"
+msgstr "Claude에 로그인"
+
+msgid "Sign in to Cursor"
+msgstr "Cursor에 로그인"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Grokbot 허용량을 불러오려면 Cursor에 로그인하세요."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "주간 Grokbot 허용량을 불러오려면 Cursor에 로그인하세요. SuperGrok 플랜에서 비용을 지불하더라도 Grokbot은 Cursor를 통해 청구됩니다."
+
+msgid "Sign in to Grok"
+msgstr "Grok에 로그인"
+
+msgid "Sign in to OpenCode"
+msgstr "OpenCode에 로그인"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "5시간 및 주간 Codex 사용량을 불러오려면 chatgpt.com에 로그인하세요."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "5시간 및 주간 사용량을 불러오려면 claude.ai에 로그인하세요."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Total, Auto, API 사용량을 불러오려면 cursor.com에 로그인하세요."
+
+msgid "Sign in to load usage."
+msgstr "사용량을 불러오려면 로그인하세요."
+
+msgid "Sign in to load your usage."
+msgstr "사용량을 불러오려면 로그인하세요."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "공식 Go 사용량을 불러오려면 OpenCode 콘솔에 로그인하세요."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "공식 롤링, 주간, 월간 사용량을 불러오려면 OpenCode 콘솔에 로그인하세요."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "OpenCode 콘솔에 로그인하세요. 작업 공간에 도달하면 이 창은 자동으로 완료됩니다."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "ChatGPT 계정에 로그인하세요. chatgpt.com으로 돌아오면 이 창은 자동으로 완료됩니다."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Claude 계정에 로그인하세요. claude.ai로 돌아오면 이 창은 자동으로 완료됩니다."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Cursor 계정에 로그인하세요. 대시보드에 도달하면 이 창은 자동으로 완료됩니다."
+
+msgid "Sign in to {} to load usage."
+msgstr "사용량을 불러오려면 {}에 로그인하세요."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Grok / xAI 계정으로 로그인하세요. grok.com으로 돌아오면 이 창은 자동으로 완료됩니다."
+
+msgid "Sign out"
+msgstr "로그아웃"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "로그인을 열 수 없습니다: 로그인 구성이 잘못되었습니다({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "로그인을 열 수 없습니다: Microsoft Edge WebView2 런타임이 없거나 시작하지 못했습니다. {}에서 설치한 후 다시 시도하세요."
+
+msgid "Sign-in is not available on this system."
+msgstr "이 시스템에서는 로그인을 사용할 수 없습니다."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "세션 토큰 대신 로그인 페이지가 반환되었습니다"
+
+msgid "Sign-in popup"
+msgstr "로그인 팝업"
+
+msgid "Signature verification is only available on Windows."
+msgstr "서명 확인은 Windows에서만 사용할 수 있습니다."
+
+msgid "Signed In"
+msgstr "로그인됨"
+
+msgid "Signed in"
+msgstr "로그인됨"
+
+msgid "Signed in as {}"
+msgstr "{}(으)로 로그인됨"
+
+msgid "Signed in — waiting for usage data."
+msgstr "로그인됨 — 사용량 데이터를 기다리는 중입니다."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "로그인하셨나요? '로그인 완료'를 선택하여 마치세요."
+
+msgid "Spend this month"
+msgstr "이번 달 지출"
+
+msgid "Spent today"
+msgstr "오늘 지출"
+
+msgid "Startup and Appearance"
+msgstr "시작 및 모양"
+
+msgid "Stats"
+msgstr "통계"
+
+msgid "Stop"
+msgstr "중지"
+
+msgid "Sun"
+msgstr "일"
+
+msgid "Sunday"
+msgstr "일요일"
+
+msgid "SuperGrok Categories"
+msgstr "SuperGrok 카테고리"
+
+msgid "SuperGrok History"
+msgstr "SuperGrok 기록"
+
+msgid "System"
+msgstr "시스템"
+
+msgid "System default"
+msgstr "시스템 기본값"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "OpenRouter 키가 아닌 것 같습니다(sk-or-…로 시작해야 합니다)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "OpenCode 콘솔에서 이 작업 공간에 대한 접근을 거부했습니다."
+
+msgid "The app has no folder."
+msgstr "앱에 폴더가 없습니다."
+
+msgid "The download does not declare a readable version."
+msgstr "다운로드에 읽을 수 있는 버전이 선언되어 있지 않습니다."
+
+msgid "The download does not match the release checksum."
+msgstr "다운로드가 릴리스 체크섬과 일치하지 않습니다."
+
+msgid "The download has no readable Info.plist."
+msgstr "다운로드에 읽을 수 있는 Info.plist가 없습니다."
+
+msgid "The download is not TokenMon."
+msgstr "다운로드가 TokenMon이 아닙니다."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "다운로드가 동일한 개발자가 서명한 TokenMon 앱이 아닙니다."
+
+msgid "The download is not a Windows installer."
+msgstr "다운로드가 Windows 설치 프로그램이 아닙니다."
+
+msgid "The download is not a Windows program."
+msgstr "다운로드가 Windows 프로그램이 아닙니다."
+
+msgid "The download is not newer than this version."
+msgstr "다운로드가 현재 버전보다 최신이 아닙니다."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "다운로드가 신뢰할 수 있는 게시자의 서명을 받지 않았습니다."
+
+msgid "The download is not the version the release announced."
+msgstr "다운로드가 릴리스에서 안내한 버전이 아닙니다."
+
+msgid "The executable has no folder."
+msgstr "실행 파일에 폴더가 없습니다."
+
+msgid "The installer could not be read."
+msgstr "설치 프로그램을 읽을 수 없습니다."
+
+msgid "The installer does not declare a readable version."
+msgstr "설치 프로그램에 읽을 수 있는 버전이 선언되어 있지 않습니다."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "메뉴 막대에는 활성 제공업체의 아이콘, 백분율, 사용량 막대만 표시됩니다."
+
+msgid "The package changed after it was verified."
+msgstr "확인 후 패키지가 변경되었습니다."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "릴리스 파일이 GitHub에 호스팅되어 있지 않습니다."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "릴리스 파일이 이 프로젝트의 GitHub 릴리스가 아닙니다."
+
+msgid "The release file is unexpectedly large."
+msgstr "릴리스 파일이 예상보다 큽니다."
+
+msgid "The release file was not available."
+msgstr "릴리스 파일을 사용할 수 없습니다."
+
+msgid "The release has no app zip."
+msgstr "릴리스에 앱 zip이 없습니다."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "릴리스에 확인할 체크섬이 없습니다 — 릴리스 페이지를 엽니다."
+
+msgid "The release zip contains a symbolic link."
+msgstr "릴리스 zip에 심볼릭 링크가 포함되어 있습니다."
+
+msgid "The release zip contains an unsafe path."
+msgstr "릴리스 zip에 안전하지 않은 경로가 포함되어 있습니다."
+
+msgid "The release zip could not be opened."
+msgstr "릴리스 zip을 열 수 없습니다."
+
+msgid "The release zip could not be read."
+msgstr "릴리스 zip을 읽을 수 없습니다."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "릴리스 zip의 최상위에 {}이(가) 없습니다."
+
+msgid "The release zip has too many files."
+msgstr "릴리스 zip에 파일이 너무 많습니다."
+
+msgid "The release zip is unexpectedly large."
+msgstr "릴리스 zip이 예상보다 큽니다."
+
+msgid "The signature could not be checked."
+msgstr "서명을 확인할 수 없습니다."
+
+msgid "The update failed verification: {}"
+msgstr "업데이트 확인에 실패했습니다: {}"
+
+msgid "Theme"
+msgstr "테마"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "이 빌드에는 비교할 버전 번호가 없습니다 — 릴리스 페이지를 엽니다."
+
+msgid "This build has no version number to compare."
+msgstr "이 빌드에는 비교할 버전 번호가 없습니다."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "이 키에는 크레딧 한도가 없으므로 사용량이 지출로만 표시됩니다."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "이 플랜에는 Bot 허용량이 포함되어 있지 않습니다 — 사용량은 사용한 만큼 청구됩니다."
+
+msgid "This {}"
+msgstr "이 {}"
+
+msgid "Thu"
+msgstr "목"
+
+msgid "Thursday"
+msgstr "목요일"
+
+msgid "TokenMon Alert"
+msgstr "TokenMon 알림"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon이 이 폴더에서 자신을 교체할 수 없습니다."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon에서 트레이 아이콘을 만들 수 없습니다({}).\n\nWindows 탐색기가 아직 시작 중이라면 잠시 후 TokenMon을 다시 시작하세요. 로그는 {}에 있습니다."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon을 설정할 수 없습니다({}).\n\n로그는 {}에 있습니다."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon에서 단일 인스턴스 채널을 설정할 수 없습니다({}).\n\n로그는 {}에 있습니다."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon을 시작할 수 없습니다"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon에는 서버가 없으며 사용자의 비밀번호를 읽거나 저장하지 않습니다. 로그인하면 제공업체의 자체 페이지에서 로그인을 처리하고, TokenMon은 필요한 세션만 이 PC의 %LOCALAPPDATA%\\TokenMon에 Windows 계정(Windows 데이터 보호)으로 항상 암호화하여 보관합니다. 세션은 해당 제공업체에만 전송되며, 로그아웃하면 삭제됩니다."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {}이(가) 설치되었습니다. TokenMon을 종료한 후 다시 열어 마치세요."
+
+msgid "Tokens this month"
+msgstr "이번 달 토큰"
+
+msgid "Top Models by Spend"
+msgstr "지출 상위 모델"
+
+msgid "Total"
+msgstr "합계"
+
+msgid "Total spend"
+msgstr "총 지출"
+
+msgid "Total spent"
+msgstr "총 지출"
+
+msgid "Total tokens"
+msgstr "총 토큰"
+
+msgid "Try Again"
+msgstr "다시 시도"
+
+msgid "Tue"
+msgstr "화"
+
+msgid "Tuesday"
+msgstr "화요일"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "제공업체를 켜면 메뉴에 해당 탭이 표시됩니다. 행을 끌어 탭, 개요 카드, 메뉴 막대 그래프의 순서를 설정하세요."
+
+msgid "Undo"
+msgstr "실행 취소"
+
+msgid "Unexpected HTML response"
+msgstr "예기치 않은 HTML 응답"
+
+msgid "Unexpected release payload"
+msgstr "예기치 않은 릴리스 페이로드"
+
+msgid "Unrecognized Go status response."
+msgstr "인식할 수 없는 Go 상태 응답입니다."
+
+msgid "Up {}, {}"
+msgstr "{}, {} 증가"
+
+msgid "Update available"
+msgstr "업데이트 사용 가능"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "업데이트 확인 실패: GitHub 요청 한도에 도달했습니다. 나중에 다시 시도합니다"
+
+msgid "Update check failed: {}"
+msgstr "업데이트 확인 실패: {}"
+
+msgid "Update to {}…"
+msgstr "{}(으)로 업데이트…"
+
+msgid "Updates"
+msgstr "업데이트"
+
+msgid "Usage Breakdown"
+msgstr "사용량 세부 내역"
+
+msgid "Usage Pool Monthly"
+msgstr "사용 풀 월간"
+
+msgid "Usage Pool Weekly"
+msgstr "사용 풀 주간"
+
+msgid "Usage Pool {}"
+msgstr "사용 풀 {}"
+
+msgid "Usage Today"
+msgstr "오늘 사용량"
+
+msgid "Usage Yesterday"
+msgstr "어제 사용량"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "사용량 요청에 실패했습니다(HTTP {})."
+
+msgid "Usage {}"
+msgstr "사용량 {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "이번 달을 버티려면 오늘 {}%까지 더 사용할 수 있습니다"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "이번 주를 버티려면 오늘 {}%까지 더 사용할 수 있습니다"
+
+msgid "Version {}"
+msgstr "버전 {}"
+
+msgid "View all"
+msgstr "모두 보기"
+
+msgid "Voice"
+msgstr "음성"
+
+msgid "Wed"
+msgstr "수"
+
+msgid "Wednesday"
+msgstr "수요일"
+
+msgid "Weekly"
+msgstr "주간"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "SuperGrok 주간 사용량이 {}%입니다(임계값 {}%)."
+
+msgid "Weekly · {}"
+msgstr "주간 · {}"
+
+msgid "While idle"
+msgstr "유휴 상태일 때"
+
+msgid "While menu is open"
+msgstr "메뉴가 열려 있을 때"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows에서 서명되지 않은 이 다운로드를 열지 못하게 차단합니다."
+
+msgid "Yes"
+msgstr "예"
+
+msgid "You"
+msgstr "나"
+
+msgid "You're up to date."
+msgstr "최신 버전입니다."
+
+msgid "about {}"
+msgstr "약 {}"
+
+msgid "no listed price"
+msgstr "표시된 가격 없음"
+
+msgid "on this {}"
+msgstr "이 {}에서"
+
+msgid "revealed"
+msgstr "표시됨"
+
+msgid "tokens"
+msgstr "토큰"
+
+msgid "tokens on this {}"
+msgstr "이 {}의 토큰"
+
+msgid "{} ({})"
+msgstr "{}({})"
+
+msgid "{} bar graph"
+msgstr "{} 막대 그래프"
+
+msgid "{} days"
+msgstr "{}일"
+
+msgid "{} hours"
+msgstr "{}시간"
+
+msgid "{} hr"
+msgstr "{}시간"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{}에서 요청을 제한하고 있습니다. 나중에 다시 시도합니다."
+
+msgid "{} less than {}"
+msgstr "{}이(가) {}보다 적음"
+
+msgid "{} min"
+msgstr "{}분"
+
+msgid "{} minutes"
+msgstr "{}분"
+
+msgid "{} more than {}"
+msgstr "{}이(가) {}보다 많음"
+
+msgid "{} network error: {}"
+msgstr "{} 네트워크 오류: {}"
+
+msgid "{} of credits left"
+msgstr "크레딧 {} 남음"
+
+msgid "{} of {} · {} left"
+msgstr "{} / {} · {} 남음"
+
+msgid "{} on this {}"
+msgstr "{} (이 {}에서)"
+
+msgid "{} response error: {}"
+msgstr "{} 응답 오류: {}"
+
+msgid "{} sec"
+msgstr "{}초"
+
+msgid "{} session expired. Sign in again."
+msgstr "{} 세션이 만료되었습니다. 다시 로그인하세요."
+
+msgid "{} tokens"
+msgstr "{} 토큰"
+
+msgid "{} tokens on this {}"
+msgstr "{} 토큰 (이 {}에서)"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "{} 사용량이 {}%입니다(임계값 {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} vs {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} vs {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}%(5시간 구간)"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}%(주간)"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}%(주간 몫)"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{}% 사용"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "월간 {}% · 일일 허용량 {}%"
+
+msgid "{}% of the previous monthly pool"
+msgstr "이전 월간 풀의 {}%"
+
+msgid "{}% of the previous weekly pool"
+msgstr "이전 주간 풀의 {}%"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "주간 {}% · 일일 허용량 {}%"
+
+msgid "{}, about {}"
+msgstr "{}, 약 {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "{}일 구간"
+
+msgid "{}-Hour Window"
+msgstr "{}시간 구간"
+
+msgid "{}: {} tokens"
+msgstr "{}: 토큰 {}"
+
+msgid "{}a"
+msgstr "오전 {}"
+
+msgid "{}p"
+msgstr "오후 {}"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— 크레딧"
+
+msgid "— Monthly"
+msgstr "— 월간"
+
+msgid "— Weekly"
+msgstr "— 주간"
+
+msgid "← Back"
+msgstr "← 뒤로"

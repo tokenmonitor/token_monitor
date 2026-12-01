@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0% из {}% дневной нормы"
+
+msgid "1 day"
+msgstr "1 день"
+
+msgid "1 hour"
+msgstr "1 час"
+
+msgid "1 minute"
+msgstr "1 минута"
+
+msgid "5-Hour"
+msgstr "5 часов"
+
+msgid "5-Hour Window"
+msgstr "5-часовое окно"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (другие модели)"
+
+msgid "Account credits"
+msgstr "Баланс аккаунта"
+
+msgid "Accounts"
+msgstr "Аккаунты"
+
+msgid "Add Key"
+msgstr "Добавить ключ"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "Добавьте ключ API OpenRouter, чтобы загрузить данные об использовании."
+
+msgid "Alert at {}%"
+msgstr "Оповещение при {}%"
+
+msgid "Alerts"
+msgstr "Оповещения"
+
+msgid "Apr"
+msgstr "апр"
+
+msgid "April"
+msgstr "апрель"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "Выйти из TokenMon?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "Выйти из {}?"
+
+msgid "Aug"
+msgstr "авг"
+
+msgid "August"
+msgstr "август"
+
+msgid "Auto"
+msgstr "Авто"
+
+msgid "Auto + Composer"
+msgstr "Auto + Composer"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Back to the sign-in page"
+msgstr "Назад на страницу входа"
+
+msgid "Bars update between polls · week totals above"
+msgstr "Полосы обновляются между опросами · итоги недели выше"
+
+msgid "Bot to Bot"
+msgstr "Bot to Bot"
+
+msgid "Cache read"
+msgstr "Чтение кэша"
+
+msgid "Cache write"
+msgstr "Запись в кэш"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Категории, показанные в разбивке Grok."
+
+msgid "Chat"
+msgstr "Чат"
+
+msgid "Check automatically"
+msgstr "Проверять автоматически"
+
+msgid "Check for Updates"
+msgstr "Проверить обновления"
+
+msgid "Checking for updates…"
+msgstr "Проверка обновлений…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "Проверяет GitHub на наличие новой версии. Обновление загружает релиз и заменяет эту копию TokenMon."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Выберите, какие графики закреплены в строке меню."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "Идентификатор организации Claude не найден в сеансе. Войдите снова."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Очистка истории не сбрасывает еженедельный пул SuperGrok."
+
+msgid "Clear…"
+msgstr "Очистить…"
+
+msgid "Close popup"
+msgstr "Закрыть окно"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "Доступ к Codex для этого аккаунта сейчас заблокирован."
+
+msgid "Collapsed"
+msgstr "Свёрнуто"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Завершите вход во всплывающем окне выше."
+
+msgid "Connected with an API key"
+msgstr "Подключено с помощью ключа API"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "Не удалось получить данные консоли — показана локальная оценка."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "Сеанс консоли истёк — показана локальная оценка. Войдите снова, чтобы получить официальные данные."
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "Could not build the window: {}"
+msgstr "Не удалось создать окно: {}"
+
+msgid "Could not download the update: {}"
+msgstr "Не удалось загрузить обновление: {}"
+
+msgid "Could not install the update: {}"
+msgstr "Не удалось установить обновление: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "Не удалось открыть базу данных использования OpenCode: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "Не удалось разобрать ответ об использовании: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "Не удалось прочитать данные об использовании OpenCode: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "Не удалось прочитать рабочие пространства OpenCode."
+
+msgid "Could not read local OpenCode usage."
+msgstr "Не удалось прочитать локальные данные об использовании OpenCode."
+
+msgid "Could not read the update: {}"
+msgstr "Не удалось прочитать обновление: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "Не удалось запустить встроенный браузер: {}"
+
+msgid "Could not write the export: {}"
+msgstr "Не удалось записать экспорт: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Сеанс входа пока не найден. Завершите вход и повторите попытку."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "Не удалось безопасно сохранить данные входа. TokenMon никогда не хранит учётные данные в незашифрованном виде. Убедитесь, что ваша учётная запись Windows может использовать защиту данных, и повторите попытку."
+
+msgid "Credit Budget"
+msgstr "Бюджет кредитов"
+
+msgid "Credit limit"
+msgstr "Лимит кредитов"
+
+msgid "Credits purchased"
+msgstr "Куплено кредитов"
+
+msgid "Credits used"
+msgstr "Использовано кредитов"
+
+msgid "Cursor dashboard"
+msgstr "Панель Cursor"
+
+msgid "Cut"
+msgstr "Вырезать"
+
+msgid "Daily"
+msgstr "День"
+
+msgid "Daily Budget"
+msgstr "Дневной бюджет"
+
+msgid "Dark"
+msgstr "Тёмная"
+
+msgid "Data"
+msgstr "Данные"
+
+msgid "Dec"
+msgstr "дек"
+
+msgid "December"
+msgstr "декабрь"
+
+msgid "Down {}, {}"
+msgstr "Меньше на {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Загрузить, проверить и установить TokenMon {}"
+
+msgid "Edit"
+msgstr "Правка"
+
+msgid "Empty usage response from Grok."
+msgstr "Пустой ответ об использовании от Grok."
+
+msgid "Enter an OpenRouter API key."
+msgstr "Введите ключ API OpenRouter."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Оценка по локальным сеансам — войдите для точных данных консоли."
+
+msgid "Expanded"
+msgstr "Развёрнуто"
+
+msgid "Expected JSON object"
+msgstr "Ожидался объект JSON"
+
+msgid "Expected events JSON object"
+msgstr "Ожидался объект JSON событий"
+
+msgid "Export history"
+msgstr "Экспорт истории"
+
+msgid "Feb"
+msgstr "фев"
+
+msgid "February"
+msgstr "февраль"
+
+msgid "Finish Sign-In"
+msgstr "Завершить вход"
+
+msgid "Finishing sign-in…"
+msgstr "Завершение входа…"
+
+msgid "Finishing…"
+msgstr "Завершение…"
+
+msgid "Forward →"
+msgstr "Вперёд →"
+
+msgid "Fri"
+msgstr "Пт"
+
+msgid "Friday"
+msgstr "Пятница"
+
+msgid "General"
+msgstr "Основные"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot недоступен для этого аккаунта Cursor."
+
+msgid "Grok categories"
+msgstr "Категории Grok"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot использует ваш аккаунт Cursor."
+
+msgid "Group chats"
+msgstr "Групповые чаты"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "Хранилище истории недоступно — данные об использовании сохраняются только в этом сеансе и пропадут после перезапуска."
+
+msgid "Hourly"
+msgstr "По часам"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Ввод"
+
+msgid "Input tokens"
+msgstr "Входные токены"
+
+msgid "Installing TokenMon {}"
+msgstr "Установка TokenMon {}"
+
+msgid "Installing update…"
+msgstr "Установка обновления…"
+
+msgid "Jan"
+msgstr "янв"
+
+msgid "January"
+msgstr "январь"
+
+msgid "Jul"
+msgstr "июл"
+
+msgid "July"
+msgstr "июль"
+
+msgid "Jun"
+msgstr "июн"
+
+msgid "June"
+msgstr "июнь"
+
+msgid "Key limit"
+msgstr "Лимит ключа"
+
+msgid "Key spending limit"
+msgstr "Лимит расходов ключа"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Last refresh: {}"
+msgstr "Последнее обновление: {}"
+
+msgid "Launch at Login"
+msgstr "Запускать при входе"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Лимит исчерпан · Время сброса прошло"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Лимит исчерпан · Время сброса недоступно"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Лимит исчерпан · Сброс менее чем через минуту"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Лимит исчерпан · Сброс через {}"
+
+msgid "Limit reached · Window not reported"
+msgstr "Лимит исчерпан · Окно не указано"
+
+msgid "Local estimate"
+msgstr "Локальная оценка"
+
+msgid "Local history"
+msgstr "Локальная история"
+
+msgid "Malformed response body"
+msgstr "Некорректное тело ответа"
+
+msgid "Malformed session payload"
+msgstr "Некорректные данные сеанса"
+
+msgid "Mar"
+msgstr "мар"
+
+msgid "March"
+msgstr "март"
+
+msgid "May"
+msgstr "май"
+
+msgid "Menu Bar"
+msgstr "Строка меню"
+
+msgid "Mixed"
+msgstr "Смешанный"
+
+msgid "Models This Month"
+msgstr "Модели за месяц"
+
+msgid "Mon"
+msgstr "Пн"
+
+msgid "Monday"
+msgstr "Понедельник"
+
+msgid "Monthly"
+msgstr "Месяц"
+
+msgid "Monthly spend"
+msgstr "Расходы за месяц"
+
+msgid "Network error: {}"
+msgstr "Ошибка сети: {}"
+
+msgid "New this month"
+msgstr "Новое за месяц"
+
+msgid "Next expires {}"
+msgstr "Следующее истекает {}"
+
+msgid "Next week"
+msgstr "Следующая неделя"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "Файл cookie сеанса ChatGPT не найден. Завершите вход на chatgpt.com и нажмите «Захватить сеанс»."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Файл cookie сеанса Claude не найден. Завершите вход на claude.ai и нажмите «Захватить сеанс»."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Файл cookie сеанса Cursor не найден. Входите, пока не появится панель использования, затем нажмите «Захватить сеанс»."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "В этом аккаунте нет подписки Go (или место Go занято другим участником)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "В этом аккаунте нет квоты Grok Bot. Для Grokbot нужен тариф Cursor или SuperGrok, который её включает."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Сегодня пока нет активности в Grok, Grokbot, OpenCode, Cursor и Claude."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "Файл cookie сеанса консоли OpenCode не найден. Входите, пока не появится консоль, затем нажмите «Завершить вход»."
+
+msgid "No OpenCode workspace on this account."
+msgstr "В этом аккаунте нет рабочего пространства OpenCode."
+
+msgid "No activity recorded on this day."
+msgstr "В этот день активности не было."
+
+msgid "No budget"
+msgstr "Без бюджета"
+
+msgid "No credit limit"
+msgstr "Без лимита кредитов"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Без лимита кредитов — потрачено {} по этому ключу"
+
+msgid "No installer was published — opening the release page."
+msgstr "Установщик не опубликован — открывается страница релиза."
+
+msgid "No price"
+msgstr "Без цены"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "Файлы cookie сеанса не найдены. Завершите вход и нажмите «Захватить сеанс»."
+
+msgid "No usage data yet."
+msgstr "Данных об использовании пока нет."
+
+msgid "No usage in last 5h"
+msgstr "Нет использования за последние 5 ч"
+
+msgid "No usage recorded {}"
+msgstr "Нет использования: {}"
+
+msgid "No usage yet · {}% today"
+msgstr "Пока нет использования · {}% сегодня"
+
+msgid "No usage yet · {}%/day"
+msgstr "Пока нет использования · {}%/день"
+
+msgid "No {} data yet"
+msgstr "Данных {} пока нет"
+
+msgid "No {} history"
+msgstr "Нет истории {}"
+
+msgid "No {} history (recorded since {})"
+msgstr "Нет истории {} (записывается с {})"
+
+msgid "None"
+msgstr "Нет"
+
+msgid "Not connected"
+msgstr "Не подключено"
+
+msgid "Not signed in"
+msgstr "Вход не выполнен"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "Уведомлять при превышении порога"
+
+msgid "Nov"
+msgstr "ноя"
+
+msgid "November"
+msgstr "ноябрь"
+
+msgid "Oct"
+msgstr "окт"
+
+msgid "October"
+msgstr "октябрь"
+
+msgid "On pace: nothing extra to use today"
+msgstr "В графике: сегодня сверх плана ничего"
+
+msgid "Open Overview"
+msgstr "Открыть обзор"
+
+msgid "Open {}"
+msgstr "Открыть {}"
+
+msgid "OpenCode console"
+msgstr "Консоль OpenCode"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "База данных использования OpenCode не найдена: {}. Установите и используйте OpenCode, чтобы отслеживать использование."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter отклонил ключ API. Проверьте или замените его."
+
+msgid "Other"
+msgstr "Другое"
+
+msgid "Output"
+msgstr "Вывод"
+
+msgid "Output tokens"
+msgstr "Выходные токены"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "Превышение на {}%: сократите расход, чтобы хватило на весь месяц"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "Превышение на {}%: сократите расход, чтобы хватило на всю неделю"
+
+msgid "Over today's allowance"
+msgstr "Превышена дневная норма"
+
+msgid "Paste"
+msgstr "Вставить"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "Вставьте ключ API (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Вставьте ключ API OpenRouter, чтобы отслеживать расходы относительно купленных кредитов."
+
+msgid "Previous week"
+msgstr "Прошлая неделя"
+
+msgid "Providers"
+msgstr "Провайдеры"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "Провайдеры, за которыми следит оповещение, продолжают обновляться в фоне."
+
+msgid "Quit TokenMon"
+msgstr "Выйти из TokenMon"
+
+msgid "Rate limited. Retrying later."
+msgstr "Превышен лимит запросов. Повтор позже."
+
+msgid "Re-authenticate…"
+msgstr "Войти заново…"
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Refreshing…"
+msgstr "Обновление…"
+
+msgid "Release carries no usable version tag"
+msgstr "В релизе нет пригодного тега версии"
+
+msgid "Release payload is too large"
+msgstr "Данные релиза слишком велики"
+
+msgid "Reload"
+msgstr "Перезагрузить"
+
+msgid "Remaining"
+msgstr "Осталось"
+
+msgid "Replace API Key…"
+msgstr "Заменить ключ API…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "Запрос заблокирован защитой от ботов (HTTP {}). Повтор."
+
+msgid "Request cancelled"
+msgstr "Запрос отменён"
+
+msgid "Resets 1 hour ago"
+msgstr "Сброс был 1 час назад"
+
+msgid "Resets 1 minute ago"
+msgstr "Сброс был 1 минуту назад"
+
+msgid "Resets 1 second ago"
+msgstr "Сброс был 1 секунду назад"
+
+msgid "Resets available"
+msgstr "Сброс доступен"
+
+msgid "Resets in 1 hour"
+msgstr "Сброс через 1 час"
+
+msgid "Resets in 1 minute"
+msgstr "Сброс через 1 минуту"
+
+msgid "Resets in 1 second"
+msgstr "Сброс через 1 секунду"
+
+msgid "Resets in {} days"
+msgstr "Сброс через {} дн."
+
+msgid "Resets in {} hours"
+msgstr "Сброс через {} ч"
+
+msgid "Resets in {} minutes"
+msgstr "Сброс через {} мин"
+
+msgid "Resets in {} seconds"
+msgstr "Сброс через {} с"
+
+msgid "Resets now"
+msgstr "Сброс сейчас"
+
+msgid "Resets tomorrow"
+msgstr "Сброс завтра"
+
+msgid "Resets yesterday"
+msgstr "Сброс был вчера"
+
+msgid "Resets {}"
+msgstr "Сброс: {}"
+
+msgid "Resets {} days ago"
+msgstr "Сброс был {} дн. назад"
+
+msgid "Resets {} hours ago"
+msgstr "Сброс был {} ч назад"
+
+msgid "Resets {} minutes ago"
+msgstr "Сброс был {} мин назад"
+
+msgid "Resets {} seconds ago"
+msgstr "Сброс был {} с назад"
+
+msgid "Response error: {}"
+msgstr "Ошибка ответа: {}"
+
+msgid "Response too large"
+msgstr "Ответ слишком велик"
+
+msgid "Routines"
+msgstr "Рутины"
+
+msgid "Same as {}"
+msgstr "Как у {}"
+
+msgid "Sat"
+msgstr "Сб"
+
+msgid "Saturday"
+msgstr "Суббота"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Save Key"
+msgstr "Сохранить ключ"
+
+msgid "Saved usage-limit resets"
+msgstr "Сохранённые сбросы лимитов"
+
+msgid "Select All"
+msgstr "Выделить всё"
+
+msgid "Sep"
+msgstr "сен"
+
+msgid "September"
+msgstr "сентябрь"
+
+msgid "Session expired. Please sign in again."
+msgstr "Сеанс истёк. Войдите снова."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "Сеанс истёк. Войдите снова, чтобы загрузить данные об использовании."
+
+msgid "Session expired. Sign in again."
+msgstr "Сеанс истёк. Войдите снова."
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Settings…"
+msgstr "Настройки…"
+
+msgid "Show TokenMon"
+msgstr "Показать TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "Показывать TokenMon в контекстном меню рабочего стола"
+
+msgid "Show less"
+msgstr "Свернуть"
+
+msgid "Show selected provider only"
+msgstr "Показывать только выбранного провайдера"
+
+msgid "Showing data from {} ago."
+msgstr "Данные получены {} назад."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Показана локальная оценка. Войдите в OpenCode, чтобы получить официальные данные Go."
+
+msgid "Sign In Again…"
+msgstr "Войти снова…"
+
+msgid "Sign In to {}…"
+msgstr "Войти в {}…"
+
+msgid "Sign In…"
+msgstr "Войти…"
+
+msgid "Sign Out"
+msgstr "Выйти"
+
+msgid "Sign in to ChatGPT"
+msgstr "Войти в ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "Войти в Claude"
+
+msgid "Sign in to Cursor"
+msgstr "Войти в Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Войдите в Cursor, чтобы загрузить квоту Grokbot."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "Войдите в Cursor, чтобы загрузить недельную квоту Grokbot. Grokbot оплачивается через Cursor, даже если его покрывает тариф SuperGrok."
+
+msgid "Sign in to Grok"
+msgstr "Войти в Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "Войти в OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "Войдите на chatgpt.com, чтобы загрузить 5-часовое и недельное использование Codex."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "Войдите на claude.ai, чтобы загрузить 5-часовое и недельное использование."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Войдите на cursor.com, чтобы загрузить данные Total, Auto и API."
+
+msgid "Sign in to load usage."
+msgstr "Войдите, чтобы загрузить данные об использовании."
+
+msgid "Sign in to load your usage."
+msgstr "Войдите, чтобы загрузить ваши данные об использовании."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Войдите в консоль OpenCode, чтобы загрузить официальные данные об использовании Go."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "Войдите в консоль OpenCode, чтобы загрузить официальные данные об использовании: скользящее, недельное и месячное."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "Войдите в консоль OpenCode. Это окно закроется само, когда вы попадёте в рабочее пространство."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "Войдите в аккаунт ChatGPT. Это окно закроется само, когда вы вернётесь на chatgpt.com."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Войдите в аккаунт Claude. Это окно закроется само, когда вы вернётесь на claude.ai."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Войдите в аккаунт Cursor. Это окно закроется само, когда вы попадёте на панель."
+
+msgid "Sign in to {} to load usage."
+msgstr "Войдите в {}, чтобы загрузить данные об использовании."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Войдите с помощью аккаунта Grok / xAI. Это окно закроется само, когда вы вернётесь на grok.com."
+
+msgid "Sign out"
+msgstr "Выйти"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "Не удалось открыть вход: неверная конфигурация входа ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "Не удалось открыть вход: среда выполнения Microsoft Edge WebView2 отсутствует или не запустилась. Установите её с {} и повторите попытку."
+
+msgid "Sign-in is not available on this system."
+msgstr "Вход недоступен в этой системе."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "Вместо токена сеанса возвращена страница входа"
+
+msgid "Sign-in popup"
+msgstr "Окно входа"
+
+msgid "Signature verification is only available on Windows."
+msgstr "Проверка подписи доступна только в Windows."
+
+msgid "Signed In"
+msgstr "Вход выполнен"
+
+msgid "Signed in"
+msgstr "Вход выполнен"
+
+msgid "Signed in as {}"
+msgstr "Вход выполнен как {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Вход выполнен — ожидание данных об использовании."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "Вошли? Нажмите «Завершить вход»."
+
+msgid "Spend this month"
+msgstr "Расходы за месяц"
+
+msgid "Spent today"
+msgstr "Потрачено сегодня"
+
+msgid "Startup and Appearance"
+msgstr "Запуск и оформление"
+
+msgid "Stats"
+msgstr "Статистика"
+
+msgid "Stop"
+msgstr "Остановить"
+
+msgid "Sun"
+msgstr "Вс"
+
+msgid "Sunday"
+msgstr "Воскресенье"
+
+msgid "SuperGrok Categories"
+msgstr "Категории SuperGrok"
+
+msgid "SuperGrok History"
+msgstr "История SuperGrok"
+
+msgid "System"
+msgstr "Система"
+
+msgid "System default"
+msgstr "Как в системе"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "Это не похоже на ключ OpenRouter (ожидается sk-or-…)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "Консоль OpenCode отказала в доступе к этому рабочему пространству."
+
+msgid "The app has no folder."
+msgstr "У приложения нет папки."
+
+msgid "The download does not declare a readable version."
+msgstr "В загрузке не указана читаемая версия."
+
+msgid "The download does not match the release checksum."
+msgstr "Загрузка не соответствует контрольной сумме релиза."
+
+msgid "The download has no readable Info.plist."
+msgstr "В загрузке нет читаемого файла Info.plist."
+
+msgid "The download is not TokenMon."
+msgstr "Загруженный файл — не TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "Загруженный файл — не приложение TokenMon, подписанное тем же разработчиком."
+
+msgid "The download is not a Windows installer."
+msgstr "Загруженный файл — не установщик Windows."
+
+msgid "The download is not a Windows program."
+msgstr "Загруженный файл — не программа Windows."
+
+msgid "The download is not newer than this version."
+msgstr "Загруженная версия не новее текущей."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "Загруженный файл не подписан доверенным издателем."
+
+msgid "The download is not the version the release announced."
+msgstr "Загруженная версия не совпадает с объявленной в релизе."
+
+msgid "The executable has no folder."
+msgstr "У исполняемого файла нет папки."
+
+msgid "The installer could not be read."
+msgstr "Не удалось прочитать установщик."
+
+msgid "The installer does not declare a readable version."
+msgstr "В установщике не указана читаемая версия."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "В строке меню отображаются только значок, процент и полоса использования активного провайдера."
+
+msgid "The package changed after it was verified."
+msgstr "Пакет изменился после проверки."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "Файл релиза размещён не на GitHub."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "Файл релиза не относится к релизам GitHub этого проекта."
+
+msgid "The release file is unexpectedly large."
+msgstr "Файл релиза неожиданно велик."
+
+msgid "The release file was not available."
+msgstr "Файл релиза был недоступен."
+
+msgid "The release has no app zip."
+msgstr "В релизе нет zip-архива приложения."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "У релиза нет контрольной суммы для проверки — открывается страница релиза."
+
+msgid "The release zip contains a symbolic link."
+msgstr "Zip-архив релиза содержит символическую ссылку."
+
+msgid "The release zip contains an unsafe path."
+msgstr "Zip-архив релиза содержит небезопасный путь."
+
+msgid "The release zip could not be opened."
+msgstr "Не удалось открыть zip-архив релиза."
+
+msgid "The release zip could not be read."
+msgstr "Не удалось прочитать zip-архив релиза."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "В корне zip-архива релиза нет {}."
+
+msgid "The release zip has too many files."
+msgstr "В zip-архиве релиза слишком много файлов."
+
+msgid "The release zip is unexpectedly large."
+msgstr "Zip-архив релиза неожиданно велик."
+
+msgid "The signature could not be checked."
+msgstr "Не удалось проверить подпись."
+
+msgid "The update failed verification: {}"
+msgstr "Обновление не прошло проверку: {}"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "У этой сборки нет номера версии для сравнения — открывается страница релиза."
+
+msgid "This build has no version number to compare."
+msgstr "У этой сборки нет номера версии для сравнения."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "У этого ключа нет лимита кредитов, поэтому использование показано только как расходы."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "В этом тарифе нет включённой квоты Bot — использование оплачивается по факту."
+
+msgid "This {}"
+msgstr "Этот {}"
+
+msgid "Thu"
+msgstr "Чт"
+
+msgid "Thursday"
+msgstr "Четверг"
+
+msgid "TokenMon Alert"
+msgstr "Оповещение TokenMon"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon не может заменить себя из этой папки."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon не удалось создать значок в трее ({}).\n\nЕсли Проводник Windows ещё запускается, запустите TokenMon снова через минуту. Журнал находится в {}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon не удалось выполнить настройку ({}).\n\nЖурнал находится в {}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon не удалось настроить канал единственного экземпляра ({}).\n\nЖурнал находится в {}."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon не удалось запустить"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "У TokenMon нет серверов, и он никогда не читает и не хранит ваши пароли. Когда вы входите, вход обрабатывает страница самого провайдера; TokenMon хранит только нужный ему сеанс, всегда в зашифрованном виде с помощью вашей учётной записи Windows (защита данных Windows) на этом компьютере в %LOCALAPPDATA%\\TokenMon. Он отправляется только тому провайдеру, которому принадлежит, а при выходе удаляется."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} установлен. Закройте и снова откройте TokenMon, чтобы завершить."
+
+msgid "Tokens this month"
+msgstr "Токены за месяц"
+
+msgid "Top Models by Spend"
+msgstr "Топ моделей по расходам"
+
+msgid "Total"
+msgstr "Всего"
+
+msgid "Total spend"
+msgstr "Всего расходов"
+
+msgid "Total spent"
+msgstr "Всего потрачено"
+
+msgid "Total tokens"
+msgstr "Всего токенов"
+
+msgid "Try Again"
+msgstr "Повторить"
+
+msgid "Tue"
+msgstr "Вт"
+
+msgid "Tuesday"
+msgstr "Вторник"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Включите провайдера, чтобы показать его вкладку в меню. Перетащите строку, чтобы задать порядок вкладок, карточек обзора и графиков в строке меню."
+
+msgid "Undo"
+msgstr "Отменить"
+
+msgid "Unexpected HTML response"
+msgstr "Неожиданный ответ HTML"
+
+msgid "Unexpected release payload"
+msgstr "Неожиданные данные релиза"
+
+msgid "Unrecognized Go status response."
+msgstr "Нераспознанный ответ о статусе Go."
+
+msgid "Up {}, {}"
+msgstr "Больше на {}, {}"
+
+msgid "Update available"
+msgstr "Доступно обновление"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "Не удалось проверить обновления: достигнут лимит запросов GitHub; повтор позже"
+
+msgid "Update check failed: {}"
+msgstr "Не удалось проверить обновления: {}"
+
+msgid "Update to {}…"
+msgstr "Обновить до {}…"
+
+msgid "Updates"
+msgstr "Обновления"
+
+msgid "Usage Breakdown"
+msgstr "Разбивка использования"
+
+msgid "Usage Pool Monthly"
+msgstr "Пул использования, месяц"
+
+msgid "Usage Pool Weekly"
+msgstr "Пул использования, неделя"
+
+msgid "Usage Pool {}"
+msgstr "Пул использования {}"
+
+msgid "Usage Today"
+msgstr "Использовано сегодня"
+
+msgid "Usage Yesterday"
+msgstr "Использовано вчера"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "Не удалось выполнить запрос об использовании (HTTP {})."
+
+msgid "Usage {}"
+msgstr "Использование {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Сегодня можно использовать ещё до {}%, чтобы хватило на весь месяц"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Сегодня можно использовать ещё до {}%, чтобы хватило на всю неделю"
+
+msgid "Version {}"
+msgstr "Версия {}"
+
+msgid "View all"
+msgstr "Показать все"
+
+msgid "Voice"
+msgstr "Голос"
+
+msgid "Wed"
+msgstr "Ср"
+
+msgid "Wednesday"
+msgstr "Среда"
+
+msgid "Weekly"
+msgstr "Неделя"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "Недельное использование SuperGrok составляет {}% (порог {}%)."
+
+msgid "Weekly · {}"
+msgstr "Неделя · {}"
+
+msgid "While idle"
+msgstr "В простое"
+
+msgid "While menu is open"
+msgstr "Пока меню открыто"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows заблокирует открытие этой неподписанной загрузки."
+
+msgid "Yes"
+msgstr "Да"
+
+msgid "You"
+msgstr "Вы"
+
+msgid "You're up to date."
+msgstr "У вас последняя версия."
+
+msgid "about {}"
+msgstr "около {}"
+
+msgid "no listed price"
+msgstr "цена не указана"
+
+msgid "on this {}"
+msgstr "на этом {}"
+
+msgid "revealed"
+msgstr "показано"
+
+msgid "tokens"
+msgstr "токены"
+
+msgid "tokens on this {}"
+msgstr "токены на этом {}"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "График: {}"
+
+msgid "{} days"
+msgstr "{} дн."
+
+msgid "{} hours"
+msgstr "{} ч"
+
+msgid "{} hr"
+msgstr "{} ч"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} ограничивает запросы. Повтор позже."
+
+msgid "{} less than {}"
+msgstr "{} меньше, чем {}"
+
+msgid "{} min"
+msgstr "{} мин"
+
+msgid "{} minutes"
+msgstr "{} мин"
+
+msgid "{} more than {}"
+msgstr "{} больше, чем {}"
+
+msgid "{} network error: {}"
+msgstr "{}: ошибка сети: {}"
+
+msgid "{} of credits left"
+msgstr "Осталось кредитов: {}"
+
+msgid "{} of {} · {} left"
+msgstr "{} из {} · осталось {}"
+
+msgid "{} on this {}"
+msgstr "{} на этом {}"
+
+msgid "{} response error: {}"
+msgstr "{}: ошибка ответа: {}"
+
+msgid "{} sec"
+msgstr "{} с"
+
+msgid "{} session expired. Sign in again."
+msgstr "{}: сеанс истёк. Войдите снова."
+
+msgid "{} tokens"
+msgstr "Токенов: {}"
+
+msgid "{} tokens on this {}"
+msgstr "{} токенов на этом {}"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "Использование {}: {}% (порог {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} против {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} против {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% от 5-часового окна"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% от недельного"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% недельной доли"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "Использовано {}%"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{}% от месячного · {}% от дневной нормы"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{}% от предыдущего месячного пула"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{}% от предыдущего недельного пула"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{}% от недельного · {}% от дневной нормы"
+
+msgid "{}, about {}"
+msgstr "{}, около {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "Окно: {} дн."
+
+msgid "{}-Hour Window"
+msgstr "Окно: {} ч"
+
+msgid "{}: {} tokens"
+msgstr "{}: токены — {}"
+
+msgid "{}a"
+msgstr "{}a"
+
+msgid "{}p"
+msgstr "{}p"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Кредиты"
+
+msgid "— Monthly"
+msgstr "— Месяц"
+
+msgid "— Weekly"
+msgstr "— Неделя"
+
+msgid "← Back"
+msgstr "← Назад"

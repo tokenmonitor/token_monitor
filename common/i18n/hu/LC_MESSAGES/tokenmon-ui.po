@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "A napi keret {}%-ának 0%-a"
+
+msgid "1 day"
+msgstr "1 nap"
+
+msgid "1 hour"
+msgstr "1 óra"
+
+msgid "1 minute"
+msgstr "1 perc"
+
+msgid "5-Hour"
+msgstr "5 órás"
+
+msgid "5-Hour Window"
+msgstr "5 órás időszak"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (egyéb modellek)"
+
+msgid "Account credits"
+msgstr "Fiókegyenleg"
+
+msgid "Accounts"
+msgstr "Fiókok"
+
+msgid "Add Key"
+msgstr "Kulcs hozzáadása"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "Adjon hozzá egy OpenRouter API-kulcsot a használat betöltéséhez."
+
+msgid "Alert at {}%"
+msgstr "Riasztás {}%-nál"
+
+msgid "Alerts"
+msgstr "Riasztások"
+
+msgid "Apr"
+msgstr "Ápr"
+
+msgid "April"
+msgstr "április"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "Biztosan kilép a TokenMonból?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "Biztosan kijelentkezik innen: {}?"
+
+msgid "Aug"
+msgstr "Aug"
+
+msgid "August"
+msgstr "augusztus"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Auto + Composer"
+msgstr "Auto + Composer"
+
+msgid "Back"
+msgstr "Vissza"
+
+msgid "Back to the sign-in page"
+msgstr "Vissza a bejelentkezési oldalra"
+
+msgid "Bars update between polls · week totals above"
+msgstr "A sávok a lekérdezések között frissülnek · heti összesítések fent"
+
+msgid "Bot to Bot"
+msgstr "Bot–bot"
+
+msgid "Cache read"
+msgstr "Gyorsítótár olvasása"
+
+msgid "Cache write"
+msgstr "Gyorsítótár írása"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "A Grok-bontásban megjelenített kategóriák."
+
+msgid "Chat"
+msgstr "Csevegés"
+
+msgid "Check automatically"
+msgstr "Automatikus ellenőrzés"
+
+msgid "Check for Updates"
+msgstr "Frissítések keresése"
+
+msgid "Checking for updates…"
+msgstr "Frissítések keresése…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "A GitHubon keres újabb kiadást. A Frissítés letölti a kiadást, és lecseréli a TokenMon jelenlegi példányát."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Válassza ki, mely grafikonok maradjanak rögzítve a menüsoron."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "A Claude-szervezet azonosítója nem található a munkamenetben. Jelentkezzen be újra."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Az előzmények törlése nem állítja vissza a SuperGrok heti keretét."
+
+msgid "Clear…"
+msgstr "Törlés…"
+
+msgid "Close popup"
+msgstr "Felugró ablak bezárása"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "A Codex-hozzáférés jelenleg le van tiltva ennél a fióknál."
+
+msgid "Collapsed"
+msgstr "Összecsukva"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Fejezze be a bejelentkezést a fenti felugró ablakban."
+
+msgid "Connected with an API key"
+msgstr "API-kulccsal csatlakoztatva"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "A konzol lekérése sikertelen — helyi becslés látható."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "A konzolmunkamenet lejárt — helyi becslés látható. A hivatalos adatokhoz jelentkezzen be újra."
+
+msgid "Copy"
+msgstr "Másolás"
+
+msgid "Could not build the window: {}"
+msgstr "Az ablak nem hozható létre: {}"
+
+msgid "Could not download the update: {}"
+msgstr "A frissítés letöltése sikertelen: {}"
+
+msgid "Could not install the update: {}"
+msgstr "A frissítés telepítése sikertelen: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "Az OpenCode használati adatbázisa nem nyitható meg: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "A használati válasz nem értelmezhető: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "Az OpenCode használata nem olvasható: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "Az OpenCode-munkaterületek nem olvashatók."
+
+msgid "Could not read local OpenCode usage."
+msgstr "A helyi OpenCode-használat nem olvasható."
+
+msgid "Could not read the update: {}"
+msgstr "A frissítés nem olvasható: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "A beágyazott böngésző nem indítható: {}"
+
+msgid "Could not write the export: {}"
+msgstr "Az exportálás nem írható: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Még nem található bejelentkezett munkamenet. Fejezze be a bejelentkezést, majd próbálja újra."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "A bejelentkezési adatok nem menthetők biztonságosan. A TokenMon soha nem tárol titkosítatlan hitelesítő adatokat. Ellenőrizze, hogy a Windows-fiókja használhatja az adatvédelmet, majd próbálja újra."
+
+msgid "Credit Budget"
+msgstr "Hitelkeret"
+
+msgid "Credit limit"
+msgstr "Hitelplafon"
+
+msgid "Credits purchased"
+msgstr "Vásárolt kreditek"
+
+msgid "Credits used"
+msgstr "Felhasznált kreditek"
+
+msgid "Cursor dashboard"
+msgstr "Cursor-irányítópult"
+
+msgid "Cut"
+msgstr "Kivágás"
+
+msgid "Daily"
+msgstr "Napi"
+
+msgid "Daily Budget"
+msgstr "Napi keret"
+
+msgid "Dark"
+msgstr "Sötét"
+
+msgid "Data"
+msgstr "Adatok"
+
+msgid "Dec"
+msgstr "Dec"
+
+msgid "December"
+msgstr "december"
+
+msgid "Down {}, {}"
+msgstr "Le {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "TokenMon {} letöltése, ellenőrzése és telepítése"
+
+msgid "Edit"
+msgstr "Szerkesztés"
+
+msgid "Empty usage response from Grok."
+msgstr "Üres használati válasz a Groktól."
+
+msgid "Enter an OpenRouter API key."
+msgstr "Adjon meg egy OpenRouter API-kulcsot."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Helyi munkamenetek alapján becsülve — a pontos konzoladatokhoz jelentkezzen be."
+
+msgid "Expanded"
+msgstr "Kibontva"
+
+msgid "Expected JSON object"
+msgstr "JSON-objektum várt"
+
+msgid "Expected events JSON object"
+msgstr "Események JSON-objektum várt"
+
+msgid "Export history"
+msgstr "Előzmények exportálása"
+
+msgid "Feb"
+msgstr "Feb"
+
+msgid "February"
+msgstr "február"
+
+msgid "Finish Sign-In"
+msgstr "Bejelentkezés befejezése"
+
+msgid "Finishing sign-in…"
+msgstr "Bejelentkezés befejezése…"
+
+msgid "Finishing…"
+msgstr "Befejezés…"
+
+msgid "Forward →"
+msgstr "Előre →"
+
+msgid "Fri"
+msgstr "Pé"
+
+msgid "Friday"
+msgstr "péntek"
+
+msgid "General"
+msgstr "Általános"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "A Grok Bot nem érhető el ezen a Cursor-fiókon."
+
+msgid "Grok categories"
+msgstr "Grok-kategóriák"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "A Grokbot az Ön Cursor-fiókját használja."
+
+msgid "Group chats"
+msgstr "Csoportos csevegések"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "Az előzménytár nem érhető el — a használat csak ehhez a munkamenethez marad meg, és újraindításkor elvész."
+
+msgid "Hourly"
+msgstr "Óránként"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Bemenet"
+
+msgid "Input tokens"
+msgstr "Bemeneti tokenek"
+
+msgid "Installing TokenMon {}"
+msgstr "TokenMon {} telepítése"
+
+msgid "Installing update…"
+msgstr "Frissítés telepítése…"
+
+msgid "Jan"
+msgstr "Jan"
+
+msgid "January"
+msgstr "január"
+
+msgid "Jul"
+msgstr "Júl"
+
+msgid "July"
+msgstr "július"
+
+msgid "Jun"
+msgstr "Jún"
+
+msgid "June"
+msgstr "június"
+
+msgid "Key limit"
+msgstr "Kulcskorlát"
+
+msgid "Key spending limit"
+msgstr "Kulcs költési korlátja"
+
+msgid "Language"
+msgstr "Nyelv"
+
+msgid "Last refresh: {}"
+msgstr "Utolsó frissítés: {}"
+
+msgid "Launch at Login"
+msgstr "Indítás bejelentkezéskor"
+
+msgid "Light"
+msgstr "Világos"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Korlát elérve · A visszaállítási idő elmúlt"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Korlát elérve · A visszaállítási idő nem érhető el"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Korlát elérve · Egy percen belül visszaáll"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Korlát elérve · Visszaáll {} múlva"
+
+msgid "Limit reached · Window not reported"
+msgstr "Korlát elérve · Az időszak nincs megadva"
+
+msgid "Local estimate"
+msgstr "Helyi becslés"
+
+msgid "Local history"
+msgstr "Helyi előzmények"
+
+msgid "Malformed response body"
+msgstr "Hibás formátumú választörzs"
+
+msgid "Malformed session payload"
+msgstr "Hibás formátumú munkamenet-adatok"
+
+msgid "Mar"
+msgstr "Már"
+
+msgid "March"
+msgstr "március"
+
+msgid "May"
+msgstr "Máj"
+
+msgid "Menu Bar"
+msgstr "Menüsor"
+
+msgid "Mixed"
+msgstr "Vegyes"
+
+msgid "Models This Month"
+msgstr "E havi modellek"
+
+msgid "Mon"
+msgstr "Hé"
+
+msgid "Monday"
+msgstr "hétfő"
+
+msgid "Monthly"
+msgstr "Havi"
+
+msgid "Monthly spend"
+msgstr "Havi költés"
+
+msgid "Network error: {}"
+msgstr "Hálózati hiba: {}"
+
+msgid "New this month"
+msgstr "Új ebben a hónapban"
+
+msgid "Next expires {}"
+msgstr "Következő lejárat: {}"
+
+msgid "Next week"
+msgstr "Jövő hét"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "Nem található ChatGPT-munkamenetsüti. Fejezze be a bejelentkezést a chatgpt.com oldalon, majd kattintson a Munkamenet rögzítése gombra."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Nem található Claude-munkamenetsüti. Fejezze be a bejelentkezést a claude.ai oldalon, majd kattintson a Munkamenet rögzítése gombra."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Nem található Cursor-munkamenetsüti. Jelentkezzen be, amíg meg nem jelenik a használati irányítópult, majd kattintson a Munkamenet rögzítése gombra."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "Ehhez a fiókhoz nincs Go-előfizetés (vagy a Go-helyet másik tag birtokolja)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "Ehhez a fiókhoz nincs Grok Bot keret. A Grokbothoz olyan Cursor- vagy SuperGrok-csomag kell, amely tartalmazza."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Ma még nincs Grok-, Grokbot-, OpenCode-, Cursor- vagy Claude-tevékenység."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "Nem található OpenCode-konzol munkamenetsüti. Jelentkezzen be, amíg meg nem jelenik a konzol, majd kattintson a Bejelentkezés befejezése gombra."
+
+msgid "No OpenCode workspace on this account."
+msgstr "Ehhez a fiókhoz nincs OpenCode-munkaterület."
+
+msgid "No activity recorded on this day."
+msgstr "Ezen a napon nincs rögzített tevékenység."
+
+msgid "No budget"
+msgstr "Nincs keret"
+
+msgid "No credit limit"
+msgstr "Nincs hitelplafon"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Nincs hitelplafon — {} elköltve ezzel a kulccsal"
+
+msgid "No installer was published — opening the release page."
+msgstr "Nem készült telepítő — megnyílik a kiadási oldal."
+
+msgid "No price"
+msgstr "Nincs ár"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "Nem találhatók munkamenetsütik. Fejezze be a bejelentkezést, majd kattintson a Munkamenet rögzítése gombra."
+
+msgid "No usage data yet."
+msgstr "Még nincs használati adat."
+
+msgid "No usage in last 5h"
+msgstr "Nincs használat az utolsó 5 órában"
+
+msgid "No usage recorded {}"
+msgstr "Nincs rögzített használat: {}"
+
+msgid "No usage yet · {}% today"
+msgstr "Még nincs használat · ma {}%"
+
+msgid "No usage yet · {}%/day"
+msgstr "Még nincs használat · {}%/nap"
+
+msgid "No {} data yet"
+msgstr "Még nincs {}-adat"
+
+msgid "No {} history"
+msgstr "Nincs {}-előzmény"
+
+msgid "No {} history (recorded since {})"
+msgstr "Nincs {}-előzmény (rögzítés kezdete: {})"
+
+msgid "None"
+msgstr "Nincs"
+
+msgid "Not connected"
+msgstr "Nincs csatlakoztatva"
+
+msgid "Not signed in"
+msgstr "Nincs bejelentkezve"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "Értesítés, ha a használat meghaladja a küszöböt"
+
+msgid "Nov"
+msgstr "Nov"
+
+msgid "November"
+msgstr "november"
+
+msgid "Oct"
+msgstr "Okt"
+
+msgid "October"
+msgstr "október"
+
+msgid "On pace: nothing extra to use today"
+msgstr "Tempóban: ma nincs több felhasználható"
+
+msgid "Open Overview"
+msgstr "Áttekintés megnyitása"
+
+msgid "Open {}"
+msgstr "{} megnyitása"
+
+msgid "OpenCode console"
+msgstr "OpenCode-konzol"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "Az OpenCode használati adatbázisa nem található itt: {}. A használat követéséhez telepítse és használja az OpenCode-ot."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "Az OpenRouter elutasította az API-kulcsot. Ellenőrizze vagy cserélje le."
+
+msgid "Other"
+msgstr "Egyéb"
+
+msgid "Output"
+msgstr "Kimenet"
+
+msgid "Output tokens"
+msgstr "Kimeneti tokenek"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "{}%-kal túllépve: lassítson, hogy kitartson egész hónapban"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "{}%-kal túllépve: lassítson, hogy kitartson egész héten"
+
+msgid "Over today's allowance"
+msgstr "A mai keret túllépve"
+
+msgid "Paste"
+msgstr "Beillesztés"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "Illesszen be egy API-kulcsot (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Illesszen be egy OpenRouter API-kulcsot, hogy a költést a vásárolt kreditekhez viszonyítva követhesse."
+
+msgid "Previous week"
+msgstr "Előző hét"
+
+msgid "Providers"
+msgstr "Szolgáltatók"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "A riasztás által figyelt szolgáltatók a háttérben tovább frissülnek."
+
+msgid "Quit TokenMon"
+msgstr "Kilépés a TokenMonból"
+
+msgid "Rate limited. Retrying later."
+msgstr "Sebességkorlát érvényben. Később újrapróbálja."
+
+msgid "Re-authenticate…"
+msgstr "Újrahitelesítés…"
+
+msgid "Refresh"
+msgstr "Frissítés"
+
+msgid "Refreshing…"
+msgstr "Frissítés…"
+
+msgid "Release carries no usable version tag"
+msgstr "A kiadás nem tartalmaz használható verziócímkét"
+
+msgid "Release payload is too large"
+msgstr "A kiadási adatok túl nagyok"
+
+msgid "Reload"
+msgstr "Újratöltés"
+
+msgid "Remaining"
+msgstr "Hátralévő"
+
+msgid "Replace API Key…"
+msgstr "API-kulcs cseréje…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "A kérést botvédelmi ellenőrzés blokkolta (HTTP {}). Újrapróbálja."
+
+msgid "Request cancelled"
+msgstr "A kérés megszakítva"
+
+msgid "Resets 1 hour ago"
+msgstr "1 órája visszaállt"
+
+msgid "Resets 1 minute ago"
+msgstr "1 perce visszaállt"
+
+msgid "Resets 1 second ago"
+msgstr "1 másodperce visszaállt"
+
+msgid "Resets available"
+msgstr "Visszaállítások elérhetők"
+
+msgid "Resets in 1 hour"
+msgstr "1 óra múlva visszaáll"
+
+msgid "Resets in 1 minute"
+msgstr "1 perc múlva visszaáll"
+
+msgid "Resets in 1 second"
+msgstr "1 másodperc múlva visszaáll"
+
+msgid "Resets in {} days"
+msgstr "{} nap múlva visszaáll"
+
+msgid "Resets in {} hours"
+msgstr "{} óra múlva visszaáll"
+
+msgid "Resets in {} minutes"
+msgstr "{} perc múlva visszaáll"
+
+msgid "Resets in {} seconds"
+msgstr "{} másodperc múlva visszaáll"
+
+msgid "Resets now"
+msgstr "Most visszaáll"
+
+msgid "Resets tomorrow"
+msgstr "Holnap visszaáll"
+
+msgid "Resets yesterday"
+msgstr "Tegnap visszaállt"
+
+msgid "Resets {}"
+msgstr "Visszaáll: {}"
+
+msgid "Resets {} days ago"
+msgstr "{} napja visszaállt"
+
+msgid "Resets {} hours ago"
+msgstr "{} órája visszaállt"
+
+msgid "Resets {} minutes ago"
+msgstr "{} perce visszaállt"
+
+msgid "Resets {} seconds ago"
+msgstr "{} másodperce visszaállt"
+
+msgid "Response error: {}"
+msgstr "Válaszhiba: {}"
+
+msgid "Response too large"
+msgstr "A válasz túl nagy"
+
+msgid "Routines"
+msgstr "Rutinok"
+
+msgid "Same as {}"
+msgstr "Azonos: {}"
+
+msgid "Sat"
+msgstr "Szo"
+
+msgid "Saturday"
+msgstr "szombat"
+
+msgid "Save"
+msgstr "Mentés"
+
+msgid "Save Key"
+msgstr "Kulcs mentése"
+
+msgid "Saved usage-limit resets"
+msgstr "Mentett használati korlát-visszaállítások"
+
+msgid "Select All"
+msgstr "Összes kijelölése"
+
+msgid "Sep"
+msgstr "Szep"
+
+msgid "September"
+msgstr "szeptember"
+
+msgid "Session expired. Please sign in again."
+msgstr "A munkamenet lejárt. Jelentkezzen be újra."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "A munkamenet lejárt. A használat betöltéséhez jelentkezzen be újra."
+
+msgid "Session expired. Sign in again."
+msgstr "A munkamenet lejárt. Jelentkezzen be újra."
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "Settings…"
+msgstr "Beállítások…"
+
+msgid "Show TokenMon"
+msgstr "TokenMon megjelenítése"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "TokenMon megjelenítése az asztal jobb gombos menüjében"
+
+msgid "Show less"
+msgstr "Kevesebb"
+
+msgid "Show selected provider only"
+msgstr "Csak a kijelölt szolgáltató megjelenítése"
+
+msgid "Showing data from {} ago."
+msgstr "{} régi adatok láthatók."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Helyi becslés látható. A hivatalos Go-használathoz jelentkezzen be az OpenCode-ba."
+
+msgid "Sign In Again…"
+msgstr "Bejelentkezés újra…"
+
+msgid "Sign In to {}…"
+msgstr "Bejelentkezés: {}…"
+
+msgid "Sign In…"
+msgstr "Bejelentkezés…"
+
+msgid "Sign Out"
+msgstr "Kijelentkezés"
+
+msgid "Sign in to ChatGPT"
+msgstr "Bejelentkezés a ChatGPT-be"
+
+msgid "Sign in to Claude"
+msgstr "Bejelentkezés a Claude-ba"
+
+msgid "Sign in to Cursor"
+msgstr "Bejelentkezés a Cursorba"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "A Grokbot-keret betöltéséhez jelentkezzen be a Cursorba."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "A heti Grokbot-keret betöltéséhez jelentkezzen be a Cursorba. A Grokbot a Cursoron keresztül kerül számlázásra akkor is, ha egy SuperGrok-csomag fizeti."
+
+msgid "Sign in to Grok"
+msgstr "Bejelentkezés a Grokba"
+
+msgid "Sign in to OpenCode"
+msgstr "Bejelentkezés az OpenCode-ba"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "Az 5 órás és heti Codex-használat betöltéséhez jelentkezzen be a chatgpt.com oldalon."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "Az 5 órás és heti használat betöltéséhez jelentkezzen be a claude.ai oldalon."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Az összesített, Auto és API használat betöltéséhez jelentkezzen be a cursor.com oldalon."
+
+msgid "Sign in to load usage."
+msgstr "A használat betöltéséhez jelentkezzen be."
+
+msgid "Sign in to load your usage."
+msgstr "A használati adatok betöltéséhez jelentkezzen be."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "A hivatalos Go-használat betöltéséhez jelentkezzen be az OpenCode-konzolba."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "A hivatalos gördülő, heti és havi használat betöltéséhez jelentkezzen be az OpenCode-konzolba."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "Jelentkezzen be az OpenCode-konzolba. Ez az ablak magától bezárul, amint eléri a munkaterületet."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "Jelentkezzen be a ChatGPT-fiókjába. Ez az ablak magától bezárul, amint visszatér a chatgpt.com oldalra."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Jelentkezzen be a Claude-fiókjába. Ez az ablak magától bezárul, amint visszatér a claude.ai oldalra."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Jelentkezzen be a Cursor-fiókjába. Ez az ablak magától bezárul, amint eléri az irányítópultot."
+
+msgid "Sign in to {} to load usage."
+msgstr "A használat betöltéséhez jelentkezzen be ide: {}."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Jelentkezzen be Grok / xAI-fiókjával. Ez az ablak magától bezárul, amint visszatér a grok.com oldalra."
+
+msgid "Sign out"
+msgstr "Kijelentkezés"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "A bejelentkezés nem nyitható meg: érvénytelen bejelentkezési konfiguráció ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "A bejelentkezés nem nyitható meg: a Microsoft Edge WebView2 Runtime hiányzik vagy nem indult el. Telepítse innen: {}, majd próbálja újra."
+
+msgid "Sign-in is not available on this system."
+msgstr "A bejelentkezés nem érhető el ezen a rendszeren."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "Munkamenet-token helyett a bejelentkezési oldal érkezett vissza"
+
+msgid "Sign-in popup"
+msgstr "Bejelentkezési felugró ablak"
+
+msgid "Signature verification is only available on Windows."
+msgstr "Az aláírás-ellenőrzés csak Windowson érhető el."
+
+msgid "Signed In"
+msgstr "Bejelentkezve"
+
+msgid "Signed in"
+msgstr "Bejelentkezve"
+
+msgid "Signed in as {}"
+msgstr "Bejelentkezve mint {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Bejelentkezve — várakozás a használati adatokra."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "Bejelentkezett? A befejezéshez válassza a Bejelentkezés befejezése lehetőséget."
+
+msgid "Spend this month"
+msgstr "E havi költés"
+
+msgid "Spent today"
+msgstr "Mai költés"
+
+msgid "Startup and Appearance"
+msgstr "Indítás és megjelenés"
+
+msgid "Stats"
+msgstr "Statisztika"
+
+msgid "Stop"
+msgstr "Leállítás"
+
+msgid "Sun"
+msgstr "Va"
+
+msgid "Sunday"
+msgstr "vasárnap"
+
+msgid "SuperGrok Categories"
+msgstr "SuperGrok-kategóriák"
+
+msgid "SuperGrok History"
+msgstr "SuperGrok-előzmények"
+
+msgid "System"
+msgstr "Rendszer"
+
+msgid "System default"
+msgstr "Rendszer alapértelmezése"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "Ez nem tűnik OpenRouter-kulcsnak (sk-or-… várt)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "Az OpenCode-konzol megtagadta a hozzáférést ehhez a munkaterülethez."
+
+msgid "The app has no folder."
+msgstr "Az alkalmazásnak nincs mappája."
+
+msgid "The download does not declare a readable version."
+msgstr "A letöltés nem tartalmaz olvasható verziót."
+
+msgid "The download does not match the release checksum."
+msgstr "A letöltés nem egyezik a kiadás ellenőrzőösszegével."
+
+msgid "The download has no readable Info.plist."
+msgstr "A letöltésben nincs olvasható Info.plist."
+
+msgid "The download is not TokenMon."
+msgstr "A letöltés nem a TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "A letöltés nem ugyanazon fejlesztő által aláírt TokenMon-alkalmazás."
+
+msgid "The download is not a Windows installer."
+msgstr "A letöltés nem Windows-telepítő."
+
+msgid "The download is not a Windows program."
+msgstr "A letöltés nem Windows-program."
+
+msgid "The download is not newer than this version."
+msgstr "A letöltés nem újabb a jelenlegi verziónál."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "A letöltést nem megbízható kiadó írta alá."
+
+msgid "The download is not the version the release announced."
+msgstr "A letöltés nem a kiadás által meghirdetett verzió."
+
+msgid "The executable has no folder."
+msgstr "A futtatható fájlnak nincs mappája."
+
+msgid "The installer could not be read."
+msgstr "A telepítő nem olvasható."
+
+msgid "The installer does not declare a readable version."
+msgstr "A telepítő nem tartalmaz olvasható verziót."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "A menüsor csak az aktív szolgáltató ikonját, százalékát és használati sávját mutatja."
+
+msgid "The package changed after it was verified."
+msgstr "A csomag az ellenőrzés után megváltozott."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "A kiadási fájl nincs a GitHubon tárolva."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "A kiadási fájl nem a projekt egyik GitHub-kiadásából való."
+
+msgid "The release file is unexpectedly large."
+msgstr "A kiadási fájl váratlanul nagy."
+
+msgid "The release file was not available."
+msgstr "A kiadási fájl nem volt elérhető."
+
+msgid "The release has no app zip."
+msgstr "A kiadás nem tartalmaz alkalmazás-zipet."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "A kiadáshoz nincs ellenőrizhető ellenőrzőösszeg — megnyílik a kiadási oldal."
+
+msgid "The release zip contains a symbolic link."
+msgstr "A kiadási zip szimbolikus hivatkozást tartalmaz."
+
+msgid "The release zip contains an unsafe path."
+msgstr "A kiadási zip nem biztonságos elérési utat tartalmaz."
+
+msgid "The release zip could not be opened."
+msgstr "A kiadási zip nem nyitható meg."
+
+msgid "The release zip could not be read."
+msgstr "A kiadási zip nem olvasható."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "A kiadási zip legfelső szintjén nincs {}."
+
+msgid "The release zip has too many files."
+msgstr "A kiadási zip túl sok fájlt tartalmaz."
+
+msgid "The release zip is unexpectedly large."
+msgstr "A kiadási zip váratlanul nagy."
+
+msgid "The signature could not be checked."
+msgstr "Az aláírás nem ellenőrizhető."
+
+msgid "The update failed verification: {}"
+msgstr "A frissítés ellenőrzése sikertelen: {}"
+
+msgid "Theme"
+msgstr "Téma"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "Ennek a buildnek nincs verziószáma az összehasonlításhoz — megnyílik a kiadási oldal."
+
+msgid "This build has no version number to compare."
+msgstr "Ennek a buildnek nincs összehasonlítható verziószáma."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "Ennek a kulcsnak nincs hitelplafonja, ezért a használat csak költségként látszik."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "Ez a csomag nem tartalmaz Bot-keretet — a használat igény szerint kerül számlázásra."
+
+msgid "This {}"
+msgstr "Ez a {} gép"
+
+msgid "Thu"
+msgstr "Cs"
+
+msgid "Thursday"
+msgstr "csütörtök"
+
+msgid "TokenMon Alert"
+msgstr "TokenMon-riasztás"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "A TokenMon nem tudja lecserélni magát ebből a mappából."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "A TokenMon nem tudta létrehozni a tálcaikont ({}).\n\nHa a Windows Intéző még indul, indítsa újra a TokenMont egy pillanat múlva. A napló itt található: {}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "A TokenMon nem tudta beállítani magát ({}).\n\nA napló itt található: {}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "A TokenMon nem tudta beállítani az egypéldányos csatornát ({}).\n\nA napló itt található: {}."
+
+msgid "TokenMon could not start"
+msgstr "A TokenMon nem indult el"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "A TokenMonnak nincsenek szerverei, és soha nem olvassa vagy tárolja a jelszavait. Bejelentkezéskor a szolgáltató saját oldala kezeli a belépést; a TokenMon csak a szükséges munkamenetet tartja meg, mindig a Windows-fiókjával (Windows adatvédelem) titkosítva, ezen a gépen, a %LOCALAPPDATA%\\TokenMon mappában. Csak a hozzá tartozó szolgáltatónak küldi el, és a kijelentkezés törli."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "A TokenMon {} telepítve van. A befejezéshez lépjen ki a TokenMonból, majd nyissa meg újra."
+
+msgid "Tokens this month"
+msgstr "E havi tokenek"
+
+msgid "Top Models by Spend"
+msgstr "Legtöbbet költő modellek"
+
+msgid "Total"
+msgstr "Összesen"
+
+msgid "Total spend"
+msgstr "Összes költés"
+
+msgid "Total spent"
+msgstr "Összesen elköltve"
+
+msgid "Total tokens"
+msgstr "Összes token"
+
+msgid "Try Again"
+msgstr "Újra"
+
+msgid "Tue"
+msgstr "Ke"
+
+msgid "Tuesday"
+msgstr "kedd"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Kapcsoljon be egy szolgáltatót, hogy megjelenjen a lapja a menüben. Húzzon egy sort a lapok, az Áttekintés-kártyák és a menüsori grafikonok sorrendjének beállításához."
+
+msgid "Undo"
+msgstr "Visszavonás"
+
+msgid "Unexpected HTML response"
+msgstr "Váratlan HTML-válasz"
+
+msgid "Unexpected release payload"
+msgstr "Váratlan kiadási adatok"
+
+msgid "Unrecognized Go status response."
+msgstr "Ismeretlen Go-állapotválasz."
+
+msgid "Up {}, {}"
+msgstr "Fel {}, {}"
+
+msgid "Update available"
+msgstr "Frissítés érhető el"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "A frissítés ellenőrzése sikertelen: elérte a GitHub sebességkorlátját; később újrapróbálja"
+
+msgid "Update check failed: {}"
+msgstr "A frissítés ellenőrzése sikertelen: {}"
+
+msgid "Update to {}…"
+msgstr "Frissítés erre: {}…"
+
+msgid "Updates"
+msgstr "Frissítések"
+
+msgid "Usage Breakdown"
+msgstr "Használati bontás"
+
+msgid "Usage Pool Monthly"
+msgstr "Havi használati keret"
+
+msgid "Usage Pool Weekly"
+msgstr "Heti használati keret"
+
+msgid "Usage Pool {}"
+msgstr "Használati keret {}"
+
+msgid "Usage Today"
+msgstr "Mai használat"
+
+msgid "Usage Yesterday"
+msgstr "Tegnapi használat"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "A használati kérés sikertelen (HTTP {})."
+
+msgid "Usage {}"
+msgstr "Használat {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Ma legfeljebb {}%-kal többet használhat, hogy kitartson egész hónapban"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Ma legfeljebb {}%-kal többet használhat, hogy kitartson egész héten"
+
+msgid "Version {}"
+msgstr "{} verzió"
+
+msgid "View all"
+msgstr "Összes megtekintése"
+
+msgid "Voice"
+msgstr "Hang"
+
+msgid "Wed"
+msgstr "Sze"
+
+msgid "Wednesday"
+msgstr "szerda"
+
+msgid "Weekly"
+msgstr "Heti"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "A heti SuperGrok-használat {}% (küszöb: {}%)."
+
+msgid "Weekly · {}"
+msgstr "Heti · {}"
+
+msgid "While idle"
+msgstr "Tétlen állapotban"
+
+msgid "While menu is open"
+msgstr "Nyitott menü mellett"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "A Windows letiltaná ennek az aláíratlan letöltésnek a megnyitását."
+
+msgid "Yes"
+msgstr "Igen"
+
+msgid "You"
+msgstr "Ön"
+
+msgid "You're up to date."
+msgstr "Naprakész."
+
+msgid "about {}"
+msgstr "kb. {}"
+
+msgid "no listed price"
+msgstr "nincs listázott ár"
+
+msgid "on this {}"
+msgstr "ezen a {} gépen"
+
+msgid "revealed"
+msgstr "felfedve"
+
+msgid "tokens"
+msgstr "token"
+
+msgid "tokens on this {}"
+msgstr "tokenek ezen a {} gépen"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "{} oszlopdiagram"
+
+msgid "{} days"
+msgstr "{} nap"
+
+msgid "{} hours"
+msgstr "{} óra"
+
+msgid "{} hr"
+msgstr "{} ó"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "A(z) {} korlátozza a kéréseket. Később újrapróbálja."
+
+msgid "{} less than {}"
+msgstr "{} kevesebb, mint {}"
+
+msgid "{} min"
+msgstr "{} p"
+
+msgid "{} minutes"
+msgstr "{} perc"
+
+msgid "{} more than {}"
+msgstr "{} több, mint {}"
+
+msgid "{} network error: {}"
+msgstr "{} hálózati hiba: {}"
+
+msgid "{} of credits left"
+msgstr "{} kredit maradt"
+
+msgid "{} of {} · {} left"
+msgstr "{} / {} · {} maradt"
+
+msgid "{} on this {}"
+msgstr "{} ezen a {} gépen"
+
+msgid "{} response error: {}"
+msgstr "{} válaszhiba: {}"
+
+msgid "{} sec"
+msgstr "{} mp"
+
+msgid "{} session expired. Sign in again."
+msgstr "A(z) {} munkamenete lejárt. Jelentkezzen be újra."
+
+msgid "{} tokens"
+msgstr "{} token"
+
+msgid "{} tokens on this {}"
+msgstr "{} token ezen a {} gépen"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "A(z) {} használata {}% (küszöb: {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} vs {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} vs {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% az 5 órás időszakból"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% a hetiből"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% a heti részesedésből"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{}% felhasználva"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{}% a havi, {}% a napi keretből"
+
+msgid "{}% of the previous monthly pool"
+msgstr "Az előző havi keret {}%-a"
+
+msgid "{}% of the previous weekly pool"
+msgstr "Az előző heti keret {}%-a"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{}% a heti, {}% a napi keretből"
+
+msgid "{}, about {}"
+msgstr "{}, kb. {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "{} napos időszak"
+
+msgid "{}-Hour Window"
+msgstr "{} órás időszak"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} token"
+
+msgid "{}a"
+msgstr "{}de"
+
+msgid "{}p"
+msgstr "{}du"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Kreditek"
+
+msgid "— Monthly"
+msgstr "— Havi"
+
+msgid "— Weekly"
+msgstr "— Heti"
+
+msgid "← Back"
+msgstr "← Vissza"

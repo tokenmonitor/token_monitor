@@ -41,9 +41,10 @@ pub fn language() -> &'static str {
 /// `de-DE`), which [`apply_setting`] follows when the setting is empty. Set once
 /// at startup by the app shell.
 pub fn set_system_locale(tag: &str) {
-    *SYSTEM
+    SYSTEM
         .write()
-        .unwrap_or_else(std::sync::PoisonError::into_inner) = tag.to_owned();
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .clone_from(&tag.to_owned());
 }
 
 /// The system language recorded by [`set_system_locale`] (empty if unset).

@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: et\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0% päevalimiidist ({}%)"
+
+msgid "1 day"
+msgstr "1 päev"
+
+msgid "1 hour"
+msgstr "1 tund"
+
+msgid "1 minute"
+msgstr "1 minut"
+
+msgid "5-Hour"
+msgstr "5 tundi"
+
+msgid "5-Hour Window"
+msgstr "5-tunnine aken"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (muud mudelid)"
+
+msgid "Account credits"
+msgstr "Konto krediit"
+
+msgid "Accounts"
+msgstr "Kontod"
+
+msgid "Add Key"
+msgstr "Lisa võti"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "Kasutuse laadimiseks lisage OpenRouteri API võti."
+
+msgid "Alert at {}%"
+msgstr "Teavita {}% juures"
+
+msgid "Alerts"
+msgstr "Teavitused"
+
+msgid "Apr"
+msgstr "apr"
+
+msgid "April"
+msgstr "aprill"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "Kas soovite kindlasti TokenMonist väljuda?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "Kas soovite kindlasti teenusest {} välja logida?"
+
+msgid "Aug"
+msgstr "aug"
+
+msgid "August"
+msgstr "august"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Auto + Composer"
+msgstr "Auto + Composer"
+
+msgid "Back"
+msgstr "Tagasi"
+
+msgid "Back to the sign-in page"
+msgstr "Tagasi sisselogimislehele"
+
+msgid "Bars update between polls · week totals above"
+msgstr "Ribad uuenevad päringute vahel · nädala summad ülal"
+
+msgid "Bot to Bot"
+msgstr "Bot-bot"
+
+msgid "Cache read"
+msgstr "Vahemälu lugemine"
+
+msgid "Cache write"
+msgstr "Vahemälu kirjutamine"
+
+msgid "Cancel"
+msgstr "Tühista"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Grokki jaotuses kuvatavad kategooriad."
+
+msgid "Chat"
+msgstr "Vestlus"
+
+msgid "Check automatically"
+msgstr "Kontrolli automaatselt"
+
+msgid "Check for Updates"
+msgstr "Otsi värskendusi"
+
+msgid "Checking for updates…"
+msgstr "Värskenduste otsimine…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "Kontrollib GitHubist uuemat versiooni. Värskendus laadib versiooni alla ja asendab selle TokenMoni koopia."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Valige, millised graafikud jäävad menüüribale kinnitatuks."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "Seansist ei leitud Claude'i organisatsiooni ID-d. Logige uuesti sisse."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Ajaloo tühjendamine ei lähtesta teie SuperGroki nädalakvooti."
+
+msgid "Clear…"
+msgstr "Tühjenda…"
+
+msgid "Close popup"
+msgstr "Sulge hüpikaken"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "Codexi juurdepääs on sellel kontol praegu blokeeritud."
+
+msgid "Collapsed"
+msgstr "Kokku volditud"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Lõpetage sisselogimine ülaltoodud hüpikaknas."
+
+msgid "Connected with an API key"
+msgstr "Ühendatud API võtmega"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "Konsooli päring ebaõnnestus — kuvatakse kohalik hinnang."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "Konsooli seanss aegus — kuvatakse kohalik hinnang. Ametlike numbrite jaoks logige uuesti sisse."
+
+msgid "Copy"
+msgstr "Kopeeri"
+
+msgid "Could not build the window: {}"
+msgstr "Akent ei õnnestunud luua: {}"
+
+msgid "Could not download the update: {}"
+msgstr "Värskendust ei õnnestunud alla laadida: {}"
+
+msgid "Could not install the update: {}"
+msgstr "Värskendust ei õnnestunud installida: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "OpenCode'i kasutusandmebaasi ei õnnestunud avada: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "Kasutusvastust ei õnnestunud töödelda: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "OpenCode'i kasutust ei õnnestunud lugeda: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "OpenCode'i tööruume ei õnnestunud lugeda."
+
+msgid "Could not read local OpenCode usage."
+msgstr "Kohalikku OpenCode'i kasutust ei õnnestunud lugeda."
+
+msgid "Could not read the update: {}"
+msgstr "Värskendust ei õnnestunud lugeda: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "Manustatud brauserit ei õnnestunud käivitada: {}"
+
+msgid "Could not write the export: {}"
+msgstr "Eksporti ei õnnestunud kirjutada: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Sisselogitud seanssi ei leitud veel. Lõpetage sisselogimine ja proovige uuesti."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "Teie sisselogimist ei õnnestunud turvaliselt salvestada. TokenMon ei salvesta kunagi mandaate krüptimata. Kontrollige, et teie Windowsi konto saab kasutada andmekaitset, ja proovige uuesti."
+
+msgid "Credit Budget"
+msgstr "Krediidieelarve"
+
+msgid "Credit limit"
+msgstr "Krediidilimiit"
+
+msgid "Credits purchased"
+msgstr "Ostetud krediit"
+
+msgid "Credits used"
+msgstr "Kasutatud krediit"
+
+msgid "Cursor dashboard"
+msgstr "Cursori töölaud"
+
+msgid "Cut"
+msgstr "Lõika"
+
+msgid "Daily"
+msgstr "Päevane"
+
+msgid "Daily Budget"
+msgstr "Päevaeelarve"
+
+msgid "Dark"
+msgstr "Tume"
+
+msgid "Data"
+msgstr "Andmed"
+
+msgid "Dec"
+msgstr "dets"
+
+msgid "December"
+msgstr "detsember"
+
+msgid "Down {}, {}"
+msgstr "Alla {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Laadi alla, kontrolli ja installi TokenMon {}"
+
+msgid "Edit"
+msgstr "Redigeeri"
+
+msgid "Empty usage response from Grok."
+msgstr "Grokilt tuli tühi kasutusvastus."
+
+msgid "Enter an OpenRouter API key."
+msgstr "Sisestage OpenRouteri API võti."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Hinnatud kohalike seansside põhjal — konsooli täpsuse jaoks logige sisse."
+
+msgid "Expanded"
+msgstr "Laiendatud"
+
+msgid "Expected JSON object"
+msgstr "Oodati JSON-objekti"
+
+msgid "Expected events JSON object"
+msgstr "Oodati sündmuste JSON-objekti"
+
+msgid "Export history"
+msgstr "Ekspordi ajalugu"
+
+msgid "Feb"
+msgstr "veebr"
+
+msgid "February"
+msgstr "veebruar"
+
+msgid "Finish Sign-In"
+msgstr "Lõpeta sisselogimine"
+
+msgid "Finishing sign-in…"
+msgstr "Sisselogimise lõpetamine…"
+
+msgid "Finishing…"
+msgstr "Lõpetamine…"
+
+msgid "Forward →"
+msgstr "Edasi →"
+
+msgid "Fri"
+msgstr "R"
+
+msgid "Friday"
+msgstr "reede"
+
+msgid "General"
+msgstr "Üldine"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot pole sellel Cursori kontol saadaval."
+
+msgid "Grok categories"
+msgstr "Grokki kategooriad"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot kasutab teie Cursori kontot."
+
+msgid "Group chats"
+msgstr "Grupivestlused"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "Ajaloosalvestus pole saadaval — kasutust hoitakse ainult selle seansi jooksul ja see kaob taaskäivitusel."
+
+msgid "Hourly"
+msgstr "Tunnipõhine"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Sisend"
+
+msgid "Input tokens"
+msgstr "Sisendtokenid"
+
+msgid "Installing TokenMon {}"
+msgstr "TokenMoni {} installimine"
+
+msgid "Installing update…"
+msgstr "Värskenduse installimine…"
+
+msgid "Jan"
+msgstr "jaan"
+
+msgid "January"
+msgstr "jaanuar"
+
+msgid "Jul"
+msgstr "juuli"
+
+msgid "July"
+msgstr "juuli"
+
+msgid "Jun"
+msgstr "juuni"
+
+msgid "June"
+msgstr "juuni"
+
+msgid "Key limit"
+msgstr "Võtme limiit"
+
+msgid "Key spending limit"
+msgstr "Võtme kulutuslimiit"
+
+msgid "Language"
+msgstr "Keel"
+
+msgid "Last refresh: {}"
+msgstr "Viimane värskendus: {}"
+
+msgid "Launch at Login"
+msgstr "Käivita sisselogimisel"
+
+msgid "Light"
+msgstr "Hele"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Limiit täis · Lähtestusaeg on möödas"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Limiit täis · Lähtestusaeg pole saadaval"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Limiit täis · Lähtestub alla minuti pärast"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Limiit täis · Lähtestub {} pärast"
+
+msgid "Limit reached · Window not reported"
+msgstr "Limiit täis · Akent ei teatatud"
+
+msgid "Local estimate"
+msgstr "Kohalik hinnang"
+
+msgid "Local history"
+msgstr "Kohalik ajalugu"
+
+msgid "Malformed response body"
+msgstr "Vigane vastuse sisu"
+
+msgid "Malformed session payload"
+msgstr "Vigane seansi andmestik"
+
+msgid "Mar"
+msgstr "märts"
+
+msgid "March"
+msgstr "märts"
+
+msgid "May"
+msgstr "mai"
+
+msgid "Menu Bar"
+msgstr "Menüüriba"
+
+msgid "Mixed"
+msgstr "Segatud"
+
+msgid "Models This Month"
+msgstr "Selle kuu mudelid"
+
+msgid "Mon"
+msgstr "E"
+
+msgid "Monday"
+msgstr "esmaspäev"
+
+msgid "Monthly"
+msgstr "Igakuine"
+
+msgid "Monthly spend"
+msgstr "Kuukulu"
+
+msgid "Network error: {}"
+msgstr "Võrguviga: {}"
+
+msgid "New this month"
+msgstr "Uus sel kuul"
+
+msgid "Next expires {}"
+msgstr "Järgmine aegub {}"
+
+msgid "Next week"
+msgstr "Järgmine nädal"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "ChatGPT seansiküpsist ei leitud. Lõpetage sisselogimine aadressil chatgpt.com ja klõpsake siis nuppu Jäädvusta seanss."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Claude'i seansiküpsist ei leitud. Lõpetage sisselogimine aadressil claude.ai ja klõpsake siis nuppu Jäädvusta seanss."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Cursori seansiküpsist ei leitud. Logige sisse, kuni näete kasutuse töölauda, ja klõpsake siis nuppu Jäädvusta seanss."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "Sellel kontol pole Go tellimust (või hoiab Go kohta mõni muu liige)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "Sellel kontol pole Grok Boti limiiti. Grokbot vajab Cursori või SuperGroki plaani, mis seda sisaldab."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Grokki, Grokboti, OpenCode'i, Cursori ega Claude'i tegevust täna veel pole."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "OpenCode'i konsooli seansiküpsist ei leitud. Logige sisse, kuni näete konsooli, ja klõpsake siis nuppu Lõpeta sisselogimine."
+
+msgid "No OpenCode workspace on this account."
+msgstr "Sellel kontol pole OpenCode'i tööruumi."
+
+msgid "No activity recorded on this day."
+msgstr "Sellel päeval pole tegevust registreeritud."
+
+msgid "No budget"
+msgstr "Eelarvet pole"
+
+msgid "No credit limit"
+msgstr "Krediidilimiiti pole"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Krediidilimiiti pole — selle võtmega on kulutatud {}"
+
+msgid "No installer was published — opening the release page."
+msgstr "Installijat ei avaldatud — avatakse väljalaske leht."
+
+msgid "No price"
+msgstr "Hinda pole"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "Seansiküpsiseid ei leitud. Lõpetage sisselogimine ja klõpsake siis nuppu Jäädvusta seanss."
+
+msgid "No usage data yet."
+msgstr "Kasutusandmeid veel pole."
+
+msgid "No usage in last 5h"
+msgstr "Viimase 5 tunni jooksul kasutust pole"
+
+msgid "No usage recorded {}"
+msgstr "Kasutust pole registreeritud {}"
+
+msgid "No usage yet · {}% today"
+msgstr "Kasutust veel pole · {}% täna"
+
+msgid "No usage yet · {}%/day"
+msgstr "Kasutust veel pole · {}%/päevas"
+
+msgid "No {} data yet"
+msgstr "Teenuse {} andmeid veel pole"
+
+msgid "No {} history"
+msgstr "Teenuse {} ajalugu pole"
+
+msgid "No {} history (recorded since {})"
+msgstr "Teenuse {} ajalugu pole (salvestatud alates {})"
+
+msgid "None"
+msgstr "Puudub"
+
+msgid "Not connected"
+msgstr "Ühendamata"
+
+msgid "Not signed in"
+msgstr "Pole sisse logitud"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "Teavita, kui kasutus ületab läve"
+
+msgid "Nov"
+msgstr "nov"
+
+msgid "November"
+msgstr "november"
+
+msgid "Oct"
+msgstr "okt"
+
+msgid "October"
+msgstr "oktoober"
+
+msgid "On pace: nothing extra to use today"
+msgstr "Graafikus: täna pole midagi lisaks kasutada"
+
+msgid "Open Overview"
+msgstr "Ava ülevaade"
+
+msgid "Open {}"
+msgstr "Ava {}"
+
+msgid "OpenCode console"
+msgstr "OpenCode'i konsool"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "OpenCode'i kasutusandmebaasi ei leitud asukohas {}. Kasutuse jälgimiseks installige ja kasutage OpenCode'i."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter lükkas API võtme tagasi. Kontrollige või asendage see."
+
+msgid "Other"
+msgstr "Muu"
+
+msgid "Output"
+msgstr "Väljund"
+
+msgid "Output tokens"
+msgstr "Väljundtokenid"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "Üle {}%: aeglustage, et kuu lõpuni jaguks"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "Üle {}%: aeglustage, et nädala lõpuni jaguks"
+
+msgid "Over today's allowance"
+msgstr "Üle tänase limiidi"
+
+msgid "Paste"
+msgstr "Kleebi"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "Kleepige API võti (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Kleepige OpenRouteri API võti, et jälgida kulu ostetud krediidi suhtes."
+
+msgid "Previous week"
+msgstr "Eelmine nädal"
+
+msgid "Providers"
+msgstr "Teenusepakkujad"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "Teavituse jälgitavad teenusepakkujad värskenduvad taustal edasi."
+
+msgid "Quit TokenMon"
+msgstr "Välju TokenMonist"
+
+msgid "Rate limited. Retrying later."
+msgstr "Päringute arv piiratud. Proovitakse hiljem uuesti."
+
+msgid "Re-authenticate…"
+msgstr "Autendi uuesti…"
+
+msgid "Refresh"
+msgstr "Värskenda"
+
+msgid "Refreshing…"
+msgstr "Värskendamine…"
+
+msgid "Release carries no usable version tag"
+msgstr "Väljalasel pole kasutatavat versioonisilti"
+
+msgid "Release payload is too large"
+msgstr "Väljalaske sisu on liiga suur"
+
+msgid "Reload"
+msgstr "Laadi uuesti"
+
+msgid "Remaining"
+msgstr "Järel"
+
+msgid "Replace API Key…"
+msgstr "Asenda API võti…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "Päringu blokeeris robotikaitse kontroll (HTTP {}). Proovitakse uuesti."
+
+msgid "Request cancelled"
+msgstr "Päring tühistati"
+
+msgid "Resets 1 hour ago"
+msgstr "Lähtestus 1 tund tagasi"
+
+msgid "Resets 1 minute ago"
+msgstr "Lähtestus 1 minut tagasi"
+
+msgid "Resets 1 second ago"
+msgstr "Lähtestus 1 sekund tagasi"
+
+msgid "Resets available"
+msgstr "Lähtestused saadaval"
+
+msgid "Resets in 1 hour"
+msgstr "Lähtestub 1 tunni pärast"
+
+msgid "Resets in 1 minute"
+msgstr "Lähtestub 1 minuti pärast"
+
+msgid "Resets in 1 second"
+msgstr "Lähtestub 1 sekundi pärast"
+
+msgid "Resets in {} days"
+msgstr "Lähtestub {} päeva pärast"
+
+msgid "Resets in {} hours"
+msgstr "Lähtestub {} tunni pärast"
+
+msgid "Resets in {} minutes"
+msgstr "Lähtestub {} minuti pärast"
+
+msgid "Resets in {} seconds"
+msgstr "Lähtestub {} sekundi pärast"
+
+msgid "Resets now"
+msgstr "Lähtestub nüüd"
+
+msgid "Resets tomorrow"
+msgstr "Lähtestub homme"
+
+msgid "Resets yesterday"
+msgstr "Lähtestus eile"
+
+msgid "Resets {}"
+msgstr "Lähtestub {}"
+
+msgid "Resets {} days ago"
+msgstr "Lähtestus {} päeva tagasi"
+
+msgid "Resets {} hours ago"
+msgstr "Lähtestus {} tundi tagasi"
+
+msgid "Resets {} minutes ago"
+msgstr "Lähtestus {} minutit tagasi"
+
+msgid "Resets {} seconds ago"
+msgstr "Lähtestus {} sekundit tagasi"
+
+msgid "Response error: {}"
+msgstr "Vastuse viga: {}"
+
+msgid "Response too large"
+msgstr "Vastus on liiga suur"
+
+msgid "Routines"
+msgstr "Rutiinid"
+
+msgid "Same as {}"
+msgstr "Sama mis {}"
+
+msgid "Sat"
+msgstr "L"
+
+msgid "Saturday"
+msgstr "laupäev"
+
+msgid "Save"
+msgstr "Salvesta"
+
+msgid "Save Key"
+msgstr "Salvesta võti"
+
+msgid "Saved usage-limit resets"
+msgstr "Salvestatud kasutuslimiidi lähtestused"
+
+msgid "Select All"
+msgstr "Vali kõik"
+
+msgid "Sep"
+msgstr "sept"
+
+msgid "September"
+msgstr "september"
+
+msgid "Session expired. Please sign in again."
+msgstr "Seanss aegus. Logige uuesti sisse."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "Seanss aegus. Kasutuse laadimiseks logige uuesti sisse."
+
+msgid "Session expired. Sign in again."
+msgstr "Seanss aegus. Logige uuesti sisse."
+
+msgid "Settings"
+msgstr "Seaded"
+
+msgid "Settings…"
+msgstr "Seaded…"
+
+msgid "Show TokenMon"
+msgstr "Kuva TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "Kuva TokenMon töölaua paremklõpsumenüüs"
+
+msgid "Show less"
+msgstr "Näita vähem"
+
+msgid "Show selected provider only"
+msgstr "Näita ainult valitud teenusepakkujat"
+
+msgid "Showing data from {} ago."
+msgstr "Kuvatakse andmeid, mis on {} vanad."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Kuvatakse kohalik hinnang. Ametliku Go kasutuse jaoks logige sisse OpenCode'i."
+
+msgid "Sign In Again…"
+msgstr "Logi uuesti sisse…"
+
+msgid "Sign In to {}…"
+msgstr "Logi sisse teenusesse {}…"
+
+msgid "Sign In…"
+msgstr "Logi sisse…"
+
+msgid "Sign Out"
+msgstr "Logi välja"
+
+msgid "Sign in to ChatGPT"
+msgstr "Logi sisse ChatGPT-sse"
+
+msgid "Sign in to Claude"
+msgstr "Logi sisse Claude'i"
+
+msgid "Sign in to Cursor"
+msgstr "Logi sisse Cursorisse"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Grokboti limiidi laadimiseks logige sisse Cursorisse."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "Grokboti nädalalimiidi laadimiseks logige sisse Cursorisse. Grokbotile esitatakse arve Cursori kaudu ka siis, kui selle eest tasub SuperGroki plaan."
+
+msgid "Sign in to Grok"
+msgstr "Logi sisse Groki"
+
+msgid "Sign in to OpenCode"
+msgstr "Logi sisse OpenCode'i"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "5-tunnise ja nädalase Codexi kasutuse laadimiseks logige sisse aadressil chatgpt.com."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "5-tunnise ja nädalase kasutuse laadimiseks logige sisse aadressil claude.ai."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Kogu-, Auto- ja API-kasutuse laadimiseks logige sisse aadressil cursor.com."
+
+msgid "Sign in to load usage."
+msgstr "Kasutuse laadimiseks logige sisse."
+
+msgid "Sign in to load your usage."
+msgstr "Oma kasutuse laadimiseks logige sisse."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Ametliku Go kasutuse laadimiseks logige sisse OpenCode'i konsooli."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "Ametliku libiseva, nädalase ja igakuise kasutuse laadimiseks logige sisse OpenCode'i konsooli."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "Logige sisse OpenCode'i konsooli. See aken lõpeb ise, kui jõuate oma tööruumi."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "Logige sisse oma ChatGPT kontole. See aken lõpeb ise, kui naasete aadressile chatgpt.com."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Logige sisse oma Claude'i kontole. See aken lõpeb ise, kui naasete aadressile claude.ai."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Logige sisse oma Cursori kontole. See aken lõpeb ise, kui jõuate töölauale."
+
+msgid "Sign in to {} to load usage."
+msgstr "Kasutuse laadimiseks logige sisse teenusesse {}."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Logige sisse oma Groki / xAI kontoga. See aken lõpeb ise, kui olete tagasi aadressil grok.com."
+
+msgid "Sign out"
+msgstr "Logi välja"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "Sisselogimist ei õnnestunud avada: sisselogimise seadistus on vigane ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "Sisselogimist ei õnnestunud avada: Microsoft Edge WebView2 Runtime puudub või ei käivitunud. Installige see aadressilt {} ja proovige uuesti."
+
+msgid "Sign-in is not available on this system."
+msgstr "Sisselogimine pole sellel süsteemil saadaval."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "Seansimärgi asemel tagastati sisselogimisleht"
+
+msgid "Sign-in popup"
+msgstr "Sisselogimise hüpikaken"
+
+msgid "Signature verification is only available on Windows."
+msgstr "Allkirja kontroll on saadaval ainult Windowsis."
+
+msgid "Signed In"
+msgstr "Sisse logitud"
+
+msgid "Signed in"
+msgstr "Sisse logitud"
+
+msgid "Signed in as {}"
+msgstr "Sisse logitud kasutajana {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Sisse logitud — ootan kasutusandmeid."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "Sisse logitud? Lõpetamiseks valige Lõpeta sisselogimine."
+
+msgid "Spend this month"
+msgstr "Selle kuu kulu"
+
+msgid "Spent today"
+msgstr "Täna kulutatud"
+
+msgid "Startup and Appearance"
+msgstr "Käivitus ja välimus"
+
+msgid "Stats"
+msgstr "Statistika"
+
+msgid "Stop"
+msgstr "Peata"
+
+msgid "Sun"
+msgstr "P"
+
+msgid "Sunday"
+msgstr "pühapäev"
+
+msgid "SuperGrok Categories"
+msgstr "SuperGroki kategooriad"
+
+msgid "SuperGrok History"
+msgstr "SuperGroki ajalugu"
+
+msgid "System"
+msgstr "Süsteem"
+
+msgid "System default"
+msgstr "Süsteemi vaikeväärtus"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "See ei näi olevat OpenRouteri võti (oodati sk-or-…)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "OpenCode'i konsool keelas sellele tööruumile juurdepääsu."
+
+msgid "The app has no folder."
+msgstr "Rakendusel pole kausta."
+
+msgid "The download does not declare a readable version."
+msgstr "Allalaadimine ei deklareeri loetavat versiooni."
+
+msgid "The download does not match the release checksum."
+msgstr "Allalaadimine ei vasta väljalaske kontrollsummale."
+
+msgid "The download has no readable Info.plist."
+msgstr "Allalaadimisel pole loetavat Info.plist-faili."
+
+msgid "The download is not TokenMon."
+msgstr "Allalaadimine ei ole TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "Allalaadimine ei ole sama arendaja allkirjastatud TokenMoni rakendus."
+
+msgid "The download is not a Windows installer."
+msgstr "Allalaadimine ei ole Windowsi installer."
+
+msgid "The download is not a Windows program."
+msgstr "Allalaadimine ei ole Windowsi programm."
+
+msgid "The download is not newer than this version."
+msgstr "Allalaadimine ei ole sellest versioonist uuem."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "Allalaadimist pole allkirjastanud usaldusväärne väljaandja."
+
+msgid "The download is not the version the release announced."
+msgstr "Allalaadimine ei ole väljalaskes teatatud versioon."
+
+msgid "The executable has no folder."
+msgstr "Käivitataval failil pole kausta."
+
+msgid "The installer could not be read."
+msgstr "Installerit ei õnnestunud lugeda."
+
+msgid "The installer does not declare a readable version."
+msgstr "Installer ei deklareeri loetavat versiooni."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "Menüüribal kuvatakse ainult aktiivse teenusepakkuja ikoon, protsent ja kasutusriba."
+
+msgid "The package changed after it was verified."
+msgstr "Pakett muutus pärast kontrollimist."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "Väljalaske faili ei majutata GitHubis."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "Väljalaske fail ei kuulu selle projekti GitHubi väljalasete hulka."
+
+msgid "The release file is unexpectedly large."
+msgstr "Väljalaske fail on ootamatult suur."
+
+msgid "The release file was not available."
+msgstr "Väljalaske fail polnud saadaval."
+
+msgid "The release has no app zip."
+msgstr "Väljalaskel pole rakenduse zip-faili."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "Väljalaskel pole kontrollimiseks kontrollsummat — avatakse väljalaske leht."
+
+msgid "The release zip contains a symbolic link."
+msgstr "Väljalaske zip sisaldab sümbolilinki."
+
+msgid "The release zip contains an unsafe path."
+msgstr "Väljalaske zip sisaldab ebaturvalist teed."
+
+msgid "The release zip could not be opened."
+msgstr "Väljalaske zip-faili ei õnnestunud avada."
+
+msgid "The release zip could not be read."
+msgstr "Väljalaske zip-faili ei õnnestunud lugeda."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "Väljalaske zip ei sisalda ülemisel tasemel faili {}."
+
+msgid "The release zip has too many files."
+msgstr "Väljalaske zipis on liiga palju faile."
+
+msgid "The release zip is unexpectedly large."
+msgstr "Väljalaske zip on ootamatult suur."
+
+msgid "The signature could not be checked."
+msgstr "Allkirja ei õnnestunud kontrollida."
+
+msgid "The update failed verification: {}"
+msgstr "Värskenduse kontroll ebaõnnestus: {}"
+
+msgid "Theme"
+msgstr "Teema"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "Sellel järgul pole võrdlemiseks versiooninumbrit — avatakse väljalaske leht."
+
+msgid "This build has no version number to compare."
+msgstr "Sellel järgul pole võrdlemiseks versiooninumbrit."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "Sellel võtmel pole krediidilimiiti, seega kuvatakse kasutus ainult kuluna."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "See plaan ei sisalda Boti limiiti — kasutus arveldatakse nõudmisel."
+
+msgid "This {}"
+msgstr "See {}"
+
+msgid "Thu"
+msgstr "N"
+
+msgid "Thursday"
+msgstr "neljapäev"
+
+msgid "TokenMon Alert"
+msgstr "TokenMoni teavitus"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon ei saa end sellest kaustast asendada."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon ei saanud salveikooni luua ({}).\n\nKui Windowsi Explorer alles käivitub, käivitage TokenMon hetke pärast uuesti. Logi asub kaustas {}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon ei saanud end seadistada ({}).\n\nLogi asub kaustas {}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon ei saanud seadistada ühe eksemplari kanalit ({}).\n\nLogi asub kaustas {}."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon ei saanud käivituda"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMonil pole servereid ja see ei loe ega salvesta kunagi teie paroole. Sisselogimisel haldab teie sisselogimist teenusepakkuja enda leht; TokenMon hoiab ainult vajalikku seanssi, alati krüptituna teie Windowsi kontoga (Windows Data Protection) sellel arvutil kaustas %LOCALAPPDATA%\\TokenMon. Seda saadetakse ainult teenusepakkujale, kellele see kuulub, ja väljalogimisel kustutatakse see."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} on installitud. Lõpetamiseks sulgege TokenMon ja avage see uuesti."
+
+msgid "Tokens this month"
+msgstr "Selle kuu tokenid"
+
+msgid "Top Models by Spend"
+msgstr "Enim kulutatud mudelid"
+
+msgid "Total"
+msgstr "Kokku"
+
+msgid "Total spend"
+msgstr "Kogukulu"
+
+msgid "Total spent"
+msgstr "Kokku kulutatud"
+
+msgid "Total tokens"
+msgstr "Tokeneid kokku"
+
+msgid "Try Again"
+msgstr "Proovi uuesti"
+
+msgid "Tue"
+msgstr "T"
+
+msgid "Tuesday"
+msgstr "teisipäev"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Lülitage teenusepakkuja sisse, et selle vahekaart menüüs kuvada. Lohistage rida, et määrata vahekaartide, ülevaate kaartide ja menüüriba graafikute järjekord."
+
+msgid "Undo"
+msgstr "Võta tagasi"
+
+msgid "Unexpected HTML response"
+msgstr "Ootamatu HTML-vastus"
+
+msgid "Unexpected release payload"
+msgstr "Ootamatu väljalaske sisu"
+
+msgid "Unrecognized Go status response."
+msgstr "Tundmatu Go oleku vastus."
+
+msgid "Up {}, {}"
+msgstr "Üles {}, {}"
+
+msgid "Update available"
+msgstr "Värskendus saadaval"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "Värskenduse kontroll ebaõnnestus: GitHubi päringupiir täis; proovitakse hiljem uuesti"
+
+msgid "Update check failed: {}"
+msgstr "Värskenduse kontroll ebaõnnestus: {}"
+
+msgid "Update to {}…"
+msgstr "Värskenda versioonile {}…"
+
+msgid "Updates"
+msgstr "Värskendused"
+
+msgid "Usage Breakdown"
+msgstr "Kasutuse jaotus"
+
+msgid "Usage Pool Monthly"
+msgstr "Kasutuskvoot kuus"
+
+msgid "Usage Pool Weekly"
+msgstr "Kasutuskvoot nädalas"
+
+msgid "Usage Pool {}"
+msgstr "Kasutuskvoot {}"
+
+msgid "Usage Today"
+msgstr "Kasutus täna"
+
+msgid "Usage Yesterday"
+msgstr "Kasutus eile"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "Kasutuspäring ebaõnnestus (HTTP {})."
+
+msgid "Usage {}"
+msgstr "Kasutus {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Kasutage täna kuni {}% rohkem, et kuu lõpuni jaguks"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Kasutage täna kuni {}% rohkem, et nädala lõpuni jaguks"
+
+msgid "Version {}"
+msgstr "Versioon {}"
+
+msgid "View all"
+msgstr "Kuva kõik"
+
+msgid "Voice"
+msgstr "Hääl"
+
+msgid "Wed"
+msgstr "K"
+
+msgid "Wednesday"
+msgstr "kolmapäev"
+
+msgid "Weekly"
+msgstr "Nädalane"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "SuperGroki nädalakasutus on {}% (lävi {}%)."
+
+msgid "Weekly · {}"
+msgstr "Nädalane · {}"
+
+msgid "While idle"
+msgstr "Tegevusetuna"
+
+msgid "While menu is open"
+msgstr "Kui menüü on avatud"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows blokeeriks selle allkirjastamata allalaaduse avamise."
+
+msgid "Yes"
+msgstr "Jah"
+
+msgid "You"
+msgstr "Sina"
+
+msgid "You're up to date."
+msgstr "Olete ajakohane."
+
+msgid "about {}"
+msgstr "umbes {}"
+
+msgid "no listed price"
+msgstr "loetletud hinda pole"
+
+msgid "on this {}"
+msgstr "sellel {} arvutil"
+
+msgid "revealed"
+msgstr "avatud"
+
+msgid "tokens"
+msgstr "tokenit"
+
+msgid "tokens on this {}"
+msgstr "tokenid sellel {} arvutil"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "{} tulpdiagramm"
+
+msgid "{} days"
+msgstr "{} päeva"
+
+msgid "{} hours"
+msgstr "{} tundi"
+
+msgid "{} hr"
+msgstr "{} h"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} piirab päringuid. Proovitakse hiljem uuesti."
+
+msgid "{} less than {}"
+msgstr "{} vähem kui {}"
+
+msgid "{} min"
+msgstr "{} min"
+
+msgid "{} minutes"
+msgstr "{} minutit"
+
+msgid "{} more than {}"
+msgstr "{} rohkem kui {}"
+
+msgid "{} network error: {}"
+msgstr "{} võrguviga: {}"
+
+msgid "{} of credits left"
+msgstr "Krediiti jäänud {}"
+
+msgid "{} of {} · {} left"
+msgstr "{} / {} · {} jäänud"
+
+msgid "{} on this {}"
+msgstr "{} sellel {} arvutil"
+
+msgid "{} response error: {}"
+msgstr "{} vastuse viga: {}"
+
+msgid "{} sec"
+msgstr "{} s"
+
+msgid "{} session expired. Sign in again."
+msgstr "{} seanss aegus. Logige uuesti sisse."
+
+msgid "{} tokens"
+msgstr "{} tokenit"
+
+msgid "{} tokens on this {}"
+msgstr "{} tokenit sellel {} arvutil"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "{} kasutus on {}% (lävi {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} vs {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} vs {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% 5-tunnisest aknast"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% nädalasest"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% nädalasest osast"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{}% kasutatud"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{}% kuu limiidist · {}% päevalimiidist"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{}% eelmisest kuukvoodist"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{}% eelmisest nädalakvoodist"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{}% nädala limiidist · {}% päevalimiidist"
+
+msgid "{}, about {}"
+msgstr "{}, umbes {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "{}-päevane aken"
+
+msgid "{}-Hour Window"
+msgstr "{}-tunnine aken"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} tokenit"
+
+msgid "{}a"
+msgstr "{}a"
+
+msgid "{}p"
+msgstr "{}p"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Krediit"
+
+msgid "— Monthly"
+msgstr "— Igakuine"
+
+msgid "— Weekly"
+msgstr "— Nädalane"
+
+msgid "← Back"
+msgstr "← Tagasi"

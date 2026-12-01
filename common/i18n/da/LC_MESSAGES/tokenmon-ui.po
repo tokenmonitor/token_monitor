@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: da\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0 % af den daglige kvote på {} %"
+
+msgid "1 day"
+msgstr "1 dag"
+
+msgid "1 hour"
+msgstr "1 time"
+
+msgid "1 minute"
+msgstr "1 minut"
+
+msgid "5-Hour"
+msgstr "5 timer"
+
+msgid "5-Hour Window"
+msgstr "5-timers vindue"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (andre modeller)"
+
+msgid "Account credits"
+msgstr "Kontokredit"
+
+msgid "Accounts"
+msgstr "Konti"
+
+msgid "Add Key"
+msgstr "Tilføj nøgle"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "Tilføj en OpenRouter API-nøgle for at indlæse forbrug."
+
+msgid "Alert at {}%"
+msgstr "Advar ved {} %"
+
+msgid "Alerts"
+msgstr "Advarsler"
+
+msgid "Apr"
+msgstr "apr"
+
+msgid "April"
+msgstr "april"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "Er du sikker på, at du vil afslutte TokenMon?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "Er du sikker på, at du vil logge ud af {}?"
+
+msgid "Aug"
+msgstr "aug"
+
+msgid "August"
+msgstr "august"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Auto + Composer"
+msgstr "Auto + Composer"
+
+msgid "Back"
+msgstr "Tilbage"
+
+msgid "Back to the sign-in page"
+msgstr "Tilbage til loginsiden"
+
+msgid "Bars update between polls · week totals above"
+msgstr "Søjlerne opdateres mellem hentninger · ugetotaler ovenfor"
+
+msgid "Bot to Bot"
+msgstr "Bot til bot"
+
+msgid "Cache read"
+msgstr "Cache-læsning"
+
+msgid "Cache write"
+msgstr "Cache-skrivning"
+
+msgid "Cancel"
+msgstr "Annuller"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Kategorier vist i Grok-oversigten."
+
+msgid "Chat"
+msgstr "Chat"
+
+msgid "Check automatically"
+msgstr "Søg automatisk"
+
+msgid "Check for Updates"
+msgstr "Søg efter opdateringer"
+
+msgid "Checking for updates…"
+msgstr "Søger efter opdateringer…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "Søger på GitHub efter en nyere udgave. Opdater henter udgaven og erstatter denne kopi af TokenMon."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Vælg, hvilke grafer der forbliver fastgjort i menulinjen."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "Claude-organisations-id blev ikke fundet i sessionen. Log ind igen."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Sletning af historikken nulstiller ikke din ugentlige SuperGrok-pulje."
+
+msgid "Clear…"
+msgstr "Ryd…"
+
+msgid "Close popup"
+msgstr "Luk pop op-vinduet"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "Codex-adgang er i øjeblikket blokeret for denne konto."
+
+msgid "Collapsed"
+msgstr "Foldet sammen"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Fuldfør login i pop op-vinduet ovenfor."
+
+msgid "Connected with an API key"
+msgstr "Forbundet med en API-nøgle"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "Hentning fra konsollen mislykkedes — viser lokalt skøn."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "Konsolsessionen er udløbet — viser lokalt skøn. Log ind igen for officielle tal."
+
+msgid "Copy"
+msgstr "Kopiér"
+
+msgid "Could not build the window: {}"
+msgstr "Vinduet kunne ikke oprettes: {}"
+
+msgid "Could not download the update: {}"
+msgstr "Opdateringen kunne ikke hentes: {}"
+
+msgid "Could not install the update: {}"
+msgstr "Opdateringen kunne ikke installeres: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "OpenCodes forbrugsdatabase kunne ikke åbnes: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "Forbrugssvaret kunne ikke fortolkes: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "OpenCode-forbruget kunne ikke læses: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "OpenCode-arbejdsområderne kunne ikke læses."
+
+msgid "Could not read local OpenCode usage."
+msgstr "Det lokale OpenCode-forbrug kunne ikke læses."
+
+msgid "Could not read the update: {}"
+msgstr "Opdateringen kunne ikke læses: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "Den indlejrede browser kunne ikke startes: {}"
+
+msgid "Could not write the export: {}"
+msgstr "Eksporten kunne ikke skrives: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Der blev endnu ikke fundet en logget ind session. Fuldfør login, og prøv igen."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "Dit login kunne ikke gemmes sikkert. TokenMon gemmer aldrig legitimationsoplysninger ukrypteret. Kontrollér, at din Windows-konto kan bruge Data Protection, og prøv igen."
+
+msgid "Credit Budget"
+msgstr "Kreditbudget"
+
+msgid "Credit limit"
+msgstr "Kreditgrænse"
+
+msgid "Credits purchased"
+msgstr "Købte kreditter"
+
+msgid "Credits used"
+msgstr "Brugte kreditter"
+
+msgid "Cursor dashboard"
+msgstr "Cursor-oversigt"
+
+msgid "Cut"
+msgstr "Klip"
+
+msgid "Daily"
+msgstr "Dagligt"
+
+msgid "Daily Budget"
+msgstr "Dagligt budget"
+
+msgid "Dark"
+msgstr "Mørk"
+
+msgid "Data"
+msgstr "Data"
+
+msgid "Dec"
+msgstr "dec"
+
+msgid "December"
+msgstr "december"
+
+msgid "Down {}, {}"
+msgstr "Ned {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Hent, bekræft og installér TokenMon {}"
+
+msgid "Edit"
+msgstr "Rediger"
+
+msgid "Empty usage response from Grok."
+msgstr "Tomt forbrugssvar fra Grok."
+
+msgid "Enter an OpenRouter API key."
+msgstr "Indtast en OpenRouter API-nøgle."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Anslået ud fra lokale sessioner — log ind for konsollens nøjagtighed."
+
+msgid "Expanded"
+msgstr "Udvidet"
+
+msgid "Expected JSON object"
+msgstr "Forventede et JSON-objekt"
+
+msgid "Expected events JSON object"
+msgstr "Forventede et JSON-objekt med hændelser"
+
+msgid "Export history"
+msgstr "Eksportér historik"
+
+msgid "Feb"
+msgstr "feb"
+
+msgid "February"
+msgstr "februar"
+
+msgid "Finish Sign-In"
+msgstr "Fuldfør login"
+
+msgid "Finishing sign-in…"
+msgstr "Fuldfører login…"
+
+msgid "Finishing…"
+msgstr "Fuldfører…"
+
+msgid "Forward →"
+msgstr "Frem →"
+
+msgid "Fri"
+msgstr "fre"
+
+msgid "Friday"
+msgstr "fredag"
+
+msgid "General"
+msgstr "Generelt"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot er ikke tilgængelig på denne Cursor-konto."
+
+msgid "Grok categories"
+msgstr "Grok-kategorier"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot bruger din Cursor-konto."
+
+msgid "Group chats"
+msgstr "Gruppechats"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "Historiklagring er ikke tilgængelig — forbruget gemmes kun for denne session og går tabt ved genstart."
+
+msgid "Hourly"
+msgstr "Hver time"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Input"
+
+msgid "Input tokens"
+msgstr "Input-tokens"
+
+msgid "Installing TokenMon {}"
+msgstr "Installerer TokenMon {}"
+
+msgid "Installing update…"
+msgstr "Installerer opdatering…"
+
+msgid "Jan"
+msgstr "jan"
+
+msgid "January"
+msgstr "januar"
+
+msgid "Jul"
+msgstr "jul"
+
+msgid "July"
+msgstr "juli"
+
+msgid "Jun"
+msgstr "jun"
+
+msgid "June"
+msgstr "juni"
+
+msgid "Key limit"
+msgstr "Nøglegrænse"
+
+msgid "Key spending limit"
+msgstr "Nøglens forbrugsgrænse"
+
+msgid "Language"
+msgstr "Sprog"
+
+msgid "Last refresh: {}"
+msgstr "Sidst opdateret: {}"
+
+msgid "Launch at Login"
+msgstr "Start ved login"
+
+msgid "Light"
+msgstr "Lys"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Grænsen er nået · Nulstillingstidspunktet er passeret"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Grænsen er nået · Nulstillingstidspunkt ikke tilgængeligt"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Grænsen er nået · Nulstilles om mindre end et minut"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Grænsen er nået · Nulstilles om {}"
+
+msgid "Limit reached · Window not reported"
+msgstr "Grænsen er nået · Vindue ikke rapporteret"
+
+msgid "Local estimate"
+msgstr "Lokalt skøn"
+
+msgid "Local history"
+msgstr "Lokal historik"
+
+msgid "Malformed response body"
+msgstr "Ugyldigt svarindhold"
+
+msgid "Malformed session payload"
+msgstr "Ugyldige sessionsdata"
+
+msgid "Mar"
+msgstr "mar"
+
+msgid "March"
+msgstr "marts"
+
+msgid "May"
+msgstr "maj"
+
+msgid "Menu Bar"
+msgstr "Menulinje"
+
+msgid "Mixed"
+msgstr "Blandet"
+
+msgid "Models This Month"
+msgstr "Modeller denne måned"
+
+msgid "Mon"
+msgstr "man"
+
+msgid "Monday"
+msgstr "mandag"
+
+msgid "Monthly"
+msgstr "Månedligt"
+
+msgid "Monthly spend"
+msgstr "Månedligt forbrug"
+
+msgid "Network error: {}"
+msgstr "Netværksfejl: {}"
+
+msgid "New this month"
+msgstr "Ny denne måned"
+
+msgid "Next expires {}"
+msgstr "Næste udløber {}"
+
+msgid "Next week"
+msgstr "Næste uge"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "Der blev ikke fundet en ChatGPT-sessionscookie. Fuldfør login på chatgpt.com, og klik derefter på Hent session."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Der blev ikke fundet en Claude-sessionscookie. Fuldfør login på claude.ai, og klik derefter på Hent session."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Der blev ikke fundet en Cursor-sessionscookie. Fortsæt login, til du ser forbrugsoversigten, og klik derefter på Hent session."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "Intet Go-abonnement på denne konto (eller også har et andet medlem Go-pladsen)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "Ingen Grok Bot-kvote på denne konto. Grokbot kræver en Cursor- eller SuperGrok-plan, der inkluderer den."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Endnu ingen Grok-, Grokbot-, OpenCode-, Cursor- eller Claude-aktivitet i dag."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "Der blev ikke fundet en sessionscookie til OpenCode-konsollen. Fortsæt login, til du ser konsollen, og klik derefter på Fuldfør login."
+
+msgid "No OpenCode workspace on this account."
+msgstr "Intet OpenCode-arbejdsområde på denne konto."
+
+msgid "No activity recorded on this day."
+msgstr "Ingen aktivitet registreret denne dag."
+
+msgid "No budget"
+msgstr "Intet budget"
+
+msgid "No credit limit"
+msgstr "Ingen kreditgrænse"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Ingen kreditgrænse — {} brugt på denne nøgle"
+
+msgid "No installer was published — opening the release page."
+msgstr "Der blev ikke udgivet et installationsprogram — åbner udgivelsessiden."
+
+msgid "No price"
+msgstr "Ingen pris"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "Der blev ikke fundet sessionscookies. Fuldfør login, og klik derefter på Hent session."
+
+msgid "No usage data yet."
+msgstr "Endnu ingen forbrugsdata."
+
+msgid "No usage in last 5h"
+msgstr "Intet forbrug de seneste 5 timer"
+
+msgid "No usage recorded {}"
+msgstr "Intet forbrug registreret {}"
+
+msgid "No usage yet · {}% today"
+msgstr "Endnu intet forbrug · {} % i dag"
+
+msgid "No usage yet · {}%/day"
+msgstr "Endnu intet forbrug · {} %/dag"
+
+msgid "No {} data yet"
+msgstr "Endnu ingen {}-data"
+
+msgid "No {} history"
+msgstr "Ingen {}-historik"
+
+msgid "No {} history (recorded since {})"
+msgstr "Ingen {}-historik (registreret siden {})"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Not connected"
+msgstr "Ikke forbundet"
+
+msgid "Not signed in"
+msgstr "Ikke logget ind"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "Giv besked, når forbruget overskrider grænsen"
+
+msgid "Nov"
+msgstr "nov"
+
+msgid "November"
+msgstr "november"
+
+msgid "Oct"
+msgstr "okt"
+
+msgid "October"
+msgstr "oktober"
+
+msgid "On pace: nothing extra to use today"
+msgstr "På skinner: intet ekstra at bruge i dag"
+
+msgid "Open Overview"
+msgstr "Åbn oversigt"
+
+msgid "Open {}"
+msgstr "Åbn {}"
+
+msgid "OpenCode console"
+msgstr "OpenCode-konsol"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "OpenCodes forbrugsdatabase blev ikke fundet på {}. Installér og brug OpenCode for at spore forbrug."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter afviste API-nøglen. Kontrollér den, eller udskift den."
+
+msgid "Other"
+msgstr "Andet"
+
+msgid "Output"
+msgstr "Output"
+
+msgid "Output tokens"
+msgstr "Output-tokens"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "{} % over: tag det roligere for at række hele måneden"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "{} % over: tag det roligere for at række hele ugen"
+
+msgid "Over today's allowance"
+msgstr "Over dagens kvote"
+
+msgid "Paste"
+msgstr "Indsæt"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "Indsæt en API-nøgle (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Indsæt en OpenRouter API-nøgle for at følge forbruget mod dine købte kreditter."
+
+msgid "Previous week"
+msgstr "Forrige uge"
+
+msgid "Providers"
+msgstr "Udbydere"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "Udbydere, som advarslen overvåger, bliver ved med at opdatere i baggrunden."
+
+msgid "Quit TokenMon"
+msgstr "Afslut TokenMon"
+
+msgid "Rate limited. Retrying later."
+msgstr "Hastighedsbegrænset. Prøver igen senere."
+
+msgid "Re-authenticate…"
+msgstr "Godkend igen…"
+
+msgid "Refresh"
+msgstr "Opdater"
+
+msgid "Refreshing…"
+msgstr "Opdaterer…"
+
+msgid "Release carries no usable version tag"
+msgstr "Udgivelsen har ingen brugbar versionstag"
+
+msgid "Release payload is too large"
+msgstr "Udgivelsesdata er for store"
+
+msgid "Reload"
+msgstr "Genindlæs"
+
+msgid "Remaining"
+msgstr "Tilbage"
+
+msgid "Replace API Key…"
+msgstr "Udskift API-nøgle…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "Anmodningen blev blokeret af en botbeskyttelseskontrol (HTTP {}). Prøver igen."
+
+msgid "Request cancelled"
+msgstr "Anmodningen blev annulleret"
+
+msgid "Resets 1 hour ago"
+msgstr "Nulstillet for 1 time siden"
+
+msgid "Resets 1 minute ago"
+msgstr "Nulstillet for 1 minut siden"
+
+msgid "Resets 1 second ago"
+msgstr "Nulstillet for 1 sekund siden"
+
+msgid "Resets available"
+msgstr "Nulstillinger tilgængelige"
+
+msgid "Resets in 1 hour"
+msgstr "Nulstilles om 1 time"
+
+msgid "Resets in 1 minute"
+msgstr "Nulstilles om 1 minut"
+
+msgid "Resets in 1 second"
+msgstr "Nulstilles om 1 sekund"
+
+msgid "Resets in {} days"
+msgstr "Nulstilles om {} dage"
+
+msgid "Resets in {} hours"
+msgstr "Nulstilles om {} timer"
+
+msgid "Resets in {} minutes"
+msgstr "Nulstilles om {} minutter"
+
+msgid "Resets in {} seconds"
+msgstr "Nulstilles om {} sekunder"
+
+msgid "Resets now"
+msgstr "Nulstilles nu"
+
+msgid "Resets tomorrow"
+msgstr "Nulstilles i morgen"
+
+msgid "Resets yesterday"
+msgstr "Nulstillet i går"
+
+msgid "Resets {}"
+msgstr "Nulstilles {}"
+
+msgid "Resets {} days ago"
+msgstr "Nulstillet for {} dage siden"
+
+msgid "Resets {} hours ago"
+msgstr "Nulstillet for {} timer siden"
+
+msgid "Resets {} minutes ago"
+msgstr "Nulstillet for {} minutter siden"
+
+msgid "Resets {} seconds ago"
+msgstr "Nulstillet for {} sekunder siden"
+
+msgid "Response error: {}"
+msgstr "Svarfejl: {}"
+
+msgid "Response too large"
+msgstr "Svaret er for stort"
+
+msgid "Routines"
+msgstr "Rutiner"
+
+msgid "Same as {}"
+msgstr "Samme som {}"
+
+msgid "Sat"
+msgstr "lør"
+
+msgid "Saturday"
+msgstr "lørdag"
+
+msgid "Save"
+msgstr "Gem"
+
+msgid "Save Key"
+msgstr "Gem nøgle"
+
+msgid "Saved usage-limit resets"
+msgstr "Gemte nulstillinger af forbrugsgrænse"
+
+msgid "Select All"
+msgstr "Vælg alle"
+
+msgid "Sep"
+msgstr "sep"
+
+msgid "September"
+msgstr "september"
+
+msgid "Session expired. Please sign in again."
+msgstr "Sessionen er udløbet. Log ind igen."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "Sessionen er udløbet. Log ind igen for at indlæse forbrug."
+
+msgid "Session expired. Sign in again."
+msgstr "Sessionen er udløbet. Log ind igen."
+
+msgid "Settings"
+msgstr "Indstillinger"
+
+msgid "Settings…"
+msgstr "Indstillinger…"
+
+msgid "Show TokenMon"
+msgstr "Vis TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "Vis TokenMon i skrivebordets højreklikmenu"
+
+msgid "Show less"
+msgstr "Vis færre"
+
+msgid "Show selected provider only"
+msgstr "Vis kun den valgte udbyder"
+
+msgid "Showing data from {} ago."
+msgstr "Viser {} gamle data."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Viser lokalt skøn. Log ind på OpenCode for officielt Go-forbrug."
+
+msgid "Sign In Again…"
+msgstr "Log ind igen…"
+
+msgid "Sign In to {}…"
+msgstr "Log ind på {}…"
+
+msgid "Sign In…"
+msgstr "Log ind…"
+
+msgid "Sign Out"
+msgstr "Log ud"
+
+msgid "Sign in to ChatGPT"
+msgstr "Log ind på ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "Log ind på Claude"
+
+msgid "Sign in to Cursor"
+msgstr "Log ind på Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Log ind på Cursor for at indlæse din Grokbot-kvote."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "Log ind på Cursor for at indlæse din ugentlige Grokbot-kvote. Grokbot faktureres via Cursor, selv når en SuperGrok-plan betaler for det."
+
+msgid "Sign in to Grok"
+msgstr "Log ind på Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "Log ind på OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "Log ind på chatgpt.com for at indlæse dit Codex-forbrug for 5 timer og uge."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "Log ind på claude.ai for at indlæse dit forbrug for 5 timer og uge."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Log ind på cursor.com for at indlæse forbrug for I alt, Auto og API."
+
+msgid "Sign in to load usage."
+msgstr "Log ind for at indlæse forbrug."
+
+msgid "Sign in to load your usage."
+msgstr "Log ind for at indlæse dit forbrug."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Log ind på OpenCode-konsollen for at indlæse officielt Go-forbrug."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "Log ind på OpenCode-konsollen for at indlæse officielt rullende, ugentligt og månedligt forbrug."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "Log ind på OpenCode-konsollen. Dette vindue lukker af sig selv, når du når dit arbejdsområde."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "Log ind på din ChatGPT-konto. Dette vindue lukker af sig selv, når du vender tilbage til chatgpt.com."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Log ind på din Claude-konto. Dette vindue lukker af sig selv, når du vender tilbage til claude.ai."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Log ind på din Cursor-konto. Dette vindue lukker af sig selv, når du når oversigten."
+
+msgid "Sign in to {} to load usage."
+msgstr "Log ind på {} for at indlæse forbrug."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Log ind med din Grok / xAI-konto. Dette vindue lukker af sig selv, når du er tilbage på grok.com."
+
+msgid "Sign out"
+msgstr "Log ud"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "Login kunne ikke åbnes: ugyldig loginkonfiguration ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "Login kunne ikke åbnes: Microsoft Edge WebView2 Runtime mangler eller kunne ikke starte. Installér den fra {}, og prøv igen."
+
+msgid "Sign-in is not available on this system."
+msgstr "Login er ikke tilgængeligt på dette system."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "Loginsiden blev returneret i stedet for et sessionstoken"
+
+msgid "Sign-in popup"
+msgstr "Login-pop op"
+
+msgid "Signature verification is only available on Windows."
+msgstr "Signaturbekræftelse er kun tilgængelig på Windows."
+
+msgid "Signed In"
+msgstr "Logget ind"
+
+msgid "Signed in"
+msgstr "Logget ind"
+
+msgid "Signed in as {}"
+msgstr "Logget ind som {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Logget ind — venter på forbrugsdata."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "Logget ind? Vælg Fuldfør login for at afslutte."
+
+msgid "Spend this month"
+msgstr "Forbrug denne måned"
+
+msgid "Spent today"
+msgstr "Brugt i dag"
+
+msgid "Startup and Appearance"
+msgstr "Start og udseende"
+
+msgid "Stats"
+msgstr "Statistik"
+
+msgid "Stop"
+msgstr "Stop"
+
+msgid "Sun"
+msgstr "søn"
+
+msgid "Sunday"
+msgstr "søndag"
+
+msgid "SuperGrok Categories"
+msgstr "SuperGrok-kategorier"
+
+msgid "SuperGrok History"
+msgstr "SuperGrok-historik"
+
+msgid "System"
+msgstr "System"
+
+msgid "System default"
+msgstr "Systemstandard"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "Det ligner ikke en OpenRouter-nøgle (forventede sk-or-…)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "OpenCode-konsollen nægtede adgang til dette arbejdsområde."
+
+msgid "The app has no folder."
+msgstr "Appen har ingen mappe."
+
+msgid "The download does not declare a readable version."
+msgstr "Overførslen angiver ikke en læsbar version."
+
+msgid "The download does not match the release checksum."
+msgstr "Overførslen matcher ikke udgivelsens kontrolsum."
+
+msgid "The download has no readable Info.plist."
+msgstr "Overførslen har ingen læsbar Info.plist."
+
+msgid "The download is not TokenMon."
+msgstr "Overførslen er ikke TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "Overførslen er ikke en TokenMon-app signeret af samme udvikler."
+
+msgid "The download is not a Windows installer."
+msgstr "Overførslen er ikke et Windows-installationsprogram."
+
+msgid "The download is not a Windows program."
+msgstr "Overførslen er ikke et Windows-program."
+
+msgid "The download is not newer than this version."
+msgstr "Overførslen er ikke nyere end denne version."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "Overførslen er ikke signeret af en betroet udgiver."
+
+msgid "The download is not the version the release announced."
+msgstr "Overførslen er ikke den version, udgivelsen annoncerede."
+
+msgid "The executable has no folder."
+msgstr "Den eksekverbare fil har ingen mappe."
+
+msgid "The installer could not be read."
+msgstr "Installationsprogrammet kunne ikke læses."
+
+msgid "The installer does not declare a readable version."
+msgstr "Installationsprogrammet angiver ikke en læsbar version."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "Menulinjen viser kun den aktive udbyders ikon, procent og forbrugssøjle."
+
+msgid "The package changed after it was verified."
+msgstr "Pakken ændrede sig, efter at den blev bekræftet."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "Udgivelsesfilen er ikke hostet på GitHub."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "Udgivelsesfilen hører ikke til nogen af dette projekts GitHub-udgivelser."
+
+msgid "The release file is unexpectedly large."
+msgstr "Udgivelsesfilen er uventet stor."
+
+msgid "The release file was not available."
+msgstr "Udgivelsesfilen var ikke tilgængelig."
+
+msgid "The release has no app zip."
+msgstr "Udgivelsen har ingen app-zip."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "Udgivelsen har ingen kontrolsum at bekræfte — åbner udgivelsessiden."
+
+msgid "The release zip contains a symbolic link."
+msgstr "Udgivelsens zip indeholder et symbolsk link."
+
+msgid "The release zip contains an unsafe path."
+msgstr "Udgivelsens zip indeholder en usikker sti."
+
+msgid "The release zip could not be opened."
+msgstr "Udgivelsens zip kunne ikke åbnes."
+
+msgid "The release zip could not be read."
+msgstr "Udgivelsens zip kunne ikke læses."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "Udgivelsens zip indeholder ikke {} på øverste niveau."
+
+msgid "The release zip has too many files."
+msgstr "Udgivelsens zip har for mange filer."
+
+msgid "The release zip is unexpectedly large."
+msgstr "Udgivelsens zip er uventet stor."
+
+msgid "The signature could not be checked."
+msgstr "Signaturen kunne ikke kontrolleres."
+
+msgid "The update failed verification: {}"
+msgstr "Opdateringen kunne ikke bekræftes: {}"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "Denne build har intet versionsnummer at kontrollere mod — åbner udgivelsessiden."
+
+msgid "This build has no version number to compare."
+msgstr "Denne build har intet versionsnummer at sammenligne med."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "Denne nøgle har ingen kreditgrænse, så forbruget vises kun som udgift."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "Denne plan inkluderer ingen Bot-kvote — forbruget faktureres efter behov."
+
+msgid "This {}"
+msgstr "Denne {}"
+
+msgid "Thu"
+msgstr "tors"
+
+msgid "Thursday"
+msgstr "torsdag"
+
+msgid "TokenMon Alert"
+msgstr "TokenMon-advarsel"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon kan ikke erstatte sig selv fra denne mappe."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon kunne ikke oprette sit statusikon ({}).\n\nHvis Windows Stifinder stadig starter, så start TokenMon igen om lidt. Loggen findes i {}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon kunne ikke sætte sig selv op ({}).\n\nLoggen findes i {}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon kunne ikke sætte kanalen til én enkelt instans op ({}).\n\nLoggen findes i {}."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon kunne ikke starte"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon har ingen servere og læser eller gemmer aldrig dine adgangskoder. Når du logger ind, håndterer udbyderens egen side dit login; TokenMon beholder kun den session, den har brug for, altid krypteret med din Windows-konto (Windows Data Protection) på denne pc i %LOCALAPPDATA%\\TokenMon. Den sendes kun til den udbyder, den hører til, og når du logger ud, slettes den."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} er installeret. Afslut og åbn TokenMon igen for at gøre det færdigt."
+
+msgid "Tokens this month"
+msgstr "Tokens denne måned"
+
+msgid "Top Models by Spend"
+msgstr "Dyreste modeller"
+
+msgid "Total"
+msgstr "I alt"
+
+msgid "Total spend"
+msgstr "Samlet forbrug"
+
+msgid "Total spent"
+msgstr "I alt brugt"
+
+msgid "Total tokens"
+msgstr "Tokens i alt"
+
+msgid "Try Again"
+msgstr "Prøv igen"
+
+msgid "Tue"
+msgstr "tirs"
+
+msgid "Tuesday"
+msgstr "tirsdag"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Slå en udbyder til for at vise dens fane i menuen. Træk en række for at indstille rækkefølgen af faner, oversigtskort og menulinjegrafer."
+
+msgid "Undo"
+msgstr "Fortryd"
+
+msgid "Unexpected HTML response"
+msgstr "Uventet HTML-svar"
+
+msgid "Unexpected release payload"
+msgstr "Uventede udgivelsesdata"
+
+msgid "Unrecognized Go status response."
+msgstr "Ukendt Go-statussvar."
+
+msgid "Up {}, {}"
+msgstr "Op {}, {}"
+
+msgid "Update available"
+msgstr "Opdatering tilgængelig"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "Opdateringstjekket mislykkedes: GitHubs hastighedsgrænse er nået; prøver igen senere"
+
+msgid "Update check failed: {}"
+msgstr "Opdateringstjekket mislykkedes: {}"
+
+msgid "Update to {}…"
+msgstr "Opdater til {}…"
+
+msgid "Updates"
+msgstr "Opdateringer"
+
+msgid "Usage Breakdown"
+msgstr "Forbrugsoversigt"
+
+msgid "Usage Pool Monthly"
+msgstr "Månedlig forbrugspulje"
+
+msgid "Usage Pool Weekly"
+msgstr "Ugentlig forbrugspulje"
+
+msgid "Usage Pool {}"
+msgstr "Forbrugspulje {}"
+
+msgid "Usage Today"
+msgstr "Forbrug i dag"
+
+msgid "Usage Yesterday"
+msgstr "Forbrug i går"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "Forbrugsanmodningen mislykkedes (HTTP {})."
+
+msgid "Usage {}"
+msgstr "Forbrug {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Brug op til {} % mere i dag for at række hele måneden"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Brug op til {} % mere i dag for at række hele ugen"
+
+msgid "Version {}"
+msgstr "Version {}"
+
+msgid "View all"
+msgstr "Vis alle"
+
+msgid "Voice"
+msgstr "Stemme"
+
+msgid "Wed"
+msgstr "ons"
+
+msgid "Wednesday"
+msgstr "onsdag"
+
+msgid "Weekly"
+msgstr "Ugentligt"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "Ugentligt SuperGrok-forbrug er på {} % (grænse {} %)."
+
+msgid "Weekly · {}"
+msgstr "Ugentligt · {}"
+
+msgid "While idle"
+msgstr "Når inaktiv"
+
+msgid "While menu is open"
+msgstr "Mens menuen er åben"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows ville blokere denne usignerede overførsel fra at åbne."
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "You"
+msgstr "Dig"
+
+msgid "You're up to date."
+msgstr "Du er opdateret."
+
+msgid "about {}"
+msgstr "omkring {}"
+
+msgid "no listed price"
+msgstr "ingen oplyst pris"
+
+msgid "on this {}"
+msgstr "på denne {}"
+
+msgid "revealed"
+msgstr "vist"
+
+msgid "tokens"
+msgstr "tokens"
+
+msgid "tokens on this {}"
+msgstr "tokens på denne {}"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "{} søjlegraf"
+
+msgid "{} days"
+msgstr "{} dage"
+
+msgid "{} hours"
+msgstr "{} timer"
+
+msgid "{} hr"
+msgstr "{} t"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} begrænser anmodninger. Prøver igen senere."
+
+msgid "{} less than {}"
+msgstr "{} mindre end {}"
+
+msgid "{} min"
+msgstr "{} min"
+
+msgid "{} minutes"
+msgstr "{} minutter"
+
+msgid "{} more than {}"
+msgstr "{} mere end {}"
+
+msgid "{} network error: {}"
+msgstr "{} netværksfejl: {}"
+
+msgid "{} of credits left"
+msgstr "{} tilbage af kreditterne"
+
+msgid "{} of {} · {} left"
+msgstr "{} af {} · {} tilbage"
+
+msgid "{} on this {}"
+msgstr "{} på denne {}"
+
+msgid "{} response error: {}"
+msgstr "{} svarfejl: {}"
+
+msgid "{} sec"
+msgstr "{} sek"
+
+msgid "{} session expired. Sign in again."
+msgstr "{}-sessionen er udløbet. Log ind igen."
+
+msgid "{} tokens"
+msgstr "{} tokens"
+
+msgid "{} tokens on this {}"
+msgstr "{} tokens på denne {}"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "Forbruget af {} er på {} % (grænse {} %)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} mod {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} mod {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {} % af 5-timers vinduet"
+
+msgid "{} {}% of weekly"
+msgstr "{} {} % af ugen"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {} % af ugeandelen"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{} % brugt"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{} % af måneden · {} % af den daglige kvote"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{} % af den forrige månedlige pulje"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{} % af den forrige ugentlige pulje"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{} % af ugen · {} % af den daglige kvote"
+
+msgid "{}, about {}"
+msgstr "{}, omkring {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "{}-dages vindue"
+
+msgid "{}-Hour Window"
+msgstr "{}-timers vindue"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} tokens"
+
+msgid "{}a"
+msgstr "{}a"
+
+msgid "{}p"
+msgstr "{}p"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Kreditter"
+
+msgid "— Monthly"
+msgstr "— Månedligt"
+
+msgid "— Weekly"
+msgstr "— Ugentligt"
+
+msgid "← Back"
+msgstr "← Tilbage"

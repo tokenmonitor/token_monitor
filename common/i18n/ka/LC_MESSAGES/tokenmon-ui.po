@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ka\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "დღიური ლიმიტის {}%-დან 0%"
+
+msgid "1 day"
+msgstr "1 დღე"
+
+msgid "1 hour"
+msgstr "1 საათი"
+
+msgid "1 minute"
+msgstr "1 წუთი"
+
+msgid "5-Hour"
+msgstr "5-საათიანი"
+
+msgid "5-Hour Window"
+msgstr "5-საათიანი ფანჯარა"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (სხვა მოდელები)"
+
+msgid "Account credits"
+msgstr "ანგარიშის კრედიტები"
+
+msgid "Accounts"
+msgstr "ანგარიშები"
+
+msgid "Add Key"
+msgstr "გასაღების დამატება"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "გამოყენების ჩასატვირთად დაამატეთ OpenRouter API გასაღები."
+
+msgid "Alert at {}%"
+msgstr "გაფრთხილება {}%-ზე"
+
+msgid "Alerts"
+msgstr "გაფრთხილებები"
+
+msgid "Apr"
+msgstr "აპრ"
+
+msgid "April"
+msgstr "აპრილი"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "დარწმუნებული ხართ, რომ გსურთ TokenMon-ის დახურვა?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "დარწმუნებული ხართ, რომ გსურთ {}-დან გასვლა?"
+
+msgid "Aug"
+msgstr "აგვ"
+
+msgid "August"
+msgstr "აგვისტო"
+
+msgid "Auto"
+msgstr "ავტო"
+
+msgid "Auto + Composer"
+msgstr "ავტო + Composer"
+
+msgid "Back"
+msgstr "უკან"
+
+msgid "Back to the sign-in page"
+msgstr "უკან შესვლის გვერდზე"
+
+msgid "Bars update between polls · week totals above"
+msgstr "ზოლები განახლდება მოთხოვნებს შორის · კვირის ჯამები ზემოთაა"
+
+msgid "Bot to Bot"
+msgstr "ბოტი ბოტთან"
+
+msgid "Cache read"
+msgstr "ქეშიდან კითხვა"
+
+msgid "Cache write"
+msgstr "ქეშში ჩაწერა"
+
+msgid "Cancel"
+msgstr "გაუქმება"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "კატეგორიები, რომლებიც ნაჩვენებია Grok-ის დანაწილებაში."
+
+msgid "Chat"
+msgstr "ჩატი"
+
+msgid "Check automatically"
+msgstr "ავტომატური შემოწმება"
+
+msgid "Check for Updates"
+msgstr "განახლებების შემოწმება"
+
+msgid "Checking for updates…"
+msgstr "მიმდინარეობს განახლებების შემოწმება…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "ამოწმებს GitHub-ზე ახალ გამოშვებას. განახლება ჩამოტვირთავს გამოშვებას და ჩაანაცვლებს TokenMon-ის ამ ასლს."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "აირჩიეთ, რომელი გრაფიკები დარჩეს მენიუს ზოლში მიმაგრებული."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "სესიაში Claude-ის ორგანიზაციის ID ვერ მოიძებნა. შედით ხელახლა."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "ისტორიის გასუფთავება არ განულებს თქვენს SuperGrok-ის კვირეულ ლიმიტს."
+
+msgid "Clear…"
+msgstr "გასუფთავება…"
+
+msgid "Close popup"
+msgstr "ამომხტარი ფანჯრის დახურვა"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "Codex-ზე წვდომა ამ ანგარიშისთვის ამჟამად დაბლოკილია."
+
+msgid "Collapsed"
+msgstr "ჩაკეცილი"
+
+msgid "Complete sign-in in the popup above."
+msgstr "დაასრულეთ შესვლა ზემოთ მოცემულ ფანჯარაში."
+
+msgid "Connected with an API key"
+msgstr "დაკავშირებულია API გასაღებით"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "კონსოლიდან მონაცემების მიღება ვერ მოხერხდა — ნაჩვენებია ლოკალური შეფასება."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "კონსოლის სესია ამოიწურა — ნაჩვენებია ლოკალური შეფასება. ოფიციალური მონაცემებისთვის შედით ხელახლა."
+
+msgid "Copy"
+msgstr "კოპირება"
+
+msgid "Could not build the window: {}"
+msgstr "ფანჯრის შექმნა ვერ მოხერხდა: {}"
+
+msgid "Could not download the update: {}"
+msgstr "განახლების ჩამოტვირთვა ვერ მოხერხდა: {}"
+
+msgid "Could not install the update: {}"
+msgstr "განახლების ინსტალაცია ვერ მოხერხდა: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "OpenCode-ის გამოყენების ბაზის გახსნა ვერ მოხერხდა: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "გამოყენების პასუხის დამუშავება ვერ მოხერხდა: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "OpenCode-ის გამოყენების წაკითხვა ვერ მოხერხდა: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "OpenCode-ის სამუშაო სივრცეების წაკითხვა ვერ მოხერხდა."
+
+msgid "Could not read local OpenCode usage."
+msgstr "ლოკალური OpenCode-ის გამოყენების წაკითხვა ვერ მოხერხდა."
+
+msgid "Could not read the update: {}"
+msgstr "განახლების წაკითხვა ვერ მოხერხდა: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "ჩაშენებული ბრაუზერის გაშვება ვერ მოხერხდა: {}"
+
+msgid "Could not write the export: {}"
+msgstr "ექსპორტის ჩაწერა ვერ მოხერხდა: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "შესული სესია ჯერ ვერ მოიძებნა. დაასრულეთ შესვლა და სცადეთ ხელახლა."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "თქვენი შესვლის მონაცემების უსაფრთხოდ შენახვა ვერ მოხერხდა. TokenMon არასოდეს ინახავს მონაცემებს დაშიფვრის გარეშე. შეამოწმეთ, რომ თქვენს Windows ანგარიშს შეუძლია Data Protection-ის გამოყენება, და სცადეთ ხელახლა."
+
+msgid "Credit Budget"
+msgstr "კრედიტების ბიუჯეტი"
+
+msgid "Credit limit"
+msgstr "კრედიტის ლიმიტი"
+
+msgid "Credits purchased"
+msgstr "შეძენილი კრედიტები"
+
+msgid "Credits used"
+msgstr "გამოყენებული კრედიტები"
+
+msgid "Cursor dashboard"
+msgstr "Cursor-ის დაფა"
+
+msgid "Cut"
+msgstr "ამოჭრა"
+
+msgid "Daily"
+msgstr "დღიური"
+
+msgid "Daily Budget"
+msgstr "დღიური ბიუჯეტი"
+
+msgid "Dark"
+msgstr "მუქი"
+
+msgid "Data"
+msgstr "მონაცემები"
+
+msgid "Dec"
+msgstr "დეკ"
+
+msgid "December"
+msgstr "დეკემბერი"
+
+msgid "Down {}, {}"
+msgstr "ქვემოთ {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "TokenMon {}-ის ჩამოტვირთვა, შემოწმება და ინსტალაცია"
+
+msgid "Edit"
+msgstr "რედაქტირება"
+
+msgid "Empty usage response from Grok."
+msgstr "Grok-მა ცარიელი პასუხი დააბრუნა."
+
+msgid "Enter an OpenRouter API key."
+msgstr "შეიყვანეთ OpenRouter API გასაღები."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "შეფასებულია ლოკალური სესიების მიხედვით — ზუსტი მონაცემებისთვის შედით კონსოლში."
+
+msgid "Expanded"
+msgstr "გაშლილი"
+
+msgid "Expected JSON object"
+msgstr "მოსალოდნელი იყო JSON ობიექტი"
+
+msgid "Expected events JSON object"
+msgstr "მოსალოდნელი იყო მოვლენების JSON ობიექტი"
+
+msgid "Export history"
+msgstr "ისტორიის ექსპორტი"
+
+msgid "Feb"
+msgstr "თებ"
+
+msgid "February"
+msgstr "თებერვალი"
+
+msgid "Finish Sign-In"
+msgstr "შესვლის დასრულება"
+
+msgid "Finishing sign-in…"
+msgstr "შესვლა სრულდება…"
+
+msgid "Finishing…"
+msgstr "სრულდება…"
+
+msgid "Forward →"
+msgstr "წინ →"
+
+msgid "Fri"
+msgstr "პარ"
+
+msgid "Friday"
+msgstr "პარასკევი"
+
+msgid "General"
+msgstr "ზოგადი"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot ამ Cursor ანგარიშზე მიუწვდომელია."
+
+msgid "Grok categories"
+msgstr "Grok-ის კატეგორიები"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot იყენებს თქვენს Cursor ანგარიშს."
+
+msgid "Group chats"
+msgstr "ჯგუფური ჩატები"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "ისტორიის საცავი მიუწვდომელია — გამოყენება ინახება მხოლოდ ამ სესიისთვის და ხელახლა გაშვების შემდეგ დაიკარგება."
+
+msgid "Hourly"
+msgstr "საათობრივი"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "შეყვანა"
+
+msgid "Input tokens"
+msgstr "შეყვანის ტოკენები"
+
+msgid "Installing TokenMon {}"
+msgstr "მიმდინარეობს TokenMon {}-ის ინსტალაცია"
+
+msgid "Installing update…"
+msgstr "მიმდინარეობს განახლების ინსტალაცია…"
+
+msgid "Jan"
+msgstr "იან"
+
+msgid "January"
+msgstr "იანვარი"
+
+msgid "Jul"
+msgstr "ივლ"
+
+msgid "July"
+msgstr "ივლისი"
+
+msgid "Jun"
+msgstr "ივნ"
+
+msgid "June"
+msgstr "ივნისი"
+
+msgid "Key limit"
+msgstr "გასაღების ლიმიტი"
+
+msgid "Key spending limit"
+msgstr "გასაღების ხარჯვის ლიმიტი"
+
+msgid "Language"
+msgstr "ენა"
+
+msgid "Last refresh: {}"
+msgstr "ბოლო განახლება: {}"
+
+msgid "Launch at Login"
+msgstr "გაშვება სისტემაში შესვლისას"
+
+msgid "Light"
+msgstr "ღია"
+
+msgid "Limit reached · Reset time passed"
+msgstr "ლიმიტი ამოიწურა · განულების დრო გავიდა"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "ლიმიტი ამოიწურა · განულების დრო მიუწვდომელია"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "ლიმიტი ამოიწურა · განულდება ერთ წუთზე ნაკლებში"
+
+msgid "Limit reached · Resets in {}"
+msgstr "ლიმიტი ამოიწურა · განულდება {}-ში"
+
+msgid "Limit reached · Window not reported"
+msgstr "ლიმიტი ამოიწურა · ფანჯარა არ არის მითითებული"
+
+msgid "Local estimate"
+msgstr "ლოკალური შეფასება"
+
+msgid "Local history"
+msgstr "ლოკალური ისტორია"
+
+msgid "Malformed response body"
+msgstr "პასუხის სხეული დაზიანებულია"
+
+msgid "Malformed session payload"
+msgstr "სესიის მონაცემები დაზიანებულია"
+
+msgid "Mar"
+msgstr "მარ"
+
+msgid "March"
+msgstr "მარტი"
+
+msgid "May"
+msgstr "მაი"
+
+msgid "Menu Bar"
+msgstr "მენიუს ზოლი"
+
+msgid "Mixed"
+msgstr "შერეული"
+
+msgid "Models This Month"
+msgstr "ამ თვის მოდელები"
+
+msgid "Mon"
+msgstr "ორშ"
+
+msgid "Monday"
+msgstr "ორშაბათი"
+
+msgid "Monthly"
+msgstr "ყოველთვიური"
+
+msgid "Monthly spend"
+msgstr "თვიური ხარჯი"
+
+msgid "Network error: {}"
+msgstr "ქსელის შეცდომა: {}"
+
+msgid "New this month"
+msgstr "ახალი ამ თვეში"
+
+msgid "Next expires {}"
+msgstr "შემდეგი იწურება {}"
+
+msgid "Next week"
+msgstr "შემდეგი კვირა"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "ChatGPT-ის სესიის ქუქი ვერ მოიძებნა. დაასრულეთ შესვლა chatgpt.com-ზე, შემდეგ დააჭირეთ „სესიის დაჭერა“."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Claude-ის სესიის ქუქი ვერ მოიძებნა. დაასრულეთ შესვლა claude.ai-ზე, შემდეგ დააჭირეთ „სესიის დაჭერა“."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Cursor-ის სესიის ქუქი ვერ მოიძებნა. შედით, სანამ გამოყენების დაფას არ ნახავთ, შემდეგ დააჭირეთ „სესიის დაჭერა“."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "ამ ანგარიშზე Go გამოწერა არ არის (ან Go-ს ადგილი სხვა წევრს უკავია)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "ამ ანგარიშზე Grok Bot-ის ლიმიტი არ არის. Grokbot-ისთვის საჭიროა Cursor-ის ან SuperGrok-ის გეგმა, რომელიც მას მოიცავს."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "დღეს Grok-ის, Grokbot-ის, OpenCode-ის, Cursor-ის ან Claude-ის აქტივობა ჯერ არ არის."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "OpenCode-ის კონსოლის სესიის ქუქი ვერ მოიძებნა. შედით, სანამ კონსოლს არ ნახავთ, შემდეგ დააჭირეთ „შესვლის დასრულება“."
+
+msgid "No OpenCode workspace on this account."
+msgstr "ამ ანგარიშზე OpenCode-ის სამუშაო სივრცე არ არის."
+
+msgid "No activity recorded on this day."
+msgstr "ამ დღეს აქტივობა არ ფიქსირდება."
+
+msgid "No budget"
+msgstr "ბიუჯეტის გარეშე"
+
+msgid "No credit limit"
+msgstr "კრედიტის ლიმიტის გარეშე"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "კრედიტის ლიმიტის გარეშე — ამ გასაღებზე დახარჯულია {}"
+
+msgid "No installer was published — opening the release page."
+msgstr "ინსტალერი არ გამოქვეყნებულა — იხსნება გამოშვების გვერდი."
+
+msgid "No price"
+msgstr "ფასის გარეშე"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "სესიის ქუქი ვერ მოიძებნა. დაასრულეთ შესვლა, შემდეგ დააჭირეთ „სესიის დაჭერა“."
+
+msgid "No usage data yet."
+msgstr "გამოყენების მონაცემები ჯერ არ არის."
+
+msgid "No usage in last 5h"
+msgstr "ბოლო 5 საათში გამოყენება არ არის"
+
+msgid "No usage recorded {}"
+msgstr "გამოყენება არ ფიქსირდება {}"
+
+msgid "No usage yet · {}% today"
+msgstr "გამოყენება ჯერ არ არის · დღეს {}%"
+
+msgid "No usage yet · {}%/day"
+msgstr "გამოყენება ჯერ არ არის · {}%/დღე"
+
+msgid "No {} data yet"
+msgstr "{}-ის მონაცემები ჯერ არ არის"
+
+msgid "No {} history"
+msgstr "{}-ის ისტორია არ არის"
+
+msgid "No {} history (recorded since {})"
+msgstr "{}-ის ისტორია არ არის (ჩაწერა დაიწყო {}-დან)"
+
+msgid "None"
+msgstr "არცერთი"
+
+msgid "Not connected"
+msgstr "არ არის დაკავშირებული"
+
+msgid "Not signed in"
+msgstr "არ ხართ შესული"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "შეტყობინება, როცა გამოყენება ზღვარს გადააჭარბებს"
+
+msgid "Nov"
+msgstr "ნოე"
+
+msgid "November"
+msgstr "ნოემბერი"
+
+msgid "Oct"
+msgstr "ოქტ"
+
+msgid "October"
+msgstr "ოქტომბერი"
+
+msgid "On pace: nothing extra to use today"
+msgstr "ტემპის შესაბამისად: დღეს დამატებით გამოსაყენებელი არაფერია"
+
+msgid "Open Overview"
+msgstr "მიმოხილვის გახსნა"
+
+msgid "Open {}"
+msgstr "{}-ის გახსნა"
+
+msgid "OpenCode console"
+msgstr "OpenCode-ის კონსოლი"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "OpenCode-ის გამოყენების ბაზა ვერ მოიძებნა მისამართზე {}. გამოყენების თვალყურის დევნებისთვის დააინსტალირეთ და გამოიყენეთ OpenCode."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter-მა API გასაღები უარყო. შეამოწმეთ ან შეცვალეთ იგი."
+
+msgid "Other"
+msgstr "სხვა"
+
+msgid "Output"
+msgstr "გამოტანა"
+
+msgid "Output tokens"
+msgstr "გამოტანის ტოკენები"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "გადაჭარბებულია {}%-ით: შეამცირეთ ხარჯვა, რომ მთელ თვეს გაგივიდეთ"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "გადაჭარბებულია {}%-ით: შეამცირეთ ხარჯვა, რომ მთელ კვირას გაგივიდეთ"
+
+msgid "Over today's allowance"
+msgstr "დღევანდელ ლიმიტზე მეტია"
+
+msgid "Paste"
+msgstr "ჩასმა"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "ჩასვით API გასაღები (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "ჩასვით OpenRouter API გასაღები, რომ შეძენილ კრედიტებთან მიმართებაში ხარჯები თვალყური ადევნოთ."
+
+msgid "Previous week"
+msgstr "წინა კვირა"
+
+msgid "Providers"
+msgstr "პროვაიდერები"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "პროვაიდერები, რომლებსაც გაფრთხილება აკვირდება, ფონურ რეჟიმში განახლებას აგრძელებენ."
+
+msgid "Quit TokenMon"
+msgstr "TokenMon-იდან გასვლა"
+
+msgid "Rate limited. Retrying later."
+msgstr "მოთხოვნების რაოდენობა შეზღუდულია. მოგვიანებით ისევ სცდის."
+
+msgid "Re-authenticate…"
+msgstr "ხელახალი ავთენტიფიკაცია…"
+
+msgid "Refresh"
+msgstr "განახლება"
+
+msgid "Refreshing…"
+msgstr "ახლდება…"
+
+msgid "Release carries no usable version tag"
+msgstr "გამოშვებას გამოსადეგი ვერსიის თეგი არ აქვს"
+
+msgid "Release payload is too large"
+msgstr "გამოშვების მონაცემები ძალიან დიდია"
+
+msgid "Reload"
+msgstr "გადატვირთვა"
+
+msgid "Remaining"
+msgstr "დარჩენილი"
+
+msgid "Replace API Key…"
+msgstr "API გასაღების შეცვლა…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "მოთხოვნა დაბლოკა ბოტებისგან დაცვის შემოწმებამ (HTTP {}). მოგვიანებით ისევ სცდის."
+
+msgid "Request cancelled"
+msgstr "მოთხოვნა გაუქმდა"
+
+msgid "Resets 1 hour ago"
+msgstr "განულდა 1 საათის წინ"
+
+msgid "Resets 1 minute ago"
+msgstr "განულდა 1 წუთის წინ"
+
+msgid "Resets 1 second ago"
+msgstr "განულდა 1 წამის წინ"
+
+msgid "Resets available"
+msgstr "განულება ხელმისაწვდომია"
+
+msgid "Resets in 1 hour"
+msgstr "განულდება 1 საათში"
+
+msgid "Resets in 1 minute"
+msgstr "განულდება 1 წუთში"
+
+msgid "Resets in 1 second"
+msgstr "განულდება 1 წამში"
+
+msgid "Resets in {} days"
+msgstr "განულდება {} დღეში"
+
+msgid "Resets in {} hours"
+msgstr "განულდება {} საათში"
+
+msgid "Resets in {} minutes"
+msgstr "განულდება {} წუთში"
+
+msgid "Resets in {} seconds"
+msgstr "განულდება {} წამში"
+
+msgid "Resets now"
+msgstr "განულდება ახლა"
+
+msgid "Resets tomorrow"
+msgstr "განულდება ხვალ"
+
+msgid "Resets yesterday"
+msgstr "განულდა გუშინ"
+
+msgid "Resets {}"
+msgstr "განულდება {}"
+
+msgid "Resets {} days ago"
+msgstr "განულდა {} დღის წინ"
+
+msgid "Resets {} hours ago"
+msgstr "განულდა {} საათის წინ"
+
+msgid "Resets {} minutes ago"
+msgstr "განულდა {} წუთის წინ"
+
+msgid "Resets {} seconds ago"
+msgstr "განულდა {} წამის წინ"
+
+msgid "Response error: {}"
+msgstr "პასუხის შეცდომა: {}"
+
+msgid "Response too large"
+msgstr "პასუხი ძალიან დიდია"
+
+msgid "Routines"
+msgstr "რუტინები"
+
+msgid "Same as {}"
+msgstr "იგივე, რაც {}"
+
+msgid "Sat"
+msgstr "შაბ"
+
+msgid "Saturday"
+msgstr "შაბათი"
+
+msgid "Save"
+msgstr "შენახვა"
+
+msgid "Save Key"
+msgstr "გასაღების შენახვა"
+
+msgid "Saved usage-limit resets"
+msgstr "შენახული გამოყენების ლიმიტის განულებები"
+
+msgid "Select All"
+msgstr "ყველას არჩევა"
+
+msgid "Sep"
+msgstr "სექ"
+
+msgid "September"
+msgstr "სექტემბერი"
+
+msgid "Session expired. Please sign in again."
+msgstr "სესია ამოიწურა. შედით ხელახლა."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "სესია ამოიწურა. გამოყენების ჩასატვირთად შედით ხელახლა."
+
+msgid "Session expired. Sign in again."
+msgstr "სესია ამოიწურა. შედით ხელახლა."
+
+msgid "Settings"
+msgstr "პარამეტრები"
+
+msgid "Settings…"
+msgstr "პარამეტრები…"
+
+msgid "Show TokenMon"
+msgstr "TokenMon-ის ჩვენება"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "TokenMon-ის ჩვენება სამუშაო მაგიდის მარჯვენა ღილაკის მენიუში"
+
+msgid "Show less"
+msgstr "ნაკლების ჩვენება"
+
+msgid "Show selected provider only"
+msgstr "მხოლოდ არჩეული პროვაიდერის ჩვენება"
+
+msgid "Showing data from {} ago."
+msgstr "ნაჩვენებია მონაცემები {}-ის წინანდელი."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "ნაჩვენებია ლოკალური შეფასება. ოფიციალური Go-ს გამოყენებისთვის შედით OpenCode-ში."
+
+msgid "Sign In Again…"
+msgstr "ხელახლა შესვლა…"
+
+msgid "Sign In to {}…"
+msgstr "{}-ში შესვლა…"
+
+msgid "Sign In…"
+msgstr "შესვლა…"
+
+msgid "Sign Out"
+msgstr "გასვლა"
+
+msgid "Sign in to ChatGPT"
+msgstr "ChatGPT-ში შესვლა"
+
+msgid "Sign in to Claude"
+msgstr "Claude-ში შესვლა"
+
+msgid "Sign in to Cursor"
+msgstr "Cursor-ში შესვლა"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "შედით Cursor-ში Grokbot-ის ლიმიტის ჩასატვირთად."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "შედით Cursor-ში Grokbot-ის კვირეული ლიმიტის ჩასატვირთად. Grokbot-ის გადახდა Cursor-ის მეშვეობით ხდება, თუნდაც მას SuperGrok-ის გეგმა ფარავდეს."
+
+msgid "Sign in to Grok"
+msgstr "Grok-ში შესვლა"
+
+msgid "Sign in to OpenCode"
+msgstr "OpenCode-ში შესვლა"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "შედით chatgpt.com-ზე Codex-ის 5-საათიანი და კვირეული გამოყენების ჩასატვირთად."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "შედით claude.ai-ზე 5-საათიანი და კვირეული გამოყენების ჩასატვირთად."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "შედით cursor.com-ზე ჯამური, ავტო და API გამოყენების ჩასატვირთად."
+
+msgid "Sign in to load usage."
+msgstr "გამოყენების ჩასატვირთად შედით სისტემაში."
+
+msgid "Sign in to load your usage."
+msgstr "თქვენი გამოყენების ჩასატვირთად შედით სისტემაში."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "ოფიციალური Go-ს გამოყენების ჩასატვირთად შედით OpenCode-ის კონსოლში."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "ოფიციალური მოძრავი, კვირეული და თვიური გამოყენების ჩასატვირთად შედით OpenCode-ის კონსოლში."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "შედით OpenCode-ის კონსოლში. ეს ფანჯარა თავისით დაიხურება, როგორც კი თქვენს სამუშაო სივრცეს მიაღწევთ."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "შედით თქვენს ChatGPT ანგარიშში. ეს ფანჯარა თავისით დაიხურება, როგორც კი chatgpt.com-ზე დაბრუნდებით."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "შედით თქვენს Claude ანგარიშში. ეს ფანჯარა თავისით დაიხურება, როგორც კი claude.ai-ზე დაბრუნდებით."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "შედით თქვენს Cursor ანგარიშში. ეს ფანჯარა თავისით დაიხურება, როგორც კი დაფას მიაღწევთ."
+
+msgid "Sign in to {} to load usage."
+msgstr "გამოყენების ჩასატვირთად შედით {}-ში."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "შედით თქვენი Grok / xAI ანგარიშით. ეს ფანჯარა თავისით დაიხურება, როგორც კი grok.com-ზე დაბრუნდებით."
+
+msgid "Sign out"
+msgstr "გასვლა"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "შესვლის გახსნა ვერ მოხერხდა: შესვლის კონფიგურაცია არასწორია ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "შესვლის გახსნა ვერ მოხერხდა: Microsoft Edge WebView2 Runtime არ არის ან ვერ გაეშვა. დააინსტალირეთ იგი აქედან: {} და სცადეთ ხელახლა."
+
+msgid "Sign-in is not available on this system."
+msgstr "შესვლა ამ სისტემაზე მიუწვდომელია."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "სესიის ტოკენის ნაცვლად დაბრუნდა შესვლის გვერდი"
+
+msgid "Sign-in popup"
+msgstr "შესვლის ფანჯარა"
+
+msgid "Signature verification is only available on Windows."
+msgstr "ხელმოწერის შემოწმება მხოლოდ Windows-ზეა ხელმისაწვდომი."
+
+msgid "Signed In"
+msgstr "შესულია"
+
+msgid "Signed in"
+msgstr "შესულია"
+
+msgid "Signed in as {}"
+msgstr "შესულია როგორც {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "შესულია — ველოდებით გამოყენების მონაცემებს."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "შეხვედით? დასასრულებლად აირჩიეთ „შესვლის დასრულება“."
+
+msgid "Spend this month"
+msgstr "ხარჯი ამ თვეში"
+
+msgid "Spent today"
+msgstr "დღეს დახარჯული"
+
+msgid "Startup and Appearance"
+msgstr "გაშვება და იერსახე"
+
+msgid "Stats"
+msgstr "სტატისტიკა"
+
+msgid "Stop"
+msgstr "გაჩერება"
+
+msgid "Sun"
+msgstr "კვი"
+
+msgid "Sunday"
+msgstr "კვირა"
+
+msgid "SuperGrok Categories"
+msgstr "SuperGrok-ის კატეგორიები"
+
+msgid "SuperGrok History"
+msgstr "SuperGrok-ის ისტორია"
+
+msgid "System"
+msgstr "სისტემა"
+
+msgid "System default"
+msgstr "სისტემის ნაგულისხმევი"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "ეს OpenRouter-ის გასაღებს არ ჰგავს (მოსალოდნელია sk-or-…)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "OpenCode-ის კონსოლმა ამ სამუშაო სივრცეზე წვდომა უარყო."
+
+msgid "The app has no folder."
+msgstr "აპს საქაღალდე არ აქვს."
+
+msgid "The download does not declare a readable version."
+msgstr "ჩამოტვირთული ფაილი წაკითხვად ვერსიას არ აცხადებს."
+
+msgid "The download does not match the release checksum."
+msgstr "ჩამოტვირთული ფაილი არ ემთხვევა გამოშვების საკონტროლო ჯამს."
+
+msgid "The download has no readable Info.plist."
+msgstr "ჩამოტვირთულ ფაილს წაკითხვადი Info.plist არ აქვს."
+
+msgid "The download is not TokenMon."
+msgstr "ჩამოტვირთული ფაილი არ არის TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "ჩამოტვირთული ფაილი არ არის იმავე დეველოპერის მიერ ხელმოწერილი TokenMon აპი."
+
+msgid "The download is not a Windows installer."
+msgstr "ჩამოტვირთული ფაილი არ არის Windows-ის ინსტალერი."
+
+msgid "The download is not a Windows program."
+msgstr "ჩამოტვირთული ფაილი არ არის Windows-ის პროგრამა."
+
+msgid "The download is not newer than this version."
+msgstr "ჩამოტვირთული ფაილი ამ ვერსიაზე ახალი არ არის."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "ჩამოტვირთული ფაილი სანდო გამომცემლის მიერ ხელმოწერილი არ არის."
+
+msgid "The download is not the version the release announced."
+msgstr "ჩამოტვირთული ფაილი არ არის ის ვერსია, რომელიც გამოშვებამ გამოაცხადა."
+
+msgid "The executable has no folder."
+msgstr "შესრულებად ფაილს საქაღალდე არ აქვს."
+
+msgid "The installer could not be read."
+msgstr "ინსტალერის წაკითხვა ვერ მოხერხდა."
+
+msgid "The installer does not declare a readable version."
+msgstr "ინსტალერი წაკითხვად ვერსიას არ აცხადებს."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "მენიუს ზოლი აჩვენებს მხოლოდ აქტიური პროვაიდერის ხატულას, პროცენტს და გამოყენების ზოლს."
+
+msgid "The package changed after it was verified."
+msgstr "პაკეტი შემოწმების შემდეგ შეიცვალა."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "გამოშვების ფაილი GitHub-ზე არ არის განთავსებული."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "გამოშვების ფაილი ამ პროექტის GitHub-ის გამოშვებებს არ მიეკუთვნება."
+
+msgid "The release file is unexpectedly large."
+msgstr "გამოშვების ფაილი მოულოდნელად დიდია."
+
+msgid "The release file was not available."
+msgstr "გამოშვების ფაილი ხელმისაწვდომი არ იყო."
+
+msgid "The release has no app zip."
+msgstr "გამოშვებას აპის zip არ აქვს."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "გამოშვებას შესამოწმებელი საკონტროლო ჯამი არ აქვს — იხსნება გამოშვების გვერდი."
+
+msgid "The release zip contains a symbolic link."
+msgstr "გამოშვების zip შეიცავს სიმბოლურ ბმულს."
+
+msgid "The release zip contains an unsafe path."
+msgstr "გამოშვების zip შეიცავს არასაიმედო გზას."
+
+msgid "The release zip could not be opened."
+msgstr "გამოშვების zip-ის გახსნა ვერ მოხერხდა."
+
+msgid "The release zip could not be read."
+msgstr "გამოშვების zip-ის წაკითხვა ვერ მოხერხდა."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "გამოშვების zip-ის უმაღლეს დონეზე არ არის {}."
+
+msgid "The release zip has too many files."
+msgstr "გამოშვების zip-ში ძალიან ბევრი ფაილია."
+
+msgid "The release zip is unexpectedly large."
+msgstr "გამოშვების zip მოულოდნელად დიდია."
+
+msgid "The signature could not be checked."
+msgstr "ხელმოწერის შემოწმება ვერ მოხერხდა."
+
+msgid "The update failed verification: {}"
+msgstr "განახლებამ შემოწმება ვერ გაიარა: {}"
+
+msgid "Theme"
+msgstr "თემა"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "ამ ვერსიას შესადარებელი ვერსიის ნომერი არ აქვს — იხსნება გამოშვების გვერდი."
+
+msgid "This build has no version number to compare."
+msgstr "ამ ვერსიას შესადარებელი ვერსიის ნომერი არ აქვს."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "ამ გასაღებს კრედიტის ლიმიტი არ აქვს, ამიტომ გამოყენება მხოლოდ ხარჯად ჩანს."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "ამ გეგმაში Bot-ის ლიმიტი არ შედის — გამოყენება მოთხოვნისამებრ ფასდება."
+
+msgid "This {}"
+msgstr "ეს {}"
+
+msgid "Thu"
+msgstr "ხუთ"
+
+msgid "Thursday"
+msgstr "ხუთშაბათი"
+
+msgid "TokenMon Alert"
+msgstr "TokenMon-ის გაფრთხილება"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon ვერ ჩაანაცვლებს საკუთარ თავს ამ საქაღალდიდან."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon-მა ვერ შექმნა სისტემური ზოლის ხატულა ({}).\n\nთუ Windows Explorer ჯერ კიდევ იწყება, ცოტა ხანში ისევ გაუშვით TokenMon. ჟურნალი არის აქ: {}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon-მა ვერ მოამზადა საკუთარი თავი ({}).\n\nჟურნალი არის აქ: {}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon-მა ვერ შექმნა ერთი ეგზემპლარის არხი ({}).\n\nჟურნალი არის აქ: {}."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon ვერ გაეშვა"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon-ს სერვერები არ აქვს და არასოდეს კითხულობს ან ინახავს თქვენს პაროლებს. შესვლისას თქვენს ავტორიზაციას პროვაიდერის საკუთარი გვერდი ამუშავებს; TokenMon ინახავს მხოლოდ საჭირო სესიას, ყოველთვის დაშიფრულს თქვენი Windows ანგარიშით (Windows Data Protection) ამ კომპიუტერზე, საქაღალდეში %LOCALAPPDATA%\\TokenMon. იგი იგზავნება მხოლოდ იმ პროვაიდერთან, რომელსაც ეკუთვნის, ხოლო გასვლისას იშლება."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} დაინსტალირებულია. დასასრულებლად დახურეთ და ხელახლა გახსენით TokenMon."
+
+msgid "Tokens this month"
+msgstr "ტოკენები ამ თვეში"
+
+msgid "Top Models by Spend"
+msgstr "ყველაზე ძვირი მოდელები"
+
+msgid "Total"
+msgstr "სულ"
+
+msgid "Total spend"
+msgstr "ჯამური ხარჯი"
+
+msgid "Total spent"
+msgstr "სულ დახარჯული"
+
+msgid "Total tokens"
+msgstr "სულ ტოკენები"
+
+msgid "Try Again"
+msgstr "ხელახლა ცდა"
+
+msgid "Tue"
+msgstr "სამ"
+
+msgid "Tuesday"
+msgstr "სამშაბათი"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "ჩართეთ პროვაიდერი, რომ მისი ჩანართი მენიუში გამოჩნდეს. გადაათრიეთ სტრიქონი ჩანართების, მიმოხილვის ბარათებისა და მენიუს ზოლის გრაფიკების რიგის დასაყენებლად."
+
+msgid "Undo"
+msgstr "გაუქმება"
+
+msgid "Unexpected HTML response"
+msgstr "მოულოდნელი HTML პასუხი"
+
+msgid "Unexpected release payload"
+msgstr "გამოშვების მოულოდნელი მონაცემები"
+
+msgid "Unrecognized Go status response."
+msgstr "Go-ს სტატუსის პასუხი ამოუცნობია."
+
+msgid "Up {}, {}"
+msgstr "ზემოთ {}, {}"
+
+msgid "Update available"
+msgstr "ხელმისაწვდომია განახლება"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "განახლების შემოწმება ვერ მოხერხდა: GitHub-ის მოთხოვნების ლიმიტი ამოიწურა; მოგვიანებით ისევ სცდის"
+
+msgid "Update check failed: {}"
+msgstr "განახლების შემოწმება ვერ მოხერხდა: {}"
+
+msgid "Update to {}…"
+msgstr "განახლება {}-მდე…"
+
+msgid "Updates"
+msgstr "განახლებები"
+
+msgid "Usage Breakdown"
+msgstr "გამოყენების დანაწილება"
+
+msgid "Usage Pool Monthly"
+msgstr "თვიური გამოყენების ფონდი"
+
+msgid "Usage Pool Weekly"
+msgstr "კვირეული გამოყენების ფონდი"
+
+msgid "Usage Pool {}"
+msgstr "გამოყენების ფონდი {}"
+
+msgid "Usage Today"
+msgstr "გამოყენება დღეს"
+
+msgid "Usage Yesterday"
+msgstr "გამოყენება გუშინ"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "გამოყენების მოთხოვნა ვერ შესრულდა (HTTP {})."
+
+msgid "Usage {}"
+msgstr "გამოყენება {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "დღეს კიდევ {}%-მდე შეგიძლიათ გამოიყენოთ, რომ მთელ თვეს გაგივიდეთ"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "დღეს კიდევ {}%-მდე შეგიძლიათ გამოიყენოთ, რომ მთელ კვირას გაგივიდეთ"
+
+msgid "Version {}"
+msgstr "ვერსია {}"
+
+msgid "View all"
+msgstr "ყველას ნახვა"
+
+msgid "Voice"
+msgstr "ხმა"
+
+msgid "Wed"
+msgstr "ოთხ"
+
+msgid "Wednesday"
+msgstr "ოთხშაბათი"
+
+msgid "Weekly"
+msgstr "კვირეული"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "SuperGrok-ის კვირეული გამოყენება {}%-ია (ზღვარი {}%)."
+
+msgid "Weekly · {}"
+msgstr "კვირეული · {}"
+
+msgid "While idle"
+msgstr "უმოქმედობისას"
+
+msgid "While menu is open"
+msgstr "მენიუს გახსნისას"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows დაბლოკავდა ამ ხელმოუწერელი ჩამოტვირთვის გახსნას."
+
+msgid "Yes"
+msgstr "დიახ"
+
+msgid "You"
+msgstr "თქვენ"
+
+msgid "You're up to date."
+msgstr "უახლესი ვერსია გაქვთ."
+
+msgid "about {}"
+msgstr "დაახლოებით {}"
+
+msgid "no listed price"
+msgstr "ფასი მითითებული არ არის"
+
+msgid "on this {}"
+msgstr "ამ {} კომპიუტერზე"
+
+msgid "revealed"
+msgstr "გამოვლენილია"
+
+msgid "tokens"
+msgstr "ტოკენი"
+
+msgid "tokens on this {}"
+msgstr "ტოკენები ამ {} კომპიუტერზე"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "{} სვეტოვანი გრაფიკი"
+
+msgid "{} days"
+msgstr "{} დღე"
+
+msgid "{} hours"
+msgstr "{} საათი"
+
+msgid "{} hr"
+msgstr "{} სთ"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} ზღუდავს მოთხოვნებს. მოგვიანებით ისევ სცდის."
+
+msgid "{} less than {}"
+msgstr "{} {}-ზე ნაკლები"
+
+msgid "{} min"
+msgstr "{} წთ"
+
+msgid "{} minutes"
+msgstr "{} წუთი"
+
+msgid "{} more than {}"
+msgstr "{} {}-ზე მეტი"
+
+msgid "{} network error: {}"
+msgstr "{} ქსელის შეცდომა: {}"
+
+msgid "{} of credits left"
+msgstr "დარჩენილია კრედიტები: {}"
+
+msgid "{} of {} · {} left"
+msgstr "{} / {} · დარჩენილია {}"
+
+msgid "{} on this {}"
+msgstr "{} ამ {} კომპიუტერზე"
+
+msgid "{} response error: {}"
+msgstr "{} პასუხის შეცდომა: {}"
+
+msgid "{} sec"
+msgstr "{} წმ"
+
+msgid "{} session expired. Sign in again."
+msgstr "{} სესია ამოიწურა. შედით ხელახლა."
+
+msgid "{} tokens"
+msgstr "{} ტოკენი"
+
+msgid "{} tokens on this {}"
+msgstr "{} ტოკენი ამ {} კომპიუტერზე"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "{}-ის გამოყენება {}%-ია (ზღვარი {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} vs {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} vs {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% 5-საათიანი ფანჯრიდან"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% კვირეულიდან"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% კვირეული წილიდან"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "გამოყენებულია {}%"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{}% თვიურიდან · {}% დღიური ლიმიტიდან"
+
+msgid "{}% of the previous monthly pool"
+msgstr "წინა თვიური ფონდის {}%"
+
+msgid "{}% of the previous weekly pool"
+msgstr "წინა კვირეული ფონდის {}%"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{}% კვირეულიდან · {}% დღიური ლიმიტიდან"
+
+msgid "{}, about {}"
+msgstr "{}, დაახლოებით {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "{}-დღიანი ფანჯარა"
+
+msgid "{}-Hour Window"
+msgstr "{}-საათიანი ფანჯარა"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} ტოკენი"
+
+msgid "{}a"
+msgstr "{}a"
+
+msgid "{}p"
+msgstr "{}p"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— კრედიტები"
+
+msgid "— Monthly"
+msgstr "— თვიური"
+
+msgid "— Weekly"
+msgstr "— კვირეული"
+
+msgid "← Back"
+msgstr "← უკან"

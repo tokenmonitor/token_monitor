@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: id\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0% dari kuota harian {}%"
+
+msgid "1 day"
+msgstr "1 hari"
+
+msgid "1 hour"
+msgstr "1 jam"
+
+msgid "1 minute"
+msgstr "1 menit"
+
+msgid "5-Hour"
+msgstr "5 jam"
+
+msgid "5-Hour Window"
+msgstr "Jendela 5 jam"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (Model Lain)"
+
+msgid "Account credits"
+msgstr "Kredit akun"
+
+msgid "Accounts"
+msgstr "Akun"
+
+msgid "Add Key"
+msgstr "Tambah Kunci"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "Tambahkan kunci API OpenRouter untuk memuat penggunaan."
+
+msgid "Alert at {}%"
+msgstr "Peringatan di {}%"
+
+msgid "Alerts"
+msgstr "Peringatan"
+
+msgid "Apr"
+msgstr "Apr"
+
+msgid "April"
+msgstr "April"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "Yakin ingin keluar dari TokenMon?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "Yakin ingin keluar dari {}?"
+
+msgid "Aug"
+msgstr "Agu"
+
+msgid "August"
+msgstr "Agustus"
+
+msgid "Auto"
+msgstr "Otomatis"
+
+msgid "Auto + Composer"
+msgstr "Otomatis + Composer"
+
+msgid "Back"
+msgstr "Kembali"
+
+msgid "Back to the sign-in page"
+msgstr "Kembali ke halaman masuk"
+
+msgid "Bars update between polls · week totals above"
+msgstr "Bilah diperbarui di antara pengecekan · total minggu di atas"
+
+msgid "Bot to Bot"
+msgstr "Bot ke Bot"
+
+msgid "Cache read"
+msgstr "Baca cache"
+
+msgid "Cache write"
+msgstr "Tulis cache"
+
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Kategori yang ditampilkan dalam rincian Grok."
+
+msgid "Chat"
+msgstr "Obrolan"
+
+msgid "Check automatically"
+msgstr "Periksa otomatis"
+
+msgid "Check for Updates"
+msgstr "Periksa Pembaruan"
+
+msgid "Checking for updates…"
+msgstr "Memeriksa pembaruan…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "Memeriksa GitHub untuk rilis yang lebih baru. Perbarui akan mengunduh rilis dan mengganti salinan TokenMon ini."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Pilih grafik yang disematkan di bilah menu."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "ID organisasi Claude tidak ditemukan di sesi. Masuk lagi."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Menghapus riwayat tidak mereset pool mingguan SuperGrok Anda."
+
+msgid "Clear…"
+msgstr "Hapus…"
+
+msgid "Close popup"
+msgstr "Tutup pop-up"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "Akses Codex saat ini diblokir untuk akun ini."
+
+msgid "Collapsed"
+msgstr "Diciutkan"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Selesaikan proses masuk di pop-up di atas."
+
+msgid "Connected with an API key"
+msgstr "Terhubung dengan kunci API"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "Gagal mengambil konsol — menampilkan perkiraan lokal."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "Sesi konsol berakhir — menampilkan perkiraan lokal. Masuk lagi untuk angka resmi."
+
+msgid "Copy"
+msgstr "Salin"
+
+msgid "Could not build the window: {}"
+msgstr "Tidak dapat membuat jendela: {}"
+
+msgid "Could not download the update: {}"
+msgstr "Tidak dapat mengunduh pembaruan: {}"
+
+msgid "Could not install the update: {}"
+msgstr "Tidak dapat memasang pembaruan: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "Tidak dapat membuka basis data penggunaan OpenCode: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "Tidak dapat mengurai respons penggunaan: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "Tidak dapat membaca penggunaan OpenCode: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "Tidak dapat membaca workspace OpenCode."
+
+msgid "Could not read local OpenCode usage."
+msgstr "Tidak dapat membaca penggunaan OpenCode lokal."
+
+msgid "Could not read the update: {}"
+msgstr "Tidak dapat membaca pembaruan: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "Tidak dapat memulai browser tertanam: {}"
+
+msgid "Could not write the export: {}"
+msgstr "Tidak dapat menulis ekspor: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Belum menemukan sesi yang sudah masuk. Selesaikan proses masuk, lalu coba lagi."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "Tidak dapat menyimpan data masuk Anda dengan aman. TokenMon tidak pernah menyimpan kredensial tanpa enkripsi. Pastikan akun Windows Anda dapat menggunakan Perlindungan Data, lalu coba lagi."
+
+msgid "Credit Budget"
+msgstr "Anggaran Kredit"
+
+msgid "Credit limit"
+msgstr "Batas kredit"
+
+msgid "Credits purchased"
+msgstr "Kredit dibeli"
+
+msgid "Credits used"
+msgstr "Kredit terpakai"
+
+msgid "Cursor dashboard"
+msgstr "Dasbor Cursor"
+
+msgid "Cut"
+msgstr "Potong"
+
+msgid "Daily"
+msgstr "Harian"
+
+msgid "Daily Budget"
+msgstr "Anggaran Harian"
+
+msgid "Dark"
+msgstr "Gelap"
+
+msgid "Data"
+msgstr "Data"
+
+msgid "Dec"
+msgstr "Des"
+
+msgid "December"
+msgstr "Desember"
+
+msgid "Down {}, {}"
+msgstr "Turun {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Unduh, verifikasi, dan pasang TokenMon {}"
+
+msgid "Edit"
+msgstr "Edit"
+
+msgid "Empty usage response from Grok."
+msgstr "Respons penggunaan dari Grok kosong."
+
+msgid "Enter an OpenRouter API key."
+msgstr "Masukkan kunci API OpenRouter."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Diperkirakan dari sesi lokal — masuk untuk akurasi konsol."
+
+msgid "Expanded"
+msgstr "Diperluas"
+
+msgid "Expected JSON object"
+msgstr "Diharapkan objek JSON"
+
+msgid "Expected events JSON object"
+msgstr "Diharapkan objek JSON peristiwa"
+
+msgid "Export history"
+msgstr "Ekspor riwayat"
+
+msgid "Feb"
+msgstr "Feb"
+
+msgid "February"
+msgstr "Februari"
+
+msgid "Finish Sign-In"
+msgstr "Selesaikan Proses Masuk"
+
+msgid "Finishing sign-in…"
+msgstr "Menyelesaikan proses masuk…"
+
+msgid "Finishing…"
+msgstr "Menyelesaikan…"
+
+msgid "Forward →"
+msgstr "Maju →"
+
+msgid "Fri"
+msgstr "Jum"
+
+msgid "Friday"
+msgstr "Jumat"
+
+msgid "General"
+msgstr "Umum"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot tidak tersedia di akun Cursor ini."
+
+msgid "Grok categories"
+msgstr "Kategori Grok"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot menggunakan akun Cursor Anda."
+
+msgid "Group chats"
+msgstr "Obrolan grup"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "Penyimpanan riwayat tidak tersedia — penggunaan hanya disimpan untuk sesi ini dan akan hilang setelah dibuka ulang."
+
+msgid "Hourly"
+msgstr "Per jam"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Input"
+
+msgid "Input tokens"
+msgstr "Token input"
+
+msgid "Installing TokenMon {}"
+msgstr "Memasang TokenMon {}"
+
+msgid "Installing update…"
+msgstr "Memasang pembaruan…"
+
+msgid "Jan"
+msgstr "Jan"
+
+msgid "January"
+msgstr "Januari"
+
+msgid "Jul"
+msgstr "Jul"
+
+msgid "July"
+msgstr "Juli"
+
+msgid "Jun"
+msgstr "Jun"
+
+msgid "June"
+msgstr "Juni"
+
+msgid "Key limit"
+msgstr "Batas kunci"
+
+msgid "Key spending limit"
+msgstr "Batas pengeluaran kunci"
+
+msgid "Language"
+msgstr "Bahasa"
+
+msgid "Last refresh: {}"
+msgstr "Penyegaran terakhir: {}"
+
+msgid "Launch at Login"
+msgstr "Buka saat Masuk"
+
+msgid "Light"
+msgstr "Terang"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Batas tercapai · Waktu reset sudah lewat"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Batas tercapai · Waktu reset tidak tersedia"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Batas tercapai · Reset kurang dari semenit lagi"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Batas tercapai · Reset dalam {}"
+
+msgid "Limit reached · Window not reported"
+msgstr "Batas tercapai · Jendela tidak dilaporkan"
+
+msgid "Local estimate"
+msgstr "Perkiraan lokal"
+
+msgid "Local history"
+msgstr "Riwayat lokal"
+
+msgid "Malformed response body"
+msgstr "Isi respons tidak valid"
+
+msgid "Malformed session payload"
+msgstr "Payload sesi tidak valid"
+
+msgid "Mar"
+msgstr "Mar"
+
+msgid "March"
+msgstr "Maret"
+
+msgid "May"
+msgstr "Mei"
+
+msgid "Menu Bar"
+msgstr "Bilah Menu"
+
+msgid "Mixed"
+msgstr "Campuran"
+
+msgid "Models This Month"
+msgstr "Model Bulan Ini"
+
+msgid "Mon"
+msgstr "Sen"
+
+msgid "Monday"
+msgstr "Senin"
+
+msgid "Monthly"
+msgstr "Bulanan"
+
+msgid "Monthly spend"
+msgstr "Pengeluaran bulanan"
+
+msgid "Network error: {}"
+msgstr "Kesalahan jaringan: {}"
+
+msgid "New this month"
+msgstr "Baru bulan ini"
+
+msgid "Next expires {}"
+msgstr "Kedaluwarsa berikutnya {}"
+
+msgid "Next week"
+msgstr "Minggu depan"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "Cookie sesi ChatGPT tidak ditemukan. Selesaikan proses masuk di chatgpt.com, lalu klik Tangkap Sesi."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Cookie sesi Claude tidak ditemukan. Selesaikan proses masuk di claude.ai, lalu klik Tangkap Sesi."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Cookie sesi Cursor tidak ditemukan. Masuk sampai dasbor penggunaan terlihat, lalu klik Tangkap Sesi."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "Tidak ada langganan Go di akun ini (atau anggota lain memegang kursi Go)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "Tidak ada kuota Grok Bot di akun ini. Grokbot memerlukan paket Cursor atau SuperGrok yang menyertakannya."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Belum ada aktivitas Grok, Grokbot, OpenCode, Cursor, atau Claude hari ini."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "Cookie sesi konsol OpenCode tidak ditemukan. Masuk sampai konsol terlihat, lalu klik Selesaikan Proses Masuk."
+
+msgid "No OpenCode workspace on this account."
+msgstr "Tidak ada workspace OpenCode di akun ini."
+
+msgid "No activity recorded on this day."
+msgstr "Tidak ada aktivitas yang tercatat pada hari ini."
+
+msgid "No budget"
+msgstr "Tanpa anggaran"
+
+msgid "No credit limit"
+msgstr "Tanpa batas kredit"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Tanpa batas kredit — {} terpakai untuk kunci ini"
+
+msgid "No installer was published — opening the release page."
+msgstr "Tidak ada penginstal yang dipublikasikan — membuka halaman rilis."
+
+msgid "No price"
+msgstr "Tanpa harga"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "Cookie sesi tidak ditemukan. Selesaikan proses masuk, lalu klik Tangkap Sesi."
+
+msgid "No usage data yet."
+msgstr "Belum ada data penggunaan."
+
+msgid "No usage in last 5h"
+msgstr "Tidak ada penggunaan dalam 5 jam terakhir"
+
+msgid "No usage recorded {}"
+msgstr "Tidak ada penggunaan tercatat {}"
+
+msgid "No usage yet · {}% today"
+msgstr "Belum ada penggunaan · {}% hari ini"
+
+msgid "No usage yet · {}%/day"
+msgstr "Belum ada penggunaan · {}%/hari"
+
+msgid "No {} data yet"
+msgstr "Belum ada data {}"
+
+msgid "No {} history"
+msgstr "Tidak ada riwayat {}"
+
+msgid "No {} history (recorded since {})"
+msgstr "Tidak ada riwayat {} (dicatat sejak {})"
+
+msgid "None"
+msgstr "Tidak ada"
+
+msgid "Not connected"
+msgstr "Tidak terhubung"
+
+msgid "Not signed in"
+msgstr "Belum masuk"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "Beri tahu saat penggunaan melebihi ambang batas"
+
+msgid "Nov"
+msgstr "Nov"
+
+msgid "November"
+msgstr "November"
+
+msgid "Oct"
+msgstr "Okt"
+
+msgid "October"
+msgstr "Oktober"
+
+msgid "On pace: nothing extra to use today"
+msgstr "Sesuai laju: tidak ada tambahan untuk dipakai hari ini"
+
+msgid "Open Overview"
+msgstr "Buka Ringkasan"
+
+msgid "Open {}"
+msgstr "Buka {}"
+
+msgid "OpenCode console"
+msgstr "Konsol OpenCode"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "Basis data penggunaan OpenCode tidak ditemukan di {}. Pasang dan gunakan OpenCode untuk melacak penggunaan."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter menolak kunci API. Periksa atau ganti kunci."
+
+msgid "Other"
+msgstr "Lainnya"
+
+msgid "Output"
+msgstr "Output"
+
+msgid "Output tokens"
+msgstr "Token output"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "Lebih {}%: kurangi agar cukup sampai akhir bulan"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "Lebih {}%: kurangi agar cukup sampai akhir minggu"
+
+msgid "Over today's allowance"
+msgstr "Melebihi kuota hari ini"
+
+msgid "Paste"
+msgstr "Tempel"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "Tempel kunci API (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Tempel kunci API OpenRouter untuk melacak pengeluaran terhadap kredit yang dibeli."
+
+msgid "Previous week"
+msgstr "Minggu lalu"
+
+msgid "Providers"
+msgstr "Penyedia"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "Penyedia yang dipantau peringatan tetap disegarkan di latar belakang."
+
+msgid "Quit TokenMon"
+msgstr "Keluar dari TokenMon"
+
+msgid "Rate limited. Retrying later."
+msgstr "Dibatasi laju. Mencoba lagi nanti."
+
+msgid "Re-authenticate…"
+msgstr "Autentikasi ulang…"
+
+msgid "Refresh"
+msgstr "Segarkan"
+
+msgid "Refreshing…"
+msgstr "Menyegarkan…"
+
+msgid "Release carries no usable version tag"
+msgstr "Rilis tidak memiliki tag versi yang dapat digunakan"
+
+msgid "Release payload is too large"
+msgstr "Payload rilis terlalu besar"
+
+msgid "Reload"
+msgstr "Muat ulang"
+
+msgid "Remaining"
+msgstr "Tersisa"
+
+msgid "Replace API Key…"
+msgstr "Ganti Kunci API…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "Permintaan diblokir oleh pemeriksaan perlindungan bot (HTTP {}). Mencoba lagi."
+
+msgid "Request cancelled"
+msgstr "Permintaan dibatalkan"
+
+msgid "Resets 1 hour ago"
+msgstr "Direset 1 jam lalu"
+
+msgid "Resets 1 minute ago"
+msgstr "Direset 1 menit lalu"
+
+msgid "Resets 1 second ago"
+msgstr "Direset 1 detik lalu"
+
+msgid "Resets available"
+msgstr "Reset tersedia"
+
+msgid "Resets in 1 hour"
+msgstr "Reset dalam 1 jam"
+
+msgid "Resets in 1 minute"
+msgstr "Reset dalam 1 menit"
+
+msgid "Resets in 1 second"
+msgstr "Reset dalam 1 detik"
+
+msgid "Resets in {} days"
+msgstr "Reset dalam {} hari"
+
+msgid "Resets in {} hours"
+msgstr "Reset dalam {} jam"
+
+msgid "Resets in {} minutes"
+msgstr "Reset dalam {} menit"
+
+msgid "Resets in {} seconds"
+msgstr "Reset dalam {} detik"
+
+msgid "Resets now"
+msgstr "Reset sekarang"
+
+msgid "Resets tomorrow"
+msgstr "Reset besok"
+
+msgid "Resets yesterday"
+msgstr "Direset kemarin"
+
+msgid "Resets {}"
+msgstr "Reset {}"
+
+msgid "Resets {} days ago"
+msgstr "Direset {} hari lalu"
+
+msgid "Resets {} hours ago"
+msgstr "Direset {} jam lalu"
+
+msgid "Resets {} minutes ago"
+msgstr "Direset {} menit lalu"
+
+msgid "Resets {} seconds ago"
+msgstr "Direset {} detik lalu"
+
+msgid "Response error: {}"
+msgstr "Kesalahan respons: {}"
+
+msgid "Response too large"
+msgstr "Respons terlalu besar"
+
+msgid "Routines"
+msgstr "Rutinitas"
+
+msgid "Same as {}"
+msgstr "Sama dengan {}"
+
+msgid "Sat"
+msgstr "Sab"
+
+msgid "Saturday"
+msgstr "Sabtu"
+
+msgid "Save"
+msgstr "Simpan"
+
+msgid "Save Key"
+msgstr "Simpan Kunci"
+
+msgid "Saved usage-limit resets"
+msgstr "Reset batas penggunaan tersimpan"
+
+msgid "Select All"
+msgstr "Pilih Semua"
+
+msgid "Sep"
+msgstr "Sep"
+
+msgid "September"
+msgstr "September"
+
+msgid "Session expired. Please sign in again."
+msgstr "Sesi berakhir. Silakan masuk lagi."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "Sesi berakhir. Masuk lagi untuk memuat penggunaan."
+
+msgid "Session expired. Sign in again."
+msgstr "Sesi berakhir. Masuk lagi."
+
+msgid "Settings"
+msgstr "Pengaturan"
+
+msgid "Settings…"
+msgstr "Pengaturan…"
+
+msgid "Show TokenMon"
+msgstr "Tampilkan TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "Tampilkan TokenMon di menu klik kanan desktop"
+
+msgid "Show less"
+msgstr "Tampilkan lebih sedikit"
+
+msgid "Show selected provider only"
+msgstr "Tampilkan penyedia terpilih saja"
+
+msgid "Showing data from {} ago."
+msgstr "Menampilkan data dari {} lalu."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Menampilkan perkiraan lokal. Masuk ke OpenCode untuk penggunaan Go resmi."
+
+msgid "Sign In Again…"
+msgstr "Masuk Lagi…"
+
+msgid "Sign In to {}…"
+msgstr "Masuk ke {}…"
+
+msgid "Sign In…"
+msgstr "Masuk…"
+
+msgid "Sign Out"
+msgstr "Keluar"
+
+msgid "Sign in to ChatGPT"
+msgstr "Masuk ke ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "Masuk ke Claude"
+
+msgid "Sign in to Cursor"
+msgstr "Masuk ke Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Masuk ke Cursor untuk memuat kuota Grokbot Anda."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "Masuk ke Cursor untuk memuat kuota Grokbot mingguan Anda. Grokbot ditagih melalui Cursor meskipun dibayar oleh paket SuperGrok."
+
+msgid "Sign in to Grok"
+msgstr "Masuk ke Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "Masuk ke OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "Masuk ke chatgpt.com untuk memuat penggunaan Codex 5 jam dan mingguan Anda."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "Masuk ke claude.ai untuk memuat penggunaan 5 jam dan mingguan Anda."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Masuk ke cursor.com untuk memuat penggunaan Total, Auto, dan API."
+
+msgid "Sign in to load usage."
+msgstr "Masuk untuk memuat penggunaan."
+
+msgid "Sign in to load your usage."
+msgstr "Masuk untuk memuat penggunaan Anda."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Masuk ke konsol OpenCode untuk memuat penggunaan Go resmi."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "Masuk ke konsol OpenCode untuk memuat penggunaan resmi bergulir, mingguan, dan bulanan."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "Masuk ke konsol OpenCode. Jendela ini selesai sendiri setelah Anda mencapai workspace."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "Masuk ke akun ChatGPT Anda. Jendela ini selesai sendiri setelah Anda kembali ke chatgpt.com."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Masuk ke akun Claude Anda. Jendela ini selesai sendiri setelah Anda kembali ke claude.ai."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Masuk ke akun Cursor Anda. Jendela ini selesai sendiri setelah Anda mencapai dasbor."
+
+msgid "Sign in to {} to load usage."
+msgstr "Masuk ke {} untuk memuat penggunaan."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Masuk dengan akun Grok / xAI Anda. Jendela ini selesai sendiri setelah Anda kembali ke grok.com."
+
+msgid "Sign out"
+msgstr "Keluar"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "Proses masuk tidak dapat dibuka: konfigurasi masuk tidak valid ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "Proses masuk tidak dapat dibuka: Microsoft Edge WebView2 Runtime tidak ada atau gagal dimulai. Pasang dari {} lalu coba lagi."
+
+msgid "Sign-in is not available on this system."
+msgstr "Proses masuk tidak tersedia di sistem ini."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "Halaman masuk dikembalikan alih-alih token sesi"
+
+msgid "Sign-in popup"
+msgstr "Pop-up masuk"
+
+msgid "Signature verification is only available on Windows."
+msgstr "Verifikasi tanda tangan hanya tersedia di Windows."
+
+msgid "Signed In"
+msgstr "Sudah Masuk"
+
+msgid "Signed in"
+msgstr "Sudah masuk"
+
+msgid "Signed in as {}"
+msgstr "Masuk sebagai {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Sudah masuk — menunggu data penggunaan."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "Sudah masuk? Pilih Selesaikan Proses Masuk untuk menyelesaikan."
+
+msgid "Spend this month"
+msgstr "Pengeluaran bulan ini"
+
+msgid "Spent today"
+msgstr "Pengeluaran hari ini"
+
+msgid "Startup and Appearance"
+msgstr "Startup dan Tampilan"
+
+msgid "Stats"
+msgstr "Statistik"
+
+msgid "Stop"
+msgstr "Berhenti"
+
+msgid "Sun"
+msgstr "Min"
+
+msgid "Sunday"
+msgstr "Minggu"
+
+msgid "SuperGrok Categories"
+msgstr "Kategori SuperGrok"
+
+msgid "SuperGrok History"
+msgstr "Riwayat SuperGrok"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "System default"
+msgstr "Default sistem"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "Ini tampaknya bukan kunci OpenRouter (seharusnya sk-or-…)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "Konsol OpenCode menolak akses ke workspace ini."
+
+msgid "The app has no folder."
+msgstr "Aplikasi tidak memiliki folder."
+
+msgid "The download does not declare a readable version."
+msgstr "Unduhan tidak mendeklarasikan versi yang dapat dibaca."
+
+msgid "The download does not match the release checksum."
+msgstr "Unduhan tidak cocok dengan checksum rilis."
+
+msgid "The download has no readable Info.plist."
+msgstr "Unduhan tidak memiliki Info.plist yang dapat dibaca."
+
+msgid "The download is not TokenMon."
+msgstr "Unduhan ini bukan TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "Unduhan ini bukan aplikasi TokenMon yang ditandatangani oleh pengembang yang sama."
+
+msgid "The download is not a Windows installer."
+msgstr "Unduhan ini bukan penginstal Windows."
+
+msgid "The download is not a Windows program."
+msgstr "Unduhan ini bukan program Windows."
+
+msgid "The download is not newer than this version."
+msgstr "Unduhan tidak lebih baru dari versi ini."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "Unduhan tidak ditandatangani oleh penerbit tepercaya."
+
+msgid "The download is not the version the release announced."
+msgstr "Unduhan bukan versi yang diumumkan rilis."
+
+msgid "The executable has no folder."
+msgstr "File eksekusi tidak memiliki folder."
+
+msgid "The installer could not be read."
+msgstr "Penginstal tidak dapat dibaca."
+
+msgid "The installer does not declare a readable version."
+msgstr "Penginstal tidak mendeklarasikan versi yang dapat dibaca."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "Bilah menu hanya menampilkan ikon, persentase, dan bilah penggunaan penyedia yang aktif."
+
+msgid "The package changed after it was verified."
+msgstr "Paket berubah setelah diverifikasi."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "File rilis tidak dihosting di GitHub."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "File rilis bukan salah satu rilis GitHub proyek ini."
+
+msgid "The release file is unexpectedly large."
+msgstr "File rilis berukuran tidak wajar."
+
+msgid "The release file was not available."
+msgstr "File rilis tidak tersedia."
+
+msgid "The release has no app zip."
+msgstr "Rilis tidak memiliki zip aplikasi."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "Rilis tidak memiliki checksum untuk diverifikasi — membuka halaman rilis."
+
+msgid "The release zip contains a symbolic link."
+msgstr "Zip rilis berisi tautan simbolis."
+
+msgid "The release zip contains an unsafe path."
+msgstr "Zip rilis berisi jalur yang tidak aman."
+
+msgid "The release zip could not be opened."
+msgstr "Zip rilis tidak dapat dibuka."
+
+msgid "The release zip could not be read."
+msgstr "Zip rilis tidak dapat dibaca."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "Zip rilis tidak berisi {} di tingkat atasnya."
+
+msgid "The release zip has too many files."
+msgstr "Zip rilis memiliki terlalu banyak file."
+
+msgid "The release zip is unexpectedly large."
+msgstr "Zip rilis berukuran tidak wajar."
+
+msgid "The signature could not be checked."
+msgstr "Tanda tangan tidak dapat diperiksa."
+
+msgid "The update failed verification: {}"
+msgstr "Pembaruan gagal diverifikasi: {}"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "Build ini tidak memiliki nomor versi untuk dicek — membuka halaman rilis."
+
+msgid "This build has no version number to compare."
+msgstr "Build ini tidak memiliki nomor versi untuk dibandingkan."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "Kunci ini tidak memiliki batas kredit, sehingga penggunaan hanya ditampilkan sebagai pengeluaran."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "Paket ini tidak menyertakan kuota Bot — penggunaan ditagih sesuai pemakaian."
+
+msgid "This {}"
+msgstr "{} ini"
+
+msgid "Thu"
+msgstr "Kam"
+
+msgid "Thursday"
+msgstr "Kamis"
+
+msgid "TokenMon Alert"
+msgstr "Peringatan TokenMon"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon tidak dapat menggantikan dirinya sendiri dari folder ini."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon tidak dapat membuat ikon baki ({}).\n\nJika Windows Explorer masih dimulai, jalankan TokenMon lagi sebentar lagi. Log ada di {}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon tidak dapat menyiapkan dirinya ({}).\n\nLog ada di {}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon tidak dapat menyiapkan kanal instans tunggal ({}).\n\nLog ada di {}."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon tidak dapat dimulai"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon tidak memiliki server dan tidak pernah membaca atau menyimpan kata sandi Anda. Saat Anda masuk, halaman milik penyedia sendiri yang menangani proses masuk; TokenMon hanya menyimpan sesi yang dibutuhkan, selalu dienkripsi dengan akun Windows Anda (Windows Data Protection) di PC ini pada %LOCALAPPDATA%\\TokenMon. Sesi hanya dikirim ke penyedia pemiliknya, dan keluar akan menghapusnya."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} telah terpasang. Keluar lalu buka kembali TokenMon untuk menyelesaikan."
+
+msgid "Tokens this month"
+msgstr "Token bulan ini"
+
+msgid "Top Models by Spend"
+msgstr "Model dengan Pengeluaran Terbesar"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Total spend"
+msgstr "Total pengeluaran"
+
+msgid "Total spent"
+msgstr "Total terpakai"
+
+msgid "Total tokens"
+msgstr "Total token"
+
+msgid "Try Again"
+msgstr "Coba Lagi"
+
+msgid "Tue"
+msgstr "Sel"
+
+msgid "Tuesday"
+msgstr "Selasa"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Aktifkan penyedia untuk menampilkan tabnya di menu. Seret baris untuk mengatur urutan tab, kartu Ringkasan, dan grafik bilah menu."
+
+msgid "Undo"
+msgstr "Urungkan"
+
+msgid "Unexpected HTML response"
+msgstr "Respons HTML tak terduga"
+
+msgid "Unexpected release payload"
+msgstr "Payload rilis tak terduga"
+
+msgid "Unrecognized Go status response."
+msgstr "Respons status Go tidak dikenali."
+
+msgid "Up {}, {}"
+msgstr "Naik {}, {}"
+
+msgid "Update available"
+msgstr "Pembaruan tersedia"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "Pemeriksaan pembaruan gagal: batas laju GitHub tercapai; akan dicoba lagi nanti"
+
+msgid "Update check failed: {}"
+msgstr "Pemeriksaan pembaruan gagal: {}"
+
+msgid "Update to {}…"
+msgstr "Perbarui ke {}…"
+
+msgid "Updates"
+msgstr "Pembaruan"
+
+msgid "Usage Breakdown"
+msgstr "Rincian Penggunaan"
+
+msgid "Usage Pool Monthly"
+msgstr "Pool Penggunaan Bulanan"
+
+msgid "Usage Pool Weekly"
+msgstr "Pool Penggunaan Mingguan"
+
+msgid "Usage Pool {}"
+msgstr "Pool Penggunaan {}"
+
+msgid "Usage Today"
+msgstr "Penggunaan Hari Ini"
+
+msgid "Usage Yesterday"
+msgstr "Penggunaan Kemarin"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "Permintaan penggunaan gagal (HTTP {})."
+
+msgid "Usage {}"
+msgstr "Penggunaan {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Gunakan hingga {}% lebih banyak hari ini agar cukup sampai akhir bulan"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Gunakan hingga {}% lebih banyak hari ini agar cukup sampai akhir minggu"
+
+msgid "Version {}"
+msgstr "Versi {}"
+
+msgid "View all"
+msgstr "Lihat semua"
+
+msgid "Voice"
+msgstr "Suara"
+
+msgid "Wed"
+msgstr "Rab"
+
+msgid "Wednesday"
+msgstr "Rabu"
+
+msgid "Weekly"
+msgstr "Mingguan"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "Penggunaan SuperGrok mingguan mencapai {}% (ambang {}%)."
+
+msgid "Weekly · {}"
+msgstr "Mingguan · {}"
+
+msgid "While idle"
+msgstr "Saat idle"
+
+msgid "While menu is open"
+msgstr "Saat menu terbuka"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows akan memblokir unduhan tanpa tanda tangan ini agar tidak dibuka."
+
+msgid "Yes"
+msgstr "Ya"
+
+msgid "You"
+msgstr "Anda"
+
+msgid "You're up to date."
+msgstr "Anda sudah menggunakan versi terbaru."
+
+msgid "about {}"
+msgstr "sekitar {}"
+
+msgid "no listed price"
+msgstr "tidak ada harga terdaftar"
+
+msgid "on this {}"
+msgstr "di {} ini"
+
+msgid "revealed"
+msgstr "ditampilkan"
+
+msgid "tokens"
+msgstr "token"
+
+msgid "tokens on this {}"
+msgstr "token di {} ini"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "Grafik batang {}"
+
+msgid "{} days"
+msgstr "{} hari"
+
+msgid "{} hours"
+msgstr "{} jam"
+
+msgid "{} hr"
+msgstr "{} jam"
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} membatasi laju permintaan. Mencoba lagi nanti."
+
+msgid "{} less than {}"
+msgstr "{} kurang dari {}"
+
+msgid "{} min"
+msgstr "{} mnt"
+
+msgid "{} minutes"
+msgstr "{} menit"
+
+msgid "{} more than {}"
+msgstr "{} lebih dari {}"
+
+msgid "{} network error: {}"
+msgstr "Kesalahan jaringan {}: {}"
+
+msgid "{} of credits left"
+msgstr "Sisa kredit {}"
+
+msgid "{} of {} · {} left"
+msgstr "{} dari {} · sisa {}"
+
+msgid "{} on this {}"
+msgstr "{} di {} ini"
+
+msgid "{} response error: {}"
+msgstr "Kesalahan respons {}: {}"
+
+msgid "{} sec"
+msgstr "{} dtk"
+
+msgid "{} session expired. Sign in again."
+msgstr "Sesi {} berakhir. Masuk lagi."
+
+msgid "{} tokens"
+msgstr "{} token"
+
+msgid "{} tokens on this {}"
+msgstr "{} token di {} ini"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "Penggunaan {} mencapai {}% (ambang {}%)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} vs {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} vs {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {}% dari jendela 5 jam"
+
+msgid "{} {}% of weekly"
+msgstr "{} {}% dari mingguan"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {}% dari jatah mingguan"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "{}% Terpakai"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{}% dari bulanan · {}% dari kuota harian"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{}% dari pool bulanan sebelumnya"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{}% dari pool mingguan sebelumnya"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{}% dari mingguan · {}% dari kuota harian"
+
+msgid "{}, about {}"
+msgstr "{}, sekitar {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "Jendela {} Hari"
+
+msgid "{}-Hour Window"
+msgstr "Jendela {} Jam"
+
+msgid "{}: {} tokens"
+msgstr "{}: {} token"
+
+msgid "{}a"
+msgstr "{}a"
+
+msgid "{}p"
+msgstr "{}p"
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Kredit"
+
+msgid "— Monthly"
+msgstr "— Bulanan"
+
+msgid "— Weekly"
+msgstr "— Mingguan"
+
+msgid "← Back"
+msgstr "← Kembali"

@@ -28,7 +28,10 @@ impl Catalog {
         let (mut id, mut msg, mut fuzzy) = (None::<String>, None::<String>, false);
         let mut field = Field::None;
         let mut flush = |id: &mut Option<String>, msg: &mut Option<String>, fuzzy: &mut bool| {
-            if let (Some(i), Some(m)) = (id.take(), msg.take())
+            let Some(i) = id.take() else {
+                return;
+            };
+            if let Some(m) = msg.take()
                 && !i.is_empty()
                 && !m.is_empty()
                 && !*fuzzy

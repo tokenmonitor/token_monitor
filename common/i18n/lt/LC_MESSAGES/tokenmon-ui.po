@@ -1,0 +1,1297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lt\n"
+
+msgid "0% of the {}% daily allowance"
+msgstr "0 % iš {} % dienos kvotos"
+
+msgid "1 day"
+msgstr "1 diena"
+
+msgid "1 hour"
+msgstr "1 valanda"
+
+msgid "1 minute"
+msgstr "1 minutė"
+
+msgid "5-Hour"
+msgstr "5 valandų"
+
+msgid "5-Hour Window"
+msgstr "5 valandų langas"
+
+msgid "API"
+msgstr "API"
+
+msgid "API (Other Models)"
+msgstr "API (kiti modeliai)"
+
+msgid "Account credits"
+msgstr "Paskyros kreditai"
+
+msgid "Accounts"
+msgstr "Paskyros"
+
+msgid "Add Key"
+msgstr "Pridėti raktą"
+
+msgid "Add an OpenRouter API key to load usage."
+msgstr "Pridėkite OpenRouter API raktą, kad įkeltumėte naudojimą."
+
+msgid "Alert at {}%"
+msgstr "Įspėti ties {} %"
+
+msgid "Alerts"
+msgstr "Įspėjimai"
+
+msgid "Apr"
+msgstr "bal"
+
+msgid "April"
+msgstr "balandis"
+
+msgid "Are you sure you want to quit TokenMon?"
+msgstr "Ar tikrai norite išjungti TokenMon?"
+
+msgid "Are you sure you want to sign out of {}?"
+msgstr "Ar tikrai norite atsijungti nuo {}?"
+
+msgid "Aug"
+msgstr "rgp"
+
+msgid "August"
+msgstr "rugpjūtis"
+
+msgid "Auto"
+msgstr "Automatiškai"
+
+msgid "Auto + Composer"
+msgstr "Auto + Composer"
+
+msgid "Back"
+msgstr "Atgal"
+
+msgid "Back to the sign-in page"
+msgstr "Atgal į prisijungimo puslapį"
+
+msgid "Bars update between polls · week totals above"
+msgstr "Juostos atnaujinamos tarp užklausų · savaitės sumos aukščiau"
+
+msgid "Bot to Bot"
+msgstr "Botas botui"
+
+msgid "Cache read"
+msgstr "Talpyklos skaitymas"
+
+msgid "Cache write"
+msgstr "Talpyklos rašymas"
+
+msgid "Cancel"
+msgstr "Atšaukti"
+
+msgid "Categories shown in the Grok breakdown."
+msgstr "Kategorijos, rodomos Grok suvestinėje."
+
+msgid "Chat"
+msgstr "Pokalbis"
+
+msgid "Check automatically"
+msgstr "Tikrinti automatiškai"
+
+msgid "Check for Updates"
+msgstr "Tikrinti, ar yra naujinių"
+
+msgid "Checking for updates…"
+msgstr "Tikrinama, ar yra naujinių…"
+
+msgid "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+msgstr "Tikrina GitHub, ar yra naujesnė versija. Naujinimas atsisiunčia versiją ir pakeičia šią TokenMon kopiją."
+
+msgid "Choose which graphs stay pinned in the menu bar."
+msgstr "Pasirinkite, kurios diagramos lieka prisegtos meniu juostoje."
+
+msgid "Claude organization id not found in session. Sign in again."
+msgstr "Sesijoje nerastas Claude organizacijos ID. Prisijunkite iš naujo."
+
+msgid "Clearing history does not reset your SuperGrok weekly pool."
+msgstr "Istorijos išvalymas neatstato jūsų savaitės SuperGrok fondo."
+
+msgid "Clear…"
+msgstr "Išvalyti…"
+
+msgid "Close popup"
+msgstr "Uždaryti iškylantįjį langą"
+
+msgid "Codex access is currently blocked for this account."
+msgstr "Prieiga prie Codex šiai paskyrai šiuo metu užblokuota."
+
+msgid "Collapsed"
+msgstr "Suskleista"
+
+msgid "Complete sign-in in the popup above."
+msgstr "Užbaikite prisijungimą aukščiau esančiame iškylančiajame lange."
+
+msgid "Connected with an API key"
+msgstr "Prisijungta naudojant API raktą"
+
+msgid "Console fetch failed — showing local estimate."
+msgstr "Nepavyko gauti duomenų iš konsolės – rodomas vietinis įvertis."
+
+msgid "Console session expired — showing local estimate. Sign in again for official numbers."
+msgstr "Konsolės sesija baigėsi – rodomas vietinis įvertis. Prisijunkite iš naujo, kad gautumėte oficialius skaičius."
+
+msgid "Copy"
+msgstr "Kopijuoti"
+
+msgid "Could not build the window: {}"
+msgstr "Nepavyko sukurti lango: {}"
+
+msgid "Could not download the update: {}"
+msgstr "Nepavyko atsisiųsti naujinio: {}"
+
+msgid "Could not install the update: {}"
+msgstr "Nepavyko įdiegti naujinio: {}"
+
+msgid "Could not open the OpenCode usage database: {}"
+msgstr "Nepavyko atidaryti OpenCode naudojimo duomenų bazės: {}"
+
+msgid "Could not parse usage response: {}"
+msgstr "Nepavyko apdoroti naudojimo atsakymo: {}"
+
+msgid "Could not read OpenCode usage: {}"
+msgstr "Nepavyko nuskaityti OpenCode naudojimo: {}"
+
+msgid "Could not read OpenCode workspaces."
+msgstr "Nepavyko nuskaityti OpenCode darbo sričių."
+
+msgid "Could not read local OpenCode usage."
+msgstr "Nepavyko nuskaityti vietinio OpenCode naudojimo."
+
+msgid "Could not read the update: {}"
+msgstr "Nepavyko nuskaityti naujinio: {}"
+
+msgid "Could not start the embedded browser: {}"
+msgstr "Nepavyko paleisti integruotos naršyklės: {}"
+
+msgid "Could not write the export: {}"
+msgstr "Nepavyko įrašyti eksporto: {}"
+
+msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
+msgstr "Dar nerasta prisijungusi sesija. Užbaikite prisijungimą ir bandykite dar kartą."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr "Nepavyko saugiai išsaugoti jūsų prisijungimo. TokenMon niekada nesaugo prisijungimo duomenų neužšifruotų. Patikrinkite, ar jūsų Windows paskyra gali naudoti duomenų apsaugą (Data Protection), ir bandykite dar kartą."
+
+msgid "Credit Budget"
+msgstr "Kreditų biudžetas"
+
+msgid "Credit limit"
+msgstr "Kreditų riba"
+
+msgid "Credits purchased"
+msgstr "Nupirkti kreditai"
+
+msgid "Credits used"
+msgstr "Panaudoti kreditai"
+
+msgid "Cursor dashboard"
+msgstr "Cursor skydelis"
+
+msgid "Cut"
+msgstr "Iškirpti"
+
+msgid "Daily"
+msgstr "Kasdien"
+
+msgid "Daily Budget"
+msgstr "Dienos biudžetas"
+
+msgid "Dark"
+msgstr "Tamsi"
+
+msgid "Data"
+msgstr "Duomenys"
+
+msgid "Dec"
+msgstr "grd"
+
+msgid "December"
+msgstr "gruodis"
+
+msgid "Down {}, {}"
+msgstr "Mažiau {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Atsisiųsti, patikrinti ir įdiegti TokenMon {}"
+
+msgid "Edit"
+msgstr "Redaguoti"
+
+msgid "Empty usage response from Grok."
+msgstr "Tuščias naudojimo atsakymas iš Grok."
+
+msgid "Enter an OpenRouter API key."
+msgstr "Įveskite OpenRouter API raktą."
+
+msgid "Estimated from local sessions — sign in for console accuracy."
+msgstr "Įvertinta pagal vietines sesijas – prisijunkite, kad gautumėte konsolės tikslumą."
+
+msgid "Expanded"
+msgstr "Išskleista"
+
+msgid "Expected JSON object"
+msgstr "Tikėtasi JSON objekto"
+
+msgid "Expected events JSON object"
+msgstr "Tikėtasi įvykių JSON objekto"
+
+msgid "Export history"
+msgstr "Eksportuoti istoriją"
+
+msgid "Feb"
+msgstr "vas"
+
+msgid "February"
+msgstr "vasaris"
+
+msgid "Finish Sign-In"
+msgstr "Baigti prisijungimą"
+
+msgid "Finishing sign-in…"
+msgstr "Baigiamas prisijungimas…"
+
+msgid "Finishing…"
+msgstr "Baigiama…"
+
+msgid "Forward →"
+msgstr "Pirmyn →"
+
+msgid "Fri"
+msgstr "pn"
+
+msgid "Friday"
+msgstr "penktadienis"
+
+msgid "General"
+msgstr "Bendra"
+
+msgid "Grok Bot is not available on this Cursor account."
+msgstr "Grok Bot nepasiekiamas šioje Cursor paskyroje."
+
+msgid "Grok categories"
+msgstr "Grok kategorijos"
+
+msgid "Grokbot uses your Cursor account."
+msgstr "Grokbot naudoja jūsų Cursor paskyrą."
+
+msgid "Group chats"
+msgstr "Grupiniai pokalbiai"
+
+msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
+msgstr "Istorijos saugykla nepasiekiama – naudojimas saugomas tik šios sesijos metu ir nebus išsaugotas po paleidimo iš naujo."
+
+msgid "Hourly"
+msgstr "Kas valandą"
+
+msgid "Imagine"
+msgstr "Imagine"
+
+msgid "Input"
+msgstr "Įvestis"
+
+msgid "Input tokens"
+msgstr "Įvesties žetonai"
+
+msgid "Installing TokenMon {}"
+msgstr "Diegiamas TokenMon {}"
+
+msgid "Installing update…"
+msgstr "Diegiamas naujinys…"
+
+msgid "Jan"
+msgstr "sau"
+
+msgid "January"
+msgstr "sausis"
+
+msgid "Jul"
+msgstr "lie"
+
+msgid "July"
+msgstr "liepa"
+
+msgid "Jun"
+msgstr "bir"
+
+msgid "June"
+msgstr "birželis"
+
+msgid "Key limit"
+msgstr "Rakto riba"
+
+msgid "Key spending limit"
+msgstr "Rakto išlaidų riba"
+
+msgid "Language"
+msgstr "Kalba"
+
+msgid "Last refresh: {}"
+msgstr "Paskutinis atnaujinimas: {}"
+
+msgid "Launch at Login"
+msgstr "Paleisti prisijungus"
+
+msgid "Light"
+msgstr "Šviesi"
+
+msgid "Limit reached · Reset time passed"
+msgstr "Riba pasiekta · Atstatymo laikas praėjo"
+
+msgid "Limit reached · Reset time unavailable"
+msgstr "Riba pasiekta · Atstatymo laikas nepasiekiamas"
+
+msgid "Limit reached · Resets in less than a minute"
+msgstr "Riba pasiekta · Atstatoma po mažiau nei minutės"
+
+msgid "Limit reached · Resets in {}"
+msgstr "Riba pasiekta · Atstatoma po {}"
+
+msgid "Limit reached · Window not reported"
+msgstr "Riba pasiekta · Langas nenurodytas"
+
+msgid "Local estimate"
+msgstr "Vietinis įvertis"
+
+msgid "Local history"
+msgstr "Vietinė istorija"
+
+msgid "Malformed response body"
+msgstr "Netinkamas atsakymo turinys"
+
+msgid "Malformed session payload"
+msgstr "Netinkami sesijos duomenys"
+
+msgid "Mar"
+msgstr "kov"
+
+msgid "March"
+msgstr "kovas"
+
+msgid "May"
+msgstr "geg"
+
+msgid "Menu Bar"
+msgstr "Meniu juosta"
+
+msgid "Mixed"
+msgstr "Mišrus"
+
+msgid "Models This Month"
+msgstr "Šio mėnesio modeliai"
+
+msgid "Mon"
+msgstr "pr"
+
+msgid "Monday"
+msgstr "pirmadienis"
+
+msgid "Monthly"
+msgstr "Kas mėnesį"
+
+msgid "Monthly spend"
+msgstr "Mėnesio išlaidos"
+
+msgid "Network error: {}"
+msgstr "Tinklo klaida: {}"
+
+msgid "New this month"
+msgstr "Nauja šį mėnesį"
+
+msgid "Next expires {}"
+msgstr "Kitas baigiasi {}"
+
+msgid "Next week"
+msgstr "Kita savaitė"
+
+msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
+msgstr "Nerastas ChatGPT sesijos slapukas. Užbaikite prisijungimą chatgpt.com ir spustelėkite Užfiksuoti sesiją."
+
+msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
+msgstr "Nerastas Claude sesijos slapukas. Užbaikite prisijungimą claude.ai ir spustelėkite Užfiksuoti sesiją."
+
+msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+msgstr "Nerastas Cursor sesijos slapukas. Tęskite prisijungimą, kol pamatysite naudojimo skydelį, tada spustelėkite Užfiksuoti sesiją."
+
+msgid "No Go subscription on this account (or another member holds the Go seat)."
+msgstr "Šioje paskyroje nėra Go prenumeratos (arba Go vietą užima kitas narys)."
+
+msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
+msgstr "Šioje paskyroje nėra Grok Bot kvotos. Grokbot reikia Cursor arba SuperGrok plano, kuris ją apima."
+
+msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgstr "Šiandien dar nėra Grok, Grokbot, OpenCode, Cursor ar Claude veiklos."
+
+msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
+msgstr "Nerastas OpenCode konsolės sesijos slapukas. Tęskite prisijungimą, kol pamatysite konsolę, tada spustelėkite Baigti prisijungimą."
+
+msgid "No OpenCode workspace on this account."
+msgstr "Šioje paskyroje nėra OpenCode darbo srities."
+
+msgid "No activity recorded on this day."
+msgstr "Šią dieną veiklos neužregistruota."
+
+msgid "No budget"
+msgstr "Nėra biudžeto"
+
+msgid "No credit limit"
+msgstr "Nėra kreditų ribos"
+
+msgid "No credit limit — {} spent on this key"
+msgstr "Nėra kreditų ribos – šiuo raktu išleista {}"
+
+msgid "No installer was published — opening the release page."
+msgstr "Diegimo programa nebuvo paskelbta – atidaromas leidimo puslapis."
+
+msgid "No price"
+msgstr "Nėra kainos"
+
+msgid "No session cookies found. Finish signing in, then click Capture Session."
+msgstr "Nerasta sesijos slapukų. Užbaikite prisijungimą ir spustelėkite Užfiksuoti sesiją."
+
+msgid "No usage data yet."
+msgstr "Naudojimo duomenų dar nėra."
+
+msgid "No usage in last 5h"
+msgstr "Per pastarąsias 5 val. naudojimo nebuvo"
+
+msgid "No usage recorded {}"
+msgstr "Naudojimas neužregistruotas {}"
+
+msgid "No usage yet · {}% today"
+msgstr "Naudojimo dar nėra · {} % šiandien"
+
+msgid "No usage yet · {}%/day"
+msgstr "Naudojimo dar nėra · {} %/d."
+
+msgid "No {} data yet"
+msgstr "Duomenų apie {} dar nėra"
+
+msgid "No {} history"
+msgstr "Nėra {} istorijos"
+
+msgid "No {} history (recorded since {})"
+msgstr "Nėra {} istorijos (registruojama nuo {})"
+
+msgid "None"
+msgstr "Nėra"
+
+msgid "Not connected"
+msgstr "Neprisijungta"
+
+msgid "Not signed in"
+msgstr "Neprisijungta"
+
+msgid "Notify when usage exceeds threshold"
+msgstr "Pranešti, kai naudojimas viršija ribą"
+
+msgid "Nov"
+msgstr "lap"
+
+msgid "November"
+msgstr "lapkritis"
+
+msgid "Oct"
+msgstr "spa"
+
+msgid "October"
+msgstr "spalis"
+
+msgid "On pace: nothing extra to use today"
+msgstr "Laikomasi tempo: šiandien papildomai naudoti nėra ko"
+
+msgid "Open Overview"
+msgstr "Atidaryti apžvalgą"
+
+msgid "Open {}"
+msgstr "Atidaryti {}"
+
+msgid "OpenCode console"
+msgstr "OpenCode konsolė"
+
+msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
+msgstr "OpenCode naudojimo duomenų bazė nerasta {}. Įdiekite ir naudokite OpenCode, kad galėtumėte sekti naudojimą."
+
+msgid "OpenRouter rejected the API key. Check or replace it."
+msgstr "OpenRouter atmetė API raktą. Patikrinkite arba pakeiskite jį."
+
+msgid "Other"
+msgstr "Kita"
+
+msgid "Output"
+msgstr "Išvestis"
+
+msgid "Output tokens"
+msgstr "Išvesties žetonai"
+
+msgid "Over by {}%: ease off to last all month"
+msgstr "Viršyta {} %: naudokite mažiau, kad pakaktų visam mėnesiui"
+
+msgid "Over by {}%: ease off to last all week"
+msgstr "Viršyta {} %: naudokite mažiau, kad pakaktų visai savaitei"
+
+msgid "Over today's allowance"
+msgstr "Viršyta šiandienos kvota"
+
+msgid "Paste"
+msgstr "Įklijuoti"
+
+msgid "Paste an API key (sk-or-v1-…)"
+msgstr "Įklijuokite API raktą (sk-or-v1-…)"
+
+msgid "Paste an OpenRouter API key to track spending against your purchased credits."
+msgstr "Įklijuokite OpenRouter API raktą, kad sektumėte išlaidas pagal nupirktus kreditus."
+
+msgid "Previous week"
+msgstr "Praėjusi savaitė"
+
+msgid "Providers"
+msgstr "Teikėjai"
+
+msgid "Providers the alert watches keep refreshing in the background."
+msgstr "Teikėjai, kuriuos stebi įspėjimas, toliau atnaujinami fone."
+
+msgid "Quit TokenMon"
+msgstr "Išjungti TokenMon"
+
+msgid "Rate limited. Retrying later."
+msgstr "Viršytas užklausų limitas. Bus bandoma vėliau."
+
+msgid "Re-authenticate…"
+msgstr "Autentifikuoti iš naujo…"
+
+msgid "Refresh"
+msgstr "Atnaujinti"
+
+msgid "Refreshing…"
+msgstr "Atnaujinama…"
+
+msgid "Release carries no usable version tag"
+msgstr "Leidimas neturi tinkamos versijos žymos"
+
+msgid "Release payload is too large"
+msgstr "Leidimo duomenys per dideli"
+
+msgid "Reload"
+msgstr "Įkelti iš naujo"
+
+msgid "Remaining"
+msgstr "Liko"
+
+msgid "Replace API Key…"
+msgstr "Pakeisti API raktą…"
+
+msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
+msgstr "Užklausą užblokavo apsaugos nuo botų patikra (HTTP {}). Bus bandoma dar kartą."
+
+msgid "Request cancelled"
+msgstr "Užklausa atšaukta"
+
+msgid "Resets 1 hour ago"
+msgstr "Atstatyta prieš 1 valandą"
+
+msgid "Resets 1 minute ago"
+msgstr "Atstatyta prieš 1 minutę"
+
+msgid "Resets 1 second ago"
+msgstr "Atstatyta prieš 1 sekundę"
+
+msgid "Resets available"
+msgstr "Atstatymai galimi"
+
+msgid "Resets in 1 hour"
+msgstr "Atstatoma po 1 valandos"
+
+msgid "Resets in 1 minute"
+msgstr "Atstatoma po 1 minutės"
+
+msgid "Resets in 1 second"
+msgstr "Atstatoma po 1 sekundės"
+
+msgid "Resets in {} days"
+msgstr "Atstatoma po {} d."
+
+msgid "Resets in {} hours"
+msgstr "Atstatoma po {} val."
+
+msgid "Resets in {} minutes"
+msgstr "Atstatoma po {} min."
+
+msgid "Resets in {} seconds"
+msgstr "Atstatoma po {} s"
+
+msgid "Resets now"
+msgstr "Atstatoma dabar"
+
+msgid "Resets tomorrow"
+msgstr "Atstatoma rytoj"
+
+msgid "Resets yesterday"
+msgstr "Atstatyta vakar"
+
+msgid "Resets {}"
+msgstr "Atstatoma {}"
+
+msgid "Resets {} days ago"
+msgstr "Atstatyta prieš {} d."
+
+msgid "Resets {} hours ago"
+msgstr "Atstatyta prieš {} val."
+
+msgid "Resets {} minutes ago"
+msgstr "Atstatyta prieš {} min."
+
+msgid "Resets {} seconds ago"
+msgstr "Atstatyta prieš {} s"
+
+msgid "Response error: {}"
+msgstr "Atsakymo klaida: {}"
+
+msgid "Response too large"
+msgstr "Atsakymas per didelis"
+
+msgid "Routines"
+msgstr "Rutinos"
+
+msgid "Same as {}"
+msgstr "Tas pats kaip {}"
+
+msgid "Sat"
+msgstr "št"
+
+msgid "Saturday"
+msgstr "šeštadienis"
+
+msgid "Save"
+msgstr "Išsaugoti"
+
+msgid "Save Key"
+msgstr "Išsaugoti raktą"
+
+msgid "Saved usage-limit resets"
+msgstr "Išsaugoti naudojimo ribų atstatymai"
+
+msgid "Select All"
+msgstr "Pasirinkti viską"
+
+msgid "Sep"
+msgstr "rgs"
+
+msgid "September"
+msgstr "rugsėjis"
+
+msgid "Session expired. Please sign in again."
+msgstr "Sesija baigėsi. Prisijunkite iš naujo."
+
+msgid "Session expired. Sign in again to load usage."
+msgstr "Sesija baigėsi. Prisijunkite iš naujo, kad įkeltumėte naudojimą."
+
+msgid "Session expired. Sign in again."
+msgstr "Sesija baigėsi. Prisijunkite iš naujo."
+
+msgid "Settings"
+msgstr "Nustatymai"
+
+msgid "Settings…"
+msgstr "Nustatymai…"
+
+msgid "Show TokenMon"
+msgstr "Rodyti TokenMon"
+
+msgid "Show TokenMon in the desktop right-click menu"
+msgstr "Rodyti TokenMon darbalaukio dešiniojo pelės mygtuko meniu"
+
+msgid "Show less"
+msgstr "Rodyti mažiau"
+
+msgid "Show selected provider only"
+msgstr "Rodyti tik pasirinktą teikėją"
+
+msgid "Showing data from {} ago."
+msgstr "Rodomi {} senumo duomenys."
+
+msgid "Showing local estimate. Sign in to OpenCode for official Go usage."
+msgstr "Rodomas vietinis įvertis. Prisijunkite prie OpenCode, kad matytumėte oficialų Go naudojimą."
+
+msgid "Sign In Again…"
+msgstr "Prisijungti iš naujo…"
+
+msgid "Sign In to {}…"
+msgstr "Prisijungti prie {}…"
+
+msgid "Sign In…"
+msgstr "Prisijungti…"
+
+msgid "Sign Out"
+msgstr "Atsijungti"
+
+msgid "Sign in to ChatGPT"
+msgstr "Prisijungti prie ChatGPT"
+
+msgid "Sign in to Claude"
+msgstr "Prisijungti prie Claude"
+
+msgid "Sign in to Cursor"
+msgstr "Prisijungti prie Cursor"
+
+msgid "Sign in to Cursor to load your Grokbot allowance."
+msgstr "Prisijunkite prie Cursor, kad įkeltumėte savo Grokbot kvotą."
+
+msgid "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
+msgstr "Prisijunkite prie Cursor, kad įkeltumėte savo savaitės Grokbot kvotą. Grokbot apmokestinamas per Cursor, net jei jį apmoka SuperGrok planas."
+
+msgid "Sign in to Grok"
+msgstr "Prisijungti prie Grok"
+
+msgid "Sign in to OpenCode"
+msgstr "Prisijungti prie OpenCode"
+
+msgid "Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."
+msgstr "Prisijunkite prie chatgpt.com, kad įkeltumėte 5 valandų ir savaitės Codex naudojimą."
+
+msgid "Sign in to claude.ai to load your 5-hour and weekly usage."
+msgstr "Prisijunkite prie claude.ai, kad įkeltumėte 5 valandų ir savaitės naudojimą."
+
+msgid "Sign in to cursor.com to load Total, Auto, and API usage."
+msgstr "Prisijunkite prie cursor.com, kad įkeltumėte Total, Auto ir API naudojimą."
+
+msgid "Sign in to load usage."
+msgstr "Prisijunkite, kad įkeltumėte naudojimą."
+
+msgid "Sign in to load your usage."
+msgstr "Prisijunkite, kad įkeltumėte savo naudojimą."
+
+msgid "Sign in to the OpenCode console to load official Go usage."
+msgstr "Prisijunkite prie OpenCode konsolės, kad įkeltumėte oficialų Go naudojimą."
+
+msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
+msgstr "Prisijunkite prie OpenCode konsolės, kad įkeltumėte oficialų slenkantį, savaitės ir mėnesio naudojimą."
+
+msgid "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
+msgstr "Prisijunkite prie OpenCode konsolės. Šis langas užsidarys pats, kai pasieksite savo darbo sritį."
+
+msgid "Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com."
+msgstr "Prisijunkite prie savo ChatGPT paskyros. Šis langas užsidarys pats, kai grįšite į chatgpt.com."
+
+msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
+msgstr "Prisijunkite prie savo Claude paskyros. Šis langas užsidarys pats, kai grįšite į claude.ai."
+
+msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+msgstr "Prisijunkite prie savo Cursor paskyros. Šis langas užsidarys pats, kai pasieksite skydelį."
+
+msgid "Sign in to {} to load usage."
+msgstr "Prisijunkite prie {}, kad įkeltumėte naudojimą."
+
+msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
+msgstr "Prisijunkite naudodami Grok / xAI paskyrą. Šis langas užsidarys pats, kai grįšite į grok.com."
+
+msgid "Sign out"
+msgstr "Atsijungti"
+
+msgid "Sign-in could not open: invalid sign-in configuration ({})."
+msgstr "Nepavyko atidaryti prisijungimo: netinkama prisijungimo konfigūracija ({})."
+
+msgid "Sign-in could not open: the Microsoft Edge WebView2 Runtime is missing or failed to start. Install it from {} and try again."
+msgstr "Nepavyko atidaryti prisijungimo: trūksta Microsoft Edge WebView2 Runtime arba jo nepavyko paleisti. Įdiekite jį iš {} ir bandykite dar kartą."
+
+msgid "Sign-in is not available on this system."
+msgstr "Prisijungimas šioje sistemoje nepasiekiamas."
+
+msgid "Sign-in page returned instead of a session token"
+msgstr "Vietoj sesijos prieigos rakto grąžintas prisijungimo puslapis"
+
+msgid "Sign-in popup"
+msgstr "Prisijungimo iškylantysis langas"
+
+msgid "Signature verification is only available on Windows."
+msgstr "Parašo patikra pasiekiama tik sistemoje Windows."
+
+msgid "Signed In"
+msgstr "Prisijungta"
+
+msgid "Signed in"
+msgstr "Prisijungta"
+
+msgid "Signed in as {}"
+msgstr "Prisijungta kaip {}"
+
+msgid "Signed in — waiting for usage data."
+msgstr "Prisijungta – laukiama naudojimo duomenų."
+
+msgid "Signed in? Choose Finish Sign-In to complete."
+msgstr "Prisijungėte? Pasirinkite Baigti prisijungimą, kad užbaigtumėte."
+
+msgid "Spend this month"
+msgstr "Išlaidos šį mėnesį"
+
+msgid "Spent today"
+msgstr "Išleista šiandien"
+
+msgid "Startup and Appearance"
+msgstr "Paleidimas ir išvaizda"
+
+msgid "Stats"
+msgstr "Statistika"
+
+msgid "Stop"
+msgstr "Stabdyti"
+
+msgid "Sun"
+msgstr "sk"
+
+msgid "Sunday"
+msgstr "sekmadienis"
+
+msgid "SuperGrok Categories"
+msgstr "SuperGrok kategorijos"
+
+msgid "SuperGrok History"
+msgstr "SuperGrok istorija"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "System default"
+msgstr "Sistemos numatytoji"
+
+msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
+msgstr "Tai nepanašu į OpenRouter raktą (tikėtasi sk-or-…)."
+
+msgid "The OpenCode console denied access to this workspace."
+msgstr "OpenCode konsolė neleido prieigos prie šios darbo srities."
+
+msgid "The app has no folder."
+msgstr "Programa neturi aplanko."
+
+msgid "The download does not declare a readable version."
+msgstr "Atsisiuntime nėra nuskaitomos versijos."
+
+msgid "The download does not match the release checksum."
+msgstr "Atsisiuntimas neatitinka leidimo kontrolinės sumos."
+
+msgid "The download has no readable Info.plist."
+msgstr "Atsisiuntime nėra nuskaitomo Info.plist."
+
+msgid "The download is not TokenMon."
+msgstr "Atsisiuntimas nėra TokenMon."
+
+msgid "The download is not a TokenMon app signed by the same developer."
+msgstr "Atsisiuntimas nėra to paties kūrėjo pasirašyta TokenMon programa."
+
+msgid "The download is not a Windows installer."
+msgstr "Atsisiuntimas nėra Windows diegimo programa."
+
+msgid "The download is not a Windows program."
+msgstr "Atsisiuntimas nėra Windows programa."
+
+msgid "The download is not newer than this version."
+msgstr "Atsisiuntimas nėra naujesnis už šią versiją."
+
+msgid "The download is not signed by a trusted publisher."
+msgstr "Atsisiuntimo nepasirašė patikimas leidėjas."
+
+msgid "The download is not the version the release announced."
+msgstr "Atsisiuntimas nėra leidimo paskelbta versija."
+
+msgid "The executable has no folder."
+msgstr "Vykdomasis failas neturi aplanko."
+
+msgid "The installer could not be read."
+msgstr "Nepavyko nuskaityti diegimo programos."
+
+msgid "The installer does not declare a readable version."
+msgstr "Diegimo programoje nėra nuskaitomos versijos."
+
+msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
+msgstr "Meniu juostoje rodoma tik aktyvaus teikėjo piktograma, procentai ir naudojimo juosta."
+
+msgid "The package changed after it was verified."
+msgstr "Paketas pasikeitė po patikros."
+
+msgid "The release file is not hosted on GitHub."
+msgstr "Leidimo failas nėra patalpintas GitHub."
+
+msgid "The release file is not one of this project's GitHub releases."
+msgstr "Leidimo failas nėra vienas iš šio projekto GitHub leidimų."
+
+msgid "The release file is unexpectedly large."
+msgstr "Leidimo failas netikėtai didelis."
+
+msgid "The release file was not available."
+msgstr "Leidimo failas buvo nepasiekiamas."
+
+msgid "The release has no app zip."
+msgstr "Leidime nėra programos zip."
+
+msgid "The release has no checksum to verify — opening the release page."
+msgstr "Leidime nėra kontrolinės sumos patikrai – atidaromas leidimo puslapis."
+
+msgid "The release zip contains a symbolic link."
+msgstr "Leidimo zip viduje yra simbolinė nuoroda."
+
+msgid "The release zip contains an unsafe path."
+msgstr "Leidimo zip viduje yra nesaugus kelias."
+
+msgid "The release zip could not be opened."
+msgstr "Nepavyko atidaryti leidimo zip."
+
+msgid "The release zip could not be read."
+msgstr "Nepavyko nuskaityti leidimo zip."
+
+msgid "The release zip does not contain {} at its top level."
+msgstr "Leidimo zip aukščiausiame lygyje nėra {}."
+
+msgid "The release zip has too many files."
+msgstr "Leidimo zip yra per daug failų."
+
+msgid "The release zip is unexpectedly large."
+msgstr "Leidimo zip netikėtai didelis."
+
+msgid "The signature could not be checked."
+msgstr "Nepavyko patikrinti parašo."
+
+msgid "The update failed verification: {}"
+msgstr "Naujinys nepraėjo patikros: {}"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "This build has no version number to check against — opening the release page."
+msgstr "Ši versija neturi versijos numerio palyginimui – atidaromas leidimo puslapis."
+
+msgid "This build has no version number to compare."
+msgstr "Ši versija neturi versijos numerio palyginimui."
+
+msgid "This key has no credit limit, so usage shows as spend only."
+msgstr "Šis raktas neturi kreditų ribos, todėl naudojimas rodomas tik kaip išlaidos."
+
+msgid "This plan has no included Bot allowance — usage bills on demand."
+msgstr "Šis planas neapima Bot kvotos – naudojimas apmokestinamas pagal poreikį."
+
+msgid "This {}"
+msgstr "Šis {}"
+
+msgid "Thu"
+msgstr "kt"
+
+msgid "Thursday"
+msgstr "ketvirtadienis"
+
+msgid "TokenMon Alert"
+msgstr "TokenMon įspėjimas"
+
+msgid "TokenMon cannot replace itself from this folder."
+msgstr "TokenMon negali pakeisti savęs iš šio aplanko."
+
+msgid "TokenMon could not create its tray icon ({}).\n\nIf Windows Explorer is still starting, start TokenMon again in a moment. The log is in {}."
+msgstr "TokenMon nepavyko sukurti sistemos dėklo piktogramos ({}).\n\nJei Windows Explorer dar paleidžiamas, po akimirkos paleiskite TokenMon dar kartą. Žurnalas yra {}."
+
+msgid "TokenMon could not set itself up ({}).\n\nThe log is in {}."
+msgstr "TokenMon nepavyko pasiruošti ({}).\n\nŽurnalas yra {}."
+
+msgid "TokenMon could not set up its single-instance channel ({}).\n\nThe log is in {}."
+msgstr "TokenMon nepavyko nustatyti vieno egzemplioriaus kanalo ({}).\n\nŽurnalas yra {}."
+
+msgid "TokenMon could not start"
+msgstr "TokenMon nepavyko paleisti"
+
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon neturi serverių ir niekada neskaito bei nesaugo jūsų slaptažodžių. Kai prisijungiate, prisijungimą tvarko paties teikėjo puslapis; TokenMon saugo tik jam reikalingą sesiją, visada užšifruotą jūsų Windows paskyra (Windows Data Protection) šiame kompiuteryje aplanke %LOCALAPPDATA%\\TokenMon. Ji siunčiama tik teikėjui, kuriam priklauso, o atsijungus ištrinama."
+
+msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
+msgstr "TokenMon {} įdiegtas. Išjunkite ir iš naujo atidarykite TokenMon, kad užbaigtumėte."
+
+msgid "Tokens this month"
+msgstr "Žetonai šį mėnesį"
+
+msgid "Top Models by Spend"
+msgstr "Daugiausia išleidžiantys modeliai"
+
+msgid "Total"
+msgstr "Iš viso"
+
+msgid "Total spend"
+msgstr "Bendros išlaidos"
+
+msgid "Total spent"
+msgstr "Iš viso išleista"
+
+msgid "Total tokens"
+msgstr "Iš viso žetonų"
+
+msgid "Try Again"
+msgstr "Bandyti dar kartą"
+
+msgid "Tue"
+msgstr "an"
+
+msgid "Tuesday"
+msgstr "antradienis"
+
+msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+msgstr "Įjunkite teikėją, kad jo skirtukas būtų rodomas meniu. Vilkite eilutę, kad nustatytumėte skirtukų, apžvalgos kortelių ir meniu juostos diagramų tvarką."
+
+msgid "Undo"
+msgstr "Anuliuoti"
+
+msgid "Unexpected HTML response"
+msgstr "Netikėtas HTML atsakymas"
+
+msgid "Unexpected release payload"
+msgstr "Netikėti leidimo duomenys"
+
+msgid "Unrecognized Go status response."
+msgstr "Neatpažintas Go būsenos atsakymas."
+
+msgid "Up {}, {}"
+msgstr "Aukštyn {}, {}"
+
+msgid "Update available"
+msgstr "Yra naujinys"
+
+msgid "Update check failed: GitHub rate limit reached; will retry later"
+msgstr "Naujinių patikra nepavyko: pasiektas GitHub užklausų limitas; bus bandoma vėliau"
+
+msgid "Update check failed: {}"
+msgstr "Naujinių patikra nepavyko: {}"
+
+msgid "Update to {}…"
+msgstr "Atnaujinti į {}…"
+
+msgid "Updates"
+msgstr "Naujiniai"
+
+msgid "Usage Breakdown"
+msgstr "Naudojimo suskirstymas"
+
+msgid "Usage Pool Monthly"
+msgstr "Naudojimo fondas mėnesio"
+
+msgid "Usage Pool Weekly"
+msgstr "Naudojimo fondas savaitės"
+
+msgid "Usage Pool {}"
+msgstr "Naudojimo fondas {}"
+
+msgid "Usage Today"
+msgstr "Naudojimas šiandien"
+
+msgid "Usage Yesterday"
+msgstr "Naudojimas vakar"
+
+msgid "Usage request failed (HTTP {})."
+msgstr "Naudojimo užklausa nepavyko (HTTP {})."
+
+msgid "Usage {}"
+msgstr "Naudojimas {}"
+
+msgid "Use up to {}% more today to last all month"
+msgstr "Šiandien galite panaudoti iki {} % daugiau, kad pakaktų visam mėnesiui"
+
+msgid "Use up to {}% more today to last all week"
+msgstr "Šiandien galite panaudoti iki {} % daugiau, kad pakaktų visai savaitei"
+
+msgid "Version {}"
+msgstr "Versija {}"
+
+msgid "View all"
+msgstr "Rodyti viską"
+
+msgid "Voice"
+msgstr "Balsas"
+
+msgid "Wed"
+msgstr "tr"
+
+msgid "Wednesday"
+msgstr "trečiadienis"
+
+msgid "Weekly"
+msgstr "Kas savaitę"
+
+msgid "Weekly SuperGrok usage is at {}% (threshold {}%)."
+msgstr "Savaitės SuperGrok naudojimas siekia {} % (riba {} %)."
+
+msgid "Weekly · {}"
+msgstr "Savaitės · {}"
+
+msgid "While idle"
+msgstr "Kai neaktyvu"
+
+msgid "While menu is open"
+msgstr "Kai meniu atidarytas"
+
+msgid "Windows would block this unsigned download from opening."
+msgstr "Windows užblokuotų šio nepasirašyto atsisiuntimo atidarymą."
+
+msgid "Yes"
+msgstr "Taip"
+
+msgid "You"
+msgstr "Jūs"
+
+msgid "You're up to date."
+msgstr "Naudojate naujausią versiją."
+
+msgid "about {}"
+msgstr "maždaug {}"
+
+msgid "no listed price"
+msgstr "kaina nenurodyta"
+
+msgid "on this {}"
+msgstr "šiame {}"
+
+msgid "revealed"
+msgstr "atskleista"
+
+msgid "tokens"
+msgstr "žetonai"
+
+msgid "tokens on this {}"
+msgstr "tokenai šiame {}"
+
+msgid "{} ({})"
+msgstr "{} ({})"
+
+msgid "{} bar graph"
+msgstr "{} juostinė diagrama"
+
+msgid "{} days"
+msgstr "{} d."
+
+msgid "{} hours"
+msgstr "{} val."
+
+msgid "{} hr"
+msgstr "{} val."
+
+msgid "{} is rate limiting requests. Retrying later."
+msgstr "{} riboja užklausų skaičių. Bus bandoma vėliau."
+
+msgid "{} less than {}"
+msgstr "{} mažiau nei {}"
+
+msgid "{} min"
+msgstr "{} min."
+
+msgid "{} minutes"
+msgstr "{} min."
+
+msgid "{} more than {}"
+msgstr "{} daugiau nei {}"
+
+msgid "{} network error: {}"
+msgstr "{} tinklo klaida: {}"
+
+msgid "{} of credits left"
+msgstr "Liko kreditų: {}"
+
+msgid "{} of {} · {} left"
+msgstr "{} iš {} · liko {}"
+
+msgid "{} on this {}"
+msgstr "{} šiame {}"
+
+msgid "{} response error: {}"
+msgstr "{} atsakymo klaida: {}"
+
+msgid "{} sec"
+msgstr "{} s"
+
+msgid "{} session expired. Sign in again."
+msgstr "{} sesija baigėsi. Prisijunkite iš naujo."
+
+msgid "{} tokens"
+msgstr "Žetonų: {}"
+
+msgid "{} tokens on this {}"
+msgstr "{} tokenų šiame {}"
+
+msgid "{} usage is at {}% (threshold {}%)."
+msgstr "{} naudojimas siekia {} % (riba {} %)."
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} {} vs {}"
+msgstr "{} {} palyginti su {}"
+
+msgid "{} {} · {} vs {}"
+msgstr "{} {} · {} palyginti su {}"
+
+msgid "{} {}% of 5-hour window"
+msgstr "{} {} % 5 valandų lango"
+
+msgid "{} {}% of weekly"
+msgstr "{} {} % savaitės"
+
+msgid "{} {}% of weekly share"
+msgstr "{} {} % savaitės dalies"
+
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgid "{} · ≈ {}"
+msgstr "{} · ≈ {}"
+
+msgid "{}% Used"
+msgstr "Panaudota {} %"
+
+msgid "{}% of monthly · {}% of daily allowance"
+msgstr "{} % mėnesio · {} % dienos kvotos"
+
+msgid "{}% of the previous monthly pool"
+msgstr "{} % ankstesnio mėnesio fondo"
+
+msgid "{}% of the previous weekly pool"
+msgstr "{} % ankstesnio savaitės fondo"
+
+msgid "{}% of weekly · {}% of daily allowance"
+msgstr "{} % savaitės · {} % dienos kvotos"
+
+msgid "{}, about {}"
+msgstr "{}, maždaug {}"
+
+msgid "{}, {}: {} {}, {}"
+msgstr "{}, {}: {} {}, {}"
+
+msgid "{}-Day Window"
+msgstr "{} d. langas"
+
+msgid "{}-Hour Window"
+msgstr "{} val. langas"
+
+msgid "{}: {} tokens"
+msgstr "{}: žetonų {}"
+
+msgid "{}a"
+msgstr "{} ryto"
+
+msgid "{}p"
+msgstr "{} vak."
+
+msgid "— Codex"
+msgstr "— Codex"
+
+msgid "— Credits"
+msgstr "— Kreditai"
+
+msgid "— Monthly"
+msgstr "— Mėnesio"
+
+msgid "— Weekly"
+msgstr "— Savaitės"
+
+msgid "← Back"
+msgstr "← Atgal"

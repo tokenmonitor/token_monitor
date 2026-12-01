@@ -67,7 +67,7 @@ msgstr ""
 msgid "April"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/confirm.rs:9 common/crates/tokenmon-ui/ui/settings/settings.slint:563
+#: common/crates/tokenmon-core/src/confirm.rs:9 common/crates/tokenmon-core/tests/i18n.rs:86 common/crates/tokenmon-ui/ui/settings/settings.slint:563
 msgid "Are you sure you want to quit TokenMon?"
 msgstr ""
 
@@ -231,7 +231,7 @@ msgstr ""
 msgid "Could not start the embedded browser: {}"
 msgstr ""
 
-#: common/crates/tokenmon-app/src/settings_host.rs:337
+#: common/crates/tokenmon-app/src/settings_host.rs:342
 msgid "Could not write the export: {}"
 msgstr ""
 
@@ -807,7 +807,7 @@ msgstr ""
 msgid "Resets 1 second ago"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/i18n/mod.rs:93 common/crates/tokenmon-ui/src/panels/common.rs:354
+#: common/crates/tokenmon-core/src/i18n/mod.rs:117 common/crates/tokenmon-ui/src/panels/common.rs:354
 msgid "Resets available"
 msgstr ""
 
@@ -967,7 +967,7 @@ msgstr ""
 msgid "Sign In Again…"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/i18n/mod.rs:93 common/crates/tokenmon-ui/src/panels/common.rs:107 common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:68 common/crates/tokenmon-ui/src/panels/overview.rs:102
+#: common/crates/tokenmon-core/src/i18n/mod.rs:117 common/crates/tokenmon-ui/src/panels/common.rs:107 common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:68 common/crates/tokenmon-ui/src/panels/overview.rs:102
 msgid "Sign In to {}…"
 msgstr ""
 
@@ -1511,7 +1511,7 @@ msgstr ""
 msgid "Windows would block this unsigned download from opening."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/confirm.rs:19 common/crates/tokenmon-ui/src/panels/common.rs:311 common/crates/tokenmon-ui/tests/i18n_slint.rs:36 common/crates/tokenmon-ui/tests/i18n_slint.rs:43
+#: common/crates/tokenmon-core/src/confirm.rs:19 common/crates/tokenmon-ui/src/panels/common.rs:311 common/crates/tokenmon-ui/tests/i18n_slint.rs:37 common/crates/tokenmon-ui/tests/i18n_slint.rs:45
 msgid "Yes"
 msgstr ""
 

@@ -979,7 +979,7 @@ msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "Dieser Tarif enthält kein Bot-Kontingent – die Nutzung wird nach Verbrauch abgerechnet."
 
 msgid "This {}"
-msgstr "{} (aktuell)"
+msgstr "Dieser {}"
 
 msgid "Thu"
 msgstr "Do."
@@ -1150,7 +1150,7 @@ msgid "no listed price"
 msgstr "kein Preis aufgeführt"
 
 msgid "on this {}"
-msgstr "im aktuellen Zeitraum ({})"
+msgstr "auf diesem {}"
 
 msgid "revealed"
 msgstr "angezeigt"
@@ -1159,7 +1159,7 @@ msgid "tokens"
 msgstr "Tokens"
 
 msgid "tokens on this {}"
-msgstr "Tokens im aktuellen Zeitraum ({})"
+msgstr "Tokens auf diesem {}"
 
 msgid "{} ({})"
 msgstr "{} ({})"
@@ -1201,7 +1201,7 @@ msgid "{} of {} · {} left"
 msgstr "{} von {} · {} übrig"
 
 msgid "{} on this {}"
-msgstr "{} im aktuellen Zeitraum ({})"
+msgstr "{} auf diesem {}"
 
 msgid "{} response error: {}"
 msgstr "{}-Antwortfehler: {}"
@@ -1216,7 +1216,7 @@ msgid "{} tokens"
 msgstr "{} Tokens"
 
 msgid "{} tokens on this {}"
-msgstr "{} Tokens im aktuellen Zeitraum ({})"
+msgstr "{} Tokens auf diesem {}"
 
 msgid "{} usage is at {}% (threshold {}%)."
 msgstr "Die {}-Nutzung liegt bei {}% (Schwellenwert {}%)."
