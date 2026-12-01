@@ -123,7 +123,10 @@ fn test_grok_usage_body() {
         .collect();
     assert_eq!(chips, ["Chat 23%", "Build 13%", "Voice 0%"]);
     assert!(u.daily.is_some());
-    assert_eq!(u.footer.sign_out.unwrap().confirm_text, "Sign out of Grok?");
+    assert_eq!(
+        u.footer.sign_out.unwrap().confirm_text,
+        "Are you sure you want to sign out of Grok?"
+    );
 }
 
 /// Hidden cards: no breakdown, no week, no reset caption.
@@ -212,7 +215,7 @@ fn test_grokbot_usage() {
     assert!(u.daily.is_some() && u.no_allowance_text.is_none());
     assert_eq!(
         u.footer.sign_out.unwrap().confirm_text,
-        "Sign out of Cursor?"
+        "Are you sure you want to sign out of Cursor?"
     );
 
     let u = build_grokbot(
@@ -829,7 +832,7 @@ fn test_opencode_error_and_signed_out() {
     assert_eq!(u.sign_in.unwrap().label, "Sign In to OpenCode…");
     assert_eq!(
         u.footer.sign_out.unwrap().confirm_text,
-        "Sign out of OpenCode?"
+        "Are you sure you want to sign out of OpenCode?"
     );
     let p = build_opencode(
         &OpenCodeInput {
@@ -1011,7 +1014,10 @@ fn test_openrouter_main() {
     assert_eq!(m.rows[0].cost_text, "~$1.00");
     assert!(u.replace_link);
     assert!(v.key_entry.is_none());
-    assert_eq!(v.sign_out.unwrap().confirm_text, "Sign out of OpenRouter?");
+    assert_eq!(
+        v.sign_out.unwrap().confirm_text,
+        "Are you sure you want to sign out of OpenRouter?"
+    );
 }
 
 /// OpenRouter with no credit limit.

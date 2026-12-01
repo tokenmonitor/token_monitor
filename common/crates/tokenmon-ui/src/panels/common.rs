@@ -299,23 +299,26 @@ impl StaleVm {
 pub struct SignOutVm {
     /// Provider signed out (Grokbot names Cursor).
     pub provider: ProviderId,
-    /// `Sign out of <name>?`.
+    /// `Are you sure you want to sign out of <name>?`.
     pub confirm_text: String,
 }
 
 impl SignOutVm {
     /// Tooltip of the idle icon.
     pub const TOOLTIP: &'static str = "Sign out";
-    /// Tooltip of the confirm button.
-    pub const CONFIRM_TOOLTIP: &'static str = "Confirm sign out";
-    /// Tooltip of the cancel button.
+    /// Label of the confirm button.
+    pub const CONFIRM_TOOLTIP: &'static str = "Yes";
+    /// Label of the cancel button.
     pub const CANCEL_TOOLTIP: &'static str = "Cancel";
 
     /// Control for `provider`.
     pub fn new(provider: ProviderId) -> Self {
         Self {
             provider,
-            confirm_text: format!("Sign out of {}?", provider.display_name()),
+            confirm_text: tokenmon_core::confirm::question(&format!(
+                "sign out of {}",
+                provider.display_name()
+            )),
         }
     }
 }

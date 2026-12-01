@@ -208,10 +208,10 @@ fn test_sign_in_and_out_strings() {
     );
     assert_eq!(
         SignOutVm::new(ProviderId::Cursor).confirm_text,
-        "Sign out of Cursor?"
+        "Are you sure you want to sign out of Cursor?"
     );
     assert_eq!(SignOutVm::TOOLTIP, "Sign out");
-    assert_eq!(SignOutVm::CONFIRM_TOOLTIP, "Confirm sign out");
+    assert_eq!(SignOutVm::CONFIRM_TOOLTIP, "Yes");
     assert_eq!(SignOutVm::CANCEL_TOOLTIP, "Cancel");
 }
 

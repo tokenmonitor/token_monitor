@@ -11,7 +11,7 @@ final class ProviderSignOutButtonTests: XCTestCase {
         ViewHarness.renderBothAppearances(button)
         let tree = ViewTree(button)
         XCTAssertTrue(tree.shows("Sign out"))
-        XCTAssertFalse(tree.shows("Confirm sign out"))
+        XCTAssertFalse(tree.shows("Yes"))
         tree.press("Sign out")
         XCTAssertEqual(signedOut, 0, "the first press only asks")
     }
@@ -21,9 +21,8 @@ final class ProviderSignOutButtonTests: XCTestCase {
         let button = ProviderSignOutButton(provider: .claude, isConfirming: true) { signedOut += 1 }
         ViewHarness.renderBothAppearances(button)
         let tree = ViewTree(button)
-        XCTAssertTrue(tree.shows("Sign out of %@?"))
-        XCTAssertTrue(tree.texts.contains("Claude"))
-        tree.press("Confirm sign out")
+        XCTAssertTrue(tree.texts.contains("Are you sure you want to sign out of Claude?"))
+        tree.press("Yes")
         XCTAssertEqual(signedOut, 1)
     }
 

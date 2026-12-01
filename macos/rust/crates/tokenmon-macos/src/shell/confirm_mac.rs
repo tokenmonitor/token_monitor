@@ -11,7 +11,7 @@ pub fn confirm(mtm: MainThreadMarker, action: &str) -> bool {
     #[allow(deprecated)]
     app.activateIgnoringOtherApps(true);
     let alert = NSAlert::new(mtm);
-    alert.setMessageText(&NSString::from_str(&tokenmon_app::confirm::question(
+    alert.setMessageText(&NSString::from_str(&tokenmon_core::confirm::question(
         action,
     )));
     alert.addButtonWithTitle(&NSString::from_str("Yes"));

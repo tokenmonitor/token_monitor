@@ -17,6 +17,7 @@ pub mod appearance;
 pub mod auth;
 pub mod auth_session;
 pub mod clock;
+pub mod confirm;
 pub mod net;
 pub mod overview;
 pub mod polling;

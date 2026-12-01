@@ -1,6 +1,6 @@
 #![allow(missing_docs)]
 
-use tokenmon_app::confirm::question;
+use tokenmon_core::confirm::question;
 
 /// Every client words the quit and sign-out confirmation the same way.
 #[test]

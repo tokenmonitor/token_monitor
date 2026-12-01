@@ -10,7 +10,6 @@
 
 pub mod alerts;
 pub mod app;
-pub mod confirm;
 pub mod daily;
 pub mod flush;
 pub mod logging;

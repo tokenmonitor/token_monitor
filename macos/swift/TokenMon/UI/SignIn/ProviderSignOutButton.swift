@@ -3,7 +3,7 @@ import SwiftUI
 /// "Sign out" affordance for signed-in provider surfaces.
 ///
 /// Renders as a full-width, right-aligned row: a tertiary icon that swaps to an
-/// inline confirm/cancel pair when pressed. `action` runs only after the user
+/// inline Yes/Cancel pair when pressed. `action` runs only after the user
 /// confirms.
 ///
 /// - Parameters:
@@ -47,35 +47,30 @@ struct ProviderSignOutButton: View {
         .accessibilityLabel("Sign out")
     }
 
-    @ViewBuilder
     private var confirmControls: some View {
-        Text("Sign out of \(provider.displayName)?")
-            .font(PanelTypography.caption)
-            .foregroundStyle(.secondary)
-
-        Button {
-            isConfirming = false
-            action()
-        } label: {
-            Image(systemName: "checkmark.circle.fill")
-                .font(PanelTypography.caption)
-                .foregroundStyle(.red)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .help("Confirm sign out")
-        .accessibilityLabel("Confirm sign out")
-
-        Button {
-            isConfirming = false
-        } label: {
-            Image(systemName: "xmark.circle")
+        VStack(alignment: .trailing, spacing: 4) {
+            Text(ConfirmAction.question("sign out of \(provider.displayName)"))
                 .font(PanelTypography.caption)
                 .foregroundStyle(.secondary)
-                .contentShape(Rectangle())
+                .multilineTextAlignment(.trailing)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 12) {
+                Button("Yes") {
+                    isConfirming = false
+                    action()
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.red)
+                .accessibilityLabel("Yes")
+
+                Button("Cancel") {
+                    isConfirming = false
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+                .accessibilityLabel("Cancel")
+            }
+            .font(PanelTypography.caption)
         }
-        .buttonStyle(.plain)
-        .help("Cancel")
-        .accessibilityLabel("Cancel")
     }
 }

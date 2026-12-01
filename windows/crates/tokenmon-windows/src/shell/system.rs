@@ -46,7 +46,7 @@ pub fn error_box(title: &str, text: &str) {
 pub fn confirm_box(action: &str) -> bool {
     let (title, text) = (
         wide("TokenMon"),
-        wide(&tokenmon_app::confirm::question(action)),
+        wide(&tokenmon_core::confirm::question(action)),
     );
     // SAFETY: both buffers are NUL-terminated and outlive the call; a null
     // owner window is allowed.
