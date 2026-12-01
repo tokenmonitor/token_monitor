@@ -248,6 +248,36 @@ export component SettingsWindow inherits Window {
 
     in-out property <int> current-tab: 0;
 
+    // "Are you sure you want to <action>?" before anything destructive. The
+    // kind is "quit", "sign-out" or "openrouter"; empty hides the dialog.
+    in-out property <string> confirm-kind;
+    in-out property <string> confirm-id;
+    in-out property <string> confirm-action;
+    /// The question the dialog asks.
+    out property <string> confirm-question: "Are you sure you want to " + root.confirm-action + "?";
+    /// Opens the confirm dialog for an action.
+    public function ask(kind: string, id: string, action: string) {
+        root.confirm-id = id;
+        root.confirm-action = action;
+        root.confirm-kind = kind;
+    }
+    /// The Yes answer: closes the dialog and runs what it asked about.
+    public function confirm-yes() {
+        if root.confirm-kind == "quit" {
+            root.quit();
+        } else if root.confirm-kind == "sign-out" {
+            root.sign-out(root.confirm-id);
+        } else if root.confirm-kind == "openrouter" {
+            root.openrouter-draft = "";
+            root.openrouter-sign-out();
+        }
+        root.confirm-kind = "";
+    }
+    /// The Cancel answer: closes the dialog and does nothing.
+    public function confirm-cancel() {
+        root.confirm-kind = "";
+    }
+
     // General
     in-out property <bool> launch-at-login;
     in-out property <bool> desktop-menu;
@@ -511,7 +541,7 @@ export component SettingsWindow inherits Window {
                     Button {
                         text: "Quit TokenMon";
                         clicked => {
-                            root.quit();
+                            root.ask("quit", "", "quit TokenMon");
                         }
                     }
                 }
@@ -656,7 +686,7 @@ export component SettingsWindow inherits Window {
                         if row.signed-in: Button {
                             text: "Sign Out";
                             clicked => {
-                                root.sign-out(row.id);
+                                root.ask("sign-out", row.id, "sign out of " + row.name);
                             }
                         }
                         if !row.signed-in: Button {
@@ -689,8 +719,7 @@ export component SettingsWindow inherits Window {
                         if root.openrouter-connected: Button {
                             text: "Sign Out";
                             clicked => {
-                                root.openrouter-draft = "";
-                                root.openrouter-sign-out();
+                                root.ask("openrouter", "", "sign out of OpenRouter");
                             }
                         }
                     }
@@ -784,6 +813,48 @@ export component SettingsWindow inherits Window {
                                 root.clear-history();
                             }
                         }
+                    }
+                }
+            }
+        }
+    }
+
+    if root.confirm-kind != "": Rectangle {
+        width: 100%;
+        height: 100%;
+        background: #00000080;
+        accessible-role: none;
+        TouchArea {
+            // Swallows clicks so nothing behind the dialog is reachable.
+            clicked => {}
+        }
+        Rectangle {
+            width: min(parent.width - 40px, 360px);
+            height: dialog-content.preferred-height + 32px;
+            background: Palette.background;
+            border-radius: SettingsStyle.card-radius;
+            border-width: 1px;
+            border-color: SettingsStyle.divider;
+            dialog-content := VerticalLayout {
+                padding: 16px;
+                spacing: 16px;
+                Text {
+                    text: root.confirm-question;
+                    wrap: word-wrap;
+                    horizontal-alignment: center;
+                    accessible-role: text;
+                }
+                HorizontalLayout {
+                    alignment: center;
+                    spacing: 10px;
+                    Button {
+                        text: "Yes";
+                        primary: true;
+                        clicked => { root.confirm-yes(); }
+                    }
+                    Button {
+                        text: "Cancel";
+                        clicked => { root.confirm-cancel(); }
                     }
                 }
             }

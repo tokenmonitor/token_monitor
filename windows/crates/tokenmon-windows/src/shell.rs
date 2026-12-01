@@ -559,7 +559,11 @@ impl Ui {
                 self.handle
                     .spawn(async move { checker.check_manually().await });
             }
-            MenuCommand::Quit => self.quit(),
+            MenuCommand::Quit => {
+                if system::confirm_box("quit TokenMon") {
+                    self.quit();
+                }
+            }
         }
     }
 

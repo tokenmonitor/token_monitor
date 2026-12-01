@@ -12,10 +12,11 @@ use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, RECT, WPARAM};
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     ASFW_ANY, AllowSetForegroundWindow, BringWindowToTop, CreateWindowExW, DefWindowProcW,
-    FindWindowExW, FindWindowW, GWL_EXSTYLE, GetWindowLongPtrW, GetWindowRect, IsWindowVisible,
-    MB_ICONERROR, MB_OK, MB_SETFOREGROUND, MessageBoxW, RegisterClassW, SWP_FRAMECHANGED,
-    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SetForegroundWindow, SetWindowLongPtrW,
-    SetWindowPos, WNDCLASSW, WS_EX_APPWINDOW, WS_EX_TOOLWINDOW,
+    FindWindowExW, FindWindowW, GWL_EXSTYLE, GetWindowLongPtrW, GetWindowRect, IDYES,
+    IsWindowVisible, MB_ICONERROR, MB_ICONQUESTION, MB_OK, MB_SETFOREGROUND, MB_YESNO, MessageBoxW,
+    RegisterClassW, SWP_FRAMECHANGED, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER,
+    SetForegroundWindow, SetWindowLongPtrW, SetWindowPos, WNDCLASSW, WS_EX_APPWINDOW,
+    WS_EX_TOOLWINDOW,
 };
 
 use tokenmon_app::session::classify;
@@ -38,6 +39,26 @@ pub fn error_box(title: &str, text: &str) {
             MB_OK | MB_ICONERROR | MB_SETFOREGROUND,
         );
     }
+}
+
+/// Asks "Are you sure you want to `action`?" with Yes and No; true on Yes.
+/// Blocks until the user answers.
+pub fn confirm_box(action: &str) -> bool {
+    let (title, text) = (
+        wide("TokenMon"),
+        wide(&tokenmon_app::confirm::question(action)),
+    );
+    // SAFETY: both buffers are NUL-terminated and outlive the call; a null
+    // owner window is allowed.
+    let answer = unsafe {
+        MessageBoxW(
+            null_mut(),
+            text.as_ptr(),
+            title.as_ptr(),
+            MB_YESNO | MB_ICONQUESTION | MB_SETFOREGROUND,
+        )
+    };
+    answer == IDYES
 }
 
 /// Lets any process take the foreground. A second launch calls this before it

@@ -22,6 +22,66 @@ export global OverviewVm {
     in property <string> empty-message;
 }
 
+/// A card's sign-out control: the icon, then "Are you sure you want to sign
+/// out of <provider>?" with Yes and Cancel, so a stray click cannot sign out.
+component OverviewSignOut inherits VerticalLayout {
+    in property <string> provider;
+    callback sign-out();
+    in-out property <bool> confirming: false;
+    spacing: 4px;
+    if root.confirming: Text {
+        text: "Are you sure you want to sign out of " + root.provider + "?";
+        wrap: word-wrap;
+        font-family: Typo.family;
+        font-weight: Typo.regular;
+        font-size: Typo.caption-size;
+        color: Theme.secondary;
+    }
+    if root.confirming: HorizontalLayout {
+        alignment: end;
+        spacing: 12px;
+        Rectangle {
+            width: 40px;
+            height: 16px;
+            accessible-role: button;
+            accessible-label: "Yes";
+            Text { text: "Yes"; color: Theme.destructive; font-size: Typo.caption-size; }
+            TouchArea {
+                mouse-cursor: pointer;
+                clicked => { root.confirming = false; root.sign-out(); }
+            }
+        }
+        Rectangle {
+            width: 50px;
+            height: 16px;
+            accessible-role: button;
+            accessible-label: "Cancel";
+            Text { text: "Cancel"; color: Theme.secondary; font-size: Typo.caption-size; }
+            TouchArea {
+                mouse-cursor: pointer;
+                clicked => { root.confirming = false; }
+            }
+        }
+    }
+    if !root.confirming: Rectangle {
+        height: 14px;
+        accessible-role: button;
+        accessible-label: "Sign out";
+        Image {
+            source: @image-url("../assets/icons/person-badge-minus.svg");
+            colorize: Theme.tertiary;
+            width: 14px;
+            height: 14px;
+            x: parent.width - self.width;
+            y: (parent.height - self.height) / 2;
+        }
+        TouchArea {
+            mouse-cursor: pointer;
+            clicked => { root.confirming = true; }
+        }
+    }
+}
+
 // Overview panel (spec 04 section 3.5).
 export component OverviewBody inherits VerticalLayout {
     spacing: 10px;
@@ -84,22 +144,9 @@ export component OverviewBody inherits VerticalLayout {
             width: 160px;
             clicked => { OverviewVm.card-sign-in(i); }
         }
-        if c.has-sign-out: Rectangle {
-            height: 14px;
-            accessible-role: button;
-            accessible-label: "Sign out";
-            Image {
-                source: @image-url("../assets/icons/person-badge-minus.svg");
-                colorize: Theme.tertiary;
-                width: 14px;
-                height: 14px;
-                x: parent.width - self.width;
-                y: (parent.height - self.height) / 2;
-            }
-            TouchArea {
-                mouse-cursor: pointer;
-                clicked => { OverviewVm.card-sign-out(i); }
-            }
+        if c.has-sign-out: OverviewSignOut {
+            provider: c.title;
+            sign-out => { OverviewVm.card-sign-out(i); }
         }
     }
     PanelCard {

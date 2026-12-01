@@ -290,7 +290,10 @@ final class PreferencesViewTests: XCTestCase {
         XCTAssertTrue(tree.shows("Signed in"))
         tree.press("Re-authenticate…")
         XCTAssertEqual(openedSignIn, 1)
+        // Sign Out only asks; the Yes answer signs out.
         tree.press("Sign Out")
+        XCTAssertTrue(auth.isSignedIn)
+        row.confirmSignOut()
         XCTAssertFalse(auth.isSignedIn)
     }
 
@@ -336,6 +339,8 @@ final class PreferencesViewTests: XCTestCase {
         XCTAssertTrue(tree.shows("Connected with"))
         XCTAssertTrue(tree.shows("OpenRouter API key"))
         tree.press("Sign Out")
+        XCTAssertTrue(auth.isSignedIn)
+        section.confirmSignOut()
         XCTAssertFalse(auth.isSignedIn)
     }
 

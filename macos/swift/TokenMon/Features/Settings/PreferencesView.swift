@@ -52,6 +52,7 @@ private extension View {
 
 /// Startup, updates, refresh timing, alerts, and quitting.
 struct GeneralSettingsTab: View {
+    @State private var isConfirmingQuit = false
     let model: AppModel
     @Bindable var settings: AppSettings
     let updateChecker: UpdateChecker
@@ -133,6 +134,9 @@ struct GeneralSettingsTab: View {
 
             Section {
                 Button("Quit TokenMon") {
+                    isConfirmingQuit = true
+                }
+                .confirmAction(isPresented: $isConfirmingQuit, action: "quit TokenMon") {
                     NSApp.terminate(nil)
                 }
             }

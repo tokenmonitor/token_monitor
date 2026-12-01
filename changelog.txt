@@ -1,6 +1,7 @@
 TokenMon v1.15.1 UNRELEASED
  - new:the Overview tab shows, under each signed-in provider's reset caption, how much more you can use today to last all week or month
  - new:ChatGPT and OpenRouter can show a bar graph in the menu bar, in Settings > Menu Bar, on every client
+ - new:Quit TokenMon and every sign-out ask "Are you sure you want to ...?" with Yes and Cancel first, on every client
  - fix:signing in to Claude by email in the Rust client for macOS no longer hangs and fails with "Couldn't verify your browser"; the sign-in window lets the login page's bot-check frames load
 
 TokenMon v1.15.0 2026-11-29

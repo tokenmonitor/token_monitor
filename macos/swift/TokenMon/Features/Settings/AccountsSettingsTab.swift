@@ -68,6 +68,8 @@ struct ProviderAccountRow: View {
     let signInTitle: String
     let openSignIn: () -> Void
 
+    @State private var isConfirmingSignOut = false
+
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 10) {
@@ -87,7 +89,13 @@ struct ProviderAccountRow: View {
                 if auth.isSignedIn {
                     Button("Re-authenticate…") { openSignIn() }
                     Button("Sign Out", role: .destructive) {
-                        auth.signOut()
+                        isConfirmingSignOut = true
+                    }
+                    .confirmAction(
+                        isPresented: $isConfirmingSignOut,
+                        action: "sign out of \(provider.displayName)"
+                    ) {
+                        confirmSignOut()
                     }
                 } else {
                     Button(signInTitle) { openSignIn() }
@@ -98,6 +106,11 @@ struct ProviderAccountRow: View {
             }
         }
     }
+
+    /// The Yes answer of the sign-out dialog.
+    func confirmSignOut() {
+        auth.signOut()
+    }
 }
 
 /// OpenRouter account rows; OpenRouter connects with an API key.
@@ -105,6 +118,7 @@ struct OpenRouterAccountSection: View {
     let auth: OpenRouterAuthSession
     let poller: OpenRouterUsagePoller
     @State private var keyDraft: String
+    @State private var isConfirmingSignOut = false
 
     /// - Parameter keyDraft: The key typed when the section opens.
     init(auth: OpenRouterAuthSession, poller: OpenRouterUsagePoller, keyDraft: String = "") {
@@ -120,8 +134,10 @@ struct OpenRouterAccountSection: View {
                     Text("OpenRouter API key")
                 }
                 Button("Sign Out", role: .destructive) {
-                    auth.signOut()
-                    keyDraft = ""
+                    isConfirmingSignOut = true
+                }
+                .confirmAction(isPresented: $isConfirmingSignOut, action: "sign out of OpenRouter") {
+                    confirmSignOut()
                 }
             } else {
                 Text("Not connected")
@@ -134,6 +150,12 @@ struct OpenRouterAccountSection: View {
                 }
             }
         }
+    }
+
+    /// The Yes answer of the sign-out dialog.
+    func confirmSignOut() {
+        auth.signOut()
+        keyDraft = ""
     }
 
     private func saveKey() {
