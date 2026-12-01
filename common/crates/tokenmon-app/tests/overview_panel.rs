@@ -56,6 +56,10 @@ async fn test_overview_cards_follow_visible_providers() {
     );
     assert_eq!(vm.cards.len(), visible.len());
     assert_eq!(vm.version_text, "v1.2.3");
+    assert!(
+        vm.cards.iter().all(|c| c.pace.is_none()),
+        "a signed-out card has no pace sentence"
+    );
 }
 
 /// #55 audit: an OpenRouter key without a credit limit has a snapshot but no

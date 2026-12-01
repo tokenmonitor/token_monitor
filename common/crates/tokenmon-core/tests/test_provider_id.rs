@@ -48,7 +48,7 @@ fn test_provider_orders_match_spec() {
     );
     assert_eq!(
         ProviderId::MENU_BAR_GRAPH_PROVIDERS,
-        [Grok, Grokbot, Claude, Cursor, OpenCode]
+        [Grok, Grokbot, Claude, Cursor, OpenCode, ChatGpt, OpenRouter]
     );
 }
 
@@ -62,8 +62,9 @@ fn test_menu_bar_graph_support_matches_list() {
             "{p}"
         );
     }
-    assert!(!ChatGpt.supports_menu_bar_graph());
-    assert!(!OpenRouter.supports_menu_bar_graph());
+    assert!(ChatGpt.supports_menu_bar_graph());
+    assert!(OpenRouter.supports_menu_bar_graph());
+    assert!(!Overview.supports_menu_bar_graph());
 }
 
 /// Names, switcher labels and logo keys.

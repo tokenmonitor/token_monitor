@@ -18,15 +18,7 @@ struct DailyUsageChartView: View {
     private let trackHeight: CGFloat = PanelChartStem.height
 
     /// The week's days as daily-budget days, for pacing and the hover label.
-    private var budgetDays: [DailyBudgetDay] {
-        week.displayDays.map {
-            DailyBudgetDay(
-                date: $0.dayStart,
-                spentUSD: $0.totalPercent,
-                budgetUSD: GrokDailyUsageBuilder.dailyCapPercent
-            )
-        }
-    }
+    private var budgetDays: [DailyBudgetDay] { week.budgetDays }
 
     private var pace: DailyBudget.PaceHeadroom? {
         guard let periodUsedPercent else { return nil }

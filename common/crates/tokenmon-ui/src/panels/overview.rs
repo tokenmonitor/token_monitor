@@ -42,6 +42,8 @@ pub struct OverviewCardInput {
     pub has_budget_source: bool,
     /// OpenRouter: `remainingUSD`.
     pub remaining_usd: Option<f64>,
+    /// The provider's even-pace sentence (see `DailyBudgetVm::pace`).
+    pub pace: Option<String>,
 }
 
 /// A rendered Overview provider card.
@@ -61,6 +63,9 @@ pub struct OverviewCardVm {
     pub color: Srgb,
     /// Caption line, drawn in the tertiary colour like Swift's reset caption.
     pub caption: Option<String>,
+    /// What to do to last the period, under the reset caption. Absent when
+    /// the limit is already reached (the reset caption says it).
+    pub pace: Option<String>,
     /// Sign-in button label and action.
     pub sign_in: Option<(String, CardAction)>,
     /// Sign-out control target.
@@ -159,6 +164,7 @@ pub fn build_card(c: &OverviewCardInput, ctx: &PanelContext) -> OverviewCardVm {
             p.panel_accent()
         },
         caption,
+        pace: c.pace.clone().filter(|_| percent < 100.0),
         sign_in,
         sign_out,
     }

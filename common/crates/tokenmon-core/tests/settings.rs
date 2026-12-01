@@ -328,7 +328,10 @@ fn test_graph_set_defaults_to_grok_and_existing_key_wins() {
         br#"{"menuBarGraphProviders":["claude","overview","openrouter"],"showGrokBarInMenuBar":true}"#,
     ));
     let s = AppSettings::new(Arc::clone(&file));
-    assert_eq!(s.snapshot().menu_bar_graph_providers, set_of(&[Claude]));
+    assert_eq!(
+        s.snapshot().menu_bar_graph_providers,
+        set_of(&[Claude, OpenRouter])
+    );
     assert!(file.snapshot().contains_key("showGrokBarInMenuBar"));
 }
 

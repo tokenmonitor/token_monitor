@@ -140,12 +140,14 @@ impl ProviderId {
     /// `menuBarGraphProviders`: the order Settings lists the menu-bar graph
     /// toggles. This is NOT the drawing order (drawing follows the user's
     /// normalized provider order).
-    pub const MENU_BAR_GRAPH_PROVIDERS: [Self; 5] = [
+    pub const MENU_BAR_GRAPH_PROVIDERS: [Self; 7] = [
         Self::Grok,
         Self::Grokbot,
         Self::Claude,
         Self::Cursor,
         Self::OpenCode,
+        Self::ChatGpt,
+        Self::OpenRouter,
     ];
 
     /// Persisted id (also the serde and `Display` form).
@@ -228,12 +230,9 @@ impl ProviderId {
 
     /// Whether the menu bar can draw a usage graph for this provider.
     ///
-    /// ChatGPT, OpenRouter and Overview cannot.
+    /// Every usage provider can; Overview cannot.
     pub const fn supports_menu_bar_graph(self) -> bool {
-        matches!(
-            self,
-            Self::Grok | Self::Grokbot | Self::Claude | Self::Cursor | Self::OpenCode
-        )
+        !matches!(self, Self::Overview)
     }
 
     /// The provider whose sign-in session this provider uses

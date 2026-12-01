@@ -47,6 +47,7 @@
 		1EB24EA3097D0F0EF135E4E5 /* MenuBarStatusRendererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A54FF93D09BE7BC172616F12 /* MenuBarStatusRendererTests.swift */; };
 		1F0A56752A6C5C588439E468 /* ClaudeModelHoverLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA25A1E043ADA9EDAC5FD62D /* ClaudeModelHoverLabel.swift */; };
 		20F4DDF2196462B740AF93DA /* CursorEventCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528508A5C024A0F7ACF1ABEB /* CursorEventCacheTests.swift */; };
+		2146895C12AB77C72B276284 /* OverviewPaceCaptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC3314D3CCE8E3A00EF8BC3A /* OverviewPaceCaptionTests.swift */; };
 		215018C10200FC2BE020BEEB /* OpenCodeLimitBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F826866FE2EA90C9D208DA2 /* OpenCodeLimitBar.swift */; };
 		21788484CA7B515D9741324D /* GrokSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF28EC0DA6B02E7E5121AE7F /* GrokSignIn.swift */; };
 		21A4AFC7363077FA40FF9EB5 /* DayKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F31151B54ECEEE84B43FDD8 /* DayKey.swift */; };
@@ -547,6 +548,7 @@
 		CBD0AE2861BF4E2406C0566F /* CursorUsagePollerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CursorUsagePollerTests.swift; sourceTree = "<group>"; };
 		CBD22661846E1B567320B45B /* ProviderAuthSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderAuthSessionTests.swift; sourceTree = "<group>"; };
 		CBD2464BB2DF33F4A3B9AF7F /* SystemWakeGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemWakeGate.swift; sourceTree = "<group>"; };
+		CC3314D3CCE8E3A00EF8BC3A /* OverviewPaceCaptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewPaceCaptionTests.swift; sourceTree = "<group>"; };
 		CD0EFC0E4CAE7D0DE2AE0D2F /* FloatingHoverLabelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingHoverLabelTests.swift; sourceTree = "<group>"; };
 		CEBEC9D064C56FD2ADDD4ED5 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		D083AECFFB3A2E279673002F /* DayKeyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayKeyTests.swift; sourceTree = "<group>"; };
@@ -922,6 +924,7 @@
 				846EA62429F22B08E47CD558 /* GrokUsageClientTests.swift */,
 				A7B8A66EA39F8F4553E1C45A /* GrokUsageParsingTests.swift */,
 				9014989469BF83D0DA216FA9 /* GRPCWebParserFallbackTests.swift */,
+				CC3314D3CCE8E3A00EF8BC3A /* OverviewPaceCaptionTests.swift */,
 				1379090F494577222AADA6AA /* ProductCatalogTests.swift */,
 			);
 			path = Grok;
@@ -1542,6 +1545,7 @@
 				A7A4418B39480F513CF2D52D /* OpenRouterUsageClientTests.swift in Sources */,
 				794664BDA04B15365D88BF49 /* OverviewHourlyHistoryTests.swift in Sources */,
 				D04169C4E1A7E8E7A6BE0582 /* OverviewHourlyUsageChartTests.swift in Sources */,
+				2146895C12AB77C72B276284 /* OverviewPaceCaptionTests.swift in Sources */,
 				CAF8B0FAFC5B8BCFE85BDFC6 /* OverviewPanelFixture.swift in Sources */,
 				58C1A0456D5107CDDE1E1F47 /* OverviewPanelViewTests.swift in Sources */,
 				B84B79D1BD3DD079D125445D /* PanelPillTests.swift in Sources */,

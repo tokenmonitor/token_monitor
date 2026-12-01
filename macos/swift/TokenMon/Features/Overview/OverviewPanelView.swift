@@ -94,7 +94,12 @@ struct OverviewPanelView: View {
         let percent = snapshot?.usedPercent ?? 0
         let signedIn = grokAuth.isSignedIn && !grokAuth.needsSignIn
         return usageCard(.grok, period: "Weekly", percent: percent) {
-            limitCaption(.grok, hasData: snapshot != nil, resetsAt: snapshot?.resetsAt, percent: percent)
+            limitCaption(
+                .grok, hasData: snapshot != nil, resetsAt: snapshot?.resetsAt, percent: percent,
+                pace: grokPoller.week(weekOffset: 0).flatMap {
+                    DailyBudget.grokPaceCaption(week: $0, periodUsedPercent: snapshot?.usedPercent, resetsAt: snapshot?.resetsAt)
+                }
+            )
             sessionControls(
                 .grok,
                 signIn: signedIn ? nil : { openSignIn(.grok) },
@@ -108,7 +113,16 @@ struct OverviewPanelView: View {
         let monthly = snapshot?.windows.first { $0.kind == .monthly }
         let percent = monthly?.usedPercent ?? snapshot?.monthlyUsedPercent ?? 0
         return usageCard(.opencode, period: "Monthly", percent: percent, barColor: ModelPalette.purple.color) {
-            limitCaption(.opencode, hasData: snapshot != nil, resetsAt: monthly?.resetsAt, percent: percent)
+            limitCaption(
+                .opencode, hasData: snapshot != nil, resetsAt: monthly?.resetsAt, percent: percent,
+                pace: DailyBudget.overviewPaceCaption(
+                    period: .monthly,
+                    days: openCodePoller.dailyBudgetDays(weekOffset: 0) ?? [],
+                    periodUsedPercent: snapshot?.monthlyUsedPercent,
+                    periodStart: openCodePoller.dailyBudgetPeriodStart,
+                    resetsAt: monthly?.resetsAt
+                )
+            )
             sessionControls(
                 .opencode,
                 needsSignIn: openCodeAuth.needsSignIn,
@@ -123,7 +137,16 @@ struct OverviewPanelView: View {
         let snapshot = cursorPoller.snapshot
         let percent = snapshot?.usedPercent ?? 0
         return usageCard(.cursor, period: "Monthly", percent: percent) {
-            limitCaption(.cursor, hasData: snapshot != nil, resetsAt: snapshot?.resetsAt, percent: percent)
+            limitCaption(
+                .cursor, hasData: snapshot != nil, resetsAt: snapshot?.resetsAt, percent: percent,
+                pace: DailyBudget.overviewPaceCaption(
+                    period: .monthly,
+                    days: cursorPoller.dailyBudgetDays(weekOffset: 0) ?? [],
+                    periodUsedPercent: snapshot?.usedPercent,
+                    periodStart: snapshot?.billingCycleStart,
+                    resetsAt: snapshot?.billingCycleEnd
+                )
+            )
             sessionControls(
                 .cursor,
                 needsSignIn: cursorAuth.needsSignIn,
@@ -138,7 +161,15 @@ struct OverviewPanelView: View {
         let snapshot = claudePoller.snapshot
         let percent = snapshot?.sevenDay?.usedPercent ?? 0
         return usageCard(.claude, period: "Weekly", percent: percent) {
-            limitCaption(.claude, hasData: snapshot != nil, resetsAt: snapshot?.sevenDay?.resetsAt, percent: percent)
+            limitCaption(
+                .claude, hasData: snapshot != nil, resetsAt: snapshot?.sevenDay?.resetsAt, percent: percent,
+                pace: DailyBudget.overviewPaceCaption(
+                    period: .weekly,
+                    days: claudePoller.dailyBudgetDays(weekOffset: 0),
+                    periodUsedPercent: snapshot?.sevenDay?.usedPercent,
+                    resetsAt: claudePoller.weeklyResetsAt()
+                )
+            )
             sessionControls(
                 .claude,
                 needsSignIn: claudeAuth.needsSignIn,
@@ -153,7 +184,15 @@ struct OverviewPanelView: View {
         let snapshot = chatGPTPoller.snapshot
         let percent = snapshot?.headlineUsedPercent ?? 0
         return usageCard(.chatgpt, period: "Codex", percent: percent) {
-            limitCaption(.chatgpt, hasData: snapshot != nil, resetsAt: snapshot?.resetsAt, percent: percent)
+            limitCaption(
+                .chatgpt, hasData: snapshot != nil, resetsAt: snapshot?.resetsAt, percent: percent,
+                pace: DailyBudget.overviewPaceCaption(
+                    period: .weekly,
+                    days: chatGPTPoller.dailyBudgetDays(weekOffset: 0),
+                    periodUsedPercent: snapshot?.weeklyWindow?.usedPercent,
+                    resetsAt: chatGPTPoller.weeklyResetsAt()
+                )
+            )
             sessionControls(
                 .chatgpt,
                 needsSignIn: chatGPTAuth.needsSignIn,
@@ -170,7 +209,16 @@ struct OverviewPanelView: View {
         // Grokbot bills through Cursor, so its session lives on the Cursor card.
         let showsSignIn = cursorAuth.needsSignIn && snapshot == nil
         return usageCard(.grokbot, period: "Weekly", percent: percent) {
-            limitCaption(.grokbot, hasData: snapshot != nil, resetsAt: snapshot?.resetsAt, percent: percent)
+            limitCaption(
+                .grokbot, hasData: snapshot != nil, resetsAt: snapshot?.resetsAt, percent: percent,
+                pace: snapshot?.hasIncludedAllowance == true
+                    ? DailyBudget.overviewPaceCaption(
+                        period: .weekly,
+                        days: grokbotPoller.dailyBudgetDays(weekOffset: 0),
+                        periodUsedPercent: snapshot?.usedPercent,
+                        resetsAt: snapshot?.resetsAt
+                    ) : nil
+            )
             sessionControls(
                 .grokbot,
                 signIn: showsSignIn ? { openSignIn(.cursor) } : nil,
@@ -266,9 +314,19 @@ struct OverviewPanelView: View {
 
     /// The reset caption once data has loaded, otherwise "No … data yet".
     @ViewBuilder
-    private func limitCaption(_ provider: MonitorProvider, hasData: Bool, resetsAt: Date?, percent: Double) -> some View {
+    private func limitCaption(
+        _ provider: MonitorProvider,
+        hasData: Bool,
+        resetsAt: Date?,
+        percent: Double,
+        pace: String? = nil
+    ) -> some View {
         if hasData {
             UsageLimitCaption(resetsAt: resetsAt, percent: percent)
+            // A full window is over its budget; the reset caption says when it ends.
+            if let pace, percent < 100 {
+                captionText(pace)
+            }
         } else {
             waitingCaption(provider)
         }

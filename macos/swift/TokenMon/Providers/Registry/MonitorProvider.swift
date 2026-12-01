@@ -20,7 +20,7 @@ enum MonitorProvider: String, Codable, CaseIterable, Identifiable, Sendable {
 
     /// Providers that can show a usage graph in the menu bar, in the order
     /// Settings lists them.
-    static let menuBarGraphProviders: [MonitorProvider] = [.grok, .grokbot, .claude, .cursor, .opencode]
+    static let menuBarGraphProviders: [MonitorProvider] = [.grok, .grokbot, .claude, .cursor, .opencode, .chatgpt, .openrouter]
 
     /// Whether this provider can show a usage graph in the menu bar.
     var supportsMenuBarGraph: Bool {

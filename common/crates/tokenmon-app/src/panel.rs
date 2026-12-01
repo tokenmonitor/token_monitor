@@ -313,6 +313,7 @@ pub fn card_inputs(
                 key_usage_usd,
                 has_budget_source,
                 remaining_usd,
+                pace: None,
             })
         })
         .collect()
@@ -333,6 +334,22 @@ fn openrouter_card_facts(
     }
 }
 
+/// The even-pace sentence a provider's own Daily Budget card shows for the
+/// current period, for the Overview card to repeat under its reset caption.
+fn pace_sentence(view: &PanelView) -> Option<String> {
+    let daily = match view {
+        PanelView::Overview(_) => return None,
+        PanelView::Grok(v) => v.usage.as_ref()?.daily.as_ref(),
+        PanelView::Grokbot(v) => v.usage.as_ref()?.daily.as_ref(),
+        PanelView::Cursor(v) => v.usage.as_ref()?.daily.as_ref(),
+        PanelView::Claude(v) => v.panel.usage.as_ref()?.daily.as_ref(),
+        PanelView::ChatGpt(v) => v.usage.as_ref()?.daily.as_ref(),
+        PanelView::OpenCode(v) => v.usage.as_ref()?.daily.as_ref(),
+        PanelView::OpenRouter(v) => v.panel.usage.as_ref()?.daily.as_ref(),
+    };
+    daily?.pace.clone()
+}
+
 /// The Overview panel's view model.
 pub fn overview(env: &ViewEnv<'_>, state: &PanelState) -> OverviewPanelVm {
     let settings = env.model.settings().snapshot();
@@ -348,14 +365,20 @@ pub fn overview(env: &ViewEnv<'_>, state: &PanelState) -> OverviewPanelVm {
     let daily = env
         .overview
         .daily_input(state.offset(ProviderId::Overview), &live, today);
+    let mut cards = card_inputs(
+        env.model,
+        env.sessions,
+        openrouter_card_facts(env, state, &settings),
+    );
+    // The current period, whatever week a provider's own panel is browsing.
+    let current = PanelState::new(ProviderId::Overview);
+    for card in &mut cards {
+        card.pace = pace_sentence(&build_view(env, &current, card.provider));
+    }
     build_overview(
         &OverviewInput {
             version: Some(env.version.to_owned()),
-            cards: card_inputs(
-                env.model,
-                env.sessions,
-                openrouter_card_facts(env, state, &settings),
-            ),
+            cards,
             daily,
         },
         &PanelContext {

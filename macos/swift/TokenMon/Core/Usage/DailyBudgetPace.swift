@@ -154,4 +154,90 @@ extension DailyBudget {
         }
         return String(format: "Use up to %.1f%% more today to last all %@", pace.headroomToday, noun)
     }
+
+    /// Live pace of a Daily Budget card, shared by the bars and the Overview
+    /// cards so both say the same thing. Weekly windows earn from visible bars
+    /// when the start is unknown; monthly ones need a subscription start.
+    /// Today is an elapsed day, so the on-track allowance includes its share.
+    static func pace(
+        period: AllowancePeriod,
+        days: [DailyBudgetDay],
+        periodUsedPercent: Double?,
+        periodStart: Date?,
+        resetsAt: Date?
+    ) -> PaceHeadroom? {
+        guard let periodUsedPercent else { return nil }
+        let start = periodStart ?? pacePeriodStart(period: period, days: days)
+        let elapsedDays: Int?
+        if let start {
+            elapsedDays = elapsedDaysThroughToday(from: start)
+        } else if period == .weekly {
+            elapsedDays = nil
+        } else {
+            return nil
+        }
+        return paceHeadroom(
+            days: days,
+            periodConsumed: periodUsedPercent,
+            elapsedDaysInPeriod: elapsedDays,
+            resetsAt: resetsAt
+        )
+    }
+
+    /// The pace sentence of a provider's current-period Daily Budget card, for
+    /// the Overview card under its reset caption. Resolves the period start the
+    /// way `WeeklyDailyBudgetBarsView` and `MonthlyDailyBudgetBarsView` do.
+    /// `nil` when there is no live used percent or no way to place the period.
+    static func overviewPaceCaption(
+        period: AllowancePeriod,
+        days: [DailyBudgetDay],
+        periodUsedPercent: Double?,
+        periodStart: Date? = nil,
+        resetsAt: Date?
+    ) -> String? {
+        let start: Date?
+        switch period {
+        case .weekly:
+            start = weeklyPacePeriodStart(days: days)
+        case .monthly:
+            start = monthlyPacePeriodStart(days: days, knownStart: periodStart, resetsAt: resetsAt)
+        }
+        return pace(
+            period: period,
+            days: days,
+            periodUsedPercent: periodUsedPercent,
+            periodStart: start,
+            resetsAt: resetsAt
+        ).flatMap(paceCaption)
+    }
+
+    /// Grok's weekly pool is paced over its billing-period week: the whole
+    /// window has elapsed through today from the week's first day.
+    static func grokPaceCaption(
+        week: DailyUsageWeek,
+        periodUsedPercent: Double?,
+        resetsAt: Date?
+    ) -> String? {
+        guard let periodUsedPercent else { return nil }
+        return paceHeadroom(
+            days: week.budgetDays,
+            periodConsumed: periodUsedPercent,
+            elapsedDaysInPeriod: elapsedDaysThroughToday(from: week.weekStart),
+            resetsAt: resetsAt
+        ).flatMap(paceCaption)
+    }
+}
+
+extension DailyUsageWeek {
+    /// The week's days as daily-budget days: each day's share of the weekly
+    /// pool against the even daily cap.
+    var budgetDays: [DailyBudgetDay] {
+        displayDays.map {
+            DailyBudgetDay(
+                date: $0.dayStart,
+                spentUSD: $0.totalPercent,
+                budgetUSD: GrokDailyUsageBuilder.dailyCapPercent
+            )
+        }
+    }
 }
