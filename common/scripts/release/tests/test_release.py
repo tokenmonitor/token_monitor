@@ -18,11 +18,11 @@ class ExpectedAssets(unittest.TestCase):
         """Names are exactly the ones pick-asset.js on the website matches."""
         got = release.expected_assets("1.14.0")
         self.assertIn("TokenMon-1.14.0.pkg", got["v1.14.0"])
-        self.assertIn("TokenMon-Swift-1.14.0.pkg", got["v1.14.0"])
+        self.assertNotIn("TokenMon-Swift-1.14.0.pkg", got["v1.14.0"])
         self.assertEqual(got["windows-v1.14.0"], ["tokenmon-windows-1.14.0-x64.msi"])
 
     def test_the_updater_zip_is_required(self):
-        """The Swift in-app updater reads TokenMon-<version>.zip, so the release must have it."""
+        """The macOS in-app updater reads TokenMon-<version>.zip, so the release must have it."""
         self.assertIn("TokenMon-1.14.0.zip", release.expected_assets("1.14.0")["v1.14.0"])
 
 
@@ -42,9 +42,9 @@ class MissingAssets(unittest.TestCase):
 
     def test_one_missing_file_is_named_with_its_tag(self):
         """Only the absent file is listed, prefixed by its release tag."""
-        files = set(release.expected_assets("1.14.0")["v1.14.0"]) - {"TokenMon-Swift-1.14.0.pkg"}
+        files = set(release.expected_assets("1.14.0")["v1.14.0"]) - {"TokenMon-1.14.0.pkg"}
         have = {"v1.14.0": files, "windows-v1.14.0": {"tokenmon-windows-1.14.0-x64.msi"}}
-        self.assertEqual(release.missing_assets("1.14.0", have), ["v1.14.0/TokenMon-Swift-1.14.0.pkg"])
+        self.assertEqual(release.missing_assets("1.14.0", have), ["v1.14.0/TokenMon-1.14.0.pkg"])
 
 
 class WorkspaceVersion(unittest.TestCase):
@@ -75,18 +75,10 @@ class Bump(unittest.TestCase):
         self.assertIn('version = "1.15.0"', out)
         self.assertIn('foo = { version = "1.14.0" }', out)
 
-    def test_swift_files_are_bumped(self):
-        """project.yml and the pbxproj both take the new MARKETING_VERSION, in every occurrence."""
-        yml = release.bump_text("project", '  MARKETING_VERSION: "1.14.0"\n', "1.14.0", "1.15.0")
-        self.assertEqual(yml, '  MARKETING_VERSION: "1.15.0"\n')
-        pbx = release.bump_text(
-            "pbxproj", "MARKETING_VERSION = 1.14.0;\nMARKETING_VERSION = 1.14.0;\n", "1.14.0", "1.15.0")
-        self.assertEqual(pbx.count("MARKETING_VERSION = 1.15.0;"), 2)
-
     def test_bump_fails_loudly_when_the_old_version_is_absent(self):
         """A file that does not hold the current version is an error, never a silent no-op."""
         with self.assertRaises(release.ReleaseError):
-            release.bump_text("project", 'MARKETING_VERSION: "1.0.0"', "1.14.0", "1.15.0")
+            release.bump_text("cargo", 'version = "1.0.0"', "1.14.0", "1.15.0")
 
 
 if __name__ == "__main__":

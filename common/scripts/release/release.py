@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-step TokenMon release: Swift + Rust macOS installers and the Windows MSI on
+"""One-step TokenMon release: the macOS installer and the Windows MSI on
 GitHub, then a check that the website's download buttons resolve them.
 
     python3 -I common/scripts/release/release.py preflight [--version X.Y.Z]
@@ -13,8 +13,8 @@ GitHub, then a check that the website's download buttons resolve them.
 `all --version 1.15.0` on a tree still at 1.14.0 bumps every version file,
 runs the gate, commits, pushes and waits for CI before tagging.
 
-The version is [workspace.package] version in the root Cargo.toml (kept equal to
-the Swift MARKETING_VERSION by check_versions.py; `bump` edits both). Needs `git` and an
+The version is [workspace.package] version in the root Cargo.toml, shared by the
+macOS and Windows apps. Needs `git` and an
 authenticated `gh` that can push tags here and run workflows on the website
 repo. Standard library only. Exit 0 on success, 1 on a failed check.
 """
@@ -45,14 +45,13 @@ def tags(version: str) -> tuple[str, str]:
 
 
 def expected_assets(version: str) -> dict[str, list[str]]:
-    """Files each tag's release must carry. The zip (the Rust app) is what both
-    macOS apps' in-app updaters read."""
+    """Files each tag's release must carry. The zip is what the macOS in-app
+    updater reads."""
     mac, win = tags(version)
     return {
         mac: [
             f"TokenMon-{version}.pkg",
             f"TokenMon-{version}.zip",
-            f"TokenMon-Swift-{version}.pkg",
         ],
         win: [f"tokenmon-windows-{version}-x64.msi"],
     }
@@ -112,13 +111,10 @@ def newer(version: str, current: str) -> bool:
 def bump_text(kind: str, text: str, current: str, version: str) -> str:
     """Return `text` with the app version changed; raise if the expected line is absent.
 
-    kind: "cargo" ([workspace.package] version), "project" (project.yml
-    MARKETING_VERSION) or "pbxproj" (MARKETING_VERSION = ...;).
+    kind: "cargo" ([workspace.package] version).
     """
     patterns = {
         "cargo": (rf'^version = "{re.escape(current)}"', f'version = "{version}"'),
-        "project": (rf'MARKETING_VERSION: "{re.escape(current)}"', f'MARKETING_VERSION: "{version}"'),
-        "pbxproj": (rf"MARKETING_VERSION = {re.escape(current)};", f"MARKETING_VERSION = {version};"),
     }
     pattern, repl = patterns[kind]
     new, n = re.subn(pattern, repl, text, flags=re.MULTILINE)
@@ -129,19 +125,17 @@ def bump_text(kind: str, text: str, current: str, version: str) -> str:
 
 VERSION_FILES = [
     ("cargo", "Cargo.toml"),
-    ("project", "macos/swift/project.yml"),
-    ("pbxproj", "macos/swift/TokenMon.xcodeproj/project.pbxproj"),
 ]
 
 
 def wait_for_ci(sha: str, timeout: int = 3600) -> None:
-    """Block until CI and Windows parity (and Windows CI, if it ran) on `sha` are green."""
+    """Block until CI and Translations (and Windows CI, if it ran) on `sha` are green."""
     deadline = time.time() + timeout
     while True:
         runs = [r for r in runs_for(sha) if r["event"] == "push"]
         names = {r["workflowName"]: r for r in runs}
-        wanted = [names[n] for n in ("CI", "Windows parity", "Windows CI") if n in names]
-        if all(n in names for n in ("CI", "Windows parity")) and all(r["status"] == "completed" for r in wanted):
+        wanted = [names[n] for n in ("CI", "Translations", "Windows CI") if n in names]
+        if all(n in names for n in ("CI", "Translations")) and all(r["status"] == "completed" for r in wanted):
             bad = [r["workflowName"] for r in wanted if r["conclusion"] != "success"]
             if bad:
                 raise ReleaseError(f"CI failed on {sha[:8]}: {', '.join(bad)}")
@@ -167,13 +161,11 @@ def bump(version: str) -> None:
     sh("cargo", "update", "--workspace", "--offline")
     sh("cargo", "update", "--workspace", "--offline", "--manifest-path", "common/fuzz/Cargo.toml")
     sh("make", "-C", "common", "clippy")
-    for script in ("check_versions.py", "check_parity.py"):
-        sh(sys.executable, "-I", f"common/scripts/parity/{script}")
+    sh(sys.executable, "-I", "common/scripts/i18n/check.py", "--complete")
     sh("git", "add", "-A")
     sh("git", "commit", "-q", "-m",
        f"chore(release): bump every app to {version}\n\n"
-       "Swift (MARKETING_VERSION), the Rust macOS client and the Windows app share one version.\n\n"
-       "Windows-Parity: version bump applied to Cargo.toml in the same commit")
+       "The macOS and Windows apps share one version.")
     sh("git", "push", "origin", "HEAD:master")
     print(f"bumped {current} -> {version} and pushed")
     wait_for_ci(sh("git", "rev-parse", "HEAD"))
@@ -194,18 +186,12 @@ def preflight(version: str | None) -> str:
     head = sh("git", "rev-parse", "HEAD")
     if head != sh("git", "rev-parse", "origin/master"):
         problems.append("HEAD is not origin/master (pull or push first)")
-    out = subprocess.run(
-        [sys.executable, "-I", "common/scripts/parity/check_versions.py"],
-        cwd=ROOT, capture_output=True, text=True,
-    )
-    if out.returncode != 0:
-        problems.append(out.stdout.strip() or out.stderr.strip())
     for tag in tags(version):
         if sh("git", "ls-remote", "--tags", "origin", tag):
             problems.append(f"tag {tag} already exists on origin")
     by_name = {r["workflowName"]: r for r in runs_for(head) if r["event"] == "push"}
     # "Windows CI" is path-filtered, so it may not exist on HEAD; when it does it must pass.
-    for name, required in (("CI", True), ("Windows parity", True), ("Windows CI", False)):
+    for name, required in (("CI", True), ("Translations", True), ("Windows CI", False)):
         r = by_name.get(name)
         if r is None:
             if required:
@@ -250,7 +236,7 @@ def wait_for_builds(version: str, timeout: int = 7200) -> None:
 def publish_windows(version: str) -> None:
     """Publish the Windows draft without making it 'latest'.
 
-    The Swift in-app updater reads releases/latest for TokenMon-*.zip; if the
+    The macOS in-app updater reads releases/latest for TokenMon-*.zip; if the
     Windows release became latest the Mac update check would find no file.
     """
     mac, win = tags(version)
