@@ -1,0 +1,29 @@
+name: Translations
+
+# The 49 translated catalogs must match the source strings (no missing, stale
+# or malformed entries). Runs on every pull request and on every push to master.
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: i18n-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  catalogs:
+    name: Translation catalogs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Translation catalogs match the source strings
+        run: python3 -I common/scripts/i18n/check.py --complete

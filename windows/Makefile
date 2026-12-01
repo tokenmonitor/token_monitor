@@ -136,12 +136,12 @@ endef
 define windows_only
 	@if [ "$(IS_WINDOWS)" != 1 ]; then \
 		printf "$(YELL)make $@ needs Windows$(RESET) (it builds, packages or runs TokenMon.exe).\n" >&2; \
-		printf "On macOS/Linux use: make build test lint coverage xcheck fuzz-check parity\n" >&2; \
+		printf "On macOS/Linux use: make build test lint coverage xcheck fuzz-check\n" >&2; \
 		exit 1; \
 	fi
 endef
 
-.PHONY: help version build release run run-debug smoke test clippy lint coverage fmt fuzz-check parity xcheck \
+.PHONY: help version build release run run-debug smoke test clippy lint coverage fmt fuzz-check xcheck \
 	tools installer zip dist install uninstall clean distclean
 
 ##@ Help
@@ -266,8 +266,6 @@ fmt: ## cargo fmt --all
 fuzz-check: ## Type-check the fuzz crate on stable (cargo check fuzz --bins)
 	$(CARGO) check --manifest-path $(FUZZ_MANIFEST) --bins
 
-parity: ## Check the Swift-to-Rust test parity ledger (docs/PARITY.md)
-	$(PYTHON) -I $(SCRIPTS)/parity/check_parity.py
 
 xcheck: ## clippy for x86_64-pc-windows-msvc (cargo-xwin on macOS/Linux)
 ifeq ($(IS_WINDOWS),1)

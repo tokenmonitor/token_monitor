@@ -26,7 +26,7 @@ SCRIPTS       := scripts
 FUZZ_MANIFEST := fuzz/Cargo.toml
 COV_DIR       := $(TARGET_DIR)/llvm-cov
 
-.PHONY: help test clippy lint fmt fuzz-check parity coverage
+.PHONY: help test clippy lint fmt fuzz-check coverage
 
 help: ## Show this help (default)
 	@printf "\nTokenMon shared Rust code (common/)\n\n"
@@ -61,8 +61,6 @@ fmt: ## cargo fmt --all
 fuzz-check: ## Type-check the fuzz crate on stable (cargo check fuzz --bins)
 	$(CARGO) check --manifest-path $(FUZZ_MANIFEST) --bins
 
-parity: ## Check the Swift-to-Rust test parity ledger (windows/docs/PARITY.md)
-	$(PYTHON) -I $(SCRIPTS)/parity/check_parity.py
 
 coverage: ## Line coverage per crate like CI, minus the glue in .config/coverage-excludes.txt
 	@$(CARGO) llvm-cov --version >/dev/null 2>&1 || { \
