@@ -1,119 +1,43 @@
 # Contributing to TokenMon
 
-Thanks for helping improve TokenMon. This project is a native macOS menu bar app; small, focused changes are easiest to review.
+Thanks for helping improve TokenMon. TokenMon is a menu bar / tray app written in Rust: the macOS app lives in `macos/rust/`, the Windows app in `windows/`, and the code they share in `common/`. Small, focused changes are easiest to review.
 
 ## Development setup
 
-1. Install [Xcode 16+](https://developer.apple.com/xcode/) on macOS 14+.
-2. Clone the repo and open `macos/swift/TokenMon.xcodeproj`.
-3. Select the **TokenMon** scheme → **My Mac** → Run.
+1. Install Rust with [rustup](https://rustup.rs/); the toolchain is pinned in `rust-toolchain.toml`.
+2. Clone the repo and build.
 
 ```bash
 git clone https://github.com/tokenmonitor/token_monitor.git
 cd token_monitor
-open macos/swift/TokenMon.xcodeproj
+make -C macos/rust help      # macOS (needs macOS 14+ and the Xcode command line tools)
+make -C windows help         # Windows
+make -C common help          # shared crates (any OS)
 ```
 
-After adding or removing source files, regenerate the Xcode project:
-
-```bash
-make -C macos/swift project
-```
-
-`make project` needs the XcodeGen version CI pins (`XCODEGEN_VERSION` in
-`.github/workflows/ci.yml`, currently 2.46.0) and stops with a message on any
-other version, because each release writes slightly different project files and
-CI fails the build on drift. Download the pinned release from
-<https://github.com/yonaskolb/XcodeGen/releases>; `brew install xcodegen` installs
-the latest version, which can differ.
-
-To regenerate the TokenMon app icon:
-
-```bash
-make -C macos/swift icon
-```
+`make -C macos/rust run` builds and launches the app; `make -C macos/rust run-mock` launches it against a local mock provider (no credentials, no Keychain).
 
 ## Before you open a PR
 
-The macOS app's testing rules, quality gate and project conventions are in [macos/swift/docs/DEVELOPMENT.md](macos/swift/docs/DEVELOPMENT.md).
+The Rust rules for the desktop clients are in [skills/tokenmon-rust-desktop](skills/tokenmon-rust-desktop/SKILL.md).
 
 - Keep changes focused on one concern.
 - Prefer clear commit messages that explain *why*.
-- Run the checks CI runs: `make -C macos/swift lint`, `make -C macos/swift format`, `make -C macos/swift secrets`, and the
-  full test suite. The test suite builds the app host and covers Cursor usage,
-  auth sessions, pollers, and UI behavior:
+- Run the checks CI runs:
 
 ```bash
-make -C macos/swift test
+make -C common lint test     # fmt, clippy -D warnings, tests of the shared crates
+make -C macos/rust test      # macOS client (on macOS)
+make -C windows lint test    # Windows client (on Windows)
+python3 common/scripts/i18n/check.py --complete   # translation catalogs
 ```
 
-- `make -C macos/swift test-core` is an optional, fast CLT-only smoke. It compiles the Grok
-  parsers, CSV/JSON export, and the Daily Budget preview/Thursday-week assert, and does **not**
-  cover Cursor daily quota, auth sessions, pollers, or UI. A green core run is
-  not sufficient for billing or auth changes:
+- New user-visible text goes through `tr!` (Rust) or `@tr` (Slint) so it is translated; see `common/i18n/`.
+- A behavior change in shared code (`common/`) applies to both apps; check both build.
 
-```bash
-make -C macos/swift test-core
-```
+## One version number
 
-## Windows parity (zero drift)
-
-TokenMon also has a Windows port, a Rust app under `windows/`. The two apps must
-not drift apart: every behavior change on macOS needs the same change on
-Windows, or an issue that tracks it. CI enforces this on every push and pull
-request, `master` included (`.github/workflows/windows-parity.yml`):
-
-- **Drift guard.** A change that touches the macOS app (`macos/swift/TokenMon/`,
-  `macos/swift/TokenMonTests/`, `macos/swift/Tests/`, `macos/swift/scripts/`,
-  `macos/swift/TokenMon.xcodeproj/`, `macos/swift/project.yml` or `macos/swift/Makefile`) must carry its Windows parity:
-  - When you change the body of a Swift test whose `PARITY.md` row is
-    `ported` (a new expected value, say), update that row or the Rust test it
-    names in the same change, after checking the Rust test still matches.
-    Comments and formatting don't count as a change.
-  - Any other macOS change (app code, resources, build files, test helpers)
-    needs a change under `windows/crates/` or `common/crates/` (the Rust code shared by the desktop ports) or to `windows/docs/PARITY.md`. A
-    `windows/` README or docs edit is not enough. When Windows needs nothing
-    (a macOS-only tweak), add a `Windows-Parity: <reason>` line to the pull
-    request description or commit message instead.
-  - Either rule is also met by referencing an **open** issue labeled
-    `windows-parity` (for example `Refs #123` in the pull request description,
-    or in the commit message for a direct push).
-
-  Otherwise the check fails, and its job summary lists the exact tests and
-  paths.
-- **Parity ledger.** `windows/docs/PARITY.md` has one row per Swift test (every
-  XCTest method and every `make -C macos/swift test-core` check) giving its status (`todo`,
-  `ported` or `n/a` with a reason) and the Rust test that covers it. Adding,
-  renaming or deleting a Swift test without updating the ledger fails CI.
-
-To satisfy it, do one of these:
-
-1. **Port it.** Make the same change under `windows/`, with Rust tests, and
-   update the matching `PARITY.md` rows in the same commit. See
-   `windows/docs/IMPLEMENTATION_PLAN.md`.
-2. **Track it.** If you are not porting it yourself, open an issue labeled
-   `windows-parity` that says what the Windows port must do, and reference it
-   from the pull request. For a new or renamed Swift test, also add its `todo`
-   row: `python3 common/scripts/parity/check_parity.py --print-missing-rows`
-   prints the rows to paste.
-
-A push that is already on a branch cannot carry a reference afterwards, so the
-guard fails on it and says so. Open a `windows-parity` issue that names the
-commit SHA, then re-run the failed job; an open `windows-parity` issue that
-mentions the commit satisfies the guard.
-
-The two apps also ship **one version number**: `MARKETING_VERSION` in
-`macos/swift/project.yml` and `[workspace.package] version` in `Cargo.toml` (which
-every crate and the MSI inherit) must be equal. Bump both together and refresh
-`Cargo.lock` and `common/fuzz/Cargo.lock`. CI fails on drift.
-
-Check locally before pushing:
-
-```bash
-python3 common/scripts/parity/check_parity.py
-python3 common/scripts/parity/check_versions.py
-python3 -m unittest discover -s common/scripts/parity/tests
-```
+The macOS and Windows apps ship **one version**: `[workspace.package] version` in the root `Cargo.toml`, which every crate and the MSI inherit. `make release VERSION=X.Y.Z` bumps it, refreshes `Cargo.lock` and `common/fuzz/Cargo.lock`, tags and publishes (see [skills/tokenmon-release](skills/tokenmon-release/SKILL.md)).
 
 ## Pull requests
 
