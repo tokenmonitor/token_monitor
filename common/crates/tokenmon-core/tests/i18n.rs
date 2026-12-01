@@ -92,3 +92,21 @@ fn test_every_language_has_a_readable_catalog() {
     }
     assert_eq!(shipped.len(), 49);
 }
+
+#[test]
+fn test_picker_label_has_flag_english_and_native_name() {
+    use tokenmon_core::i18n::{LOCALES, Locale};
+    let label = |code: &str| Locale::by_code(code).expect("shipped").label();
+    assert_eq!(label("en"), "🇺🇸 English");
+    assert_eq!(label("es"), "🇪🇸 Spanish / Español");
+    assert_eq!(label("ja"), "🇯🇵 Japanese / 日本語");
+    for l in LOCALES.iter() {
+        assert_eq!(
+            l.flag.chars().count(),
+            2,
+            "{} flag is two regional indicators",
+            l.code
+        );
+        assert!(!l.english_name.is_empty());
+    }
+}

@@ -5,23 +5,41 @@
 pub struct Locale {
     /// Catalog code (`"de"`), the folder name under `common/i18n`.
     pub code: &'static str,
-    /// The language's own name, shown in the language picker.
+    /// The language's name in English.
+    pub english_name: &'static str,
+    /// The flag emoji of the language's main country (the USA for English).
+    pub flag: &'static str,
+    /// The language's own name.
     pub native_name: &'static str,
     /// Written right to left.
     pub rtl: bool,
 }
 
-const fn l(code: &'static str, native_name: &'static str) -> Locale {
+const fn l(
+    code: &'static str,
+    english_name: &'static str,
+    flag: &'static str,
+    native_name: &'static str,
+) -> Locale {
     Locale {
         code,
+        english_name,
+        flag,
         native_name,
         rtl: false,
     }
 }
 
-const fn rtl(code: &'static str, native_name: &'static str) -> Locale {
+const fn rtl(
+    code: &'static str,
+    english_name: &'static str,
+    flag: &'static str,
+    native_name: &'static str,
+) -> Locale {
     Locale {
         code,
+        english_name,
+        flag,
         native_name,
         rtl: true,
     }
@@ -29,59 +47,69 @@ const fn rtl(code: &'static str, native_name: &'static str) -> Locale {
 
 /// Every language, English first, then in the order the project lists them.
 pub const LOCALES: [Locale; 50] = [
-    l("en", "English"),
-    l("es", "Español"),
-    l("de", "Deutsch"),
-    l("ja", "日本語"),
-    l("fr", "Français"),
-    l("pt", "Português"),
-    l("ru", "Русский"),
-    l("it", "Italiano"),
-    l("nl", "Nederlands"),
-    l("pl", "Polski"),
-    l("tr", "Türkçe"),
-    l("id", "Bahasa Indonesia"),
-    l("zh", "中文"),
-    rtl("fa", "فارسی"),
-    l("cs", "Čeština"),
-    l("ko", "한국어"),
-    l("vi", "Tiếng Việt"),
-    rtl("ar", "العربية"),
-    l("uk", "Українська"),
-    l("hu", "Magyar"),
-    l("sv", "Svenska"),
-    l("ro", "Română"),
-    l("el", "Ελληνικά"),
-    l("da", "Dansk"),
-    l("fi", "Suomi"),
-    rtl("he", "עברית"),
-    l("sk", "Slovenčina"),
-    l("th", "ไทย"),
-    l("bg", "Български"),
-    l("hr", "Hrvatski"),
-    l("nb", "Norsk bokmål"),
-    l("sr", "Српски"),
-    l("lt", "Lietuvių"),
-    l("sl", "Slovenščina"),
-    l("ca", "Català"),
-    l("bn", "বাংলা"),
-    l("et", "Eesti"),
-    l("no", "Norsk"),
-    l("lv", "Latviešu"),
-    l("hi", "हिन्दी"),
-    l("az", "Azərbaycanca"),
-    l("bs", "Bosanski"),
-    l("ms", "Bahasa Melayu"),
-    l("ka", "ქართული"),
-    l("uz", "Oʻzbekcha"),
-    l("is", "Íslenska"),
-    l("mk", "Македонски"),
-    l("sq", "Shqip"),
-    l("kk", "Қазақша"),
-    l("hy", "Հայերեն"),
+    l("en", "English", "🇺🇸", "English"),
+    l("es", "Spanish", "🇪🇸", "Español"),
+    l("de", "German", "🇩🇪", "Deutsch"),
+    l("ja", "Japanese", "🇯🇵", "日本語"),
+    l("fr", "French", "🇫🇷", "Français"),
+    l("pt", "Portuguese", "🇵🇹", "Português"),
+    l("ru", "Russian", "🇷🇺", "Русский"),
+    l("it", "Italian", "🇮🇹", "Italiano"),
+    l("nl", "Dutch", "🇳🇱", "Nederlands"),
+    l("pl", "Polish", "🇵🇱", "Polski"),
+    l("tr", "Turkish", "🇹🇷", "Türkçe"),
+    l("id", "Indonesian", "🇮🇩", "Bahasa Indonesia"),
+    l("zh", "Chinese", "🇨🇳", "中文"),
+    rtl("fa", "Persian", "🇮🇷", "فارسی"),
+    l("cs", "Czech", "🇨🇿", "Čeština"),
+    l("ko", "Korean", "🇰🇷", "한국어"),
+    l("vi", "Vietnamese", "🇻🇳", "Tiếng Việt"),
+    rtl("ar", "Arabic", "🇸🇦", "العربية"),
+    l("uk", "Ukrainian", "🇺🇦", "Українська"),
+    l("hu", "Hungarian", "🇭🇺", "Magyar"),
+    l("sv", "Swedish", "🇸🇪", "Svenska"),
+    l("ro", "Romanian", "🇷🇴", "Română"),
+    l("el", "Greek", "🇬🇷", "Ελληνικά"),
+    l("da", "Danish", "🇩🇰", "Dansk"),
+    l("fi", "Finnish", "🇫🇮", "Suomi"),
+    rtl("he", "Hebrew", "🇮🇱", "עברית"),
+    l("sk", "Slovak", "🇸🇰", "Slovenčina"),
+    l("th", "Thai", "🇹🇭", "ไทย"),
+    l("bg", "Bulgarian", "🇧🇬", "Български"),
+    l("hr", "Croatian", "🇭🇷", "Hrvatski"),
+    l("nb", "Norwegian Bokmål", "🇳🇴", "Norsk bokmål"),
+    l("sr", "Serbian", "🇷🇸", "Српски"),
+    l("lt", "Lithuanian", "🇱🇹", "Lietuvių"),
+    l("sl", "Slovenian", "🇸🇮", "Slovenščina"),
+    l("ca", "Catalan", "🇪🇸", "Català"),
+    l("bn", "Bengali", "🇧🇩", "বাংলা"),
+    l("et", "Estonian", "🇪🇪", "Eesti"),
+    l("no", "Norwegian", "🇳🇴", "Norsk"),
+    l("lv", "Latvian", "🇱🇻", "Latviešu"),
+    l("hi", "Hindi", "🇮🇳", "हिन्दी"),
+    l("az", "Azerbaijani", "🇦🇿", "Azərbaycanca"),
+    l("bs", "Bosnian", "🇧🇦", "Bosanski"),
+    l("ms", "Malay", "🇲🇾", "Bahasa Melayu"),
+    l("ka", "Georgian", "🇬🇪", "ქართული"),
+    l("uz", "Uzbek", "🇺🇿", "Oʻzbekcha"),
+    l("is", "Icelandic", "🇮🇸", "Íslenska"),
+    l("mk", "Macedonian", "🇲🇰", "Македонски"),
+    l("sq", "Albanian", "🇦🇱", "Shqip"),
+    l("kk", "Kazakh", "🇰🇿", "Қазақша"),
+    l("hy", "Armenian", "🇦🇲", "Հայերեն"),
 ];
 
 impl Locale {
+    /// The picker entry: `<flag> <English name> / <own name>` (the name once
+    /// when both are the same, as for English).
+    pub fn label(&self) -> String {
+        if self.english_name == self.native_name {
+            format!("{} {}", self.flag, self.english_name)
+        } else {
+            format!("{} {} / {}", self.flag, self.english_name, self.native_name)
+        }
+    }
+
     /// The locale for a catalog code.
     pub fn by_code(code: &str) -> Option<&'static Locale> {
         LOCALES.iter().find(|l| l.code == code)
