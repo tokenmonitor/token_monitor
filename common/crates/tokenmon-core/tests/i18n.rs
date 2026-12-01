@@ -100,13 +100,13 @@ fn test_picker_label_has_flag_english_and_native_name() {
     assert_eq!(label("en"), "🇺🇸 English");
     assert_eq!(label("es"), "🇪🇸 Spanish / Español");
     assert_eq!(label("ja"), "🇯🇵 Japanese / 日本語");
-    for l in LOCALES.iter() {
+    for l in &LOCALES {
         assert_eq!(
             l.flag.chars().count(),
             2,
             "{} flag is two regional indicators",
             l.code
         );
-        assert!(!l.english_name.is_empty());
+        assert_ne!(l.english_name, "");
     }
 }
