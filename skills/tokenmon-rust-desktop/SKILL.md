@@ -4,8 +4,7 @@ description: >
   Project skill for TokenMon's Rust desktop ports: the Windows tray app in
   windows/ (Rust + Slint) and the planned Linux app sharing a common/ backend.
   Covers the gate (make clippy), where logic may live, test layout, the
-  four-dimension coverage method, the macOS parity ledger and drift guard,
-  Windows-only traps, the Linux extraction plan, and how agents commit and
+  four-dimension coverage method, Windows-only traps, the Linux extraction plan, and how agents commit and
   hand off. Load together with rust-engineer (house Rust standards) and, as
   needed, rust-fuzzing, rust-concurrency-patterns and rust-performance-reviewer.
 triggers:
@@ -14,16 +13,14 @@ triggers:
   - tokenmon rust
   - windows/crates
   - common crates
-  - parity ledger
   - coverage gap
   - make clippy
 ---
 
 # TokenMon Rust desktop ports
 
-The macOS app (Swift, `macos/swift/`) is the source of truth for behavior. The
-Windows port (`windows/` plus the shared crates in `common/`, Rust + Slint)
-mirrors it test for test, and the Linux port will build on `common/` too
+The macOS app (`macos/rust/`) and the Windows app (`windows/`) are Rust + Slint
+and share the crates in `common/`; the Linux port will build on `common/` too
 (issue #71).
 This skill is the project layer on top of `rust-engineer`; where they
 disagree, this one wins for this repo.
@@ -38,8 +35,8 @@ cargo finds it from either):
    harnesses are test code). Must exit 0.
 2. `cargo test --workspace` (scope with `-p` while iterating; the full
    workspace before pushing).
-3. From the repo root: `python3 -I common/scripts/parity/check_parity.py`
-   must print `Result: PASS`.
+3. From the repo root: `python3 -I common/scripts/i18n/check.py --complete`
+   must pass (translation catalogs).
 
 Rules about the gate:
 
@@ -125,22 +122,6 @@ Honesty rules:
 - Floors (`.config/coverage-floors.toml`) only go up: 1 to 2 points
   under the lower runner, committed with the tests that earned them.
 
-## Parity with macOS
-
-- `windows/docs/PARITY.md` has exactly one row per Swift test:
-  `| <swift test id> | behavior | ws-<stream> | ported/todo/n/a | rust test path | notes |`.
-  Six cells. A row with an extra cell (`| todo | ported | path |`) still
-  parses as `todo`. Check flips with `check_parity.py`, not by eye.
-- When upstream merges, run `check_parity.py --print-missing-rows` for new
-  Swift tests and delete rows whose Swift test was removed or renamed. A
-  renamed Swift test usually means the behavior changed: update the Rust test
-  the old row pointed at.
-- The drift guard (`windows-parity.yml`) makes any macOS change carry Windows
-  changes, PARITY.md rows, a `Windows-Parity: <reason>` trailer, or a
-  reference to an open windows-parity issue.
-- Behavior that cannot match (no native tooltips in Slint, SF Symbols vs
-  Unicode glyphs) goes in PARITY.md's Divergences section with a reason.
-
 ## Windows traps already paid for
 
 - The panel must re-anchor after it first shows and on every
@@ -168,8 +149,7 @@ Honesty rules:
   portable crates need goes through a hook registered by the app at startup
   (see `register_owner_only_file_creator`), never a dependency from common
   to a per-OS crate.
-- Coverage-excludes entries, PARITY.md Rust test paths and the drift guard
-  use paths from the repo root (`common/crates/...`, `windows/crates/...`).
+- Coverage-excludes entries use paths from the repo root (`common/crates/...`, `windows/crates/...`).
 - Linux platform implementations sit behind the same traits as Windows and
   need the same hermetic tests and coverage bar.
 - Known hard parts: Wayland cannot place the panel next to the tray;

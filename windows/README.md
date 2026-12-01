@@ -9,10 +9,10 @@ One Cargo workspace at the repository root (`Cargo.toml`, `Cargo.lock`, `rust-to
 | Folder | Contents |
 |---|---|
 | `common/crates/` | Code shared by the desktop ports: `tokenmon-core`, the seven `tokenmon-provider-*` crates, `tokenmon-ui`, `tokenmon-platform` (traits, state machines, fakes and portable logic, no `unsafe`) and `tokenmon-app` (the composition root as a library) |
-| `common/fuzz/`, `common/scripts/` | The cargo-fuzz targets and corpus, and the CI and parity scripts |
+| `common/fuzz/`, `common/scripts/` | The cargo-fuzz targets and corpus, and the CI scripts |
 | `windows/crates/tokenmon-platform-windows` | The Win32/WinRT adapters (DPAPI, toasts, power events, registry and shell, appearance, WebView2) and the Windows update logic (relaunch, PE and Authenticode checks, the installer). The only crate allowed to use `unsafe` |
 | `windows/crates/tokenmon-windows` | The `TokenMon.exe` binary: Win32 shell, tray wiring and display glue |
-| `windows/installer/`, `windows/docs/`, `windows/Makefile` | The MSI and zip packaging, the specs and parity ledger, and the Windows entry point |
+| `windows/installer/`, `windows/docs/`, `windows/Makefile` | The MSI and zip packaging, the specs, and the Windows entry point |
 
 `common/Makefile` builds and tests the shared code without any Windows packaging.
 
@@ -45,7 +45,6 @@ One Cargo workspace at the repository root (`Cargo.toml`, `Cargo.lock`, `rust-to
 | `lint` | `cargo fmt --check`, clippy `-D warnings`, `cargo deny` if installed | yes |
 | `fmt` | `cargo fmt --all` | yes |
 | `fuzz-check` | `cargo check` of `fuzz/` on stable | yes |
-| `parity` | Check `docs/PARITY.md` against the Swift tests | yes |
 | `xcheck` | clippy for `x86_64-pc-windows-msvc` (through `cargo xwin` on macOS/Linux) | yes |
 | `tools` | WiX 3.14.1 and cargo-wix 0.3.9 into `.tools/`, pinned and SHA-256 checked like the release workflow; does nothing once they are there | no |
 | `installer` | Per-user MSI: `target/wix/tokenmon-windows-<version>-x64.msi` | no |

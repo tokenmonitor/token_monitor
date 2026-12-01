@@ -85,7 +85,7 @@ class SelectTest(unittest.TestCase):
         self.assertEqual(self.pick("windows/README.md", "windows/docs/spec/01.md"), [])
 
     def test_paths_outside_the_rust_workspace_are_ignored(self) -> None:
-        self.assertEqual(self.pick("macos/swift/TokenMon/App/AppModel.swift", ".github/workflows/ci.yml"), [])
+        self.assertEqual(self.pick("docs/AUTH_AND_ENDPOINTS.md", ".github/workflows/ci.yml"), [])
 
     def test_a_windows_only_crate_selects_the_targets_that_import_it(self) -> None:
         # Windows-only crates live in windows/crates; the fuzz targets that

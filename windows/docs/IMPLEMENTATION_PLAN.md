@@ -1,3 +1,5 @@
+> **Historical.** This plan drove the original Swift-to-Rust port. The Swift app and the parity ledger it mentions have since been deleted; the macOS and Windows apps are both Rust and share `common/`.
+
 # TokenMon for Windows: implementation plan
 
 The goal is a Rust system-tray app for Windows 10 and 11 (x64) with full feature parity with the macOS app and zero drift afterwards. The specs in `docs/spec/` are the source of truth for behavior. `docs/PARITY.md` maps every Swift test to the Rust test that covers it.

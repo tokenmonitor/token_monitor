@@ -34,7 +34,7 @@ ChatGPT's session cookie rolls: `/api/auth/session` returns a renewed `Set-Cooki
 
 ### Requests
 
-Provider requests go through `ProviderURLSession.shared` (`AuthenticatedRequest.swift`): an ephemeral session with no cookie jar (`httpCookieStorage = nil`, `httpShouldSetCookies = false`) and no URL cache. The stored credential is sent in an explicit `Cookie` or `Authorization` header, a provider's `Set-Cookie` never lands in a shared jar, and authenticated JSON is never written to disk. Requests carry `Accept: application/json` and `User-Agent: TokenMon/<version>`, plus the `Referer` / `Origin` the provider's own page would send.
+Provider requests go through the shared HTTP client in `common/` (`tokenmon-core`): an ephemeral session with no cookie jar (`httpCookieStorage = nil`, `httpShouldSetCookies = false`) and no URL cache. The stored credential is sent in an explicit `Cookie` or `Authorization` header, a provider's `Set-Cookie` never lands in a shared jar, and authenticated JSON is never written to disk. Requests carry `Accept: application/json` and `User-Agent: TokenMon/<version>`, plus the `Referer` / `Origin` the provider's own page would send.
 
 At launch `LegacyCacheCleanup` clears `URLCache.shared` and `HTTPCookieStorage.shared` and deletes, once each, the files `URLSession.shared` can leave for provider requests: responses in `~/Library/Caches/com.modelmonitor.app/Cache.db` and `fsCachedData/`, and cookies in the shared jar `com.modelmonitor.app.binarycookies` (under `~/Library/HTTPStorages/` or `~/Library/Cookies/`). The update check uses `URLSession.shared`, so `Cache.db` can hold the public GitHub release feed.
 
@@ -193,7 +193,7 @@ weekly caption and the Daily Budget bars.
 `current_period_start` jumping forward to a date before the previous
 `next_reset_timestamp_utc`, together with a used-% drop of at least
 `Percent.resetDropFloor`. Detection uses only those two fields; see `QuotaWindowTransition` and the data-flow notes in
-[macos/swift/docs/ARCHITECTURE.md](../macos/swift/docs/ARCHITECTURE.md). A payload whose reset instant stays put while the period
+the provider crates under `common/crates/`. A payload whose reset instant stays put while the period
 start moves still anchors the bars to the new start, over 7 bars.
 
 ## Cursor
@@ -268,4 +268,4 @@ Not a provider, but the app's only other network traffic (Settings → Check for
 | GET | `https://api.github.com/repos/<owner>/<repo>/releases/latest` | Unauthenticated |
 | GET | `https://github.com/<owner>/<repo>/releases/download/…` | Release zip / pkg; redirects are allowed only to `objects.githubusercontent.com` and `release-assets.githubusercontent.com` |
 
-See [macos/swift/docs/NOTARIZATION.md](../macos/swift/docs/NOTARIZATION.md) for how a download is verified before it is installed.
+See [macos/rust/docs/NOTARIZATION.md](../macos/rust/docs/NOTARIZATION.md) for how a download is verified before it is installed.

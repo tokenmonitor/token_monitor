@@ -6,7 +6,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 I18N = os.path.join(ROOT, "common", "i18n")
 POT = os.path.join(I18N, "tokenmon-ui.pot")
-SKIP_DIRS = {"target", ".git", ".claude", "node_modules", "swift"}
+SKIP_DIRS = {"target", ".git", ".claude", "node_modules"}
 # Rust macros/functions and Slint's @tr that take a message id literal first.
 CALL = re.compile(r'(@tr|\btr_noop!|\btr!|\btr_args|\bi18n::tr)\s*\(\s*')
 
