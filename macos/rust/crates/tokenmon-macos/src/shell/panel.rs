@@ -43,6 +43,7 @@ impl PanelWindow {
     /// Creates the window and routes its actions to `handler`.
     pub fn create(handler: &events::PanelHandler) -> Result<Self, slint::PlatformError> {
         let window = ui::PanelWindow::new()?;
+        tokenmon_ui::i18n::reapply();
         panel_style::apply(&window);
         events::connect_all(&window, handler);
         Ok(Self {

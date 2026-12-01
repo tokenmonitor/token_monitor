@@ -137,6 +137,7 @@ pub fn create_settings_window(
     vm: Arc<SettingsViewModel>,
 ) -> Result<Rc<SettingsWindow>, slint::PlatformError> {
     let w = Rc::new(SettingsWindow::new()?);
+    crate::i18n::reapply();
     apply_screen(&w, &vm.screen());
     wire(&w, &vm);
     Ok(w)

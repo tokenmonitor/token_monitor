@@ -21,6 +21,7 @@ pub use catalog::Catalog;
 pub use locale::{LOCALES, Locale, resolve};
 
 static CURRENT: RwLock<&'static str> = RwLock::new("en");
+static SYSTEM: RwLock<String> = RwLock::new(String::new());
 
 thread_local! {
     /// A per-thread override (tests, previews); wins over the process language.
@@ -34,6 +35,29 @@ pub fn language() -> &'static str {
             .read()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
     })
+}
+
+/// Records the operating system's language (a BCP-47 or POSIX tag such as
+/// `de-DE`), which [`apply_setting`] follows when the setting is empty. Set once
+/// at startup by the app shell.
+pub fn set_system_locale(tag: &str) {
+    *SYSTEM
+        .write()
+        .unwrap_or_else(std::sync::PoisonError::into_inner) = tag.to_owned();
+}
+
+/// The system language recorded by [`set_system_locale`] (empty if unset).
+pub fn system_locale() -> String {
+    SYSTEM
+        .read()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .clone()
+}
+
+/// Selects the process language from the saved setting (`""` follows the
+/// system language). Returns the code now in effect.
+pub fn apply_setting(setting: &str) -> &'static str {
+    set_language(setting, &system_locale())
 }
 
 /// Selects the process language from a user setting (`""` or `"system"` follow

@@ -6,6 +6,7 @@ pub mod bitmap;
 pub mod confirm_mac;
 pub mod dock;
 pub mod keychain_mac;
+pub mod locale_mac;
 pub mod login_item_mac;
 pub mod notify_mac;
 pub mod panel;

@@ -733,6 +733,8 @@ fn run_primary(pipe: &str, show_panel: bool, version: &str) -> ExitCode {
         Ok(app) => Rc::new(app),
         Err(e) => return fail(&StartupFailure::Assembly(e.to_string())),
     };
+    // The saved language, else Windows', before any text is built.
+    tokenmon_app::language::init(&app.settings, &system::system_locale());
     let mut tasks = app.launch();
     let parts = WindowsUpdateInstaller::production_parts(exe_path(), version);
     let updates = match parts.and_then(|(source, installer)| {
@@ -755,6 +757,16 @@ fn run_primary(pipe: &str, show_panel: bool, version: &str) -> ExitCode {
         move |_| {
             checker.settings_changed();
         },
+    );
+
+    // Choosing a language in Settings redraws the panel in it at once.
+    let _language_observer = tokenmon_app::observe::ObservationLoop::start(
+        runtime.handle(),
+        app.settings.subscribe(),
+        Duration::from_millis(100),
+        false,
+        |s| s.language.clone(),
+        move |_| with_ui(|ui| ui.render(false)),
     );
 
     // Choosing Light, Dark or System in Settings restyles the windows at once.

@@ -9,6 +9,7 @@ use std::ptr::{null, null_mut};
 use std::sync::OnceLock;
 
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, RECT, WPARAM};
+use windows_sys::Win32::Globalization::GetUserDefaultLocaleName;
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     ASFW_ANY, AllowSetForegroundWindow, BringWindowToTop, CreateWindowExW, DefWindowProcW,
@@ -38,6 +39,19 @@ pub fn error_box(title: &str, text: &str) {
             title.as_ptr(),
             MB_OK | MB_ICONERROR | MB_SETFOREGROUND,
         );
+    }
+}
+
+/// The user's Windows display language as a BCP-47 tag (`de-DE`), or empty.
+pub fn system_locale() -> String {
+    // LOCALE_NAME_MAX_LENGTH
+    let mut buf = [0u16; 85];
+    // SAFETY: `buf` is writable for the 85 UTF-16 units passed.
+    let len = unsafe { GetUserDefaultLocaleName(buf.as_mut_ptr(), 85) };
+    match usize::try_from(len) {
+        // The count includes the terminating NUL.
+        Ok(n) if n > 1 => String::from_utf16_lossy(&buf[..n - 1]),
+        _ => String::new(),
     }
 }
 

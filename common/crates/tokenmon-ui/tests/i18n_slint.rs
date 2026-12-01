@@ -31,14 +31,16 @@ fn test_selecting_a_language_translates_slint_text() {
     let w = create_settings_window(vm).unwrap();
     assert_eq!(w.get_language_label(), "Language");
 
-    assert_eq!(tokenmon_ui::i18n::apply("de", "en"), "de");
+    tokenmon_core::i18n::set_system_locale("en");
+    assert_eq!(tokenmon_ui::i18n::apply("de"), "de");
     assert_eq!(w.get_language_label(), "Sprache");
     assert_eq!(tokenmon_core::tr!("Yes"), "Ja");
 
     // The system language is used when the setting is empty.
-    assert_eq!(tokenmon_ui::i18n::apply("", "de_DE.UTF-8"), "de");
+    tokenmon_core::i18n::set_system_locale("de_DE.UTF-8");
+    assert_eq!(tokenmon_ui::i18n::apply(""), "de");
     // An unknown language falls back to English.
-    assert_eq!(tokenmon_ui::i18n::apply("xx", "en"), "en");
+    assert_eq!(tokenmon_ui::i18n::apply("xx"), "en");
     assert_eq!(w.get_language_label(), "Language");
     assert_eq!(tokenmon_core::tr!("Yes"), "Yes");
 }

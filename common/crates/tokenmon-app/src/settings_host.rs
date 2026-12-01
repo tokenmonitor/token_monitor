@@ -112,7 +112,12 @@ impl SettingsBackend for AppSettingsBackend {
             }
             SettingsChange::ChecksForUpdates(v) => s.set_checks_for_updates(v),
             SettingsChange::ThemePreference(v) => s.set_theme_preference(v),
-            SettingsChange::Language(v) => s.set_language(&v),
+            SettingsChange::Language(v) => {
+                s.set_language(&v);
+                // Takes effect at once, so the Settings window redraws in the
+                // new language right after this change.
+                tokenmon_ui::i18n::apply(&s.snapshot().language);
+            }
             SettingsChange::ActivePollSeconds(v) => s.set_active_poll_seconds(v),
             SettingsChange::IdlePollSeconds(v) => s.set_idle_poll_seconds(v),
             SettingsChange::ThresholdEnabled(v) => s.set_threshold_enabled(v),

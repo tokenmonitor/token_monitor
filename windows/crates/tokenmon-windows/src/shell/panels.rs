@@ -28,6 +28,7 @@ impl PanelWindow {
         on_close: &Rc<dyn Fn()>,
     ) -> Result<Self, slint::PlatformError> {
         let window = ui::PanelWindow::new()?;
+        tokenmon_ui::i18n::reapply();
         events::connect_all(&window, handler);
         window.set_closable(true);
         let close = Rc::clone(on_close);

@@ -12,6 +12,7 @@ pub mod alerts;
 pub mod app;
 pub mod daily;
 pub mod flush;
+pub mod language;
 pub mod logging;
 pub mod model;
 pub mod observe;

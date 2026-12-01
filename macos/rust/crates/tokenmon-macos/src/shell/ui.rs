@@ -222,6 +222,8 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
+    // The saved language, else the system's, before any text is built.
+    tokenmon_app::language::init(&app.settings, &super::locale_mac::system_locale());
     if real {
         import_swift_prefs_once(&dir, &app);
         if let Some(p) = options
