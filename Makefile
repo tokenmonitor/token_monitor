@@ -1,4 +1,4 @@
-# Makefile - repository-wide release tasks. The per-app Makefiles are in macos/swift/,
+# Makefile - repository-wide release tasks. The per-app Makefiles are in
 # macos/rust/, windows/ and common/ (run them as `make -C <folder> <target>`).
 #
 #   make release VERSION=1.15.0   # bump, tag, build every installer, publish, verify the website
@@ -38,6 +38,6 @@ release-publish: ## Publish the Windows draft (not "latest") and mark the v rele
 release-verify: ## Check every release file, then run the website's live download check
 	@$(RELEASE) verify
 
-installers: ## Dry run: build the Swift pkg, Rust pkg and Windows MSI in CI, publish nothing
+installers: ## Dry run: build the macOS pkg and Windows MSI in CI, publish nothing
 	@gh workflow run build-installers.yml --ref master
 	@echo "Started. Watch: gh run list -R tokenmonitor/token_monitor --workflow build-installers.yml --limit 1"

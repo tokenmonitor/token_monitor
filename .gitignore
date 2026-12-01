@@ -2,14 +2,9 @@
 build/
 .build/
 dist/
-DerivedData/
-*.xcuserstate
-xcuserdata/
 *.app
 *.zip
 *.dmg
-*.xcarchive
-.swiftpm/
 
 # Auth / secrets
 auth_*.dat

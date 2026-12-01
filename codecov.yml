@@ -11,16 +11,3 @@ coverage:
       default:
         target: 50%
         only_pulls: true
-
-# CI uploads LCOV for the app target only (macos/swift/scripts/xccov_to_lcov.py), so only
-# app sources count. UI-only files without tests are excluded: SwiftUI views
-# and the custom-drawn rows, bars, and charts listed by name. Files with unit
-# tests (for example SegmentedUsageBar.swift) stay in.
-ignore:
-  - "macos/swift/TokenMonTests/**"
-  - "macos/swift/Tests/**"
-  - "macos/swift/TokenMon/App/AppDelegate.swift"
-  - "macos/swift/TokenMon/**/*View.swift"
-  - "macos/swift/TokenMon/UI/MenuBar/CategoryRow.swift"
-  - "macos/swift/TokenMon/Providers/OpenCode/OpenCodeLimitBar.swift"
-  - "macos/swift/TokenMon/Features/Overview/OverviewHourlyUsageChart.swift"
