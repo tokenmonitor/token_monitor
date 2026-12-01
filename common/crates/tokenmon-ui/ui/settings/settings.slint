@@ -284,6 +284,8 @@ export component SettingsWindow inherits Window {
     in-out property <int> theme-index;
     in-out property <int> language-index;
     in property <[string]> language-names;
+    /// The "Language" row title (a property so tests can read the translation).
+    out property <string> language-label: @tr("Language");
     in property <string> version-text;
     in property <string> update-action-title;
     in property <bool> update-can-act;
@@ -426,7 +428,7 @@ export component SettingsWindow inherits Window {
                     }
                     Row {
                         Text {
-                            text: @tr("Language");
+                            text: root.language-label;
                             vertical-alignment: center;
                             horizontal-stretch: 1;
                         }
