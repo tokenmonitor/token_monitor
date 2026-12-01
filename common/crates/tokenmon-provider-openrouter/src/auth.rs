@@ -74,10 +74,12 @@ pub enum SaveKeyError {
 
 impl fmt::Display for SaveKeyError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Self::Empty => "Enter an OpenRouter API key.",
-            Self::NotKeyShaped => "That doesn't look like an OpenRouter key (expected sk-or-…).",
-            Self::StoreFailed => tokenmon_core::VAULT_UNAVAILABLE_MESSAGE,
+        f.write_str(&match self {
+            Self::Empty => tokenmon_core::tr!("Enter an OpenRouter API key."),
+            Self::NotKeyShaped => {
+                tokenmon_core::tr!("That doesn't look like an OpenRouter key (expected sk-or-…).")
+            }
+            Self::StoreFailed => tokenmon_core::vault_unavailable_message(),
         })
     }
 }

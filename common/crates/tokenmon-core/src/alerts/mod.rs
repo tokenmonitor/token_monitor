@@ -22,7 +22,7 @@ pub const REARM_DROP_POINTS: f64 = 5.0;
 /// Slack (seconds) when deciding that a reset time belongs to a later period.
 pub const PERIOD_SLACK_SECONDS: f64 = 3600.0;
 /// Notification title.
-pub const ALERT_TITLE: &str = "TokenMon Alert";
+pub const ALERT_TITLE: &str = crate::tr_noop!("TokenMon Alert");
 
 const NOTIFIED_PREFIX: &str = "thresholdNotified.";
 const PERIOD_PREFIX: &str = "thresholdNotifiedResetsAt.";
@@ -44,6 +44,11 @@ impl ThresholdAlert {
         ALERT_TITLE
     }
 
+    /// The notification title in the current language.
+    pub fn localized_title(&self) -> String {
+        crate::i18n::tr(ALERT_TITLE).into_owned()
+    }
+
     /// The notification body, e.g. `Weekly SuperGrok usage is at 85% (threshold 80%).`
     ///
     /// # Examples
@@ -56,14 +61,21 @@ impl ThresholdAlert {
     /// assert_eq!(a.body(), "Weekly SuperGrok usage is at 85% (threshold 80%).");
     /// ```
     pub fn body(&self) -> String {
-        let subject = match self.provider {
-            ProviderId::Grok => "Weekly SuperGrok usage".to_owned(),
-            other => format!("{} usage", other.display_name()),
-        };
-        format!(
-            "{subject} is at {:.0}% (threshold {:.0}%).",
-            self.used_percent, self.threshold
-        )
+        let used = format!("{:.0}", self.used_percent);
+        let threshold = format!("{:.0}", self.threshold);
+        match self.provider {
+            ProviderId::Grok => crate::tr!(
+                "Weekly SuperGrok usage is at {}% (threshold {}%).",
+                used,
+                threshold
+            ),
+            other => crate::tr!(
+                "{} usage is at {}% (threshold {}%).",
+                other.display_name(),
+                used,
+                threshold
+            ),
+        }
     }
 
     /// The request id / toast tag: `<provider>-usage-threshold-<Int(threshold)>`.

@@ -92,17 +92,20 @@ fn custom_bad_response(message: String) -> ProviderError {
 
 /// `grokHTTPStatus`: a body-free "Usage request failed (HTTP n)." error.
 pub fn http_status_error(code: i64) -> ProviderError {
-    custom_bad_response(format!("Usage request failed (HTTP {code})."))
+    custom_bad_response(tokenmon_core::tr!("Usage request failed (HTTP {}).", code))
 }
 
 /// `grokDecoding`: "Could not parse usage response: detail".
 pub fn decoding_error(detail: &str) -> ProviderError {
-    custom_bad_response(format!("Could not parse usage response: {detail}"))
+    custom_bad_response(tokenmon_core::tr!(
+        "Could not parse usage response: {}",
+        detail
+    ))
 }
 
 /// `grokEmptyResponse`.
 pub fn empty_response_error() -> ProviderError {
-    custom_bad_response("Empty usage response from Grok.".to_owned())
+    custom_bad_response(tokenmon_core::tr!("Empty usage response from Grok."))
 }
 
 /// Maps an enum value of field 1 inside a field-7 message to `(id, name)`.

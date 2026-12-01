@@ -53,13 +53,13 @@ const PROGRESS_INTERVAL: std::os::raw::c_int = 1000;
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
 pub enum DbError {
     /// No `opencode.db` at the probed path.
-    #[error("OpenCode usage database not found at {0}. Install and use OpenCode to track usage.")]
+    #[error("{}", tokenmon_core::tr!("OpenCode usage database not found at {}. Install and use OpenCode to track usage.", .0))]
     Missing(String),
     /// SQLite refused to open the file.
-    #[error("Could not open the OpenCode usage database: {0}")]
+    #[error("{}", tokenmon_core::tr!("Could not open the OpenCode usage database: {}", .0))]
     OpenFailed(String),
     /// A statement failed, including BUSY past the timeout and corruption.
-    #[error("Could not read OpenCode usage: {0}")]
+    #[error("{}", tokenmon_core::tr!("Could not read OpenCode usage: {}", .0))]
     QueryFailed(String),
 }
 

@@ -42,17 +42,23 @@ impl UsagePool {
     #[must_use]
     pub fn display_name(self) -> &'static str {
         match self {
-            Self::Hourly => "Hourly",
-            Self::Weekly => "Weekly",
-            Self::Monthly => "Monthly",
-            Self::Mixed => "Mixed",
+            Self::Hourly => crate::tr_noop!("Hourly"),
+            Self::Weekly => crate::tr_noop!("Weekly"),
+            Self::Monthly => crate::tr_noop!("Monthly"),
+            Self::Mixed => crate::tr_noop!("Mixed"),
         }
+    }
+
+    /// [`Self::display_name`] in the current language.
+    #[must_use]
+    pub fn localized_name(self) -> String {
+        crate::i18n::tr(self.display_name()).into_owned()
     }
 
     /// Section-header text, `"Usage Pool <display name>"`.
     #[must_use]
     pub fn section_title(self) -> String {
-        format!("Usage Pool {}", self.display_name())
+        crate::tr!("Usage Pool {}", self.localized_name())
     }
 
     /// Collapses the cadences a provider exposes: exactly one unique value keeps

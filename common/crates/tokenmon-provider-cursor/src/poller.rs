@@ -37,7 +37,7 @@ use crate::publish::{PreviousPublish, account_email_changed, carry_over, cycle_l
 
 const CTX: ProviderErrorContext = ProviderErrorContext::Cursor;
 /// Label shown under the panel's data.
-pub const DATA_SOURCE_LABEL: &str = "Cursor dashboard";
+pub const DATA_SOURCE_LABEL: &str = tokenmon_core::tr_noop!("Cursor dashboard");
 
 /// One fetch with the given cookie header (live: [`CursorUsageClient`];
 /// tests: a fake).

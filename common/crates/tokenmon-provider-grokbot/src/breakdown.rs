@@ -76,11 +76,11 @@ impl GrokbotUsageSource {
     /// The Grok Bot app's label for the source.
     pub fn display_name(self) -> &'static str {
         match self {
-            Self::User => "You",
-            Self::Automation => "Routines",
-            Self::Agent => "Bot to Bot",
-            Self::Group => "Group chats",
-            Self::Other => "Other",
+            Self::User => tokenmon_core::tr_noop!("You"),
+            Self::Automation => tokenmon_core::tr_noop!("Routines"),
+            Self::Agent => tokenmon_core::tr_noop!("Bot to Bot"),
+            Self::Group => tokenmon_core::tr_noop!("Group chats"),
+            Self::Other => tokenmon_core::tr_noop!("Other"),
         }
     }
 

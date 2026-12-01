@@ -101,7 +101,7 @@ fn test_provider_context_strings() {
         assert_eq!(ProviderError::Unauthorized(ctx).to_string(), unauth);
     }
     assert_eq!(
-        Ctx::Grokbot.forbidden_message(),
+        Ctx::Grokbot.forbidden_message().as_deref(),
         Some("Grok Bot is not available on this Cursor account.")
     );
     assert_eq!(Ctx::Claude.forbidden_message(), None);

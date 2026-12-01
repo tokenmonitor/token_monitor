@@ -23,19 +23,19 @@ use thiserror::Error;
 #[derive(Debug, Clone, PartialEq, Error)]
 pub enum UsageError {
     /// No stored credentials.
-    #[error("Sign in to load usage.")]
+    #[error("{}", crate::tr!("Sign in to load usage."))]
     NotSignedIn,
     /// The server rejected the credentials (HTTP 401 or equivalent).
-    #[error("Session expired. Sign in again.")]
+    #[error("{}", crate::tr!("Session expired. Sign in again."))]
     Unauthorized,
     /// Transport failure (DNS, TLS, timeout, connection reset).
-    #[error("Network error: {0}")]
+    #[error("{}", crate::tr!("Network error: {}", .0))]
     Network(String),
     /// The server answered, but not with something usable.
-    #[error("Response error: {0}")]
+    #[error("{}", crate::tr!("Response error: {}", .0))]
     BadResponse(String),
     /// HTTP 429 or equivalent; `retry_after` is the server's hint in seconds.
-    #[error("Rate limited. Retrying later.")]
+    #[error("{}", crate::tr!("Rate limited. Retrying later."))]
     RateLimited {
         /// Server-provided delay in seconds, when present and sane.
         retry_after: Option<f64>,
@@ -103,34 +103,42 @@ impl ProviderErrorContext {
     }
 
     /// Message for [`ProviderError::NotSignedIn`].
-    pub const fn not_signed_in_message(self) -> &'static str {
+    pub fn not_signed_in_message(self) -> String {
         match self {
-            Self::Claude => "Sign in to Claude to load usage.",
-            Self::ChatGpt => "Sign in to ChatGPT to load usage.",
-            Self::Cursor => "Sign in to Cursor to load usage.",
-            Self::Grok => "Sign in to grok.com to load usage.",
-            Self::Grokbot => "Sign in to Cursor to load your Grokbot allowance.",
-            Self::OpenCode => "Sign in to the OpenCode console to load official Go usage.",
-            Self::OpenRouter => "Add an OpenRouter API key to load usage.",
+            Self::Claude | Self::ChatGpt | Self::Cursor => {
+                crate::tr!("Sign in to {} to load usage.", self.display_name())
+            }
+            Self::Grok => crate::tr!("Sign in to {} to load usage.", "grok.com"),
+            Self::Grokbot => crate::tr!("Sign in to Cursor to load your Grokbot allowance."),
+            Self::OpenCode => {
+                crate::tr!("Sign in to the OpenCode console to load official Go usage.")
+            }
+            Self::OpenRouter => crate::tr!("Add an OpenRouter API key to load usage."),
         }
     }
 
     /// Message for [`ProviderError::Unauthorized`].
-    pub const fn unauthorized_message(self) -> &'static str {
+    pub fn unauthorized_message(self) -> String {
         match self {
-            Self::Claude => "Claude session expired. Sign in again.",
-            Self::ChatGpt => "ChatGPT session expired. Sign in again.",
-            Self::Cursor | Self::Grokbot => "Cursor session expired. Sign in again.",
-            Self::Grok => "Session expired. Please sign in again.",
-            Self::OpenCode => "OpenCode console session expired. Sign in again.",
-            Self::OpenRouter => "OpenRouter rejected the API key. Check or replace it.",
+            Self::Claude | Self::ChatGpt | Self::OpenCode => {
+                crate::tr!("{} session expired. Sign in again.", self.display_name())
+            }
+            Self::Cursor | Self::Grokbot => {
+                crate::tr!("{} session expired. Sign in again.", "Cursor")
+            }
+            Self::Grok => crate::tr!("Session expired. Please sign in again."),
+            Self::OpenRouter => {
+                crate::tr!("OpenRouter rejected the API key. Check or replace it.")
+            }
         }
     }
 
     /// Message for a 403 where the provider defines one (only Grokbot does).
-    pub const fn forbidden_message(self) -> Option<&'static str> {
+    pub fn forbidden_message(self) -> Option<String> {
         match self {
-            Self::Grokbot => Some("Grok Bot is not available on this Cursor account."),
+            Self::Grokbot => Some(crate::tr!(
+                "Grok Bot is not available on this Cursor account."
+            )),
             _ => None,
         }
     }
@@ -161,10 +169,10 @@ pub enum ProviderError {
     #[error("{}", .0.unauthorized_message())]
     Unauthorized(ProviderErrorContext),
     /// Unusable response.
-    #[error("{} response error: {}", .0.display_name(), .1)]
+    #[error("{}", crate::tr!("{} response error: {}", .0.display_name(), .1))]
     BadResponse(ProviderErrorContext, String),
     /// Transport failure.
-    #[error("{} network error: {}", .0.display_name(), .1)]
+    #[error("{}", crate::tr!("{} network error: {}", .0.display_name(), .1))]
     Network(ProviderErrorContext, String),
     /// Pre-worded message that keeps the originating [`UsageError`] so that
     /// `retry_after` survives (used for rate limiting).
@@ -177,7 +185,7 @@ pub enum ProviderError {
     },
     /// The request future was cancelled (see `with_cancellation`). Pollers
     /// classify this as a skipped refresh, not a failure.
-    #[error("Request cancelled")]
+    #[error("{}", crate::tr!("Request cancelled"))]
     Cancelled,
 }
 
@@ -214,7 +222,7 @@ impl ProviderError {
             UsageError::Network(m) => Self::Network(context, m),
             UsageError::BadResponse(m) => Self::BadResponse(context, m),
             UsageError::RateLimited { .. } => Self::Custom {
-                message: format!(
+                message: crate::tr!(
                     "{} is rate limiting requests. Retrying later.",
                     context.display_name()
                 ),

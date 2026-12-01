@@ -46,13 +46,13 @@ impl UsageWindow {
         };
         // Integer form of the Swift `hours` switch (exact for every i64).
         if seconds == 168 * 3600 {
-            "Weekly".to_owned()
+            tokenmon_core::tr!("Weekly")
         } else if seconds == 24 * 3600 {
-            "Daily".to_owned()
+            tokenmon_core::tr!("Daily")
         } else if seconds < 24 * 3600 && seconds % 3600 == 0 {
-            format!("{}-Hour Window", seconds / 3600)
+            tokenmon_core::tr!("{}-Hour Window", seconds / 3600)
         } else if seconds % (24 * 3600) == 0 {
-            format!("{}-Day Window", seconds / (24 * 3600))
+            tokenmon_core::tr!("{}-Day Window", seconds / (24 * 3600))
         } else {
             fallback.to_owned()
         }

@@ -251,12 +251,12 @@ pub fn json_object(
         }
         return Err(ProviderError::BadResponse(
             context,
-            "Unexpected HTML response".into(),
+            crate::tr!("Unexpected HTML response"),
         ));
     }
     Err(ProviderError::BadResponse(
         context,
-        "Malformed response body".into(),
+        crate::tr!("Malformed response body"),
     ))
 }
 
@@ -582,7 +582,7 @@ impl ProviderHttp {
         {
             response_headers.remove(SET_COOKIE);
         }
-        let too_large = || ProviderError::BadResponse(ctx, "Response too large".to_owned());
+        let too_large = || ProviderError::BadResponse(ctx, crate::tr!("Response too large"));
         if response
             .content_length()
             .is_some_and(|n| usize::try_from(n).map_or(true, |n| n > limit))
@@ -614,8 +614,8 @@ impl ProviderHttp {
             && let Some(message) = ctx.forbidden_message()
         {
             return Err(ProviderError::Custom {
-                message: message.to_owned(),
-                usage: UsageError::BadResponse(message.to_owned()),
+                message: message.clone(),
+                usage: UsageError::BadResponse(message),
             });
         }
         match response_error(status, headers, body, self.clock.now()) {

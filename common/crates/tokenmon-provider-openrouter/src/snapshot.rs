@@ -20,8 +20,8 @@ impl BudgetSource {
     /// Panel meta label.
     pub const fn label(self) -> &'static str {
         match self {
-            Self::AccountCredits => "Account credits",
-            Self::KeyLimit => "Key limit",
+            Self::AccountCredits => tokenmon_core::tr_noop!("Account credits"),
+            Self::KeyLimit => tokenmon_core::tr_noop!("Key limit"),
         }
     }
 }
@@ -271,9 +271,9 @@ impl OpenRouterSnapshot {
     /// Title of the budget stat card.
     pub const fn budget_stat_title(&self) -> &'static str {
         match self.budget_source {
-            Some(BudgetSource::AccountCredits) => "Credits purchased",
-            Some(BudgetSource::KeyLimit) => "Key spending limit",
-            None => "Credit limit",
+            Some(BudgetSource::AccountCredits) => tokenmon_core::tr_noop!("Credits purchased"),
+            Some(BudgetSource::KeyLimit) => tokenmon_core::tr_noop!("Key spending limit"),
+            None => tokenmon_core::tr_noop!("Credit limit"),
         }
     }
 }

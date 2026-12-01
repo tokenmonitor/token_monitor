@@ -76,13 +76,17 @@ impl ClaudeUsageMonth {
     /// The month's English name, e.g. `November`.
     #[must_use]
     pub fn name(self) -> String {
-        self.start.format("%B").to_string()
+        tokenmon_core::util::Format::month_name(self.start.month())
     }
 
     /// A day of this calendar as a short date, e.g. `Oct 9`.
     #[must_use]
     pub fn short_date(self, date: NaiveDate) -> String {
-        date.format("%b %-d").to_string()
+        tokenmon_core::tr!(
+            "{} {}",
+            tokenmon_core::util::Format::month_abbreviation(date.month()),
+            date.day()
+        )
     }
 
     /// The days of this month from `since` to its end, e.g. `Oct 9–31`, or

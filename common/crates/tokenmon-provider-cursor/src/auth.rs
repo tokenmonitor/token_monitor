@@ -56,9 +56,9 @@ pub fn cursor_auth_config() -> AuthConfig {
         account_identity_cookie: None,
         max_attempts: 4,
         retry_delay: AuthConfig::DEFAULT_RETRY_DELAY,
-        failure_message: "No Cursor session cookie found. Finish signing in until you see the \
-                          usage dashboard, then click Capture Session."
-            .to_owned(),
+        failure_message: tokenmon_core::tr!(
+            "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
+        ),
     }
 }
 
@@ -68,9 +68,11 @@ pub struct CursorSignIn;
 
 impl CursorSignIn {
     /// Window title.
-    pub const TITLE: &'static str = "Sign in to Cursor";
+    pub const TITLE: &'static str = tokenmon_core::tr_noop!("Sign in to Cursor");
     /// Window subtitle.
-    pub const SUBTITLE: &'static str = "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard.";
+    pub const SUBTITLE: &'static str = tokenmon_core::tr_noop!(
+        "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
+    );
     /// First page loaded.
     pub const START_URL: &'static str = "https://cursor.com/dashboard/usage";
     /// Delay between reaching the return page and capturing cookies.

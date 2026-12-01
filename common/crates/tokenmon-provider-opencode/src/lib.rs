@@ -28,30 +28,36 @@ mod tables;
 /// Caption strings shown when the console is unavailable (spec 03 section 3.10).
 pub mod captions {
     /// No cookie at all.
-    pub const NO_COOKIE: &str =
-        "Showing local estimate. Sign in to OpenCode for official Go usage.";
+    pub const NO_COOKIE: &str = tokenmon_core::tr_noop!(
+        "Showing local estimate. Sign in to OpenCode for official Go usage."
+    );
     /// Session invalidated after repeated 401/403.
-    pub const SESSION_EXPIRED: &str = "Console session expired \u{2014} showing local estimate. Sign in again for official numbers.";
+    pub const SESSION_EXPIRED: &str = tokenmon_core::tr_noop!(
+        "Console session expired — showing local estimate. Sign in again for official numbers."
+    );
     /// Any other console failure.
-    pub const FETCH_FAILED: &str = "Console fetch failed \u{2014} showing local estimate.";
+    pub const FETCH_FAILED: &str =
+        tokenmon_core::tr_noop!("Console fetch failed — showing local estimate.");
     /// Local database could not be read.
-    pub const LOCAL_UNREADABLE: &str = "Could not read local OpenCode usage.";
+    pub const LOCAL_UNREADABLE: &str =
+        tokenmon_core::tr_noop!("Could not read local OpenCode usage.");
     /// Panel caption under the bars when estimated.
     pub const ESTIMATED_BAR: &str =
-        "Estimated from local sessions \u{2014} sign in for console accuracy.";
+        tokenmon_core::tr_noop!("Estimated from local sessions — sign in for console accuracy.");
     /// Data source label for console data.
-    pub const SOURCE_CONSOLE: &str = "OpenCode console";
+    pub const SOURCE_CONSOLE: &str = tokenmon_core::tr_noop!("OpenCode console");
     /// Data source label for local data.
-    pub const SOURCE_LOCAL: &str = "Local estimate";
+    pub const SOURCE_LOCAL: &str = tokenmon_core::tr_noop!("Local estimate");
 
     /// Caption for the local-fallback state.
-    pub fn fallback_error(has_cookie: bool, needs_sign_in: bool) -> &'static str {
-        if !has_cookie {
+    pub fn fallback_error(has_cookie: bool, needs_sign_in: bool) -> String {
+        let message = if !has_cookie {
             NO_COOKIE
         } else if needs_sign_in {
             SESSION_EXPIRED
         } else {
             FETCH_FAILED
-        }
+        };
+        tokenmon_core::i18n::tr(message).into_owned()
     }
 }

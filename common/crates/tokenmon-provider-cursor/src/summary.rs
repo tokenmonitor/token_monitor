@@ -41,11 +41,11 @@ pub fn parse_summary(
         Ok(Value::Object(root)) => Ok(parse_summary_object(&root, fetched_at)),
         Ok(_) => Err(ProviderError::BadResponse(
             CTX,
-            "Expected JSON object".to_owned(),
+            tokenmon_core::tr!("Expected JSON object"),
         )),
         Err(_) => Err(ProviderError::BadResponse(
             CTX,
-            "Malformed response body".to_owned(),
+            tokenmon_core::tr!("Malformed response body"),
         )),
     }
 }

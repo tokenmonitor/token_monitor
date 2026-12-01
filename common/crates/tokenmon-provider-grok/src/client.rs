@@ -183,7 +183,10 @@ pub fn is_bot_challenge(response: &HttpResponse) -> bool {
 
 /// The transient error for a bot challenge.
 pub fn bot_challenge_error(status: u16) -> ProviderError {
-    let message = format!("Request blocked by a bot-protection check (HTTP {status}). Retrying.");
+    let message = tokenmon_core::tr!(
+        "Request blocked by a bot-protection check (HTTP {}). Retrying.",
+        status
+    );
     ProviderError::Custom {
         usage: UsageError::BadResponse(message.clone()),
         message,

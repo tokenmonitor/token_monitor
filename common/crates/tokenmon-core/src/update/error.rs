@@ -20,13 +20,13 @@ use thiserror::Error;
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
 pub enum UpdateError {
     /// Transport failure (DNS, TLS, timeout).
-    #[error("Update check failed: {0}")]
+    #[error("{}", crate::tr!("Update check failed: {}", .0))]
     Network(String),
     /// The server answered with something unusable.
-    #[error("Update check failed: {0}")]
+    #[error("{}", crate::tr!("Update check failed: {}", .0))]
     BadResponse(String),
     /// HTTP 403 from GitHub, which in practice means the unauthenticated rate limit.
-    #[error("Update check failed: GitHub rate limit reached; will retry later")]
+    #[error("{}", crate::tr!("Update check failed: GitHub rate limit reached; will retry later"))]
     RateLimited,
 }
 
@@ -58,18 +58,18 @@ impl UpdateError {
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
 pub enum InstallError {
     /// The download failed or was refused.
-    #[error("Could not download the update: {0}")]
+    #[error("{}", crate::tr!("Could not download the update: {}", .0))]
     Download(String),
     /// The archive could not be read or was refused.
-    #[error("Could not read the update: {0}")]
+    #[error("{}", crate::tr!("Could not read the update: {}", .0))]
     Archive(String),
     /// Checksum or signature verification failed.
-    #[error("The update failed verification: {0}")]
+    #[error("{}", crate::tr!("The update failed verification: {}", .0))]
     Verification(String),
     /// Staging, swapping or launching failed.
-    #[error("Could not install the update: {0}")]
+    #[error("{}", crate::tr!("Could not install the update: {}", .0))]
     Install(String),
     /// The running executable cannot be replaced from where it lives.
-    #[error("TokenMon cannot replace itself from this folder.")]
+    #[error("{}", crate::tr!("TokenMon cannot replace itself from this folder."))]
     NotWritable,
 }

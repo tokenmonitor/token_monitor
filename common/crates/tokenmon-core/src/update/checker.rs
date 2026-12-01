@@ -86,13 +86,13 @@ impl UpdateState {
     /// Button title, in priority order: installing, checking, update, check.
     pub fn action_title(&self) -> String {
         if self.is_installing {
-            "Installing update…".to_owned()
+            crate::tr!("Installing update…")
         } else if self.is_checking {
-            "Checking for updates…".to_owned()
+            crate::tr!("Checking for updates…")
         } else if let Some(r) = &self.available_release {
-            format!("Update to {}…", r.version)
+            crate::tr!("Update to {}…", r.version)
         } else {
-            "Check for Updates".to_owned()
+            crate::tr!("Check for Updates")
         }
     }
 
@@ -196,7 +196,8 @@ impl UpdateChecker {
         let Some(current) = self.current.clone() else {
             if user_initiated && !self.state().is_checking {
                 self.update(|s| {
-                    s.status_message = Some("This build has no version number to compare.".into());
+                    s.status_message =
+                        Some(crate::tr!("This build has no version number to compare."));
                 });
             }
             return;
@@ -231,7 +232,7 @@ impl UpdateChecker {
                 Ok(release) => {
                     s.last_error = None;
                     s.status_message = match (&release, user_initiated) {
-                        (None, true) => Some("You're up to date.".to_owned()),
+                        (None, true) => Some(crate::tr!("You're up to date.")),
                         _ => None,
                     };
                     s.available_release = release;
@@ -290,24 +291,26 @@ impl UpdateChecker {
         );
         let Some((asset, kind)) = chosen else {
             let message = if release.archive.is_some() {
-                "TokenMon cannot replace itself from this folder."
+                crate::tr!("TokenMon cannot replace itself from this folder.")
             } else {
-                "No installer was published — opening the release page."
+                crate::tr!("No installer was published — opening the release page.")
             };
-            self.fall_back_to_page(release, message);
+            self.fall_back_to_page(release, &message);
             return false;
         };
         let Some(expected) = asset.sha256.clone() else {
             self.fall_back_to_page(
                 release,
-                "The release has no checksum to verify — opening the release page.",
+                &crate::tr!("The release has no checksum to verify — opening the release page."),
             );
             return false;
         };
         let Some(current) = self.current.clone() else {
             self.fall_back_to_page(
                 release,
-                "This build has no version number to check against — opening the release page.",
+                &crate::tr!(
+                    "This build has no version number to check against — opening the release page."
+                ),
             );
             return false;
         };
@@ -322,7 +325,7 @@ impl UpdateChecker {
             Ok(InstallOutcome::Relaunching) => true,
             Ok(InstallOutcome::InstalledNeedsManualRestart) => {
                 self.update(|s| {
-                    s.status_message = Some(format!(
+                    s.status_message = Some(crate::tr!(
                         "TokenMon {} is installed. Quit and reopen TokenMon to finish.",
                         release.version
                     ));

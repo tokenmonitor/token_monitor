@@ -83,7 +83,7 @@ impl UsageSource {
     pub fn tag(self) -> Option<String> {
         match self {
             Self::Account => None,
-            Self::ThisComputer => Some(format!("This {}", Self::computer_name())),
+            Self::ThisComputer => Some(crate::tr!("This {}", Self::computer_name())),
         }
     }
 
@@ -93,14 +93,17 @@ impl UsageSource {
     pub fn location_phrase(self) -> Option<String> {
         match self {
             Self::Account => None,
-            Self::ThisComputer => Some(format!("on this {}", Self::computer_name())),
+            Self::ThisComputer => Some(crate::tr!("on this {}", Self::computer_name())),
         }
     }
 
     /// The words after a token count: "tokens", or "tokens on this PC".
     #[must_use]
     pub fn tokens_unit(self) -> String {
-        self.qualifying("tokens")
+        match self {
+            Self::Account => crate::tr!("tokens"),
+            Self::ThisComputer => crate::tr!("tokens on this {}", Self::computer_name()),
+        }
     }
 
     /// `text` followed by [`location_phrase`](Self::location_phrase) when
@@ -108,9 +111,9 @@ impl UsageSource {
     /// speak local sections this way.
     #[must_use]
     pub fn qualifying(self, text: &str) -> String {
-        match self.location_phrase() {
-            Some(phrase) => format!("{text} {phrase}"),
-            None => text.to_owned(),
+        match self {
+            Self::Account => text.to_owned(),
+            Self::ThisComputer => crate::tr!("{} on this {}", text, Self::computer_name()),
         }
     }
 }

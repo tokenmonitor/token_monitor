@@ -140,7 +140,7 @@ pub fn parse_go_meters(data: &[u8]) -> Result<GoMeters, ProviderError> {
     let Some(root) = root.as_object() else {
         return Err(ProviderError::BadResponse(
             CTX,
-            "Unrecognized Go status response.".into(),
+            tokenmon_core::tr!("Unrecognized Go status response."),
         ));
     };
     let Some(access) = root.get("access").and_then(Value::as_object) else {
@@ -166,7 +166,7 @@ pub fn parse_orgs(data: &[u8]) -> Result<Vec<String>, ProviderError> {
     let Ok(Value::Array(rows)) = serde_json::from_slice::<Value>(data) else {
         return Err(ProviderError::BadResponse(
             CTX,
-            "Could not read OpenCode workspaces.".into(),
+            tokenmon_core::tr!("Could not read OpenCode workspaces."),
         ));
     };
     Ok(rows
@@ -216,7 +216,10 @@ fn check(resp: ConsoleResponse, org_id: Option<&str>) -> Result<Vec<u8>, GetErro
     if resp.cf_mitigated || (s == 403 && resp.is_html) {
         return Err(ProviderError::BadResponse(
             CTX,
-            format!("Request blocked by a bot-protection check (HTTP {s}). Retrying."),
+            tokenmon_core::tr!(
+                "Request blocked by a bot-protection check (HTTP {}). Retrying.",
+                s
+            ),
         )
         .into());
     }
@@ -351,13 +354,15 @@ impl<T: ConsoleTransport> ConsoleClient<T> {
             }
         }
         let msg = if tried == 0 {
-            "No OpenCode workspace on this account."
+            tokenmon_core::tr!("No OpenCode workspace on this account.")
         } else if forbidden == tried {
-            "The OpenCode console denied access to this workspace."
+            tokenmon_core::tr!("The OpenCode console denied access to this workspace.")
         } else {
-            "No Go subscription on this account (or another member holds the Go seat)."
+            tokenmon_core::tr!(
+                "No Go subscription on this account (or another member holds the Go seat)."
+            )
         };
-        Err(ProviderError::BadResponse(CTX, msg.into()))
+        Err(ProviderError::BadResponse(CTX, msg))
     }
 
     /// Preferred `wrk_` id if given, else the first listed workspace.
@@ -377,7 +382,10 @@ impl<T: ConsoleTransport> ConsoleClient<T> {
             .into_iter()
             .next()
             .ok_or_else(|| {
-                ProviderError::BadResponse(CTX, "No OpenCode workspace on this account.".into())
+                ProviderError::BadResponse(
+                    CTX,
+                    tokenmon_core::tr!("No OpenCode workspace on this account."),
+                )
             })
     }
 }

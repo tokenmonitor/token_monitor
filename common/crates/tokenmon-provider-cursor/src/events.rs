@@ -127,11 +127,11 @@ pub fn parse_usage_events_page(data: &[u8]) -> Result<EventsPage, ProviderError>
         Ok(Value::Object(root)) => Ok(events_page_from_object(&root)),
         Ok(_) => Err(ProviderError::BadResponse(
             CTX,
-            "Expected events JSON object".to_owned(),
+            tokenmon_core::tr!("Expected events JSON object"),
         )),
         Err(_) => Err(ProviderError::BadResponse(
             CTX,
-            "Malformed response body".to_owned(),
+            tokenmon_core::tr!("Malformed response body"),
         )),
     }
 }

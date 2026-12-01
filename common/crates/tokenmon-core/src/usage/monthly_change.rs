@@ -41,7 +41,7 @@ impl ChangeUnit {
     pub fn format(self, amount: f64) -> String {
         match self {
             Self::Usd => Format::usd(amount),
-            Self::Tokens => format!("{} tokens", Format::tokens(amount.round() as i64)),
+            Self::Tokens => crate::tr!("{} tokens", Format::tokens(amount.round() as i64)),
         }
     }
 }
@@ -128,8 +128,8 @@ impl MonthlyUsageChange {
     #[must_use]
     pub fn summary(&self, previous_month: &str, unit: ChangeUnit) -> String {
         match *self {
-            Self::New => "New this month".to_owned(),
-            Self::Unchanged => format!("Same as {previous_month}"),
+            Self::New => crate::tr!("New this month"),
+            Self::Unchanged => crate::tr!("Same as {}", previous_month),
             Self::Increase { amount, percent } => {
                 line("↑", "+", amount, percent, unit, previous_month)
             }
@@ -148,15 +148,15 @@ impl MonthlyUsageChange {
         match *self {
             Self::New | Self::Unchanged => self.summary(previous_month, unit),
             Self::Increase { amount, percent } => {
-                let difference = format!("{} more than {previous_month}", unit.format(amount));
+                let difference = crate::tr!("{} more than {}", unit.format(amount), previous_month);
                 percent.map_or(difference.clone(), |p| {
-                    format!("Up {}, {difference}", Self::percent_text(p))
+                    crate::tr!("Up {}, {}", Self::percent_text(p), difference)
                 })
             }
             Self::Decrease { amount, percent } => {
-                let difference = format!("{} less than {previous_month}", unit.format(amount));
+                let difference = crate::tr!("{} less than {}", unit.format(amount), previous_month);
                 percent.map_or(difference.clone(), |p| {
-                    format!("Down {}, {difference}", Self::percent_text(p))
+                    crate::tr!("Down {}, {}", Self::percent_text(p), difference)
                 })
             }
         }
@@ -197,11 +197,13 @@ fn line(
     previous_month: &str,
 ) -> String {
     match percent {
-        None => format!("{arrow} {} vs {previous_month}", unit.format(amount)),
-        Some(p) => format!(
-            "{arrow} {} · {sign}{} vs {previous_month}",
+        None => crate::tr!("{} {} vs {}", arrow, unit.format(amount), previous_month),
+        Some(p) => crate::tr!(
+            "{} {} · {} vs {}",
+            arrow,
             MonthlyUsageChange::percent_text(p),
-            unit.format(amount)
+            format!("{sign}{}", unit.format(amount)),
+            previous_month
         ),
     }
 }

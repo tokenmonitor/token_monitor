@@ -227,12 +227,12 @@ pub fn newer_release(
     source: &ReleaseSource,
 ) -> Result<Option<AvailableRelease>, UpdateError> {
     if data.len() > MAX_FEED_BYTES {
-        return Err(UpdateError::BadResponse(
-            "Release payload is too large".into(),
-        ));
+        return Err(UpdateError::BadResponse(crate::tr!(
+            "Release payload is too large"
+        )));
     }
     let root: Value = serde_json::from_slice(data)
-        .map_err(|_| UpdateError::BadResponse("Unexpected release payload".into()))?;
+        .map_err(|_| UpdateError::BadResponse(crate::tr!("Unexpected release payload")))?;
     match &root {
         Value::Object(_) => evaluate(&root, current, source),
         Value::Array(items) => Ok(items
@@ -240,9 +240,9 @@ pub fn newer_release(
             .take(MAX_RELEASES_EXAMINED)
             .filter_map(|item| evaluate(item, current, source).ok().flatten())
             .max_by(|a, b| a.version.cmp(&b.version))),
-        _ => Err(UpdateError::BadResponse(
-            "Unexpected release payload".into(),
-        )),
+        _ => Err(UpdateError::BadResponse(crate::tr!(
+            "Unexpected release payload"
+        ))),
     }
 }
 
@@ -252,20 +252,22 @@ fn evaluate(
     source: &ReleaseSource,
 ) -> Result<Option<AvailableRelease>, UpdateError> {
     if !root.is_object() {
-        return Err(UpdateError::BadResponse(
-            "Unexpected release payload".into(),
-        ));
+        return Err(UpdateError::BadResponse(crate::tr!(
+            "Unexpected release payload"
+        )));
     }
     if is_true(root, "draft") || is_true(root, "prerelease") {
         return Ok(None);
     }
-    let tag = first_string(root, &["tag_name", "name"])
-        .ok_or_else(|| UpdateError::BadResponse("Release carries no usable version tag".into()))?;
+    let tag = first_string(root, &["tag_name", "name"]).ok_or_else(|| {
+        UpdateError::BadResponse(crate::tr!("Release carries no usable version tag"))
+    })?;
     let Some(version_text) = strip_tag_prefix(tag, &source.tag_prefix) else {
         return Ok(None);
     };
-    let version = AppVersion::parse(version_text)
-        .ok_or_else(|| UpdateError::BadResponse("Release carries no usable version tag".into()))?;
+    let version = AppVersion::parse(version_text).ok_or_else(|| {
+        UpdateError::BadResponse(crate::tr!("Release carries no usable version tag"))
+    })?;
     if version <= *current || version.is_prerelease() {
         return Ok(None);
     }
