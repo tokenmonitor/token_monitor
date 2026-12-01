@@ -11,7 +11,7 @@
 //! an app shell calls [`set_language`].
 
 mod catalog;
-mod locale;
+pub(crate) mod locale;
 
 use std::borrow::Cow;
 use std::cell::RefCell;

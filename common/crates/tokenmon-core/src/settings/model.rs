@@ -189,11 +189,13 @@ pub enum SettingsKey {
     CollapsedPanelSections,
     /// `appThemePreference` (Windows-only).
     AppThemePreference,
+    /// `appLanguage`.
+    AppLanguage,
 }
 
 impl SettingsKey {
     /// All keys.
-    pub const ALL: [Self; 15] = [
+    pub const ALL: [Self; 16] = [
         Self::ShowCategoriesInMenuBar,
         Self::MenuBarGraphProviders,
         Self::ShowSelectedProviderInMenuBar,
@@ -209,6 +211,7 @@ impl SettingsKey {
         Self::VisibleProductIds,
         Self::CollapsedPanelSections,
         Self::AppThemePreference,
+        Self::AppLanguage,
     ];
 
     /// The JSON key.
@@ -229,6 +232,7 @@ impl SettingsKey {
             Self::VisibleProductIds => "visibleProductIDs",
             Self::CollapsedPanelSections => "collapsedPanelSections",
             Self::AppThemePreference => "appThemePreference",
+            Self::AppLanguage => "appLanguage",
         }
     }
 
@@ -257,6 +261,7 @@ impl SettingsKey {
                 strings(s.collapsed_panel_sections.iter().map(|p| p.as_str()))
             }
             Self::AppThemePreference => s.theme_preference.as_str().into(),
+            Self::AppLanguage => s.language.as_str().into(),
         }
     }
 }
@@ -324,6 +329,9 @@ pub struct Settings {
     pub collapsed_panel_sections: BTreeSet<PanelSection>,
     /// Light, dark or follow Windows (Windows-only).
     pub theme_preference: ThemePreference,
+    /// Language code from [`crate::i18n::LOCALES`], or empty to follow the
+    /// system language.
+    pub language: String,
 }
 
 fn usage_set() -> BTreeSet<ProviderId> {
@@ -352,6 +360,7 @@ impl Default for Settings {
             visible_product_ids: all_products(),
             collapsed_panel_sections: BTreeSet::new(),
             theme_preference: ThemePreference::System,
+            language: String::new(),
         }
     }
 }
@@ -480,6 +489,12 @@ impl Settings {
                 .and_then(Value::as_str)
                 .and_then(|s| s.parse().ok())
                 .unwrap_or(ThemePreference::System),
+            language: map
+                .get(SettingsKey::AppLanguage.as_str())
+                .and_then(Value::as_str)
+                .and_then(crate::i18n::locale::code_for_tag)
+                .map(str::to_owned)
+                .unwrap_or_default(),
         }
     }
 

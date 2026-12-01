@@ -55,14 +55,14 @@ impl ProductCategory {
     }
 
     /// Label shown on the toggle.
-    pub const fn display_name(self) -> &'static str {
+    pub fn display_name(self) -> String {
         match self {
-            Self::Build => "Grok Build",
-            Self::Api => "API",
-            Self::Chat => "Chat",
-            Self::Imagine => "Imagine",
-            Self::Voice => "Voice",
-            Self::Other => "Other",
+            Self::Build => "Grok Build".to_owned(),
+            Self::Api => "API".to_owned(),
+            Self::Chat => tokenmon_core::tr!("Chat"),
+            Self::Imagine => tokenmon_core::tr!("Imagine"),
+            Self::Voice => tokenmon_core::tr!("Voice"),
+            Self::Other => tokenmon_core::tr!("Other"),
         }
     }
 
@@ -140,6 +140,8 @@ pub struct SettingsSnapshot {
     pub selected_provider: ProviderId,
     /// `appThemePreference` (Windows-only).
     pub theme_preference: ThemePreference,
+    /// `appLanguage`: a language code, or empty to follow the system.
+    pub language: String,
 }
 
 impl Default for SettingsSnapshot {
@@ -160,6 +162,7 @@ impl Default for SettingsSnapshot {
             visible_products: ProductCategory::ALL.to_vec(),
             selected_provider: ProviderId::Grok,
             theme_preference: ThemePreference::System,
+            language: String::new(),
         }
     }
 }
@@ -188,6 +191,8 @@ pub enum SettingsChange {
     ChecksForUpdates(bool),
     /// "Appearance": System, Light or Dark.
     ThemePreference(ThemePreference),
+    /// The language picked in Settings (empty: follow the system).
+    Language(String),
     /// "While menu is open" seconds (already within range).
     ActivePollSeconds(u32),
     /// "While idle" seconds (already within range).

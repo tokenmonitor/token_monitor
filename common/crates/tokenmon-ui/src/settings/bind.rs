@@ -79,6 +79,13 @@ pub fn apply_screen(w: &SettingsWindow, s: &SettingsScreen) {
     w.set_desktop_menu(g.desktop_menu);
     w.set_checks_for_updates(g.checks_for_updates);
     w.set_theme_index(g.theme_index);
+    w.set_language_index(g.language_index);
+    w.set_language_names(slint::ModelRc::new(slint::VecModel::from(
+        g.language_names
+            .iter()
+            .map(|n| slint::SharedString::from(n.as_str()))
+            .collect::<Vec<_>>(),
+    )));
     w.set_version_text(g.version_text.as_str().into());
     w.set_update_action_title(g.update_action_title.as_str().into());
     w.set_update_can_act(g.update_can_act);
@@ -96,27 +103,27 @@ pub fn apply_screen(w: &SettingsWindow, s: &SettingsScreen) {
     w.set_threshold_text(g.threshold_text.as_str().into());
     w.set_threshold_percent(g.threshold_percent as f32);
     w.set_alert_rows(toggle_rows(&g.alert_rows));
-    w.set_updates_footer(UPDATES_FOOTER.into());
-    w.set_alerts_footer(ALERTS_FOOTER.into());
+    w.set_updates_footer(tokenmon_core::i18n::tr(UPDATES_FOOTER).as_ref().into());
+    w.set_alerts_footer(tokenmon_core::i18n::tr(ALERTS_FOOTER).as_ref().into());
 
     let p = &s.providers;
     w.set_provider_rows(provider_rows(&p.rows));
-    w.set_providers_footer(PROVIDERS_FOOTER.into());
+    w.set_providers_footer(tokenmon_core::i18n::tr(PROVIDERS_FOOTER).as_ref().into());
     w.set_show_selected_only(p.show_selected_only);
     w.set_graph_rows(toggle_rows(&p.graph_rows));
     w.set_menu_bar_footer(p.menu_bar_footer.as_str().into());
 
     let a = &s.accounts;
     w.set_account_rows(account_rows(&a.rows));
-    w.set_accounts_footer(ACCOUNTS_FOOTER.into());
+    w.set_accounts_footer(tokenmon_core::i18n::tr(ACCOUNTS_FOOTER).as_ref().into());
     w.set_accounts_privacy_note(a.privacy_note.as_str().into());
     w.set_openrouter_connected(a.openrouter_connected);
     w.set_openrouter_error(a.openrouter_error.as_str().into());
 
     let d = &s.data;
     w.set_category_rows(toggle_rows(&d.category_rows));
-    w.set_categories_footer(CATEGORIES_FOOTER.into());
-    w.set_history_footer(HISTORY_FOOTER.into());
+    w.set_categories_footer(tokenmon_core::i18n::tr(CATEGORIES_FOOTER).as_ref().into());
+    w.set_history_footer(tokenmon_core::i18n::tr(HISTORY_FOOTER).as_ref().into());
     w.set_export_error(d.export_error.as_str().into());
     w.set_store_failed_text(d.store_failed_text.as_str().into());
 }
@@ -179,6 +186,7 @@ fn wire(w: &Rc<SettingsWindow>, vm: &Arc<SettingsViewModel>) {
     route!(w, vm, on_checks_for_updates_changed, |vm, v| vm
         .set_checks_for_updates(v));
     route!(w, vm, on_theme_changed, |vm, i| vm.set_theme_index(i));
+    route!(w, vm, on_language_changed, |vm, i| vm.set_language_index(i));
     route!(w, vm, on_update_action, |vm| vm.update_primary_action());
     route!(w, vm, on_active_step, |vm, d| vm.step_active(step(d)));
     route!(w, vm, on_idle_step, |vm, d| vm.step_idle(step(d)));

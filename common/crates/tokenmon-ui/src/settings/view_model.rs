@@ -98,6 +98,22 @@ impl SettingsViewModel {
         }
     }
 
+    /// "Language": the combo-box index (0 follows the system, then
+    /// [`tokenmon_core::i18n::LOCALES`] in order).
+    pub fn set_language_index(&self, index: i32) {
+        let Ok(i) = usize::try_from(index) else {
+            return;
+        };
+        let code = match i {
+            0 => String::new(),
+            _ => match tokenmon_core::i18n::LOCALES.get(i - 1) {
+                Some(l) => l.code.to_owned(),
+                None => return,
+            },
+        };
+        self.backend.apply(SettingsChange::Language(code));
+    }
+
     /// The update button.
     pub fn update_primary_action(&self) {
         self.host.update_primary_action();

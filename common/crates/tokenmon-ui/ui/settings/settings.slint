@@ -282,6 +282,8 @@ export component SettingsWindow inherits Window {
     in-out property <bool> desktop-menu;
     in-out property <bool> checks-for-updates;
     in-out property <int> theme-index;
+    in-out property <int> language-index;
+    in property <[string]> language-names;
     in property <string> version-text;
     in property <string> update-action-title;
     in property <bool> update-can-act;
@@ -324,6 +326,7 @@ export component SettingsWindow inherits Window {
     callback desktop-menu-changed(bool);
     callback checks-for-updates-changed(bool);
     callback theme-changed(int);
+    callback language-changed(int);
     callback update-action();
     callback active-step(int);
     callback idle-step(int);
@@ -354,25 +357,25 @@ export component SettingsWindow inherits Window {
                 spacing: 6px;
                 TabButton {
                     icon: @image-url("../assets/icons/gear.svg");
-                    label: "General";
+                    label: @tr("General");
                     selected: root.current-tab == 0;
                     clicked => { root.current-tab = 0; }
                 }
                 TabButton {
                     icon: @image-url("../assets/icons/grid.svg");
-                    label: "Providers";
+                    label: @tr("Providers");
                     selected: root.current-tab == 1;
                     clicked => { root.current-tab = 1; }
                 }
                 TabButton {
                     icon: @image-url("../assets/icons/person.svg");
-                    label: "Accounts";
+                    label: @tr("Accounts");
                     selected: root.current-tab == 2;
                     clicked => { root.current-tab = 2; }
                 }
                 TabButton {
                     icon: @image-url("../assets/icons/database.svg");
-                    label: "Data";
+                    label: @tr("Data");
                     selected: root.current-tab == 3;
                     clicked => { root.current-tab = 3; }
                 }
@@ -390,17 +393,17 @@ export component SettingsWindow inherits Window {
                 spacing: 22px;
                 alignment: start;
                 Section {
-                    title: "Startup and Appearance";
+                    title: @tr("Startup and Appearance");
                     SwitchRow {
                         first: true;
-                        label: "Launch at Login";
+                        label: @tr("Launch at Login");
                         checked: root.launch-at-login;
                         toggled(v) => {
                             root.launch-at-login-changed(v);
                         }
                     }
                     if root.has-desktop-menu: SwitchRow {
-                        label: "Show TokenMon in the desktop right-click menu";
+                        label: @tr("Show TokenMon in the desktop right-click menu");
                         checked: root.desktop-menu;
                         toggled(v) => {
                             root.desktop-menu-changed(v);
@@ -408,26 +411,41 @@ export component SettingsWindow inherits Window {
                     }
                     Row {
                         Text {
-                            text: "Theme";
+                            text: @tr("Theme");
                             vertical-alignment: center;
                             horizontal-stretch: 1;
                         }
                         ComboBox {
                             width: 150px;
-                            model: ["System", "Light", "Dark"];
+                            model: [@tr("System"), @tr("Light"), @tr("Dark")];
                             current-index: root.theme-index;
                             selected(_) => {
                                 root.theme-changed(self.current-index);
                             }
                         }
                     }
+                    Row {
+                        Text {
+                            text: @tr("Language");
+                            vertical-alignment: center;
+                            horizontal-stretch: 1;
+                        }
+                        ComboBox {
+                            width: 190px;
+                            model: root.language-names;
+                            current-index: root.language-index;
+                            selected(_) => {
+                                root.language-changed(self.current-index);
+                            }
+                        }
+                    }
                 }
                 Section {
-                    title: "Updates";
+                    title: @tr("Updates");
                     footer: root.updates-footer;
                     SwitchRow {
                         first: true;
-                        label: "Check automatically";
+                        label: @tr("Check automatically");
                         checked: root.checks-for-updates;
                         toggled(v) => {
                             root.checks-for-updates-changed(v);
@@ -454,10 +472,10 @@ export component SettingsWindow inherits Window {
                     }
                 }
                 Section {
-                    title: "Refresh";
+                    title: @tr("Refresh");
                     Stepper {
                         first: true;
-                        label: "While menu is open";
+                        label: @tr("While menu is open");
                         value-text: root.active-text;
                         can-decrement: root.active-can-decrement;
                         can-increment: root.active-can-increment;
@@ -466,7 +484,7 @@ export component SettingsWindow inherits Window {
                         }
                     }
                     Stepper {
-                        label: "While idle";
+                        label: @tr("While idle");
                         value-text: root.idle-text;
                         can-decrement: root.idle-can-decrement;
                         can-increment: root.idle-can-increment;
@@ -488,11 +506,11 @@ export component SettingsWindow inherits Window {
                     }
                 }
                 Section {
-                    title: "Alerts";
+                    title: @tr("Alerts");
                     footer: root.threshold-enabled ? root.alerts-footer : "";
                     SwitchRow {
                         first: true;
-                        label: "Notify when usage exceeds threshold";
+                        label: @tr("Notify when usage exceeds threshold");
                         checked: root.threshold-enabled;
                         toggled(v) => {
                             root.threshold-enabled-changed(v);
@@ -538,7 +556,7 @@ export component SettingsWindow inherits Window {
                 HorizontalLayout {
                     alignment: end;
                     Button {
-                        text: "Quit TokenMon";
+                        text: @tr("Quit TokenMon");
                         clicked => {
                             root.ask("quit", "", @tr("Are you sure you want to quit TokenMon?"));
                         }
@@ -553,7 +571,7 @@ export component SettingsWindow inherits Window {
                 spacing: 22px;
                 alignment: start;
                 Section {
-                    title: "Providers";
+                    title: @tr("Providers");
                     footer: root.providers-footer;
                     // Fixed-identity rows positioned by `position`, so a drag
                     // keeps its TouchArea and the move animates.
@@ -611,11 +629,11 @@ export component SettingsWindow inherits Window {
                     }
                 }
                 Section {
-                    title: "Menu Bar";
+                    title: @tr("Menu Bar");
                     footer: root.menu-bar-footer;
                     SwitchRow {
                         first: true;
-                        label: "Show selected provider only";
+                        label: @tr("Show selected provider only");
                         checked: root.show-selected-only;
                         toggled(v) => {
                             root.show-selected-only-changed(v);
@@ -655,7 +673,7 @@ export component SettingsWindow inherits Window {
                     }
                 }
                 Section {
-                    title: "Accounts";
+                    title: @tr("Accounts");
                     footer: root.accounts-footer;
                     for row[i] in root.account-rows: Row {
                         first: i == 0;
@@ -677,19 +695,19 @@ export component SettingsWindow inherits Window {
                             }
                         }
                         if row.signed-in: Button {
-                            text: "Re-authenticate\u{2026}";
+                            text: @tr("Re-authenticate…");
                             clicked => {
                                 root.sign-in(row.id);
                             }
                         }
                         if row.signed-in: Button {
-                            text: "Sign Out";
+                            text: @tr("Sign Out");
                             clicked => {
                                 root.ask("sign-out", row.id, @tr("Are you sure you want to sign out of {}?", row.name));
                             }
                         }
                         if !row.signed-in: Button {
-                            text: "Sign In\u{2026}";
+                            text: @tr("Sign In…");
                             clicked => {
                                 root.sign-in(row.id);
                             }
@@ -709,14 +727,14 @@ export component SettingsWindow inherits Window {
                             }
                             Text {
                                 text: root.openrouter-error != "" ? root.openrouter-error
-                                    : root.openrouter-connected ? "Connected with an API key" : "Not connected";
+                                    : root.openrouter-connected ? @tr("Connected with an API key") : @tr("Not connected");
                                 font-size: 11px;
                                 overflow: elide;
                                 color: root.openrouter-error != "" ? SettingsStyle.error : SettingsStyle.secondary;
                             }
                         }
                         if root.openrouter-connected: Button {
-                            text: "Sign Out";
+                            text: @tr("Sign Out");
                             clicked => {
                                 root.ask("openrouter", "", @tr("Are you sure you want to sign out of {}?", "OpenRouter"));
                             }
@@ -729,12 +747,12 @@ export component SettingsWindow inherits Window {
                         }
                         LineEdit {
                             horizontal-stretch: 1;
-                            placeholder-text: "Paste an API key (sk-or-v1-\u{2026})";
+                            placeholder-text: @tr("Paste an API key (sk-or-v1-…)");
                             input-type: password;
                             text <=> root.openrouter-draft;
                         }
                         Button {
-                            text: "Save";
+                            text: @tr("Save");
                             enabled: root.openrouter-draft.character-count > 0;
                             clicked => {
                                 root.openrouter-save(root.openrouter-draft);
@@ -751,7 +769,7 @@ export component SettingsWindow inherits Window {
                 spacing: 22px;
                 alignment: start;
                 Section {
-                    title: "SuperGrok Categories";
+                    title: @tr("SuperGrok Categories");
                     footer: root.categories-footer;
                     for row[i] in root.category-rows: SwitchRow {
                         first: i == 0;
@@ -764,7 +782,7 @@ export component SettingsWindow inherits Window {
                     }
                 }
                 Section {
-                    title: "SuperGrok History";
+                    title: @tr("SuperGrok History");
                     footer: root.history-footer;
                     Row {
                         first: true;
@@ -772,18 +790,18 @@ export component SettingsWindow inherits Window {
                             key: "grok";
                         }
                         Text {
-                            text: "Export history";
+                            text: @tr("Export history");
                             vertical-alignment: center;
                             horizontal-stretch: 1;
                         }
                         Button {
-                            text: "CSV\u{2026}";
+                            text: "CSV…";
                             clicked => {
                                 root.export-history("csv");
                             }
                         }
                         Button {
-                            text: "JSON\u{2026}";
+                            text: "JSON…";
                             clicked => {
                                 root.export-history("json");
                             }
@@ -795,7 +813,7 @@ export component SettingsWindow inherits Window {
                             alignment: center;
                             spacing: 2px;
                             Text {
-                                text: "Local history";
+                                text: @tr("Local history");
                             }
                             if root.export-error != "": Caption {
                                 text: root.export-error;
@@ -807,7 +825,7 @@ export component SettingsWindow inherits Window {
                             }
                         }
                         Button {
-                            text: "Clear\u{2026}";
+                            text: @tr("Clear…");
                             clicked => {
                                 root.clear-history();
                             }

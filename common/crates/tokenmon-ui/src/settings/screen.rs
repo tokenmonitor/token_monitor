@@ -6,26 +6,39 @@ use tokenmon_core::ProviderId;
 use super::model::{AccountStatus, HostStatus, ProductCategory, RefreshStatus, SettingsSnapshot};
 
 /// Footer of the Updates section.
-pub const UPDATES_FOOTER: &str = "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon.";
+pub const UPDATES_FOOTER: &str = tokenmon_core::tr_noop!(
+    "Checks GitHub for a newer release. Update downloads the release and replaces this copy of TokenMon."
+);
 /// Footer of the alert-provider list.
-pub const ALERTS_FOOTER: &str = "Providers the alert watches keep refreshing in the background.";
+pub const ALERTS_FOOTER: &str =
+    tokenmon_core::tr_noop!("Providers the alert watches keep refreshing in the background.");
 /// Footer of the Providers section.
-pub const PROVIDERS_FOOTER: &str = "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs.";
+pub const PROVIDERS_FOOTER: &str = tokenmon_core::tr_noop!(
+    "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
+);
 /// Menu bar footer when "Show selected provider only" is on.
-pub const MENU_BAR_FOOTER_ON: &str =
-    "The menu bar shows only the active provider's icon, percentage, and usage bar.";
+pub const MENU_BAR_FOOTER_ON: &str = tokenmon_core::tr_noop!(
+    "The menu bar shows only the active provider's icon, percentage, and usage bar."
+);
 /// Menu bar footer when it is off.
-pub const MENU_BAR_FOOTER_OFF: &str = "Choose which graphs stay pinned in the menu bar.";
+pub const MENU_BAR_FOOTER_OFF: &str =
+    tokenmon_core::tr_noop!("Choose which graphs stay pinned in the menu bar.");
 /// Footer of the Accounts section.
-pub const ACCOUNTS_FOOTER: &str = "Grokbot uses your Cursor account.";
+pub const ACCOUNTS_FOOTER: &str = tokenmon_core::tr_noop!("Grokbot uses your Cursor account.");
 /// Privacy note shown above the Accounts list (issue #82, decision #38).
-pub const ACCOUNTS_PRIVACY_NOTE: &str = "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it.";
+pub const ACCOUNTS_PRIVACY_NOTE: &str = tokenmon_core::tr_noop!(
+    "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+);
 /// Footer of the SuperGrok Categories section.
-pub const CATEGORIES_FOOTER: &str = "Categories shown in the Grok breakdown.";
+pub const CATEGORIES_FOOTER: &str =
+    tokenmon_core::tr_noop!("Categories shown in the Grok breakdown.");
 /// Footer of the SuperGrok History section.
-pub const HISTORY_FOOTER: &str = "Clearing history does not reset your SuperGrok weekly pool.";
+pub const HISTORY_FOOTER: &str =
+    tokenmon_core::tr_noop!("Clearing history does not reset your SuperGrok weekly pool.");
 /// Shown in red when the history store could not be opened.
-pub const HISTORY_STORE_FAILED: &str = "History storage is unavailable \u{2014} usage is kept for this session only and will not survive a relaunch.";
+pub const HISTORY_STORE_FAILED: &str = tokenmon_core::tr_noop!(
+    "History storage is unavailable \u{2014} usage is kept for this session only and will not survive a relaunch."
+);
 /// Providers that have an Accounts row, in display order.
 pub const ACCOUNT_PROVIDERS: [ProviderId; 5] = [
     ProviderId::Grok,
@@ -146,6 +159,11 @@ pub struct GeneralScreen {
     pub checks_for_updates: bool,
     /// "Appearance" combo-box index (0 System, 1 Light, 2 Dark).
     pub theme_index: i32,
+    /// "Language" combo-box index: 0 follows the system, then one per
+    /// language in [`tokenmon_core::i18n::LOCALES`].
+    pub language_index: i32,
+    /// "Language" combo-box entries: "System default", then each language's own name.
+    pub language_names: Vec<String>,
     /// "Version <v>".
     pub version_text: String,
     /// Update button title.
@@ -248,15 +266,15 @@ pub fn seconds_text(seconds: u32) -> String {
 
 /// `"Alert at <n>%"`.
 pub fn threshold_text(percent: f64) -> String {
-    format!("Alert at {}%", percent.round() as i64)
+    tokenmon_core::tr!("Alert at {}%", percent.round() as i64)
 }
 
 /// Subtitle of an account row: email, "Signed in" or "Not signed in".
 pub fn account_subtitle(status: &AccountStatus) -> String {
     match (status.signed_in, status.email.as_deref()) {
         (true, Some(e)) if !e.is_empty() => e.to_owned(),
-        (true, _) => "Signed in".to_owned(),
-        (false, _) => "Not signed in".to_owned(),
+        (true, _) => tokenmon_core::tr!("Signed in"),
+        (false, _) => tokenmon_core::tr!("Not signed in"),
     }
 }
 
@@ -277,7 +295,7 @@ fn general(s: &SettingsSnapshot, h: &HostStatus, local: &LocalState) -> GeneralS
             last_refresh,
             last_error,
         } => (
-            vec![format!("Last refresh: {last_refresh}")],
+            vec![tokenmon_core::tr!("Last refresh: {}", last_refresh)],
             last_error.clone(),
         ),
     };
@@ -293,7 +311,21 @@ fn general(s: &SettingsSnapshot, h: &HostStatus, local: &LocalState) -> GeneralS
             .position(|p| *p == s.theme_preference)
             .and_then(|i| i32::try_from(i).ok())
             .unwrap_or(0),
-        version_text: format!("Version {}", h.app_version.as_deref().unwrap_or("unknown")),
+        language_index: tokenmon_core::i18n::LOCALES
+            .iter()
+            .position(|l| l.code == s.language)
+            .map_or(0, |i| i32::try_from(i + 1).unwrap_or(0)),
+        language_names: std::iter::once(tokenmon_core::tr!("System default"))
+            .chain(
+                tokenmon_core::i18n::LOCALES
+                    .iter()
+                    .map(|l| l.native_name.to_owned()),
+            )
+            .collect(),
+        version_text: tokenmon_core::tr!(
+            "Version {}",
+            h.app_version.as_deref().unwrap_or("unknown")
+        ),
         update_action_title: h.update_action_title.clone(),
         update_can_act: h.update_can_act,
         update_status_message: h.update_status_message.clone().unwrap_or_default(),
@@ -353,9 +385,9 @@ fn providers(s: &SettingsSnapshot) -> ProvidersScreen {
         show_selected_only: s.show_selected_provider_only,
         graph_rows,
         menu_bar_footer: if s.show_selected_provider_only {
-            MENU_BAR_FOOTER_ON
+            tokenmon_core::i18n::tr(MENU_BAR_FOOTER_ON).into_owned()
         } else {
-            MENU_BAR_FOOTER_OFF
+            tokenmon_core::i18n::tr(MENU_BAR_FOOTER_OFF).into_owned()
         }
         .to_owned(),
     }
@@ -369,7 +401,7 @@ fn graph_rows(s: &SettingsSnapshot) -> Vec<ToggleRow> {
     for p in ProviderId::MENU_BAR_GRAPH_PROVIDERS {
         rows.push(ToggleRow {
             id: p.as_str().to_owned(),
-            label: format!("{} bar graph", p.display_name()),
+            label: tokenmon_core::tr!("{} bar graph", p.display_name()),
             on: s.menu_bar_graph_providers.contains(&p),
             enabled: true,
             logo: logo(p),
@@ -377,7 +409,7 @@ fn graph_rows(s: &SettingsSnapshot) -> Vec<ToggleRow> {
         if p == ProviderId::Grok {
             rows.push(ToggleRow {
                 id: GROK_CATEGORIES_ID.to_owned(),
-                label: "Grok categories".to_owned(),
+                label: tokenmon_core::tr!("Grok categories"),
                 on: s.show_categories_in_menu_bar,
                 enabled: true,
                 logo: logo(ProviderId::Grok),
@@ -413,7 +445,7 @@ fn accounts(h: &HostStatus, local: &LocalState) -> AccountsScreen {
         })
         .collect();
     AccountsScreen {
-        privacy_note: ACCOUNTS_PRIVACY_NOTE.to_owned(),
+        privacy_note: tokenmon_core::i18n::tr(ACCOUNTS_PRIVACY_NOTE).into_owned(),
         rows,
         openrouter_connected: h.openrouter.connected,
         openrouter_error: local
@@ -438,7 +470,7 @@ fn data(s: &SettingsSnapshot, h: &HostStatus, local: &LocalState) -> DataScreen 
             .collect(),
         export_error: local.export_error.clone().unwrap_or_default(),
         store_failed_text: if h.history_store_failed {
-            HISTORY_STORE_FAILED.to_owned()
+            tokenmon_core::i18n::tr(HISTORY_STORE_FAILED).into_owned()
         } else {
             String::new()
         },

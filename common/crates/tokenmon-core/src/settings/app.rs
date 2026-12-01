@@ -130,6 +130,18 @@ impl AppSettings {
         });
     }
 
+    /// Sets `appLanguage`: a code from [`crate::i18n::LOCALES`], or empty to
+    /// follow the system language. An unknown code means the system language.
+    pub fn set_language(&self, code: &str) {
+        let language = crate::i18n::locale::code_for_tag(code)
+            .map(str::to_owned)
+            .unwrap_or_default();
+        self.mutate(|s| Settings {
+            language: language.clone(),
+            ..s.clone()
+        });
+    }
+
     /// Sets the active poll interval (clamped 15..=300).
     pub fn set_active_poll_seconds(&self, seconds: u32) {
         self.mutate(|s| s.clone().with_active_poll_seconds(seconds));
