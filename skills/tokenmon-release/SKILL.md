@@ -30,7 +30,7 @@ rights on `tokenmonitor/token_monitor_website`). `make help` lists the tasks:
 | `bump --version X.Y.Z` | Edits the version in `Cargo.toml`, refreshes both lockfiles, runs the gate (clippy, translation catalogs), commits, pushes and waits for CI. |
 | `preflight` | Refuses unless: on `master`, clean, equal to `origin/master`; neither tag exists; `CI` and `Translations` are green on HEAD (`Windows CI` too when it ran). |
 | `tag` | Pushes `v<version>` then `windows-v<version>`. |
-| `wait` | Waits for the two tag-triggered workflows and fails on any failure: **Release** (`release.yml`: gates, the macOS app's pkg and zip from `macos/rust`, published to the `v` release) and **Windows release** (`windows-release.yml`: gates, MSI and portable zip, install/upgrade/uninstall test, **draft** release). |
+| `wait` | Waits for the two tag-triggered workflows and fails on any failure: **Release** (`release.yml`: gates, the macOS app's pkg and zip from `macos`, published to the `v` release) and **Windows release** (`windows-release.yml`: gates, MSI and portable zip, install/upgrade/uninstall test, **draft** release). |
 | `publish` | Publishes the Windows draft with `--latest=false` and marks the `v` release latest. |
 | `verify` | Checks every expected file is on its release, none is a draft, then runs the website's **Release check** workflow with the version (it runs the page's own picker against the real GitHub API and HEADs each installer URL). |
 | `all [--version X.Y.Z]` | `bump` when the version is new, then the rest in order. |
@@ -85,6 +85,6 @@ Use it before a release when the installer pipeline changed.
   refuses to. A failed `wait` is fixed by re-running the failed run, then
   `wait` again, not by deleting tags.
 - Installers are unsigned until the signing secrets exist (see the headers of
-  `macos-rust-installer.yml` and `windows-release.yml`); Gatekeeper and SmartScreen
+  `macos-installer.yml` and `windows-release.yml`); Gatekeeper and SmartScreen
   warn on first run. The download page says so.
 - Never write a secret into a release note, log or this repo.

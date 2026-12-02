@@ -19,7 +19,7 @@ triggers:
 
 # TokenMon Rust desktop ports
 
-The macOS app (`macos/rust/`) and the Windows app (`windows/`) are Rust + Slint
+The macOS app (`macos/`) and the Windows app (`windows/`) are Rust + Slint
 and share the crates in `common/`; the Linux port will build on `common/` too
 (issue #71).
 This skill is the project layer on top of `rust-engineer`; where they
