@@ -159,7 +159,7 @@ msgstr ""
 msgid "Clear…"
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/nav.rs:36 macos/rust/crates/tokenmon-macos/src/shell/webauth_mac.rs:469 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:612
+#: common/crates/tokenmon-platform/src/webauth/nav.rs:36 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:469 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:612
 msgid "Close popup"
 msgstr ""
 
@@ -187,7 +187,7 @@ msgstr ""
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/shell/webauth_mac.rs:847
+#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:847
 msgid "Copy"
 msgstr ""
 
@@ -263,7 +263,7 @@ msgstr ""
 msgid "Cursor dashboard"
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/shell/webauth_mac.rs:846
+#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:846
 msgid "Cut"
 msgstr ""
 
@@ -299,7 +299,7 @@ msgstr ""
 msgid "Download, verify, and install TokenMon {}"
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/shell/webauth_mac.rs:835 macos/rust/crates/tokenmon-macos/src/shell/webauth_mac.rs:842 macos/rust/crates/tokenmon-macos/src/shell/webauth_mac.rs:866
+#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:835 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:842 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:866
 msgid "Edit"
 msgstr ""
 
@@ -339,7 +339,7 @@ msgstr ""
 msgid "February"
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/machine.rs:284 macos/rust/crates/tokenmon-macos/src/shell/webauth_mac.rs:484 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:618
+#: common/crates/tokenmon-platform/src/webauth/machine.rs:284 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:484 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:618
 msgid "Finish Sign-In"
 msgstr ""
 
@@ -723,7 +723,7 @@ msgstr ""
 msgid "Over today's allowance"
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/shell/webauth_mac.rs:848
+#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:848
 msgid "Paste"
 msgstr ""
 
@@ -775,7 +775,7 @@ msgstr ""
 msgid "Release payload is too large"
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/shell/webauth_mac.rs:454 macos/rust/crates/tokenmon-macos/src/shell/webauth_mac.rs:770 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:600 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:763
+#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:454 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:770 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:600 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:763
 msgid "Reload"
 msgstr ""
 
@@ -907,7 +907,7 @@ msgstr ""
 msgid "Saved usage-limit resets"
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/shell/webauth_mac.rs:849
+#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:849
 msgid "Select All"
 msgstr ""
 
@@ -1123,7 +1123,7 @@ msgstr ""
 msgid "Stats"
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/shell/webauth_mac.rs:768 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:761
+#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:768 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:761
 msgid "Stop"
 msgstr ""
 
@@ -1159,7 +1159,7 @@ msgstr ""
 msgid "The OpenCode console denied access to this workspace."
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/update.rs:177
+#: macos/crates/tokenmon-macos/src/update.rs:177
 msgid "The app has no folder."
 msgstr ""
 
@@ -1167,19 +1167,19 @@ msgstr ""
 msgid "The download does not declare a readable version."
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/update.rs:352 windows/crates/tokenmon-platform-windows/src/install/installer.rs:168
+#: macos/crates/tokenmon-macos/src/update.rs:352 windows/crates/tokenmon-platform-windows/src/install/installer.rs:168
 msgid "The download does not match the release checksum."
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/update.rs:480
+#: macos/crates/tokenmon-macos/src/update.rs:480
 msgid "The download has no readable Info.plist."
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/update.rs:314
+#: macos/crates/tokenmon-macos/src/update.rs:314
 msgid "The download is not TokenMon."
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/update.rs:475
+#: macos/crates/tokenmon-macos/src/update.rs:475
 msgid "The download is not a TokenMon app signed by the same developer."
 msgstr ""
 
@@ -1191,7 +1191,7 @@ msgstr ""
 msgid "The download is not a Windows program."
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/update.rs:319 windows/crates/tokenmon-platform-windows/src/install/installer.rs:186 windows/crates/tokenmon-platform-windows/src/install/installer.rs:204
+#: macos/crates/tokenmon-macos/src/update.rs:319 windows/crates/tokenmon-platform-windows/src/install/installer.rs:186 windows/crates/tokenmon-platform-windows/src/install/installer.rs:204
 msgid "The download is not newer than this version."
 msgstr ""
 
@@ -1199,7 +1199,7 @@ msgstr ""
 msgid "The download is not signed by a trusted publisher."
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/update.rs:324 windows/crates/tokenmon-platform-windows/src/install/installer.rs:209
+#: macos/crates/tokenmon-macos/src/update.rs:324 windows/crates/tokenmon-platform-windows/src/install/installer.rs:209
 msgid "The download is not the version the release announced."
 msgstr ""
 
@@ -1239,7 +1239,7 @@ msgstr ""
 msgid "The release file was not available."
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/update.rs:338
+#: macos/crates/tokenmon-macos/src/update.rs:338
 msgid "The release has no app zip."
 msgstr ""
 
@@ -1247,7 +1247,7 @@ msgstr ""
 msgid "The release has no checksum to verify — opening the release page."
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/install/archive.rs:136 common/crates/tokenmon-platform/src/install/archive.rs:60 macos/rust/crates/tokenmon-macos/src/update.rs:109
+#: common/crates/tokenmon-platform/src/install/archive.rs:136 common/crates/tokenmon-platform/src/install/archive.rs:60 macos/crates/tokenmon-macos/src/update.rs:109
 msgid "The release zip contains a symbolic link."
 msgstr ""
 
@@ -1263,7 +1263,7 @@ msgstr ""
 msgid "The release zip could not be read."
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/install/archive.rs:129 macos/rust/crates/tokenmon-macos/src/update.rs:102
+#: common/crates/tokenmon-platform/src/install/archive.rs:129 macos/crates/tokenmon-macos/src/update.rs:102
 msgid "The release zip does not contain {} at its top level."
 msgstr ""
 
@@ -1275,7 +1275,7 @@ msgstr ""
 msgid "The release zip is unexpectedly large."
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/update.rs:470
+#: macos/crates/tokenmon-macos/src/update.rs:470
 msgid "The signature could not be checked."
 msgstr ""
 
@@ -1387,7 +1387,7 @@ msgstr ""
 msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
 msgstr ""
 
-#: macos/rust/crates/tokenmon-macos/src/shell/webauth_mac.rs:845
+#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:845
 msgid "Undo"
 msgstr ""
 
