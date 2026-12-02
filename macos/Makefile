@@ -4,7 +4,7 @@
 
 default: help
 
-ROOT       := $(abspath $(CURDIR)/../..)
+ROOT       := $(abspath $(CURDIR)/..)
 APP_NAME   := TokenMon
 BUNDLE_ID  := com.modelmonitor.app
 OUT_DIR    := $(ROOT)/target/macos
@@ -30,7 +30,7 @@ test: ## Run the macOS crate tests
 run: build ## Build and launch with your real providers (an ad-hoc build asks once for Keychain access)
 	@pkill -f "$(OUT_DIR)" 2>/dev/null || true
 	@"$(APP)/Contents/MacOS/tokenmon-macos" >$(LOG) 2>&1 &
-	@printf "TokenMon running in the menu bar (log: $(LOG)). Stop it with: make -C macos/rust stop\n"
+	@printf "TokenMon running in the menu bar (log: $(LOG)). Stop it with: make -C macos stop\n"
 
 run-mock: build ## Build and launch against a local mock OpenRouter (no credentials, no Keychain)
 	@pkill -f "$(OUT_DIR)" 2>/dev/null || true

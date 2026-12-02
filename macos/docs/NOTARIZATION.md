@@ -5,11 +5,11 @@ Requires an Apple Developer Program membership and a Developer ID Application ce
 ## 1. Build and sign
 
 ```bash
-make -C macos/rust build     # target/macos/TokenMon.app, Developer ID signed when a certificate is in the keychain, else ad hoc
-make -C macos/rust dist      # also the .pkg and the .zip the in-app updater installs
+make -C macos build     # target/macos/TokenMon.app, Developer ID signed when a certificate is in the keychain, else ad hoc
+make -C macos dist      # also the .pkg and the .zip the in-app updater installs
 ```
 
-`macos/rust/scripts/bundle.sh` assembles the bundle, signs it with the hardened runtime and picks the Developer ID identities from your keychain.
+`macos/scripts/bundle.sh` assembles the bundle, signs it with the hardened runtime and picks the Developer ID identities from your keychain.
 
 ## 2. Notarize
 
@@ -17,18 +17,18 @@ make -C macos/rust dist      # also the .pkg and the .zip the in-app updater ins
 # Create an app-specific password at appleid.apple.com and store it in Keychain:
 # xcrun notarytool store-credentials "AC_PASSWORD" --apple-id YOU@email --team-id TEAMID
 
-macos/rust/scripts/notarize.sh target/macos/TokenMon.app   # or a Developer ID Installer-signed .pkg
+macos/scripts/notarize.sh target/macos/TokenMon.app   # or a Developer ID Installer-signed .pkg
 ```
 
-`macos/rust/scripts/notarize.sh` zips an app into a temporary folder (or submits a signed pkg as is), submits it with `notarytool --wait`, then staples and validates the ticket. On any verdict other than **Accepted** it prints the `notarytool log` for the submission and exits non-zero. Nothing is left behind next to the input.
+`macos/scripts/notarize.sh` zips an app into a temporary folder (or submits a signed pkg as is), submits it with `notarytool --wait`, then staples and validates the ticket. On any verdict other than **Accepted** it prints the `notarytool log` for the submission and exits non-zero. Nothing is left behind next to the input.
 
 ## 3. Ship
 
-Pushing a `vX.Y.Z` tag that matches `[workspace.package] version` in the root `Cargo.toml` runs `.github/workflows/release.yml`: it calls `ci.yml` against the tagged commit, then `macos-rust-installer.yml` builds the pkg and zip and attaches them to the GitHub release. Without the Apple secrets (see the header of `macos-rust-installer.yml`) the files are **ad-hoc signed and not notarized**; Gatekeeper warns on a first manual download.
+Pushing a `vX.Y.Z` tag that matches `[workspace.package] version` in the root `Cargo.toml` runs `.github/workflows/release.yml`: it calls `ci.yml` against the tagged commit, then `macos-installer.yml` builds the pkg and zip and attaches them to the GitHub release. Without the Apple secrets (see the header of `macos-installer.yml`) the files are **ad-hoc signed and not notarized**; Gatekeeper warns on a first manual download.
 
 ## In-app updates
 
-TokenMon updates itself from GitHub releases (`macos/rust/crates/tokenmon-macos/src/update.rs`).
+TokenMon updates itself from GitHub releases (`macos/crates/tokenmon-macos/src/update.rs`).
 
 **Check.** Every 6 hours while automatic checks are on (Settings), and on demand from the menu or Settings, the app GETs `https://api.github.com/repos/<owner>/<repo>/releases/latest`. A release is offered when its tag parses as a version newer than the running `CFBundleShortVersionString` and is not a prerelease. Only assets whose download URL is one of this repository's `github.com/<owner>/<repo>/releases/download/…` URLs are considered; the zip and pkg named `TokenMon-*` are preferred and dSYM archives are skipped.
 

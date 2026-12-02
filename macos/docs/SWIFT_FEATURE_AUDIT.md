@@ -1,6 +1,6 @@
 # Swift feature audit
 
-Every feature of the Swift app (`macos/swift/`) and where the Rust app (`macos/rust/`) provides it. Panels, providers, polling, history, alerts logic, Settings and the update checks are shared Rust code in `common/`, covered test for test by the parity ledger (`windows/docs/PARITY.md`); the rows below are the macOS integrations around them.
+Every feature of the Swift app (`macos/swift/`) and where the Rust app (`macos/`) provides it. Panels, providers, polling, history, alerts logic, Settings and the update checks are shared Rust code in `common/`, covered test for test by the parity ledger (`windows/docs/PARITY.md`); the rows below are the macOS integrations around them.
 
 | Swift app | Rust app | Status |
 |---|---|---|
@@ -16,7 +16,7 @@ Every feature of the Swift app (`macos/swift/`) and where the Rust app (`macos/r
 | In-app updates (`AppInstaller`, `UpdateChecker`) | `update.rs` with the shared checker | Done; a built zip installs through the real `codesign` check |
 | CSV and history export (`NSSavePanel`) | Shared `NativeSaveDialog` (`rfd`, `NSSavePanel`) | Done |
 | Light and dark appearance | `chrome()` and `app_theme()` | Done; light mode needs a check by hand |
-| Identity, icon, signing, notarization | `bundle.rs`, `scripts/bundle.sh`, `macos-rust-installer.yml` | Done; Developer ID signing runs only where the certificates are |
+| Identity, icon, signing, notarization | `bundle.rs`, `scripts/bundle.sh`, `macos-installer.yml` | Done; Developer ID signing runs only where the certificates are |
 | Swift history and preferences on first run | `history_import.rs`, `prefs.rs` | Done; read only on the Swift side |
 
 The Rust app adds a right-click menu on the status item (Settings, Check for Updates, Quit), shared with the Windows tray.

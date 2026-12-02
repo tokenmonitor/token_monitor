@@ -4,6 +4,6 @@ The macOS app is Rust + Slint, built on the shared code in [`common/`](../common
 
 | Folder | App | Build and run |
 |---|---|---|
-| [`rust/`](rust/) | The macOS app | `make -C macos/rust help` |
+| [`rust/`](rust/) | The macOS app | `make -C macos help` |
 
 The client follows the repository's Rust rules in [skills/tokenmon-rust-desktop](../skills/tokenmon-rust-desktop/SKILL.md). Signing, notarization and in-app updates are described in [rust/docs/NOTARIZATION.md](rust/docs/NOTARIZATION.md).

@@ -2,18 +2,18 @@
 # Builds TokenMon.app (bundle id com.modelmonitor.app) from the tokenmon-macos
 # crate, with the app icon, and signs it.
 #
-# Usage: macos/rust/scripts/bundle.sh [--features femtovg|skia] [OUT_DIR]
+# Usage: macos/scripts/bundle.sh [--features femtovg|skia] [OUT_DIR]
 # Output: OUT_DIR/TokenMon.app   (default OUT_DIR: target/macos)
 # Signing: CODESIGN_IDENTITY, else the first "Developer ID Application"
 # identity in the keychain (hardened runtime, secure timestamp), else ad hoc.
 set -eu
 
-ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 FEATURES=""
 if [ "${1:-}" = "--features" ]; then FEATURES="--features $2"; shift 2; fi
 OUT=${1:-$ROOT/target/macos}
 APP="$OUT/TokenMon.app"
-ICON_SOURCE="$ROOT/macos/rust/scripts/app-icon-source.png"
+ICON_SOURCE="$ROOT/macos/scripts/app-icon-source.png"
 
 cd "$ROOT"
 # shellcheck disable=SC2086

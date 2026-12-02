@@ -376,7 +376,7 @@ fn codesign_refuses_an_unsigned_bundle() {
 }
 
 /// Live: installs a real release zip (`TOKENMON_RELEASE_ZIP`, built by
-/// `make -C macos/rust zip`) over a temp install with the real `codesign`
+/// `make -C macos zip`) over a temp install with the real `codesign`
 /// verifier. Skipped unless the variable is set.
 #[cfg(target_os = "macos")]
 #[test]

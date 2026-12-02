@@ -8,7 +8,7 @@ use tokenmon_core::ProviderId;
 macro_rules! logo {
     ($name:literal) => {
         include_bytes!(concat!(
-            "../../../../../common/crates/tokenmon-ui/ui/assets/logos/",
+            "../../../../common/crates/tokenmon-ui/ui/assets/logos/",
             $name
         ))
     };

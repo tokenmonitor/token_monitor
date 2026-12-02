@@ -3,7 +3,7 @@
 # Prints the relevant log lines; screenshots go to OUT_DIR (full-screen case).
 # Usage: panel_behavior.sh OUT_DIR
 set -eu
-ROOT=$(cd "$(dirname "$0")/../../../.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 APP="$ROOT/target/macos/TokenMon.app/Contents/MacOS/tokenmon-macos"
 OUT=${1:?output directory}
 mkdir -p "$OUT"
@@ -16,7 +16,7 @@ sleep 4
 grep -E "panel (shown|hidden|focus)" "$OUT/focus.log" | sed 's/\x1b\[[0-9;]*m//g' | cut -c28-140
 
 echo "== over a full-screen app: teal full-screen window, panel opened at 7s =="
-swift "$ROOT/macos/rust/scripts/bench/fullscreen_host.swift" >/dev/null 2>&1 &
+swift "$ROOT/macos/scripts/bench/fullscreen_host.swift" >/dev/null 2>&1 &
 sleep 2
 TOKENMON_LOG=debug "$APP" --mock-openrouter --open-panel-after 6 --quit-after 11 >"$OUT/fullscreen.log" 2>&1 &
 sleep 9

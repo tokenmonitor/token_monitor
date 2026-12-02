@@ -6,7 +6,7 @@
 # of the panel as BAR_RECT and PANEL_RECT to adapt (points, global coordinates).
 # Usage: menubar_screens.sh OUT_DIR
 set -eu
-ROOT=$(cd "$(dirname "$0")/../../../.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 APP="$ROOT/target/macos/TokenMon.app/Contents/MacOS/tokenmon-macos"
 OUT=${1:?output directory}
 BAR_RECT=${BAR_RECT:-2900,0,500,36}
