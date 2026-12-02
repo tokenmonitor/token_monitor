@@ -4,7 +4,8 @@ TokenMon v1.15.1 UNRELEASED
  - new:Quit TokenMon and every sign-out ask "Are you sure you want to ...?" with Yes and Cancel first, on every client
  - new:TokenMon speaks 50 languages (the Rust clients for Windows and macOS): English, Spanish, German, Japanese, French, Portuguese, Russian, Italian, Dutch, Polish, Turkish, Indonesian, Chinese, Persian, Czech, Korean, Vietnamese, Arabic, Ukrainian, Hungarian, Swedish, Romanian, Greek, Danish, Finnish, Hebrew, Slovak, Thai, Bulgarian, Croatian, Norwegian Bokmal, Serbian, Lithuanian, Slovenian, Catalan, Bengali, Estonian, Norwegian, Latvian, Hindi, Azerbaijani, Bosnian, Malay, Georgian, Uzbek, Icelandic, Macedonian, Albanian, Kazakh and Armenian; it follows the system language and Settings > General > Language picks another
  - change:the Swift macOS app is gone; the Rust client is the only macOS client, and the download page offers only it
- - new:Settings > General > Language lists each language with its country's flag, in English and in its own name ("🇪🇸 Spanish / Español"), and the Settings window changes language the moment you pick one
+ - new:Settings > General > Language lists each language with its country's flag, in English and in its own name (Spanish / Español), and the Settings window changes language the moment you pick one
+ - new:a power icon beside the settings cog in the panel quits TokenMon after asking "Are you sure you want to quit?"
  - fix:signing in to Claude by email in the Rust client for macOS no longer hangs and fails with "Couldn't verify your browser"; the sign-in window lets the login page's bot-check frames load
 
 TokenMon v1.15.0 2026-11-29
