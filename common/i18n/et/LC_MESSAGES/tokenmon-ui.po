@@ -1005,6 +1005,9 @@ msgstr "TokenMon ei saanud seadistada ühe eksemplari kanalit ({}).\n\nLogi asub
 msgid "TokenMon could not start"
 msgstr "TokenMon ei saanud käivituda"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMonil pole servereid ning ta ei loe ega salvesta kunagi sinu paroole. Kui sisse logid, tegeleb sisselogimisega teenusepakkuja enda leht. TokenMon säilitab ainult vajaliku seansi (või kleebitud OpenRouteri võtme) sellel Macil, sinu sisselogimise võtmehoidjas. Mittesalajased sildid, näiteks sinu e-post, jäävad kausta ~/Library/Application Support/com.modelmonitor.app/TokenMon. Seanss saadetakse ainult teenusepakkujale, kellele see kuulub, ja väljalogimine kustutab selle."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMonil pole servereid ja see ei loe ega salvesta kunagi teie paroole. Sisselogimisel haldab teie sisselogimist teenusepakkuja enda leht; TokenMon hoiab ainult vajalikku seanssi, alati krüptituna teie Windowsi kontoga (Windows Data Protection) sellel arvutil kaustas %LOCALAPPDATA%\\TokenMon. Seda saadetakse ainult teenusepakkujale, kellele see kuulub, ja väljalogimisel kustutatakse see."
 

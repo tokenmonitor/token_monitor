@@ -1005,6 +1005,9 @@ msgstr "TokenMon ตั้งค่าช่องทางอินสแตน
 msgid "TokenMon could not start"
 msgstr "TokenMon เริ่มทำงานไม่ได้"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon ไม่มีเซิร์ฟเวอร์ และไม่เคยอ่านหรือเก็บรหัสผ่านของคุณ เมื่อคุณลงชื่อเข้าใช้ หน้าเว็บของผู้ให้บริการเองจะจัดการการเข้าสู่ระบบ TokenMon เก็บเฉพาะเซสชันที่จำเป็น (หรือคีย์ OpenRouter ที่คุณวาง) ไว้บน Mac เครื่องนี้ ในพวงกุญแจการเข้าสู่ระบบของคุณ ป้ายกำกับที่ไม่เป็นความลับ เช่น อีเมลของคุณ จะอยู่ใน ~/Library/Application Support/com.modelmonitor.app/TokenMon เซสชันจะถูกส่งไปยังผู้ให้บริการที่เป็นเจ้าของเท่านั้น และการออกจากระบบจะลบเซสชันนั้น"
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon ไม่มีเซิร์ฟเวอร์และไม่เคยอ่านหรือเก็บรหัสผ่านของคุณ เมื่อคุณลงชื่อเข้าใช้ หน้าของผู้ให้บริการเองจะจัดการการเข้าสู่ระบบ TokenMon เก็บเฉพาะเซสชันที่จำเป็น โดยเข้ารหัสด้วยบัญชี Windows ของคุณ (การปกป้องข้อมูลของ Windows) เสมอ บนพีซีเครื่องนี้ที่ %LOCALAPPDATA%\\TokenMon เซสชันจะถูกส่งไปยังผู้ให้บริการที่เป็นเจ้าของเท่านั้น และการออกจากระบบจะลบเซสชันนั้น"
 

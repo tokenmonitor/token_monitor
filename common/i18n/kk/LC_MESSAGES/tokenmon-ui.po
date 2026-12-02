@@ -1005,6 +1005,9 @@ msgstr "TokenMon бір даналы арнаны орната алмады ({})
 msgid "TokenMon could not start"
 msgstr "TokenMon іске қосылмады"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon-ның серверлері жоқ және ол құпиясөздеріңізді ешқашан оқымайды не сақтамайды. Кірген кезде кіруді провайдердің өз беті өңдейді. TokenMon тек қажетті сеансты (немесе қойған OpenRouter кілтін) осы Mac-те, кіру кілттер шоғырында сақтайды. Электрондық пошта сияқты құпия емес белгілер ~/Library/Application Support/com.modelmonitor.app/TokenMon ішінде қалады. Сеанс тек өзі тиесілі провайдерге жіберіледі, ал шығу оны жояды."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon-да серверлер жоқ және ол құпиясөздеріңізді ешқашан оқымайды немесе сақтамайды. Кірген кезде жүйеге кіруді провайдердің өз беті өңдейді; TokenMon тек қажетті сеансты сақтайды, ол әрқашан осы компьютерде %LOCALAPPDATA%\\TokenMon қалтасында Windows тіркелгіңізбен (Windows Data Protection) шифрланған. Ол тек өзіне тиесілі провайдерге жіберіледі, ал шыққанда жойылады."
 

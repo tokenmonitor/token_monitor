@@ -1005,6 +1005,9 @@ msgstr "TokenMon không thể thiết lập kênh một phiên bản ({}).\n\nNh
 msgid "TokenMon could not start"
 msgstr "TokenMon không thể khởi động"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon không có máy chủ và không bao giờ đọc hay lưu mật khẩu của bạn. Khi bạn đăng nhập, chính trang của nhà cung cấp xử lý việc đăng nhập. TokenMon chỉ giữ phiên cần thiết (hoặc khóa OpenRouter bạn dán) trên máy Mac này, trong chuỗi khóa đăng nhập của bạn. Các nhãn không bí mật như email của bạn nằm trong ~/Library/Application Support/com.modelmonitor.app/TokenMon. Phiên chỉ được gửi đến nhà cung cấp mà nó thuộc về, và đăng xuất sẽ xóa nó."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon không có máy chủ và không bao giờ đọc hay lưu trữ mật khẩu của bạn. Khi bạn đăng nhập, trang riêng của nhà cung cấp sẽ xử lý việc đăng nhập; TokenMon chỉ giữ phiên cần thiết, luôn được mã hóa bằng tài khoản Windows của bạn (Bảo vệ dữ liệu Windows) trên máy tính này tại %LOCALAPPDATA%\\TokenMon. Phiên chỉ được gửi đến nhà cung cấp mà nó thuộc về, và đăng xuất sẽ xóa nó."
 

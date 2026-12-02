@@ -1005,6 +1005,9 @@ msgstr "TokenMon সিঙ্গল-ইনস্ট্যান্স চ্য�
 msgid "TokenMon could not start"
 msgstr "TokenMon চালু করা যায়নি"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon-এর কোনো সার্ভার নেই এবং এটি কখনও আপনার পাসওয়ার্ড পড়ে বা সংরক্ষণ করে না। আপনি সাইন ইন করলে প্রদানকারীর নিজস্ব পৃষ্ঠাই আপনার লগইন পরিচালনা করে। TokenMon শুধু প্রয়োজনীয় সেশনটি (অথবা আপনার পেস্ট করা OpenRouter কী) এই Mac-এ, আপনার লগইন কিচেইনে রাখে। ইমেলের মতো গোপন নয় এমন লেবেল ~/Library/Application Support/com.modelmonitor.app/TokenMon-এ থাকে। একটি সেশন শুধু যে প্রদানকারীর, তাকেই পাঠানো হয়, এবং সাইন আউট করলে তা মুছে যায়।"
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon-এর কোনো সার্ভার নেই এবং এটি কখনও আপনার পাসওয়ার্ড পড়ে বা সংরক্ষণ করে না। সাইন ইন করার সময় প্রোভাইডারের নিজস্ব পৃষ্ঠা আপনার লগইন সামলায়; TokenMon শুধু প্রয়োজনীয় সেশনটুকু রাখে, যা এই PC-তে %LOCALAPPDATA%\\TokenMon-এ সবসময় আপনার Windows অ্যাকাউন্ট (Windows ডেটা প্রোটেকশন) দিয়ে এনক্রিপ্ট করা থাকে। এটি শুধু যে প্রোভাইডারের, তাকেই পাঠানো হয় এবং সাইন আউট করলে মুছে যায়।"
 

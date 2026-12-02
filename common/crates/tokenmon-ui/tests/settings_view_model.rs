@@ -8,9 +8,9 @@ use tokenmon_core::ProviderId;
 use tokenmon_ui::settings::fake::HostCall;
 use tokenmon_ui::settings::model::{ACTIVE_POLL_RANGE, IDLE_POLL_RANGE};
 use tokenmon_ui::settings::screen::{
-    ACCOUNT_PROVIDERS, ACCOUNTS_PRIVACY_NOTE, GROK_CATEGORIES_ID, HISTORY_STORE_FAILED,
-    MENU_BAR_FOOTER_OFF, MENU_BAR_FOOTER_ON, SettingsTab, account_subtitle, any_signed_in,
-    tab_on_open, threshold_text,
+    ACCOUNT_PROVIDERS, ACCOUNTS_PRIVACY_NOTE, ACCOUNTS_PRIVACY_NOTE_MAC, GROK_CATEGORIES_ID,
+    HISTORY_STORE_FAILED, MENU_BAR_FOOTER_OFF, MENU_BAR_FOOTER_ON, SettingsTab, account_subtitle,
+    any_signed_in, tab_on_open, threshold_text,
 };
 use tokenmon_ui::settings::view_model::{Step, stepped};
 use tokenmon_ui::settings::{
@@ -505,6 +505,12 @@ fn test_settings_tab_index_round_trip() {
 fn test_accounts_screen_has_truthful_privacy_note() {
     let f = fixture(None);
     let note = f.vm.screen().accounts.privacy_note;
+    if cfg!(target_os = "macos") {
+        assert_eq!(note, ACCOUNTS_PRIVACY_NOTE_MAC);
+        assert!(note.contains("login Keychain"));
+        assert!(note.contains("signing out deletes it"));
+        return;
+    }
     assert_eq!(note, ACCOUNTS_PRIVACY_NOTE);
     assert!(note.contains("no servers"));
     assert!(note.starts_with("TokenMon has no servers and never reads or stores your passwords."));

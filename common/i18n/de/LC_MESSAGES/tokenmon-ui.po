@@ -1005,6 +1005,9 @@ msgstr "TokenMon konnte seinen Einzelinstanz-Kanal nicht einrichten ({}).\n\nDas
 msgid "TokenMon could not start"
 msgstr "TokenMon konnte nicht gestartet werden"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon hat keine Server und liest oder speichert nie deine Passwörter. Beim Anmelden übernimmt die Seite des Anbieters selbst deine Anmeldung. TokenMon behält nur die Sitzung, die es braucht (oder den eingefügten OpenRouter-Schlüssel), auf diesem Mac in deinem Anmelde-Schlüsselbund. Nicht geheime Bezeichnungen wie deine E-Mail-Adresse liegen in ~/Library/Application Support/com.modelmonitor.app/TokenMon. Eine Sitzung wird nur an den Anbieter gesendet, zu dem sie gehört, und beim Abmelden gelöscht."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon hat keine Server und liest oder speichert niemals Ihre Passwörter. Bei der Anmeldung verarbeitet die eigene Seite des Anbieters Ihre Anmeldung; TokenMon behält nur die benötigte Sitzung, stets mit Ihrem Windows-Konto verschlüsselt (Windows-Datenschutz) auf diesem PC in %LOCALAPPDATA%\\TokenMon. Sie wird nur an den Anbieter gesendet, zu dem sie gehört, und beim Abmelden gelöscht."
 

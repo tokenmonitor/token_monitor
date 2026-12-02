@@ -1005,6 +1005,9 @@ msgstr "TokenMon अपना सिंगल-इंस्टेंस चैन
 msgid "TokenMon could not start"
 msgstr "TokenMon शुरू नहीं हो सका"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon के पास कोई सर्वर नहीं है और यह कभी आपके पासवर्ड नहीं पढ़ता या सहेजता। जब आप साइन इन करते हैं, तो प्रदाता का अपना पेज आपका लॉगिन संभालता है। TokenMon केवल अपनी ज़रूरत का सेशन (या आपके पेस्ट की गई OpenRouter कुंजी) इस Mac पर, आपके लॉगिन कीचेन में रखता है। ईमेल जैसे गैर-गोपनीय लेबल ~/Library/Application Support/com.modelmonitor.app/TokenMon में रहते हैं। सेशन केवल उसी प्रदाता को भेजा जाता है जिसका वह है, और साइन आउट करने पर वह मिट जाता है।"
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon के पास कोई सर्वर नहीं है और यह आपके पासवर्ड कभी नहीं पढ़ता या संग्रहीत करता। साइन इन करते समय आपका लॉगिन प्रदाता का अपना पेज संभालता है; TokenMon केवल वही सत्र रखता है जिसकी उसे ज़रूरत है, जो इस PC पर %LOCALAPPDATA%\\TokenMon में हमेशा आपके Windows खाते (Windows डेटा प्रोटेक्शन) से एन्क्रिप्टेड रहता है। यह केवल उसी प्रदाता को भेजा जाता है जिसका वह है, और साइन आउट करने पर हटा दिया जाता है।"
 

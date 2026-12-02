@@ -1005,6 +1005,9 @@ msgstr "TokenMon yagona nusxa kanalini sozlay olmadi ({}).\n\nJurnal {} da."
 msgid "TokenMon could not start"
 msgstr "TokenMon ishga tushmadi"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon'ning serverlari yo'q va u parollaringizni hech qachon o'qimaydi yoki saqlamaydi. Tizimga kirganingizda kirishni provayderning o'z sahifasi boshqaradi. TokenMon faqat kerakli seansni (yoki qo'ygan OpenRouter kalitingizni) shu Mac'da, kirish kalitlar to'plamida saqlaydi. E-pochtangiz kabi maxfiy bo'lmagan yorliqlar ~/Library/Application Support/com.modelmonitor.app/TokenMon ichida qoladi. Seans faqat o'zi tegishli provayderga yuboriladi, chiqish esa uni o'chiradi."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon’da serverlar yo‘q va u parollaringizni hech qachon o‘qimaydi yoki saqlamaydi. Kirganingizda kirish jarayonini provayderning o‘z sahifasi boshqaradi; TokenMon faqat kerakli sessiyani saqlaydi, u doim shu kompyuterda %LOCALAPPDATA%\\TokenMon papkasida Windows hisobingiz (Windows Data Protection) bilan shifrlangan bo‘ladi. U faqat o‘zi tegishli provayderga yuboriladi, chiqib ketganingizda esa o‘chiriladi."
 

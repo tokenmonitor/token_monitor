@@ -1005,6 +1005,9 @@ msgstr "A TokenMon nem tudta beállítani az egypéldányos csatornát ({}).\n\n
 msgid "TokenMon could not start"
 msgstr "A TokenMon nem indult el"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "A TokenMonnak nincsenek szerverei, és soha nem olvassa vagy tárolja a jelszavaidat. Bejelentkezéskor a szolgáltató saját oldala kezeli a belépést. A TokenMon csak a szükséges munkamenetet (vagy a beillesztett OpenRouter-kulcsot) őrzi meg ezen a Macen, a bejelentkezési kulcskarikádon. A nem titkos címkék, például az e-mail-címed, itt maradnak: ~/Library/Application Support/com.modelmonitor.app/TokenMon. A munkamenetet csak az a szolgáltató kapja meg, amelyhez tartozik, és a kijelentkezés törli."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "A TokenMonnak nincsenek szerverei, és soha nem olvassa vagy tárolja a jelszavait. Bejelentkezéskor a szolgáltató saját oldala kezeli a belépést; a TokenMon csak a szükséges munkamenetet tartja meg, mindig a Windows-fiókjával (Windows adatvédelem) titkosítva, ezen a gépen, a %LOCALAPPDATA%\\TokenMon mappában. Csak a hozzá tartozó szolgáltatónak küldi el, és a kijelentkezés törli."
 

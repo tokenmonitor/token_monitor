@@ -1005,6 +1005,9 @@ msgstr "TokenMon nije mogao postaviti kanal za jednu instancu ({}).\n\nDnevnik j
 msgid "TokenMon could not start"
 msgstr "TokenMon se nije mogao pokrenuti"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon nema servere i nikada ne čita niti pohranjuje vaše lozinke. Kada se prijavite, prijavu obrađuje stranica samog pružatelja. TokenMon čuva samo sesiju koja mu je potrebna (ili zalijepljeni OpenRouter ključ) na ovom Macu, u vašem privjesku ključeva za prijavu. Netajne oznake, poput vaše e-pošte, ostaju u ~/Library/Application Support/com.modelmonitor.app/TokenMon. Sesija se šalje samo pružatelju kojem pripada, a odjava je briše."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon nema servere i nikada ne čita niti pohranjuje vaše lozinke. Kada se prijavite, prijavu obrađuje stranica samog pružatelja; TokenMon čuva samo sesiju koja mu je potrebna, uvijek šifriranu vašim Windows računom (Windows Data Protection) na ovom računaru u %LOCALAPPDATA%\\TokenMon. Šalje se samo pružatelju kojem pripada, a odjava je briše."
 

@@ -1005,6 +1005,9 @@ msgstr "TokenMon non è riuscito a configurare il canale di istanza singola ({})
 msgid "TokenMon could not start"
 msgstr "Impossibile avviare TokenMon"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon non ha server e non legge né memorizza mai le tue password. Quando accedi, è la pagina del fornitore a gestire il tuo accesso. TokenMon conserva solo la sessione che gli serve (o la chiave OpenRouter che incolli) su questo Mac, nel tuo portachiavi di login. Le etichette non segrete, come la tua email, restano in ~/Library/Application Support/com.modelmonitor.app/TokenMon. Una sessione viene inviata solo al fornitore a cui appartiene e la disconnessione la elimina."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon non ha server e non legge né memorizza mai le password. Quando si accede, è la pagina del provider a gestire l’accesso; TokenMon conserva solo la sessione necessaria, sempre cifrata con l’account Windows (protezione dei dati di Windows) su questo PC in %LOCALAPPDATA%\\TokenMon. Viene inviata solo al provider a cui appartiene e la disconnessione la elimina."
 

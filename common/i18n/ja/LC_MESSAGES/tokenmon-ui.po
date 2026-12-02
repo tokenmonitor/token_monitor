@@ -1005,6 +1005,9 @@ msgstr "TokenMon が単一インスタンス用のチャネルをセットアッ
 msgid "TokenMon could not start"
 msgstr "TokenMon を起動できませんでした"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon にはサーバーがなく、パスワードを読み取ったり保存したりすることはありません。サインインすると、プロバイダー自身のページがログインを処理します。TokenMon は必要なセッション (または貼り付けた OpenRouter キー) だけを、この Mac のログインキーチェーンに保存します。メールアドレスなどの秘密ではないラベルは ~/Library/Application Support/com.modelmonitor.app/TokenMon に保存されます。セッションは所属するプロバイダーにのみ送信され、サインアウトすると削除されます。"
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon にはサーバがなく、パスワードの読み取りや保存は一切行いません。サインインすると、ログインはプロバイダ自身のページで処理され、TokenMon は必要なセッションのみを、この PC の %LOCALAPPDATA%\\TokenMon に Windows アカウント (Windows データ保護) で常に暗号化して保持します。セッションは所属するプロバイダにのみ送信され、サインアウトすると削除されます。"
 

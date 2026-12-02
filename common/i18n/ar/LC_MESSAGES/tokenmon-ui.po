@@ -1005,6 +1005,9 @@ msgstr "تعذّر على TokenMon إعداد قناة النسخة الواحد
 msgid "TokenMon could not start"
 msgstr "تعذّر تشغيل TokenMon"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "لا يملك TokenMon خوادم ولا يقرأ كلمات مرورك أو يخزّنها أبدًا. عند تسجيل الدخول، تتولى صفحة المزوّد نفسها عملية الدخول. يحتفظ TokenMon فقط بالجلسة التي يحتاجها (أو مفتاح OpenRouter الذي تلصقه) على جهاز Mac هذا، في سلسلة مفاتيح تسجيل الدخول لديك. تبقى التسميات غير السرية مثل بريدك الإلكتروني في ~/Library/Application Support/com.modelmonitor.app/TokenMon. تُرسل الجلسة فقط إلى المزوّد الذي تنتمي إليه، ويؤدي تسجيل الخروج إلى حذفها."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "لا يملك TokenMon خوادم ولا يقرأ كلمات مرورك أو يخزّنها أبدًا. عند تسجيل الدخول، تتولى صفحة المزوّد نفسها تسجيل دخولك؛ ويحتفظ TokenMon فقط بالجلسة التي يحتاجها، مشفّرة دائمًا بحساب Windows لديك (حماية بيانات Windows) على هذا الكمبيوتر في %LOCALAPPDATA%\\TokenMon. تُرسل إلى المزوّد الذي تخصه فقط، ويؤدي تسجيل الخروج إلى حذفها."
 

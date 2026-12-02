@@ -1005,6 +1005,9 @@ msgstr "TokenMon-ը չկարողացավ կարգավորել մեկ օրինա�
 msgid "TokenMon could not start"
 msgstr "TokenMon-ը չգործարկվեց"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon-ը սերվերներ չունի և երբեք չի կարդում կամ պահում ձեր գաղտնաբառերը։ Երբ մուտք եք գործում, մուտքը մշակում է մատակարարի սեփական էջը։ TokenMon-ը պահում է միայն անհրաժեշտ սեսիան (կամ ձեր տեղադրած OpenRouter բանալին) այս Mac-ում՝ ձեր մուտքի բանալիների մատանում։ Ոչ գաղտնի պիտակները, օրինակ՝ ձեր էլ. հասցեն, մնում են ~/Library/Application Support/com.modelmonitor.app/TokenMon-ում։ Սեսիան ուղարկվում է միայն այն մատակարարին, որին պատկանում է, իսկ ելքը ջնջում է այն։"
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon-ը սերվերներ չունի և երբեք չի կարդում կամ պահում ձեր գաղտնաբառերը։ Երբ մուտք եք գործում, ձեր մուտքը մշակում է մատակարարի սեփական էջը․ TokenMon-ը պահում է միայն իրեն անհրաժեշտ սեանսը, միշտ գաղտնագրված ձեր Windows հաշվով (Windows Data Protection) այս համակարգչում՝ %LOCALAPPDATA%\\TokenMon պանակում։ Այն ուղարկվում է միայն այն մատակարարին, որին պատկանում է, իսկ դուրս գալիս ջնջվում է։"
 

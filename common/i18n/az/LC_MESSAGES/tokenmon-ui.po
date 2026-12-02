@@ -1005,6 +1005,9 @@ msgstr "TokenMon tək nüsxə kanalını qura bilmədi ({}).\n\nJurnal {} ünvan
 msgid "TokenMon could not start"
 msgstr "TokenMon başlaya bilmədi"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon-un serverləri yoxdur və parollarınızı heç vaxt oxumur və ya saxlamır. Daxil olduğunuz zaman girişi provayderin öz səhifəsi idarə edir. TokenMon yalnız ehtiyac duyduğu sessiyanı (və ya yapışdırdığınız OpenRouter açarını) bu Mac-də, giriş açar zəncirinizdə saxlayır. E-poçtunuz kimi gizli olmayan etiketlər ~/Library/Application Support/com.modelmonitor.app/TokenMon qovluğunda qalır. Sessiya yalnız aid olduğu provayderə göndərilir və çıxış onu silir."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon-un serverləri yoxdur və şifrələrinizi heç vaxt oxumur və saxlamır. Daxil olarkən girişinizi provayderin öz səhifəsi idarə edir; TokenMon yalnız lazım olan sessiyanı saxlayır, həmişə bu kompüterdə %LOCALAPPDATA%\\TokenMon qovluğunda Windows hesabınızla (Windows Data Protection) şifrələnmiş şəkildə. O, yalnız aid olduğu provayderə göndərilir və çıxış etdikdə silinir."
 

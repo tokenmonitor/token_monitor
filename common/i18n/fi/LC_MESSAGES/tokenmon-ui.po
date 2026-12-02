@@ -1005,6 +1005,9 @@ msgstr "TokenMon ei voinut määrittää yhden instanssin kanavaa ({}).\n\nLoki 
 msgid "TokenMon could not start"
 msgstr "TokenMonia ei voitu käynnistää"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMonilla ei ole palvelimia, eikä se koskaan lue tai tallenna salasanojasi. Kun kirjaudut sisään, palveluntarjoajan oma sivu hoitaa kirjautumisen. TokenMon säilyttää vain tarvitsemansa istunnon (tai liittämäsi OpenRouter-avaimen) tällä Macilla kirjautumisavainnippussasi. Ei-salaiset nimikkeet, kuten sähköpostiosoitteesi, pysyvät kansiossa ~/Library/Application Support/com.modelmonitor.app/TokenMon. Istunto lähetetään vain sille palveluntarjoajalle, jolle se kuuluu, ja uloskirjautuminen poistaa sen."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMonilla ei ole palvelimia, eikä se koskaan lue tai tallenna salasanojasi. Kun kirjaudut sisään, palveluntarjoajan oma sivu hoitaa kirjautumisen; TokenMon säilyttää vain tarvitsemansa istunnon, aina salattuna Windows-tililläsi (Windowsin tietosuoja) tällä tietokoneella kansiossa %LOCALAPPDATA%\\TokenMon. Se lähetetään vain sille palveluntarjoajalle, jolle se kuuluu, ja uloskirjautuminen poistaa sen."
 

@@ -1005,6 +1005,9 @@ msgstr "TokenMon nepavyko nustatyti vieno egzemplioriaus kanalo ({}).\n\nŽurnal
 msgid "TokenMon could not start"
 msgstr "TokenMon nepavyko paleisti"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon neturi serverių ir niekada neskaito bei nesaugo jūsų slaptažodžių. Kai prisijungiate, prisijungimą apdoroja paties teikėjo puslapis. TokenMon saugo tik reikalingą sesiją (arba įklijuotą OpenRouter raktą) šiame Mac kompiuteryje, jūsų prisijungimo raktų pakabuke. Neslapti žymekliai, pavyzdžiui, el. paštas, lieka ~/Library/Application Support/com.modelmonitor.app/TokenMon. Sesija siunčiama tik teikėjui, kuriam ji priklauso, o atsijungimas ją ištrina."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon neturi serverių ir niekada neskaito bei nesaugo jūsų slaptažodžių. Kai prisijungiate, prisijungimą tvarko paties teikėjo puslapis; TokenMon saugo tik jam reikalingą sesiją, visada užšifruotą jūsų Windows paskyra (Windows Data Protection) šiame kompiuteryje aplanke %LOCALAPPDATA%\\TokenMon. Ji siunčiama tik teikėjui, kuriam priklauso, o atsijungus ištrinama."
 

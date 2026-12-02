@@ -1005,6 +1005,9 @@ msgstr "TokenMon se nepodařilo nastavit kanál jediné instance ({}).\n\nProtok
 msgid "TokenMon could not start"
 msgstr "TokenMon se nepodařilo spustit"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon nemá žádné servery a nikdy nečte ani neukládá vaše hesla. Když se přihlásíte, přihlášení obstará stránka samotného poskytovatele. TokenMon uchovává jen relaci, kterou potřebuje (nebo vložený klíč OpenRouter), na tomto Macu v přihlašovacím svazku klíčů. Netajné štítky, například váš e-mail, zůstávají v ~/Library/Application Support/com.modelmonitor.app/TokenMon. Relace se odesílá jen poskytovateli, ke kterému patří, a odhlášení ji smaže."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon nemá žádné servery a nikdy nečte ani neukládá vaše hesla. Když se přihlašujete, přihlášení obsluhuje stránka samotného poskytovatele; TokenMon uchovává jen relaci, kterou potřebuje, vždy zašifrovanou pomocí vašeho účtu Windows (ochrana dat Windows) na tomto počítači v %LOCALAPPDATA%\\TokenMon. Odesílá se jen poskytovateli, ke kterému patří, a odhlášením se smaže."
 

@@ -1005,6 +1005,9 @@ msgstr "Το TokenMon δεν μπόρεσε να ρυθμίσει το κανά�
 msgid "TokenMon could not start"
 msgstr "Το TokenMon δεν μπόρεσε να ξεκινήσει"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "Το TokenMon δεν έχει διακομιστές και δεν διαβάζει ούτε αποθηκεύει ποτέ τους κωδικούς σας. Όταν συνδέεστε, η ίδια η σελίδα του παρόχου χειρίζεται τη σύνδεσή σας. Το TokenMon κρατά μόνο τη συνεδρία που χρειάζεται (ή το κλειδί OpenRouter που επικολλάτε) σε αυτό το Mac, στην Κλειδοθήκη σύνδεσής σας. Οι μη μυστικές ετικέτες, όπως το email σας, μένουν στο ~/Library/Application Support/com.modelmonitor.app/TokenMon. Μια συνεδρία αποστέλλεται μόνο στον πάροχο στον οποίο ανήκει και η αποσύνδεση τη διαγράφει."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "Το TokenMon δεν έχει διακομιστές και δεν διαβάζει ούτε αποθηκεύει ποτέ τους κωδικούς πρόσβασής σας. Όταν συνδέεστε, τη σύνδεση χειρίζεται η δική του σελίδα του παρόχου· το TokenMon κρατά μόνο τη συνεδρία που χρειάζεται, πάντα κρυπτογραφημένη με τον λογαριασμό σας στα Windows (Προστασία δεδομένων των Windows) σε αυτόν τον υπολογιστή, στο %LOCALAPPDATA%\\TokenMon. Αποστέλλεται μόνο στον πάροχο στον οποίο ανήκει και η αποσύνδεση τη διαγράφει."
 

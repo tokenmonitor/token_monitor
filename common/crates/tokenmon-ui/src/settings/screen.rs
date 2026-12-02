@@ -29,6 +29,10 @@ pub const ACCOUNTS_FOOTER: &str = tokenmon_core::tr_noop!("Grokbot uses your Cur
 pub const ACCOUNTS_PRIVACY_NOTE: &str = tokenmon_core::tr_noop!(
     "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 );
+/// The same note on macOS: the Keychain and the Application Support folder.
+pub const ACCOUNTS_PRIVACY_NOTE_MAC: &str = tokenmon_core::tr_noop!(
+    "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+);
 /// Footer of the SuperGrok Categories section.
 pub const CATEGORIES_FOOTER: &str =
     tokenmon_core::tr_noop!("Categories shown in the Grok breakdown.");
@@ -454,7 +458,12 @@ fn accounts(h: &HostStatus, local: &LocalState) -> AccountsScreen {
         })
         .collect();
     AccountsScreen {
-        privacy_note: tokenmon_core::i18n::tr(ACCOUNTS_PRIVACY_NOTE).into_owned(),
+        privacy_note: tokenmon_core::i18n::tr(if cfg!(target_os = "macos") {
+            ACCOUNTS_PRIVACY_NOTE_MAC
+        } else {
+            ACCOUNTS_PRIVACY_NOTE
+        })
+        .into_owned(),
         rows,
         openrouter_connected: h.openrouter.connected,
         openrouter_error: local

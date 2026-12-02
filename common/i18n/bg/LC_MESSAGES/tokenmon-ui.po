@@ -1005,6 +1005,9 @@ msgstr "TokenMon не успя да настрои канала за едини�
 msgid "TokenMon could not start"
 msgstr "TokenMon не успя да стартира"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon няма сървъри и никога не чете и не съхранява паролите ви. Когато влезете, входът се обработва от собствената страница на доставчика. TokenMon пази само нужната му сесия (или поставения от вас ключ на OpenRouter) на този Mac, във вашата връзка с ключове за вход. Несекретните етикети, като имейла ви, остават в ~/Library/Application Support/com.modelmonitor.app/TokenMon. Сесията се изпраща само до доставчика, към който принадлежи, а излизането я изтрива."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon няма сървъри и никога не чете и не съхранява паролите ви. Когато влизате, входът се обработва от страницата на самия доставчик; TokenMon пази само сесията, от която се нуждае, винаги криптирана с акаунта ви в Windows (защита на данните на Windows) на този компютър в %LOCALAPPDATA%\\TokenMon. Тя се изпраща само на доставчика, към който принадлежи, а излизането я изтрива."
 

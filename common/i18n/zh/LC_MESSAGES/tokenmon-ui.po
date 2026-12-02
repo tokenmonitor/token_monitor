@@ -1005,6 +1005,9 @@ msgstr "TokenMon 无法设置单实例通道 ({})。\n\n日志位于 {}。"
 msgid "TokenMon could not start"
 msgstr "TokenMon 无法启动"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon 没有服务器，也从不读取或存储您的密码。登录时，由服务商自己的页面处理您的登录。TokenMon 只会把所需的会话（或您粘贴的 OpenRouter 密钥）保存在这台 Mac 的登录钥匙串中。电子邮件等非机密标签保存在 ~/Library/Application Support/com.modelmonitor.app/TokenMon。会话只会发送给它所属的服务商，退出登录会将其删除。"
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon 没有服务器,也绝不会读取或存储您的密码。登录时,由提供商自己的页面处理您的登录;TokenMon 仅保留所需的会话,并始终使用您的 Windows 账户(Windows 数据保护)加密保存在此电脑的 %LOCALAPPDATA%\\TokenMon 中。该会话只会发送给其所属的提供商,退出登录后即被删除。"
 

@@ -1005,6 +1005,9 @@ msgstr "TokenMon nuk e konfiguroi dot kanalin e instancës së vetme ({}).\n\nRe
 msgid "TokenMon could not start"
 msgstr "TokenMon nuk u nis dot"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon nuk ka serverë dhe nuk i lexon e nuk i ruan kurrë fjalëkalimet tuaja. Kur hyni, faqja e vetë ofruesit e merr përsipër hyrjen. TokenMon mban vetëm sesionin që i duhet (ose çelësin OpenRouter që ngjitni) në këtë Mac, në vargun tuaj të çelësave të hyrjes. Etiketat jo të fshehta, si email-i juaj, qëndrojnë në ~/Library/Application Support/com.modelmonitor.app/TokenMon. Një sesion dërgohet vetëm te ofruesi të cilit i përket dhe dalja e fshin."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon nuk ka serverë dhe nuk i lexon e nuk i ruan kurrë fjalëkalimet tuaja. Kur hyni, faqja e vetë ofruesit e trajton hyrjen tuaj; TokenMon mban vetëm sesionin që i duhet, gjithmonë të enkriptuar me llogarinë tuaj Windows (Windows Data Protection) në këtë PC në %LOCALAPPDATA%\\TokenMon. Dërgohet vetëm te ofruesi të cilit i përket, dhe dalja e fshin."
 

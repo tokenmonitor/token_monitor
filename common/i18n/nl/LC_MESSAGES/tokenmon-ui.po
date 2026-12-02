@@ -1005,6 +1005,9 @@ msgstr "TokenMon kon zijn kanaal voor één instantie niet instellen ({}).\n\nHe
 msgid "TokenMon could not start"
 msgstr "TokenMon kon niet starten"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon heeft geen servers en leest of bewaart nooit je wachtwoorden. Wanneer je inlogt, regelt de pagina van de aanbieder zelf je aanmelding. TokenMon bewaart alleen de sessie die het nodig heeft (of de OpenRouter-sleutel die je plakt) op deze Mac, in je inlogsleutelhanger. Niet-geheime labels zoals je e-mailadres blijven in ~/Library/Application Support/com.modelmonitor.app/TokenMon. Een sessie wordt alleen verstuurd naar de aanbieder waartoe ze behoort, en uitloggen verwijdert haar."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon heeft geen servers en leest of bewaart nooit uw wachtwoorden. Wanneer u zich aanmeldt, handelt de eigen pagina van de provider uw aanmelding af; TokenMon bewaart alleen de sessie die het nodig heeft, altijd versleuteld met uw Windows-account (Windows-gegevensbescherming) op deze pc in %LOCALAPPDATA%\\TokenMon. De sessie wordt alleen naar de bijbehorende provider verzonden en afmelden verwijdert haar."
 

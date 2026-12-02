@@ -1005,6 +1005,9 @@ msgstr "TokenMon tidak dapat menyediakan saluran satu-tika ({}).\n\nLog berada d
 msgid "TokenMon could not start"
 msgstr "TokenMon tidak dapat dimulakan"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon tidak mempunyai pelayan dan tidak pernah membaca atau menyimpan kata laluan anda. Apabila anda log masuk, halaman penyedia sendiri mengendalikan log masuk anda. TokenMon hanya menyimpan sesi yang diperlukan (atau kunci OpenRouter yang anda tampal) pada Mac ini, dalam rantai kunci log masuk anda. Label yang tidak rahsia seperti e-mel anda kekal dalam ~/Library/Application Support/com.modelmonitor.app/TokenMon. Sesi hanya dihantar kepada penyedia yang memilikinya, dan log keluar memadamkannya."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon tidak mempunyai pelayan dan tidak pernah membaca atau menyimpan kata laluan anda. Apabila anda log masuk, halaman penyedia sendiri mengendalikan log masuk anda; TokenMon hanya menyimpan sesi yang diperlukan, sentiasa disulitkan dengan akaun Windows anda (Perlindungan Data Windows) pada PC ini dalam %LOCALAPPDATA%\\TokenMon. Ia hanya dihantar kepada penyedia yang memilikinya, dan log keluar memadamkannya."
 
