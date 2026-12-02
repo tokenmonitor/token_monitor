@@ -316,7 +316,11 @@ fn general(s: &SettingsSnapshot, h: &HostStatus, local: &LocalState) -> GeneralS
             .position(|l| l.code == s.language)
             .map_or(0, |i| i32::try_from(i + 1).unwrap_or(0)),
         language_names: std::iter::once(tokenmon_core::tr!("System default"))
-            .chain(tokenmon_core::i18n::LOCALES.iter().map(|l| l.label()))
+            .chain(
+                tokenmon_core::i18n::LOCALES
+                    .iter()
+                    .map(tokenmon_core::i18n::Locale::label),
+            )
             .collect(),
         version_text: tokenmon_core::tr!(
             "Version {}",
