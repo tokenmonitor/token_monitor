@@ -28,10 +28,9 @@ pub fn explain(mtm: MainThreadMarker, notice: &crate::keychain_notice::Notice) -
     alert.setInformativeText(&NSString::from_str(&notice.body));
     alert.addButtonWithTitle(&NSString::from_str(&notice.button));
     alert.setShowsSuppressionButton(true);
-    let ticked = alert.suppressionButton().map(|b| {
-        b.setTitle(&NSString::from_str(&notice.checkbox));
-        b
-    });
+    let ticked = alert
+        .suppressionButton()
+        .inspect(|b| b.setTitle(&NSString::from_str(&notice.checkbox)));
     alert.runModal();
     ticked.is_some_and(|b| b.state() == objc2_app_kit::NSControlStateValueOn)
 }
