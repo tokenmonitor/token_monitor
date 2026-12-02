@@ -162,8 +162,10 @@ pub struct GeneralScreen {
     /// "Language" combo-box index: 0 follows the system, then one per
     /// language in [`tokenmon_core::i18n::LOCALES`].
     pub language_index: i32,
-    /// "Language" combo-box entries: "System default", then each language's own name.
+    /// "Language" entries: "System default", then `<English> / <own name>` per language.
     pub language_names: Vec<String>,
+    /// Flag country code per entry (empty for "System default").
+    pub language_flags: Vec<String>,
     /// "Version <v>".
     pub version_text: String,
     /// Update button title.
@@ -319,7 +321,14 @@ fn general(s: &SettingsSnapshot, h: &HostStatus, local: &LocalState) -> GeneralS
             .chain(
                 tokenmon_core::i18n::LOCALES
                     .iter()
-                    .map(tokenmon_core::i18n::Locale::label),
+                    .map(tokenmon_core::i18n::Locale::name_label),
+            )
+            .collect(),
+        language_flags: std::iter::once(String::new())
+            .chain(
+                tokenmon_core::i18n::LOCALES
+                    .iter()
+                    .map(tokenmon_core::i18n::Locale::country),
             )
             .collect(),
         version_text: tokenmon_core::tr!(

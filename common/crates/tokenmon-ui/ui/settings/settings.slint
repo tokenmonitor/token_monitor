@@ -4,6 +4,7 @@
 // labels live here.
 import { Button, ComboBox, LineEdit, Palette, ScrollView, Slider, Switch } from "std-widgets.slint";
 import { Logos } from "../components/logos.slint";
+import { Flags } from "../components/flags.slint";
 
 export struct ToggleRowData {
     id: string,
@@ -223,6 +224,99 @@ component TabButton inherits Rectangle {
     }
 }
 
+/// The language drop-down. A std `ComboBox` shows text only, and the software
+/// renderer draws no colour emoji, so each entry carries a bundled flag image.
+component LanguagePicker inherits Rectangle {
+    in property <[string]> names;
+    /// Lowercase country code per entry (`Flags.image` key); empty for none.
+    in property <[string]> flags;
+    in property <int> current-index;
+    callback selected(int);
+
+    private property <length> row-height: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: SettingsStyle.divider;
+    background: Palette.background;
+
+    field := TouchArea {
+        clicked => { popup.show(); }
+    }
+    HorizontalLayout {
+        padding-left: 8px;
+        padding-right: 8px;
+        spacing: 8px;
+        alignment: stretch;
+        if root.flags[root.current-index] != "": Image {
+            source: Flags.image(root.flags[root.current-index]);
+            width: 20px;
+            height: 15px;
+            y: (parent.height - self.height) / 2;
+        }
+        Text {
+            text: root.names[root.current-index];
+            vertical-alignment: center;
+            overflow: elide;
+            horizontal-stretch: 1;
+        }
+        Image {
+            source: @image-url("../assets/icons/chevron-down.svg");
+            colorize: SettingsStyle.secondary;
+            width: 12px;
+            height: 12px;
+            y: (parent.height - self.height) / 2;
+        }
+    }
+    popup := PopupWindow {
+        x: 0;
+        y: root.height + 2px;
+        width: max(root.width, 250px);
+        height: min(root.names.length * root.row-height + 8px, 280px);
+        close-policy: close-on-click-outside;
+        Rectangle {
+            background: Palette.background;
+            border-radius: 8px;
+            border-width: 1px;
+            border-color: SettingsStyle.divider;
+            ScrollView {
+                VerticalLayout {
+                    padding: 4px;
+                    for name[i] in root.names: Rectangle {
+                        height: root.row-height;
+                        border-radius: 5px;
+                        background: i == root.current-index ? Palette.foreground.transparentize(0.88)
+                            : row-touch.has-hover ? Palette.foreground.transparentize(0.93) : transparent;
+                        row-touch := TouchArea {
+                            clicked => {
+                                root.selected(i);
+                                popup.close();
+                            }
+                        }
+                        HorizontalLayout {
+                            padding-left: 8px;
+                            padding-right: 8px;
+                            spacing: 8px;
+                            if root.flags[i] != "": Image {
+                                source: Flags.image(root.flags[i]);
+                                width: 20px;
+                                height: 15px;
+                                y: (parent.height - self.height) / 2;
+                            }
+                            Text {
+                                text: name;
+                                vertical-alignment: center;
+                                overflow: elide;
+                                horizontal-stretch: 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 export component SettingsWindow inherits Window {
     /// Dark app mode (`AppsUseLightTheme`); the host sets it and the Fluent
     /// widgets and the window background follow through `Palette`.
@@ -284,6 +378,8 @@ export component SettingsWindow inherits Window {
     in-out property <int> theme-index;
     in-out property <int> language-index;
     in property <[string]> language-names;
+    /// Country code of each entry's flag (empty for "System default").
+    in property <[string]> language-flags;
     /// The "Language" row title (a property so tests can read the translation).
     out property <string> language-label: @tr("Language");
     in property <string> version-text;
@@ -432,12 +528,13 @@ export component SettingsWindow inherits Window {
                             vertical-alignment: center;
                             horizontal-stretch: 1;
                         }
-                        ComboBox {
-                            width: 190px;
-                            model: root.language-names;
+                        LanguagePicker {
+                            width: 220px;
+                            names: root.language-names;
+                            flags: root.language-flags;
                             current-index: root.language-index;
-                            selected(_) => {
-                                root.language-changed(self.current-index);
+                            selected(i) => {
+                                root.language-changed(i);
                             }
                         }
                     }

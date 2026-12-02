@@ -110,3 +110,16 @@ fn test_picker_label_has_flag_english_and_native_name() {
         assert_ne!(l.english_name, "");
     }
 }
+
+#[test]
+fn test_picker_flag_key_and_name_label() {
+    use tokenmon_core::i18n::{LOCALES, Locale};
+    let l = |c: &str| Locale::by_code(c).expect("shipped");
+    assert_eq!(l("en").country(), "us");
+    assert_eq!(l("ja").country(), "jp");
+    assert_eq!(l("en").name_label(), "English");
+    assert_eq!(l("de").name_label(), "German / Deutsch");
+    for loc in &LOCALES {
+        assert_eq!(loc.country().len(), 2, "{}", loc.code);
+    }
+}

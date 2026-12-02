@@ -86,6 +86,12 @@ pub fn apply_screen(w: &SettingsWindow, s: &SettingsScreen) {
             .map(|n| slint::SharedString::from(n.as_str()))
             .collect::<Vec<_>>(),
     )));
+    w.set_language_flags(slint::ModelRc::new(slint::VecModel::from(
+        g.language_flags
+            .iter()
+            .map(|n| slint::SharedString::from(n.as_str()))
+            .collect::<Vec<_>>(),
+    )));
     w.set_version_text(g.version_text.as_str().into());
     w.set_update_action_title(g.update_action_title.as_str().into());
     w.set_update_can_act(g.update_can_act);

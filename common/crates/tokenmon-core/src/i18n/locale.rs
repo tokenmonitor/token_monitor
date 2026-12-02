@@ -100,6 +100,27 @@ pub const LOCALES: [Locale; 50] = [
 ];
 
 impl Locale {
+    /// The country of [`Self::flag`] as a lowercase ISO 3166 code (`"us"`),
+    /// the key of the bundled flag image.
+    pub fn country(&self) -> String {
+        self.flag
+            .chars()
+            .filter_map(|c| u32::from(c).checked_sub(0x1F1E6))
+            .filter_map(|n| u8::try_from(n).ok())
+            .map(|n| char::from(b'a' + n))
+            .collect()
+    }
+
+    /// The picker text without the flag: `<English name> / <own name>` (the
+    /// name once when both are the same).
+    pub fn name_label(&self) -> String {
+        if self.english_name == self.native_name {
+            self.english_name.to_owned()
+        } else {
+            format!("{} / {}", self.english_name, self.native_name)
+        }
+    }
+
     /// The picker entry: `<flag> <English name> / <own name>` (the name once
     /// when both are the same, as for English).
     pub fn label(&self) -> String {
