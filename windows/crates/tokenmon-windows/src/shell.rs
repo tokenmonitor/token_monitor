@@ -485,6 +485,7 @@ impl Ui {
                 self.hide_all();
                 self.open_settings();
             }
+            Action::Quit => self.run_command(MenuCommand::Quit),
             Action::SignIn(p) => {
                 // A failure is logged and kept with the session; the redraw
                 // shows it in the panel.

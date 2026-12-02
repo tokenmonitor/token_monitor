@@ -23,6 +23,8 @@ use super::ui;
 pub enum PanelEvent {
     /// The gear in a panel header: open Settings.
     OpenSettings,
+    /// The power icon beside the gear: quit TokenMon (after the shell asks).
+    Quit,
     /// A switcher cell was clicked; resolve with
     /// [`tab_provider`](super::switcher::tab_provider).
     SelectTab {
@@ -109,6 +111,9 @@ pub fn connect_chrome(w: &ui::PanelWindow, handler: &PanelHandler) {
     });
     let h = handler.clone();
     w.on_update_pill_clicked(move || h(PanelEvent::InstallUpdate));
+    let h = handler.clone();
+    w.global::<ui::PanelChrome>()
+        .on_quit(move || h(PanelEvent::Quit));
 }
 
 /// Connects every provider body of the one panel window. Call once per

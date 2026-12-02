@@ -297,6 +297,12 @@ export component CollapsibleSectionHeader inherits Rectangle {
     }
 }
 
+/// Actions of the panel chrome that are not tied to one provider. `quit` is
+/// the power icon beside the settings cog; the host asks "are you sure?".
+export global PanelChrome {
+    callback quit();
+}
+
 /// Provider header: 14px logo (or the Overview grid glyph) + title, trailing
 /// text and a settings cog.
 export component ProviderHeaderRow inherits Rectangle {
@@ -349,6 +355,23 @@ export component ProviderHeaderRow inherits Rectangle {
             TouchArea {
                 mouse-cursor: pointer;
                 clicked => { root.open-settings(); }
+            }
+        }
+        Rectangle {
+            width: 16px;
+            Image {
+                source: @image-url("../assets/icons/power.svg");
+                colorize: Theme.secondary;
+                width: 14px;
+                height: 14px;
+                x: 1px;
+                y: (parent.height - 14px) / 2;
+            }
+            accessible-role: button;
+            accessible-label: @tr("Quit TokenMon");
+            TouchArea {
+                mouse-cursor: pointer;
+                clicked => { PanelChrome.quit(); }
             }
         }
     }

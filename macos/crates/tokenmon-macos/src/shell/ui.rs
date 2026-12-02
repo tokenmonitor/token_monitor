@@ -610,11 +610,15 @@ impl Ui {
                 self.handle
                     .spawn(async move { checker.check_manually().await });
             }
-            MenuCommand::Quit => {
-                if super::confirm_mac::confirm(self.mtm, &tokenmon_core::confirm::quit_question()) {
-                    self.quit();
-                }
-            }
+            MenuCommand::Quit => self.confirm_and_quit(),
+        }
+    }
+
+    /// "Are you sure you want to quit?", then quit: the tray menu and the
+    /// panel's power icon share this.
+    fn confirm_and_quit(&self) {
+        if super::confirm_mac::confirm(self.mtm, &tokenmon_core::confirm::quit_question()) {
+            self.quit();
         }
     }
 
@@ -751,6 +755,10 @@ impl Ui {
                 Action::OpenSettings => {
                     self.hide_panel();
                     self.open_settings();
+                }
+                Action::Quit => {
+                    self.hide_panel();
+                    self.confirm_and_quit();
                 }
                 Action::SignIn(p) => {
                     // A failure is kept with the session; the redraw shows it.

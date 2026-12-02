@@ -99,6 +99,8 @@ pub enum Action {
     Show(ProviderId),
     /// Open the Settings window.
     OpenSettings,
+    /// Ask "are you sure?", then quit TokenMon.
+    Quit,
     /// Open this provider's sign-in window.
     SignIn(ProviderId),
     /// Sign this provider out.
@@ -166,6 +168,7 @@ impl PanelState {
     ) -> Vec<Action> {
         match event {
             PanelEvent::OpenSettings => vec![Action::OpenSettings],
+            PanelEvent::Quit => vec![Action::Quit],
             PanelEvent::SelectTab { row, col } => tab_provider(rows, *row, *col)
                 .map(Action::Show)
                 .into_iter()

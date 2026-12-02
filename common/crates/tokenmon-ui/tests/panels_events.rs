@@ -42,6 +42,8 @@ fn test_panel_callbacks_emit_events() {
     grok.invoke_previous_week();
     grok.invoke_next_week();
     w.invoke_select_tab(1, 2);
+    connect_chrome(&w, &handler);
+    w.global::<ui::PanelChrome>().invoke_quit();
 
     let bot = w.global::<ui::GrokbotVm>();
     connect_grokbot(&bot, &handler);
@@ -67,6 +69,7 @@ fn test_panel_callbacks_emit_events() {
             PanelEvent::PreviousPeriod(ProviderId::Grok),
             PanelEvent::NextPeriod(ProviderId::Grok),
             PanelEvent::SelectTab { row: 1, col: 2 },
+            PanelEvent::Quit,
             // Grokbot signs in through Cursor.
             PanelEvent::SignIn(ProviderId::Cursor),
             PanelEvent::SubmitApiKey("sk-or-v1-x".into()),
