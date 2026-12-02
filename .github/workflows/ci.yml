@@ -40,7 +40,7 @@ jobs:
           toolchain: ${{ steps.detect.outputs.toolchain }}
 
       - name: Test the macOS crate
-        run: make -C macos/rust test
+        run: make -C macos test
 
   secrets:
     name: Secret scan (gitleaks)

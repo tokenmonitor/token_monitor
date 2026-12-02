@@ -4,7 +4,7 @@ name: Build all installers
 # (or `gh workflow run build-installers.yml --ref master`) to build, without
 # publishing anything:
 #
-#   macOS    TokenMon-<v>.pkg                          macos-rust-installer.yml
+#   macOS    TokenMon-<v>.pkg                          macos-installer.yml
 #   windows  tokenmon-windows-<v>-x64.msi              windows-release.yml (dry run)
 #
 # The two build in parallel as reusable workflows; the last job fails if any
@@ -37,7 +37,7 @@ jobs:
     name: macOS installer
     permissions:
       contents: read
-    uses: ./.github/workflows/macos-rust-installer.yml
+    uses: ./.github/workflows/macos-installer.yml
     secrets: inherit
 
   windows:

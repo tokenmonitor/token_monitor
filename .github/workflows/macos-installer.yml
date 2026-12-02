@@ -1,6 +1,6 @@
-name: macOS installers (Rust)
+name: macOS installer
 
-# Builds the macOS app (macos/rust/) and keeps the release files as a
+# Builds the macOS app (macos/) and keeps the release files as a
 # workflow artifact:
 #
 #   TokenMon-<version>.pkg   installer package (Developer ID Installer signed when available)
@@ -49,9 +49,9 @@ on:
     branches:
       - master
     paths:
-      - ".github/workflows/macos-rust-installer.yml"
+      - ".github/workflows/macos-installer.yml"
       - ".github/actions/macos-*/**"
-      - "macos/rust/**"
+      - "macos/**"
 
 permissions:
   contents: read
@@ -101,7 +101,7 @@ jobs:
           certificate-password: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
 
       - name: Build and sign the app
-        run: make -C macos/rust build
+        run: make -C macos build
 
       - name: Notarize the app (skipped without credentials)
         uses: ./.github/actions/macos-notarize
@@ -113,7 +113,7 @@ jobs:
 
       # The app is stapled first so the pkg and the zip carry the ticket.
       - name: Build the pkg and the zip
-        run: make -C macos/rust _pkg _zip VERSION="${{ steps.version.outputs.version }}"
+        run: make -C macos _pkg _zip VERSION="${{ steps.version.outputs.version }}"
 
       - name: Notarize the pkg (skipped without credentials)
         uses: ./.github/actions/macos-notarize

@@ -2,14 +2,14 @@ name: Release
 
 # Pushing a tag vX.Y.Z (matching [workspace.package] version in Cargo.toml) runs every
 # CI gate (lint, format, secret scan, tests and the Release build) against the
-# tagged commit, then builds the macOS app's pkg and zip (macos/rust,
-# macos-rust-installer.yml) and attaches them to that GitHub Release. The
+# tagged commit, then builds the macOS app's pkg and zip (macos,
+# macos-installer.yml) and attaches them to that GitHub Release. The
 # Windows MSI ships from windows-release.yml on the windows-vX.Y.Z tag; push
 # both tags for a release. The in-app updater downloads TokenMon-<version>.zip
 # and checks it against the SHA-256 digest GitHub records.
 #
 # Until the Developer ID secrets exist (see the header of
-# macos-rust-installer.yml) the files are ad-hoc signed and the pkg is unsigned:
+# macos-installer.yml) the files are ad-hoc signed and the pkg is unsigned:
 # Gatekeeper warns on a first download. An already-installed copy can still
 # replace itself from the zip.
 #
@@ -62,7 +62,7 @@ jobs:
     needs: gates
     permissions:
       contents: read
-    uses: ./.github/workflows/macos-rust-installer.yml
+    uses: ./.github/workflows/macos-installer.yml
     secrets: inherit
 
   publish:
