@@ -1,4 +1,4 @@
-TokenMon v1.15.1 UNRELEASED
+TokenMon v1.16.0 2026-12-02
  - new:the Overview tab shows, under each signed-in provider's reset caption, how much more you can use today to last all week or month
  - new:ChatGPT and OpenRouter can show a bar graph in the menu bar, in Settings > Menu Bar, on every client
  - new:Quit TokenMon and every sign-out ask "Are you sure you want to ...?" with Yes and Cancel first, on every client
