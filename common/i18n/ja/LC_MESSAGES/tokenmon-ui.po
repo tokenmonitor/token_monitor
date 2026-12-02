@@ -141,6 +141,9 @@ msgstr "コンソールの取得に失敗しました — ローカルの推定�
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "コンソールのセッションが期限切れです — ローカルの推定値を表示しています。正確な数値を表示するには、もう一度サインインしてください。"
 
+msgid "Continue"
+msgstr "続ける"
+
 msgid "Copy"
 msgstr "コピー"
 
@@ -218,6 +221,9 @@ msgstr "12月"
 
 msgid "December"
 msgstr "12月"
+
+msgid "Don't show this again"
+msgstr "今後は表示しない"
 
 msgid "Down {}, {}"
 msgstr "{}、{} 減"
@@ -413,6 +419,9 @@ msgstr "次の期限 {}"
 
 msgid "Next week"
 msgstr "来週"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "このあと、Mac がパスワードを求めます。これは正常で安全です。TokenMon は、AI アカウントのログイン情報を保存するために、Mac に内蔵された鍵付きの箱である「キーチェーン」を使います。パスワードは、あなた本人であることを確かめるためのものです。"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT のセッション Cookie が見つかりません。chatgpt.com でのサインインを完了してから、「セッションを取得」をクリックしてください。"
@@ -987,6 +996,9 @@ msgstr "木"
 msgid "Thursday"
 msgstr "木曜日"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "ヒント: 「常に許可」というボタンが出たら、クリックすると Mac が聞かなくなります。"
+
 msgid "TokenMon Alert"
 msgstr "TokenMon アラート"
 
@@ -1134,6 +1146,9 @@ msgstr "アイドル時"
 msgid "While menu is open"
 msgstr "メニューを開いている間"
 
+msgid "Why your Mac asks for a password"
+msgstr "Mac がパスワードを求める理由"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "署名のないこのダウンロードは、Windows によって開くことがブロックされます。"
 
@@ -1145,6 +1160,9 @@ msgstr "あなた"
 
 msgid "You're up to date."
 msgstr "最新の状態です。"
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "ログイン情報はこの Mac の中にとどまります。TokenMon は、それぞれが属するサービスにだけ送信します。"
 
 msgid "about {}"
 msgstr "約{}"

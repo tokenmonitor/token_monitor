@@ -141,6 +141,9 @@ msgstr "Henting fra konsollen mislyktes – viser lokalt anslag."
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Konsolløkten har utløpt – viser lokalt anslag. Logg på igjen for offisielle tall."
 
+msgid "Continue"
+msgstr "Fortsett"
+
 msgid "Copy"
 msgstr "Kopier"
 
@@ -218,6 +221,9 @@ msgstr "des."
 
 msgid "December"
 msgstr "desember"
+
+msgid "Don't show this again"
+msgstr "Ikke vis igjen"
 
 msgid "Down {}, {}"
 msgstr "Ned {}, {}"
@@ -413,6 +419,9 @@ msgstr "Neste utløper {}"
 
 msgid "Next week"
 msgstr "Neste uke"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "Nå ber Macen din om passordet ditt. Det er normalt og trygt. TokenMon bruker Nøkkelringen, en låst boks som er innebygd i Macen din, for å lagre innloggingene til AI-kontoene dine, og passordet viser at det virkelig er deg."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Fant ingen ChatGPT-øktinformasjonskapsel. Fullfør påloggingen på chatgpt.com, og klikk deretter på Fang opp økt."
@@ -987,6 +996,9 @@ msgstr "tor."
 msgid "Thursday"
 msgstr "torsdag"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Tips: Hvis du ser knappen «Tillat alltid», klikk på den så Macen slutter å spørre."
+
 msgid "TokenMon Alert"
 msgstr "TokenMon-varsel"
 
@@ -1134,6 +1146,9 @@ msgstr "Ved inaktivitet"
 msgid "While menu is open"
 msgstr "Mens menyen er åpen"
 
+msgid "Why your Mac asks for a password"
+msgstr "Hvorfor Macen din ber om et passord"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows ville blokkert at denne usignerte nedlastingen åpnes."
 
@@ -1145,6 +1160,9 @@ msgstr "Du"
 
 msgid "You're up to date."
 msgstr "Du er oppdatert."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Innloggingene dine blir værende på denne Macen. TokenMon sender dem bare til tjenesten de tilhører."
 
 msgid "about {}"
 msgstr "omtrent {}"

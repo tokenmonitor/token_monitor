@@ -141,6 +141,9 @@ msgstr "Konsooli päring ebaõnnestus — kuvatakse kohalik hinnang."
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Konsooli seanss aegus — kuvatakse kohalik hinnang. Ametlike numbrite jaoks logige uuesti sisse."
 
+msgid "Continue"
+msgstr "Jätka"
+
 msgid "Copy"
 msgstr "Kopeeri"
 
@@ -218,6 +221,9 @@ msgstr "dets"
 
 msgid "December"
 msgstr "detsember"
+
+msgid "Don't show this again"
+msgstr "Ära näita uuesti"
 
 msgid "Down {}, {}"
 msgstr "Alla {}, {}"
@@ -413,6 +419,9 @@ msgstr "Järgmine aegub {}"
 
 msgid "Next week"
 msgstr "Järgmine nädal"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "Nüüd küsib Mac sinu parooli. See on tavaline ja turvaline. TokenMon kasutab Võtmehoidjat, Maci sisseehitatud lukustatud kasti, et salvestada sinu tehisintellekti kontode sisselogimisandmeid, ja sinu parool tõendab, et see oled tõesti sina."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT seansiküpsist ei leitud. Lõpetage sisselogimine aadressil chatgpt.com ja klõpsake siis nuppu Jäädvusta seanss."
@@ -987,6 +996,9 @@ msgstr "N"
 msgid "Thursday"
 msgstr "neljapäev"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Nipp: kui näed nuppu „Luba alati”, klõpsa sellele, et Mac enam ei küsiks."
+
 msgid "TokenMon Alert"
 msgstr "TokenMoni teavitus"
 
@@ -1134,6 +1146,9 @@ msgstr "Tegevusetuna"
 msgid "While menu is open"
 msgstr "Kui menüü on avatud"
 
+msgid "Why your Mac asks for a password"
+msgstr "Miks Mac küsib parooli"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows blokeeriks selle allkirjastamata allalaaduse avamise."
 
@@ -1145,6 +1160,9 @@ msgstr "Sina"
 
 msgid "You're up to date."
 msgstr "Olete ajakohane."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Sinu sisselogimisandmed jäävad sellesse Maci. TokenMon saadab need ainult teenusele, kuhu need kuuluvad."
 
 msgid "about {}"
 msgstr "umbes {}"

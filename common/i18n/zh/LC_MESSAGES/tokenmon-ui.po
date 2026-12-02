@@ -141,6 +141,9 @@ msgstr "获取控制台数据失败 — 显示本地估算值。"
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "控制台会话已过期 — 显示本地估算值。请重新登录以获取官方数据。"
 
+msgid "Continue"
+msgstr "继续"
+
 msgid "Copy"
 msgstr "复制"
 
@@ -218,6 +221,9 @@ msgstr "12月"
 
 msgid "December"
 msgstr "十二月"
+
+msgid "Don't show this again"
+msgstr "不再显示"
 
 msgid "Down {}, {}"
 msgstr "下降 {},{}"
@@ -413,6 +419,9 @@ msgstr "下次到期 {}"
 
 msgid "Next week"
 msgstr "下周"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "接下来，Mac 会要求您输入密码。这是正常且安全的。TokenMon 使用“钥匙串”（Mac 内置的一个上锁的盒子）来保存您的 AI 账户登录信息，而密码用来证明确实是您本人。"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "未找到 ChatGPT 会话 Cookie。请先在 chatgpt.com 完成登录,然后点击“捕获会话”。"
@@ -987,6 +996,9 @@ msgstr "周四"
 msgid "Thursday"
 msgstr "星期四"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "提示：如果看到“始终允许”按钮，请点击它，这样 Mac 就不会再询问。"
+
 msgid "TokenMon Alert"
 msgstr "TokenMon 提醒"
 
@@ -1134,6 +1146,9 @@ msgstr "空闲时"
 msgid "While menu is open"
 msgstr "菜单打开时"
 
+msgid "Why your Mac asks for a password"
+msgstr "Mac 为什么要求输入密码"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows 会阻止打开此未签名的下载内容。"
 
@@ -1145,6 +1160,9 @@ msgstr "您"
 
 msgid "You're up to date."
 msgstr "已是最新版本。"
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "您的登录信息只保存在这台 Mac 上。TokenMon 只会把它们发送给所属的服务。"
 
 msgid "about {}"
 msgstr "约 {}"

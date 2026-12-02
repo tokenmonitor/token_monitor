@@ -141,6 +141,9 @@ msgstr "Nie udało się pobrać danych konsoli — wyświetlono szacunek lokalny
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Sesja konsoli wygasła — wyświetlono szacunek lokalny. Zaloguj się ponownie, aby zobaczyć oficjalne dane."
 
+msgid "Continue"
+msgstr "Dalej"
+
 msgid "Copy"
 msgstr "Kopiuj"
 
@@ -218,6 +221,9 @@ msgstr "gru"
 
 msgid "December"
 msgstr "grudzień"
+
+msgid "Don't show this again"
+msgstr "Nie pokazuj ponownie"
 
 msgid "Down {}, {}"
 msgstr "Mniej o {}, {}"
@@ -413,6 +419,9 @@ msgstr "Następne wygasa {}"
 
 msgid "Next week"
 msgstr "Następny tydzień"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "Za chwilę Mac poprosi o Twoje hasło. To normalne i bezpieczne. TokenMon używa pęku kluczy, zamkniętego sejfu wbudowanego w Maca, do zapisania danych logowania do Twoich kont AI, a hasło potwierdza, że to naprawdę Ty."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Nie znaleziono pliku cookie sesji ChatGPT. Dokończ logowanie na chatgpt.com, a następnie kliknij „Przechwyć sesję”."
@@ -987,6 +996,9 @@ msgstr "Czw"
 msgid "Thursday"
 msgstr "Czwartek"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Wskazówka: jeśli zobaczysz przycisk „Zawsze zezwalaj”, kliknij go, aby Mac przestał pytać."
+
 msgid "TokenMon Alert"
 msgstr "Alert TokenMon"
 
@@ -1134,6 +1146,9 @@ msgstr "W stanie bezczynności"
 msgid "While menu is open"
 msgstr "Gdy menu jest otwarte"
 
+msgid "Why your Mac asks for a password"
+msgstr "Dlaczego Mac prosi o hasło"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows zablokuje otwarcie tego niepodpisanego pliku."
 
@@ -1145,6 +1160,9 @@ msgstr "Ty"
 
 msgid "You're up to date."
 msgstr "Masz najnowszą wersję."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Twoje dane logowania zostają na tym Macu. TokenMon wysyła je tylko do usługi, do której należą."
 
 msgid "about {}"
 msgstr "około {}"

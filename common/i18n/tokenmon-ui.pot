@@ -187,6 +187,10 @@ msgstr ""
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr ""
 
+#: macos/crates/tokenmon-macos/src/keychain_notice.rs:66
+msgid "Continue"
+msgstr ""
+
 #: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:847
 msgid "Copy"
 msgstr ""
@@ -289,6 +293,10 @@ msgstr ""
 
 #: common/crates/tokenmon-core/src/util/format.rs:17
 msgid "December"
+msgstr ""
+
+#: macos/crates/tokenmon-macos/src/keychain_notice.rs:65
+msgid "Don't show this again"
 msgstr ""
 
 #: common/crates/tokenmon-core/src/usage/monthly_change.rs:159
@@ -549,6 +557,10 @@ msgstr ""
 
 #: common/crates/tokenmon-ui/ui/components/charts.slint:90
 msgid "Next week"
+msgstr ""
+
+#: macos/crates/tokenmon-macos/src/keychain_notice.rs:59
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr ""
 
 #: common/crates/tokenmon-provider-chatgpt/src/auth.rs:44
@@ -1315,6 +1327,10 @@ msgstr ""
 msgid "Thursday"
 msgstr ""
 
+#: macos/crates/tokenmon-macos/src/keychain_notice.rs:63
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr ""
+
 #: common/crates/tokenmon-core/src/alerts/mod.rs:25
 msgid "TokenMon Alert"
 msgstr ""
@@ -1511,6 +1527,10 @@ msgstr ""
 msgid "While menu is open"
 msgstr ""
 
+#: macos/crates/tokenmon-macos/src/keychain_notice.rs:56
+msgid "Why your Mac asks for a password"
+msgstr ""
+
 #: windows/crates/tokenmon-platform-windows/src/install/verify.rs:143
 msgid "Windows would block this unsigned download from opening."
 msgstr ""
@@ -1525,6 +1545,10 @@ msgstr ""
 
 #: common/crates/tokenmon-core/src/update/checker.rs:235
 msgid "You're up to date."
+msgstr ""
+
+#: macos/crates/tokenmon-macos/src/keychain_notice.rs:62
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr ""
 
 #: common/crates/tokenmon-provider-claude/src/hover.rs:187

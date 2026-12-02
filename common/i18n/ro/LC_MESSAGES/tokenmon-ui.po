@@ -141,6 +141,9 @@ msgstr "Preluarea din consolă a eșuat — se afișează estimarea locală."
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Sesiunea consolei a expirat — se afișează estimarea locală. Conectați-vă din nou pentru cifrele oficiale."
 
+msgid "Continue"
+msgstr "Continuă"
+
 msgid "Copy"
 msgstr "Copiază"
 
@@ -218,6 +221,9 @@ msgstr "Dec"
 
 msgid "December"
 msgstr "decembrie"
+
+msgid "Don't show this again"
+msgstr "Nu mai afișa"
 
 msgid "Down {}, {}"
 msgstr "Scădere {}, {}"
@@ -413,6 +419,9 @@ msgstr "Următoarea expirare {}"
 
 msgid "Next week"
 msgstr "Săptămâna viitoare"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "În continuare, Mac-ul îți va cere parola. Este normal și sigur. TokenMon folosește Breloul, o casetă încuiată integrată în Mac, ca să salveze datele de conectare ale conturilor tale AI, iar parola ta dovedește că ești chiar tu."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Nu s-a găsit cookie-ul de sesiune ChatGPT. Finalizați conectarea pe chatgpt.com, apoi faceți clic pe Capturează sesiunea."
@@ -987,6 +996,9 @@ msgstr "Joi"
 msgid "Thursday"
 msgstr "joi"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Sfat: dacă vezi butonul „Permite întotdeauna”, apasă-l ca Mac-ul să nu mai întrebe."
+
 msgid "TokenMon Alert"
 msgstr "Alertă TokenMon"
 
@@ -1134,6 +1146,9 @@ msgstr "În repaus"
 msgid "While menu is open"
 msgstr "Cât timp meniul e deschis"
 
+msgid "Why your Mac asks for a password"
+msgstr "De ce îți cere Mac-ul o parolă"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows ar bloca deschiderea acestei descărcări nesemnate."
 
@@ -1145,6 +1160,9 @@ msgstr "Dvs."
 
 msgid "You're up to date."
 msgstr "Sunteți la zi."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Datele tale de conectare rămân pe acest Mac. TokenMon le trimite doar serviciului căruia îi aparțin."
 
 msgid "about {}"
 msgstr "aprox. {}"

@@ -141,6 +141,9 @@ msgstr "Konsolin haku epäonnistui – näytetään paikallinen arvio."
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Konsolin istunto on vanhentunut – näytetään paikallinen arvio. Kirjaudu sisään uudelleen saadaksesi viralliset luvut."
 
+msgid "Continue"
+msgstr "Jatka"
+
 msgid "Copy"
 msgstr "Kopioi"
 
@@ -218,6 +221,9 @@ msgstr "joulu"
 
 msgid "December"
 msgstr "joulukuu"
+
+msgid "Don't show this again"
+msgstr "Älä näytä uudelleen"
 
 msgid "Down {}, {}"
 msgstr "Alas {}, {}"
@@ -413,6 +419,9 @@ msgstr "Seuraava vanhenee {}"
 
 msgid "Next week"
 msgstr "Ensi viikko"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "Seuraavaksi Mac kysyy salasanaasi. Se on normaalia ja turvallista. TokenMon käyttää Avainnippua, Macin sisäänrakennettua lukittua laatikkoa, tekoälytiliesi kirjautumistietojen tallentamiseen, ja salasanasi todistaa, että se olet todella sinä."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT-istuntoevästettä ei löytynyt. Viimeistele kirjautuminen osoitteessa chatgpt.com ja valitse sitten Tallenna istunto."
@@ -987,6 +996,9 @@ msgstr "to"
 msgid "Thursday"
 msgstr "torstai"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Vinkki: jos näet painikkeen ”Salli aina”, napsauta sitä, niin Mac lakkaa kysymästä."
+
 msgid "TokenMon Alert"
 msgstr "TokenMon-hälytys"
 
@@ -1134,6 +1146,9 @@ msgstr "Joutilaana"
 msgid "While menu is open"
 msgstr "Kun valikko on auki"
 
+msgid "Why your Mac asks for a password"
+msgstr "Miksi Mac kysyy salasanaa"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows estäisi tämän allekirjoittamattoman latauksen avaamisen."
 
@@ -1145,6 +1160,9 @@ msgstr "Sinä"
 
 msgid "You're up to date."
 msgstr "Sovellus on ajan tasalla."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Kirjautumistietosi pysyvät tällä Macilla. TokenMon lähettää ne vain palvelulle, jolle ne kuuluvat."
 
 msgid "about {}"
 msgstr "noin {}"

@@ -141,6 +141,9 @@ msgstr "Console থেকে তথ্য আনা যায়নি — স�
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Console সেশনের মেয়াদ শেষ — স্থানীয় অনুমান দেখানো হচ্ছে। অফিসিয়াল সংখ্যার জন্য আবার সাইন ইন করুন।"
 
+msgid "Continue"
+msgstr "চালিয়ে যান"
+
 msgid "Copy"
 msgstr "কপি"
 
@@ -218,6 +221,9 @@ msgstr "ডিসে"
 
 msgid "December"
 msgstr "ডিসেম্বর"
+
+msgid "Don't show this again"
+msgstr "আর দেখাবেন না"
 
 msgid "Down {}, {}"
 msgstr "কমেছে {}, {}"
@@ -413,6 +419,9 @@ msgstr "পরবর্তী মেয়াদ শেষ {}"
 
 msgid "Next week"
 msgstr "পরের সপ্তাহ"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "এখন আপনার Mac আপনার পাসওয়ার্ড চাইবে। এটি স্বাভাবিক ও নিরাপদ। আপনার AI অ্যাকাউন্টের লগইন সংরক্ষণ করতে TokenMon কিচেইন ব্যবহার করে, যা আপনার Mac-এ তৈরি একটি তালাবদ্ধ বাক্স, আর আপনার পাসওয়ার্ড প্রমাণ করে যে এটি সত্যিই আপনি।"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT সেশন কুকি পাওয়া যায়নি। chatgpt.com-এ সাইন-ইন শেষ করে সেশন ক্যাপচার করুন-এ ক্লিক করুন।"
@@ -987,6 +996,9 @@ msgstr "বৃহ"
 msgid "Thursday"
 msgstr "বৃহস্পতিবার"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "পরামর্শ: \"সবসময় অনুমতি দিন\" বোতামটি দেখলে সেটি ক্লিক করুন, তাহলে Mac আর জিজ্ঞেস করবে না।"
+
 msgid "TokenMon Alert"
 msgstr "TokenMon সতর্কতা"
 
@@ -1134,6 +1146,9 @@ msgstr "নিষ্ক্রিয় থাকলে"
 msgid "While menu is open"
 msgstr "মেনু খোলা থাকলে"
 
+msgid "Why your Mac asks for a password"
+msgstr "Mac কেন পাসওয়ার্ড চায়"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows এই অস্বাক্ষরিত ডাউনলোড খুলতে বাধা দেবে।"
 
@@ -1145,6 +1160,9 @@ msgstr "আপনি"
 
 msgid "You're up to date."
 msgstr "আপনি হালনাগাদ আছেন।"
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "আপনার লগইন এই Mac-এই থাকে। TokenMon সেগুলো শুধু যে পরিষেবার, সেটিকেই পাঠায়।"
 
 msgid "about {}"
 msgstr "প্রায় {}"

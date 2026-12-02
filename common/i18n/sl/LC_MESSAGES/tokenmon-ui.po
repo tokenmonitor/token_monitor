@@ -141,6 +141,9 @@ msgstr "Pridobivanje iz konzole ni uspelo – prikazana je lokalna ocena."
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Seja konzole je potekla – prikazana je lokalna ocena. Prijavite se znova za uradne številke."
 
+msgid "Continue"
+msgstr "Nadaljuj"
+
 msgid "Copy"
 msgstr "Kopiraj"
 
@@ -218,6 +221,9 @@ msgstr "dec"
 
 msgid "December"
 msgstr "december"
+
+msgid "Don't show this again"
+msgstr "Ne prikaži več"
 
 msgid "Down {}, {}"
 msgstr "Dol {}, {}"
@@ -413,6 +419,9 @@ msgstr "Naslednji poteče {}"
 
 msgid "Next week"
 msgstr "Naslednji teden"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "Mac bo zdaj zahteval vaše geslo. To je običajno in varno. TokenMon uporablja Obesek ključev, zaklenjeno škatlo, vgrajeno v vaš Mac, za shranjevanje prijavnih podatkov za vaše račune UI, geslo pa dokazuje, da ste to res vi."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Piškotek seje ChatGPT ni bil najden. Dokončajte prijavo na chatgpt.com, nato kliknite Zajemi sejo."
@@ -987,6 +996,9 @@ msgstr "čet"
 msgid "Thursday"
 msgstr "četrtek"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Namig: če vidite gumb »Vedno dovoli«, kliknite nanj, da vas Mac preneha spraševati."
+
 msgid "TokenMon Alert"
 msgstr "Opozorilo TokenMon"
 
@@ -1134,6 +1146,9 @@ msgstr "V mirovanju"
 msgid "While menu is open"
 msgstr "Ko je meni odprt"
 
+msgid "Why your Mac asks for a password"
+msgstr "Zakaj Mac zahteva geslo"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows bi blokiral odpiranje tega nepodpisanega prenosa."
 
@@ -1145,6 +1160,9 @@ msgstr "Vi"
 
 msgid "You're up to date."
 msgstr "Imate najnovejšo različico."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Vaši prijavni podatki ostanejo na tem Macu. TokenMon jih pošlje samo storitvi, ki ji pripadajo."
 
 msgid "about {}"
 msgstr "približno {}"

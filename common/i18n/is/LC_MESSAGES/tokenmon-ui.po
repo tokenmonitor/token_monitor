@@ -141,6 +141,9 @@ msgstr "Fyrirspurn til stjórnborðs mistókst — staðbundið mat er sýnt."
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Lota stjórnborðs rann út — staðbundið mat er sýnt. Skráðu þig inn aftur til að fá opinberar tölur."
 
+msgid "Continue"
+msgstr "Halda áfram"
+
 msgid "Copy"
 msgstr "Afrita"
 
@@ -218,6 +221,9 @@ msgstr "des"
 
 msgid "December"
 msgstr "desember"
+
+msgid "Don't show this again"
+msgstr "Ekki sýna aftur"
 
 msgid "Down {}, {}"
 msgstr "Niður {}, {}"
@@ -413,6 +419,9 @@ msgstr "Næsta rennur út {}"
 
 msgid "Next week"
 msgstr "Næsta vika"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "Næst biður Mac-tölvan þig um lykilorðið þitt. Það er eðlilegt og öruggt. TokenMon notar Lyklakippuna, læstan kassa sem er innbyggður í Mac-tölvuna, til að vista innskráningar á gervigreindarreikningana þína, og lykilorðið sannar að það ert í raun þú."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Engin ChatGPT-lotukaka fannst. Ljúktu innskráningu á chatgpt.com og smelltu síðan á Sækja lotu."
@@ -987,6 +996,9 @@ msgstr "fim"
 msgid "Thursday"
 msgstr "fimmtudagur"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Ábending: ef þú sérð hnappinn „Leyfa alltaf“ skaltu smella á hann svo Mac-tölvan hætti að spyrja."
+
 msgid "TokenMon Alert"
 msgstr "TokenMon-tilkynning"
 
@@ -1134,6 +1146,9 @@ msgstr "Þegar aðgerðalaus"
 msgid "While menu is open"
 msgstr "Meðan valmyndin er opin"
 
+msgid "Why your Mac asks for a password"
+msgstr "Af hverju Mac-tölvan biður um lykilorð"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows myndi hindra að þetta óundirritaða niðurhal opnist."
 
@@ -1145,6 +1160,9 @@ msgstr "Þú"
 
 msgid "You're up to date."
 msgstr "Þú ert með nýjustu útgáfu."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Innskráningarnar þínar haldast á þessari Mac-tölvu. TokenMon sendir þær aðeins til þeirrar þjónustu sem þær tilheyra."
 
 msgid "about {}"
 msgstr "um {}"

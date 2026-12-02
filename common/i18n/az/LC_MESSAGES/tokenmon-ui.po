@@ -141,6 +141,9 @@ msgstr "Konsoldan məlumat alınmadı — yerli təxmin göstərilir."
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Konsol sessiyasının vaxtı bitdi — yerli təxmin göstərilir. Rəsmi rəqəmlər üçün yenidən daxil olun."
 
+msgid "Continue"
+msgstr "Davam et"
+
 msgid "Copy"
 msgstr "Kopyala"
 
@@ -218,6 +221,9 @@ msgstr "Dek"
 
 msgid "December"
 msgstr "Dekabr"
+
+msgid "Don't show this again"
+msgstr "Bir daha göstərmə"
 
 msgid "Down {}, {}"
 msgstr "Aşağı {}, {}"
@@ -413,6 +419,9 @@ msgstr "Növbəti bitmə: {}"
 
 msgid "Next week"
 msgstr "Gələn həftə"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "İndi Mac sizdən parolunuzu istəyəcək. Bu normal və təhlükəsizdir. TokenMon süni intellekt hesablarınızın giriş məlumatlarını saxlamaq üçün Mac-inizə quraşdırılmış kilidli qutu olan Açar Zəncirindən istifadə edir, parolunuz isə həqiqətən sizin olduğunuzu sübut edir."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT sessiya kukisi tapılmadı. chatgpt.com saytında girişi tamamlayın, sonra \"Sessiyanı tut\" düyməsini basın."
@@ -987,6 +996,9 @@ msgstr "C.a."
 msgid "Thursday"
 msgstr "Cümə axşamı"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Məsləhət: “Həmişə icazə ver” düyməsini görsəniz, Mac-in soruşmasını dayandırmaq üçün ona klikləyin."
+
 msgid "TokenMon Alert"
 msgstr "TokenMon xəbərdarlığı"
 
@@ -1134,6 +1146,9 @@ msgstr "Boş olduqda"
 msgid "While menu is open"
 msgstr "Menyu açıq olduqda"
 
+msgid "Why your Mac asks for a password"
+msgstr "Mac niyə parol istəyir"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows bu imzasız yüklənmiş faylın açılmasını bloklayacaq."
 
@@ -1145,6 +1160,9 @@ msgstr "Siz"
 
 msgid "You're up to date."
 msgstr "Ən son versiyadan istifadə edirsiniz."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Giriş məlumatlarınız bu Mac-də qalır. TokenMon onları yalnız aid olduqları xidmətə göndərir."
 
 msgid "about {}"
 msgstr "təxminən {}"

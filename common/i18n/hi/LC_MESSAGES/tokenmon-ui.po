@@ -141,6 +141,9 @@ msgstr "Console से डेटा नहीं मिल सका — स्�
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Console सत्र समाप्त हो गया — स्थानीय अनुमान दिखाया जा रहा है। आधिकारिक आँकड़ों के लिए फिर से साइन इन करें।"
 
+msgid "Continue"
+msgstr "जारी रखें"
+
 msgid "Copy"
 msgstr "कॉपी करें"
 
@@ -218,6 +221,9 @@ msgstr "दिस॰"
 
 msgid "December"
 msgstr "दिसंबर"
+
+msgid "Don't show this again"
+msgstr "दोबारा न दिखाएं"
 
 msgid "Down {}, {}"
 msgstr "कमी {}, {}"
@@ -413,6 +419,9 @@ msgstr "अगली समाप्ति {}"
 
 msgid "Next week"
 msgstr "अगला सप्ताह"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "अब आपका Mac आपका पासवर्ड मांगेगा। यह सामान्य और सुरक्षित है। TokenMon आपके AI खातों के लॉगिन सहेजने के लिए कीचेन का उपयोग करता है, जो आपके Mac में बना एक बंद डिब्बा है, और आपका पासवर्ड साबित करता है कि वह वाकई आप हैं।"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT सत्र कुकी नहीं मिली। chatgpt.com पर साइन-इन पूरा करें, फिर सत्र कैप्चर करें पर क्लिक करें।"
@@ -987,6 +996,9 @@ msgstr "गुरु"
 msgid "Thursday"
 msgstr "गुरुवार"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "सुझाव: अगर आपको \"हमेशा अनुमति दें\" बटन दिखे, तो उसे क्लिक करें ताकि Mac पूछना बंद कर दे।"
+
 msgid "TokenMon Alert"
 msgstr "TokenMon अलर्ट"
 
@@ -1134,6 +1146,9 @@ msgstr "निष्क्रिय रहने पर"
 msgid "While menu is open"
 msgstr "मेन्यू खुला होने पर"
 
+msgid "Why your Mac asks for a password"
+msgstr "Mac पासवर्ड क्यों मांगता है"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows इस अहस्ताक्षरित डाउनलोड को खुलने से रोक देगा।"
 
@@ -1145,6 +1160,9 @@ msgstr "आप"
 
 msgid "You're up to date."
 msgstr "आप अप-टू-डेट हैं।"
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "आपके लॉगिन इसी Mac पर रहते हैं। TokenMon उन्हें केवल उसी सेवा को भेजता है जिसके वे हैं।"
 
 msgid "about {}"
 msgstr "लगभग {}"

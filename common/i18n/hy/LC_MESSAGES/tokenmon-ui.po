@@ -141,6 +141,9 @@ msgstr "Կոնսոլից ստանալը ձախողվեց — ցուցադրվո�
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Կոնսոլի սեանսի ժամկետը լրացել է — ցուցադրվում է տեղային գնահատականը։ Պաշտոնական թվերի համար մուտք գործեք նորից։"
 
+msgid "Continue"
+msgstr "Շարունակել"
+
 msgid "Copy"
 msgstr "Պատճենել"
 
@@ -218,6 +221,9 @@ msgstr "Դկտ"
 
 msgid "December"
 msgstr "Դեկտեմբեր"
+
+msgid "Don't show this again"
+msgstr "Այլևս չցուցադրել"
 
 msgid "Down {}, {}"
 msgstr "Ներքև {}, {}"
@@ -413,6 +419,9 @@ msgstr "Հաջորդը սպառվում է {}"
 
 msgid "Next week"
 msgstr "Հաջորդ շաբաթ"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "Հիմա Mac-ը ձեր գաղտնաբառը կխնդրի։ Սա սովորական և անվտանգ է։ TokenMon-ը օգտագործում է Բանալիների մատանին՝ ձեր Mac-ում ներկառուցված փակ տուփը, որպեսզի պահի ձեր AI հաշիվների մուտքի տվյալները, իսկ ձեր գաղտնաբառը ապացուցում է, որ դա իրոք դուք եք։"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT-ի սեանսի cookie չի գտնվել։ Ավարտեք մուտքը chatgpt.com-ում, ապա սեղմեք «Գրանցել սեանսը»։"
@@ -987,6 +996,9 @@ msgstr "Հնգ"
 msgid "Thursday"
 msgstr "Հինգշաբթի"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Խորհուրդ․ եթե տեսնեք «Միշտ թույլատրել» կոճակը, սեղմեք այն, որպեսզի Mac-ը այլևս չհարցնի։"
+
 msgid "TokenMon Alert"
 msgstr "TokenMon-ի զգուշացում"
 
@@ -1134,6 +1146,9 @@ msgstr "Պարապուրդի ժամանակ"
 msgid "While menu is open"
 msgstr "Երբ մենյուն բաց է"
 
+msgid "Why your Mac asks for a password"
+msgstr "Ինչու է Mac-ը գաղտնաբառ խնդրում"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows-ը կարգելափակեր այս չստորագրված ներբեռնվածի բացումը։"
 
@@ -1145,6 +1160,9 @@ msgstr "Դուք"
 
 msgid "You're up to date."
 msgstr "Դուք ունեք վերջին տարբերակը։"
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Ձեր մուտքի տվյալները մնում են այս Mac-ում։ TokenMon-ը դրանք ուղարկում է միայն այն ծառայությանը, որին դրանք պատկանում են։"
 
 msgid "about {}"
 msgstr "մոտ {}"

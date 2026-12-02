@@ -141,6 +141,9 @@ msgstr "Gagal mendapatkan data Console — menunjukkan anggaran setempat."
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Sesi Console telah tamat — menunjukkan anggaran setempat. Log masuk semula untuk angka rasmi."
 
+msgid "Continue"
+msgstr "Teruskan"
+
 msgid "Copy"
 msgstr "Salin"
 
@@ -218,6 +221,9 @@ msgstr "Dis"
 
 msgid "December"
 msgstr "Disember"
+
+msgid "Don't show this again"
+msgstr "Jangan tunjuk lagi"
 
 msgid "Down {}, {}"
 msgstr "Turun {}, {}"
@@ -413,6 +419,9 @@ msgstr "Tamat tempoh seterusnya {}"
 
 msgid "Next week"
 msgstr "Minggu depan"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "Sebentar lagi Mac anda akan meminta kata laluan anda. Ini normal dan selamat. TokenMon menggunakan Rantai Kunci, sebuah kotak berkunci yang terbina dalam Mac anda, untuk menyimpan log masuk akaun AI anda, dan kata laluan anda membuktikan bahawa ini memang anda."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Kuki sesi ChatGPT tidak ditemui. Selesaikan log masuk ke chatgpt.com, kemudian klik Tangkap Sesi."
@@ -987,6 +996,9 @@ msgstr "Kha"
 msgid "Thursday"
 msgstr "Khamis"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Petua: jika anda nampak butang \"Sentiasa Benarkan\", klik butang itu supaya Mac anda berhenti bertanya."
+
 msgid "TokenMon Alert"
 msgstr "Amaran TokenMon"
 
@@ -1134,6 +1146,9 @@ msgstr "Semasa melahu"
 msgid "While menu is open"
 msgstr "Semasa menu dibuka"
 
+msgid "Why your Mac asks for a password"
+msgstr "Mengapa Mac anda meminta kata laluan"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows akan menyekat muat turun tidak bertandatangan ini daripada dibuka."
 
@@ -1145,6 +1160,9 @@ msgstr "Anda"
 
 msgid "You're up to date."
 msgstr "Anda menggunakan versi terkini."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Log masuk anda kekal pada Mac ini. TokenMon hanya menghantarnya kepada perkhidmatan yang memilikinya."
 
 msgid "about {}"
 msgstr "kira-kira {}"

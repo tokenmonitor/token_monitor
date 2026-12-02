@@ -141,6 +141,9 @@ msgstr "Не удалось получить данные консоли — п�
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Сеанс консоли истёк — показана локальная оценка. Войдите снова, чтобы получить официальные данные."
 
+msgid "Continue"
+msgstr "Продолжить"
+
 msgid "Copy"
 msgstr "Копировать"
 
@@ -218,6 +221,9 @@ msgstr "дек"
 
 msgid "December"
 msgstr "декабрь"
+
+msgid "Don't show this again"
+msgstr "Больше не показывать"
 
 msgid "Down {}, {}"
 msgstr "Меньше на {}, {}"
@@ -413,6 +419,9 @@ msgstr "Следующее истекает {}"
 
 msgid "Next week"
 msgstr "Следующая неделя"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "Сейчас Mac попросит ваш пароль. Это нормально и безопасно. TokenMon использует связку ключей — запертый сейф, встроенный в ваш Mac, — чтобы хранить данные входа в ваши ИИ-аккаунты, а пароль подтверждает, что это действительно вы."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Файл cookie сеанса ChatGPT не найден. Завершите вход на chatgpt.com и нажмите «Захватить сеанс»."
@@ -987,6 +996,9 @@ msgstr "Чт"
 msgid "Thursday"
 msgstr "Четверг"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Совет: если вы видите кнопку «Всегда разрешать», нажмите её, чтобы Mac больше не спрашивал."
+
 msgid "TokenMon Alert"
 msgstr "Оповещение TokenMon"
 
@@ -1134,6 +1146,9 @@ msgstr "В простое"
 msgid "While menu is open"
 msgstr "Пока меню открыто"
 
+msgid "Why your Mac asks for a password"
+msgstr "Почему Mac просит пароль"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows заблокирует открытие этой неподписанной загрузки."
 
@@ -1145,6 +1160,9 @@ msgstr "Вы"
 
 msgid "You're up to date."
 msgstr "У вас последняя версия."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Ваши данные входа остаются на этом Mac. TokenMon отправляет их только тому сервису, которому они принадлежат."
 
 msgid "about {}"
 msgstr "около {}"

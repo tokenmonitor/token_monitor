@@ -7,6 +7,7 @@ TokenMon v1.15.1 UNRELEASED
  - new:Settings > General > Language lists each language with its country's flag, in English and in its own name (Spanish / Español), and the Settings window changes language the moment you pick one
  - change:Quit and sign-out in Settings ask with the same native dialog as the tray menu and the panel's power icon (with the app icon on macOS), instead of a second in-window dialog
  - new:a power icon beside the settings cog in the panel quits TokenMon after asking "Are you sure you want to quit?"
+ - new:before macOS asks for your Mac password to open the Keychain, TokenMon explains in plain words why it needs it, with a "Don't show this again" checkbox
  - fix:signing in to Claude by email in the Rust client for macOS no longer hangs and fails with "Couldn't verify your browser"; the sign-in window lets the login page's bot-check frames load
 
 TokenMon v1.15.0 2026-11-29

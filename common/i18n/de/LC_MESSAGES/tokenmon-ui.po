@@ -141,6 +141,9 @@ msgstr "Konsolenabruf fehlgeschlagen – lokale Schätzung wird angezeigt."
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Konsolensitzung abgelaufen – lokale Schätzung wird angezeigt. Melden Sie sich erneut an, um offizielle Zahlen zu sehen."
 
+msgid "Continue"
+msgstr "Fortfahren"
+
 msgid "Copy"
 msgstr "Kopieren"
 
@@ -218,6 +221,9 @@ msgstr "Dez."
 
 msgid "December"
 msgstr "Dezember"
+
+msgid "Don't show this again"
+msgstr "Nicht mehr anzeigen"
 
 msgid "Down {}, {}"
 msgstr "Minus {}, {}"
@@ -413,6 +419,9 @@ msgstr "Nächster Ablauf {}"
 
 msgid "Next week"
 msgstr "Nächste Woche"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "Als Nächstes fragt dein Mac nach deinem Passwort. Das ist normal und sicher. TokenMon nutzt den Schlüsselbund, einen abgeschlossenen Safe in deinem Mac, um die Anmeldedaten deiner KI-Konten zu speichern. Dein Passwort beweist, dass du es wirklich bist."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Kein ChatGPT-Sitzungscookie gefunden. Schließen Sie die Anmeldung bei chatgpt.com ab und klicken Sie dann auf „Sitzung erfassen“."
@@ -987,6 +996,9 @@ msgstr "Do."
 msgid "Thursday"
 msgstr "Donnerstag"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Tipp: Wenn du die Taste „Immer erlauben“ siehst, klicke darauf, damit dein Mac nicht mehr fragt."
+
 msgid "TokenMon Alert"
 msgstr "TokenMon-Warnung"
 
@@ -1134,6 +1146,9 @@ msgstr "Im Leerlauf"
 msgid "While menu is open"
 msgstr "Bei geöffnetem Menü"
 
+msgid "Why your Mac asks for a password"
+msgstr "Warum dein Mac nach einem Passwort fragt"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows würde das Öffnen dieses nicht signierten Downloads blockieren."
 
@@ -1145,6 +1160,9 @@ msgstr "Sie"
 
 msgid "You're up to date."
 msgstr "Sie sind auf dem neuesten Stand."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Deine Anmeldedaten bleiben auf diesem Mac. TokenMon sendet sie nur an den Dienst, zu dem sie gehören."
 
 msgid "about {}"
 msgstr "etwa {}"

@@ -141,6 +141,9 @@ msgstr "Kërkesa te konsola dështoi — po shfaqet një vlerësim lokal."
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Sesioni i konsolës ka skaduar — po shfaqet një vlerësim lokal. Hyni përsëri për shifra zyrtare."
 
+msgid "Continue"
+msgstr "Vazhdo"
+
 msgid "Copy"
 msgstr "Kopjo"
 
@@ -218,6 +221,9 @@ msgstr "dhj"
 
 msgid "December"
 msgstr "dhjetor"
+
+msgid "Don't show this again"
+msgstr "Mos e shfaq më"
 
 msgid "Down {}, {}"
 msgstr "Poshtë {}, {}"
@@ -413,6 +419,9 @@ msgstr "Tjetra skadon {}"
 
 msgid "Next week"
 msgstr "Java tjetër"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "Tani Mac do të kërkojë fjalëkalimin tuaj. Kjo është normale dhe e sigurt. TokenMon përdor Vargun e çelësave, një kuti të mbyllur të ndërtuar në Mac-un tuaj, për të ruajtur hyrjet e llogarive tuaja të AI-së, dhe fjalëkalimi juaj provon se jeni vërtet ju."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Nuk u gjet cookie e sesionit ChatGPT. Përfundoni hyrjen në chatgpt.com, pastaj klikoni Kap sesionin."
@@ -987,6 +996,9 @@ msgstr "enj"
 msgid "Thursday"
 msgstr "e enjte"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Këshillë: nëse e shihni butonin «Lejo gjithmonë», klikojeni që Mac të reshtë së pyeturi."
+
 msgid "TokenMon Alert"
 msgstr "Njoftim nga TokenMon"
 
@@ -1134,6 +1146,9 @@ msgstr "Kur është në pritje"
 msgid "While menu is open"
 msgstr "Kur menyja është e hapur"
 
+msgid "Why your Mac asks for a password"
+msgstr "Pse Mac kërkon një fjalëkalim"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows do ta bllokonte hapjen e këtij shkarkimi të pa nënshkruar."
 
@@ -1145,6 +1160,9 @@ msgstr "Ju"
 
 msgid "You're up to date."
 msgstr "Jeni i përditësuar."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Hyrjet tuaja qëndrojnë në këtë Mac. TokenMon i dërgon vetëm te shërbimi të cilit i përkasin."
 
 msgid "about {}"
 msgstr "rreth {}"

@@ -141,6 +141,9 @@ msgstr "A konzol lekérése sikertelen — helyi becslés látható."
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "A konzolmunkamenet lejárt — helyi becslés látható. A hivatalos adatokhoz jelentkezzen be újra."
 
+msgid "Continue"
+msgstr "Tovább"
+
 msgid "Copy"
 msgstr "Másolás"
 
@@ -218,6 +221,9 @@ msgstr "Dec"
 
 msgid "December"
 msgstr "december"
+
+msgid "Don't show this again"
+msgstr "Ne jelenjen meg újra"
 
 msgid "Down {}, {}"
 msgstr "Le {}, {}"
@@ -413,6 +419,9 @@ msgstr "Következő lejárat: {}"
 
 msgid "Next week"
 msgstr "Jövő hét"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "A Mac mostantól a jelszavadat fogja kérni. Ez normális és biztonságos. A TokenMon a Kulcskarikát használja, amely egy lezárt doboz a Macedben, hogy elmentse az MI-fiókjaid bejelentkezési adatait, a jelszavad pedig bizonyítja, hogy tényleg te vagy az."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Nem található ChatGPT-munkamenetsüti. Fejezze be a bejelentkezést a chatgpt.com oldalon, majd kattintson a Munkamenet rögzítése gombra."
@@ -987,6 +996,9 @@ msgstr "Cs"
 msgid "Thursday"
 msgstr "csütörtök"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Tipp: ha látod a „Mindig engedélyez” gombot, kattints rá, hogy a Mac ne kérdezzen többet."
+
 msgid "TokenMon Alert"
 msgstr "TokenMon-riasztás"
 
@@ -1134,6 +1146,9 @@ msgstr "Tétlen állapotban"
 msgid "While menu is open"
 msgstr "Nyitott menü mellett"
 
+msgid "Why your Mac asks for a password"
+msgstr "Miért kér jelszót a Mac"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "A Windows letiltaná ennek az aláíratlan letöltésnek a megnyitását."
 
@@ -1145,6 +1160,9 @@ msgstr "Ön"
 
 msgid "You're up to date."
 msgstr "Naprakész."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "A bejelentkezési adataid ezen a Macen maradnak. A TokenMon csak ahhoz a szolgáltatáshoz küldi el őket, amelyikhez tartoznak."
 
 msgid "about {}"
 msgstr "kb. {}"

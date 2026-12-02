@@ -141,6 +141,9 @@ msgstr "Không tải được bảng điều khiển — đang hiển thị ư�
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Phiên bảng điều khiển đã hết hạn — đang hiển thị ước tính cục bộ. Hãy đăng nhập lại để có số liệu chính thức."
 
+msgid "Continue"
+msgstr "Tiếp tục"
+
 msgid "Copy"
 msgstr "Sao chép"
 
@@ -218,6 +221,9 @@ msgstr "Th12"
 
 msgid "December"
 msgstr "Tháng 12"
+
+msgid "Don't show this again"
+msgstr "Không hiện lại"
 
 msgid "Down {}, {}"
 msgstr "Giảm {}, {}"
@@ -413,6 +419,9 @@ msgstr "Hết hạn tiếp theo {}"
 
 msgid "Next week"
 msgstr "Tuần sau"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "Tiếp theo, máy Mac sẽ hỏi mật khẩu của bạn. Điều này bình thường và an toàn. TokenMon dùng Chuỗi khóa, một chiếc hộp khóa có sẵn trong máy Mac, để lưu thông tin đăng nhập các tài khoản AI của bạn, và mật khẩu chứng minh đó đúng là bạn."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Không tìm thấy cookie phiên ChatGPT. Hãy hoàn tất đăng nhập vào chatgpt.com, rồi nhấp Ghi lại phiên."
@@ -987,6 +996,9 @@ msgstr "T5"
 msgid "Thursday"
 msgstr "Thứ Năm"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Mẹo: nếu thấy nút \"Luôn cho phép\", hãy bấm vào để máy Mac không hỏi nữa."
+
 msgid "TokenMon Alert"
 msgstr "Cảnh báo TokenMon"
 
@@ -1134,6 +1146,9 @@ msgstr "Khi nhàn rỗi"
 msgid "While menu is open"
 msgstr "Khi menu đang mở"
 
+msgid "Why your Mac asks for a password"
+msgstr "Vì sao máy Mac yêu cầu mật khẩu"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows sẽ chặn không cho mở tệp tải xuống chưa ký này."
 
@@ -1145,6 +1160,9 @@ msgstr "Bạn"
 
 msgid "You're up to date."
 msgstr "Bạn đang dùng bản mới nhất."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Thông tin đăng nhập của bạn nằm lại trên máy Mac này. TokenMon chỉ gửi chúng đến dịch vụ mà chúng thuộc về."
 
 msgid "about {}"
 msgstr "khoảng {}"

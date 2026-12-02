@@ -141,6 +141,9 @@ msgstr "콘솔을 가져오지 못했습니다 — 로컬 추정치를 표시합
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "콘솔 세션이 만료되었습니다 — 로컬 추정치를 표시합니다. 정확한 수치를 보려면 다시 로그인하세요."
 
+msgid "Continue"
+msgstr "계속"
+
 msgid "Copy"
 msgstr "복사"
 
@@ -218,6 +221,9 @@ msgstr "12월"
 
 msgid "December"
 msgstr "12월"
+
+msgid "Don't show this again"
+msgstr "다시 표시하지 않기"
 
 msgid "Down {}, {}"
 msgstr "{}, {} 감소"
@@ -413,6 +419,9 @@ msgstr "다음 만료 {}"
 
 msgid "Next week"
 msgstr "다음 주"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "이제 Mac이 암호를 물어봅니다. 이것은 정상이며 안전합니다. TokenMon은 AI 계정 로그인 정보를 저장하기 위해 Mac에 내장된 잠금 상자인 키체인을 사용하고, 암호는 본인임을 확인해 줍니다."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT 세션 쿠키를 찾을 수 없습니다. chatgpt.com 로그인을 마친 후 '세션 가져오기'를 클릭하세요."
@@ -987,6 +996,9 @@ msgstr "목"
 msgid "Thursday"
 msgstr "목요일"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "팁: \"항상 허용\" 버튼이 보이면 눌러서 Mac이 더 이상 묻지 않게 하세요."
+
 msgid "TokenMon Alert"
 msgstr "TokenMon 알림"
 
@@ -1134,6 +1146,9 @@ msgstr "유휴 상태일 때"
 msgid "While menu is open"
 msgstr "메뉴가 열려 있을 때"
 
+msgid "Why your Mac asks for a password"
+msgstr "Mac이 암호를 요구하는 이유"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows에서 서명되지 않은 이 다운로드를 열지 못하게 차단합니다."
 
@@ -1145,6 +1160,9 @@ msgstr "나"
 
 msgid "You're up to date."
 msgstr "최신 버전입니다."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "로그인 정보는 이 Mac에만 남습니다. TokenMon은 해당 서비스에만 전송합니다."
 
 msgid "about {}"
 msgstr "약 {}"

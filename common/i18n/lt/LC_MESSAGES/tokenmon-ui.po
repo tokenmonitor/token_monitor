@@ -141,6 +141,9 @@ msgstr "Nepavyko gauti duomenų iš konsolės – rodomas vietinis įvertis."
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Konsolės sesija baigėsi – rodomas vietinis įvertis. Prisijunkite iš naujo, kad gautumėte oficialius skaičius."
 
+msgid "Continue"
+msgstr "Tęsti"
+
 msgid "Copy"
 msgstr "Kopijuoti"
 
@@ -218,6 +221,9 @@ msgstr "grd"
 
 msgid "December"
 msgstr "gruodis"
+
+msgid "Don't show this again"
+msgstr "Daugiau nerodyti"
 
 msgid "Down {}, {}"
 msgstr "Mažiau {}, {}"
@@ -413,6 +419,9 @@ msgstr "Kitas baigiasi {}"
 
 msgid "Next week"
 msgstr "Kita savaitė"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "Dabar „Mac“ paprašys jūsų slaptažodžio. Tai normalu ir saugu. „TokenMon“ naudoja Raktų pakabuką – užrakintą dėžutę, įmontuotą jūsų „Mac“ – DI paskyrų prisijungimo duomenims saugoti, o jūsų slaptažodis įrodo, kad tai tikrai jūs."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Nerastas ChatGPT sesijos slapukas. Užbaikite prisijungimą chatgpt.com ir spustelėkite Užfiksuoti sesiją."
@@ -987,6 +996,9 @@ msgstr "kt"
 msgid "Thursday"
 msgstr "ketvirtadienis"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Patarimas: jei matote mygtuką „Visada leisti“, spustelėkite jį, kad „Mac“ nustotų klausti."
+
 msgid "TokenMon Alert"
 msgstr "TokenMon įspėjimas"
 
@@ -1134,6 +1146,9 @@ msgstr "Kai neaktyvu"
 msgid "While menu is open"
 msgstr "Kai meniu atidarytas"
 
+msgid "Why your Mac asks for a password"
+msgstr "Kodėl „Mac“ prašo slaptažodžio"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows užblokuotų šio nepasirašyto atsisiuntimo atidarymą."
 
@@ -1145,6 +1160,9 @@ msgstr "Jūs"
 
 msgid "You're up to date."
 msgstr "Naudojate naujausią versiją."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Jūsų prisijungimo duomenys lieka šiame „Mac“. „TokenMon“ siunčia juos tik tai paslaugai, kuriai jie priklauso."
 
 msgid "about {}"
 msgstr "maždaug {}"

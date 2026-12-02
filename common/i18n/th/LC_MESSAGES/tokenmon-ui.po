@@ -141,6 +141,9 @@ msgstr "ดึงข้อมูลคอนโซลไม่สำเร็จ
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "เซสชันคอนโซลหมดอายุ — กำลังแสดงค่าประมาณในเครื่อง ลงชื่อเข้าใช้อีกครั้งเพื่อดูตัวเลขอย่างเป็นทางการ"
 
+msgid "Continue"
+msgstr "ดำเนินการต่อ"
+
 msgid "Copy"
 msgstr "คัดลอก"
 
@@ -218,6 +221,9 @@ msgstr "ธ.ค."
 
 msgid "December"
 msgstr "ธันวาคม"
+
+msgid "Don't show this again"
+msgstr "ไม่ต้องแสดงอีก"
 
 msgid "Down {}, {}"
 msgstr "ลดลง {}, {}"
@@ -413,6 +419,9 @@ msgstr "หมดอายุครั้งถัดไป {}"
 
 msgid "Next week"
 msgstr "สัปดาห์หน้า"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "ต่อไป Mac จะขอรหัสผ่านของคุณ เรื่องนี้เป็นเรื่องปกติและปลอดภัย TokenMon ใช้พวงกุญแจ ซึ่งเป็นกล่องล็อกที่มีอยู่ใน Mac ของคุณ เพื่อเก็บข้อมูลเข้าสู่ระบบบัญชี AI ของคุณ และรหัสผ่านของคุณพิสูจน์ว่าเป็นตัวคุณจริง ๆ"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ไม่พบคุกกี้เซสชัน ChatGPT โปรดลงชื่อเข้าใช้ chatgpt.com ให้เสร็จ แล้วคลิก บันทึกเซสชัน"
@@ -987,6 +996,9 @@ msgstr "พฤ."
 msgid "Thursday"
 msgstr "วันพฤหัสบดี"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "เคล็ดลับ: ถ้าเห็นปุ่ม \"อนุญาตเสมอ\" ให้คลิกเพื่อไม่ให้ Mac ถามอีก"
+
 msgid "TokenMon Alert"
 msgstr "การแจ้งเตือน TokenMon"
 
@@ -1134,6 +1146,9 @@ msgstr "เมื่อไม่ได้ใช้งาน"
 msgid "While menu is open"
 msgstr "เมื่อเมนูเปิดอยู่"
 
+msgid "Why your Mac asks for a password"
+msgstr "ทำไม Mac ถึงขอรหัสผ่าน"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows จะบล็อกไม่ให้เปิดไฟล์ที่ดาวน์โหลดซึ่งไม่ได้ลงนามนี้"
 
@@ -1145,6 +1160,9 @@ msgstr "คุณ"
 
 msgid "You're up to date."
 msgstr "เป็นเวอร์ชันล่าสุดแล้ว"
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "ข้อมูลเข้าสู่ระบบของคุณจะอยู่บน Mac เครื่องนี้ TokenMon ส่งให้เฉพาะบริการที่ข้อมูลนั้นเป็นของเท่านั้น"
 
 msgid "about {}"
 msgstr "ประมาณ {}"

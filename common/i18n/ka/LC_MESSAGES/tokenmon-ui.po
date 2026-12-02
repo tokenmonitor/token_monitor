@@ -141,6 +141,9 @@ msgstr "კონსოლიდან მონაცემების მი�
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "კონსოლის სესია ამოიწურა — ნაჩვენებია ლოკალური შეფასება. ოფიციალური მონაცემებისთვის შედით ხელახლა."
 
+msgid "Continue"
+msgstr "გაგრძელება"
+
 msgid "Copy"
 msgstr "კოპირება"
 
@@ -218,6 +221,9 @@ msgstr "დეკ"
 
 msgid "December"
 msgstr "დეკემბერი"
+
+msgid "Don't show this again"
+msgstr "აღარ აჩვენო"
 
 msgid "Down {}, {}"
 msgstr "ქვემოთ {}, {}"
@@ -413,6 +419,9 @@ msgstr "შემდეგი იწურება {}"
 
 msgid "Next week"
 msgstr "შემდეგი კვირა"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "ახლა თქვენი Mac პაროლს მოგთხოვთ. ეს ნორმალური და უსაფრთხოა. TokenMon იყენებს გასაღებების ბრელოკს — თქვენს Mac-ში ჩაშენებულ დაკეტილ ყუთს — თქვენი AI ანგარიშების შესვლის მონაცემების შესანახად, პაროლი კი ადასტურებს, რომ ეს ნამდვილად თქვენ ხართ."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT-ის სესიის ქუქი ვერ მოიძებნა. დაასრულეთ შესვლა chatgpt.com-ზე, შემდეგ დააჭირეთ „სესიის დაჭერა“."
@@ -987,6 +996,9 @@ msgstr "ხუთ"
 msgid "Thursday"
 msgstr "ხუთშაბათი"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "რჩევა: თუ დაინახავთ ღილაკს „ყოველთვის დაშვება“, დააწკაპუნეთ, რომ Mac აღარ გკითხოთ."
+
 msgid "TokenMon Alert"
 msgstr "TokenMon-ის გაფრთხილება"
 
@@ -1134,6 +1146,9 @@ msgstr "უმოქმედობისას"
 msgid "While menu is open"
 msgstr "მენიუს გახსნისას"
 
+msgid "Why your Mac asks for a password"
+msgstr "რატომ ითხოვს Mac პაროლს"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows დაბლოკავდა ამ ხელმოუწერელი ჩამოტვირთვის გახსნას."
 
@@ -1145,6 +1160,9 @@ msgstr "თქვენ"
 
 msgid "You're up to date."
 msgstr "უახლესი ვერსია გაქვთ."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "თქვენი შესვლის მონაცემები რჩება ამ Mac-ზე. TokenMon მათ აგზავნის მხოლოდ იმ სერვისთან, რომელსაც ეკუთვნის."
 
 msgid "about {}"
 msgstr "დაახლოებით {}"

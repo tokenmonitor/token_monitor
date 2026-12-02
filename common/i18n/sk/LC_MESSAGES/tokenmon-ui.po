@@ -141,6 +141,9 @@ msgstr "Načítanie údajov konzoly zlyhalo — zobrazuje sa lokálny odhad."
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Relácia konzoly vypršala — zobrazuje sa lokálny odhad. Pre oficiálne údaje sa prihláste znova."
 
+msgid "Continue"
+msgstr "Pokračovať"
+
 msgid "Copy"
 msgstr "Kopírovať"
 
@@ -218,6 +221,9 @@ msgstr "dec"
 
 msgid "December"
 msgstr "december"
+
+msgid "Don't show this again"
+msgstr "Už nezobrazovať"
 
 msgid "Down {}, {}"
 msgstr "Menej o {}, {}"
@@ -413,6 +419,9 @@ msgstr "Ďalšie vyprší {}"
 
 msgid "Next week"
 msgstr "Budúci týždeň"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "Mac sa vás teraz opýta na heslo. Je to normálne a bezpečné. TokenMon používa Kľúčenku, zamknutú schránku zabudovanú v Macu, na uloženie prihlasovacích údajov k vašim kontám s umelou inteligenciou a vaše heslo dokazuje, že ste to naozaj vy."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Cookie relácie ChatGPT sa nenašla. Dokončite prihlásenie na chatgpt.com a kliknite na „Zachytiť reláciu“."
@@ -987,6 +996,9 @@ msgstr "Št"
 msgid "Thursday"
 msgstr "Štvrtok"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Tip: ak uvidíte tlačidlo „Vždy povoliť“, kliknite naň, aby sa Mac prestal pýtať."
+
 msgid "TokenMon Alert"
 msgstr "Upozornenie TokenMon"
 
@@ -1134,6 +1146,9 @@ msgstr "Pri nečinnosti"
 msgid "While menu is open"
 msgstr "Pri otvorenej ponuke"
 
+msgid "Why your Mac asks for a password"
+msgstr "Prečo sa Mac pýta na heslo"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows zablokuje otvorenie tohto nepodpísaného súboru."
 
@@ -1145,6 +1160,9 @@ msgstr "Vy"
 
 msgid "You're up to date."
 msgstr "Máte najnovšiu verziu."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Vaše prihlasovacie údaje zostávajú na tomto Macu. TokenMon ich posiela len službe, do ktorej patria."
 
 msgid "about {}"
 msgstr "asi {}"

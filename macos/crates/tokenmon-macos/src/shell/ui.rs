@@ -179,6 +179,9 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
         eprintln!("cannot create the data directory");
         return ExitCode::FAILURE;
     };
+    if real && !options.no_keychain {
+        explain_keychain_access(mtm, &paths, &dir);
+    }
     let Some(vault) = vault_backing(real && !options.no_keychain, &dir) else {
         return ExitCode::FAILURE;
     };
@@ -362,6 +365,24 @@ fn seed_key(app: &App, key: Option<&LoadedKey>) {
     match app.sessions.openrouter.save_api_key(k.expose()) {
         Ok(()) => tracing::info!(source = ?k.source, "OpenRouter key loaded (value not logged)"),
         Err(e) => tracing::error!(error = %e, "OpenRouter key refused"),
+    }
+}
+
+/// Before the first Keychain access (which makes macOS ask for the Mac's
+/// password), says why in plain words, unless the user opted out. The saved
+/// language is applied first so the text is in it.
+fn explain_keychain_access(mtm: MainThreadMarker, paths: &AppPaths, dir: &std::path::Path) {
+    if !crate::keychain_notice::should_show(dir) {
+        return;
+    }
+    if let Ok(file) = tokenmon_core::settings::SettingsFile::in_app_directory(paths) {
+        let settings = tokenmon_core::settings::AppSettings::new(Arc::new(file));
+        tokenmon_app::language::init(&settings, &super::locale_mac::system_locale());
+    }
+    if super::confirm_mac::explain(mtm, &crate::keychain_notice::notice())
+        && let Err(e) = crate::keychain_notice::hide_from_now_on(dir)
+    {
+        tracing::warn!(error = %e, "could not save the choice to hide the Keychain notice");
     }
 }
 

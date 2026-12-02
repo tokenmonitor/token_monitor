@@ -141,6 +141,9 @@ msgstr "אחזור נתוני Console נכשל — מוצגת הערכה מקו�
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "ההפעלה ב-Console פגה — מוצגת הערכה מקומית. היכנסו שוב לקבלת המספרים הרשמיים."
 
+msgid "Continue"
+msgstr "המשך"
+
 msgid "Copy"
 msgstr "העתקה"
 
@@ -218,6 +221,9 @@ msgstr "דצמ׳"
 
 msgid "December"
 msgstr "דצמבר"
+
+msgid "Don't show this again"
+msgstr "אל תציג שוב"
 
 msgid "Down {}, {}"
 msgstr "ירידה {}, {}"
@@ -413,6 +419,9 @@ msgstr "הפקיעה הבאה {}"
 
 msgid "Next week"
 msgstr "שבוע הבא"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "עכשיו ה-Mac יבקש את הסיסמה שלך. זה רגיל ובטוח. TokenMon משתמשת בשרשרת המפתחות, קופסה נעולה שמובנית ב-Mac, כדי לשמור את פרטי הכניסה לחשבונות ה-AI שלך, והסיסמה שלך מוכיחה שזה באמת אתה."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "לא נמצא עוגיית הפעלה של ChatGPT. השלימו את הכניסה ל-chatgpt.com ולחצו על לכידת הפעלה."
@@ -987,6 +996,9 @@ msgstr "ה׳"
 msgid "Thursday"
 msgstr "יום חמישי"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "טיפ: אם אתה רואה את הכפתור \"אפשר תמיד\", לחץ עליו כדי שה-Mac יפסיק לשאול."
+
 msgid "TokenMon Alert"
 msgstr "התראת TokenMon"
 
@@ -1134,6 +1146,9 @@ msgstr "בזמן חוסר פעילות"
 msgid "While menu is open"
 msgstr "כשהתפריט פתוח"
 
+msgid "Why your Mac asks for a password"
+msgstr "למה ה-Mac מבקש סיסמה"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows תחסום את פתיחת ההורדה הלא חתומה הזו."
 
@@ -1145,6 +1160,9 @@ msgstr "אתם"
 
 msgid "You're up to date."
 msgstr "הכול מעודכן."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "פרטי הכניסה שלך נשארים ב-Mac הזה. TokenMon שולחת אותם רק לשירות שהם שייכים לו."
 
 msgid "about {}"
 msgstr "כ-{}"

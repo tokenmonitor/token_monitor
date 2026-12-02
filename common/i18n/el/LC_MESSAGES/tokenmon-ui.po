@@ -141,6 +141,9 @@ msgstr "Η λήψη από την κονσόλα απέτυχε — εμφανί
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr "Η συνεδρία της κονσόλας έληξε — εμφανίζεται τοπική εκτίμηση. Συνδεθείτε ξανά για επίσημα στοιχεία."
 
+msgid "Continue"
+msgstr "Συνέχεια"
+
 msgid "Copy"
 msgstr "Αντιγραφή"
 
@@ -218,6 +221,9 @@ msgstr "Δεκ"
 
 msgid "December"
 msgstr "Δεκέμβριος"
+
+msgid "Don't show this again"
+msgstr "Να μην εμφανιστεί ξανά"
 
 msgid "Down {}, {}"
 msgstr "Πτώση {}, {}"
@@ -413,6 +419,9 @@ msgstr "Επόμενη λήξη {}"
 
 msgid "Next week"
 msgstr "Επόμενη εβδομάδα"
+
+msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
+msgstr "Τώρα το Mac σας θα ζητήσει τον κωδικό πρόσβασής σας. Αυτό είναι φυσιολογικό και ασφαλές. Το TokenMon χρησιμοποιεί την Κλειδοθήκη, ένα κλειδωμένο κουτί ενσωματωμένο στο Mac σας, για να αποθηκεύσει τα στοιχεία σύνδεσης των λογαριασμών AI σας, και ο κωδικός σας αποδεικνύει ότι είστε πράγματι εσείς."
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Δεν βρέθηκε cookie συνεδρίας ChatGPT. Ολοκληρώστε τη σύνδεση στο chatgpt.com και πατήστε Λήψη συνεδρίας."
@@ -987,6 +996,9 @@ msgstr "Πέμ"
 msgid "Thursday"
 msgstr "Πέμπτη"
 
+msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
+msgstr "Συμβουλή: αν δείτε το κουμπί «Να επιτρέπεται πάντα», πατήστε το για να σταματήσει το Mac να ρωτά."
+
 msgid "TokenMon Alert"
 msgstr "Ειδοποίηση TokenMon"
 
@@ -1134,6 +1146,9 @@ msgstr "Σε αδράνεια"
 msgid "While menu is open"
 msgstr "Όταν το μενού είναι ανοιχτό"
 
+msgid "Why your Mac asks for a password"
+msgstr "Γιατί το Mac ζητά κωδικό πρόσβασης"
+
 msgid "Windows would block this unsigned download from opening."
 msgstr "Τα Windows θα εμπόδιζαν το άνοιγμα αυτής της μη υπογεγραμμένης λήψης."
 
@@ -1145,6 +1160,9 @@ msgstr "Εσείς"
 
 msgid "You're up to date."
 msgstr "Έχετε την πιο πρόσφατη έκδοση."
+
+msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr "Τα στοιχεία σύνδεσής σας μένουν σε αυτό το Mac. Το TokenMon τα στέλνει μόνο στην υπηρεσία στην οποία ανήκουν."
 
 msgid "about {}"
 msgstr "περίπου {}"
