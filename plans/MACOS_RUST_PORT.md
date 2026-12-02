@@ -31,8 +31,8 @@ The Rust client reads the Swift app's Keychain item (`com.modelmonitor.app.crede
 
 One PR that only moves files and fixes paths; no behaviour change.
 
-- `git mv macos macos/swift` (through a temporary name) and `git mv macos-rust macos/rust`, so `git log --follow` keeps history.
-- Update every path reference: root `Cargo.toml` (members and the sign-in probe exclude), root `Makefile`, `macos/rust/Makefile`, `macos/swift/project.yml` and the regenerated `TokenMon.xcodeproj`, `codecov.yml`, the workflows (`ci.yml`, `macos-installers.yml`, `macos-rust-installer.yml`, `build-installers.yml`, `release.yml`, `windows-parity.yml`), the actions (`macos-build-app`, `macos-pkg`, `macos-notarize`, `actions/README.md`), the parity and release scripts and their tests under `common/scripts/`, `README.md`, `CONTRIBUTING.md`, `docs/AUTH_AND_ENDPOINTS.md`, `windows/docs/spec/`, `skills/`, the PR template, and the Rust sources that name the folder.
+- `git mv macos macos/swift` (through a temporary name) and `git mv macos-rust macos`, so `git log --follow` keeps history.
+- Update every path reference: root `Cargo.toml` (members and the sign-in probe exclude), root `Makefile`, `macos/Makefile`, `macos/swift/project.yml` and the regenerated `TokenMon.xcodeproj`, `codecov.yml`, the workflows (`ci.yml`, `macos-installers.yml`, `macos-installer.yml`, `build-installers.yml`, `release.yml`, `windows-parity.yml`), the actions (`macos-build-app`, `macos-pkg`, `macos-notarize`, `actions/README.md`), the parity and release scripts and their tests under `common/scripts/`, `README.md`, `CONTRIBUTING.md`, `docs/AUTH_AND_ENDPOINTS.md`, `windows/docs/spec/`, `skills/`, the PR template, and the Rust sources that name the folder.
 - A new `macos/README.md` says which app is which and how to build each.
 - Acceptance: `grep -rn "macos-rust"` finds nothing outside the changelog; the full local gate passes; the Swift tests pass with `xcodebuild`; every CI job passes; both installers build in CI.
 
@@ -69,7 +69,7 @@ One PR that only moves files and fixes paths; no behaviour change.
 
 ## Phase 7: feature audit
 
-- A table of every Swift feature against the Rust client, from the Swift sources and tests, committed in `macos/rust/docs/`. Each gap is fixed or recorded as a decision.
+- A table of every Swift feature against the Rust client, from the Swift sources and tests, committed in `macos/docs/`. Each gap is fixed or recorded as a decision.
 - Checked by hand: light mode, clicks on the menu bar graph, every Settings control, a multi-day run, sleep and wake, a second display.
 - The Settings restyle is checked on Windows.
 
@@ -87,7 +87,7 @@ After one release with Rust as the default and no regression that needs the Swif
 - Delete `macos/swift/`; the tag keeps it reachable.
 - Remove the Swift CI jobs, coverage upload and release steps.
 - Move the Windows parity check from the Swift tests to the Rust macOS tests.
-- Move `macos/rust/` up to `macos/`.
+- Move `macos/` up to `macos/`.
 
 ## Decisions
 
@@ -98,4 +98,4 @@ After one release with Rust as the default and no regression that needs the Swif
 
 ## Order and size
 
-Phases 1 to 8 land in PR #90, one commit per concern; the feature audit is `macos/rust/docs/SWIFT_FEATURE_AUDIT.md`. Phase 9, with the parity ledger change, is a separate PR after one release with Rust as the default.
+Phases 1 to 8 land in PR #90, one commit per concern; the feature audit is `macos/docs/SWIFT_FEATURE_AUDIT.md`. Phase 9, with the parity ledger change, is a separate PR after one release with Rust as the default.

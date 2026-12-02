@@ -1,6 +1,6 @@
 # Contributing to TokenMon
 
-Thanks for helping improve TokenMon. TokenMon is a menu bar / tray app written in Rust: the macOS app lives in `macos/rust/`, the Windows app in `windows/`, and the code they share in `common/`. Small, focused changes are easiest to review.
+Thanks for helping improve TokenMon. TokenMon is a menu bar / tray app written in Rust: the macOS app lives in `macos/`, the Windows app in `windows/`, and the code they share in `common/`. Small, focused changes are easiest to review.
 
 ## Development setup
 
@@ -10,12 +10,12 @@ Thanks for helping improve TokenMon. TokenMon is a menu bar / tray app written i
 ```bash
 git clone https://github.com/tokenmonitor/token_monitor.git
 cd token_monitor
-make -C macos/rust help      # macOS (needs macOS 14+ and the Xcode command line tools)
+make -C macos help      # macOS (needs macOS 14+ and the Xcode command line tools)
 make -C windows help         # Windows
 make -C common help          # shared crates (any OS)
 ```
 
-`make -C macos/rust run` builds and launches the app; `make -C macos/rust run-mock` launches it against a local mock provider (no credentials, no Keychain).
+`make -C macos run` builds and launches the app; `make -C macos run-mock` launches it against a local mock provider (no credentials, no Keychain).
 
 ## Before you open a PR
 
@@ -27,7 +27,7 @@ The Rust rules for the desktop clients are in [skills/tokenmon-rust-desktop](ski
 
 ```bash
 make -C common lint test     # fmt, clippy -D warnings, tests of the shared crates
-make -C macos/rust test      # macOS client (on macOS)
+make -C macos test      # macOS client (on macOS)
 make -C windows lint test    # Windows client (on Windows)
 python3 common/scripts/i18n/check.py --complete   # translation catalogs
 ```

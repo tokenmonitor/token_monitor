@@ -47,7 +47,7 @@ Every window is anchored to the provider's own reset metadata (`resetsAt`, billi
 | **History** | Daily usage kept on this Mac for the charts; SuperGrok snapshots export as CSV or JSON |
 | **Alerts** | Optional notification when a provider's usage crosses a threshold; choose the threshold and which providers it watches in Settings › General (off by default) |
 | **Settings** | Four tabs: General (language, launch at login, updates, refresh intervals, alerts), Providers (tab order and menu bar graphs), Accounts (sign-in for each provider), and Data (product categories, export) |
-| **Updates** | Optional check for new GitHub releases, shown as an "Update available" pill at the bottom of the panel; verified in-place install (see [macos/rust/docs/NOTARIZATION.md](macos/rust/docs/NOTARIZATION.md#in-app-updates)) |
+| **Updates** | Optional check for new GitHub releases, shown as an "Update available" pill at the bottom of the panel; verified in-place install (see [macos/docs/NOTARIZATION.md](macos/docs/NOTARIZATION.md#in-app-updates)) |
 | **Agent app** | No Dock icon by default (`LSUIElement`) |
 
 ## Requirements
@@ -73,14 +73,14 @@ Install Rust with [rustup](https://rustup.rs/) (the toolchain is pinned in `rust
 ```bash
 git clone https://github.com/tokenmonitor/token_monitor.git
 cd token_monitor
-make -C macos/rust run        # macOS: build and launch (needs the Xcode command line tools)
+make -C macos run        # macOS: build and launch (needs the Xcode command line tools)
 make -C windows run           # Windows
-make -C macos/rust help       # every target
+make -C macos help       # every target
 ```
 
 ### Signing & distribution
 
-`make -C macos/rust build` signs with a **Developer ID Application** certificate from your keychain when there is one, else ad hoc. `make -C macos/rust dist` also builds the `.pkg` and the update `.zip`. For notarization see [macos/rust/docs/NOTARIZATION.md](macos/rust/docs/NOTARIZATION.md).
+`make -C macos build` signs with a **Developer ID Application** certificate from your keychain when there is one, else ad hoc. `make -C macos dist` also builds the `.pkg` and the update `.zip`. For notarization see [macos/docs/NOTARIZATION.md](macos/docs/NOTARIZATION.md).
 
 ## Repository layout
 
@@ -88,7 +88,7 @@ One repository, two apps. Both are Rust and share one backend in `common/`.
 
 | Folder | What | Build and test with |
 |---|---|---|
-| `macos/rust/` | The macOS app (Rust + Slint, AppKit and WebKit adapters); `TokenMon.app` (bundle id `com.modelmonitor.app`) | `make -C macos/rust <target>` |
+| `macos/` | The macOS app (Rust + Slint, AppKit and WebKit adapters); `TokenMon.app` (bundle id `com.modelmonitor.app`) | `make -C macos <target>` |
 | `windows/` | The Windows app (Rust + Slint): tray shell, Win32 adapters, MSI | `make -C windows <target>` |
 | `common/` | Shared Rust: core, the seven providers, UI kit, platform traits, app library, fuzzing, CI scripts | `make -C common <target>` |
 | `skills/` | Engineering skills for agents and contributors | |
@@ -96,7 +96,7 @@ One repository, two apps. Both are Rust and share one backend in `common/`.
 
 The Rust crates form one Cargo workspace at the repository root (`Cargo.toml`), so `cargo` works from any folder.
 
-### Rust Makefiles (common, windows, macos/rust)
+### Rust Makefiles (common, windows, macos)
 
 Run each as `make -C <folder> <target>` from the repository root. The gate before any push is `make -C common clippy` (fmt, then clippy with `-D warnings`, fuzz harnesses included), then `cargo test --workspace`.
 
@@ -104,7 +104,7 @@ Run each as `make -C <folder> <target>` from the repository root. The gate befor
 |---|---|
 | `common/` | `help`, `test`, `clippy`, `lint`, `fmt`, `fuzz-check`, `coverage` |
 | `windows/` | the same, plus `build`, `release`, `run`, `run-debug`, `smoke`, `xcheck` (lint Windows code from macOS/Linux), `tools`, `installer` (MSI), `zip`, `dist`, `install`, `uninstall`, `clean`, `distclean`. Targets marked `[W]` need a Windows host. See [windows/README.md](windows/README.md) |
-| `macos/rust/` | `build` (`TokenMon.app` into `target/macos/`, Developer ID signed when an identity is in the keychain, else ad hoc), `run` (real mode; an ad-hoc build asks once for Keychain access), `run-mock` (local mock OpenRouter, no credentials), `stop`, `test`, `pkg`, `zip` (the update zip), `dist` (both), `clean` |
+| `macos/` | `build` (`TokenMon.app` into `target/macos/`, Developer ID signed when an identity is in the keychain, else ad hoc), `run` (real mode; an ad-hoc build asks once for Keychain access), `run-mock` (local mock OpenRouter, no credentials), `stop`, `test`, `pkg`, `zip` (the update zip), `dist` (both), `clean` |
 
 `make -C <folder> help` lists the targets of any folder.
 
@@ -146,15 +146,15 @@ Then register the provider in `tokenmon-app` (name, accent colour, whether it ha
 | Doc | Contents |
 |-----|----------|
 | [docs/AUTH_AND_ENDPOINTS.md](docs/AUTH_AND_ENDPOINTS.md) | Auth model, endpoints, usage-window limitations |
-| [macos/rust/docs/NOTARIZATION.md](macos/rust/docs/NOTARIZATION.md) | Developer ID signing, notarization and in-app updates |
+| [macos/docs/NOTARIZATION.md](macos/docs/NOTARIZATION.md) | Developer ID signing, notarization and in-app updates |
 | [windows/README.md](windows/README.md) | Windows app: build, run, installer |
-| [macos/rust/docs/RUST_M0_REPORT.md](macos/rust/docs/RUST_M0_REPORT.md) | Rust macOS client spike report |
+| [macos/docs/RUST_M0_REPORT.md](macos/docs/RUST_M0_REPORT.md) | Rust macOS client spike report |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to develop and open PRs |
 | [SECURITY.md](SECURITY.md) | How to report vulnerabilities |
 
 ## Distribution
 
-For a signed, notarized release build, see [macos/rust/docs/NOTARIZATION.md](macos/rust/docs/NOTARIZATION.md) and `macos/rust/scripts/notarize.sh`.
+For a signed, notarized release build, see [macos/docs/NOTARIZATION.md](macos/docs/NOTARIZATION.md) and `macos/scripts/notarize.sh`.
 
 ## Notes on usage windows
 
