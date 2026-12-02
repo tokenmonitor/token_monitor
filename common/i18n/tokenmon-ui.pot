@@ -187,7 +187,7 @@ msgstr ""
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/keychain_notice.rs:66
+#: macos/crates/tokenmon-macos/src/keychain_notice.rs:68
 msgid "Continue"
 msgstr ""
 
@@ -295,7 +295,7 @@ msgstr ""
 msgid "December"
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/keychain_notice.rs:65
+#: macos/crates/tokenmon-macos/src/keychain_notice.rs:67
 msgid "Don't show this again"
 msgstr ""
 
@@ -1327,7 +1327,7 @@ msgstr ""
 msgid "Thursday"
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/keychain_notice.rs:63
+#: macos/crates/tokenmon-macos/src/keychain_notice.rs:65
 msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
 msgstr ""
 
@@ -1528,7 +1528,7 @@ msgid "While menu is open"
 msgstr ""
 
 #: macos/crates/tokenmon-macos/src/keychain_notice.rs:56
-msgid "Why your Mac asks for a password"
+msgid "Why is TokenMon about to ask for your password?"
 msgstr ""
 
 #: windows/crates/tokenmon-platform-windows/src/install/verify.rs:143

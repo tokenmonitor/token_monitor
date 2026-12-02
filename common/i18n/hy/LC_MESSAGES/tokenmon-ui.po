@@ -1146,8 +1146,8 @@ msgstr "Պարապուրդի ժամանակ"
 msgid "While menu is open"
 msgstr "Երբ մենյուն բաց է"
 
-msgid "Why your Mac asks for a password"
-msgstr "Ինչու է Mac-ը գաղտնաբառ խնդրում"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "Ինչու է TokenMon-ը խնդրելու ձեր գաղտնաբառը։"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows-ը կարգելափակեր այս չստորագրված ներբեռնվածի բացումը։"

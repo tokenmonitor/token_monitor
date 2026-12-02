@@ -1146,8 +1146,8 @@ msgstr "En veille"
 msgid "While menu is open"
 msgstr "Pendant que le menu est ouvert"
 
-msgid "Why your Mac asks for a password"
-msgstr "Pourquoi votre Mac demande un mot de passe"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "Pourquoi TokenMon va-t-il demander votre mot de passe ?"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows bloquerait l’ouverture de ce téléchargement non signé."

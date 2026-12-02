@@ -1146,8 +1146,8 @@ msgstr "निष्क्रिय रहने पर"
 msgid "While menu is open"
 msgstr "मेन्यू खुला होने पर"
 
-msgid "Why your Mac asks for a password"
-msgstr "Mac पासवर्ड क्यों मांगता है"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "TokenMon आपका पासवर्ड क्यों मांगने वाला है?"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows इस अहस्ताक्षरित डाउनलोड को खुलने से रोक देगा।"

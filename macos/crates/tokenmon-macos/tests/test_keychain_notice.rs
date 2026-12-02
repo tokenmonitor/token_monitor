@@ -28,7 +28,7 @@ fn test_show_again_brings_it_back_and_tolerates_no_marker() {
 #[test]
 fn test_the_wording_says_why_in_plain_english() {
     let n = notice();
-    assert_eq!(n.title, "Why your Mac asks for a password");
+    assert_eq!(n.title, "Why is TokenMon about to ask for your password?");
     assert!(n.body.contains("Keychain"));
     assert!(n.body.contains("Your logins stay on this Mac."));
     assert!(n.body.contains("Always Allow"));

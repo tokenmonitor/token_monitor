@@ -1146,8 +1146,8 @@ msgstr "בזמן חוסר פעילות"
 msgid "While menu is open"
 msgstr "כשהתפריט פתוח"
 
-msgid "Why your Mac asks for a password"
-msgstr "למה ה-Mac מבקש סיסמה"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "למה TokenMon עומדת לבקש את הסיסמה שלך?"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows תחסום את פתיחת ההורדה הלא חתומה הזו."

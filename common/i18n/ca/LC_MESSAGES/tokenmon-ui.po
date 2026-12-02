@@ -1146,8 +1146,8 @@ msgstr "En repòs"
 msgid "While menu is open"
 msgstr "Mentre el menú és obert"
 
-msgid "Why your Mac asks for a password"
-msgstr "Per què el Mac et demana una contrasenya"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "Per què TokenMon et demanarà la contrasenya?"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows bloquejaria l'obertura d'aquesta baixada sense signar."

@@ -53,7 +53,7 @@ pub struct Notice {
 /// The explainer in the current language.
 pub fn notice() -> Notice {
     Notice {
-        title: tr!("Why your Mac asks for a password"),
+        title: tr!("Why is TokenMon about to ask for your password?"),
         body: format!(
             "{}\n\n{}\n\n{}",
             tr!(

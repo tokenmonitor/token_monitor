@@ -1146,8 +1146,8 @@ msgstr "В простое"
 msgid "While menu is open"
 msgstr "Пока меню открыто"
 
-msgid "Why your Mac asks for a password"
-msgstr "Почему Mac просит пароль"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "Почему TokenMon сейчас попросит ваш пароль?"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows заблокирует открытие этой неподписанной загрузки."

@@ -1146,8 +1146,8 @@ msgstr "Ved inaktivitet"
 msgid "While menu is open"
 msgstr "Mens menyen er åpen"
 
-msgid "Why your Mac asks for a password"
-msgstr "Hvorfor Macen din ber om et passord"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "Hvorfor skal TokenMon snart be om passordet ditt?"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows ville blokkert at denne usignerte nedlastingen åpnes."

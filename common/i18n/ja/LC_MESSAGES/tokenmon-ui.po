@@ -1146,8 +1146,8 @@ msgstr "アイドル時"
 msgid "While menu is open"
 msgstr "メニューを開いている間"
 
-msgid "Why your Mac asks for a password"
-msgstr "Mac がパスワードを求める理由"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "TokenMon がパスワードを求める理由は?"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "署名のないこのダウンロードは、Windows によって開くことがブロックされます。"

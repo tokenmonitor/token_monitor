@@ -1146,8 +1146,8 @@ msgstr "Kai neaktyvu"
 msgid "While menu is open"
 msgstr "Kai meniu atidarytas"
 
-msgid "Why your Mac asks for a password"
-msgstr "Kodėl „Mac“ prašo slaptažodžio"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "Kodėl „TokenMon“ netrukus paprašys jūsų slaptažodžio?"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows užblokuotų šio nepasirašyto atsisiuntimo atidarymą."

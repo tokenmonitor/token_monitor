@@ -1146,8 +1146,8 @@ msgstr "Þegar aðgerðalaus"
 msgid "While menu is open"
 msgstr "Meðan valmyndin er opin"
 
-msgid "Why your Mac asks for a password"
-msgstr "Af hverju Mac-tölvan biður um lykilorð"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "Af hverju er TokenMon að fara að biðja um lykilorðið þitt?"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows myndi hindra að þetta óundirritaða niðurhal opnist."

@@ -1146,8 +1146,8 @@ msgstr "Bo‘sh turganda"
 msgid "While menu is open"
 msgstr "Menyu ochiqligida"
 
-msgid "Why your Mac asks for a password"
-msgstr "Mac nega parol so'raydi"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "TokenMon nega parolingizni so'raydi?"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows imzolanmagan bu yuklab olingan faylni ochishni bloklaydi."

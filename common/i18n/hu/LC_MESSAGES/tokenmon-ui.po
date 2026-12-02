@@ -1146,8 +1146,8 @@ msgstr "Tétlen állapotban"
 msgid "While menu is open"
 msgstr "Nyitott menü mellett"
 
-msgid "Why your Mac asks for a password"
-msgstr "Miért kér jelszót a Mac"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "Miért fogja a TokenMon mindjárt kérni a jelszavadat?"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "A Windows letiltaná ennek az aláíratlan letöltésnek a megnyitását."

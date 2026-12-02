@@ -1146,8 +1146,8 @@ msgstr "Tegevusetuna"
 msgid "While menu is open"
 msgstr "Kui menüü on avatud"
 
-msgid "Why your Mac asks for a password"
-msgstr "Miks Mac küsib parooli"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "Miks TokenMon hakkab sinu parooli küsima?"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows blokeeriks selle allkirjastamata allalaaduse avamise."

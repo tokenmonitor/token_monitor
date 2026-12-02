@@ -1146,8 +1146,8 @@ msgstr "W stanie bezczynności"
 msgid "While menu is open"
 msgstr "Gdy menu jest otwarte"
 
-msgid "Why your Mac asks for a password"
-msgstr "Dlaczego Mac prosi o hasło"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "Dlaczego TokenMon zaraz poprosi o Twoje hasło?"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows zablokuje otwarcie tego niepodpisanego pliku."

@@ -1146,8 +1146,8 @@ msgstr "При бездействие"
 msgid "While menu is open"
 msgstr "Докато менюто е отворено"
 
-msgid "Why your Mac asks for a password"
-msgstr "Защо Mac иска парола"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "Защо TokenMon ще поиска паролата ви?"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows ще блокира отварянето на този неподписан файл."

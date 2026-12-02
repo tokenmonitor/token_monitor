@@ -1146,8 +1146,8 @@ msgstr "Joutilaana"
 msgid "While menu is open"
 msgstr "Kun valikko on auki"
 
-msgid "Why your Mac asks for a password"
-msgstr "Miksi Mac kysyy salasanaa"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "Miksi TokenMon kohta kysyy salasanaasi?"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows estäisi tämän allekirjoittamattoman latauksen avaamisen."

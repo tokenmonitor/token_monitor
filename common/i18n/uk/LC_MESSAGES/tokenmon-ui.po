@@ -1146,8 +1146,8 @@ msgstr "У режимі очікування"
 msgid "While menu is open"
 msgstr "Поки меню відкрите"
 
-msgid "Why your Mac asks for a password"
-msgstr "Чому Mac просить пароль"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "Чому TokenMon зараз попросить ваш пароль?"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "Windows заблокує відкриття цього непідписаного завантаження."

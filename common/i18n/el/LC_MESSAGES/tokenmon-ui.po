@@ -1146,8 +1146,8 @@ msgstr "Σε αδράνεια"
 msgid "While menu is open"
 msgstr "Όταν το μενού είναι ανοιχτό"
 
-msgid "Why your Mac asks for a password"
-msgstr "Γιατί το Mac ζητά κωδικό πρόσβασης"
+msgid "Why is TokenMon about to ask for your password?"
+msgstr "Γιατί το TokenMon θα ζητήσει τον κωδικό σας;"
 
 msgid "Windows would block this unsigned download from opening."
 msgstr "Τα Windows θα εμπόδιζαν το άνοιγμα αυτής της μη υπογεγραμμένης λήψης."
