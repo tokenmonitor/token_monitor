@@ -18,9 +18,41 @@ fn marker(dir: &Path) -> PathBuf {
     dir.join(HIDE_MARKER)
 }
 
+/// Remembers the build that already read the vault without trouble.
+pub const GRANTED_MARKER: &str = "keychain_access_build";
+
 /// Whether the explainer should be shown (the user has not opted out).
 pub fn should_show(dir: &Path) -> bool {
     !marker(dir).exists()
+}
+
+/// Identifies this build of the app: its version plus the executable's size and
+/// modification time. macOS ties its "allow access" answer to the app's code
+/// signature, which changes with every new build (always for ad-hoc signed
+/// ones), so a different id means the password prompt may come back.
+pub fn build_id(exe: &Path, version: &str) -> String {
+    let (len, secs) = std::fs::metadata(exe)
+        .map(|m| {
+            let secs = m
+                .modified()
+                .ok()
+                .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+                .map_or(0, |d| d.as_secs());
+            (m.len(), secs)
+        })
+        .unwrap_or_default();
+    format!("{version}:{len}:{secs}")
+}
+
+/// Whether this build has already read the vault (so macOS will not ask).
+pub fn access_known(dir: &Path, build: &str) -> bool {
+    std::fs::read_to_string(dir.join(GRANTED_MARKER)).is_ok_and(|saved| saved.trim() == build)
+}
+
+/// Remembers that `build` read the vault. A write failure only means the
+/// explainer may show once more.
+pub fn remember_access(dir: &Path, build: &str) -> std::io::Result<()> {
+    std::fs::write(dir.join(GRANTED_MARKER), build)
 }
 
 /// Remembers "don't show this again". Failure to write only means the

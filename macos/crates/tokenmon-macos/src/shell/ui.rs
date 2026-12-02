@@ -180,7 +180,7 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
         return ExitCode::FAILURE;
     };
     if real && !options.no_keychain {
-        explain_keychain_access(mtm, &paths, &dir);
+        explain_keychain_access(mtm, &paths, &dir, env!("CARGO_PKG_VERSION"));
     }
     let Some(vault) = vault_backing(real && !options.no_keychain, &dir) else {
         return ExitCode::FAILURE;
@@ -368,21 +368,39 @@ fn seed_key(app: &App, key: Option<&LoadedKey>) {
     }
 }
 
-/// Before the first Keychain access (which makes macOS ask for the Mac's
-/// password), says why in plain words, unless the user opted out. The saved
-/// language is applied first so the text is in it.
-fn explain_keychain_access(mtm: MainThreadMarker, paths: &AppPaths, dir: &std::path::Path) {
-    if !crate::keychain_notice::should_show(dir) {
+/// Before the first Keychain access (which can make macOS ask for the Mac's
+/// password), says why in plain words, unless the user opted out or this very
+/// build already read the vault without trouble. Then it reads the vault
+/// itself, so macOS's prompt comes right after the explanation, and remembers
+/// the build when the read worked. The saved language is applied first so the
+/// text is in it.
+fn explain_keychain_access(
+    mtm: MainThreadMarker,
+    paths: &AppPaths,
+    dir: &std::path::Path,
+    version: &str,
+) {
+    let exe = std::env::current_exe().unwrap_or_default();
+    let build = crate::keychain_notice::build_id(&exe, version);
+    if crate::keychain_notice::access_known(dir, &build) {
         return;
     }
-    if let Ok(file) = tokenmon_core::settings::SettingsFile::in_app_directory(paths) {
-        let settings = tokenmon_core::settings::AppSettings::new(Arc::new(file));
-        tokenmon_app::language::init(&settings, &super::locale_mac::system_locale());
+    if crate::keychain_notice::should_show(dir) {
+        if let Ok(file) = tokenmon_core::settings::SettingsFile::in_app_directory(paths) {
+            let settings = tokenmon_core::settings::AppSettings::new(Arc::new(file));
+            tokenmon_app::language::init(&settings, &super::locale_mac::system_locale());
+        }
+        if super::confirm_mac::explain(mtm, &crate::keychain_notice::notice())
+            && let Err(e) = crate::keychain_notice::hide_from_now_on(dir)
+        {
+            tracing::warn!(error = %e, "could not save the choice to hide the Keychain notice");
+        }
     }
-    if super::confirm_mac::explain(mtm, &crate::keychain_notice::notice())
-        && let Err(e) = crate::keychain_notice::hide_from_now_on(dir)
+    // The read that may show macOS's password prompt.
+    if tokenmon_platform::secrets::VaultStore::load(&KeychainVaultStore::shared_item()).is_ok()
+        && let Err(e) = crate::keychain_notice::remember_access(dir, &build)
     {
-        tracing::warn!(error = %e, "could not save the choice to hide the Keychain notice");
+        tracing::warn!(error = %e, "could not remember the Keychain access");
     }
 }
 

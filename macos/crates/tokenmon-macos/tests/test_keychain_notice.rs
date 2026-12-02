@@ -2,7 +2,8 @@
 #![allow(missing_docs, clippy::unwrap_used)]
 
 use tokenmon_macos::keychain_notice::{
-    HIDE_MARKER, hide_from_now_on, notice, should_show, show_again,
+    HIDE_MARKER, access_known, build_id, hide_from_now_on, notice, remember_access, should_show,
+    show_again,
 };
 
 #[test]
@@ -34,4 +35,19 @@ fn test_the_wording_says_why_in_plain_english() {
     assert!(n.body.contains("Always Allow"));
     assert_eq!(n.checkbox, "Don't show this again");
     assert_eq!(n.button, "Continue");
+}
+
+#[test]
+fn test_access_is_remembered_per_build() {
+    let dir = tempfile::tempdir().unwrap();
+    let exe = dir.path().join("TokenMon");
+    std::fs::write(&exe, b"one").unwrap();
+    let first = build_id(&exe, "1.0.0");
+    assert!(!access_known(dir.path(), &first));
+    remember_access(dir.path(), &first).unwrap();
+    assert!(access_known(dir.path(), &first));
+    // A new version, or a rebuilt executable, is a new build: macOS may ask again.
+    assert!(!access_known(dir.path(), &build_id(&exe, "1.0.1")));
+    std::fs::write(&exe, b"a longer rebuilt binary").unwrap();
+    assert!(!access_known(dir.path(), &build_id(&exe, "1.0.0")));
 }
