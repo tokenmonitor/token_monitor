@@ -126,6 +126,10 @@ pub struct RecordingHost {
     pub calls: Mutex<Vec<HostCall>>,
     /// Error returned by fallible actions when set.
     pub fail_with: Mutex<Option<String>>,
+    /// Questions `confirm` was asked, in order.
+    pub questions: Mutex<Vec<String>>,
+    /// Answer Cancel instead of Yes.
+    pub refuse: std::sync::atomic::AtomicBool,
 }
 
 impl RecordingHost {
@@ -175,6 +179,13 @@ impl SettingsHost for RecordingHost {
     }
     fn quit(&self) {
         self.record(HostCall::Quit);
+    }
+    fn confirm(&self, question: &str) -> bool {
+        self.questions
+            .lock()
+            .expect("questions lock")
+            .push(question.to_owned());
+        !self.refuse.load(std::sync::atomic::Ordering::SeqCst)
     }
     fn sign_in(&self, provider: ProviderId) {
         self.record(HostCall::SignIn(provider));

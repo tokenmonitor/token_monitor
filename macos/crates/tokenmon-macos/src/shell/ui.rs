@@ -478,6 +478,11 @@ fn settings_view_model(
                 let _ = slint::quit_event_loop();
             });
         }),
+        confirm: Arc::new(|question| {
+            // Slint callbacks run on the main thread, where the alert belongs.
+            objc2::MainThreadMarker::new()
+                .is_some_and(|mtm| super::confirm_mac::confirm(mtm, question))
+        }),
     });
     Arc::new(SettingsViewModel::new(
         Arc::new(AppSettingsBackend::new(Arc::clone(&app.settings))),

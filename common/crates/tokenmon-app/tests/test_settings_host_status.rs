@@ -157,6 +157,7 @@ fn rig_with(refreshed_pollers: bool) -> Rig {
         tz: Arc::new(|_| FixedOffset::west_opt(6 * 3600).expect("offset")),
         handle: tokio::runtime::Handle::current(),
         quit: Arc::new(|| {}),
+        confirm: Arc::new(|_| true),
     });
     Rig {
         host,

@@ -32,32 +32,22 @@ fn test_quit_and_sign_out_wait_for_a_yes() {
     ));
     let w = create_settings_window(vm).unwrap();
 
-    // Asking opens the dialog with the question and runs nothing.
-    w.invoke_ask(
-        "quit".into(),
-        "".into(),
-        "Are you sure you want to quit TokenMon?".into(),
-    );
-    assert_eq!(w.get_confirm_kind(), "quit");
-    assert_eq!(
-        w.get_confirm_question(),
-        "Are you sure you want to quit TokenMon?"
-    );
-    assert_eq!(host.calls(), vec![]);
+    let question = "Are you sure you want to quit TokenMon?";
 
-    // Cancel closes it and still runs nothing.
-    w.invoke_confirm_cancel();
-    assert_eq!(w.get_confirm_kind(), "");
+    // Cancel: the host is asked, answers no, and nothing runs.
+    host.refuse.store(true, std::sync::atomic::Ordering::SeqCst);
+    w.invoke_ask("quit".into(), "".into(), question.into());
+    assert_eq!(*host.questions.lock().unwrap(), vec![question.to_owned()]);
     assert_eq!(host.calls(), vec![]);
 
     // Yes runs exactly the asked action, once.
+    host.refuse
+        .store(false, std::sync::atomic::Ordering::SeqCst);
     w.invoke_ask(
         "sign-out".into(),
         "cursor".into(),
         "Are you sure you want to sign out of Cursor?".into(),
     );
-    w.invoke_confirm_yes();
-    assert_eq!(w.get_confirm_kind(), "");
     assert_eq!(host.calls(), vec![HostCall::SignOut(ProviderId::Cursor)]);
 
     w.invoke_ask(
@@ -65,13 +55,7 @@ fn test_quit_and_sign_out_wait_for_a_yes() {
         "".into(),
         "Are you sure you want to sign out of OpenRouter?".into(),
     );
-    w.invoke_confirm_yes();
-    w.invoke_ask(
-        "quit".into(),
-        "".into(),
-        "Are you sure you want to quit TokenMon?".into(),
-    );
-    w.invoke_confirm_yes();
+    w.invoke_ask("quit".into(), "".into(), question.into());
     assert_eq!(
         host.calls(),
         vec![

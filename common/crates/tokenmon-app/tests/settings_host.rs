@@ -112,6 +112,7 @@ fn fixture_with(updates: Option<Arc<UpdateService>>) -> Fixture {
         tz: Arc::new(|_| FixedOffset::east_opt(0).expect("utc")),
         handle: tokio::runtime::Handle::current(),
         quit: Arc::new(move || q.store(true, Ordering::SeqCst)),
+        confirm: Arc::new(|_| true),
     }));
     Fixture {
         dir,

@@ -343,32 +343,22 @@ export component SettingsWindow inherits Window {
     in-out property <int> current-tab: 0;
 
     // "Are you sure you want to <action>?" before anything destructive. The
-    // kind is "quit", "sign-out" or "openrouter"; empty hides the dialog.
-    in-out property <string> confirm-kind;
-    in-out property <string> confirm-id;
-    /// The question the dialog asks.
-    in-out property <string> confirm-question;
-    /// Opens the confirm dialog with its question.
+    // host shows its one native dialog (the same as the panel's and the tray's
+    // Quit) and answers; only Yes runs the action. The kind is "quit",
+    // "sign-out" or "openrouter".
+    callback confirm(string) -> bool;
+    /// Asks `question` and, on Yes, runs what it asked about.
     public function ask(kind: string, id: string, question: string) {
-        root.confirm-id = id;
-        root.confirm-question = question;
-        root.confirm-kind = kind;
-    }
-    /// The Yes answer: closes the dialog and runs what it asked about.
-    public function confirm-yes() {
-        if root.confirm-kind == "quit" {
-            root.quit();
-        } else if root.confirm-kind == "sign-out" {
-            root.sign-out(root.confirm-id);
-        } else if root.confirm-kind == "openrouter" {
-            root.openrouter-draft = "";
-            root.openrouter-sign-out();
+        if root.confirm(question) {
+            if kind == "quit" {
+                root.quit();
+            } else if kind == "sign-out" {
+                root.sign-out(id);
+            } else if kind == "openrouter" {
+                root.openrouter-draft = "";
+                root.openrouter-sign-out();
+            }
         }
-        root.confirm-kind = "";
-    }
-    /// The Cancel answer: closes the dialog and does nothing.
-    public function confirm-cancel() {
-        root.confirm-kind = "";
     }
 
     // General
@@ -929,48 +919,6 @@ export component SettingsWindow inherits Window {
                                 root.clear-history();
                             }
                         }
-                    }
-                }
-            }
-        }
-    }
-
-    if root.confirm-kind != "": Rectangle {
-        width: 100%;
-        height: 100%;
-        background: #00000080;
-        accessible-role: none;
-        TouchArea {
-            // Swallows clicks so nothing behind the dialog is reachable.
-            clicked => {}
-        }
-        Rectangle {
-            width: min(parent.width - 40px, 360px);
-            height: dialog-content.preferred-height + 32px;
-            background: Palette.background;
-            border-radius: SettingsStyle.card-radius;
-            border-width: 1px;
-            border-color: SettingsStyle.divider;
-            dialog-content := VerticalLayout {
-                padding: 16px;
-                spacing: 16px;
-                Text {
-                    text: root.confirm-question;
-                    wrap: word-wrap;
-                    horizontal-alignment: center;
-                    accessible-role: text;
-                }
-                HorizontalLayout {
-                    alignment: center;
-                    spacing: 10px;
-                    Button {
-                        text: @tr("Yes");
-                        primary: true;
-                        clicked => { root.confirm-yes(); }
-                    }
-                    Button {
-                        text: @tr("Cancel");
-                        clicked => { root.confirm-cancel(); }
                     }
                 }
             }

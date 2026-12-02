@@ -204,6 +204,10 @@ fn wire(w: &Rc<SettingsWindow>, vm: &Arc<SettingsViewModel>) {
     route!(w, vm, on_alert_provider_changed, |vm, id, on| vm
         .set_alert_provider(id.as_str(), on));
     route!(w, vm, on_quit, |vm| vm.quit());
+    {
+        let vm = vm.clone();
+        w.on_confirm(move |question| vm.confirm(question.as_str()));
+    }
     route!(w, vm, on_provider_enabled_changed, |vm, id, on| vm
         .set_provider_enabled(id.as_str(), on));
     route!(w, vm, on_move_provider, |vm, id, pos| vm

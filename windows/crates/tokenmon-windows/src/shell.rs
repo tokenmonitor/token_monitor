@@ -868,6 +868,7 @@ fn settings_view_model(
         tz: Arc::new(|at| SystemClock.local_offset_at(at)),
         handle: handle.clone(),
         quit: Arc::new(|| with_ui(|ui| ui.quit())),
+        confirm: Arc::new(system::confirm_box),
     });
     Arc::new(SettingsViewModel::new(
         Arc::new(AppSettingsBackend::new(Arc::clone(&app.settings))),

@@ -114,6 +114,11 @@ impl SettingsViewModel {
         self.backend.apply(SettingsChange::Language(code));
     }
 
+    /// Asks the host's native confirmation; true on Yes.
+    pub fn confirm(&self, question: &str) -> bool {
+        self.host.confirm(question)
+    }
+
     /// The update button.
     pub fn update_primary_action(&self) {
         self.host.update_primary_action();

@@ -306,6 +306,9 @@ pub trait SettingsHost: Send + Sync {
     fn update_primary_action(&self);
     /// Quits the app.
     fn quit(&self);
+    /// Shows the app's one native "Are you sure ...?" dialog with Yes and
+    /// Cancel; true on Yes. Blocks until answered.
+    fn confirm(&self, question: &str) -> bool;
     /// Opens the sign-in window (also "Re-authenticate…").
     fn sign_in(&self, provider: ProviderId);
     /// Signs the provider out.

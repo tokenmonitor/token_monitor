@@ -174,6 +174,8 @@ pub struct HostParts {
     pub handle: Handle,
     /// Quits the app.
     pub quit: Arc<dyn Fn() + Send + Sync>,
+    /// The shell's native "Are you sure ...?" dialog; true on Yes.
+    pub confirm: Arc<dyn Fn(&str) -> bool + Send + Sync>,
 }
 
 /// [`SettingsHost`] backed by the app's real services.
@@ -305,6 +307,10 @@ impl SettingsHost for AppHost {
 
     fn quit(&self) {
         (self.parts.quit)();
+    }
+
+    fn confirm(&self, question: &str) -> bool {
+        (self.parts.confirm)(question)
     }
 
     fn sign_in(&self, provider: ProviderId) {
