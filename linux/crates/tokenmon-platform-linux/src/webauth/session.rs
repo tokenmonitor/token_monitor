@@ -265,6 +265,8 @@ impl Session {
             return;
         }
         self.closed = true;
+        // Nothing may be left running when the app hears the window is gone.
+        self.link.kill();
         self.delegate.on_closed();
         self.dispatch_closed();
     }

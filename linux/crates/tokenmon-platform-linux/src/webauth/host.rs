@@ -36,7 +36,8 @@ impl Handle {
 
 /// Opens provider sign-in windows through the `tokenmon-signin` helper.
 ///
-/// One window per provider; a second `open` raises the existing one.
+/// One window per provider; a second `open` raises the existing one. Dropping
+/// the host closes its windows (the app keeps one host for its whole life).
 pub struct LinuxWebAuthHost {
     launcher: Arc<dyn HelperLauncher>,
     options: HostOptions,
