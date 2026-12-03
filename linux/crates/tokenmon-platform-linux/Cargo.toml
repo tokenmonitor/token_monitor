@@ -14,6 +14,7 @@ workspace = true
 [dependencies]
 tokenmon-core = { workspace = true }
 tokenmon-platform = { workspace = true }
+tokenmon-signin-protocol = { workspace = true }
 thiserror = { workspace = true }
 tracing = { workspace = true }
 rustix = { workspace = true, features = ["process", "fs"] }
