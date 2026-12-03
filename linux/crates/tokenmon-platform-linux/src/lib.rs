@@ -6,4 +6,5 @@
 //! particular desktop: every service degrades to a clear, typed error when the
 //! session lacks it (no Secret Service, no tray watcher, no portal).
 
+pub mod desktop;
 pub mod paths;
