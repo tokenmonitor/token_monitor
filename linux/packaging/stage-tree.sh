@@ -2,7 +2,8 @@
 # Stage the TokenMon Linux tree and pack it:
 #
 #   stage-tree.sh --version X.Y.Z --arch x86_64|aarch64 --bin PATH/tokenmon \
-#                 [--signin PATH/tokenmon-signin] --out DIR [--no-tar]
+#                 [--signin PATH/tokenmon-signin]
+#                 [--signin40 PATH/tokenmon-signin-webkit40] --out DIR [--no-tar]
 #
 # Writes DIR/tokenmon-linux-<v>-<arch>/ (bin/, lib/tokenmon/, share/, install.sh,
 # VERSION, ARCH, LICENSE) and DIR/tokenmon-linux-<v>-<arch>.tar.gz. The same
@@ -15,6 +16,7 @@ VERSION=""
 ARCH=""
 BIN=""
 SIGNIN=""
+SIGNIN40=""
 OUT=""
 TAR=1
 
@@ -24,6 +26,7 @@ while [ $# -gt 0 ]; do
     --arch) ARCH="$2"; shift ;;
     --bin) BIN="$2"; shift ;;
     --signin) SIGNIN="$2"; shift ;;
+    --signin40) SIGNIN40="$2"; shift ;;
     --out) OUT="$2"; shift ;;
     --no-tar) TAR=0 ;;
     *) echo "stage-tree.sh: unknown option $1" >&2; exit 2 ;;
@@ -31,11 +34,12 @@ while [ $# -gt 0 ]; do
   shift
 done
 [ -n "$VERSION" ] && [ -n "$ARCH" ] && [ -n "$BIN" ] && [ -n "$OUT" ] || {
-  echo "usage: stage-tree.sh --version V --arch A --bin tokenmon [--signin helper] --out DIR" >&2
+  echo "usage: stage-tree.sh --version V --arch A --bin tokenmon [--signin helper41] [--signin40 helper40] --out DIR" >&2
   exit 2
 }
 [ -f "$BIN" ] || { echo "stage-tree.sh: no such binary: $BIN" >&2; exit 1; }
 [ -z "$SIGNIN" ] || [ -f "$SIGNIN" ] || { echo "stage-tree.sh: no such helper: $SIGNIN" >&2; exit 1; }
+[ -z "$SIGNIN40" ] || [ -f "$SIGNIN40" ] || { echo "stage-tree.sh: no such helper: $SIGNIN40" >&2; exit 1; }
 
 NAME="tokenmon-linux-$VERSION-$ARCH"
 mkdir -p "$OUT"
@@ -50,6 +54,12 @@ chmod 755 "$TREE/bin/tokenmon"
 if [ -n "$SIGNIN" ]; then
   cp "$SIGNIN" "$TREE/lib/tokenmon/tokenmon-signin"
   chmod 755 "$TREE/lib/tokenmon/tokenmon-signin"
+fi
+# The helper for WebKitGTK 4.0 (RHEL, Rocky, Alma 8 and 9, Ubuntu 22.04,
+# Debian 11 and 12); the app starts it when the 4.1 helper cannot load.
+if [ -n "$SIGNIN40" ]; then
+  cp "$SIGNIN40" "$TREE/lib/tokenmon/tokenmon-signin-webkit40"
+  chmod 755 "$TREE/lib/tokenmon/tokenmon-signin-webkit40"
 fi
 
 cp "$HERE/share/applications/tokenmon.desktop" "$TREE/share/applications/tokenmon.desktop"

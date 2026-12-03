@@ -17,9 +17,13 @@
 #
 # Variables: ARCH (x86_64|aarch64, default: this machine), GLIBC, PORTABLE,
 # BIN (use this tokenmon binary, skip building it), SIGNIN (the tokenmon-signin
-# helper to ship; built with `make build-signin` on a Linux box that has
-# libwebkit2gtk-4.1-dev), OUT (default ../target/linux-package).
-.PHONY: default help build build-signin package test clippy install-local clean
+# helper for WebKitGTK 4.1; `make build-signin` on a Linux box that has
+# libwebkit2gtk-4.1-dev), SIGNIN40 (the tokenmon-signin-webkit40 helper for
+# WebKitGTK 4.0; `make build-signin40` where the webkit2gtk-4.0 development
+# files are, ideally Rocky 8), OUT (default ../target/linux-package). Both
+# helpers go in lib/tokenmon/; a missing one is a warning here and an error in
+# the release workflow.
+.PHONY: default help build build-signin build-signin40 package test clippy install-local clean
 
 default: help
 
@@ -42,8 +46,10 @@ endif
 BIN    ?= $(BUILT_BIN)
 HELPER_BIN := $(HELPER_DIR)/target/release/tokenmon-signin
 SIGNIN ?= $(wildcard $(HELPER_BIN))
+HELPER40_BIN := $(HELPER_DIR)/webkit40/target/release/tokenmon-signin-webkit40
+SIGNIN40 ?= $(wildcard $(HELPER40_BIN))
 
-STAGE_ARGS = --version "$(VERSION)" --arch $(ARCH) --bin "$(BIN)" $(if $(SIGNIN),--signin "$(SIGNIN)",)
+STAGE_ARGS = --version "$(VERSION)" --arch $(ARCH) --bin "$(BIN)" $(if $(SIGNIN),--signin "$(SIGNIN)",) $(if $(SIGNIN40),--signin40 "$(SIGNIN40)",)
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -61,10 +67,16 @@ build-signin: ## Build the WebKitGTK sign-in helper (Linux with libwebkit2gtk-4.
 	elif ! pkg-config --exists webkit2gtk-4.1 2>/dev/null; then echo "build-signin: webkit2gtk-4.1 not found (linux/scripts/deps.sh helper); skipping"; \
 	else cd $(HELPER_DIR) && cargo build --release; fi
 
+build-signin40: ## Build the WebKitGTK 4.0 sign-in helper (Linux with the webkit2gtk-4.0 development files only)
+	@if [ "$$(uname -s)" != Linux ]; then echo "build-signin40: needs Linux with libwebkit2gtk-4.0-dev or webkit2gtk3-devel; skipping"; \
+	elif ! pkg-config --exists webkit2gtk-4.0 2>/dev/null; then echo "build-signin40: webkit2gtk-4.0 not found (linux/scripts/deps.sh helper40); skipping"; \
+	else cd $(HELPER_DIR)/webkit40 && cargo build --release; fi
+
 package: ## One step: build, stage, tar.gz + SHA256SUMS (+ .deb and .rpm when dpkg-deb / rpmbuild exist)
 	@if [ "$(origin BIN)" != "command line" ] && [ "$(origin BIN)" != "environment" ]; then $(MAKE) build; fi
 	@test -f "$(BIN)" || { echo "package: no tokenmon binary at $(BIN)"; exit 1; }
-	@if [ -z "$(SIGNIN)" ]; then echo "package: no tokenmon-signin helper (set SIGNIN=..., or run 'make build-signin' on Linux); the sign-in window will fall back"; fi
+	@if [ -z "$(SIGNIN)" ]; then echo "package: WARNING no tokenmon-signin helper (WebKitGTK 4.1; set SIGNIN=..., or run 'make build-signin' on Linux): web sign-in will not work on Ubuntu 24.04 or Fedora"; fi
+	@if [ -z "$(SIGNIN40)" ]; then echo "package: WARNING no tokenmon-signin-webkit40 helper (WebKitGTK 4.0; set SIGNIN40=..., or run 'make build-signin40' on Linux, ideally in rockylinux:8): web sign-in will not work on RHEL, Rocky or Alma 8 and 9"; fi
 	@mkdir -p "$(OUT)"
 	sh packaging/stage-tree.sh $(STAGE_ARGS) --out "$(OUT)"
 	sh packaging/stage-tree.sh $(STAGE_ARGS) --out "$(OUT)/pkgtree" --no-tar >/dev/null
