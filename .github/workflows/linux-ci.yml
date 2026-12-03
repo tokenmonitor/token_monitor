@@ -1,0 +1,299 @@
+name: Linux CI
+
+# Gates for the Linux client: the Rust crates in linux/ and the shared crates in
+# common/ (one Cargo workspace at the repository root), the installer and the
+# packages. Jobs:
+#
+#   test      build, clippy -D warnings, tests, shellcheck and the packaging tests
+#   package   the sign-in helper (WebKitGTK), the glibc-2.28 build of tokenmon,
+#             the tarball, .deb and .rpm, and the GLIBC symbol-version check
+#   install   install.sh smoke tests in containers (Ubuntu, Debian, Fedora, Rocky,
+#             Alma): install, --update against a local fake release host, --uninstall
+#   xvfb      `tokenmon --smoke` under Xvfb (reported, never blocks)
+#   summary   one verdict for the run
+#
+# windows-ci.yml and linux-release.yml are separate; the Mac and Windows
+# updaters never see Linux assets (the tag is linux-v<version>).
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "linux/**"
+      - "common/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - "clippy.toml"
+      - ".github/workflows/linux-ci.yml"
+      - ".github/workflows/linux-release.yml"
+  pull_request:
+    paths:
+      - "linux/**"
+      - "common/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - "clippy.toml"
+      - ".github/workflows/linux-ci.yml"
+      - ".github/workflows/linux-release.yml"
+  workflow_dispatch:
+  # linux-release.yml runs every gate on the tagged commit before packaging.
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-ci-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Every third-party action is pinned to a full commit SHA (version in the
+# trailing comment). zig is installed from PyPI at a pinned version.
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  RUST_BACKTRACE: "1"
+  CARGO_ZIGBUILD_VERSION: "0.23.4"
+  # The oldest glibc the shipped tokenmon may need (RHEL/Rocky/Alma 8).
+  GLIBC_BASELINE: "2.28"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: Build, lint and test (ubuntu)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Detect the pinned toolchain
+        id: detect
+        run: bash common/scripts/ci/detect.sh .
+
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master (2026-10-16)
+        with:
+          toolchain: ${{ steps.detect.outputs.toolchain }}
+          components: rustfmt, clippy
+
+      - name: Install build dependencies (Slint)
+        run: bash linux/scripts/deps.sh build
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: . -> target
+          shared-key: linux-test
+
+      - name: cargo build
+        run: cargo build --locked -p tokenmon-platform-linux -p tokenmon-linux
+
+      - name: cargo clippy (-D warnings)
+        run: cargo clippy --locked -p tokenmon-platform-linux -p tokenmon-linux --all-targets -- -D warnings
+
+      - name: cargo test
+        run: cargo test --locked -p tokenmon-platform-linux -p tokenmon-linux
+
+      - name: Install shellcheck
+        run: sudo apt-get install -y -qq shellcheck
+
+      - name: Packaging tests and shellcheck
+        run: make -C linux test
+
+  package:
+    name: Package (glibc 2.28 build, helper, tarball, deb, rpm)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Detect the pinned toolchain
+        id: detect
+        run: bash common/scripts/ci/detect.sh .
+
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master (2026-10-16)
+        with:
+          toolchain: ${{ steps.detect.outputs.toolchain }}
+          targets: x86_64-unknown-linux-gnu
+
+      - name: Install dependencies (Slint libraries, WebKitGTK for the helper, packaging tools, zig)
+        run: bash linux/scripts/deps.sh all
+
+      - uses: taiki-e/install-action@c509219cf42fba86913069efd0ade2458c59337b # v2.90.1
+        with:
+          tool: cargo-zigbuild@${{ env.CARGO_ZIGBUILD_VERSION }}
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            . -> target
+            linux/crates/tokenmon-signin -> target
+          shared-key: linux-package
+
+      # The helper has its own workspace and lockfile (wry/tao pull gtk 0.19,
+      # which cannot share a lockfile with the tray stack). It needs
+      # WebKitGTK 4.1, so it is built here on ubuntu (glibc 2.35), not in the
+      # old-glibc build; the shipped tarball carries both.
+      - name: Build the sign-in helper
+        id: helper
+        run: |
+          set -euo pipefail
+          if [ -f linux/crates/tokenmon-signin/Cargo.toml ]; then
+            (cd linux/crates/tokenmon-signin && cargo build --release)
+            echo "path=$PWD/linux/crates/tokenmon-signin/target/release/tokenmon-signin" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::linux/crates/tokenmon-signin does not exist yet; packaging without the helper"
+            echo "path=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: make package (tokenmon linked against glibc ${{ env.GLIBC_BASELINE }})
+        env:
+          SIGNIN: ${{ steps.helper.outputs.path }}
+        run: make -C linux package PORTABLE=1 GLIBC="$GLIBC_BASELINE"
+
+      - name: Check the GLIBC symbol versions of tokenmon
+        run: |
+          set -euo pipefail
+          bin=target/x86_64-unknown-linux-gnu/release/tokenmon
+          sh linux/scripts/check-glibc.sh "$bin" "$GLIBC_BASELINE"
+          {
+            echo "### tokenmon dynamic dependencies"
+            echo '```text'
+            ldd "$bin" || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check the helper (GLIBC symbols are informational, WebKitGTK needs a newer distro anyway)
+        if: steps.helper.outputs.path != ''
+        run: sh linux/scripts/check-glibc.sh "${{ steps.helper.outputs.path }}" 99.0 || true
+
+      - name: Package contents
+        run: |
+          set -euo pipefail
+          out=target/linux-package
+          {
+            echo "### Linux packages"
+            echo '```text'
+            ls -l "$out"
+            echo
+            cat "$out/SHA256SUMS"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          tar -tzf "$out"/tokenmon-linux-*.tar.gz
+          if command -v dpkg-deb >/dev/null; then dpkg-deb -I "$out"/*.deb; dpkg-deb -c "$out"/*.deb; fi
+          if command -v rpm >/dev/null; then rpm -qpl "$out"/*.rpm; rpm -qpi "$out"/*.rpm; fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-package-x86_64
+          path: |
+            target/linux-package/*.tar.gz
+            target/linux-package/*.deb
+            target/linux-package/*.rpm
+            target/linux-package/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+
+  install:
+    name: Install smoke (${{ matrix.image }})
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - ubuntu:22.04
+          - ubuntu:24.04
+          - debian:12
+          - fedora:latest
+          - rockylinux:8
+          - rockylinux:9
+          - almalinux:9
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: linux/packaging
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: linux-package-x86_64
+          path: pkg
+
+      # A fake, newer release (99.0.0, the same binary) on a local http server
+      # stands in for GitHub; the container reaches it through the host network.
+      - name: Start the fake release host
+        run: |
+          set -euo pipefail
+          sh linux/packaging/tests/prepare-smoke.sh "$PWD/pkg" "$RUNNER_TEMP/srv" 99.0.0
+          python3 linux/packaging/tests/serve_release.py "$RUNNER_TEMP/srv" "$RUNNER_TEMP/port" > "$RUNNER_TEMP/http.log" 2>&1 &
+          for _ in $(seq 1 50); do [ -s "$RUNNER_TEMP/port" ] && break; sleep 0.1; done
+          echo "PORT=$(cat "$RUNNER_TEMP/port")" >> "$GITHUB_ENV"
+
+      - name: install.sh --system, --update, --uninstall in ${{ matrix.image }}
+        env:
+          IMAGE: ${{ matrix.image }}
+        run: |
+          set -euo pipefail
+          docker run --rm --network host \
+            -e TOKENMON_RELEASE_BASE_URL="http://127.0.0.1:$PORT" \
+            -e FAKE_VERSION=99.0.0 \
+            -v "$PWD/pkg:/pkg:ro" \
+            -v "$PWD/linux/packaging/tests:/smoke:ro" \
+            "$IMAGE" sh /smoke/smoke-container.sh
+
+  xvfb:
+    name: tokenmon --smoke under Xvfb (informational)
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: linux-package-x86_64
+          path: pkg
+
+      - name: Run the smoke mode
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            xvfb dbus-x11 libfontconfig1 libxkbcommon0 libxkbcommon-x11-0 libgl1
+          mkdir x && tar -xzf pkg/tokenmon-linux-*-x86_64.tar.gz -C x
+          export HOME="$RUNNER_TEMP/home"; mkdir -p "$HOME"
+          timeout 60 xvfb-run -a dbus-run-session -- x/tokenmon-linux-*/bin/tokenmon --smoke
+
+  summary:
+    name: Summary
+    needs: [test, package, install, xvfb]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Aggregate job results
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          set -uo pipefail
+          status=0
+          {
+            echo "### Linux CI"
+            echo
+            echo "| Job | Result |"
+            echo "| --- | --- |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for job in test package install xvfb; do
+            result=$(python3 -I -c 'import json,os,sys; print(json.loads(os.environ["NEEDS_JSON"])[sys.argv[1]]["result"])' "$job")
+            echo "| $job | $result |" >> "$GITHUB_STEP_SUMMARY"
+            # xvfb is informational: reported, never blocking.
+            if [ "$job" != xvfb ] && [ "$result" != success ]; then status=1; fi
+          done
+          exit $status
