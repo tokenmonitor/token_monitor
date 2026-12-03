@@ -6,7 +6,9 @@
 //! particular desktop: every service degrades to a clear, typed error when the
 //! session lacks it (no Secret Service, no tray watcher, no portal).
 
+pub mod appearance;
 pub mod autostart;
+pub mod dbus;
 pub mod desktop;
 pub mod instance;
 pub mod notify;
