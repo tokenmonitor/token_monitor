@@ -40,6 +40,13 @@ sh "$tree/install.sh" --system --yes --no-deps | tee "$work/install.log"
 grep -q '^RESULT: ok ' "$work/install.log"
 installed=$(sed -n 's/^RESULT: ok //p' "$work/install.log" | tail -n 1)
 
+step "installed file (informational)"
+ls -l /usr/local/bin/ || true
+if command -v readelf >/dev/null 2>&1; then
+  readelf -l /usr/local/bin/tokenmon 2>&1 | grep -i interpreter || true
+fi
+ls -l /lib64/ld-linux* /lib/ld-linux* 2>&1 || true
+
 step "ldd (informational)"
 ldd /usr/local/bin/tokenmon || true
 if ldd /usr/local/bin/tokenmon 2>&1 | grep -q 'not found'; then
