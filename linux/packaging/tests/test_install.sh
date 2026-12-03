@@ -125,6 +125,19 @@ out=$(sh "$TREE10/install.sh" --no-deps 2>&1)
 contains "reinstalling the same version is a no-op" "$out" "already installed"
 contains "no-op still reports RESULT" "$out" "RESULT: ok 1.0.0"
 
+# A system without `find` (rockylinux:8's minimal image) must install the same.
+NOFIND="$T/nofind-bin"
+mkdir -p "$NOFIND"
+printf '#!/bin/sh\necho "find: command not found" >&2\nexit 127\n' > "$NOFIND/find"
+chmod +x "$NOFIND/find"
+NF_HOME="$T/nofind-home"
+mkdir -p "$NF_HOME"
+out=$(PATH="$NOFIND:$PATH" HOME="$NF_HOME" XDG_DATA_HOME="$NF_HOME/.local/share" sh "$TREE10/install.sh" --no-deps 2>&1); rc=$?
+rc_zero "install works without find" "$rc" "${out:-}"
+check "binary installed without find" test -x "$NF_HOME/.local/bin/tokenmon"
+check "helper installed without find" test -x "$NF_HOME/.local/lib/tokenmon/tokenmon-signin"
+check "icon installed without find" test -f "$NF_HOME/.local/share/icons/hicolor/256x256/apps/tokenmon.png"
+
 # ---- update ---------------------------------------------------------------------
 out=$(sh "$INST/lib/tokenmon/install.sh" --update --yes 2>&1)
 contains "update with nothing newer says so" "$out" "up to date"

@@ -670,9 +670,26 @@ make_dir() {
   printf '%s\n' "$1" >> "$WORK/newdirs"
 }
 
+# walk_files DIR: every regular file below DIR, one path per line. Plain sh
+# globbing, because minimal container images (rockylinux:8) ship no find.
+walk_files() {
+  for _e in "$1"/* "$1"/.[!.]* "$1"/..?*; do
+    if [ -d "$_e" ] && [ ! -L "$_e" ]; then
+      walk_files "$_e"
+    elif [ -f "$_e" ]; then
+      printf '%s\n' "$_e"
+    fi
+  done
+}
+
 # payload_files: relative paths to install (bin, lib, share), sorted.
 payload_files() {
-  (cd "$SRC" && find bin lib share -type f 2>/dev/null | LC_ALL=C sort)
+  (
+    cd "$SRC" || exit 1
+    for _top in bin lib share; do
+      [ -d "$_top" ] && walk_files "$_top"
+    done | LC_ALL=C sort
+  )
 }
 
 # stage_one REL SOURCE DEST: write DEST.tokenmon-new, change nothing else.
@@ -736,6 +753,7 @@ install_tree() {
 
   say "Installing TokenMon $NEW_VERSION into $PREFIX ($MODE)${_old:+, replacing $_old}"
   _files=$(payload_files)
+  [ -n "$_files" ] || die "the payload has no files to install (damaged tarball?)"
   _files="$_files
 lib/tokenmon/install.sh"
   if dry; then
