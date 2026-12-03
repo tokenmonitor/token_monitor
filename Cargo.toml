@@ -22,6 +22,7 @@ members = [
     "windows/crates/tokenmon-windows",
     "macos/crates/tokenmon-macos",
     "linux/crates/tokenmon-platform-linux",
+    "linux/crates/tokenmon-signin-protocol",
     "linux/crates/tokenmon-linux",
 ]
 
@@ -48,6 +49,7 @@ tokenmon-provider-openrouter = { path = "common/crates/tokenmon-provider-openrou
 tokenmon-platform = { path = "common/crates/tokenmon-platform" }
 tokenmon-platform-windows = { path = "windows/crates/tokenmon-platform-windows" }
 tokenmon-platform-linux = { path = "linux/crates/tokenmon-platform-linux" }
+tokenmon-signin-protocol = { path = "linux/crates/tokenmon-signin-protocol" }
 tokenmon-ui = { path = "common/crates/tokenmon-ui" }
 tokenmon-app = { path = "common/crates/tokenmon-app" }
 

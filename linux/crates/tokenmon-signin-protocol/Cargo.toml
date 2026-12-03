@@ -1,0 +1,19 @@
+[package]
+name = "tokenmon-signin-protocol"
+description = "JSON-lines protocol between TokenMon and its Linux WebKitGTK sign-in helper (std, serde and zeroize only)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+# No GTK here: the app (root workspace) and the helper (its own workspace, which
+# needs gtk 0.19) both depend on this crate by path, so it stays tiny.
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+zeroize = "1.8"
