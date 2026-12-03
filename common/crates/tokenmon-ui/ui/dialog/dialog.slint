@@ -1,0 +1,48 @@
+// A small message dialog: a heading, a message and one or two buttons. The
+// Linux shell runs it in its own process (`tokenmon --dialog ...`) where a
+// native message box does not exist; every string arrives translated.
+import { Button, Palette } from "std-widgets.slint";
+
+export component DialogWindow inherits Window {
+    in property <string> heading;
+    in property <string> message;
+    in property <string> primary;
+    in property <string> secondary;
+    in property <bool> dark: false;
+    /// The primary button (Yes / OK) was pressed.
+    callback primary-clicked();
+    /// The secondary button (Cancel) was pressed.
+    callback secondary-clicked();
+    changed dark => {
+        Palette.color-scheme = root.dark ? ColorScheme.dark : ColorScheme.light;
+    }
+    title: root.heading;
+    icon: @image-url("../assets/logos/tokenmon-app-icon.png");
+    default-font-size: 13px;
+    preferred-width: 400px;
+    min-width: 320px;
+    always-on-top: true;
+
+    VerticalLayout {
+        padding: 20px;
+        spacing: 18px;
+        Text {
+            text: root.message;
+            wrap: word-wrap;
+            vertical-alignment: center;
+        }
+        HorizontalLayout {
+            alignment: end;
+            spacing: 10px;
+            if root.secondary != "": Button {
+                text: root.secondary;
+                clicked => { root.secondary-clicked(); }
+            }
+            Button {
+                text: root.primary;
+                primary: true;
+                clicked => { root.primary-clicked(); }
+            }
+        }
+    }
+}

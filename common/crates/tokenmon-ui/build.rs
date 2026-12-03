@@ -26,6 +26,9 @@ fn main() {
     compile("ui/components/entry.slint", "kit.rs");
     println!("cargo:rerun-if-changed=ui/components");
     println!("cargo:rerun-if-changed=ui/assets");
+    // The small message dialog the Linux shell runs in its own process.
+    compile("ui/dialog/dialog.slint", "dialog.rs");
+    println!("cargo:rerun-if-changed=ui/dialog");
     // Panels (ws-ui-panels).
     compile("ui/panels/panels.slint", "panels.rs");
     println!("cargo:rerun-if-changed=ui/panels");
