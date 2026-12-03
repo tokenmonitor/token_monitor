@@ -3,7 +3,14 @@
 //! desktop glue (tray, panel window) is kept thin.
 
 pub mod anchor;
+pub mod dialog;
 pub mod services;
 pub mod startup;
+pub mod theme;
 pub mod tray_model;
 pub mod updater;
+
+/// The desktop glue; compiled on Linux only (the portable modules above build
+/// and test everywhere).
+#[cfg(target_os = "linux")]
+pub mod shell;

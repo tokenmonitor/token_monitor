@@ -7,6 +7,10 @@ use tokenmon_linux::startup::{Collaborators, process_env, start};
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
+    // `--dialog ...` makes this executable a one-window message box.
+    if let Some(spec) = tokenmon_linux::dialog::parse_dialog_args(&args) {
+        return ExitCode::from(tokenmon_linux::dialog::run_dialog_mode(&spec));
+    }
     start(
         &args,
         env!("CARGO_PKG_VERSION"),
@@ -18,7 +22,13 @@ fn main() -> ExitCode {
     )
 }
 
+#[cfg(target_os = "linux")]
+fn run_app(args: &[String], version: &str) -> ExitCode {
+    tokenmon_linux::shell::run(args, version)
+}
+
+#[cfg(not(target_os = "linux"))]
 fn run_app(_args: &[String], version: &str) -> ExitCode {
-    tracing::error!("TokenMon {version}: the tray shell is not wired yet; use --smoke");
+    tracing::error!("TokenMon {version} is a Linux application; use --smoke to self-test");
     ExitCode::FAILURE
 }

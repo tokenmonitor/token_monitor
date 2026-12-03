@@ -66,3 +66,39 @@ pub fn fallback_anchor(monitor: Rect, side: PanelSide) -> Rect {
         height: ANCHOR_SIZE,
     }
 }
+
+/// Which side of the screen `desktop`'s panel is on by default.
+///
+/// ```
+/// use tokenmon_linux::anchor::{PanelSide, panel_side_for};
+/// use tokenmon_platform_linux::desktop::DesktopEnvironment;
+/// assert_eq!(panel_side_for(DesktopEnvironment::Gnome), PanelSide::Top);
+/// assert_eq!(panel_side_for(DesktopEnvironment::Kde), PanelSide::Bottom);
+/// ```
+#[must_use]
+pub fn panel_side_for(desktop: tokenmon_platform_linux::desktop::DesktopEnvironment) -> PanelSide {
+    use tokenmon_platform_linux::desktop::DesktopEnvironment as D;
+    match desktop {
+        D::Kde | D::Cinnamon | D::Lxqt | D::Deepin | D::Unity => PanelSide::Bottom,
+        D::Gnome | D::Xfce | D::Mate | D::Budgie | D::Cosmic | D::Pantheon | D::Other => {
+            PanelSide::Top
+        }
+    }
+}
+
+/// Whether the desktop's panel stays dark whatever the theme (GNOME's top
+/// bar), so the tray glyph must always be the light-on-dark one.
+///
+/// ```
+/// use tokenmon_linux::anchor::panel_always_dark;
+/// use tokenmon_platform_linux::desktop::DesktopEnvironment;
+/// assert!(panel_always_dark(DesktopEnvironment::Gnome));
+/// assert!(!panel_always_dark(DesktopEnvironment::Kde));
+/// ```
+#[must_use]
+pub fn panel_always_dark(desktop: tokenmon_platform_linux::desktop::DesktopEnvironment) -> bool {
+    matches!(
+        desktop,
+        tokenmon_platform_linux::desktop::DesktopEnvironment::Gnome
+    )
+}

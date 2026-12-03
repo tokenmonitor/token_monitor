@@ -12,7 +12,7 @@ fn test_opener_passes_only_https() {
     let seen = Arc::new(Mutex::new(Vec::new()));
     let sink = Arc::clone(&seen);
     let opener = HttpsOpener::new(Arc::new(move |u: &str| {
-        sink.lock().expect("lock").push(u.to_owned())
+        sink.lock().expect("lock").push(u.to_owned());
     }));
     opener.open("https://github.com/tokenmonitor/token_monitor/releases");
     opener.open("http://example.com");
