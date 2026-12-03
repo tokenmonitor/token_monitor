@@ -5,7 +5,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 use futures::StreamExt as _;
 use zbus::zvariant::{OwnedValue, Value};
 
-use crate::dbus::{DbusError, SessionBus};
+use crate::dbus::{Bus, DbusError};
 
 const NAMESPACE: &str = "org.freedesktop.appearance";
 const KEY: &str = "color-scheme";
@@ -104,7 +104,7 @@ pub fn color_scheme_from_value(value: &Value<'_>) -> Option<u32> {
 
 /// The real portal on the session bus.
 pub struct ZbusSettingsPortal {
-    bus: Arc<SessionBus>,
+    bus: Arc<Bus>,
 }
 
 impl ZbusSettingsPortal {
@@ -114,7 +114,7 @@ impl ZbusSettingsPortal {
     /// [`DbusError`] when there is no session bus.
     pub fn connect() -> Result<Self, DbusError> {
         Ok(Self {
-            bus: SessionBus::shared()?,
+            bus: Bus::session()?,
         })
     }
 }

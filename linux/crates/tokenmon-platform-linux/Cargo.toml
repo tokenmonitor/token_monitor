@@ -28,3 +28,4 @@ zeroize = "1.8"
 
 [dev-dependencies]
 tempfile = { workspace = true }
+tokio = { workspace = true, features = ["rt", "macros", "time", "test-util"] }

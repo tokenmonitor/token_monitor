@@ -13,4 +13,5 @@ pub mod desktop;
 pub mod instance;
 pub mod notify;
 pub mod paths;
+pub mod power;
 pub mod secrets;
