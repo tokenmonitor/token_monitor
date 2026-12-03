@@ -1,9 +1,9 @@
 ---
 name: tokenmon-release
 description: >
-  One-step TokenMon release. Pushes the two release tags, lets CI build the
-  macOS pkg and the Windows MSI, publishes the Windows
-  draft without stealing "latest", and runs the website's live check so
+  One-step TokenMon release. Pushes the three release tags, lets CI build the
+  macOS pkg, the Windows MSI and the Linux tarballs/deb/rpm, publishes the
+  Windows and Linux drafts without stealing "latest", and runs the website's live check so
   tokenmon.xyz/download.html serves the new installers. Use when asked to
   "release", "cut 1.x.y", "ship a new version" or "publish the installers".
 triggers:
@@ -28,16 +28,20 @@ rights on `tokenmonitor/token_monitor_website`). `make help` lists the tasks:
 | Step | What it does |
 | --- | --- |
 | `bump --version X.Y.Z` | Edits the version in `Cargo.toml`, refreshes both lockfiles, runs the gate (clippy, translation catalogs), commits, pushes and waits for CI. |
-| `preflight` | Refuses unless: on `master`, clean, equal to `origin/master`; neither tag exists; `CI` and `Translations` are green on HEAD (`Windows CI` too when it ran). |
-| `tag` | Pushes `v<version>` then `windows-v<version>`. |
-| `wait` | Waits for the two tag-triggered workflows and fails on any failure: **Release** (`release.yml`: gates, the macOS app's pkg and zip from `macos`, published to the `v` release) and **Windows release** (`windows-release.yml`: gates, MSI and portable zip, install/upgrade/uninstall test, **draft** release). |
-| `publish` | Publishes the Windows draft with `--latest=false` and marks the `v` release latest. |
+| `preflight` | Refuses unless: on `master`, clean, equal to `origin/master`; none of the tags exists; `CI` and `Translations` are green on HEAD (`Windows CI` and `Linux CI` too when they ran). |
+| `tag` | Pushes `v<version>`, `windows-v<version>`, then `linux-v<version>` (the Linux tag only while `.github/workflows/linux-release.yml` exists). |
+| `wait` | Waits for the tag-triggered workflows and fails on any failure: **Release** (`release.yml`: gates, the macOS app's pkg and zip from `macos`, published to the `v` release), **Windows release** (`windows-release.yml`: gates, MSI and portable zip, install/upgrade/uninstall test, **draft** release) and **Linux release** (`linux-release.yml`: Linux CI gates, x86_64 and aarch64 tarballs, `.deb`, `.rpm`, `SHA256SUMS`, **draft** release). |
+| `publish` | Publishes the Windows and Linux drafts with `--latest=false` and marks the `v` release latest. |
 | `verify` | Checks every expected file is on its release, none is a draft, then runs the website's **Release check** workflow with the version (it runs the page's own picker against the real GitHub API and HEADs each installer URL). |
 | `all [--version X.Y.Z]` | `bump` when the version is new, then the rest in order. |
 
-Files that must exist: `TokenMon-<v>.pkg` and `TokenMon-<v>.zip` on `v<v>`, and `tokenmon-windows-<v>-x64.msi` on
-`windows-v<v>`. The website matches these names (`pick-asset.js`); renaming one
-means changing both repos.
+Files that must exist: `TokenMon-<v>.pkg` and `TokenMon-<v>.zip` on `v<v>`, `tokenmon-windows-<v>-x64.msi` on
+`windows-v<v>`, and on `linux-v<v>`: `tokenmon-linux-<v>-x86_64.tar.gz`,
+`tokenmon-linux-<v>-aarch64.tar.gz`, `tokenmon_<v>_amd64.deb`, `tokenmon_<v>_arm64.deb`,
+`tokenmon-<v>-1.x86_64.rpm`, `tokenmon-<v>-1.aarch64.rpm` and `SHA256SUMS`. The website matches the Mac and
+Windows names (`pick-asset.js`); renaming one means changing both repos. The Linux installer
+(`linux/packaging/install.sh --update`) reads the tarball and `SHA256SUMS` by these names, so renaming them
+breaks updates of installed copies.
 
 ## Procedure
 
@@ -45,7 +49,7 @@ The user says **"release 1.15.0"** (or just "release" for the version already
 in the tree).
 
 1. **Confirm before tagging.** Tags publish the macOS release; state the
-   version and that the Windows draft will be published too, then wait for a
+   version and that the Windows and Linux drafts will be published too, then wait for a
    yes. Do not tag on your own initiative. A yes to "release 1.15.0" counts.
 2. Run `make release VERSION=1.15.0`.
    It bumps and pushes the version commit when 1.15.0 is new (the version
@@ -53,8 +57,9 @@ in the tree).
    lockfiles), waits for CI, then preflights, tags, waits for the builds,
    publishes and verifies. Run the steps one at a time when something needs a
    look. The script refuses a version that is not newer than the current one.
-3. Report: both release URLs, the website check result, and
-   `https://tokenmon.xyz/download.html?platform=mac|windows`.
+3. Report: the three release URLs, the website check result, and
+   `https://tokenmon.xyz/download.html?platform=mac|windows`. (The website does not list Linux yet; the
+   Linux release page and `install.sh` are the download path.)
 
 ## No website deploy
 
@@ -69,18 +74,26 @@ daily to catch a deleted asset or a draft left unpublished.
 `make installers` (`gh workflow run build-installers.yml --ref master`) builds both
 installers without tagging or publishing and gathers just the `.pkg` and
 `.msi` files into one `installers` artifact (see `build-installers.yml`).
-Use it before a release when the installer pipeline changed.
+Use it before a release when the installer pipeline changed. The Linux
+equivalent is `gh workflow run linux-release.yml --ref master` (builds both
+architectures, no release) or `make -C linux package` locally.
 
 ## Traps
 
 - **"Latest" matters.** The macOS in-app updater reads `releases/latest` for
-  `TokenMon-*.zip`. If the Windows release becomes latest, Mac update checks
-  find no file. `publish` sets `--latest=false` on Windows; never publish that
-  draft from the web UI without unchecking "Set as the latest release".
+  `TokenMon-*.zip`. If the Windows or Linux release becomes latest, Mac update checks
+  find no file. `publish` sets `--latest=false` on both; never publish those
+  drafts from the web UI without unchecking "Set as the latest release". The
+  Mac workflow triggers on `v*` tags only, so `linux-v*` and `windows-v*` tags
+  never start it.
 - Tags pushed by `GITHUB_TOKEN` do not start workflows, which is why the tags
   are pushed from here with the user's own credentials, not from a workflow.
-- Windows tag must equal the crate version (`package.py check-tag`) and the
-  macOS tag must equal the workspace version (`release.yml`'s first job).
+- Windows tag must equal the crate version (`package.py check-tag`), the
+  macOS tag the workspace version (`release.yml`'s first job) and the Linux tag
+  the workspace version (`linux-release.yml`'s version job).
+- The Linux release needs the sign-in helper crate (`linux/crates/tokenmon-signin`,
+  its own workspace and lockfile) and builds on `ubuntu-24.04-arm` for aarch64;
+  a missing crate fails the build rather than shipping a tarball without it.
 - Re-running the Release workflow replaces published assets; the first run
   refuses to. A failed `wait` is fixed by re-running the failed run, then
   `wait` again, not by deleting tags.

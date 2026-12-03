@@ -110,7 +110,7 @@ Run each as `make -C <folder> <target>` from the repository root. The gate befor
 
 ### Releasing
 
-The root `Makefile` runs the whole release: `make release VERSION=1.15.0` bumps the version, tags `v1.15.0` and `windows-v1.15.0`, lets CI build the macOS pkg and the Windows MSI, publishes them on GitHub and checks the website's download buttons. `make installers` builds both in CI without publishing. See [skills/tokenmon-release/SKILL.md](skills/tokenmon-release/SKILL.md).
+The root `Makefile` runs the whole release: `make release VERSION=1.15.0` bumps the version, tags `v1.15.0`, `windows-v1.15.0` and `linux-v1.15.0`, lets CI build the macOS pkg, the Windows MSI and the Linux tarballs, .deb and .rpm, publishes them on GitHub and checks the website's download buttons. `make installers` builds both in CI without publishing. See [skills/tokenmon-release/SKILL.md](skills/tokenmon-release/SKILL.md).
 
 ## Adding a provider
 
