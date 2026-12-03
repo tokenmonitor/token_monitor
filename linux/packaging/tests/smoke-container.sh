@@ -42,6 +42,8 @@ installed=$(sed -n 's/^RESULT: ok //p' "$work/install.log" | tail -n 1)
 
 step "installed file (informational)"
 ls -l /usr/local/bin/ || true
+find / -xdev -name 'tokenmon*' 2>/dev/null | head -30 || true
+cat /usr/local/share/tokenmon/install-manifest 2>/dev/null | head -20 || true
 if command -v readelf >/dev/null 2>&1; then
   readelf -l /usr/local/bin/tokenmon 2>&1 | grep -i interpreter || true
 fi
