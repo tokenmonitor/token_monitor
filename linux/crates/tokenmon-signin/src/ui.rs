@@ -1,7 +1,13 @@
-//! The GTK window: chrome drawn with GTK widgets, pages in wry/WebKitGTK 4.1
-//! web views with an ephemeral (private-mode) data store, so nothing the page
-//! stores reaches the disk. The helper holds no sign-in logic: it reports what
+//! The GTK window: chrome drawn with GTK widgets, pages in WebKitGTK web views
+//! with an ephemeral (private-mode) data store, so nothing the page stores
+//! reaches the disk. The helper holds no sign-in logic: it reports what
 //! happens and does what the parent says.
+//!
+//! This file is shared by both helper binaries (WebKitGTK 4.1 and 4.0). It
+//! sees the engine only through `crate::engine` (view creation, the popup
+//! hook, the URL of a policy decision, cookies) and the GTK version
+//! differences only through `crate::compat`; each binary supplies those two
+//! modules.
 //!
 //! Navigation is gated in two places. WebKit's policy callback (every frame)
 //! asks the parent with `main_frame: false`, which only checks the scheme, so
@@ -20,18 +26,18 @@ use gtk::glib;
 use gtk::prelude::*;
 use tokenmon_signin::handshake::{DECISION_TIMEOUT, await_decision};
 use tokenmon_signin::snapshot::SnapshotTracker;
+use tokenmon_signin::visited::VisitedPlaces;
 use tokenmon_signin_protocol::{
-    Button, CookieItem, ErrorCode, HelperMsg, HostMsg, Labels, Line, LoadStage, OpenParams, View,
-    ViewState, decode, encode, read_line,
+    Button, ErrorCode, HelperMsg, HostMsg, Labels, Line, LoadStage, OpenParams, View, ViewState,
+    decode, encode, read_line,
 };
 use webkit2gtk::{
-    LoadEvent, NavigationPolicyDecision, NavigationPolicyDecisionExt, PolicyDecisionExt,
-    PolicyDecisionType, ResponsePolicyDecision, ResponsePolicyDecisionExt, URIRequestExt,
-    WebViewExt,
+    LoadEvent, PolicyDecisionExt, PolicyDecisionType, ResponsePolicyDecision,
+    ResponsePolicyDecisionExt, WebViewExt,
 };
-use wry::{
-    NewWindowResponse, WebView as WryView, WebViewBuilder, WebViewBuilderExtUnix, WebViewExtUnix,
-};
+
+use crate::compat;
+use crate::engine::{self, EngineView, NewWindow};
 
 /// Messages from the stdin reader thread to the GTK thread.
 #[allow(clippy::large_enum_variant)] // one short-lived message at a time
@@ -120,7 +126,7 @@ pub fn run() {
         while let Ok(event) = events_rx.try_recv() {
             ui.handle(event);
         }
-        glib::ControlFlow::Continue
+        compat::keep_timer()
     });
     gtk::main();
 }
@@ -128,7 +134,7 @@ pub fn run() {
 struct Popup {
     id: u64,
     page: gtk::Box,
-    view: WryView,
+    view: EngineView,
 }
 
 struct Ui {
@@ -148,10 +154,11 @@ struct Ui {
     close_popup: gtk::Button,
     spinner: gtk::Spinner,
     primary: gtk::Button,
-    main: RefCell<Option<(gtk::Box, WryView)>>,
+    main: RefCell<Option<(gtk::Box, EngineView)>>,
     popups: RefCell<Vec<Popup>>,
     next_popup: Cell<u64>,
     snapshots: RefCell<SnapshotTracker>,
+    visited: RefCell<VisitedPlaces>,
 }
 
 fn label(xalign: f32) -> gtk::Label {
@@ -234,6 +241,7 @@ impl Ui {
             popups: RefCell::new(Vec::new()),
             next_popup: Cell::new(1),
             snapshots: RefCell::new(SnapshotTracker::default()),
+            visited: RefCell::new(VisitedPlaces::default()),
         });
         ui.connect_chrome(&cancel);
         ui
@@ -274,21 +282,21 @@ impl Ui {
         let ui = Rc::clone(self);
         self.window.connect_delete_event(move |_, _| {
             ui.click(Button::Cancel);
-            glib::Propagation::Stop
+            compat::stop_event()
         });
         let ui = Rc::clone(self);
         self.window.connect_key_press_event(move |_, key| {
             if key.keyval() == gtk::gdk::keys::constants::Escape {
                 ui.click(Button::Cancel);
-                glib::Propagation::Stop
+                compat::stop_event()
             } else {
-                glib::Propagation::Proceed
+                compat::proceed_event()
             }
         });
     }
 
     /// Builds the main view, shows the window and loads the start URL.
-    fn start(self: &Rc<Self>, open: &OpenParams) -> Result<(), wry::Error> {
+    fn start(self: &Rc<Self>, open: &OpenParams) -> Result<(), String> {
         let (page, view) = self.make_view(View::Main, "main", None)?;
         self.body.set_visible_child(&page);
         let main = view.webview();
@@ -312,23 +320,16 @@ impl Ui {
         kind: View,
         name: &str,
         related: Option<webkit2gtk::WebView>,
-    ) -> Result<(gtk::Box, WryView), wry::Error> {
+    ) -> Result<(gtk::Box, EngineView), String> {
         let page = gtk::Box::new(gtk::Orientation::Vertical, 0);
         self.body.add_named(&page, name);
         let ui = Rc::clone(self);
-        let mut builder = WebViewBuilder::new()
-            .with_incognito(true)
-            .with_devtools(false)
-            .with_new_window_req_handler(move |url, features| {
-                ui.on_new_window(&url, features.opener.webview)
-            });
-        if let Some(ua) = &self.user_agent {
-            builder = builder.with_user_agent(ua.clone());
-        }
-        if let Some(related) = related {
-            builder = builder.with_related_view(related);
-        }
-        let view = builder.build_gtk(&page)?;
+        let view = engine::create(
+            &page,
+            self.user_agent.as_deref(),
+            related,
+            Box::new(move |url, opener| ui.on_new_window(url, opener)),
+        )?;
         self.wire(kind, &view.webview());
         page.show_all();
         Ok((page, view))
@@ -361,18 +362,11 @@ impl Ui {
     fn on_policy(&self, decision: &webkit2gtk::PolicyDecision, ty: PolicyDecisionType) -> bool {
         match ty {
             PolicyDecisionType::NavigationAction | PolicyDecisionType::NewWindowAction => {
-                let Some(nav) = decision.dynamic_cast_ref::<NavigationPolicyDecision>() else {
-                    return false;
-                };
-                let Some(uri) = nav
-                    .navigation_action()
-                    .and_then(|action| action.request())
-                    .and_then(|request| request.uri())
-                else {
+                let Some(uri) = engine::navigation_uri(decision) else {
                     return false;
                 };
                 // Any frame: the parent applies the scheme rule only.
-                if self.ask(uri.as_str(), false) {
+                if self.ask(&uri, false) {
                     decision.use_();
                 } else {
                     decision.ignore();
@@ -397,6 +391,9 @@ impl Ui {
 
     fn on_load(&self, kind: View, wv: &webkit2gtk::WebView, event: LoadEvent) {
         let url = wv.uri().map(|u| u.to_string()).unwrap_or_default();
+        if !url.is_empty() {
+            self.visited.borrow_mut().record(&url);
+        }
         match event {
             LoadEvent::Started | LoadEvent::Redirected => {
                 // The view's own page: the host allowlist applies.
@@ -435,15 +432,16 @@ impl Ui {
 
     // --- popups ----------------------------------------------------------
 
-    fn on_new_window(self: &Rc<Self>, url: &str, opener: webkit2gtk::WebView) -> NewWindowResponse {
+    fn on_new_window(self: &Rc<Self>, url: &str, opener: webkit2gtk::WebView) -> NewWindow {
         if !self.ask(url, true) {
-            return NewWindowResponse::Deny;
+            return NewWindow::Deny;
         }
+        self.visited.borrow_mut().record(url);
         let id = self.next_popup.get();
         self.next_popup.set(id + 1);
         let Ok((page, view)) = self.make_view(View::Popup, &format!("popup{id}"), Some(opener))
         else {
-            return NewWindowResponse::Deny;
+            return NewWindow::Deny;
         };
         let widget = view.webview();
         // `window.close()` in the popup destroys the widget.
@@ -454,7 +452,7 @@ impl Ui {
         self.out.send(&HelperMsg::PopupOpened);
         self.snapshots.borrow_mut().reset();
         self.publish_snapshot();
-        NewWindowResponse::Create { webview: widget }
+        NewWindow::Create(widget)
     }
 
     fn close_top_popup(&self) {
@@ -553,21 +551,11 @@ impl Ui {
     /// Every cookie of the ephemeral session, `HttpOnly` ones included. The
     /// values go to the parent only; they are never logged here.
     fn read_cookies(&self) {
-        let items = match self.main.borrow().as_ref().map(|(_, v)| v.cookies()) {
-            Some(Ok(cookies)) => cookies
-                .iter()
-                .map(|c| CookieItem {
-                    name: c.name().to_owned(),
-                    value: c.value().to_owned(),
-                    domain: c.domain().unwrap_or_default().to_owned(),
-                    path: c.path().unwrap_or("/").to_owned(),
-                    secure: c.secure().unwrap_or(false),
-                    http_only: c.http_only().unwrap_or(false),
-                    expires_unix: c.expires_datetime().map(|t| t.unix_timestamp() as f64),
-                })
-                .collect(),
-            _ => Vec::new(),
-        };
-        self.out.send(&HelperMsg::Cookies { items });
+        let out = self.out.clone();
+        let done = Box::new(move |items| out.send(&HelperMsg::Cookies { items }));
+        match self.main.borrow().as_ref() {
+            Some((_, view)) => view.cookies(self.visited.borrow().urls(), done),
+            None => done(Vec::new()),
+        }
     }
 }

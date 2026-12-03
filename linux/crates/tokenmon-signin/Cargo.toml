@@ -23,15 +23,22 @@ path = "src/lib.rs"
 [[bin]]
 name = "tokenmon-signin"
 path = "src/main.rs"
+required-features = ["webkit41"]
 
 [dependencies]
 tokenmon-signin-protocol = { path = "../tokenmon-signin-protocol" }
 
 # The browser only builds on Linux; the portable parts (arguments, frame
 # classification, decision handshake) build and test everywhere.
+[features]
+# `webkit41` (default) builds the WebKitGTK 4.1 helper. The 4.0 helper is the
+# sibling package `webkit40/`, which depends on this library without it.
+default = ["webkit41"]
+webkit41 = ["dep:wry", "dep:gtk", "dep:webkit2gtk"]
+
 [target.'cfg(target_os = "linux")'.dependencies]
 # WebKitGTK 4.1 (libsoup 3) through webkit2gtk 3.x; ephemeral store via
 # `with_incognito`, cookies via `WebView::cookies`.
-wry = "0.58"
-gtk = "0.19"
-webkit2gtk = "3"
+wry = { version = "0.58", optional = true }
+gtk = { version = "0.19", optional = true }
+webkit2gtk = { version = "3", optional = true }

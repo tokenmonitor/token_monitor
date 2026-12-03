@@ -1,18 +1,25 @@
 //! Entry point of `tokenmon-signin`.
 
 #[cfg(target_os = "linux")]
+mod compat;
+#[cfg(target_os = "linux")]
+#[path = "engine_wry.rs"]
+mod engine;
+#[cfg(target_os = "linux")]
 mod ui;
 
 #[cfg(target_os = "linux")]
 fn main() {
-    use tokenmon_signin::args::{Command, USAGE, parse};
+    use tokenmon_signin::args::{Command, parse, usage};
+
+    const NAME: &str = "tokenmon-signin";
 
     match parse(std::env::args().skip(1)) {
         Ok(Command::Run) => ui::run(),
-        Ok(Command::Help) => print!("{USAGE}"),
-        Ok(Command::Version) => println!("tokenmon-signin {}", env!("CARGO_PKG_VERSION")),
+        Ok(Command::Help) => print!("{}", usage(NAME)),
+        Ok(Command::Version) => println!("{NAME} {}", env!("CARGO_PKG_VERSION")),
         Err(e) => {
-            eprintln!("tokenmon-signin: unknown argument {}\n{USAGE}", e.0);
+            eprintln!("{NAME}: unknown argument {}\n{}", e.0, usage(NAME));
             std::process::exit(2);
         }
     }

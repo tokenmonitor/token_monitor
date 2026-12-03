@@ -16,11 +16,15 @@ pub enum Command {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct UnknownArgument(pub String);
 
-/// Usage text.
-pub const USAGE: &str = "tokenmon-signin: the WebKitGTK sign-in window of TokenMon.\n\
+/// Usage text of the helper called `program`.
+pub fn usage(program: &str) -> String {
+    format!(
+        "{program}: the WebKitGTK sign-in window of TokenMon.\n\
 It is started by TokenMon and speaks JSON lines on stdin and stdout.\n\
 \n\
-Options:\n  --help       show this text\n  --version    show the version\n";
+Options:\n  --help       show this text\n  --version    show the version\n"
+    )
+}
 
 /// Parses the arguments after the program name.
 pub fn parse<I, S>(args: I) -> Result<Command, UnknownArgument>

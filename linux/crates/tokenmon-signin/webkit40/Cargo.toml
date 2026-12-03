@@ -1,0 +1,27 @@
+[package]
+name = "tokenmon-signin-webkit40"
+description = "TokenMon Linux web sign-in helper for WebKitGTK 4.0 (libsoup 2): RHEL/Rocky/Alma 8 and 9, Ubuntu 20.04/22.04, Debian 11/12"
+version = "1.16.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/tokenmonitor/token_monitor"
+publish = false
+
+[workspace]
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[[bin]]
+name = "tokenmon-signin-webkit40"
+path = "src/main.rs"
+
+[dependencies]
+tokenmon-signin = { path = "..", default-features = false }
+tokenmon-signin-protocol = { path = "../../tokenmon-signin-protocol" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.15"
+webkit2gtk = { version = "0.18", features = ["v2_20"] }
+soup2 = "0.2"

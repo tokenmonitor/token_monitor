@@ -52,3 +52,12 @@ fn snapshots_are_deduplicated() {
     t.reset();
     assert!(t.update(true, false, true, url()).is_some());
 }
+
+/// The usage text names the helper it belongs to (there are two binaries).
+#[test]
+fn usage_names_the_program() {
+    assert!(
+        tokenmon_signin::args::usage("tokenmon-signin-webkit40")
+            .starts_with("tokenmon-signin-webkit40:")
+    );
+}
