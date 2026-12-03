@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""One-step TokenMon release: the macOS installer and the Windows MSI on
-GitHub, then a check that the website's download buttons resolve them.
+"""One-step TokenMon release: the macOS installer, the Windows MSI and the
+Linux tarballs/packages on GitHub, then a check that the website's download
+buttons resolve them.
 
     python3 -I common/scripts/release/release.py preflight [--version X.Y.Z]
     python3 -I common/scripts/release/release.py tag
@@ -14,7 +15,7 @@ GitHub, then a check that the website's download buttons resolve them.
 runs the gate, commits, pushes and waits for CI before tagging.
 
 The version is [workspace.package] version in the root Cargo.toml, shared by the
-macOS and Windows apps. Needs `git` and an
+macOS, Windows and Linux apps. Needs `git` and an
 authenticated `gh` that can push tags here and run workflows on the website
 repo. Standard library only. Exit 0 on success, 1 on a failed check.
 """
@@ -39,28 +40,58 @@ class ReleaseError(Exception):
     """A release step cannot continue."""
 
 
-def tags(version: str) -> tuple[str, str]:
-    """(macOS tag, Windows tag) for a version."""
-    return f"v{version}", f"windows-v{version}"
+LINUX_WORKFLOW = ".github/workflows/linux-release.yml"
 
 
-def expected_assets(version: str) -> dict[str, list[str]]:
+def linux_enabled(root: Path = ROOT) -> bool:
+    """True once the Linux release workflow exists; until then no linux-v tag is
+    pushed, waited for or published (a tag with no workflow builds nothing)."""
+    return (root / LINUX_WORKFLOW).is_file()
+
+
+def tags(version: str, linux: bool | None = None) -> tuple[str, ...]:
+    """(macOS tag, Windows tag[, Linux tag]) for a version. The Linux tag is
+    included when `linux` is true (default: when its workflow exists)."""
+    base = (f"v{version}", f"windows-v{version}")
+    if linux is None:
+        linux = linux_enabled()
+    return base + (f"linux-v{version}",) if linux else base
+
+
+def linux_assets(version: str) -> list[str]:
+    """Files the Linux release carries: a tarball, .deb and .rpm per CPU, and
+    SHA256SUMS. install.sh --update reads the tarball and SHA256SUMS by name."""
+    return [
+        f"tokenmon-linux-{version}-x86_64.tar.gz",
+        f"tokenmon-linux-{version}-aarch64.tar.gz",
+        f"tokenmon_{version}_amd64.deb",
+        f"tokenmon_{version}_arm64.deb",
+        f"tokenmon-{version}-1.x86_64.rpm",
+        f"tokenmon-{version}-1.aarch64.rpm",
+        "SHA256SUMS",
+    ]
+
+
+def expected_assets(version: str, linux: bool | None = None) -> dict[str, list[str]]:
     """Files each tag's release must carry. The zip is what the macOS in-app
     updater reads."""
-    mac, win = tags(version)
-    return {
-        mac: [
+    all_tags = tags(version, linux)
+    out = {
+        all_tags[0]: [
             f"TokenMon-{version}.pkg",
             f"TokenMon-{version}.zip",
         ],
-        win: [f"tokenmon-windows-{version}-x64.msi"],
+        all_tags[1]: [f"tokenmon-windows-{version}-x64.msi"],
     }
+    if len(all_tags) > 2:
+        out[all_tags[2]] = linux_assets(version)
+    return out
 
 
-def missing_assets(version: str, releases: dict[str, set[str]]) -> list[str]:
+def missing_assets(version: str, releases: dict[str, set[str]], linux: bool | None = None) -> list[str]:
     """`tag/file` for every expected file not on its release (a missing release lists all)."""
     out = []
-    for tag, files in expected_assets(version).items():
+    for tag, files in expected_assets(version, linux).items():
         have = releases.get(tag, set())
         out += [f"{tag}/{f}" for f in files if f not in have]
     return out
@@ -129,12 +160,12 @@ VERSION_FILES = [
 
 
 def wait_for_ci(sha: str, timeout: int = 3600) -> None:
-    """Block until CI and Translations (and Windows CI, if it ran) on `sha` are green."""
+    """Block until CI and Translations (and Windows CI and Linux CI, if they ran) on `sha` are green."""
     deadline = time.time() + timeout
     while True:
         runs = [r for r in runs_for(sha) if r["event"] == "push"]
         names = {r["workflowName"]: r for r in runs}
-        wanted = [names[n] for n in ("CI", "Translations", "Windows CI") if n in names]
+        wanted = [names[n] for n in ("CI", "Translations", "Windows CI", "Linux CI") if n in names]
         if all(n in names for n in ("CI", "Translations")) and all(r["status"] == "completed" for r in wanted):
             bad = [r["workflowName"] for r in wanted if r["conclusion"] != "success"]
             if bad:
@@ -165,7 +196,7 @@ def bump(version: str) -> None:
     sh("git", "add", "-A")
     sh("git", "commit", "-q", "-m",
        f"chore(release): bump every app to {version}\n\n"
-       "The macOS and Windows apps share one version.")
+       "The macOS, Windows and Linux apps share one version.")
     sh("git", "push", "origin", "HEAD:master")
     print(f"bumped {current} -> {version} and pushed")
     wait_for_ci(sh("git", "rev-parse", "HEAD"))
@@ -190,8 +221,8 @@ def preflight(version: str | None) -> str:
         if sh("git", "ls-remote", "--tags", "origin", tag):
             problems.append(f"tag {tag} already exists on origin")
     by_name = {r["workflowName"]: r for r in runs_for(head) if r["event"] == "push"}
-    # "Windows CI" is path-filtered, so it may not exist on HEAD; when it does it must pass.
-    for name, required in (("CI", True), ("Translations", True), ("Windows CI", False)):
+    # "Windows CI" and "Linux CI" are path-filtered, so they may not exist on HEAD; when they do they must pass.
+    for name, required in (("CI", True), ("Translations", True), ("Windows CI", False), ("Linux CI", False)):
         r = by_name.get(name)
         if r is None:
             if required:
@@ -212,9 +243,12 @@ def push_tags(version: str) -> None:
 
 
 def wait_for_builds(version: str, timeout: int = 7200) -> None:
-    """Block until the Release and Windows release runs for the tags finish; fail on any failure."""
+    """Block until the Release, Windows release and Linux release runs for the tags finish; fail on any failure."""
     deadline = time.time() + timeout
-    pending = {"Release": tags(version)[0], "Windows release": tags(version)[1]}
+    all_tags = tags(version)
+    pending = {"Release": all_tags[0], "Windows release": all_tags[1]}
+    if len(all_tags) > 2:
+        pending["Linux release"] = all_tags[2]
     while pending:
         if time.time() > deadline:
             raise ReleaseError(f"timed out waiting for {sorted(pending)}")
@@ -233,16 +267,18 @@ def wait_for_builds(version: str, timeout: int = 7200) -> None:
             time.sleep(60)
 
 
-def publish_windows(version: str) -> None:
-    """Publish the Windows draft without making it 'latest'.
+def publish_drafts(version: str) -> None:
+    """Publish the Windows (and Linux) drafts without making them 'latest'.
 
     The macOS in-app updater reads releases/latest for TokenMon-*.zip; if the
-    Windows release became latest the Mac update check would find no file.
+    Windows or Linux release became latest the Mac update check would find no file.
     """
-    mac, win = tags(version)
-    sh("gh", "release", "edit", win, "-R", REPO, "--draft=false", "--latest=false")
+    all_tags = tags(version)
+    mac = all_tags[0]
+    for tag in all_tags[1:]:
+        sh("gh", "release", "edit", tag, "-R", REPO, "--draft=false", "--latest=false")
     sh("gh", "release", "edit", mac, "-R", REPO, "--latest")
-    print(f"published {win} (not latest); {mac} is latest")
+    print(f"published {', '.join(all_tags[1:])} (not latest); {mac} is latest")
 
 
 def verify(version: str) -> None:
@@ -285,7 +321,7 @@ def main(argv: list[str]) -> int:
         if args.step in ("wait", "all"):
             wait_for_builds(version)
         if args.step in ("publish", "all"):
-            publish_windows(version)
+            publish_drafts(version)
         if args.step in ("verify", "all"):
             verify(version)
     except ReleaseError as e:
