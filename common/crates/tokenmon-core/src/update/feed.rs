@@ -39,6 +39,12 @@ pub struct ReleaseSource {
     pub tag_prefix: String,
     /// Required (lowercase) asset-name prefix.
     pub asset_prefix: String,
+    /// File extension of the portable archive asset, without the dot
+    /// (`zip` by default; the Linux channel ships `tar.gz`).
+    pub archive_extension: String,
+    /// When set, the archive's (lowercase) name must also contain this text,
+    /// so one release can carry one archive per CPU architecture.
+    pub archive_contains: Option<String>,
 }
 
 /// Repository used when no build-time override is given.
@@ -91,7 +97,25 @@ impl ReleaseSource {
             repository: repository.to_owned(),
             tag_prefix: tag_prefix.into(),
             asset_prefix: asset_prefix.into(),
+            archive_extension: "zip".to_owned(),
+            archive_contains: None,
         }
+    }
+
+    /// Selects a different archive asset: files ending in `.<extension>` whose
+    /// lowercase name contains `contains` (for example `tar.gz` and the CPU
+    /// architecture).
+    ///
+    /// ```
+    /// use tokenmon_core::update::ReleaseSource;
+    /// let s = ReleaseSource::new("linux-v", "tokenmon-linux-").with_archive("tar.gz", Some("x86_64"));
+    /// assert_eq!(s.archive_extension, "tar.gz");
+    /// ```
+    #[must_use]
+    pub fn with_archive(mut self, extension: &str, contains: Option<&str>) -> Self {
+        extension.clone_into(&mut self.archive_extension);
+        self.archive_contains = contains.map(str::to_ascii_lowercase);
+        self
     }
 
     /// The release-list endpoint. The repository also publishes other
@@ -280,8 +304,13 @@ fn evaluate(
         page_url: first_string(root, &["html_url"])
             .filter(|u| is_repository_release_page(u, &source.owner, &source.repository))
             .map_or_else(|| source.releases_page_url(), str::to_owned),
-        archive: preferred_asset(&assets, "zip", source),
-        installer: preferred_asset(&assets, "msi", source),
+        archive: preferred_asset(
+            &assets,
+            &source.archive_extension,
+            source,
+            source.archive_contains.as_deref(),
+        ),
+        installer: preferred_asset(&assets, "msi", source, None),
         published_at: first_string(root, &["published_at"])
             .and_then(|s| DateTime::parse_from_rfc3339(s).ok())
             .map(|d| d.with_timezone(&Utc)),
@@ -325,6 +354,7 @@ fn preferred_asset(
     assets: &[ReleaseAsset],
     ext: &str,
     source: &ReleaseSource,
+    contains: Option<&str>,
 ) -> Option<ReleaseAsset> {
     let suffix = format!(".{ext}");
     assets
@@ -333,6 +363,7 @@ fn preferred_asset(
             let n = a.name.to_ascii_lowercase();
             n.starts_with(&source.asset_prefix)
                 && n.ends_with(&suffix)
+                && contains.is_none_or(|c| n.contains(c))
                 && !n.contains("dsym")
                 && !n.contains("pdb")
                 && !n.contains("symbols")
