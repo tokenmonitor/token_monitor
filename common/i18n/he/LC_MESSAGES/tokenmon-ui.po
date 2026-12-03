@@ -894,8 +894,8 @@ msgstr "זה לא נראה כמו מפתח OpenRouter (צפוי sk-or-…)."
 msgid "The OpenCode console denied access to this workspace."
 msgstr "מסוף OpenCode דחה את הגישה לסביבת עבודה זו."
 
-msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
-msgstr "עוזר ההתחברות של TokenMon לא נמצא. התקינו מחדש את TokenMon, והתקינו את libwebkit2gtk-4.1-0 (Debian, Ubuntu) או את webkit2gtk4.1 (Fedora, RHEL)."
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install WebKitGTK: webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10)."
+msgstr "עוזר הכניסה של TokenMon לא נמצא. התקינו מחדש את TokenMon והתקינו את WebKitGTK: webkit2gtk3 (RHEL, Rocky, Alma 8 ו-9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 ו-22.04, Debian 11 ו-12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 ואילך, Debian 13) או webkit2gtk4.1 (Fedora, RHEL 10)."
 
 msgid "The app has no folder."
 msgstr "לאפליקציה אין תיקייה."
@@ -1050,6 +1050,9 @@ msgstr "TokenMon לא הצליח להתחיל"
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "ל-TokenMon אין שרתים, והיא לעולם לא קוראת או שומרת את הסיסמאות שלך. כשאתה נכנס, הדף של הספק עצמו מטפל בכניסה. TokenMon שומרת רק את הסשן הדרוש לה (או את מפתח OpenRouter שהדבקת) ב-Mac הזה, בצביר המפתחות של הכניסה שלך. תוויות לא סודיות, כמו כתובת האימייל שלך, נשמרות ב-~/Library/Application Support/com.modelmonitor.app/TokenMon. סשן נשלח רק לספק שאליו הוא שייך, ויציאה מוחקת אותו."
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted on this computer (with a key kept in your system keyring when there is one). It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "ל-TokenMon אין שרתים והוא לעולם לא קורא או שומר את הסיסמאות שלכם. כשאתם נכנסים, הדף של הספק עצמו מטפל בכניסה; TokenMon שומר רק את ההפעלה שהוא צריך, מוצפנת תמיד במחשב זה (עם מפתח השמור בצרור המפתחות של המערכת שלכם, אם יש כזה). היא נשלחת רק לספק שאליו היא שייכת, והתנתקות מוחקת אותה."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "ל-TokenMon אין שרתים והוא לעולם לא קורא או שומר את הסיסמאות שלכם. כשאתם נכנסים, הדף של הספק עצמו מטפל בכניסה; TokenMon שומר רק את ההפעלה שהוא צריך, מוצפנת תמיד עם חשבון ה-Windows שלכם (הגנת נתונים של Windows) במחשב זה ב-%LOCALAPPDATA%\\TokenMon. היא נשלחת רק לספק שאליו היא שייכת, והתנתקות מוחקת אותה."
 
@@ -1158,8 +1161,8 @@ msgstr "הצגת הכול"
 msgid "Voice"
 msgstr "קול"
 
-msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
-msgstr "התחברות דרך האינטרנט דורשת WebKitGTK 4.1. התקינו את libwebkit2gtk-4.1-0 (Debian, Ubuntu) או את webkit2gtk4.1 (Fedora, RHEL) ונסו שוב."
+msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
+msgstr "כניסה דרך הרשת דורשת WebKitGTK. התקינו webkit2gtk3 (RHEL, Rocky, Alma 8 ו-9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 ו-22.04, Debian 11 ו-12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 ואילך, Debian 13) או webkit2gtk4.1 (Fedora, RHEL 10), ואז נסו שוב."
 
 msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
 msgstr "התחברות דרך האינטרנט דורשת סשן גרפי (X11 או Wayland), אך לא נמצא אף אחד."

@@ -894,8 +894,8 @@ msgstr "To ni videti kot ključ OpenRouter (pričakovano sk-or-…)."
 msgid "The OpenCode console denied access to this workspace."
 msgstr "Konzola OpenCode je zavrnila dostop do tega delovnega prostora."
 
-msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
-msgstr "Pomočnika za prijavo TokenMon ni bilo mogoče najti. Znova namestite TokenMon in namestite libwebkit2gtk-4.1-0 (Debian, Ubuntu) ali webkit2gtk4.1 (Fedora, RHEL)."
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install WebKitGTK: webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10)."
+msgstr "Pomočnika za prijavo TokenMon ni mogoče najti. Znova namestite TokenMon in namestite WebKitGTK: webkit2gtk3 (RHEL, Rocky, Alma 8 in 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 in 22.04, Debian 11 in 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 in novejše, Debian 13) ali webkit2gtk4.1 (Fedora, RHEL 10)."
 
 msgid "The app has no folder."
 msgstr "Aplikacija nima mape."
@@ -1050,6 +1050,9 @@ msgstr "TokenMon se ni mogel zagnati"
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon nima strežnikov in nikoli ne bere ali shranjuje vaših gesel. Ko se prijavite, prijavo obdela stran samega ponudnika. TokenMon hrani samo sejo, ki jo potrebuje (ali prilepljeni ključ OpenRouter), na tem Macu, v vašem obesku ključev za prijavo. Neskrivnostne oznake, kot je vaš e-poštni naslov, ostanejo v ~/Library/Application Support/com.modelmonitor.app/TokenMon. Seja se pošlje samo ponudniku, ki mu pripada, odjava pa jo izbriše."
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted on this computer (with a key kept in your system keyring when there is one). It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon nima strežnikov in nikoli ne bere ali shranjuje vaših gesel. Ko se prijavite, prijavo obdela stran samega ponudnika; TokenMon hrani samo sejo, ki jo potrebuje, vedno šifrirano v tem računalniku (s ključem, shranjenim v obesku ključev vašega sistema, če obstaja). Pošlje se samo ponudniku, kateremu pripada, odjava pa jo izbriše."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon nima strežnikov in nikoli ne bere ali shranjuje vaših gesel. Ko se prijavite, prijavo obdela stran samega ponudnika; TokenMon hrani samo sejo, ki jo potrebuje, vedno šifrirano z vašim računom Windows (Windows Data Protection) v tem računalniku v %LOCALAPPDATA%\\TokenMon. Pošlje se samo ponudniku, kateremu pripada, odjava pa jo izbriše."
 
@@ -1158,8 +1161,8 @@ msgstr "Pokaži vse"
 msgid "Voice"
 msgstr "Glas"
 
-msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
-msgstr "Spletna prijava zahteva WebKitGTK 4.1. Namestite libwebkit2gtk-4.1-0 (Debian, Ubuntu) ali webkit2gtk4.1 (Fedora, RHEL) in poskusite znova."
+msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
+msgstr "Spletna prijava zahteva WebKitGTK. Namestite webkit2gtk3 (RHEL, Rocky, Alma 8 in 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 in 22.04, Debian 11 in 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 in novejše, Debian 13) ali webkit2gtk4.1 (Fedora, RHEL 10), nato poskusite znova."
 
 msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
 msgstr "Spletna prijava zahteva grafično sejo (X11 ali Wayland), vendar nobena ni bila najdena."

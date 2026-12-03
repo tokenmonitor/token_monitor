@@ -894,8 +894,8 @@ msgstr "这看起来不是 OpenRouter 密钥(应以 sk-or-… 开头)。"
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode 控制台拒绝访问此工作区。"
 
-msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
-msgstr "未找到 TokenMon 登录辅助程序。请重新安装 TokenMon，并安装 libwebkit2gtk-4.1-0（Debian、Ubuntu）或 webkit2gtk4.1（Fedora、RHEL）。"
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install WebKitGTK: webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10)."
+msgstr "未找到 TokenMon 登录助手。请重新安装 TokenMon,并安装 WebKitGTK:webkit2gtk3 (RHEL, Rocky, Alma 8 和 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 和 22.04, Debian 11 和 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 及更高版本, Debian 13) 或 webkit2gtk4.1 (Fedora, RHEL 10)。"
 
 msgid "The app has no folder."
 msgstr "应用没有所在文件夹。"
@@ -1050,6 +1050,9 @@ msgstr "TokenMon 无法启动"
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon 没有服务器，也从不读取或存储您的密码。登录时，由服务商自己的页面处理您的登录。TokenMon 只会把所需的会话（或您粘贴的 OpenRouter 密钥）保存在这台 Mac 的登录钥匙串中。电子邮件等非机密标签保存在 ~/Library/Application Support/com.modelmonitor.app/TokenMon。会话只会发送给它所属的服务商，退出登录会将其删除。"
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted on this computer (with a key kept in your system keyring when there is one). It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon 没有服务器,也绝不会读取或存储您的密码。登录时,由提供商自己的页面处理您的登录;TokenMon 仅保留所需的会话,并始终将其加密保存在此电脑上(如有系统密钥环,则密钥保存在其中)。该会话只会发送给其所属的提供商,退出登录后即被删除。"
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon 没有服务器,也绝不会读取或存储您的密码。登录时,由提供商自己的页面处理您的登录;TokenMon 仅保留所需的会话,并始终使用您的 Windows 账户(Windows 数据保护)加密保存在此电脑的 %LOCALAPPDATA%\\TokenMon 中。该会话只会发送给其所属的提供商,退出登录后即被删除。"
 
@@ -1158,8 +1161,8 @@ msgstr "查看全部"
 msgid "Voice"
 msgstr "语音"
 
-msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
-msgstr "网页登录需要 WebKitGTK 4.1。请安装 libwebkit2gtk-4.1-0（Debian、Ubuntu）或 webkit2gtk4.1（Fedora、RHEL），然后重试。"
+msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
+msgstr "网页登录需要 WebKitGTK。请安装 webkit2gtk3 (RHEL, Rocky, Alma 8 和 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 和 22.04, Debian 11 和 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 及更高版本, Debian 13) 或 webkit2gtk4.1 (Fedora, RHEL 10),然后重试。"
 
 msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
 msgstr "网页登录需要图形会话（X11 或 Wayland），但未找到。"

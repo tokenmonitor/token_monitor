@@ -894,8 +894,8 @@ msgstr "Tai nepanašu į OpenRouter raktą (tikėtasi sk-or-…)."
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode konsolė neleido prieigos prie šios darbo srities."
 
-msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
-msgstr "TokenMon prisijungimo pagelbiklio nepavyko rasti. Iš naujo įdiekite TokenMon ir įdiekite libwebkit2gtk-4.1-0 (Debian, Ubuntu) arba webkit2gtk4.1 (Fedora, RHEL)."
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install WebKitGTK: webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10)."
+msgstr "TokenMon prisijungimo pagalbininkas nerastas. Iš naujo įdiekite TokenMon ir įdiekite WebKitGTK: webkit2gtk3 (RHEL, Rocky, Alma 8 ir 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 ir 22.04, Debian 11 ir 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 ir naujesnės, Debian 13) arba webkit2gtk4.1 (Fedora, RHEL 10)."
 
 msgid "The app has no folder."
 msgstr "Programa neturi aplanko."
@@ -1050,6 +1050,9 @@ msgstr "TokenMon nepavyko paleisti"
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon neturi serverių ir niekada neskaito bei nesaugo jūsų slaptažodžių. Kai prisijungiate, prisijungimą apdoroja paties teikėjo puslapis. TokenMon saugo tik reikalingą sesiją (arba įklijuotą OpenRouter raktą) šiame Mac kompiuteryje, jūsų prisijungimo raktų pakabuke. Neslapti žymekliai, pavyzdžiui, el. paštas, lieka ~/Library/Application Support/com.modelmonitor.app/TokenMon. Sesija siunčiama tik teikėjui, kuriam ji priklauso, o atsijungimas ją ištrina."
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted on this computer (with a key kept in your system keyring when there is one). It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon neturi serverių ir niekada neskaito bei nesaugo jūsų slaptažodžių. Kai prisijungiate, prisijungimą tvarko paties teikėjo puslapis; TokenMon saugo tik jam reikalingą sesiją, visada užšifruotą šiame kompiuteryje (raktas, jei yra, laikomas jūsų sistemos raktinėje). Ji siunčiama tik teikėjui, kuriam priklauso, o atsijungus ištrinama."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon neturi serverių ir niekada neskaito bei nesaugo jūsų slaptažodžių. Kai prisijungiate, prisijungimą tvarko paties teikėjo puslapis; TokenMon saugo tik jam reikalingą sesiją, visada užšifruotą jūsų Windows paskyra (Windows Data Protection) šiame kompiuteryje aplanke %LOCALAPPDATA%\\TokenMon. Ji siunčiama tik teikėjui, kuriam priklauso, o atsijungus ištrinama."
 
@@ -1158,8 +1161,8 @@ msgstr "Rodyti viską"
 msgid "Voice"
 msgstr "Balsas"
 
-msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
-msgstr "Prisijungimui žiniatinklyje reikia WebKitGTK 4.1. Įdiekite libwebkit2gtk-4.1-0 (Debian, Ubuntu) arba webkit2gtk4.1 (Fedora, RHEL) ir bandykite dar kartą."
+msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
+msgstr "Prisijungimui žiniatinklyje reikia WebKitGTK. Įdiekite webkit2gtk3 (RHEL, Rocky, Alma 8 ir 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 ir 22.04, Debian 11 ir 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 ir naujesnės, Debian 13) arba webkit2gtk4.1 (Fedora, RHEL 10), tada bandykite dar kartą."
 
 msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
 msgstr "Prisijungimui žiniatinklyje reikia grafinio seanso (X11 arba Wayland), bet nė vieno nerasta."

@@ -894,8 +894,8 @@ msgstr "Aceasta nu pare o cheie OpenRouter (se aștepta sk-or-…)."
 msgid "The OpenCode console denied access to this workspace."
 msgstr "Consola OpenCode a refuzat accesul la acest spațiu de lucru."
 
-msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
-msgstr "Asistentul de autentificare TokenMon nu a fost găsit. Reinstalează TokenMon și instalează libwebkit2gtk-4.1-0 (Debian, Ubuntu) sau webkit2gtk4.1 (Fedora, RHEL)."
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install WebKitGTK: webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10)."
+msgstr "Asistentul de autentificare TokenMon nu a fost găsit. Reinstalați TokenMon și instalați WebKitGTK: webkit2gtk3 (RHEL, Rocky, Alma 8 și 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 și 22.04, Debian 11 și 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 și mai noi, Debian 13) sau webkit2gtk4.1 (Fedora, RHEL 10)."
 
 msgid "The app has no folder."
 msgstr "Aplicația nu are dosar."
@@ -1050,6 +1050,9 @@ msgstr "TokenMon nu a putut porni"
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon nu are servere și nu citește și nu stochează niciodată parolele tale. Când te autentifici, pagina furnizorului se ocupă de autentificare. TokenMon păstrează doar sesiunea de care are nevoie (sau cheia OpenRouter pe care o lipești) pe acest Mac, în breloul tău de conectare. Etichetele nesecrete, precum e-mailul tău, rămân în ~/Library/Application Support/com.modelmonitor.app/TokenMon. O sesiune este trimisă doar furnizorului căruia îi aparține, iar deconectarea o șterge."
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted on this computer (with a key kept in your system keyring when there is one). It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon nu are servere și nu citește și nu stochează niciodată parolele dvs. Când vă conectați, pagina furnizorului se ocupă de autentificare; TokenMon păstrează doar sesiunea de care are nevoie, întotdeauna criptată pe acest computer (cu o cheie păstrată în inelul de chei al sistemului, dacă există unul). Este trimisă numai furnizorului căruia îi aparține, iar deconectarea o șterge."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon nu are servere și nu citește și nu stochează niciodată parolele dvs. Când vă conectați, pagina furnizorului se ocupă de autentificare; TokenMon păstrează doar sesiunea de care are nevoie, întotdeauna criptată cu contul dvs. Windows (Windows Data Protection), pe acest PC, în %LOCALAPPDATA%\\TokenMon. Este trimisă numai furnizorului căruia îi aparține, iar deconectarea o șterge."
 
@@ -1158,8 +1161,8 @@ msgstr "Vezi tot"
 msgid "Voice"
 msgstr "Voce"
 
-msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
-msgstr "Autentificarea web necesită WebKitGTK 4.1. Instalează libwebkit2gtk-4.1-0 (Debian, Ubuntu) sau webkit2gtk4.1 (Fedora, RHEL), apoi încearcă din nou."
+msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
+msgstr "Autentificarea web necesită WebKitGTK. Instalați webkit2gtk3 (RHEL, Rocky, Alma 8 și 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 și 22.04, Debian 11 și 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 și mai noi, Debian 13) sau webkit2gtk4.1 (Fedora, RHEL 10), apoi încercați din nou."
 
 msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
 msgstr "Autentificarea web necesită o sesiune grafică (X11 sau Wayland), dar nu a fost găsită niciuna."

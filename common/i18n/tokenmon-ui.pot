@@ -247,11 +247,11 @@ msgstr ""
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/auth.rs:23
+#: common/crates/tokenmon-core/src/auth.rs:22
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/auth.rs:30
+#: linux/crates/tokenmon-linux/src/services.rs:72
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
 msgstr ""
 
@@ -1397,6 +1397,10 @@ msgstr ""
 
 #: common/crates/tokenmon-ui/src/settings/screen.rs:33
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
+msgstr ""
+
+#: linux/crates/tokenmon-linux/src/services.rs:67
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted on this computer (with a key kept in your system keyring when there is one). It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr ""
 
 #: common/crates/tokenmon-ui/src/settings/screen.rs:29

@@ -894,8 +894,8 @@ msgstr "Bu bir OpenRouter anahtarına benzemiyor (sk-or-… bekleniyordu)."
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode konsolu bu çalışma alanına erişimi reddetti."
 
-msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
-msgstr "TokenMon oturum açma yardımcısı bulunamadı. TokenMon'u yeniden yükleyin ve libwebkit2gtk-4.1-0 (Debian, Ubuntu) veya webkit2gtk4.1 (Fedora, RHEL) paketini yükleyin."
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install WebKitGTK: webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10)."
+msgstr "TokenMon oturum açma yardımcısı bulunamadı. TokenMon'u yeniden yükleyin ve WebKitGTK paketini yükleyin: webkit2gtk3 (RHEL, Rocky, Alma 8 ve 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 ve 22.04, Debian 11 ve 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 ve üzeri, Debian 13) veya webkit2gtk4.1 (Fedora, RHEL 10)."
 
 msgid "The app has no folder."
 msgstr "Uygulamanın klasörü yok."
@@ -1050,6 +1050,9 @@ msgstr "TokenMon başlatılamadı"
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon'un sunucusu yoktur ve parolalarınızı asla okumaz veya saklamaz. Giriş yaptığınızda oturum açma işini sağlayıcının kendi sayfası yürütür. TokenMon yalnızca ihtiyaç duyduğu oturumu (veya yapıştırdığınız OpenRouter anahtarını) bu Mac'te, oturum açma anahtar zincirinizde tutar. E-posta gibi gizli olmayan etiketler ~/Library/Application Support/com.modelmonitor.app/TokenMon içinde kalır. Bir oturum yalnızca ait olduğu sağlayıcıya gönderilir ve çıkış yapmak onu siler."
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted on this computer (with a key kept in your system keyring when there is one). It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon'un sunucusu yoktur ve parolalarınızı hiçbir zaman okumaz veya saklamaz. Oturum açtığınızda girişinizi sağlayıcının kendi sayfası yönetir; TokenMon yalnızca ihtiyaç duyduğu oturumu bu bilgisayarda her zaman şifrelenmiş olarak tutar (varsa anahtar, sistem anahtarlığınızda saklanır). Yalnızca ait olduğu sağlayıcıya gönderilir ve oturumu kapatmak onu siler."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon'un sunucusu yoktur ve parolalarınızı hiçbir zaman okumaz veya saklamaz. Oturum açtığınızda girişinizi sağlayıcının kendi sayfası yönetir; TokenMon yalnızca ihtiyaç duyduğu oturumu, bu bilgisayarda %LOCALAPPDATA%\\TokenMon içinde, her zaman Windows hesabınızla (Windows Veri Koruması) şifrelenmiş olarak tutar. Yalnızca ait olduğu sağlayıcıya gönderilir ve oturumu kapatmak onu siler."
 
@@ -1158,8 +1161,8 @@ msgstr "Tümünü gör"
 msgid "Voice"
 msgstr "Ses"
 
-msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
-msgstr "Web ile oturum açmak için WebKitGTK 4.1 gerekir. libwebkit2gtk-4.1-0 (Debian, Ubuntu) veya webkit2gtk4.1 (Fedora, RHEL) paketini yükleyin, ardından tekrar deneyin."
+msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
+msgstr "Web ile oturum açmak için WebKitGTK gerekir. Şunu yükleyin: webkit2gtk3 (RHEL, Rocky, Alma 8 ve 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 ve 22.04, Debian 11 ve 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 ve üzeri, Debian 13) veya webkit2gtk4.1 (Fedora, RHEL 10), ardından tekrar deneyin."
 
 msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
 msgstr "Web ile oturum açmak için grafik oturumu (X11 veya Wayland) gerekir, ancak hiçbiri bulunamadı."

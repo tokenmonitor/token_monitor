@@ -894,8 +894,8 @@ msgstr "Tā neizskatās pēc OpenRouter atslēgas (gaidīts sk-or-…)."
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode konsole liedza piekļuvi šai darbvietai."
 
-msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
-msgstr "TokenMon pieteikšanās palīgs netika atrasts. Pārinstalējiet TokenMon un instalējiet libwebkit2gtk-4.1-0 (Debian, Ubuntu) vai webkit2gtk4.1 (Fedora, RHEL)."
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install WebKitGTK: webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10)."
+msgstr "TokenMon pieteikšanās palīgs netika atrasts. Pārinstalējiet TokenMon un instalējiet WebKitGTK: webkit2gtk3 (RHEL, Rocky, Alma 8 un 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 un 22.04, Debian 11 un 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 un jaunākas, Debian 13) vai webkit2gtk4.1 (Fedora, RHEL 10)."
 
 msgid "The app has no folder."
 msgstr "Lietotnei nav mapes."
@@ -1050,6 +1050,9 @@ msgstr "TokenMon neizdevās startēt"
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login. TokenMon keeps only the session it needs (or the OpenRouter key you paste) on this Mac, in your login Keychain. Non-secret labels such as your email stay in ~/Library/Application Support/com.modelmonitor.app/TokenMon. A session is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon nav serveru un nekad nelasa un neglabā jūsu paroles. Kad piesakāties, pieteikšanos apstrādā paša pakalpojuma sniedzēja lapa. TokenMon saglabā tikai nepieciešamo sesiju (vai ielīmēto OpenRouter atslēgu) šajā Mac datorā, jūsu pieteikšanās atslēgu saišķī. Nesaslēptās etiķetes, piemēram, jūsu e-pasts, paliek ~/Library/Application Support/com.modelmonitor.app/TokenMon. Sesija tiek sūtīta tikai tam sniedzējam, kuram tā pieder, un atteikšanās to dzēš."
 
+msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted on this computer (with a key kept in your system keyring when there is one). It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr "TokenMon nav serveru un tas nekad nelasa un nesaglabā jūsu paroles. Kad piesakāties, jūsu pieteikšanos apstrādā paša pakalpojumu sniedzēja lapa; TokenMon saglabā tikai nepieciešamo sesiju, vienmēr šifrētu šajā datorā (ar atslēgu, kas glabājas jūsu sistēmas atslēgu saišķī, ja tāds ir). Tā tiek sūtīta tikai tam pakalpojumu sniedzējam, kuram tā pieder, un, izrakstoties, tā tiek dzēsta."
+
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon nav serveru un tas nekad nelasa un nesaglabā jūsu paroles. Kad piesakāties, jūsu pieteikšanos apstrādā paša pakalpojumu sniedzēja lapa; TokenMon saglabā tikai nepieciešamo sesiju, vienmēr šifrētu ar jūsu Windows kontu (Windows Data Protection) šajā datorā mapē %LOCALAPPDATA%\\TokenMon. Tā tiek sūtīta tikai tam pakalpojumu sniedzējam, kuram tā pieder, un, izrakstoties, tā tiek dzēsta."
 
@@ -1158,8 +1161,8 @@ msgstr "Skatīt visu"
 msgid "Voice"
 msgstr "Balss"
 
-msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
-msgstr "Tīmekļa pieteikšanās prasa WebKitGTK 4.1. Instalējiet libwebkit2gtk-4.1-0 (Debian, Ubuntu) vai webkit2gtk4.1 (Fedora, RHEL) un mēģiniet vēlreiz."
+msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
+msgstr "Tīmekļa pieteikšanās prasa WebKitGTK. Instalējiet webkit2gtk3 (RHEL, Rocky, Alma 8 un 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 un 22.04, Debian 11 un 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 un jaunākas, Debian 13) vai webkit2gtk4.1 (Fedora, RHEL 10), pēc tam mēģiniet vēlreiz."
 
 msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
 msgstr "Tīmekļa pieteikšanās prasa grafisku sesiju (X11 vai Wayland), bet neviena netika atrasta."
