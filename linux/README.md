@@ -20,16 +20,15 @@ sudo sh tokenmon-linux-<version>-$(uname -m)/install.sh --system   # into /usr/l
 
 | Command | What it does |
 | --- | --- |
-| `install.sh` | Install into `~/.local` (as root: `/usr/local`). Prints the dependency report and next steps. |
+| `install.sh` | Install into `~/.local` (as root: `/usr/local`). Then installs whatever the app needs at runtime (see below) and prints next steps. |
 | `install.sh --system` | Install into `/usr/local`; re-runs itself through `sudo` only when the prefix is not writable. |
 | `install.sh --update` | Look up the newest `linux-v*` release, download `tokenmon-linux-<v>-<arch>.tar.gz` and `SHA256SUMS`, verify SHA-256, then replace the files (new copies are written beside the old ones, renamed into place, and rolled back on any failure). Refuses a downgrade unless `--force`. Installed copies run it as `<prefix>/lib/tokenmon/install.sh`. |
 | `install.sh --uninstall [--purge]` | Remove exactly the files in the install manifest. Settings and history stay unless `--purge`. |
 | `--prefix DIR`, `--user` | Custom prefix; force a per-user install even as root. |
-| `--yes` | No prompts (used by the in-app updater). |
+| `--yes` | No prompts, and never asks for a sudo password (used by the in-app updater). |
 | `--dry-run` | Show what would happen; change nothing. |
-| `--no-deps` | Skip the dependency report. |
-| `--install-deps` | Run the suggested package-manager command (with `sudo` when not root). Without it, packages are only ever offered, never installed; `--yes` alone never installs packages. |
-| `--check-deps` | Only print the dependency report. |
+| `--no-deps` | Skip the runtime-dependency setup. |
+| `--check-deps` | Only print the dependency report and the command that would fix it; add `--install-deps` to run it. |
 | `--to X.Y.Z`, `--force` | Pick a version for `--update`; allow downgrade, reinstall and an architecture mismatch. |
 | `--version` | Print the installer version. |
 
@@ -60,14 +59,41 @@ put it.
 
 ### Runtime dependencies and the tray
 
-The installer reads `/etc/os-release` (`ID`, `ID_LIKE`), picks `apt`, `dnf`/`yum`, `zypper` or `pacman`, and
-checks:
+Installing is meant to work out of the box. After the files are in place (and after `--update`) the installer reads
+`/etc/os-release` (`ID`, `ID_LIKE`), picks `apt`, `dnf`/`yum`, `zypper` or `pacman`, finds what is missing and
+installs it with the first package your repositories offer (it asks the package manager, so no EPEL is needed):
 
-* **WebKitGTK 4.1** for the sign-in window (`libwebkit2gtk-4.1-0` on Debian/Ubuntu, `webkit2gtk4.1` on
-  Fedora, `libwebkit2gtk-4_1-0` on openSUSE, `webkit2gtk-4.1` on Arch). Without it you can still use API keys or
-  browser cookies. Ubuntu 20.04 and RHEL/Rocky/Alma 8 and 9 may not ship 4.1 in their repositories; the installer offers the package and
-  the app falls back.
-* **A Secret Service provider** (GNOME Keyring, KWallet or KeePassXC) that stores the sign-in key.
+* **fontconfig** (`libfontconfig1` on Debian/Ubuntu and openSUSE, `fontconfig` on Fedora/RHEL/Arch).
+* **WebKitGTK** for the sign-in window, 4.1 preferred: `libwebkit2gtk-4.1-0` (Ubuntu 22.04+, Debian 12+), else
+  `libwebkit2gtk-4.0-37` (Ubuntu 20.04, Debian 11); `webkit2gtk4.1` (Fedora, RHEL 10), else `webkit2gtk3`
+  (RHEL/Rocky/Alma 8 and 9); `libwebkit2gtk-4_1-0`/`-4_0-37` on openSUSE; `webkit2gtk-4.1`/`webkit2gtk` on Arch.
+* **A Secret Service provider**, only when none is installed: `gnome-keyring`, or KWallet on KDE.
+* **On GNOME other than Ubuntu**, the `gnome-shell-extension-appindicator` package; the installer runs
+  `gnome-extensions enable appindicatorsupport@rgcjonas.gmail.com` for you when a session bus is reachable
+  (log out and in once for the icon to appear).
+
+How it gets the privileges: as root it just installs; with passwordless `sudo` it uses it; on a terminal with a
+password-protected `sudo` it runs `sudo` once and `sudo` asks for the password; with `--yes` or without a terminal
+(the in-app updater) it does not prompt and finishes the user-level install anyway, then prints one line with the
+exact command to run once. `--update` never prompts: it installs newly required pieces only as root or with
+passwordless `sudo`, otherwise it warns. A package that does not exist in your repositories, or a package manager
+that fails, never fails the install; `RESULT: ok <version>` is still the last line. Without WebKitGTK you can still
+use API keys or browser cookies.
+
+### Where the sign-in key lives
+
+The vault is always encrypted at rest (ChaCha20-Poly1305), never plaintext. The key comes from one of two places,
+chosen once on the first sign-in and remembered in `vault.keysource` (mode 0600) next to the vault, so it never
+changes afterwards:
+
+* **The Secret Service keyring** (GNOME Keyring, KWallet, KeePassXC) when it is reachable and unlocked.
+* **A machine key** otherwise (a bare window manager, a container, a minimal install): derived with HKDF-SHA256
+  from `/etc/machine-id`, your numeric uid and a fixed application salt. No file holds the key. This has the same
+  practical strength as Windows DPAPI user scope: any process running as your user on that machine can decrypt the
+  vault, so it protects a copied or backed-up vault file, not a compromised session. A locked keyring is stronger,
+  which is why it is preferred. A vault that chose the machine key stays on it even if a keyring appears later;
+  one that chose the keyring keeps showing the keyring error if the keyring goes missing.
+
 * **A tray host** (StatusNotifierItem), per desktop:
 
 | Desktop | Tray |
@@ -85,8 +111,9 @@ checks:
 
 Built from the same staged tree (`packaging/build-deb.sh`, `packaging/build-rpm.sh`, `dpkg-deb` and
 `rpmbuild`, no hosted repositories): `tokenmon_<v>_{amd64,arm64}.deb` and
-`tokenmon-<v>-1.{x86_64,aarch64}.rpm`. They install under `/usr`, depend on glibc 2.28, fontconfig and
-xkbcommon, and only recommend WebKitGTK and a keyring. Packages never self-update; the app shows "update
+`tokenmon-<v>-1.{x86_64,aarch64}.rpm`. They install under `/usr`, depend on glibc 2.28, fontconfig, xkbcommon and a
+WebKitGTK runtime (deb: `libwebkit2gtk-4.1-0 | libwebkit2gtk-4.0-37`; rpm: `(webkit2gtk4.1 or webkit2gtk3)`), so the
+package manager pulls everything in; a keyring is recommended and the GNOME tray extension suggested. Packages never self-update; the app shows "update
 available" and you upgrade with your package manager. Do not mix a package install with a tarball
 `--system` install of the same prefix.
 

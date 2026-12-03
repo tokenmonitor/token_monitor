@@ -40,15 +40,15 @@ Section: utils
 Priority: optional
 Architecture: $DEB_ARCH
 Installed-Size: $SIZE
-Depends: libc6 (>= 2.28), libfontconfig1, libxkbcommon0
-Recommends: libwebkit2gtk-4.1-0, gnome-keyring | kwalletmanager | keepassxc
+Depends: libc6 (>= 2.28), libfontconfig1, libxkbcommon0, libwebkit2gtk-4.1-0 | libwebkit2gtk-4.0-37
+Recommends: gnome-keyring | kwalletmanager
 Suggests: gnome-shell-extension-appindicator
 Maintainer: TokenMon authors <https://tokenmon.xyz>
 Homepage: https://tokenmon.xyz
 Description: AI coding-tool usage monitor for the system tray
  TokenMon shows how much of your Claude, ChatGPT, Cursor, Grok, OpenRouter
  and OpenCode quota you have used and when it resets. Sign-in credentials
- are kept in the desktop's Secret Service keyring.
+ are stored encrypted (in the desktop keyring when there is one).
 CONTROL
 
 dpkg-deb --root-owner-group -Zxz --build "$STAGE" "$OUT/tokenmon_${VERSION}_${DEB_ARCH}.deb" >/dev/null

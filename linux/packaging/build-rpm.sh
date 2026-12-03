@@ -6,6 +6,8 @@
 # Needs rpmbuild. The binary is already built, so stripping, debuginfo and
 # automatic dependency scanning are off (the scan would run host tools on a
 # possibly foreign-architecture ELF); the requirements are listed by hand.
+# WebKitGTK is a rich dependency: 4.1 where it exists (Fedora, RHEL 10), else
+# webkit2gtk3 (RHEL, Rocky, Alma 8 and 9); rpm 4.12+ (RHEL 8 has 4.14).
 set -eu
 
 TREE="${1:?usage: build-rpm.sh TREE OUTDIR}"
@@ -34,14 +36,14 @@ URL: https://tokenmon.xyz
 Requires: glibc >= 2.28
 Requires: fontconfig
 Requires: libxkbcommon
-Recommends: webkit2gtk4.1
+Requires: (webkit2gtk4.1 or webkit2gtk3)
 Recommends: gnome-keyring
 Suggests: gnome-shell-extension-appindicator
 
 %description
 TokenMon shows how much of your Claude, ChatGPT, Cursor, Grok, OpenRouter and
-OpenCode quota you have used and when it resets. Sign-in credentials are kept
-in the desktop's Secret Service keyring.
+OpenCode quota you have used and when it resets. Sign-in credentials are
+stored encrypted (in the desktop keyring when there is one).
 
 %install
 mkdir -p %{buildroot}/usr
