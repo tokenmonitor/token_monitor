@@ -1,3 +1,4 @@
+#![cfg_attr(not(unix), allow(missing_docs))]
 #![cfg(unix)]
 //! logind and NetworkManager events driven through a fake system bus into the real wake gate.
 

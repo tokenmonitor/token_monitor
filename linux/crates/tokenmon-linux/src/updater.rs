@@ -19,6 +19,7 @@ use tokenmon_core::update::{
 pub fn linux_release_source() -> ReleaseSource {
     ReleaseSource::new("linux-v", "tokenmon-linux-")
         .with_archive("tar.gz", Some(std::env::consts::ARCH))
+        .with_download_page("https://tokenmon.xyz/support?download=linux")
 }
 
 /// Where `install.sh` lives for an executable at `<prefix>/bin/tokenmon`:

@@ -1,3 +1,4 @@
+#![cfg_attr(not(unix), allow(missing_docs))]
 #![cfg(unix)]
 //! One window per provider; sign-out closes it.
 

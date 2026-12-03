@@ -545,7 +545,7 @@ manual_cmd() {
 try_enable_extension() {
   have gnome-extensions || return 1
   is_root && return 1
-  [ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ] || [ -S "/run/user/$(id -u 2>/dev/null)/bus" ] || return 1
+  [ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ] || [ -S "${XDG_RUNTIME_DIR:-/run/user/$(id -u 2>/dev/null)}/bus" ] || return 1
   gnome-extensions enable "$APPINDICATOR_UUID" >/dev/null 2>&1
 }
 

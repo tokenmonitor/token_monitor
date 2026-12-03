@@ -1,3 +1,4 @@
+#![cfg_attr(not(unix), allow(missing_docs))]
 #![cfg(unix)]
 //! The machine-key fallback and the key-source chooser, with fakes only.
 

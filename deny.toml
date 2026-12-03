@@ -44,6 +44,8 @@ allow = [
     "BSL-1.0",
     "0BSD",
     "CDLA-Permissive-2.0",
+    # ksni (the Linux tray); public-domain-equivalent, no obligations.
+    "Unlicense",
     # Slint (https://slint.dev) is offered under GPL-3.0, a paid commercial
     # license, or a royalty-free license for desktop apps (requires
     # attribution, for example the AboutSlint widget or a badge). TokenMon is

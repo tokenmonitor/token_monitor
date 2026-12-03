@@ -1,3 +1,4 @@
+#![cfg_attr(not(unix), allow(missing_docs))]
 #![cfg(unix)]
 //! Freedesktop notifications: capability detection, call planning and the
 //! click-to-activate path, over a fake bus.

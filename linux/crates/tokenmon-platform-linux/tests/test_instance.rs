@@ -1,3 +1,4 @@
+#![cfg_attr(not(unix), allow(missing_docs))]
 #![cfg(unix)]
 //! Single-instance flock and the Unix-socket "show" IPC, with real sockets in temp dirs.
 

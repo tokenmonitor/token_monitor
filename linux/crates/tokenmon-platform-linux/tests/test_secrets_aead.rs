@@ -1,3 +1,4 @@
+#![cfg_attr(not(unix), allow(missing_docs))]
 #![cfg(unix)]
 //! The AEAD blob codec and the key-store-backed encryptor, with a fake key store.
 

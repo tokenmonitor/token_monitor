@@ -8,7 +8,6 @@ pub mod anchor;
 pub mod dialog;
 pub mod services;
 pub mod startup;
-pub mod theme;
 pub mod tray_model;
 pub mod updater;
 

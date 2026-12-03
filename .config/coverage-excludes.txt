@@ -47,3 +47,15 @@ windows/crates/tokenmon-platform-windows/src/power/windows\.rs  # hidden window 
 windows/crates/tokenmon-platform-windows/src/webauth/window_icon\.rs  # LoadImageW and WM_SETICON for the sign-in window; the icon is the exe's resource, checked by --smoke
 windows/crates/tokenmon-platform-windows/src/webauth/webview2\.rs  max-lines=1420  # Win32 window hosting WebView2; decisions are webauth::machine, gate, nav, cookies, layout
 windows/crates/tokenmon-platform-windows/src/appearance/windows\.rs  # RegGetValueW for AppsUseLightTheme and DwmSetWindowAttribute; the mapping and change detection are tokenmon-core's AppTheme and ThemeTracker
+
+# Linux glue (the crates are Unix-only; the files below only talk to D-Bus, the
+# Secret Service, GTK-free winit windows or spawn processes). Decisions live in
+# portable modules with tests.
+linux/crates/tokenmon-linux/src/shell\.rs  max-lines=1050  # app composition on Linux: tray, panel window, Slint event loop, notification and socket wiring; decisions live in tokenmon_app panel, tray, overview, settings_host and this crate's anchor, tray_model, updater
+linux/crates/tokenmon-linux/src/shell/panels\.rs  # creates and shows the one Slint panel window; view building is tokenmon_app::panel, binding is tokenmon-ui's bridge
+linux/crates/tokenmon-linux/src/shell/tray\.rs  # ksni StatusNotifierItem service; icon and menu data are tray_model
+linux/crates/tokenmon-platform-linux/src/dbus\.rs  # opens the session and system bus connections
+linux/crates/tokenmon-platform-linux/src/notify/zbus_bus\.rs  # org.freedesktop.Notifications calls; planning and parsing are notify::plan, tested on a fake bus
+linux/crates/tokenmon-platform-linux/src/power/zbus_power\.rs  # logind and NetworkManager signal streams; decoding is power::decode, tested on a fake bus
+linux/crates/tokenmon-platform-linux/src/secrets/secret_service\.rs  # oo7 Secret Service calls; error classification is classify_oo7_error and the key stores are tested with fakes
+

@@ -1,3 +1,4 @@
+#![cfg_attr(not(unix), allow(missing_docs))]
 #![cfg(unix)]
 //! Theme parsers, source precedence and the watcher, with a fake portal and fake sources.
 

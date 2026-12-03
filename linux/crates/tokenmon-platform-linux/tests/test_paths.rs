@@ -1,3 +1,4 @@
+#![cfg_attr(not(unix), allow(missing_docs))]
 #![cfg(unix)]
 //! XDG path resolution, runtime-directory privacy and owner-only creation.
 

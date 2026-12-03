@@ -1,3 +1,4 @@
+#![cfg_attr(not(unix), allow(missing_docs))]
 #![cfg(unix)]
 //! Whole sign-in through a fake helper: gate, capture of HttpOnly cookies,
 //! e-mail hand-over, confirmation and clean shutdown.

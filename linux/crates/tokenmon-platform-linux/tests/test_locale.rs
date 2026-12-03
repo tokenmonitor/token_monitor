@@ -1,3 +1,4 @@
+#![cfg_attr(not(unix), allow(missing_docs))]
 #![cfg(unix)]
 //! System language detection: environment precedence, locale.conf parsing and tag conversion.
 

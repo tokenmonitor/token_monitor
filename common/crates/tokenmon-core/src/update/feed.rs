@@ -45,6 +45,9 @@ pub struct ReleaseSource {
     /// When set, the archive's (lowercase) name must also contain this text,
     /// so one release can carry one archive per CPU architecture.
     pub archive_contains: Option<String>,
+    /// The page "Update available" opens, when it is not the GitHub release
+    /// page (the project's own download page, easier for ordinary people).
+    pub download_page: Option<String>,
 }
 
 /// Repository used when no build-time override is given.
@@ -99,7 +102,25 @@ impl ReleaseSource {
             asset_prefix: asset_prefix.into(),
             archive_extension: "zip".to_owned(),
             archive_contains: None,
+            download_page: None,
         }
+    }
+
+    /// Opens `url` (https only) instead of the GitHub release page when the
+    /// user chooses to download an update by hand.
+    ///
+    /// ```
+    /// use tokenmon_core::update::ReleaseSource;
+    /// let s = ReleaseSource::new("windows-v", "tokenmon-windows-")
+    ///     .with_download_page("https://tokenmon.xyz/support?download=windows");
+    /// assert_eq!(s.releases_page_url(), "https://tokenmon.xyz/support?download=windows");
+    /// let bad = ReleaseSource::new("windows-v", "x").with_download_page("file:///etc/passwd");
+    /// assert!(bad.releases_page_url().starts_with("https://github.com/"));
+    /// ```
+    #[must_use]
+    pub fn with_download_page(mut self, url: &str) -> Self {
+        self.download_page = url.starts_with("https://").then(|| url.to_owned());
+        self
     }
 
     /// Selects a different archive asset: files ending in `.<extension>` whose
@@ -136,8 +157,12 @@ impl ReleaseSource {
         )
     }
 
-    /// The releases web page, used as the fallback "page" URL.
+    /// The page a user is sent to for a manual download: the download page
+    /// when one is configured, else the GitHub releases page.
     pub fn releases_page_url(&self) -> String {
+        if let Some(page) = &self.download_page {
+            return page.clone();
+        }
         format!(
             "https://github.com/{}/{}/releases/latest",
             self.owner, self.repository
@@ -301,9 +326,15 @@ fn evaluate(
         tag: tag.to_owned(),
         // Only a release page of the configured repository may reach the URL
         // opener; anything else in the feed is replaced by the fallback.
-        page_url: first_string(root, &["html_url"])
-            .filter(|u| is_repository_release_page(u, &source.owner, &source.repository))
-            .map_or_else(|| source.releases_page_url(), str::to_owned),
+        // A configured download page wins; otherwise only a release page of
+        // the configured repository may reach the URL opener.
+        page_url: if source.download_page.is_some() {
+            source.releases_page_url()
+        } else {
+            first_string(root, &["html_url"])
+                .filter(|u| is_repository_release_page(u, &source.owner, &source.repository))
+                .map_or_else(|| source.releases_page_url(), str::to_owned)
+        },
         archive: preferred_asset(
             &assets,
             &source.archive_extension,

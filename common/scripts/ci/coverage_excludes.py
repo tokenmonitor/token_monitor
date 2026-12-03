@@ -7,7 +7,7 @@
     coverage_excludes.py check [--file F] [--root <repo root>]
         The guard run by the lint job. Fails (exit 1) when an entry has no
         reason or matches no file, or when a matched file is not entirely
-        cfg(windows) or is longer than its line budget (400 lines unless the
+        cfg(windows) / cfg(unix) / cfg(linux) or is longer than its line budget (400 lines unless the
         entry says max-lines=N).
     coverage_excludes.py list [--file F] [--root <repo root>]
         Print the entries and the files they match as a Markdown table.
@@ -34,9 +34,9 @@ NON_PRODUCT = r"(^|[/\\])(tests|benches|fuzz|examples)[/\\]"
 # Syntax Python's re accepts but llvm-cov's POSIX ERE engine does not.
 _NOT_ERE = re.compile(r"\(\?|\\[dDwWsSbB]")
 _ENTRY = re.compile(r"^(?P<regex>\S+)(?:\s+max-lines=(?P<max>\d+))?\s+#\s*(?P<reason>.*)$")
-_CFG_WINDOWS = re.compile(r"cfg\(\s*(windows|target_os\s*=\s*\"windows\")\s*\)")
+_CFG_WINDOWS = re.compile(r"cfg\(\s*(windows|unix|target_os\s*=\s*\"(windows|linux)\")\s*\)")
 _ATTR_LINE = re.compile(r"^\s*#\[.*\]\s*$")
-_INNER_CFG = re.compile(r"^\s*#!\[\s*cfg\(\s*(windows|target_os\s*=\s*\"windows\")\s*\)\s*\]")
+_INNER_CFG = re.compile(r"^\s*#!\[\s*cfg\(\s*(windows|unix|target_os\s*=\s*\"(windows|linux)\")\s*\)\s*\]")
 
 
 class ExcludesError(ValueError):

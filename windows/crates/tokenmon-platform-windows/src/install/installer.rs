@@ -39,6 +39,7 @@ pub const WINDOWS_ASSET_PREFIX: &str = "tokenmon-windows-";
 /// ```
 pub fn windows_release_source() -> ReleaseSource {
     ReleaseSource::new(WINDOWS_TAG_PREFIX, WINDOWS_ASSET_PREFIX)
+        .with_download_page("https://tokenmon.xyz/support?download=windows")
 }
 
 /// Installs an update over the running executable (zip) or via `msiexec` (MSI).

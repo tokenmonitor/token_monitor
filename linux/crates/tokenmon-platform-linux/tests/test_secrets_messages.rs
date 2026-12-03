@@ -1,3 +1,4 @@
+#![cfg_attr(not(unix), allow(missing_docs))]
 #![cfg(unix)]
 //! User-facing keyring errors: typed, translated and naming the package to install.
 

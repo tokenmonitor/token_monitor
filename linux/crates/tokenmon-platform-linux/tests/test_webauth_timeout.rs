@@ -1,3 +1,4 @@
+#![cfg_attr(not(unix), allow(missing_docs))]
 #![cfg(unix)]
 //! Timeouts: a helper that never starts, and a window left open too long.
 

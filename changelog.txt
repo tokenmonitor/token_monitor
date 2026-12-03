@@ -1,3 +1,7 @@
+TokenMon v1.16.1 UNRELEASED
+ - change:"Update available" opens the TokenMon download page (tokenmon.xyz) instead of the GitHub release page, on Windows, macOS and Linux
+ - new:TokenMon for Linux (tarball with install.sh for Ubuntu, Debian, Fedora, RHEL, Rocky, Alma and others; GNOME, KDE Plasma, Cinnamon, Xfce and more)
+
 TokenMon v1.16.0 2026-12-02
  - new:the Overview tab shows, under each signed-in provider's reset caption, how much more you can use today to last all week or month
  - new:ChatGPT and OpenRouter can show a bar graph in the menu bar, in Settings > Menu Bar, on every client

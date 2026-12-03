@@ -267,11 +267,12 @@ impl UpdateChecker {
     fn fall_back_to_page(&self, release: &AvailableRelease, message: &str) {
         self.update(|s| s.status_message = Some(message.to_owned()));
         // Re-checked here because `AvailableRelease` fields are public.
-        let url = if is_repository_release_page(
-            &release.page_url,
-            &self.source.owner,
-            &self.source.repository,
-        ) {
+        let url = if self.source.download_page.as_deref() == Some(release.page_url.as_str())
+            || is_repository_release_page(
+                &release.page_url,
+                &self.source.owner,
+                &self.source.repository,
+            ) {
             release.page_url.clone()
         } else {
             self.source.releases_page_url()

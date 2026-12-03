@@ -1,3 +1,4 @@
+#![cfg_attr(not(unix), allow(missing_docs))]
 #![cfg(unix)]
 //! XDG autostart entry: rendering, Exec quoting, state reading and the login-item service.
 

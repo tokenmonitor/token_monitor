@@ -433,7 +433,8 @@ lacks "passwordless sudo never prompts" "$(pmlog)" "sudo-password-prompt"
 out=$( export FAKE_SUDO=nopass DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent; inst fedora GNOME )
 contains "the extension is enabled for the user when a session bus exists" "$(pmlog)" "gnome-extensions enable appindicatorsupport@rgcjonas.gmail.com"
 contains "enabling is confirmed in plain words" "$out" "Tray extension enabled"
-out=$( export FAKE_SUDO=nopass; inst fedora GNOME )
+mkdir -p "$T/no-bus-runtime"
+out=$( export FAKE_SUDO=nopass XDG_RUNTIME_DIR="$T/no-bus-runtime"; unset DBUS_SESSION_BUS_ADDRESS; inst fedora GNOME )
 lacks "without a session bus the extension is not touched" "$(pmlog)" "gnome-extensions enable"
 
 # Password sudo: on a terminal it asks once; without one, one plain line says what to run.

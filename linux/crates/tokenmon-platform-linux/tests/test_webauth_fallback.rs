@@ -1,3 +1,4 @@
+#![cfg_attr(not(unix), allow(missing_docs))]
 #![cfg(unix)]
 //! The 4.1 helper is tried first; the 4.0 helper takes over only when
 //! WebKitGTK 4.1 is missing.
