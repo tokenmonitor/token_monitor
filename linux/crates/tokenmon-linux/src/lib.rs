@@ -5,3 +5,4 @@
 pub mod anchor;
 pub mod startup;
 pub mod tray_model;
+pub mod updater;

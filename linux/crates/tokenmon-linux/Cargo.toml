@@ -20,7 +20,7 @@ tokenmon-ui = { workspace = true }
 tokenmon-provider-opencode = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
-tokio = { workspace = true, features = ["rt", "rt-multi-thread", "time", "sync"] }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "time", "sync", "process"] }
 chrono = { workspace = true }
 
 # The shipped executable is `tokenmon` (the installer, updater and desktop
@@ -29,5 +29,11 @@ chrono = { workspace = true }
 name = "tokenmon"
 path = "src/main.rs"
 
+# The desktop glue builds on Linux only; the portable library builds anywhere.
+[target.'cfg(target_os = "linux")'.dependencies]
+ksni = { workspace = true }
+slint = { workspace = true, features = ["std", "compat-1-18", "backend-winit", "renderer-software", "software-renderer-systemfonts", "unstable-winit-030"] }
+
 [dev-dependencies]
 tempfile = { workspace = true }
+tokio = { workspace = true, features = ["rt", "macros"] }
