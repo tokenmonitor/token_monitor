@@ -5,7 +5,11 @@
 #   sh install.sh --system         install into /usr/local (uses sudo when needed)
 #   sh install.sh --update         fetch the latest linux-v* release, verify, replace
 #   sh install.sh --uninstall      remove what this script installed (keeps user data)
-#   sh install.sh --check-deps     only report runtime dependencies
+#   sh install.sh --check-deps     only report runtime dependencies (add --install-deps to fix)
+#
+# After installing (and updating) it also sets up what TokenMon needs at runtime
+# (fontconfig, a WebKitGTK runtime, a keyring, the GNOME tray extension) through
+# the distro package manager when it can do so without a surprise; --no-deps skips.
 #
 # Options: --prefix DIR  --user  --system  --update  --uninstall  --purge
 #          --force  --yes  --dry-run  --no-deps  --install-deps  --check-deps
@@ -61,7 +65,7 @@ trap cleanup EXIT
 trap 'exit 130' INT TERM HUP
 
 usage() {
-  sed -n '2,24p' "$0" 2>/dev/null | sed 's/^# \{0,1\}//'
+  sed -n '2,31p' "$0" 2>/dev/null | sed 's/^# \{0,1\}//'
 }
 
 # ---------------------------------------------------------------- arguments
@@ -345,23 +349,251 @@ have_prog() {
   return 1
 }
 
-webkit_pkg() {
-  case "$1" in
-    debian) echo libwebkit2gtk-4.1-0 ;;
-    rhel) echo webkit2gtk4.1 ;;
-    suse) echo libwebkit2gtk-4_1-0 ;;
-    arch) echo webkit2gtk-4.1 ;;
-  esac
-}
+# ---------------------------------------------------- runtime dependencies
+#
+# Pieces (all best effort; a missing optional piece never fails the install):
+#   fontconfig    the font runtime the UI loads
+#   webkit        a WebKitGTK runtime for the sign-in window (4.1 preferred,
+#                 4.0 where the distro has no 4.1: Ubuntu 20.04, Debian 11,
+#                 RHEL/Rocky/Alma 8 and 9; EPEL is not needed)
+#   keyring       a Secret Service provider, only when none is installed
+#   appindicator  the GNOME Shell tray extension, on GNOME other than Ubuntu
+#                 (Ubuntu ships and enables it)
+# TOKENMON_DEPS_HAVE="fontconfig webkit ..." names the pieces a test treats as
+# present when TOKENMON_DEPS_PROBE=none.
 
-keyring_pkg() {
+APPINDICATOR_UUID="appindicatorsupport@rgcjonas.gmail.com"
+
+have_piece() {
+  if ! probing; then
+    case " ${TOKENMON_DEPS_HAVE:-} " in *" $1 "*) return 0 ;; esac
+    return 1
+  fi
   case "$1" in
-    debian | rhel | suse | arch) echo gnome-keyring ;;
+    fontconfig) have_lib libfontconfig.so ;;
+    webkit) have_lib libwebkit2gtk-4.1 || have_lib libwebkit2gtk-4.0 ;;
+    keyring) have_prog gnome-keyring-daemon kwalletd5 kwalletd6 keepassxc kwalletd ;;
+    appindicator)
+      for _d in /usr/share/gnome-shell/extensions /usr/local/share/gnome-shell/extensions "$(data_home)/gnome-shell/extensions"; do
+        [ -d "$_d/$APPINDICATOR_UUID" ] && return 0
+      done
+      return 1
+      ;;
   esac
 }
 
 desktop_names() {
   printf '%s' "${XDG_CURRENT_DESKTOP:-${DESKTOP_SESSION:-}}" | tr '[:upper:]' '[:lower:]'
+}
+
+is_gnome_needing_extension() {
+  case ":$(desktop_names):" in
+    *:ubuntu:*) return 1 ;;
+    *:gnome:* | *:gnome-classic:* | *:gnome-flashback:*) return 0 ;;
+  esac
+  return 1
+}
+
+is_kde() {
+  case ":$(desktop_names):" in *:kde:* | *:plasma:*) return 0 ;; esac
+  return 1
+}
+
+# pkg_candidates PIECE FAMILY: package names in order of preference.
+pkg_candidates() {
+  case "$1" in
+    fontconfig)
+      case "$2" in debian) echo libfontconfig1 ;; suse) echo libfontconfig1 ;; *) echo fontconfig ;; esac
+      ;;
+    webkit)
+      case "$2" in
+        debian) echo "libwebkit2gtk-4.1-0 libwebkit2gtk-4.0-37" ;;
+        rhel) echo "webkit2gtk4.1 webkit2gtk3" ;;
+        suse) echo "libwebkit2gtk-4_1-0 libwebkit2gtk-4_0-37" ;;
+        arch) echo "webkit2gtk-4.1 webkit2gtk" ;;
+      esac
+      ;;
+    keyring)
+      if is_kde; then
+        case "$2" in
+          debian | suse) echo "kwalletmanager" ;;
+          rhel) echo "kwalletmanager5 kwalletmanager kwallet" ;;
+          arch) echo "kwallet" ;;
+        esac
+      else
+        echo gnome-keyring
+      fi
+      ;;
+    appindicator) echo gnome-shell-extension-appindicator ;;
+  esac
+}
+
+# pkg_available MANAGER PACKAGE: 0 when the repositories offer PACKAGE. When the
+# manager has no query tool here, assume yes (the install itself decides).
+pkg_available() {
+  case "$1" in
+    apt) have apt-cache || return 0; apt-cache show "$2" >/dev/null 2>&1 ;;
+    dnf) dnf -q list --available "$2" >/dev/null 2>&1 ;;
+    yum) yum -q list available "$2" >/dev/null 2>&1 ;;
+    zypper) zypper --non-interactive --quiet info "$2" >/dev/null 2>&1 ;;
+    pacman) pacman -Si "$2" >/dev/null 2>&1 ;;
+    *) return 0 ;;
+  esac
+}
+
+# resolve_pkg MANAGER PACKAGES...: the first available one, else status 1.
+resolve_pkg() {
+  _rm="$1"
+  shift
+  [ -n "$_rm" ] || { echo "$1"; return 0; }
+  for _c in "$@"; do
+    if pkg_available "$_rm" "$_c"; then echo "$_c"; return 0; fi
+  done
+  return 1
+}
+
+is_tty() {
+  case "${TOKENMON_ASSUME_TTY:-}" in 1) return 0 ;; 0) return 1 ;; esac
+  [ -t 0 ]
+}
+
+# priv_mode ALLOW_PASSWORD: root | sudo (passwordless) | sudo-pw (asks once on
+# the terminal) | none.
+priv_mode() {
+  if is_root; then echo root; return; fi
+  have sudo || { echo none; return; }
+  if sudo -n true >/dev/null 2>&1; then echo sudo; return; fi
+  if [ "$1" = 1 ] && [ "$YES" -eq 0 ] && is_tty; then echo sudo-pw; else echo none; fi
+}
+
+# run_priv COMMAND...: runs COMMAND with the privilege PRIV (see priv_mode).
+run_priv() {
+  case "$PRIV" in
+    root) "$@" ;;
+    sudo) sudo -n "$@" ;;
+    sudo-pw) sudo "$@" ;;
+    *) return 1 ;;
+  esac
+}
+
+PLAN_MGR=""
+PLAN_PKGS=""
+PLAN_MISSING=""   # pieces that are absent, by name
+PLAN_UNAVAIL=""   # absent pieces no repository offers
+PLAN_NEEDS_EXT=0
+APT_UPDATED=0
+
+# plan_deps REPORT: fills PLAN_*; REPORT=1 prints a status line per piece.
+plan_deps() {
+  _report="$1"
+  read_os_release
+  _fam=$(distro_family)
+  PLAN_MGR=$(pkg_manager "$_fam")
+  PLAN_PKGS=""
+  PLAN_MISSING=""
+  PLAN_UNAVAIL=""
+  PLAN_NEEDS_EXT=0
+  _pieces="fontconfig webkit keyring"
+  is_gnome_needing_extension && _pieces="$_pieces appindicator"
+  for _piece in $_pieces; do
+    case "$_piece" in
+      fontconfig) _label="font runtime (fontconfig)" ;;
+      webkit) _label="WebKitGTK (web sign-in)" ;;
+      keyring) _label="Secret Service keyring (stores your sign-in)" ;;
+      appindicator) _label="GNOME AppIndicator extension (tray icon)" ;;
+    esac
+    if have_piece "$_piece"; then
+      [ "$_report" -eq 1 ] && say "  ok       $_label"
+      continue
+    fi
+    PLAN_MISSING="$PLAN_MISSING $_piece"
+    # shellcheck disable=SC2046
+    _p=$(resolve_pkg "$PLAN_MGR" $(pkg_candidates "$_piece" "$_fam")) || _p=""
+    if [ -z "$_p" ] && [ "$PLAN_MGR" = apt ] && [ "$APT_UPDATED" -eq 0 ] && [ "${PRIV:-none}" != none ]; then
+      # Fresh machines have empty package lists.
+      APT_UPDATED=1
+      run_priv env DEBIAN_FRONTEND=noninteractive apt-get update >/dev/null 2>&1 || true
+      # shellcheck disable=SC2046
+      _p=$(resolve_pkg "$PLAN_MGR" $(pkg_candidates "$_piece" "$_fam")) || _p=""
+    fi
+    if [ -z "$_p" ]; then
+      PLAN_UNAVAIL="$PLAN_UNAVAIL $_piece"
+      [ "$_report" -eq 1 ] && say "  missing  $_label (no package found in your repositories)"
+      continue
+    fi
+    [ "$_report" -eq 1 ] && say "  missing  $_label: $_p"
+    PLAN_PKGS="$PLAN_PKGS $_p"
+    [ "$_piece" = appindicator ] && PLAN_NEEDS_EXT=1
+  done
+  PLAN_PKGS=${PLAN_PKGS# }
+  return 0
+}
+
+# install_cmd_exec: the command that really runs (noninteractive for apt).
+install_cmd_exec() {
+  _ic=$(pkg_install_cmd "$PLAN_MGR" "$PLAN_PKGS")
+  if [ "$PLAN_MGR" = apt ]; then _ic="env DEBIAN_FRONTEND=noninteractive $_ic"; fi
+  printf '%s' "$_ic"
+}
+
+# manual_cmd: what a person types to finish the job.
+manual_cmd() {
+  _c=$(pkg_install_cmd "$PLAN_MGR" "$PLAN_PKGS")
+  if is_root; then printf '%s' "$_c"; elif have sudo; then printf 'sudo %s' "$_c"; else printf '%s  (as root)' "$_c"; fi
+}
+
+try_enable_extension() {
+  have gnome-extensions || return 1
+  is_root && return 1
+  [ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ] || [ -S "/run/user/$(id -u 2>/dev/null)/bus" ] || return 1
+  gnome-extensions enable "$APPINDICATOR_UUID" >/dev/null 2>&1
+}
+
+# ensure_deps ALLOW_PASSWORD: the default after an install or update. Installs
+# what is missing when it can do so without a surprise (root, passwordless
+# sudo, or a terminal where sudo may ask once), else prints one line saying
+# how to finish. Never fails the install.
+ensure_deps() {
+  PRIV=$(priv_mode "$1")
+  plan_deps 0
+  if [ -z "$PLAN_MISSING" ]; then
+    say "Runtime dependencies: all present."
+    return 0
+  fi
+  if [ -z "$PLAN_PKGS" ]; then
+    say "Some optional pieces (${PLAN_UNAVAIL# }) are not available from your repositories; TokenMon still works, sign-in may need an API key or browser cookies."
+    return 0
+  fi
+  if [ -z "$PLAN_MGR" ]; then
+    say "To finish setting up TokenMon, install with your package manager: $PLAN_PKGS"
+    return 0
+  fi
+  if [ "$PRIV" = none ]; then
+    _ext=""
+    [ "$PLAN_NEEDS_EXT" -eq 1 ] && _ext="; then log out and in and run: gnome-extensions enable $APPINDICATOR_UUID"
+    if [ "$ACTION" = update ]; then
+      warn "new runtime pieces are needed; run once: $(manual_cmd)$_ext"
+    else
+      say "To finish setting up TokenMon (sign-in, tray), run once:  $(manual_cmd)$_ext"
+    fi
+    return 0
+  fi
+  say "Setting up what TokenMon needs: $PLAN_PKGS"
+  # shellcheck disable=SC2046
+  if run_priv $(install_cmd_exec); then
+    say "Runtime dependencies installed."
+  else
+    warn "installing $PLAN_PKGS failed; TokenMon is installed, some features may be unavailable. To retry: $(manual_cmd)"
+    return 0
+  fi
+  if [ "$PLAN_NEEDS_EXT" -eq 1 ]; then
+    if try_enable_extension; then
+      say "Tray extension enabled; log out and back in once if the tray icon does not appear."
+    else
+      say "Tray: log out and back in, then run: gnome-extensions enable $APPINDICATOR_UUID"
+    fi
+  fi
+  return 0
 }
 
 # tray_hint PACKAGE_MANAGER: the tray note for the current desktop.
@@ -378,7 +610,7 @@ tray_hint() {
     *:gnome:* | *:gnome-classic:* | *:gnome-flashback:*)
       say "  tray: GNOME shows tray icons only with the AppIndicator extension. Install and enable it, then log out and in:"
       [ -n "$_ext_cmd" ] && say "        sudo $_ext_cmd"
-      say "        gnome-extensions enable appindicatorsupport@rgcjonas.gmail.com"
+      say "        gnome-extensions enable $APPINDICATOR_UUID"
       say "        (without it TokenMon opens its panel as a normal window and shows a one-time hint)"
       ;;
     *:kde:* | *:plasma:*) say "  tray: KDE Plasma supports tray icons natively." ;;
@@ -392,55 +624,35 @@ tray_hint() {
   esac
 }
 
+# check_deps: --check-deps. Reports; installs only with --install-deps or a
+# yes at a terminal prompt.
 check_deps() {
+  PRIV=$(priv_mode 1)
   read_os_release
-  _fam=$(distro_family)
-  _mgr=$(pkg_manager "$_fam")
-  say "Checking runtime dependencies (${OS_NAME:-unknown distro}, family: $_fam, desktop: $(desktop_names)):"
-  _missing=""
-  if have_lib libwebkit2gtk-4.1; then
-    say "  ok       WebKitGTK 4.1 (web sign-in)"
-  else
-    _p=$(webkit_pkg "$_fam")
-    say "  missing  WebKitGTK 4.1 (needed for the sign-in window; without it use API keys or browser cookies)"
-    [ -n "$_p" ] && _missing="$_missing $_p"
-  fi
-  if have_prog gnome-keyring-daemon kwalletd5 kwalletd6 keepassxc kwalletd; then
-    say "  ok       Secret Service provider (stores your sign-in)"
-  else
-    _p=$(keyring_pkg "$_fam")
-    say "  missing  Secret Service provider such as GNOME Keyring, KWallet or KeePassXC (without one TokenMon cannot store a sign-in)"
-    [ -n "$_p" ] && _missing="$_missing $_p"
-  fi
-  tray_hint "$_mgr"
-  [ -n "$_missing" ] || return 0
-  _missing=${_missing# }
-  if [ -z "$_mgr" ]; then
-    say "  Install these with your package manager: $_missing"
+  say "Checking runtime dependencies (${OS_NAME:-unknown distro}, family: $(distro_family), desktop: $(desktop_names)):"
+  plan_deps 1
+  tray_hint "$PLAN_MGR"
+  [ -n "$PLAN_PKGS" ] || return 0
+  if [ -z "$PLAN_MGR" ]; then
+    say "  Install these with your package manager: $PLAN_PKGS"
     return 0
   fi
-  _cmd=$(pkg_install_cmd "$_mgr" "$_missing")
-  if is_root; then _full="$_cmd"; elif have sudo; then _full="sudo $_cmd"; else _full="$_cmd  (as root)"; fi
+  _full=$(manual_cmd)
   say "  To install what is missing:  $_full"
   dry && return 0
-  # Packages are installed only on request: --install-deps, or a yes at the
-  # prompt on a terminal. --yes alone never installs packages.
   _go=0
   [ "$INSTALL_DEPS" -eq 1 ] && _go=1
   if [ "$_go" -eq 0 ] && [ "$YES" -eq 0 ] && [ -t 0 ]; then
     ask "Run it now?" && _go=1
   fi
   [ "$_go" -eq 1 ] || return 0
-  say "Running: $_full"
-  # shellcheck disable=SC2086
-  if is_root; then
-    $_cmd || warn "dependency install failed; TokenMon is installed, some features may be unavailable"
-  elif have sudo; then
-    # shellcheck disable=SC2086
-    sudo $_cmd || warn "dependency install failed; TokenMon is installed, some features may be unavailable"
-  else
-    warn "root is needed to install packages and sudo is not available"
+  if [ "$PRIV" = none ]; then
+    warn "root is needed to install packages (no root, no passwordless sudo, no terminal for sudo)"
+    return 0
   fi
+  say "Running: $_full"
+  # shellcheck disable=SC2046
+  run_priv $(install_cmd_exec) || warn "dependency install failed; TokenMon is installed, some features may be unavailable"
   return 0
 }
 
@@ -514,6 +726,8 @@ install_tree() {
   if [ -n "$_old" ] && [ "$FORCE" -eq 0 ]; then
     if [ "$_old" = "$NEW_VERSION" ]; then
       say "TokenMon $NEW_VERSION is already installed in $PREFIX (use --force to reinstall)."
+      # Still finish the runtime setup: a rerun is how people fix a missing piece.
+      if [ "$NO_DEPS" -eq 0 ] && ! dry; then ensure_deps 1; fi
       printf 'RESULT: ok %s\n' "$NEW_VERSION"
       exit 0
     fi
@@ -687,6 +901,7 @@ do_fetch_and_install() {
   if [ -n "$_cur" ] && [ "$FORCE" -eq 0 ]; then
     if [ "$_cur" = "$_ver" ]; then
       say "TokenMon is up to date."
+      if [ "$NO_DEPS" -eq 0 ] && ! dry; then ensure_deps 0; fi
       printf 'RESULT: ok %s\n' "$_cur"
       exit 0
     fi
@@ -808,8 +1023,9 @@ case "$ACTION" in
     do_fetch_and_install
     if ! dry; then
       path_hint
-      # The in-app updater must never install packages: deps are only reported.
-      if [ "$NO_DEPS" -eq 0 ]; then INSTALL_DEPS=0; YES=1; check_deps; fi
+      # The in-app updater never prompts: it installs newly required pieces
+      # only with root or passwordless sudo, else it warns.
+      if [ "$NO_DEPS" -eq 0 ]; then ensure_deps 0; fi
       printf 'RESULT: ok %s\n' "$NEW_VERSION"
     fi
     ;;
@@ -828,7 +1044,10 @@ case "$ACTION" in
     fi
     if ! dry; then
       path_hint
-      if [ "$NO_DEPS" -eq 0 ]; then check_deps; fi
+      if [ "$NO_DEPS" -eq 0 ]; then
+        ensure_deps 1
+        is_gnome_needing_extension || tray_hint ""
+      fi
       next_steps
       printf 'RESULT: ok %s\n' "$NEW_VERSION"
     fi
