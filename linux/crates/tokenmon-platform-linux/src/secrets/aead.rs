@@ -158,8 +158,10 @@ impl AeadEncryptor {
             Some(k) if k.len() == KEY_LEN => k,
             Some(_) => return Err(CryptError("stored key has the wrong length".into())),
             None if create => {
-                let fresh = Zeroizing::new(ChaCha20Poly1305::generate_key(&mut OsRng).to_vec());
-                self.record(self.keys.store_key(&fresh))?;
+                let fresh = self.record(self.keys.provision_key())?;
+                if fresh.len() != KEY_LEN {
+                    return Err(CryptError("provisioned key has the wrong length".into()));
+                }
                 fresh
             }
             None => return Err(CryptError("the vault key is missing".into())),

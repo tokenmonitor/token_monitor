@@ -243,7 +243,7 @@ msgstr ""
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr ""
 
-#: linux/crates/tokenmon-platform-linux/src/secrets/key_store.rs:43
+#: linux/crates/tokenmon-platform-linux/src/secrets/key_store.rs:45
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr ""
 
@@ -1319,7 +1319,7 @@ msgstr ""
 msgid "The signature could not be checked."
 msgstr ""
 
-#: linux/crates/tokenmon-platform-linux/src/secrets/key_store.rs:40
+#: linux/crates/tokenmon-platform-linux/src/secrets/key_store.rs:42
 msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
 msgstr ""
 
@@ -1403,7 +1403,7 @@ msgstr ""
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr ""
 
-#: linux/crates/tokenmon-platform-linux/src/secrets/key_store.rs:34
+#: linux/crates/tokenmon-platform-linux/src/secrets/key_store.rs:36
 msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
 msgstr ""
 
@@ -1603,7 +1603,7 @@ msgstr ""
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr ""
 
-#: linux/crates/tokenmon-platform-linux/src/secrets/key_store.rs:37
+#: linux/crates/tokenmon-platform-linux/src/secrets/key_store.rs:39
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr ""
 

@@ -4,6 +4,8 @@ use std::sync::Mutex;
 use std::sync::PoisonError;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
+use chacha20poly1305::ChaCha20Poly1305;
+use chacha20poly1305::aead::{KeyInit, OsRng};
 use thiserror::Error;
 use tokenmon_core::tr;
 use zeroize::Zeroizing;
@@ -62,6 +64,21 @@ pub trait KeyStore: Send + Sync {
     /// # Errors
     /// [`KeyStoreError`] when the store cannot be written.
     fn store_key(&self, key: &[u8]) -> Result<(), KeyStoreError>;
+
+    /// Creates the vault key for the first `protect` and returns it.
+    ///
+    /// The default draws a random 32-byte key and stores it. A store whose key
+    /// is derived rather than stored (the machine key) overrides this to
+    /// return the derived key, so the caller always holds the key the store
+    /// will hand back after a restart.
+    ///
+    /// # Errors
+    /// [`KeyStoreError`] when the key cannot be stored.
+    fn provision_key(&self) -> Result<Zeroizing<Vec<u8>>, KeyStoreError> {
+        let fresh = Zeroizing::new(ChaCha20Poly1305::generate_key(&mut OsRng).to_vec());
+        self.store_key(&fresh)?;
+        Ok(fresh)
+    }
 }
 
 /// In-memory [`KeyStore`] for tests, with injectable failures and call counts.

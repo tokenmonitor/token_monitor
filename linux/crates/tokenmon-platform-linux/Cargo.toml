@@ -20,6 +20,9 @@ tracing = { workspace = true }
 rustix = { workspace = true, features = ["process", "fs"] }
 tempfile = { workspace = true }
 chacha20poly1305 = { workspace = true }
+# Machine-key fallback: HKDF-SHA256 over the machine id.
+hkdf = "0.12"
+sha2 = { workspace = true }
 oo7 = { workspace = true }
 zbus = { workspace = true }
 futures = { workspace = true }
