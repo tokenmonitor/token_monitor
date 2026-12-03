@@ -37,10 +37,10 @@ pub struct Pixmap {
 /// ```
 #[must_use]
 pub fn to_pixmap(bitmap: &TrayBitmap) -> Pixmap {
-    let argb = bitmap
-        .rgba
-        .chunks_exact(4)
-        .flat_map(|p| [p[3], p[0], p[1], p[2]])
+    let (pixels, _) = bitmap.rgba.as_chunks::<4>();
+    let argb = pixels
+        .iter()
+        .flat_map(|[r, g, b, a]| [*a, *r, *g, *b])
         .collect();
     Pixmap {
         size: i32::try_from(bitmap.size).unwrap_or(i32::MAX),
