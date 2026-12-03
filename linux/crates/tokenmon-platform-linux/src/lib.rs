@@ -7,5 +7,6 @@
 //! session lacks it (no Secret Service, no tray watcher, no portal).
 
 pub mod desktop;
+pub mod notify;
 pub mod paths;
 pub mod secrets;
