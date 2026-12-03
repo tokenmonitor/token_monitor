@@ -1,0 +1,37 @@
+[package]
+name = "tokenmon-signin"
+description = "TokenMon Linux web sign-in helper: a WebKitGTK 4.1 window in its own process, driven over stdio JSON lines"
+version = "1.16.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/tokenmonitor/token_monitor"
+publish = false
+
+# Its own workspace and lockfile: wry pulls gtk 0.19, which cannot share a
+# lockfile with the tray's gtk 0.18 in the root workspace (see the root
+# Cargo.toml `exclude`). Only the portable protocol crate is shared, by path.
+[workspace]
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lib]
+name = "tokenmon_signin"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tokenmon-signin"
+path = "src/main.rs"
+
+[dependencies]
+tokenmon-signin-protocol = { path = "../tokenmon-signin-protocol" }
+
+# The browser only builds on Linux; the portable parts (arguments, frame
+# classification, decision handshake) build and test everywhere.
+[target.'cfg(target_os = "linux")'.dependencies]
+# WebKitGTK 4.1 (libsoup 3) through webkit2gtk 3.x; ephemeral store via
+# `with_incognito`, cookies via `WebView::cookies`.
+wry = "0.58"
+gtk = "0.19"
+webkit2gtk = "3"
