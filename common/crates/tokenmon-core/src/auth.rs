@@ -19,8 +19,16 @@ pub const AUTH_FAILURE_THRESHOLD: u32 = 3;
 /// What the user is told when a sign-in cannot be saved because the encrypted
 /// credential vault is unavailable (decision #38: credentials are never stored
 /// unencrypted, so the save fails instead).
+#[cfg(not(target_os = "linux"))]
 pub const VAULT_UNAVAILABLE_MESSAGE: &str = crate::tr_noop!(
     "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+);
+
+/// The same message on Linux, where the vault key lives in the Secret Service
+/// (decision #38).
+#[cfg(target_os = "linux")]
+pub const VAULT_UNAVAILABLE_MESSAGE: &str = crate::tr_noop!(
+    "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
 );
 
 /// [`VAULT_UNAVAILABLE_MESSAGE`] in the current language.
