@@ -17,10 +17,14 @@ name: Linux release
 # tags and tokenmon-linux-* assets, so Mac, Windows and Linux never mix.
 #
 # tokenmon is linked against glibc 2.28 (cargo-zigbuild) so one tarball runs on
-# RHEL/Rocky/Alma 8+, Ubuntu 20.04+ and Debian 11+; the WebKitGTK sign-in helper
-# is built on ubuntu (it needs a newer distro anyway) and ships in the same
-# tarball under lib/tokenmon/. x86_64 builds on ubuntu-latest, aarch64 natively
-# on ubuntu-24.04-arm.
+# RHEL/Rocky/Alma 8+, Ubuntu 20.04+ and Debian 11+. The web sign-in needs
+# WebKitGTK, which comes in two ABIs, so two helpers ship in the same tarball
+# under lib/tokenmon/: tokenmon-signin (WebKitGTK 4.1, built on ubuntu-22.04:
+# Ubuntu 24.04, Debian 12+, Fedora, RHEL 10) and tokenmon-signin-webkit40
+# (WebKitGTK 4.0, built inside rockylinux:8: RHEL/Rocky/Alma 8 and 9, Ubuntu
+# 22.04, Debian 11/12). The app starts the first and falls back to the second.
+# A missing helper fails the release. x86_64 builds on x86 runners, aarch64
+# natively on arm runners.
 #
 # A manual run (workflow_dispatch) builds the same files and creates no release.
 # Every third-party action is pinned to a full commit SHA (version in the
@@ -119,12 +123,117 @@ jobs:
       contents: read
     uses: ./.github/workflows/linux-ci.yml
 
-  build:
-    name: Build ${{ matrix.arch }}
+  # The two sign-in helpers (own workspaces and lockfiles), one job each so the
+  # 4.0 one can build inside rockylinux:8. Their artifacts feed `build`.
+  helper41:
+    name: Sign-in helper, WebKitGTK 4.1 (${{ matrix.arch }})
     needs: [version, gates]
-    # Runs after the gates pass, or without them on a dry run that skips them.
     if: >-
       always() && needs.version.result == 'success' &&
+      (needs.gates.result == 'success' ||
+       (needs.gates.result == 'skipped' && needs.version.outputs.gates != 'true'))
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-22.04
+          - arch: aarch64
+            runner: ubuntu-22.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master (2026-10-16)
+        with:
+          toolchain: ${{ needs.version.outputs.toolchain }}
+
+      - name: Install WebKitGTK 4.1 development files
+        run: bash linux/scripts/deps.sh helper
+
+      - name: Build the helper
+        working-directory: linux/crates/tokenmon-signin
+        run: |
+          set -euo pipefail
+          cargo build --locked --release
+          ldd target/release/tokenmon-signin | tee "$RUNNER_TEMP/ldd.txt"
+          grep -q 'libwebkit2gtk-4.1.so.0' "$RUNNER_TEMP/ldd.txt"
+          target/release/tokenmon-signin --version
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signin-webkit41-${{ matrix.arch }}
+          path: linux/crates/tokenmon-signin/target/release/tokenmon-signin
+          if-no-files-found: error
+          retention-days: 14
+
+  helper40:
+    name: Sign-in helper, WebKitGTK 4.0 (${{ matrix.arch }}, rockylinux:8)
+    needs: [version, gates]
+    if: >-
+      always() && needs.version.result == 'success' &&
+      (needs.gates.result == 'success' ||
+       (needs.gates.result == 'skipped' && needs.version.outputs.gates != 'true'))
+    runs-on: ${{ matrix.runner }}
+    container: rockylinux:8
+    timeout-minutes: 60
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-latest
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    steps:
+      - name: Install build dependencies
+        run: |
+          set -euo pipefail
+          dnf install -y dnf-plugins-core
+          dnf config-manager --set-enabled powertools || true
+          dnf install -y git gcc gcc-c++ make pkgconf-pkg-config curl ca-certificates \
+            webkit2gtk3-devel gtk3-devel libsoup-devel openssl-devel
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Rust (rustup, minimal profile)
+        env:
+          TOOLCHAIN: ${{ needs.version.outputs.toolchain }}
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal \
+            --default-toolchain "$TOOLCHAIN"
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: Build the helper
+        working-directory: linux/crates/tokenmon-signin/webkit40
+        run: |
+          set -euo pipefail
+          cargo build --locked --release
+          ldd target/release/tokenmon-signin-webkit40 | tee "$RUNNER_TEMP/ldd.txt"
+          grep -q 'libwebkit2gtk-4.0.so.37' "$RUNNER_TEMP/ldd.txt"
+          target/release/tokenmon-signin-webkit40 --version
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signin-webkit40-${{ matrix.arch }}
+          path: linux/crates/tokenmon-signin/webkit40/target/release/tokenmon-signin-webkit40
+          if-no-files-found: error
+          retention-days: 14
+
+  build:
+    name: Build ${{ matrix.arch }}
+    needs: [version, gates, helper41, helper40]
+    # Runs after the gates pass, or without them on a dry run that skips them,
+    # and only when both sign-in helpers were built.
+    if: >-
+      always() && needs.version.result == 'success' &&
+      needs.helper41.result == 'success' && needs.helper40.result == 'success' &&
       (needs.gates.result == 'success' ||
        (needs.gates.result == 'skipped' && needs.version.outputs.gates != 'true'))
     runs-on: ${{ matrix.runner }}
@@ -150,24 +259,36 @@ jobs:
           toolchain: ${{ needs.version.outputs.toolchain }}
           targets: ${{ matrix.arch }}-unknown-linux-gnu
 
-      - name: Install dependencies (Slint libraries, WebKitGTK for the helper, packaging tools, zig)
-        run: bash linux/scripts/deps.sh all
+      - name: Install dependencies (Slint libraries, packaging tools, zig)
+        run: |
+          set -euo pipefail
+          bash linux/scripts/deps.sh build
+          bash linux/scripts/deps.sh tools
 
       - uses: taiki-e/install-action@c509219cf42fba86913069efd0ade2458c59337b # v2.90.1
         with:
           tool: cargo-zigbuild@${{ env.CARGO_ZIGBUILD_VERSION }}
 
-      - name: Build the sign-in helper (own workspace, ubuntu glibc)
+      # A missing helper is a release error, not a warning.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: signin-webkit4*-${{ matrix.arch }}
+          path: helpers
+
+      - name: Require both sign-in helpers
         id: helper
         run: |
           set -euo pipefail
-          test -f linux/crates/tokenmon-signin/Cargo.toml || { echo "::error::linux/crates/tokenmon-signin is missing; the release needs the sign-in helper"; exit 1; }
-          (cd linux/crates/tokenmon-signin && cargo build --locked --release)
-          echo "path=$PWD/linux/crates/tokenmon-signin/target/release/tokenmon-signin" >> "$GITHUB_OUTPUT"
+          for f in "helpers/signin-webkit41-$ARCH/tokenmon-signin" "helpers/signin-webkit40-$ARCH/tokenmon-signin-webkit40"; do
+            test -f "$f" || { echo "::error::the release needs $f (the sign-in helper for one WebKitGTK ABI)"; exit 1; }
+          done
+          echo "path41=$PWD/helpers/signin-webkit41-$ARCH/tokenmon-signin" >> "$GITHUB_OUTPUT"
+          echo "path40=$PWD/helpers/signin-webkit40-$ARCH/tokenmon-signin-webkit40" >> "$GITHUB_OUTPUT"
 
       - name: make package (glibc ${{ env.GLIBC_BASELINE }} baseline)
         env:
-          SIGNIN: ${{ steps.helper.outputs.path }}
+          SIGNIN: ${{ steps.helper.outputs.path41 }}
+          SIGNIN40: ${{ steps.helper.outputs.path40 }}
         run: make -C linux package ARCH="$ARCH" PORTABLE=1 GLIBC="$GLIBC_BASELINE"
 
       - name: Check the GLIBC symbol versions of tokenmon
@@ -178,7 +299,7 @@ jobs:
           set -euo pipefail
           out=target/linux-package
           tar -tzf "$out/tokenmon-linux-$VERSION-$ARCH.tar.gz" | tee "$RUNNER_TEMP/files.txt"
-          for f in install.sh bin/tokenmon lib/tokenmon/tokenmon-signin share/applications/tokenmon.desktop \
+          for f in install.sh bin/tokenmon lib/tokenmon/tokenmon-signin lib/tokenmon/tokenmon-signin-webkit40 share/applications/tokenmon.desktop \
                    share/metainfo/xyz.tokenmon.TokenMon.metainfo.xml share/icons/hicolor/256x256/apps/tokenmon.png; do
             grep -q "tokenmon-linux-$VERSION-$ARCH/$f\$" "$RUNNER_TEMP/files.txt" || { echo "::error::tarball lacks $f"; exit 1; }
           done
