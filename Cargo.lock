@@ -6226,7 +6226,9 @@ dependencies = [
 name = "tokenmon-platform-linux"
 version = "1.16.0"
 dependencies = [
+ "rustix 1.1.6",
  "tempfile",
+ "thiserror 2.0.21",
  "tokenmon-core",
  "tokenmon-platform",
  "tracing",

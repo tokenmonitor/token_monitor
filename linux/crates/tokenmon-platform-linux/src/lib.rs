@@ -5,3 +5,5 @@
 //! D-Bus and socket glue talks to a live session. Nothing here needs a
 //! particular desktop: every service degrades to a clear, typed error when the
 //! session lacks it (no Secret Service, no tray watcher, no portal).
+
+pub mod paths;
