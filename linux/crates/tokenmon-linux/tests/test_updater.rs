@@ -202,3 +202,67 @@ fn test_channel_and_script_location() {
         Some(Ok("2.0.0".to_owned()))
     );
 }
+
+/// The real runner executes the script with `sh`, collects stdout and stderr
+/// and reports the exit status.
+#[tokio::test]
+async fn test_process_runner_collects_output_and_status() {
+    use tokenmon_linux::updater::ProcessScriptRunner;
+    let dir = tempfile::tempdir().expect("tempdir");
+    let script = dir.path().join("install.sh");
+    std::fs::write(
+        &script,
+        "echo \"args: $*\"\necho oops >&2\necho 'RESULT: ok 9.9.9'\nexit 3\n",
+    )
+    .expect("script");
+    let outcome = ProcessScriptRunner
+        .run(&script, &["--update", "--yes"])
+        .await
+        .expect("runs");
+    assert!(!outcome.success, "exit 3 is a failure");
+    assert!(outcome.lines.iter().any(|l| l == "args: --update --yes"));
+    assert!(outcome.lines.iter().any(|l| l == "oops"));
+    assert_eq!(parse_result(&outcome.lines), Some(Ok("9.9.9".to_owned())));
+    assert!(
+        ProcessScriptRunner
+            .run(&dir.path().join("missing.sh"), &[])
+            .await
+            .expect("sh still starts")
+            .lines
+            .iter()
+            .any(|l| l.contains("missing.sh"))
+    );
+}
+
+/// The real relauncher starts the executable detached and with
+/// `--background`; a missing executable is an error.
+#[test]
+fn test_detached_relauncher_starts_the_exe_with_background() {
+    use std::os::unix::fs::PermissionsExt;
+    use tokenmon_linux::updater::DetachedRelauncher;
+    let dir = tempfile::tempdir().expect("tempdir");
+    let marker = dir.path().join("marker");
+    let exe = dir.path().join("fake-tokenmon");
+    std::fs::write(
+        &exe,
+        format!("#!/bin/sh\necho \"$@\" > '{}'\n", marker.display()),
+    )
+    .expect("exe");
+    std::fs::set_permissions(&exe, std::fs::Permissions::from_mode(0o755)).expect("chmod");
+    DetachedRelauncher.relaunch(&exe).expect("starts");
+    for _ in 0..100 {
+        if marker.exists() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+    assert_eq!(
+        std::fs::read_to_string(&marker).expect("marker").trim(),
+        "--background"
+    );
+    assert!(
+        DetachedRelauncher
+            .relaunch(&dir.path().join("nope"))
+            .is_err()
+    );
+}

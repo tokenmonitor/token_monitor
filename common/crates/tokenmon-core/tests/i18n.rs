@@ -1,6 +1,6 @@
 #![allow(missing_docs)]
 
-use tokenmon_core::i18n::{Catalog, LOCALES, bundled, fill, resolve, tr, with_language};
+use tokenmon_core::i18n::{Catalog, LOCALES, Locale, bundled, fill, resolve, tr, with_language};
 
 /// Every language the project promises is listed once, English first.
 #[test]
@@ -122,4 +122,33 @@ fn test_picker_flag_key_and_name_label() {
     for loc in &LOCALES {
         assert_eq!(loc.country().len(), 2, "{}", loc.code);
     }
+}
+
+/// Picker labels carry the flag and both names (once for English), the flag
+/// maps to a lowercase country key, and lookup by code works.
+#[test]
+fn test_picker_labels_and_country_keys() {
+    let en = Locale::by_code("en").expect("English");
+    assert_eq!(en.name_label(), "English");
+    assert_eq!(en.label(), "🇺🇸 English");
+    assert_eq!(en.country(), "us");
+    let de = Locale::by_code("de").expect("German");
+    assert_eq!(de.name_label(), "German / Deutsch");
+    assert_eq!(de.label(), "🇩🇪 German / Deutsch");
+    assert_eq!(de.country(), "de");
+    assert!(Locale::by_code("xx").is_none());
+    for l in LOCALES {
+        assert_eq!(l.country().len(), 2, "{}", l.code);
+    }
+}
+
+/// An empty catalog reports empty; a parsed one reports its entries.
+#[test]
+fn test_catalog_size_helpers() {
+    let empty = Catalog::parse("");
+    assert!(empty.is_empty());
+    assert_eq!(empty.len(), 0);
+    let one = Catalog::parse("msgid \"a\"\nmsgstr \"b\"\n");
+    assert!(!one.is_empty());
+    assert_eq!(one.len(), 1);
 }
