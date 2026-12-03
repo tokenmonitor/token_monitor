@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! System language detection: environment precedence, locale.conf parsing and tag conversion.
 
 use std::collections::HashMap;

@@ -34,7 +34,7 @@ pub use auth::{
     AUTH_FAILURE_THRESHOLD, AuthConfig, AuthEvent, AuthEventListener, AuthSession,
     AuthSessionState, CredentialKey, CredentialKind, CredentialStore, CredentialStoreError,
     InMemoryCredentialStore, SessionGeneration, VAULT_UNAVAILABLE_MESSAGE,
-    vault_unavailable_message,
+    set_platform_vault_message, vault_unavailable_message,
 };
 pub use auth_session::{
     BrowserStateCleaner, CapturedSession, CookieAuthSession, ProviderAuthSession,

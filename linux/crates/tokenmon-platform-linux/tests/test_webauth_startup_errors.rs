@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! Start-up failures are typed, translated and name the package to install.
 
 mod webauth_fake;

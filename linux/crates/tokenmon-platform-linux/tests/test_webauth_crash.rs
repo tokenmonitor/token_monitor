@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! The helper dies mid-session.
 
 mod webauth_fake;

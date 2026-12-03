@@ -1,3 +1,4 @@
+#![cfg(unix)]
 #![allow(missing_docs)]
 
 use tokenmon_app::tray::Rect;

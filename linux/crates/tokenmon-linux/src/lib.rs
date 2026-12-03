@@ -2,6 +2,8 @@
 //! `common/`. Decisions live in this library's portable modules; the
 //! desktop glue (tray, panel window) is kept thin.
 
+#![cfg(unix)]
+
 pub mod anchor;
 pub mod dialog;
 pub mod services;

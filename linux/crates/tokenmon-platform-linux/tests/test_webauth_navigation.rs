@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! Navigation policy answers and enforcement.
 
 mod webauth_fake;

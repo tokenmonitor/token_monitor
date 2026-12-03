@@ -11,7 +11,9 @@ publish.workspace = true
 [lints]
 workspace = true
 
-[dependencies]
+# Everything here is Unix-only: the crate compiles to nothing on Windows so
+# the root workspace still builds there.
+[target.'cfg(unix)'.dependencies]
 tokenmon-core = { workspace = true }
 tokenmon-platform = { workspace = true }
 tokenmon-signin-protocol = { workspace = true }

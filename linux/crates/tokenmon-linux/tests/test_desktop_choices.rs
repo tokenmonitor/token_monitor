@@ -1,3 +1,4 @@
+#![cfg(unix)]
 #![allow(missing_docs)]
 
 use tokenmon_linux::anchor::{PanelSide, panel_always_dark, panel_side_for};

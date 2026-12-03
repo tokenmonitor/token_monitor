@@ -1,3 +1,4 @@
+#![cfg(unix)]
 #![allow(missing_docs)]
 
 use tokenmon_linux::tray_model::{PIXMAP_SIZES, Row, panel_theme, render_pixmaps, rows, to_pixmap};

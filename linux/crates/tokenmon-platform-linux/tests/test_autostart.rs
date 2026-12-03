@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! XDG autostart entry: rendering, Exec quoting, state reading and the login-item service.
 
 use std::path::{Path, PathBuf};

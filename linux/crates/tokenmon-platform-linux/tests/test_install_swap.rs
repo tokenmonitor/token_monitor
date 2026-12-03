@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! In-place executable replacement.
 
 use std::os::unix::fs::PermissionsExt;

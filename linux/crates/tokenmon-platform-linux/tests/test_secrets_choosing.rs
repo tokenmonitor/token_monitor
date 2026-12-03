@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! The machine-key fallback and the key-source chooser, with fakes only.
 
 use std::os::unix::fs::PermissionsExt;

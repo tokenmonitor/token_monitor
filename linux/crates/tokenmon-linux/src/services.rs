@@ -61,3 +61,14 @@ pub fn xdg_open(url: &str) {
         tracing::warn!(error = %e, "xdg-open failed");
     }
 }
+
+/// The Settings > Accounts privacy note for Linux (the shared one describes
+/// the Windows data-protection store).
+pub const PRIVACY_NOTE: &str = tokenmon_core::tr_noop!(
+    "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted on this computer (with a key kept in your system keyring when there is one). It is sent only to the provider it belongs to, and signing out deletes it."
+);
+
+/// The "vault unavailable" wording that names the keyring.
+pub const VAULT_UNAVAILABLE: &str = tokenmon_core::tr_noop!(
+    "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+);

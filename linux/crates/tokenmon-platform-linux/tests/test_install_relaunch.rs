@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! Relaunch command, pid waiting and the detached launcher.
 
 use std::cell::Cell;

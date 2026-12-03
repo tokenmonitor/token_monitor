@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! Theme parsers, source precedence and the watcher, with a fake portal and fake sources.
 
 use std::sync::{Arc, Mutex};

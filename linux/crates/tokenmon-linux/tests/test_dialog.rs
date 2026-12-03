@@ -1,3 +1,4 @@
+#![cfg(unix)]
 #![allow(missing_docs)]
 
 use tokenmon_linux::dialog::{dialog_args, no_tray_message, parse_dialog_args};

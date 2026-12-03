@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! Timeouts: a helper that never starts, and a window left open too long.
 
 mod webauth_fake;

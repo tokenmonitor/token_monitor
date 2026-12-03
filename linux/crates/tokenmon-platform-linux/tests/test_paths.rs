@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! XDG path resolution, runtime-directory privacy and owner-only creation.
 
 use std::collections::HashMap;

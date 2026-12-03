@@ -19,22 +19,30 @@ pub const AUTH_FAILURE_THRESHOLD: u32 = 3;
 /// What the user is told when a sign-in cannot be saved because the encrypted
 /// credential vault is unavailable (decision #38: credentials are never stored
 /// unencrypted, so the save fails instead).
-#[cfg(not(target_os = "linux"))]
 pub const VAULT_UNAVAILABLE_MESSAGE: &str = crate::tr_noop!(
     "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 );
 
-/// The same message on Linux, where the vault key lives in the Secret Service
-/// (decision #38).
-#[cfg(target_os = "linux")]
-pub const VAULT_UNAVAILABLE_MESSAGE: &str = crate::tr_noop!(
-    "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
-);
+/// The message id a shell chose for its own platform, when it differs from
+/// the default (Linux names the keyring).
+static PLATFORM_VAULT_MESSAGE: std::sync::OnceLock<&'static str> = std::sync::OnceLock::new();
 
-/// [`VAULT_UNAVAILABLE_MESSAGE`] in the current language.
+/// Makes [`vault_unavailable_message`] use `msgid` (an English message id, in
+/// the catalog) instead of the default wording. Set once at startup by a
+/// shell whose secure store is not the Windows one; later calls are ignored.
+pub fn set_platform_vault_message(msgid: &'static str) {
+    let _ = PLATFORM_VAULT_MESSAGE.set(msgid);
+}
+
+/// The vault-unavailable message in the current language, in the platform's
+/// own wording when the shell registered one.
 #[must_use]
 pub fn vault_unavailable_message() -> String {
-    crate::i18n::tr(VAULT_UNAVAILABLE_MESSAGE).into_owned()
+    let msgid = PLATFORM_VAULT_MESSAGE
+        .get()
+        .copied()
+        .unwrap_or(VAULT_UNAVAILABLE_MESSAGE);
+    crate::i18n::tr(msgid).into_owned()
 }
 
 /// Whether a stored value is a secret (encrypted vault) or plain (file).

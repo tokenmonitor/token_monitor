@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! One window per provider; sign-out closes it.
 
 mod webauth_fake;

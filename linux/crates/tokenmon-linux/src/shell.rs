@@ -59,7 +59,7 @@ use tokenmon_ui::settings::{NativeSaveDialog, SettingsViewModel};
 use tokenmon_ui::tray_icon::TaskbarTheme;
 
 use crate::anchor::{anchor_from_click, fallback_anchor, panel_always_dark, panel_side_for};
-use crate::services::{HttpsOpener, NoDesktopVerb, xdg_open};
+use crate::services::{HttpsOpener, NoDesktopVerb, PRIVACY_NOTE, VAULT_UNAVAILABLE, xdg_open};
 use crate::tray_model::{panel_theme, rows};
 use crate::updater::{
     DetachedRelauncher, LinuxUpdateInstaller, ProcessScriptRunner, linux_release_source,
@@ -521,6 +521,7 @@ impl Ui {
                 }
             },
         };
+        window.set_platform_privacy_note(tokenmon_core::i18n::tr(PRIVACY_NOTE).as_ref().into());
         refresh(&window, &self.settings_vm);
         select_opening_tab(&window, &self.settings_vm);
         apply_theme(&window, self.current_theme());
@@ -780,6 +781,8 @@ fn run_primary(paths: &LinuxPaths, show_panel: bool, version: &str) -> ExitCode 
         Ok(app) => Rc::new(app),
         Err(e) => return fail(&StartupFailure::Assembly(e.to_string())),
     };
+    // Sign-in failures name the keyring, not the Windows data-protection store.
+    tokenmon_core::set_platform_vault_message(VAULT_UNAVAILABLE);
     // The saved language, else the system's, before any text is built.
     tokenmon_app::language::init(
         &app.settings,

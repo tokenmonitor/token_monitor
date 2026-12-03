@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! The AEAD blob codec and the key-store-backed encryptor, with a fake key store.
 
 use std::sync::Arc;

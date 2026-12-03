@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! logind and NetworkManager events driven through a fake system bus into the real wake gate.
 
 use std::sync::{Arc, Mutex};

@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! Desktop and session detection from environment variables, table driven.
 
 use std::collections::HashMap;

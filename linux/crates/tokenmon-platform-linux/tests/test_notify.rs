@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! Freedesktop notifications: capability detection, call planning and the
 //! click-to-activate path, over a fake bus.
 

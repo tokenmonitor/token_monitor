@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! User-facing keyring errors: typed, translated and naming the package to install.
 
 use oo7::zbus::{self, fdo};

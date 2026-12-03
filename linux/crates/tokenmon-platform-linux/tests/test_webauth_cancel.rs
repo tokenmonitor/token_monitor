@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! Cancel from the window.
 
 mod webauth_fake;
