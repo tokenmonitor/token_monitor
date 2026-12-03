@@ -5,11 +5,11 @@ use tokenmon_platform::webauth::WebAuthError;
 /// The sign-in window could not be started.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum SignInHelperError {
-    /// No `tokenmon-signin` executable was found.
+    /// No sign-in helper executable was found.
     #[error("the tokenmon-signin helper was not found")]
     HelperMissing,
-    /// The helper could not load WebKitGTK 4.1.
-    #[error("WebKitGTK 4.1 is not installed")]
+    /// Neither helper could load its WebKitGTK (4.1 or 4.0).
+    #[error("WebKitGTK is not installed")]
     WebKitMissing,
     /// The helper found no X11 or Wayland display.
     #[error("no graphical display is available")]
@@ -24,14 +24,15 @@ pub enum SignInHelperError {
 
 impl SignInHelperError {
     /// The message to show the user, in the current language. Package names
-    /// are the ones the distributions use for WebKitGTK 4.1 (libsoup 3).
+    /// are the ones the distributions use for WebKitGTK 4.1 (libsoup 3) and
+    /// for 4.0 (libsoup 2); the helper for either one is enough.
     pub fn user_message(&self) -> String {
         match self {
             Self::HelperMissing => tokenmon_core::tr!(
-                "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+                "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install WebKitGTK: webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10)."
             ),
             Self::WebKitMissing => tokenmon_core::tr!(
-                "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+                "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
             ),
             Self::NoDisplay => tokenmon_core::tr!(
                 "Web sign-in needs a graphical session (X11 or Wayland), but none was found."

@@ -20,8 +20,14 @@ use std::io::{self, BufRead, Read};
 use serde::{Deserialize, Serialize};
 use zeroize::Zeroize;
 
-/// File name of the helper executable.
+/// File name of the helper executable built for WebKitGTK 4.1 (libsoup 3):
+/// Ubuntu 24.04 and newer, Debian 13, Fedora, RHEL 10.
 pub const HELPER_BINARY: &str = "tokenmon-signin";
+
+/// File name of the helper executable built for WebKitGTK 4.0 (libsoup 2):
+/// RHEL, Rocky and Alma 8 and 9, Ubuntu 20.04 and 22.04, Debian 11 and 12.
+/// Used when the 4.1 helper cannot start.
+pub const HELPER_BINARY_WEBKIT40: &str = "tokenmon-signin-webkit40";
 
 /// Environment variable that overrides where the app looks for the helper.
 pub const HELPER_ENV: &str = "TOKENMON_SIGNIN_HELPER";

@@ -13,7 +13,7 @@ use tokenmon_signin_protocol::{HelperMsg, HostMsg, Line, decode, encode, read_li
 use zeroize::Zeroize;
 
 use super::error::{SignInHelperError, classify_startup_failure};
-use super::locate::find_helper_in_environment;
+use super::locate::find_helpers_in_environment;
 
 /// What a [`HelperLink::recv`] produced.
 #[derive(Debug)]
@@ -48,24 +48,53 @@ pub trait HelperLink: Send {
 pub trait HelperLauncher: Send + Sync {
     /// Spawns a helper and connects to it.
     fn launch(&self) -> Result<Box<dyn HelperLink>, SignInHelperError>;
+
+    /// Spawns the next helper to try after the previous ones could not start
+    /// because WebKitGTK was missing (`attempt` is 1 for the first fallback).
+    /// `None` when there is no other helper; the default has none.
+    fn launch_fallback(
+        &self,
+        _attempt: usize,
+    ) -> Option<Result<Box<dyn HelperLink>, SignInHelperError>> {
+        None
+    }
 }
 
-/// Launches the real `tokenmon-signin` executable.
+/// Launches the real helper executables: `tokenmon-signin` (WebKitGTK 4.1)
+/// first, `tokenmon-signin-webkit40` (WebKitGTK 4.0) as the fallback.
 #[derive(Debug, Clone, Default)]
 pub struct ProcessLauncher {
-    /// Fixed helper path; `None` searches (override variable, next to the
-    /// executable, `PATH`) at every launch.
+    /// Fixed helper path (the only candidate); `None` searches (override
+    /// variable, next to the executable, `../lib/tokenmon`, `PATH`) at every
+    /// launch.
     pub helper: Option<PathBuf>,
+}
+
+impl ProcessLauncher {
+    fn candidates(&self) -> Vec<PathBuf> {
+        match &self.helper {
+            Some(path) => vec![path.clone()],
+            None => find_helpers_in_environment(),
+        }
+    }
 }
 
 impl HelperLauncher for ProcessLauncher {
     fn launch(&self) -> Result<Box<dyn HelperLink>, SignInHelperError> {
         let path = self
-            .helper
-            .clone()
-            .or_else(find_helper_in_environment)
+            .candidates()
+            .into_iter()
+            .next()
             .ok_or(SignInHelperError::HelperMissing)?;
         Ok(Box::new(ProcessLink::spawn(&path)?))
+    }
+
+    fn launch_fallback(
+        &self,
+        attempt: usize,
+    ) -> Option<Result<Box<dyn HelperLink>, SignInHelperError>> {
+        let path = self.candidates().into_iter().nth(attempt)?;
+        Some(ProcessLink::spawn(&path).map(|link| Box::new(link) as Box<dyn HelperLink>))
     }
 }
 

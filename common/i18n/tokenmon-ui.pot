@@ -91,7 +91,7 @@ msgstr ""
 msgid "Auto + Composer"
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/nav.rs:35 common/crates/tokenmon-platform/src/webauth/nav.rs:91 linux/crates/tokenmon-platform-linux/src/webauth/host.rs:81
+#: common/crates/tokenmon-platform/src/webauth/nav.rs:35 common/crates/tokenmon-platform/src/webauth/nav.rs:91 linux/crates/tokenmon-platform-linux/src/webauth/host.rs:82
 msgid "Back"
 msgstr ""
 
@@ -159,7 +159,7 @@ msgstr ""
 msgid "Clear…"
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/nav.rs:36 linux/crates/tokenmon-platform-linux/src/webauth/host.rs:86 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:469 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:612
+#: common/crates/tokenmon-platform/src/webauth/nav.rs:36 linux/crates/tokenmon-platform-linux/src/webauth/host.rs:87 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:469 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:612
 msgid "Close popup"
 msgstr ""
 
@@ -367,7 +367,7 @@ msgstr ""
 msgid "Finishing…"
 msgstr ""
 
-#: linux/crates/tokenmon-platform-linux/src/webauth/host.rs:82
+#: linux/crates/tokenmon-platform-linux/src/webauth/host.rs:83
 msgid "Forward"
 msgstr ""
 
@@ -807,7 +807,7 @@ msgstr ""
 msgid "Release payload is too large"
 msgstr ""
 
-#: linux/crates/tokenmon-platform-linux/src/webauth/host.rs:83 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:454 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:770 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:600
+#: linux/crates/tokenmon-platform-linux/src/webauth/host.rs:84 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:454 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:770 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:600
 msgid "Reload"
 msgstr ""
 
@@ -1155,7 +1155,7 @@ msgstr ""
 msgid "Stats"
 msgstr ""
 
-#: linux/crates/tokenmon-platform-linux/src/webauth/host.rs:84 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:768 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:761
+#: linux/crates/tokenmon-platform-linux/src/webauth/host.rs:85 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:768 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:761
 msgid "Stop"
 msgstr ""
 
@@ -1191,8 +1191,8 @@ msgstr ""
 msgid "The OpenCode console denied access to this workspace."
 msgstr ""
 
-#: linux/crates/tokenmon-platform-linux/src/webauth/error.rs:30
-msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+#: linux/crates/tokenmon-platform-linux/src/webauth/error.rs:31
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install WebKitGTK: webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10)."
 msgstr ""
 
 #: macos/crates/tokenmon-macos/src/update.rs:177
@@ -1311,7 +1311,7 @@ msgstr ""
 msgid "The release zip is unexpectedly large."
 msgstr ""
 
-#: linux/crates/tokenmon-platform-linux/src/webauth/error.rs:40
+#: linux/crates/tokenmon-platform-linux/src/webauth/error.rs:41
 msgid "The sign-in window could not start. Try again, or restart TokenMon."
 msgstr ""
 
@@ -1543,11 +1543,11 @@ msgstr ""
 msgid "Voice"
 msgstr ""
 
-#: linux/crates/tokenmon-platform-linux/src/webauth/error.rs:33
-msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+#: linux/crates/tokenmon-platform-linux/src/webauth/error.rs:34
+msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr ""
 
-#: linux/crates/tokenmon-platform-linux/src/webauth/error.rs:36
+#: linux/crates/tokenmon-platform-linux/src/webauth/error.rs:37
 msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
 msgstr ""
 

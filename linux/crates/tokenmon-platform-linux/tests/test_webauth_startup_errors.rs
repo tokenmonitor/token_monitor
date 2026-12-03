@@ -17,7 +17,7 @@ fn message(e: WebAuthError) -> String {
     }
 }
 
-/// No helper executable: the error names both distribution packages.
+/// No helper executable: the error names the packages of every family.
 #[test]
 fn missing_helper_names_the_packages() {
     let (delegate, _e) = Recorder::new();
@@ -25,10 +25,14 @@ fn missing_helper_names_the_packages() {
         .open(config(), delegate)
         .expect_err("no helper");
     let m = message(err);
-    assert!(
-        m.contains("libwebkit2gtk-4.1-0") && m.contains("webkit2gtk4.1"),
-        "{m}"
-    );
+    for package in [
+        "libwebkit2gtk-4.1-0",
+        "webkit2gtk4.1",
+        "libwebkit2gtk-4.0-37",
+        "webkit2gtk3",
+    ] {
+        assert!(m.contains(package), "{package} missing in {m}");
+    }
 }
 
 /// The dynamic linker's failure for a missing libwebkit2gtk is recognised.
@@ -40,10 +44,14 @@ fn missing_webkit_is_classified_and_names_the_packages() {
     );
     assert_eq!(e, SignInHelperError::WebKitMissing);
     let m = e.user_message();
-    assert!(
-        m.contains("libwebkit2gtk-4.1-0") && m.contains("webkit2gtk4.1"),
-        "{m}"
-    );
+    for package in [
+        "libwebkit2gtk-4.1-0",
+        "webkit2gtk4.1",
+        "libwebkit2gtk-4.0-37",
+        "webkit2gtk3",
+    ] {
+        assert!(m.contains(package), "{package} missing in {m}");
+    }
 }
 
 /// Other exits are told apart: no display, or a generic start failure.

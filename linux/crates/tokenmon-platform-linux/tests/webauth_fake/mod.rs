@@ -44,7 +44,7 @@ impl HelperEnd {
     }
 }
 
-type Script = Box<dyn FnOnce(HelperEnd) + Send>;
+pub type Script = Box<dyn FnOnce(HelperEnd) + Send>;
 
 /// Everything a test can observe about the fake helper.
 #[derive(Clone, Default)]
@@ -129,6 +129,64 @@ impl HelperLauncher for FakeLauncher {
             from_helper,
             probe: self.probe.clone(),
         }))
+    }
+}
+
+/// Launches scripted fake helpers one after the other: the first for
+/// `launch`, the next ones for `launch_fallback` (the 4.1 helper, then the 4.0
+/// one).
+pub struct SequenceLauncher {
+    scripts: Mutex<Vec<Option<Script>>>,
+    probe: Probe,
+}
+
+impl SequenceLauncher {
+    pub fn new(scripts: Vec<Script>) -> (Arc<Self>, Probe) {
+        let probe = Probe::default();
+        (
+            Arc::new(Self {
+                scripts: Mutex::new(scripts.into_iter().map(Some).collect()),
+                probe: probe.clone(),
+            }),
+            probe,
+        )
+    }
+
+    fn start(&self, index: usize) -> Option<Result<Box<dyn HelperLink>, SignInHelperError>> {
+        let script = self
+            .scripts
+            .lock()
+            .expect("scripts lock")
+            .get_mut(index)?
+            .take()?;
+        *self.probe.launches.lock().expect("launches lock") += 1;
+        let (to_helper, helper_rx) = mpsc::channel();
+        let (helper_tx, from_helper) = mpsc::channel();
+        std::thread::spawn(move || {
+            script(HelperEnd {
+                tx: helper_tx,
+                rx: helper_rx,
+            });
+        });
+        Some(Ok(Box::new(FakeLink {
+            to_helper,
+            from_helper,
+            probe: self.probe.clone(),
+        })))
+    }
+}
+
+impl HelperLauncher for SequenceLauncher {
+    fn launch(&self) -> Result<Box<dyn HelperLink>, SignInHelperError> {
+        self.start(0)
+            .unwrap_or(Err(SignInHelperError::HelperMissing))
+    }
+
+    fn launch_fallback(
+        &self,
+        attempt: usize,
+    ) -> Option<Result<Box<dyn HelperLink>, SignInHelperError>> {
+        self.start(attempt)
     }
 }
 

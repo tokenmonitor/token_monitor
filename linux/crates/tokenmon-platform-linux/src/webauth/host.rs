@@ -34,7 +34,8 @@ impl Handle {
     }
 }
 
-/// Opens provider sign-in windows through the `tokenmon-signin` helper.
+/// Opens provider sign-in windows through the sign-in helper (the WebKitGTK
+/// 4.1 build, else the 4.0 build when 4.1 is not installed).
 ///
 /// One window per provider; a second `open` raises the existing one. Dropping
 /// the host closes its windows (the app keeps one host for its whole life).
@@ -147,9 +148,19 @@ impl WebAuthHost for LinuxWebAuthHost {
             return Ok(());
         }
         let mut link = self.launcher.launch()?;
-        if let Err(e) = start(link.as_mut(), &config, &self.options) {
+        let mut attempt = 0;
+        while let Err(e) = start(link.as_mut(), &config, &self.options) {
             link.kill();
-            return Err(e.into());
+            // The helper for another WebKitGTK ABI may still run here.
+            attempt += 1;
+            let next = match e {
+                SignInHelperError::WebKitMissing => self.launcher.launch_fallback(attempt),
+                _ => None,
+            };
+            match next {
+                Some(Ok(fallback)) => link = fallback,
+                _ => return Err(e.into()),
+            }
         }
         let (tx, rx) = mpsc::channel();
         let done = Arc::new(AtomicBool::new(false));
