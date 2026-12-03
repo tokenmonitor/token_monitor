@@ -82,14 +82,7 @@ publish() { # publish VERSION...
   printf '%s' "$_json" > "$SRV/releases.json"
 }
 publish 1.0.0
-cat > "$T/serve.py" <<'PY'
-import http.server, os, sys
-os.chdir(sys.argv[1])
-srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), http.server.SimpleHTTPRequestHandler)
-open(sys.argv[2], "w").write(str(srv.server_address[1]))
-srv.serve_forever()
-PY
-python3 "$T/serve.py" "$SRV" "$T/port" >/dev/null 2>&1 &
+python3 "$HERE/serve_release.py" "$SRV" "$T/port" >/dev/null 2>&1 &
 SERVER_PID=$!
 i=0
 while [ ! -s "$T/port" ] && [ $i -lt 50 ]; do sleep 0.1; i=$((i + 1)); done
