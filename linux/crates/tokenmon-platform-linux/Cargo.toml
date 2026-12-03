@@ -14,11 +14,13 @@ workspace = true
 [dependencies]
 tokenmon-core = { workspace = true }
 tokenmon-platform = { workspace = true }
-tokenmon-signin-protocol = { workspace = true }
 thiserror = { workspace = true }
 tracing = { workspace = true }
 rustix = { workspace = true, features = ["process", "fs"] }
 tempfile = { workspace = true }
+chacha20poly1305 = { workspace = true }
+oo7 = { workspace = true }
+tokio = { workspace = true, features = ["rt", "sync", "time"] }
 # Wipes decrypted secrets when dropped.
 zeroize = "1.8"
 

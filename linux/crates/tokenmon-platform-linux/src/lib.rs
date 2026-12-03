@@ -8,4 +8,4 @@
 
 pub mod desktop;
 pub mod paths;
-pub mod webauth;
+pub mod secrets;
