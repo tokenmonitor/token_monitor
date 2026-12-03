@@ -28,18 +28,23 @@ use tokenmon_app::tray::{
     menu_command, was_foreground,
 };
 use tokenmon_app::updates::UpdateService;
+use tokenmon_core::polling::TokioSleeper;
 use tokenmon_core::usage::Calendar;
 use tokenmon_core::{AppTheme, Clock, ProviderId, SystemClock, ThemeTracker};
 use tokenmon_platform::notify::ActivationHandler;
+use tokenmon_platform::power::{SystemEventSource, SystemWakeGate};
 use tokenmon_platform::secrets::VaultBacking;
 use tokenmon_platform::shell::{
     InstanceState, IpcMessage, LaunchArgs, LoginItemService, StartupDecision, decide_startup,
 };
+use tokenmon_platform_linux::appearance::{ThemeCallback, system_theme_watcher};
 use tokenmon_platform_linux::autostart::DesktopAutostart;
 use tokenmon_platform_linux::desktop::{DesktopInfo, SessionType, detect_from_process};
 use tokenmon_platform_linux::instance::{FlockInstanceLock, ShowServer, UnixIpcClient};
+use tokenmon_platform_linux::locale::system_locale_from_process;
 use tokenmon_platform_linux::notify::session_notifier;
 use tokenmon_platform_linux::paths::{LinuxPaths, register_owner_only_creator};
+use tokenmon_platform_linux::power::system_event_source;
 use tokenmon_platform_linux::secrets::secret_service_encryptor;
 use tokenmon_platform_linux::webauth::LinuxWebAuthHost;
 use tokenmon_provider_opencode::db::DataDirEnv;
@@ -106,6 +111,8 @@ struct Ui {
     settings_window: RefCell<Option<Rc<SettingsWindow>>>,
     /// The app theme last applied to the windows.
     theme: RefCell<ThemeTracker>,
+    /// The desktop's dark/light setting, kept current by the theme watcher.
+    system_theme: Cell<AppTheme>,
     tray: RefCell<Option<LinuxTray>>,
     host_watch: HostWatch,
     started: Instant,
@@ -139,10 +146,6 @@ fn exe_path() -> std::path::PathBuf {
     std::env::current_exe()
         .and_then(std::fs::canonicalize)
         .unwrap_or_default()
-}
-
-fn env_string(name: &str) -> Option<String> {
-    std::env::var(name).ok()
 }
 
 impl Ui {
@@ -202,12 +205,11 @@ impl Ui {
     /// The effective app theme: the user's choice, resolved against the
     /// desktop's dark/light setting when it is "System".
     fn effective_theme(&self) -> AppTheme {
-        let system = crate::theme::theme_from_env(&env_string);
         self.app
             .settings
             .snapshot()
             .theme_preference
-            .resolve(system)
+            .resolve(self.system_theme.get())
     }
 
     /// The theme new windows start with: the last one applied, else the effective one.
@@ -781,7 +783,7 @@ fn run_primary(paths: &LinuxPaths, show_panel: bool, version: &str) -> ExitCode 
     // The saved language, else the system's, before any text is built.
     tokenmon_app::language::init(
         &app.settings,
-        &tokenmon_app::language::locale_from_env(env_string),
+        &system_locale_from_process(&config_home(paths)),
     );
     let mut tasks = app.launch();
     let exe = exe_path();
@@ -834,6 +836,17 @@ fn run_primary(paths: &LinuxPaths, show_panel: bool, version: &str) -> ExitCode 
         move |_| with_ui(|ui| ui.sync_theme()),
     );
 
+    // The desktop's dark/light setting: the portal when there is one, with the
+    // environment, gsettings and KDE's kdeglobals as fallbacks.
+    let theme_watcher = system_theme_watcher(config_home(paths));
+
+    // Sleep pauses every loop; wake resumes them once the network is back.
+    system_event_source().start(Arc::new(SystemWakeGate::new(
+        Arc::new(TokioSleeper),
+        runtime.handle().clone(),
+        app.wake_callbacks(),
+    )));
+
     let settings_vm = settings_view_model(
         &paths_autostart(paths),
         &exe,
@@ -865,6 +878,7 @@ fn run_primary(paths: &LinuxPaths, show_panel: bool, version: &str) -> ExitCode 
         settings_vm,
         settings_window: RefCell::new(None),
         theme: RefCell::new(ThemeTracker::new()),
+        system_theme: Cell::new(theme_watcher.current()),
         tray: RefCell::new(None),
         host_watch: host_watch.clone(),
         started: Instant::now(),
@@ -875,6 +889,13 @@ fn run_primary(paths: &LinuxPaths, show_panel: bool, version: &str) -> ExitCode 
     *ui.me.borrow_mut() = Rc::downgrade(&ui);
     UI.with(|u| *u.borrow_mut() = Some(Rc::clone(&ui)));
 
+    let on_theme: ThemeCallback = Arc::new(|theme| {
+        with_ui(move |ui| {
+            ui.system_theme.set(theme);
+            ui.sync_theme();
+        });
+    });
+    theme_watcher.start(&on_theme);
     let show = SHOW_REQUEST.mark_ready() || show_panel;
     if let Err(failure) = wire_tray(&ui, runtime.handle(), &host_watch, show) {
         return fail(&failure);
@@ -900,6 +921,15 @@ fn run_primary(paths: &LinuxPaths, show_panel: bool, version: &str) -> ExitCode 
     } else {
         ExitCode::FAILURE
     }
+}
+
+/// `$XDG_CONFIG_HOME` (the folder that holds `autostart/`).
+fn config_home(paths: &LinuxPaths) -> std::path::PathBuf {
+    paths
+        .autostart_dir()
+        .parent()
+        .map(std::path::Path::to_path_buf)
+        .unwrap_or_default()
 }
 
 fn paths_autostart(paths: &LinuxPaths) -> std::path::PathBuf {
