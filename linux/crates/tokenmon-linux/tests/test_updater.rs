@@ -102,6 +102,7 @@ fn installer(
     )
 }
 
+#[allow(clippy::unnecessary_wraps)]
 fn ok(lines: &[&str]) -> Result<ScriptOutcome, String> {
     Ok(ScriptOutcome {
         success: true,
