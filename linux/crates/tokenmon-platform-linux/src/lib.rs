@@ -1,0 +1,7 @@
+//! TokenMon's Linux adapters behind the `tokenmon-platform` traits.
+//!
+//! Decisions (paths, desktop detection, `.desktop` files, wire formats,
+//! parsers) are plain Rust that builds and tests on every host; only the thin
+//! D-Bus and socket glue talks to a live session. Nothing here needs a
+//! particular desktop: every service degrades to a clear, typed error when the
+//! session lacks it (no Secret Service, no tray watcher, no portal).

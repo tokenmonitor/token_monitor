@@ -5,7 +5,7 @@
 resolver = "3"
 # The sign-in probe has its own workspace: wry/tao pull gtk 0.19 on Linux, which
 # cannot share a lockfile with tray-icon 0.26 (gtk 0.18) (finding of the M0 report).
-exclude = ["common/fuzz", "macos/crates/tokenmon-signin-probe"]
+exclude = ["common/fuzz", "macos/crates/tokenmon-signin-probe", "linux/crates/tokenmon-signin"]
 members = [
     "common/crates/tokenmon-core",
     "common/crates/tokenmon-provider-grok",
@@ -21,6 +21,8 @@ members = [
     "common/crates/tokenmon-app",
     "windows/crates/tokenmon-windows",
     "macos/crates/tokenmon-macos",
+    "linux/crates/tokenmon-platform-linux",
+    "linux/crates/tokenmon-linux",
 ]
 
 [workspace.package]
@@ -45,6 +47,7 @@ tokenmon-provider-opencode = { path = "common/crates/tokenmon-provider-opencode"
 tokenmon-provider-openrouter = { path = "common/crates/tokenmon-provider-openrouter" }
 tokenmon-platform = { path = "common/crates/tokenmon-platform" }
 tokenmon-platform-windows = { path = "windows/crates/tokenmon-platform-windows" }
+tokenmon-platform-linux = { path = "linux/crates/tokenmon-platform-linux" }
 tokenmon-ui = { path = "common/crates/tokenmon-ui" }
 tokenmon-app = { path = "common/crates/tokenmon-app" }
 

@@ -1,0 +1,33 @@
+[package]
+name = "tokenmon-linux"
+description = "TokenMon for Linux: the system-tray executable (tokenmon)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+tokenmon-app = { workspace = true }
+tokenmon-core = { workspace = true }
+tokenmon-platform = { workspace = true }
+tokenmon-platform-linux = { workspace = true }
+tokenmon-ui = { workspace = true }
+tokenmon-provider-opencode = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "time", "sync"] }
+chrono = { workspace = true }
+
+# The shipped executable is `tokenmon` (the installer, updater and desktop
+# entry all expect that file name).
+[[bin]]
+name = "tokenmon"
+path = "src/main.rs"
+
+[dev-dependencies]
+tempfile = { workspace = true }

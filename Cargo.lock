@@ -6152,6 +6152,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "tokenmon-linux"
+version = "1.16.0"
+dependencies = [
+ "chrono",
+ "tempfile",
+ "tokenmon-app",
+ "tokenmon-core",
+ "tokenmon-platform",
+ "tokenmon-platform-linux",
+ "tokenmon-provider-opencode",
+ "tokenmon-ui",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "tokenmon-macos"
 version = "1.16.0"
 dependencies = [
@@ -6203,6 +6220,17 @@ dependencies = [
  "wiremock",
  "zeroize",
  "zip",
+]
+
+[[package]]
+name = "tokenmon-platform-linux"
+version = "1.16.0"
+dependencies = [
+ "tempfile",
+ "tokenmon-core",
+ "tokenmon-platform",
+ "tracing",
+ "zeroize",
 ]
 
 [[package]]
