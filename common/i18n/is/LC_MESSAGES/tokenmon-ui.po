@@ -183,8 +183,14 @@ msgstr "Ekki tókst að skrifa útflutninginn: {}"
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr "Engin innskráð lota fannst enn. Ljúktu innskráningu og reyndu aftur."
 
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr "Ekki tókst að ná sambandi við lyklakippu kerfisins ({}). TokenMon vistar aldrei innskráningargögn ódulrituð."
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Ekki tókst að vista innskráninguna á öruggan hátt. TokenMon geymir aldrei auðkenni ódulkóðuð. Athugaðu að Windows-reikningurinn þinn geti notað gagnavernd og reyndu aftur."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+msgstr "Ekki tókst að vista innskráninguna á öruggan hátt. TokenMon vistar aldrei innskráningargögn ódulrituð. Gakktu úr skugga um að lyklakippa (gnome-keyring eða KWallet) sé í gangi og aflæst og reyndu aftur."
 
 msgid "Credit Budget"
 msgstr "Inneignarfjárhagsáætlun"
@@ -269,6 +275,9 @@ msgstr "Lýk innskráningu…"
 
 msgid "Finishing…"
 msgstr "Lýk…"
+
+msgid "Forward"
+msgstr "Áfram"
 
 msgid "Forward →"
 msgstr "Áfram →"
@@ -510,6 +519,9 @@ msgstr "nóv"
 msgid "November"
 msgstr "nóvember"
 
+msgid "OK"
+msgstr "OK"
+
 msgid "Oct"
 msgstr "okt"
 
@@ -518,6 +530,9 @@ msgstr "október"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Á áætlun: ekkert aukalega til að nota í dag"
+
+msgid "Open"
+msgstr "Opna"
 
 msgid "Open Overview"
 msgstr "Opna yfirlit"
@@ -879,6 +894,9 @@ msgstr "Þetta lítur ekki út eins og OpenRouter-lykill (búist var við sk-or-
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode-stjórnborðið neitaði aðgangi að þessu vinnusvæði."
 
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+msgstr "Innskráningaraðstoð TokenMon fannst ekki. Settu TokenMon upp aftur og settu upp libwebkit2gtk-4.1-0 (Debian, Ubuntu) eða webkit2gtk4.1 (Fedora, RHEL)."
+
 msgid "The app has no folder."
 msgstr "Forritið er ekki með möppu."
 
@@ -966,8 +984,14 @@ msgstr "Zip-skrá útgáfunnar hefur of margar skrár."
 msgid "The release zip is unexpectedly large."
 msgstr "Zip-skrá útgáfunnar er óvenju stór."
 
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr "Ekki tókst að ræsa innskráningargluggann. Reyndu aftur eða endurræstu TokenMon."
+
 msgid "The signature could not be checked."
 msgstr "Ekki tókst að athuga undirskriftina."
+
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
+msgstr "Lyklakippa kerfisins neitaði TokenMon um aðgang að dulritunarlykli sínum. Leyfðu aðgang þegar lyklakippan spyr og reyndu aftur."
 
 msgid "The update failed verification: {}"
 msgstr "Uppfærslan stóðst ekki staðfestingu: {}"
@@ -980,6 +1004,12 @@ msgstr "Þessi smíði er ekki með útgáfunúmer til samanburðar — opna út
 
 msgid "This build has no version number to compare."
 msgstr "Þessi smíði er ekki með útgáfunúmer til samanburðar."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr "Þetta skjáborð sýnir ekki táknmyndir í kerfisbakka, því opnaði TokenMon glugga sinn í staðinn. Bættu kerfisbakka eða tilkynningasvæði við spjaldið þitt til að sjá TokenMon-táknið."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
+msgstr "Þetta skjáborð sýnir ekki táknmyndir í kerfisbakka, því opnaði TokenMon glugga sinn í staðinn. Til að fá bakkatáknið skaltu setja upp GNOME Shell viðbótina AppIndicator and KStatusNotifierItem Support ({}), virkja hana og skrá þig inn aftur."
 
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr "Þessi lykill hefur engin inneignarmörk, svo notkun birtist aðeins sem útgjöld."
@@ -1022,6 +1052,9 @@ msgstr "TokenMon er ekki með neina netþjóna og les eða geymir aldrei lykilor
 
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon er ekki með neina netþjóna og les eða geymir aldrei lykilorðin þín. Þegar þú skráir þig inn sér síða þjónustuveitandans sjálf um innskráninguna; TokenMon geymir aðeins lotuna sem það þarf, alltaf dulkóðaða með Windows-reikningnum þínum (Windows Data Protection) á þessari tölvu í %LOCALAPPDATA%\\TokenMon. Hún er aðeins send til þjónustuveitandans sem hún tilheyrir og útskráning eyðir henni."
+
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
+msgstr "TokenMon geymir innskráninguna þína dulritaða í lyklakippu kerfisins, en engin er í gangi. Settu upp gnome-keyring (GNOME, Cinnamon, MATE, Xfce) eða kwalletmanager (KDE), skráðu þig inn á skjáborðið aftur og reyndu síðan aftur."
 
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr "TokenMon {} er uppsett. Hættu í TokenMon og opnaðu það aftur til að ljúka."
@@ -1125,6 +1158,12 @@ msgstr "Skoða allt"
 msgid "Voice"
 msgstr "Rödd"
 
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr "Vefinnskráning krefst WebKitGTK 4.1. Settu upp libwebkit2gtk-4.1-0 (Debian, Ubuntu) eða webkit2gtk4.1 (Fedora, RHEL) og reyndu aftur."
+
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr "Vefinnskráning krefst myndrænnar setu (X11 eða Wayland), en engin fannst."
+
 msgid "Wed"
 msgstr "mið"
 
@@ -1163,6 +1202,9 @@ msgstr "Þú ert með nýjustu útgáfu."
 
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr "Innskráningarnar þínar haldast á þessari Mac-tölvu. TokenMon sendir þær aðeins til þeirrar þjónustu sem þær tilheyra."
+
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
+msgstr "Lyklakippa kerfisins er læst. Aflæstu henni (gnome-keyring eða KWallet biður um lykilorðið þitt) og reyndu aftur."
 
 msgid "about {}"
 msgstr "um {}"

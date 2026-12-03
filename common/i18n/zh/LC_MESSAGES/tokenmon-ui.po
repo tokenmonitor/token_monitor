@@ -183,8 +183,14 @@ msgstr "无法写入导出文件:{}"
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr "尚未找到已登录的会话。请先完成登录,然后重试。"
 
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr "无法访问系统密钥环（{}）。TokenMon 绝不会以未加密的方式存储凭据。"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "无法安全地保存您的登录信息。TokenMon 绝不会以未加密方式存储凭据。请检查您的 Windows 账户是否可使用数据保护,然后重试。"
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+msgstr "无法安全保存您的登录信息。TokenMon 绝不会以未加密的方式存储凭据。请确保密钥环（gnome-keyring 或 KWallet）正在运行且已解锁，然后重试。"
 
 msgid "Credit Budget"
 msgstr "额度预算"
@@ -269,6 +275,9 @@ msgstr "正在完成登录…"
 
 msgid "Finishing…"
 msgstr "正在完成…"
+
+msgid "Forward"
+msgstr "前进"
 
 msgid "Forward →"
 msgstr "前进 →"
@@ -510,6 +519,9 @@ msgstr "11月"
 msgid "November"
 msgstr "十一月"
 
+msgid "OK"
+msgstr "确定"
+
 msgid "Oct"
 msgstr "10月"
 
@@ -518,6 +530,9 @@ msgstr "十月"
 
 msgid "On pace: nothing extra to use today"
 msgstr "进度正常:今天无需额外使用"
+
+msgid "Open"
+msgstr "打开"
 
 msgid "Open Overview"
 msgstr "打开概览"
@@ -879,6 +894,9 @@ msgstr "这看起来不是 OpenRouter 密钥(应以 sk-or-… 开头)。"
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode 控制台拒绝访问此工作区。"
 
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+msgstr "未找到 TokenMon 登录辅助程序。请重新安装 TokenMon，并安装 libwebkit2gtk-4.1-0（Debian、Ubuntu）或 webkit2gtk4.1（Fedora、RHEL）。"
+
 msgid "The app has no folder."
 msgstr "应用没有所在文件夹。"
 
@@ -966,8 +984,14 @@ msgstr "发布 zip 的文件过多。"
 msgid "The release zip is unexpectedly large."
 msgstr "发布 zip 异常庞大。"
 
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr "无法启动登录窗口。请重试，或重新启动 TokenMon。"
+
 msgid "The signature could not be checked."
 msgstr "无法检查签名。"
+
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
+msgstr "系统密钥环拒绝了 TokenMon 访问其加密密钥。请在密钥环询问时允许访问，然后重试。"
 
 msgid "The update failed verification: {}"
 msgstr "更新验证失败:{}"
@@ -980,6 +1004,12 @@ msgstr "此版本没有可供检查的版本号 — 正在打开发布页面。"
 
 msgid "This build has no version number to compare."
 msgstr "此版本没有可供比较的版本号。"
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr "此桌面不显示托盘图标，因此 TokenMon 改为打开了它的窗口。请在面板中添加系统托盘或通知区域，以显示 TokenMon 图标。"
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
+msgstr "此桌面不显示托盘图标，因此 TokenMon 改为打开了它的窗口。要显示托盘图标，请安装 GNOME Shell 扩展 AppIndicator and KStatusNotifierItem Support（{}），启用它并重新登录。"
 
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr "此密钥没有额度上限,因此用量仅显示为支出。"
@@ -1022,6 +1052,9 @@ msgstr "TokenMon 没有服务器，也从不读取或存储您的密码。登录
 
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon 没有服务器,也绝不会读取或存储您的密码。登录时,由提供商自己的页面处理您的登录;TokenMon 仅保留所需的会话,并始终使用您的 Windows 账户(Windows 数据保护)加密保存在此电脑的 %LOCALAPPDATA%\\TokenMon 中。该会话只会发送给其所属的提供商,退出登录后即被删除。"
+
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
+msgstr "TokenMon 会将您的登录信息加密保存在系统密钥环中，但目前没有正在运行的密钥环。请安装 gnome-keyring（GNOME、Cinnamon、MATE、Xfce）或 kwalletmanager（KDE），重新登录桌面，然后重试。"
 
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr "TokenMon {} 已安装。请退出并重新打开 TokenMon 以完成。"
@@ -1125,6 +1158,12 @@ msgstr "查看全部"
 msgid "Voice"
 msgstr "语音"
 
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr "网页登录需要 WebKitGTK 4.1。请安装 libwebkit2gtk-4.1-0（Debian、Ubuntu）或 webkit2gtk4.1（Fedora、RHEL），然后重试。"
+
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr "网页登录需要图形会话（X11 或 Wayland），但未找到。"
+
 msgid "Wed"
 msgstr "周三"
 
@@ -1163,6 +1202,9 @@ msgstr "已是最新版本。"
 
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr "您的登录信息只保存在这台 Mac 上。TokenMon 只会把它们发送给所属的服务。"
+
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
+msgstr "您的系统密钥环已锁定。请将其解锁（gnome-keyring 或 KWallet 会要求输入密码），然后重试。"
 
 msgid "about {}"
 msgstr "约 {}"

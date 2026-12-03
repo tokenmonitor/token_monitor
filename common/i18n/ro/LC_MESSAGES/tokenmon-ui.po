@@ -183,8 +183,14 @@ msgstr "Nu s-a putut scrie exportul: {}"
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr "Nu s-a găsit încă o sesiune conectată. Finalizați conectarea, apoi încercați din nou."
 
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr "Nu s-a putut accesa inelul de chei al sistemului ({}). TokenMon nu stochează niciodată datele de autentificare necriptate."
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Datele de conectare nu au putut fi salvate în siguranță. TokenMon nu stochează niciodată datele de autentificare necriptate. Verificați dacă contul dvs. Windows poate folosi Data Protection, apoi încercați din nou."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+msgstr "Nu s-a putut salva în siguranță autentificarea. TokenMon nu stochează niciodată datele de autentificare necriptate. Asigură-te că un inel de chei (gnome-keyring sau KWallet) rulează și este deblocat, apoi încearcă din nou."
 
 msgid "Credit Budget"
 msgstr "Buget de credite"
@@ -269,6 +275,9 @@ msgstr "Se finalizează conectarea…"
 
 msgid "Finishing…"
 msgstr "Se finalizează…"
+
+msgid "Forward"
+msgstr "Înainte"
 
 msgid "Forward →"
 msgstr "Înainte →"
@@ -510,6 +519,9 @@ msgstr "Noi"
 msgid "November"
 msgstr "noiembrie"
 
+msgid "OK"
+msgstr "OK"
+
 msgid "Oct"
 msgstr "Oct"
 
@@ -518,6 +530,9 @@ msgstr "octombrie"
 
 msgid "On pace: nothing extra to use today"
 msgstr "La ritm: nimic în plus de folosit astăzi"
+
+msgid "Open"
+msgstr "Deschide"
 
 msgid "Open Overview"
 msgstr "Deschide Prezentarea generală"
@@ -879,6 +894,9 @@ msgstr "Aceasta nu pare o cheie OpenRouter (se aștepta sk-or-…)."
 msgid "The OpenCode console denied access to this workspace."
 msgstr "Consola OpenCode a refuzat accesul la acest spațiu de lucru."
 
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+msgstr "Asistentul de autentificare TokenMon nu a fost găsit. Reinstalează TokenMon și instalează libwebkit2gtk-4.1-0 (Debian, Ubuntu) sau webkit2gtk4.1 (Fedora, RHEL)."
+
 msgid "The app has no folder."
 msgstr "Aplicația nu are dosar."
 
@@ -966,8 +984,14 @@ msgstr "Arhiva zip a versiunii are prea multe fișiere."
 msgid "The release zip is unexpectedly large."
 msgstr "Arhiva zip a versiunii este neașteptat de mare."
 
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr "Fereastra de autentificare nu a putut porni. Încearcă din nou sau repornește TokenMon."
+
 msgid "The signature could not be checked."
 msgstr "Semnătura nu a putut fi verificată."
+
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
+msgstr "Inelul de chei al sistemului a refuzat accesul TokenMon la cheia sa de criptare. Permite accesul când inelul de chei îți cere, apoi încearcă din nou."
 
 msgid "The update failed verification: {}"
 msgstr "Actualizarea a eșuat la verificare: {}"
@@ -980,6 +1004,12 @@ msgstr "Această versiune nu are număr de versiune de comparat — se deschide 
 
 msgid "This build has no version number to compare."
 msgstr "Această versiune nu are număr de versiune de comparat."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr "Acest desktop nu afișează pictogramele din zona de notificare, așa că TokenMon a deschis fereastra. Adaugă o zonă de notificare în panou pentru a vedea pictograma TokenMon."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
+msgstr "Acest desktop nu afișează pictogramele din zona de notificare, așa că TokenMon a deschis fereastra. Pentru a obține pictograma, instalează extensia GNOME Shell AppIndicator and KStatusNotifierItem Support ({}), activeaz-o și autentifică-te din nou."
 
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr "Această cheie nu are limită de credite, deci utilizarea apare doar ca cheltuieli."
@@ -1022,6 +1052,9 @@ msgstr "TokenMon nu are servere și nu citește și nu stochează niciodată par
 
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon nu are servere și nu citește și nu stochează niciodată parolele dvs. Când vă conectați, pagina furnizorului se ocupă de autentificare; TokenMon păstrează doar sesiunea de care are nevoie, întotdeauna criptată cu contul dvs. Windows (Windows Data Protection), pe acest PC, în %LOCALAPPDATA%\\TokenMon. Este trimisă numai furnizorului căruia îi aparține, iar deconectarea o șterge."
+
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
+msgstr "TokenMon păstrează autentificarea criptată în inelul de chei al sistemului, dar niciunul nu rulează. Instalează gnome-keyring (GNOME, Cinnamon, MATE, Xfce) sau kwalletmanager (KDE), autentifică-te din nou în desktop, apoi încearcă din nou."
 
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr "TokenMon {} este instalat. Închideți și redeschideți TokenMon pentru a termina."
@@ -1125,6 +1158,12 @@ msgstr "Vezi tot"
 msgid "Voice"
 msgstr "Voce"
 
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr "Autentificarea web necesită WebKitGTK 4.1. Instalează libwebkit2gtk-4.1-0 (Debian, Ubuntu) sau webkit2gtk4.1 (Fedora, RHEL), apoi încearcă din nou."
+
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr "Autentificarea web necesită o sesiune grafică (X11 sau Wayland), dar nu a fost găsită niciuna."
+
 msgid "Wed"
 msgstr "Mie"
 
@@ -1163,6 +1202,9 @@ msgstr "Sunteți la zi."
 
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr "Datele tale de conectare rămân pe acest Mac. TokenMon le trimite doar serviciului căruia îi aparțin."
+
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
+msgstr "Inelul de chei al sistemului este blocat. Deblochează-l (gnome-keyring sau KWallet îți va cere parola), apoi încearcă din nou."
 
 msgid "about {}"
 msgstr "aprox. {}"

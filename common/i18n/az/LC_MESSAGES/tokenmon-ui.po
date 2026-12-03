@@ -183,8 +183,14 @@ msgstr "Eksport yazıla bilmədi: {}"
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr "Hələ daxil olmuş sessiya tapılmadı. Girişi tamamlayın və yenidən cəhd edin."
 
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr "Sistem açar dəstinə qoşulmaq mümkün olmadı ({}). TokenMon heç vaxt giriş məlumatlarını şifrələnməmiş saxlamır."
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Girişiniz təhlükəsiz saxlanıla bilmədi. TokenMon məlumatları heç vaxt şifrələnmədən saxlamır. Windows hesabınızın Data Protection istifadə edə bildiyini yoxlayın və yenidən cəhd edin."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+msgstr "Giriş məlumatlarınız təhlükəsiz şəkildə saxlanıla bilmədi. TokenMon heç vaxt giriş məlumatlarını şifrələnməmiş saxlamır. Açar dəstinin (gnome-keyring və ya KWallet) işlədiyinə və kilidinin açıq olduğuna əmin olun, sonra yenidən cəhd edin."
 
 msgid "Credit Budget"
 msgstr "Kredit büdcəsi"
@@ -269,6 +275,9 @@ msgstr "Giriş tamamlanır…"
 
 msgid "Finishing…"
 msgstr "Tamamlanır…"
+
+msgid "Forward"
+msgstr "İrəli"
 
 msgid "Forward →"
 msgstr "İrəli →"
@@ -510,6 +519,9 @@ msgstr "Noy"
 msgid "November"
 msgstr "Noyabr"
 
+msgid "OK"
+msgstr "OK"
+
 msgid "Oct"
 msgstr "Okt"
 
@@ -518,6 +530,9 @@ msgstr "Oktyabr"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Gediş qaydasındadır: bu gün əlavə istifadə üçün heç nə yoxdur"
+
+msgid "Open"
+msgstr "Aç"
 
 msgid "Open Overview"
 msgstr "İcmalı aç"
@@ -879,6 +894,9 @@ msgstr "Bu OpenRouter açarına bənzəmir (sk-or-… gözlənilirdi)."
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode konsolu bu iş sahəsinə girişi rədd etdi."
 
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+msgstr "TokenMon giriş köməkçisi tapılmadı. TokenMon-u yenidən quraşdırın və libwebkit2gtk-4.1-0 (Debian, Ubuntu) və ya webkit2gtk4.1 (Fedora, RHEL) paketini quraşdırın."
+
 msgid "The app has no folder."
 msgstr "Tətbiqin qovluğu yoxdur."
 
@@ -966,8 +984,14 @@ msgstr "Buraxılış zip faylında çox fayl var."
 msgid "The release zip is unexpectedly large."
 msgstr "Buraxılış zip faylı gözlənilmədən böyükdür."
 
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr "Giriş pəncərəsi başlaya bilmədi. Yenidən cəhd edin və ya TokenMon-u yenidən başladın."
+
 msgid "The signature could not be checked."
 msgstr "İmza yoxlanıla bilmədi."
+
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
+msgstr "Sistem açar dəsti TokenMon-un şifrələmə açarına çıxışına icazə vermədi. Açar dəsti soruşduqda çıxışa icazə verin, sonra yenidən cəhd edin."
 
 msgid "The update failed verification: {}"
 msgstr "Yeniləmə yoxlamadan keçmədi: {}"
@@ -980,6 +1004,12 @@ msgstr "Bu quruluşda yoxlamaq üçün versiya nömrəsi yoxdur — buraxılış
 
 msgid "This build has no version number to compare."
 msgstr "Bu quruluşda müqayisə üçün versiya nömrəsi yoxdur."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr "Bu masaüstü tepsi ikonlarını göstərmir, ona görə TokenMon öz pəncərəsini açdı. TokenMon ikonunu görmək üçün panelinizə sistem tepsisi və ya bildiriş sahəsi əlavə edin."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
+msgstr "Bu masaüstü tepsi ikonlarını göstərmir, ona görə TokenMon öz pəncərəsini açdı. Tepsi ikonunu əldə etmək üçün GNOME Shell əlavəsi AppIndicator and KStatusNotifierItem Support ({}) quraşdırın, aktiv edin və yenidən daxil olun."
 
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr "Bu açarın kredit limiti yoxdur, ona görə istifadə yalnız xərc kimi göstərilir."
@@ -1022,6 +1052,9 @@ msgstr "TokenMon-un serverləri yoxdur və parollarınızı heç vaxt oxumur və
 
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon-un serverləri yoxdur və şifrələrinizi heç vaxt oxumur və saxlamır. Daxil olarkən girişinizi provayderin öz səhifəsi idarə edir; TokenMon yalnız lazım olan sessiyanı saxlayır, həmişə bu kompüterdə %LOCALAPPDATA%\\TokenMon qovluğunda Windows hesabınızla (Windows Data Protection) şifrələnmiş şəkildə. O, yalnız aid olduğu provayderə göndərilir və çıxış etdikdə silinir."
+
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
+msgstr "TokenMon giriş məlumatlarınızı sistem açar dəstində şifrələnmiş saxlayır, lakin heç biri işləmir. gnome-keyring (GNOME, Cinnamon, MATE, Xfce) və ya kwalletmanager (KDE) quraşdırın, masaüstünə yenidən daxil olun və yenidən cəhd edin."
 
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr "TokenMon {} quraşdırıldı. Tamamlamaq üçün TokenMon-dan çıxıb yenidən açın."
@@ -1125,6 +1158,12 @@ msgstr "Hamısına bax"
 msgid "Voice"
 msgstr "Səs"
 
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr "Veb girişi WebKitGTK 4.1 tələb edir. libwebkit2gtk-4.1-0 (Debian, Ubuntu) və ya webkit2gtk4.1 (Fedora, RHEL) paketini quraşdırın, sonra yenidən cəhd edin."
+
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr "Veb girişi qrafik sessiya (X11 və ya Wayland) tələb edir, lakin heç biri tapılmadı."
+
 msgid "Wed"
 msgstr "Çə."
 
@@ -1163,6 +1202,9 @@ msgstr "Ən son versiyadan istifadə edirsiniz."
 
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr "Giriş məlumatlarınız bu Mac-də qalır. TokenMon onları yalnız aid olduqları xidmətə göndərir."
+
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
+msgstr "Sistem açar dəstiniz kilidlidir. Kilidi açın (gnome-keyring və ya KWallet parolunuzu soruşacaq), sonra yenidən cəhd edin."
 
 msgid "about {}"
 msgstr "təxminən {}"

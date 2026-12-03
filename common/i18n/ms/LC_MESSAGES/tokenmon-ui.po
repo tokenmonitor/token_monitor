@@ -183,8 +183,14 @@ msgstr "Tidak dapat menulis eksport: {}"
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr "Belum menemui sesi yang telah log masuk. Selesaikan log masuk, kemudian cuba lagi."
 
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr "Tidak dapat mencapai keyring sistem ({}). TokenMon tidak pernah menyimpan kelayakan tanpa penyulitan."
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Tidak dapat menyimpan log masuk anda dengan selamat. TokenMon tidak pernah menyimpan bukti kelayakan tanpa penyulitan. Pastikan akaun Windows anda boleh menggunakan Perlindungan Data, kemudian cuba lagi."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+msgstr "Log masuk anda tidak dapat disimpan dengan selamat. TokenMon tidak pernah menyimpan kelayakan tanpa penyulitan. Pastikan keyring (gnome-keyring atau KWallet) sedang berjalan dan tidak dikunci, kemudian cuba lagi."
 
 msgid "Credit Budget"
 msgstr "Bajet Kredit"
@@ -269,6 +275,9 @@ msgstr "Menyelesaikan log masuk…"
 
 msgid "Finishing…"
 msgstr "Menyelesaikan…"
+
+msgid "Forward"
+msgstr "Ke hadapan"
 
 msgid "Forward →"
 msgstr "Hadapan →"
@@ -510,6 +519,9 @@ msgstr "Nov"
 msgid "November"
 msgstr "November"
 
+msgid "OK"
+msgstr "OK"
+
 msgid "Oct"
 msgstr "Okt"
 
@@ -518,6 +530,9 @@ msgstr "Oktober"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Mengikut kadar: tiada tambahan untuk digunakan hari ini"
+
+msgid "Open"
+msgstr "Buka"
 
 msgid "Open Overview"
 msgstr "Buka Ikhtisar"
@@ -879,6 +894,9 @@ msgstr "Ini tidak kelihatan seperti kunci OpenRouter (dijangka sk-or-…)."
 msgid "The OpenCode console denied access to this workspace."
 msgstr "Konsol OpenCode menafikan akses ke ruang kerja ini."
 
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+msgstr "Pembantu log masuk TokenMon tidak ditemui. Pasang semula TokenMon dan pasang libwebkit2gtk-4.1-0 (Debian, Ubuntu) atau webkit2gtk4.1 (Fedora, RHEL)."
+
 msgid "The app has no folder."
 msgstr "Aplikasi tidak mempunyai folder."
 
@@ -966,8 +984,14 @@ msgstr "Zip keluaran mempunyai terlalu banyak fail."
 msgid "The release zip is unexpectedly large."
 msgstr "Zip keluaran luar biasa besar."
 
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr "Tetingkap log masuk tidak dapat dimulakan. Cuba lagi atau mulakan semula TokenMon."
+
 msgid "The signature could not be checked."
 msgstr "Tandatangan tidak dapat disemak."
+
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
+msgstr "Keyring sistem enggan memberi TokenMon akses kepada kunci penyulitannya. Benarkan akses apabila keyring bertanya, kemudian cuba lagi."
 
 msgid "The update failed verification: {}"
 msgstr "Pengesahan kemas kini gagal: {}"
@@ -980,6 +1004,12 @@ msgstr "Binaan ini tidak mempunyai nombor versi untuk disemak — membuka halama
 
 msgid "This build has no version number to compare."
 msgstr "Binaan ini tidak mempunyai nombor versi untuk dibandingkan."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr "Desktop ini tidak memaparkan ikon dulang, jadi TokenMon membuka tetingkapnya. Tambahkan dulang sistem atau kawasan pemberitahuan pada panel anda untuk mendapatkan ikon TokenMon."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
+msgstr "Desktop ini tidak memaparkan ikon dulang, jadi TokenMon membuka tetingkapnya. Untuk mendapatkan ikon dulang, pasang sambungan GNOME Shell AppIndicator and KStatusNotifierItem Support ({}), dayakan dan log masuk semula."
 
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr "Kunci ini tidak mempunyai had kredit, jadi penggunaan ditunjukkan sebagai perbelanjaan sahaja."
@@ -1022,6 +1052,9 @@ msgstr "TokenMon tidak mempunyai pelayan dan tidak pernah membaca atau menyimpan
 
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon tidak mempunyai pelayan dan tidak pernah membaca atau menyimpan kata laluan anda. Apabila anda log masuk, halaman penyedia sendiri mengendalikan log masuk anda; TokenMon hanya menyimpan sesi yang diperlukan, sentiasa disulitkan dengan akaun Windows anda (Perlindungan Data Windows) pada PC ini dalam %LOCALAPPDATA%\\TokenMon. Ia hanya dihantar kepada penyedia yang memilikinya, dan log keluar memadamkannya."
+
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
+msgstr "TokenMon menyimpan log masuk anda dalam keadaan tersulit dalam keyring sistem, tetapi tiada yang sedang berjalan. Pasang gnome-keyring (GNOME, Cinnamon, MATE, Xfce) atau kwalletmanager (KDE), log masuk semula ke desktop anda, kemudian cuba lagi."
 
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr "TokenMon {} telah dipasang. Keluar dan buka semula TokenMon untuk menyelesaikan."
@@ -1125,6 +1158,12 @@ msgstr "Lihat semua"
 msgid "Voice"
 msgstr "Suara"
 
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr "Log masuk web memerlukan WebKitGTK 4.1. Pasang libwebkit2gtk-4.1-0 (Debian, Ubuntu) atau webkit2gtk4.1 (Fedora, RHEL), kemudian cuba lagi."
+
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr "Log masuk web memerlukan sesi grafik (X11 atau Wayland), tetapi tiada yang ditemui."
+
 msgid "Wed"
 msgstr "Rab"
 
@@ -1163,6 +1202,9 @@ msgstr "Anda menggunakan versi terkini."
 
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr "Log masuk anda kekal pada Mac ini. TokenMon hanya menghantarnya kepada perkhidmatan yang memilikinya."
+
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
+msgstr "Keyring sistem anda dikunci. Buka kuncinya (gnome-keyring atau KWallet akan meminta kata laluan anda), kemudian cuba lagi."
 
 msgid "about {}"
 msgstr "kira-kira {}"

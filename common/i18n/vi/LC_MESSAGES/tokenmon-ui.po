@@ -183,8 +183,14 @@ msgstr "Không thể ghi tệp xuất: {}"
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr "Chưa tìm thấy phiên đã đăng nhập. Hãy hoàn tất đăng nhập rồi thử lại."
 
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr "Không thể truy cập chuỗi khóa của hệ thống ({}). TokenMon không bao giờ lưu thông tin đăng nhập mà không mã hóa."
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Không thể lưu thông tin đăng nhập của bạn một cách an toàn. TokenMon không bao giờ lưu thông tin xác thực ở dạng chưa mã hóa. Hãy kiểm tra xem tài khoản Windows của bạn có thể dùng Bảo vệ dữ liệu không, rồi thử lại."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+msgstr "Không thể lưu thông tin đăng nhập của bạn một cách an toàn. TokenMon không bao giờ lưu thông tin đăng nhập mà không mã hóa. Hãy đảm bảo một chuỗi khóa (gnome-keyring hoặc KWallet) đang chạy và đã được mở khóa, rồi thử lại."
 
 msgid "Credit Budget"
 msgstr "Ngân sách tín dụng"
@@ -269,6 +275,9 @@ msgstr "Đang hoàn tất đăng nhập…"
 
 msgid "Finishing…"
 msgstr "Đang hoàn tất…"
+
+msgid "Forward"
+msgstr "Tiến"
 
 msgid "Forward →"
 msgstr "Tiến →"
@@ -510,6 +519,9 @@ msgstr "Th11"
 msgid "November"
 msgstr "Tháng 11"
 
+msgid "OK"
+msgstr "OK"
+
 msgid "Oct"
 msgstr "Th10"
 
@@ -518,6 +530,9 @@ msgstr "Tháng 10"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Đúng tiến độ: không có gì để dùng thêm hôm nay"
+
+msgid "Open"
+msgstr "Mở"
 
 msgid "Open Overview"
 msgstr "Mở Tổng quan"
@@ -879,6 +894,9 @@ msgstr "Có vẻ đây không phải khóa OpenRouter (cần có dạng sk-or-�
 msgid "The OpenCode console denied access to this workspace."
 msgstr "Bảng điều khiển OpenCode đã từ chối truy cập không gian làm việc này."
 
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+msgstr "Không tìm thấy trình hỗ trợ đăng nhập của TokenMon. Hãy cài đặt lại TokenMon và cài libwebkit2gtk-4.1-0 (Debian, Ubuntu) hoặc webkit2gtk4.1 (Fedora, RHEL)."
+
 msgid "The app has no folder."
 msgstr "Ứng dụng không có thư mục."
 
@@ -966,8 +984,14 @@ msgstr "Tệp zip phát hành có quá nhiều tệp."
 msgid "The release zip is unexpectedly large."
 msgstr "Tệp zip phát hành lớn bất thường."
 
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr "Không thể khởi động cửa sổ đăng nhập. Hãy thử lại hoặc khởi động lại TokenMon."
+
 msgid "The signature could not be checked."
 msgstr "Không thể kiểm tra chữ ký."
+
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
+msgstr "Chuỗi khóa của hệ thống đã từ chối cho TokenMon truy cập khóa mã hóa của nó. Hãy cho phép truy cập khi chuỗi khóa hỏi, rồi thử lại."
 
 msgid "The update failed verification: {}"
 msgstr "Bản cập nhật không qua được bước xác minh: {}"
@@ -980,6 +1004,12 @@ msgstr "Bản dựng này không có số phiên bản để kiểm tra — đan
 
 msgid "This build has no version number to compare."
 msgstr "Bản dựng này không có số phiên bản để so sánh."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr "Màn hình nền này không hiển thị biểu tượng khay, nên TokenMon đã mở cửa sổ của nó. Hãy thêm khay hệ thống hoặc vùng thông báo vào thanh panel để hiện biểu tượng TokenMon."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
+msgstr "Màn hình nền này không hiển thị biểu tượng khay, nên TokenMon đã mở cửa sổ của nó. Để có biểu tượng khay, hãy cài tiện ích mở rộng GNOME Shell AppIndicator and KStatusNotifierItem Support ({}), bật nó và đăng nhập lại."
 
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr "Khóa này không có hạn mức tín dụng, nên mức sử dụng chỉ hiển thị dưới dạng chi tiêu."
@@ -1022,6 +1052,9 @@ msgstr "TokenMon không có máy chủ và không bao giờ đọc hay lưu mậ
 
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon không có máy chủ và không bao giờ đọc hay lưu trữ mật khẩu của bạn. Khi bạn đăng nhập, trang riêng của nhà cung cấp sẽ xử lý việc đăng nhập; TokenMon chỉ giữ phiên cần thiết, luôn được mã hóa bằng tài khoản Windows của bạn (Bảo vệ dữ liệu Windows) trên máy tính này tại %LOCALAPPDATA%\\TokenMon. Phiên chỉ được gửi đến nhà cung cấp mà nó thuộc về, và đăng xuất sẽ xóa nó."
+
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
+msgstr "TokenMon lưu thông tin đăng nhập của bạn đã mã hóa trong chuỗi khóa của hệ thống, nhưng hiện không có chuỗi khóa nào đang chạy. Hãy cài gnome-keyring (GNOME, Cinnamon, MATE, Xfce) hoặc kwalletmanager (KDE), đăng nhập lại vào máy tính rồi thử lại."
 
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr "TokenMon {} đã được cài đặt. Hãy thoát và mở lại TokenMon để hoàn tất."
@@ -1125,6 +1158,12 @@ msgstr "Xem tất cả"
 msgid "Voice"
 msgstr "Giọng nói"
 
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr "Đăng nhập qua web cần WebKitGTK 4.1. Hãy cài libwebkit2gtk-4.1-0 (Debian, Ubuntu) hoặc webkit2gtk4.1 (Fedora, RHEL), rồi thử lại."
+
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr "Đăng nhập qua web cần một phiên đồ họa (X11 hoặc Wayland), nhưng không tìm thấy phiên nào."
+
 msgid "Wed"
 msgstr "T4"
 
@@ -1163,6 +1202,9 @@ msgstr "Bạn đang dùng bản mới nhất."
 
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr "Thông tin đăng nhập của bạn nằm lại trên máy Mac này. TokenMon chỉ gửi chúng đến dịch vụ mà chúng thuộc về."
+
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
+msgstr "Chuỗi khóa của hệ thống đang bị khóa. Hãy mở khóa (gnome-keyring hoặc KWallet sẽ hỏi mật khẩu của bạn), rồi thử lại."
 
 msgid "about {}"
 msgstr "khoảng {}"

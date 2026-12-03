@@ -183,8 +183,14 @@ msgstr "Δεν ήταν δυνατή η εγγραφή της εξαγωγής: 
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr "Δεν βρέθηκε ακόμη συνδεδεμένη συνεδρία. Ολοκληρώστε τη σύνδεση και δοκιμάστε ξανά."
 
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr "Δεν ήταν δυνατή η πρόσβαση στην κλειδοθήκη του συστήματος ({}). Το TokenMon δεν αποθηκεύει ποτέ διαπιστευτήρια χωρίς κρυπτογράφηση."
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Δεν ήταν δυνατή η ασφαλής αποθήκευση της σύνδεσής σας. Το TokenMon δεν αποθηκεύει ποτέ διαπιστευτήρια χωρίς κρυπτογράφηση. Ελέγξτε ότι ο λογαριασμός σας στα Windows μπορεί να χρησιμοποιεί την Προστασία δεδομένων και δοκιμάστε ξανά."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+msgstr "Δεν ήταν δυνατή η ασφαλής αποθήκευση της σύνδεσής σας. Το TokenMon δεν αποθηκεύει ποτέ διαπιστευτήρια χωρίς κρυπτογράφηση. Βεβαιωθείτε ότι μια κλειδοθήκη (gnome-keyring ή KWallet) εκτελείται και είναι ξεκλείδωτη και δοκιμάστε ξανά."
 
 msgid "Credit Budget"
 msgstr "Προϋπολογισμός πιστώσεων"
@@ -269,6 +275,9 @@ msgstr "Ολοκλήρωση σύνδεσης…"
 
 msgid "Finishing…"
 msgstr "Ολοκλήρωση…"
+
+msgid "Forward"
+msgstr "Μπροστά"
 
 msgid "Forward →"
 msgstr "Εμπρός →"
@@ -510,6 +519,9 @@ msgstr "Νοέ"
 msgid "November"
 msgstr "Νοέμβριος"
 
+msgid "OK"
+msgstr "OK"
+
 msgid "Oct"
 msgstr "Οκτ"
 
@@ -518,6 +530,9 @@ msgstr "Οκτώβριος"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Στον ρυθμό: τίποτα επιπλέον για σήμερα"
+
+msgid "Open"
+msgstr "Άνοιγμα"
 
 msgid "Open Overview"
 msgstr "Άνοιγμα επισκόπησης"
@@ -879,6 +894,9 @@ msgstr "Αυτό δεν μοιάζει με κλειδί OpenRouter (αναμε�
 msgid "The OpenCode console denied access to this workspace."
 msgstr "Η κονσόλα OpenCode απέρριψε την πρόσβαση σε αυτόν τον χώρο εργασίας."
 
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+msgstr "Δεν βρέθηκε ο βοηθός σύνδεσης του TokenMon. Επανεγκαταστήστε το TokenMon και εγκαταστήστε το libwebkit2gtk-4.1-0 (Debian, Ubuntu) ή το webkit2gtk4.1 (Fedora, RHEL)."
+
 msgid "The app has no folder."
 msgstr "Η εφαρμογή δεν έχει φάκελο."
 
@@ -966,8 +984,14 @@ msgstr "Το zip της έκδοσης έχει πάρα πολλά αρχεία
 msgid "The release zip is unexpectedly large."
 msgstr "Το zip της έκδοσης είναι απροσδόκητα μεγάλο."
 
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr "Δεν ήταν δυνατή η εκκίνηση του παραθύρου σύνδεσης. Δοκιμάστε ξανά ή επανεκκινήστε το TokenMon."
+
 msgid "The signature could not be checked."
 msgstr "Δεν ήταν δυνατός ο έλεγχος της υπογραφής."
+
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
+msgstr "Η κλειδοθήκη του συστήματος αρνήθηκε στο TokenMon την πρόσβαση στο κλειδί κρυπτογράφησής της. Επιτρέψτε την πρόσβαση όταν το ζητήσει η κλειδοθήκη και δοκιμάστε ξανά."
 
 msgid "The update failed verification: {}"
 msgstr "Η ενημέρωση απέτυχε στην επαλήθευση: {}"
@@ -980,6 +1004,12 @@ msgstr "Αυτή η έκδοση δεν έχει αριθμό έκδοσης γ�
 
 msgid "This build has no version number to compare."
 msgstr "Αυτή η έκδοση δεν έχει αριθμό έκδοσης για σύγκριση."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr "Αυτό το περιβάλλον εργασίας δεν εμφανίζει εικονίδια στην περιοχή ειδοποιήσεων, οπότε το TokenMon άνοιξε το παράθυρό του. Προσθέστε στον πίνακά σας μια περιοχή ειδοποιήσεων για να εμφανιστεί το εικονίδιο του TokenMon."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
+msgstr "Αυτό το περιβάλλον εργασίας δεν εμφανίζει εικονίδια στην περιοχή ειδοποιήσεων, οπότε το TokenMon άνοιξε το παράθυρό του. Για να εμφανιστεί το εικονίδιο, εγκαταστήστε την επέκταση GNOME Shell AppIndicator and KStatusNotifierItem Support ({}), ενεργοποιήστε την και συνδεθείτε ξανά."
 
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr "Αυτό το κλειδί δεν έχει όριο πιστώσεων, επομένως η χρήση εμφανίζεται μόνο ως δαπάνη."
@@ -1022,6 +1052,9 @@ msgstr "Το TokenMon δεν έχει διακομιστές και δεν δι�
 
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "Το TokenMon δεν έχει διακομιστές και δεν διαβάζει ούτε αποθηκεύει ποτέ τους κωδικούς πρόσβασής σας. Όταν συνδέεστε, τη σύνδεση χειρίζεται η δική του σελίδα του παρόχου· το TokenMon κρατά μόνο τη συνεδρία που χρειάζεται, πάντα κρυπτογραφημένη με τον λογαριασμό σας στα Windows (Προστασία δεδομένων των Windows) σε αυτόν τον υπολογιστή, στο %LOCALAPPDATA%\\TokenMon. Αποστέλλεται μόνο στον πάροχο στον οποίο ανήκει και η αποσύνδεση τη διαγράφει."
+
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
+msgstr "Το TokenMon διατηρεί τη σύνδεσή σας κρυπτογραφημένη στην κλειδοθήκη του συστήματος, αλλά καμία δεν εκτελείται. Εγκαταστήστε το gnome-keyring (GNOME, Cinnamon, MATE, Xfce) ή το kwalletmanager (KDE), συνδεθείτε ξανά στον υπολογιστή σας και δοκιμάστε ξανά."
 
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr "Το TokenMon {} εγκαταστάθηκε. Κλείστε και ανοίξτε ξανά το TokenMon για να ολοκληρωθεί."
@@ -1125,6 +1158,12 @@ msgstr "Προβολή όλων"
 msgid "Voice"
 msgstr "Φωνή"
 
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr "Η σύνδεση μέσω διαδικτύου απαιτεί WebKitGTK 4.1. Εγκαταστήστε το libwebkit2gtk-4.1-0 (Debian, Ubuntu) ή το webkit2gtk4.1 (Fedora, RHEL) και δοκιμάστε ξανά."
+
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr "Η σύνδεση μέσω διαδικτύου απαιτεί γραφική συνεδρία (X11 ή Wayland), αλλά δεν βρέθηκε καμία."
+
 msgid "Wed"
 msgstr "Τετ"
 
@@ -1163,6 +1202,9 @@ msgstr "Έχετε την πιο πρόσφατη έκδοση."
 
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr "Τα στοιχεία σύνδεσής σας μένουν σε αυτό το Mac. Το TokenMon τα στέλνει μόνο στην υπηρεσία στην οποία ανήκουν."
+
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
+msgstr "Η κλειδοθήκη του συστήματος είναι κλειδωμένη. Ξεκλειδώστε την (το gnome-keyring ή το KWallet θα ζητήσει τον κωδικό σας) και δοκιμάστε ξανά."
 
 msgid "about {}"
 msgstr "περίπου {}"

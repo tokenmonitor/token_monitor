@@ -183,8 +183,14 @@ msgstr "एक्सपोर्ट नहीं लिखा जा सका: 
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr "अभी तक साइन-इन किया हुआ सत्र नहीं मिला। साइन-इन पूरा करें, फिर दोबारा कोशिश करें।"
 
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr "सिस्टम कीरिंग तक नहीं पहुँचा जा सका ({})। TokenMon कभी भी क्रेडेंशियल बिना एन्क्रिप्ट किए संग्रहीत नहीं करता।"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "आपका साइन-इन सुरक्षित रूप से सहेजा नहीं जा सका। TokenMon कभी भी क्रेडेंशियल बिना एन्क्रिप्शन के संग्रहीत नहीं करता। जाँच लें कि आपका Windows खाता डेटा प्रोटेक्शन का उपयोग कर सकता है, फिर दोबारा कोशिश करें।"
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+msgstr "आपका साइन-इन सुरक्षित रूप से सहेजा नहीं जा सका। TokenMon कभी भी क्रेडेंशियल बिना एन्क्रिप्ट किए संग्रहीत नहीं करता। सुनिश्चित करें कि कोई कीरिंग (gnome-keyring या KWallet) चल रही है और अनलॉक है, फिर दोबारा कोशिश करें।"
 
 msgid "Credit Budget"
 msgstr "क्रेडिट बजट"
@@ -269,6 +275,9 @@ msgstr "साइन-इन पूरा किया जा रहा है…
 
 msgid "Finishing…"
 msgstr "पूरा किया जा रहा है…"
+
+msgid "Forward"
+msgstr "आगे"
 
 msgid "Forward →"
 msgstr "आगे →"
@@ -510,6 +519,9 @@ msgstr "नव॰"
 msgid "November"
 msgstr "नवंबर"
 
+msgid "OK"
+msgstr "OK"
+
 msgid "Oct"
 msgstr "अक्टू॰"
 
@@ -518,6 +530,9 @@ msgstr "अक्टूबर"
 
 msgid "On pace: nothing extra to use today"
 msgstr "गति के अनुसार: आज और उपयोग करने की ज़रूरत नहीं"
+
+msgid "Open"
+msgstr "खोलें"
 
 msgid "Open Overview"
 msgstr "ओवरव्यू खोलें"
@@ -879,6 +894,9 @@ msgstr "यह OpenRouter कुंजी जैसी नहीं लगती
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode कंसोल ने इस वर्कस्पेस का एक्सेस अस्वीकार कर दिया।"
 
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+msgstr "TokenMon का साइन-इन सहायक नहीं मिला। TokenMon को दोबारा इंस्टॉल करें, और libwebkit2gtk-4.1-0 (Debian, Ubuntu) या webkit2gtk4.1 (Fedora, RHEL) इंस्टॉल करें।"
+
 msgid "The app has no folder."
 msgstr "ऐप का कोई फ़ोल्डर नहीं है।"
 
@@ -966,8 +984,14 @@ msgstr "रिलीज़ zip में बहुत ज़्यादा फ�
 msgid "The release zip is unexpectedly large."
 msgstr "रिलीज़ zip अपेक्षा से बहुत बड़ा है।"
 
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr "साइन-इन विंडो शुरू नहीं हो सकी। दोबारा कोशिश करें, या TokenMon को फिर से शुरू करें।"
+
 msgid "The signature could not be checked."
 msgstr "हस्ताक्षर की जाँच नहीं हो सकी।"
+
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
+msgstr "सिस्टम कीरिंग ने TokenMon को उसकी एन्क्रिप्शन कुंजी तक पहुँच देने से मना कर दिया। कीरिंग के पूछने पर पहुँच की अनुमति दें, फिर दोबारा कोशिश करें।"
 
 msgid "The update failed verification: {}"
 msgstr "अपडेट का सत्यापन विफल रहा: {}"
@@ -980,6 +1004,12 @@ msgstr "इस बिल्ड में तुलना के लिए सं
 
 msgid "This build has no version number to compare."
 msgstr "इस बिल्ड में तुलना के लिए संस्करण संख्या नहीं है।"
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr "यह डेस्कटॉप ट्रे आइकन नहीं दिखा रहा है, इसलिए TokenMon ने इसके बजाय अपनी विंडो खोल दी। TokenMon आइकन पाने के लिए अपने पैनल में सिस्टम ट्रे या नोटिफ़िकेशन एरिया जोड़ें।"
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
+msgstr "यह डेस्कटॉप ट्रे आइकन नहीं दिखा रहा है, इसलिए TokenMon ने इसके बजाय अपनी विंडो खोल दी। ट्रे आइकन पाने के लिए GNOME Shell एक्सटेंशन AppIndicator and KStatusNotifierItem Support ({}) इंस्टॉल करें, उसे चालू करें और दोबारा लॉग इन करें।"
 
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr "इस कुंजी की कोई क्रेडिट सीमा नहीं है, इसलिए उपयोग केवल खर्च के रूप में दिखता है।"
@@ -1022,6 +1052,9 @@ msgstr "TokenMon के पास कोई सर्वर नहीं है 
 
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon के पास कोई सर्वर नहीं है और यह आपके पासवर्ड कभी नहीं पढ़ता या संग्रहीत करता। साइन इन करते समय आपका लॉगिन प्रदाता का अपना पेज संभालता है; TokenMon केवल वही सत्र रखता है जिसकी उसे ज़रूरत है, जो इस PC पर %LOCALAPPDATA%\\TokenMon में हमेशा आपके Windows खाते (Windows डेटा प्रोटेक्शन) से एन्क्रिप्टेड रहता है। यह केवल उसी प्रदाता को भेजा जाता है जिसका वह है, और साइन आउट करने पर हटा दिया जाता है।"
+
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
+msgstr "TokenMon आपका साइन-इन सिस्टम कीरिंग में एन्क्रिप्ट करके रखता है, लेकिन कोई कीरिंग नहीं चल रही है। gnome-keyring (GNOME, Cinnamon, MATE, Xfce) या kwalletmanager (KDE) इंस्टॉल करें, अपने डेस्कटॉप में दोबारा साइन इन करें, फिर दोबारा कोशिश करें।"
 
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr "TokenMon {} इंस्टॉल हो गया है। पूरा करने के लिए TokenMon बंद करके दोबारा खोलें।"
@@ -1125,6 +1158,12 @@ msgstr "सभी देखें"
 msgid "Voice"
 msgstr "वॉइस"
 
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr "वेब साइन-इन के लिए WebKitGTK 4.1 ज़रूरी है। libwebkit2gtk-4.1-0 (Debian, Ubuntu) या webkit2gtk4.1 (Fedora, RHEL) इंस्टॉल करें, फिर दोबारा कोशिश करें।"
+
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr "वेब साइन-इन के लिए ग्राफ़िकल सेशन (X11 या Wayland) ज़रूरी है, लेकिन कोई नहीं मिला।"
+
 msgid "Wed"
 msgstr "बुध"
 
@@ -1163,6 +1202,9 @@ msgstr "आप अप-टू-डेट हैं।"
 
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr "आपके लॉगिन इसी Mac पर रहते हैं। TokenMon उन्हें केवल उसी सेवा को भेजता है जिसके वे हैं।"
+
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
+msgstr "आपकी सिस्टम कीरिंग लॉक है। उसे अनलॉक करें (gnome-keyring या KWallet आपका पासवर्ड माँगेगा), फिर दोबारा कोशिश करें।"
 
 msgid "about {}"
 msgstr "लगभग {}"

@@ -183,8 +183,14 @@ msgstr "Izvoza ni bilo mogoče zapisati: {}"
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr "Prijavljena seja še ni bila najdena. Dokončajte prijavo in poskusite znova."
 
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr "Do sistemske zbirke ključev ni bilo mogoče dostopati ({}). TokenMon nikoli ne shranjuje poverilnic nešifriranih."
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Vaše prijave ni bilo mogoče varno shraniti. TokenMon nikoli ne shranjuje poverilnic nešifriranih. Preverite, ali lahko vaš račun Windows uporablja zaščito podatkov (Data Protection), in poskusite znova."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+msgstr "Vaše prijave ni bilo mogoče varno shraniti. TokenMon nikoli ne shranjuje poverilnic nešifriranih. Preverite, ali zbirka ključev (gnome-keyring ali KWallet) deluje in je odklenjena, nato poskusite znova."
 
 msgid "Credit Budget"
 msgstr "Proračun kreditov"
@@ -269,6 +275,9 @@ msgstr "Dokončevanje prijave …"
 
 msgid "Finishing…"
 msgstr "Dokončevanje …"
+
+msgid "Forward"
+msgstr "Naprej"
 
 msgid "Forward →"
 msgstr "Naprej →"
@@ -510,6 +519,9 @@ msgstr "nov"
 msgid "November"
 msgstr "november"
 
+msgid "OK"
+msgstr "OK"
+
 msgid "Oct"
 msgstr "okt"
 
@@ -518,6 +530,9 @@ msgstr "oktober"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Na tiru: danes ni ničesar dodatnega za porabiti"
+
+msgid "Open"
+msgstr "Odpri"
 
 msgid "Open Overview"
 msgstr "Odpri pregled"
@@ -879,6 +894,9 @@ msgstr "To ni videti kot ključ OpenRouter (pričakovano sk-or-…)."
 msgid "The OpenCode console denied access to this workspace."
 msgstr "Konzola OpenCode je zavrnila dostop do tega delovnega prostora."
 
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+msgstr "Pomočnika za prijavo TokenMon ni bilo mogoče najti. Znova namestite TokenMon in namestite libwebkit2gtk-4.1-0 (Debian, Ubuntu) ali webkit2gtk4.1 (Fedora, RHEL)."
+
 msgid "The app has no folder."
 msgstr "Aplikacija nima mape."
 
@@ -966,8 +984,14 @@ msgstr "Zip izdaje ima preveč datotek."
 msgid "The release zip is unexpectedly large."
 msgstr "Zip izdaje je nepričakovano velik."
 
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr "Prijavnega okna ni bilo mogoče zagnati. Poskusite znova ali znova zaženite TokenMon."
+
 msgid "The signature could not be checked."
 msgstr "Podpisa ni bilo mogoče preveriti."
+
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
+msgstr "Sistemska zbirka ključev je TokenMonu zavrnila dostop do šifrirnega ključa. Dovolite dostop, ko ga zbirka ključev zahteva, nato poskusite znova."
 
 msgid "The update failed verification: {}"
 msgstr "Posodobitev ni prestala preverjanja: {}"
@@ -980,6 +1004,12 @@ msgstr "Ta različica programa nima številke različice za primerjavo – odpir
 
 msgid "This build has no version number to compare."
 msgstr "Ta različica programa nima številke različice za primerjavo."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr "Ta namizni vmesnik ne prikazuje ikon v sistemski vrstici, zato je TokenMon odprl svoje okno. Dodajte sistemsko vrstico ali območje obvestil na svojo ploščo, da boste videli ikono TokenMon."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
+msgstr "Ta namizni vmesnik ne prikazuje ikon v sistemski vrstici, zato je TokenMon odprl svoje okno. Za ikono v vrstici namestite razširitev GNOME Shell AppIndicator and KStatusNotifierItem Support ({}), jo omogočite in se znova prijavite."
 
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr "Ta ključ nima omejitve kreditov, zato je poraba prikazana samo kot strošek."
@@ -1022,6 +1052,9 @@ msgstr "TokenMon nima strežnikov in nikoli ne bere ali shranjuje vaših gesel. 
 
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon nima strežnikov in nikoli ne bere ali shranjuje vaših gesel. Ko se prijavite, prijavo obdela stran samega ponudnika; TokenMon hrani samo sejo, ki jo potrebuje, vedno šifrirano z vašim računom Windows (Windows Data Protection) v tem računalniku v %LOCALAPPDATA%\\TokenMon. Pošlje se samo ponudniku, kateremu pripada, odjava pa jo izbriše."
+
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
+msgstr "TokenMon hrani vašo prijavo šifrirano v sistemski zbirki ključev, vendar nobena ne deluje. Namestite gnome-keyring (GNOME, Cinnamon, MATE, Xfce) ali kwalletmanager (KDE), se znova prijavite v namizje in poskusite znova."
 
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr "TokenMon {} je nameščen. Zaprite in znova odprite TokenMon, da končate."
@@ -1125,6 +1158,12 @@ msgstr "Pokaži vse"
 msgid "Voice"
 msgstr "Glas"
 
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr "Spletna prijava zahteva WebKitGTK 4.1. Namestite libwebkit2gtk-4.1-0 (Debian, Ubuntu) ali webkit2gtk4.1 (Fedora, RHEL) in poskusite znova."
+
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr "Spletna prijava zahteva grafično sejo (X11 ali Wayland), vendar nobena ni bila najdena."
+
 msgid "Wed"
 msgstr "sre"
 
@@ -1163,6 +1202,9 @@ msgstr "Imate najnovejšo različico."
 
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr "Vaši prijavni podatki ostanejo na tem Macu. TokenMon jih pošlje samo storitvi, ki ji pripadajo."
+
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
+msgstr "Sistemska zbirka ključev je zaklenjena. Odklenite jo (gnome-keyring ali KWallet bo zahteval vaše geslo) in poskusite znova."
 
 msgid "about {}"
 msgstr "približno {}"

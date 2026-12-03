@@ -183,8 +183,14 @@ msgstr "내보내기 파일을 쓸 수 없습니다: {}"
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr "로그인된 세션을 아직 찾을 수 없습니다. 로그인을 마친 후 다시 시도하세요."
 
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr "시스템 키링에 접근할 수 없습니다({}). TokenMon은 인증 정보를 암호화하지 않은 채 저장하지 않습니다."
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "로그인 정보를 안전하게 저장할 수 없습니다. TokenMon은 자격 증명을 암호화하지 않고 저장하지 않습니다. Windows 계정에서 데이터 보호를 사용할 수 있는지 확인한 후 다시 시도하세요."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+msgstr "로그인 정보를 안전하게 저장하지 못했습니다. TokenMon은 인증 정보를 암호화하지 않은 채 저장하지 않습니다. 키링(gnome-keyring 또는 KWallet)이 실행 중이고 잠금 해제되어 있는지 확인한 후 다시 시도해 주세요."
 
 msgid "Credit Budget"
 msgstr "크레딧 예산"
@@ -269,6 +275,9 @@ msgstr "로그인을 완료하는 중…"
 
 msgid "Finishing…"
 msgstr "완료하는 중…"
+
+msgid "Forward"
+msgstr "앞으로"
 
 msgid "Forward →"
 msgstr "앞으로 →"
@@ -510,6 +519,9 @@ msgstr "11월"
 msgid "November"
 msgstr "11월"
 
+msgid "OK"
+msgstr "확인"
+
 msgid "Oct"
 msgstr "10월"
 
@@ -518,6 +530,9 @@ msgstr "10월"
 
 msgid "On pace: nothing extra to use today"
 msgstr "페이스 양호: 오늘 추가로 사용할 양 없음"
+
+msgid "Open"
+msgstr "열기"
 
 msgid "Open Overview"
 msgstr "개요 열기"
@@ -879,6 +894,9 @@ msgstr "OpenRouter 키가 아닌 것 같습니다(sk-or-…로 시작해야 합�
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode 콘솔에서 이 작업 공간에 대한 접근을 거부했습니다."
 
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+msgstr "TokenMon 로그인 도우미를 찾을 수 없습니다. TokenMon을 다시 설치하고 libwebkit2gtk-4.1-0(Debian, Ubuntu) 또는 webkit2gtk4.1(Fedora, RHEL)을 설치해 주세요."
+
 msgid "The app has no folder."
 msgstr "앱에 폴더가 없습니다."
 
@@ -966,8 +984,14 @@ msgstr "릴리스 zip에 파일이 너무 많습니다."
 msgid "The release zip is unexpectedly large."
 msgstr "릴리스 zip이 예상보다 큽니다."
 
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr "로그인 창을 시작할 수 없습니다. 다시 시도하거나 TokenMon을 다시 시작해 주세요."
+
 msgid "The signature could not be checked."
 msgstr "서명을 확인할 수 없습니다."
+
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
+msgstr "시스템 키링이 TokenMon의 암호화 키 접근을 거부했습니다. 키링에서 요청하면 접근을 허용한 후 다시 시도해 주세요."
 
 msgid "The update failed verification: {}"
 msgstr "업데이트 확인에 실패했습니다: {}"
@@ -980,6 +1004,12 @@ msgstr "이 빌드에는 비교할 버전 번호가 없습니다 — 릴리스 �
 
 msgid "This build has no version number to compare."
 msgstr "이 빌드에는 비교할 버전 번호가 없습니다."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr "이 데스크톱은 트레이 아이콘을 표시하지 않아 TokenMon이 대신 창을 열었습니다. TokenMon 아이콘을 보려면 패널에 시스템 트레이 또는 알림 영역을 추가해 주세요."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
+msgstr "이 데스크톱은 트레이 아이콘을 표시하지 않아 TokenMon이 대신 창을 열었습니다. 트레이 아이콘을 보려면 GNOME Shell 확장 프로그램 AppIndicator and KStatusNotifierItem Support({})를 설치하고 활성화한 후 다시 로그인해 주세요."
 
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr "이 키에는 크레딧 한도가 없으므로 사용량이 지출로만 표시됩니다."
@@ -1022,6 +1052,9 @@ msgstr "TokenMon에는 서버가 없으며 비밀번호를 읽거나 저장하�
 
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon에는 서버가 없으며 사용자의 비밀번호를 읽거나 저장하지 않습니다. 로그인하면 제공업체의 자체 페이지에서 로그인을 처리하고, TokenMon은 필요한 세션만 이 PC의 %LOCALAPPDATA%\\TokenMon에 Windows 계정(Windows 데이터 보호)으로 항상 암호화하여 보관합니다. 세션은 해당 제공업체에만 전송되며, 로그아웃하면 삭제됩니다."
+
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
+msgstr "TokenMon은 로그인 정보를 시스템 키링에 암호화하여 보관하지만 실행 중인 키링이 없습니다. gnome-keyring(GNOME, Cinnamon, MATE, Xfce) 또는 kwalletmanager(KDE)를 설치하고 데스크톱에 다시 로그인한 후 다시 시도해 주세요."
 
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr "TokenMon {}이(가) 설치되었습니다. TokenMon을 종료한 후 다시 열어 마치세요."
@@ -1125,6 +1158,12 @@ msgstr "모두 보기"
 msgid "Voice"
 msgstr "음성"
 
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr "웹 로그인에는 WebKitGTK 4.1이 필요합니다. libwebkit2gtk-4.1-0(Debian, Ubuntu) 또는 webkit2gtk4.1(Fedora, RHEL)을 설치한 후 다시 시도해 주세요."
+
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr "웹 로그인에는 그래픽 세션(X11 또는 Wayland)이 필요하지만 찾을 수 없습니다."
+
 msgid "Wed"
 msgstr "수"
 
@@ -1163,6 +1202,9 @@ msgstr "최신 버전입니다."
 
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr "로그인 정보는 이 Mac에만 남습니다. TokenMon은 해당 서비스에만 전송합니다."
+
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
+msgstr "시스템 키링이 잠겨 있습니다. 잠금을 해제한 후(gnome-keyring 또는 KWallet이 비밀번호를 요청합니다) 다시 시도해 주세요."
 
 msgid "about {}"
 msgstr "약 {}"

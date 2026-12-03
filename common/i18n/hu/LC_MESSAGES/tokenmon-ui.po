@@ -183,8 +183,14 @@ msgstr "Az exportálás nem írható: {}"
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr "Még nem található bejelentkezett munkamenet. Fejezze be a bejelentkezést, majd próbálja újra."
 
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr "Nem sikerült elérni a rendszer kulcstartóját ({}). A TokenMon soha nem tárol titkosítatlanul hitelesítő adatokat."
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "A bejelentkezési adatok nem menthetők biztonságosan. A TokenMon soha nem tárol titkosítatlan hitelesítő adatokat. Ellenőrizze, hogy a Windows-fiókja használhatja az adatvédelmet, majd próbálja újra."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+msgstr "Nem sikerült biztonságosan elmenteni a bejelentkezést. A TokenMon soha nem tárol titkosítatlanul hitelesítő adatokat. Győződjön meg róla, hogy egy kulcstartó (gnome-keyring vagy KWallet) fut és fel van oldva, majd próbálja újra."
 
 msgid "Credit Budget"
 msgstr "Hitelkeret"
@@ -269,6 +275,9 @@ msgstr "Bejelentkezés befejezése…"
 
 msgid "Finishing…"
 msgstr "Befejezés…"
+
+msgid "Forward"
+msgstr "Előre"
 
 msgid "Forward →"
 msgstr "Előre →"
@@ -510,6 +519,9 @@ msgstr "Nov"
 msgid "November"
 msgstr "november"
 
+msgid "OK"
+msgstr "OK"
+
 msgid "Oct"
 msgstr "Okt"
 
@@ -518,6 +530,9 @@ msgstr "október"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Tempóban: ma nincs több felhasználható"
+
+msgid "Open"
+msgstr "Megnyitás"
 
 msgid "Open Overview"
 msgstr "Áttekintés megnyitása"
@@ -879,6 +894,9 @@ msgstr "Ez nem tűnik OpenRouter-kulcsnak (sk-or-… várt)."
 msgid "The OpenCode console denied access to this workspace."
 msgstr "Az OpenCode-konzol megtagadta a hozzáférést ehhez a munkaterülethez."
 
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+msgstr "A TokenMon bejelentkezési segédje nem található. Telepítse újra a TokenMont, és telepítse a libwebkit2gtk-4.1-0 (Debian, Ubuntu) vagy a webkit2gtk4.1 (Fedora, RHEL) csomagot."
+
 msgid "The app has no folder."
 msgstr "Az alkalmazásnak nincs mappája."
 
@@ -966,8 +984,14 @@ msgstr "A kiadási zip túl sok fájlt tartalmaz."
 msgid "The release zip is unexpectedly large."
 msgstr "A kiadási zip váratlanul nagy."
 
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr "A bejelentkezési ablak nem indult el. Próbálja újra, vagy indítsa újra a TokenMont."
+
 msgid "The signature could not be checked."
 msgstr "Az aláírás nem ellenőrizhető."
+
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
+msgstr "A rendszer kulcstartója megtagadta a TokenMon hozzáférését a titkosítási kulcsához. Engedélyezze a hozzáférést, amikor a kulcstartó kéri, majd próbálja újra."
 
 msgid "The update failed verification: {}"
 msgstr "A frissítés ellenőrzése sikertelen: {}"
@@ -980,6 +1004,12 @@ msgstr "Ennek a buildnek nincs verziószáma az összehasonlításhoz — megny�
 
 msgid "This build has no version number to compare."
 msgstr "Ennek a buildnek nincs összehasonlítható verziószáma."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr "Ez az asztal nem jelenít meg tálcaikonokat, ezért a TokenMon megnyitotta az ablakát. A TokenMon ikon megjelenítéséhez adjon egy rendszertálcát vagy értesítési területet a panelhez."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
+msgstr "Ez az asztal nem jelenít meg tálcaikonokat, ezért a TokenMon megnyitotta az ablakát. A tálcaikon megjelenítéséhez telepítse a GNOME Shell AppIndicator and KStatusNotifierItem Support ({}) bővítményt, engedélyezze, majd jelentkezzen be újra."
 
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr "Ennek a kulcsnak nincs hitelplafonja, ezért a használat csak költségként látszik."
@@ -1022,6 +1052,9 @@ msgstr "A TokenMonnak nincsenek szerverei, és soha nem olvassa vagy tárolja a 
 
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "A TokenMonnak nincsenek szerverei, és soha nem olvassa vagy tárolja a jelszavait. Bejelentkezéskor a szolgáltató saját oldala kezeli a belépést; a TokenMon csak a szükséges munkamenetet tartja meg, mindig a Windows-fiókjával (Windows adatvédelem) titkosítva, ezen a gépen, a %LOCALAPPDATA%\\TokenMon mappában. Csak a hozzá tartozó szolgáltatónak küldi el, és a kijelentkezés törli."
+
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
+msgstr "A TokenMon titkosítva tárolja a bejelentkezését a rendszer kulcstartójában, de egyik sem fut. Telepítse a gnome-keyring (GNOME, Cinnamon, MATE, Xfce) vagy a kwalletmanager (KDE) csomagot, jelentkezzen be újra az asztalra, majd próbálja újra."
 
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr "A TokenMon {} telepítve van. A befejezéshez lépjen ki a TokenMonból, majd nyissa meg újra."
@@ -1125,6 +1158,12 @@ msgstr "Összes megtekintése"
 msgid "Voice"
 msgstr "Hang"
 
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr "A webes bejelentkezéshez WebKitGTK 4.1 szükséges. Telepítse a libwebkit2gtk-4.1-0 (Debian, Ubuntu) vagy a webkit2gtk4.1 (Fedora, RHEL) csomagot, majd próbálja újra."
+
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr "A webes bejelentkezéshez grafikus munkamenet (X11 vagy Wayland) szükséges, de egyik sem található."
+
 msgid "Wed"
 msgstr "Sze"
 
@@ -1163,6 +1202,9 @@ msgstr "Naprakész."
 
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr "A bejelentkezési adataid ezen a Macen maradnak. A TokenMon csak ahhoz a szolgáltatáshoz küldi el őket, amelyikhez tartoznak."
+
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
+msgstr "A rendszer kulcstartója zárolva van. Oldja fel (a gnome-keyring vagy a KWallet kérni fogja a jelszavát), majd próbálja újra."
 
 msgid "about {}"
 msgstr "kb. {}"

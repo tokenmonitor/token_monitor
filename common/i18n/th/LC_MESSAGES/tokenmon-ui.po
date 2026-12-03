@@ -183,8 +183,14 @@ msgstr "เขียนไฟล์ส่งออกไม่ได้: {}"
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr "ยังไม่พบเซสชันที่ลงชื่อเข้าใช้ โปรดลงชื่อเข้าใช้ให้เสร็จแล้วลองอีกครั้ง"
 
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr "เข้าถึงพวงกุญแจของระบบไม่ได้ ({}) TokenMon ไม่เคยเก็บข้อมูลรับรองโดยไม่เข้ารหัส"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "บันทึกข้อมูลการลงชื่อเข้าใช้ของคุณอย่างปลอดภัยไม่ได้ TokenMon จะไม่เก็บข้อมูลรับรองแบบไม่เข้ารหัสเด็ดขาด โปรดตรวจสอบว่าบัญชี Windows ของคุณใช้การปกป้องข้อมูลได้ แล้วลองอีกครั้ง"
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+msgstr "บันทึกข้อมูลการลงชื่อเข้าใช้ของคุณอย่างปลอดภัยไม่ได้ TokenMon ไม่เคยเก็บข้อมูลรับรองโดยไม่เข้ารหัส โปรดตรวจสอบว่าพวงกุญแจ (gnome-keyring หรือ KWallet) ทำงานอยู่และปลดล็อกแล้ว จากนั้นลองอีกครั้ง"
 
 msgid "Credit Budget"
 msgstr "งบเครดิต"
@@ -269,6 +275,9 @@ msgstr "กำลังเสร็จสิ้นการลงชื่อเ
 
 msgid "Finishing…"
 msgstr "กำลังเสร็จสิ้น…"
+
+msgid "Forward"
+msgstr "ไปข้างหน้า"
 
 msgid "Forward →"
 msgstr "ไปข้างหน้า →"
@@ -510,6 +519,9 @@ msgstr "พ.ย."
 msgid "November"
 msgstr "พฤศจิกายน"
 
+msgid "OK"
+msgstr "OK"
+
 msgid "Oct"
 msgstr "ต.ค."
 
@@ -518,6 +530,9 @@ msgstr "ตุลาคม"
 
 msgid "On pace: nothing extra to use today"
 msgstr "เป็นไปตามเป้า: วันนี้ไม่มีส่วนเพิ่มให้ใช้"
+
+msgid "Open"
+msgstr "เปิด"
 
 msgid "Open Overview"
 msgstr "เปิดภาพรวม"
@@ -879,6 +894,9 @@ msgstr "ดูเหมือนไม่ใช่คีย์ OpenRouter (ต�
 msgid "The OpenCode console denied access to this workspace."
 msgstr "คอนโซล OpenCode ปฏิเสธการเข้าถึงเวิร์กสเปซนี้"
 
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+msgstr "ไม่พบตัวช่วยลงชื่อเข้าใช้ของ TokenMon โปรดติดตั้ง TokenMon ใหม่ และติดตั้ง libwebkit2gtk-4.1-0 (Debian, Ubuntu) หรือ webkit2gtk4.1 (Fedora, RHEL)"
+
 msgid "The app has no folder."
 msgstr "แอปไม่มีโฟลเดอร์"
 
@@ -966,8 +984,14 @@ msgstr "ไฟล์ zip ของรุ่นที่เผยแพร่ม�
 msgid "The release zip is unexpectedly large."
 msgstr "ไฟล์ zip ของรุ่นที่เผยแพร่มีขนาดใหญ่ผิดปกติ"
 
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr "เริ่มหน้าต่างลงชื่อเข้าใช้ไม่ได้ ลองอีกครั้ง หรือเริ่ม TokenMon ใหม่"
+
 msgid "The signature could not be checked."
 msgstr "ตรวจสอบลายเซ็นไม่ได้"
+
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
+msgstr "พวงกุญแจของระบบไม่อนุญาตให้ TokenMon เข้าถึงกุญแจเข้ารหัส โปรดอนุญาตการเข้าถึงเมื่อพวงกุญแจถาม แล้วลองอีกครั้ง"
 
 msgid "The update failed verification: {}"
 msgstr "การอัปเดตไม่ผ่านการตรวจสอบ: {}"
@@ -980,6 +1004,12 @@ msgstr "บิลด์นี้ไม่มีหมายเลขเวอร
 
 msgid "This build has no version number to compare."
 msgstr "บิลด์นี้ไม่มีหมายเลขเวอร์ชันให้เปรียบเทียบ"
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr "เดสก์ท็อปนี้ไม่แสดงไอคอนในถาดระบบ TokenMon จึงเปิดหน้าต่างของตัวเองแทน เพิ่มถาดระบบหรือพื้นที่แจ้งเตือนในแผงของคุณเพื่อให้เห็นไอคอน TokenMon"
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
+msgstr "เดสก์ท็อปนี้ไม่แสดงไอคอนในถาดระบบ TokenMon จึงเปิดหน้าต่างของตัวเองแทน หากต้องการไอคอนในถาดระบบ ให้ติดตั้งส่วนขยาย GNOME Shell ชื่อ AppIndicator and KStatusNotifierItem Support ({}) เปิดใช้งาน แล้วลงชื่อเข้าใช้ใหม่"
 
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr "คีย์นี้ไม่มีวงเงินเครดิต การใช้งานจึงแสดงเป็นค่าใช้จ่ายเท่านั้น"
@@ -1022,6 +1052,9 @@ msgstr "TokenMon ไม่มีเซิร์ฟเวอร์ และไ�
 
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon ไม่มีเซิร์ฟเวอร์และไม่เคยอ่านหรือเก็บรหัสผ่านของคุณ เมื่อคุณลงชื่อเข้าใช้ หน้าของผู้ให้บริการเองจะจัดการการเข้าสู่ระบบ TokenMon เก็บเฉพาะเซสชันที่จำเป็น โดยเข้ารหัสด้วยบัญชี Windows ของคุณ (การปกป้องข้อมูลของ Windows) เสมอ บนพีซีเครื่องนี้ที่ %LOCALAPPDATA%\\TokenMon เซสชันจะถูกส่งไปยังผู้ให้บริการที่เป็นเจ้าของเท่านั้น และการออกจากระบบจะลบเซสชันนั้น"
+
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
+msgstr "TokenMon เก็บข้อมูลการลงชื่อเข้าใช้ของคุณแบบเข้ารหัสไว้ในพวงกุญแจของระบบ แต่ไม่มีพวงกุญแจทำงานอยู่ โปรดติดตั้ง gnome-keyring (GNOME, Cinnamon, MATE, Xfce) หรือ kwalletmanager (KDE) ลงชื่อเข้าใช้เดสก์ท็อปใหม่ แล้วลองอีกครั้ง"
 
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr "ติดตั้ง TokenMon {} แล้ว ออกจากแล้วเปิด TokenMon ใหม่เพื่อให้เสร็จสิ้น"
@@ -1125,6 +1158,12 @@ msgstr "ดูทั้งหมด"
 msgid "Voice"
 msgstr "เสียง"
 
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr "การลงชื่อเข้าใช้ผ่านเว็บต้องใช้ WebKitGTK 4.1 โปรดติดตั้ง libwebkit2gtk-4.1-0 (Debian, Ubuntu) หรือ webkit2gtk4.1 (Fedora, RHEL) แล้วลองอีกครั้ง"
+
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr "การลงชื่อเข้าใช้ผ่านเว็บต้องใช้เซสชันแบบกราฟิก (X11 หรือ Wayland) แต่ไม่พบ"
+
 msgid "Wed"
 msgstr "พ."
 
@@ -1163,6 +1202,9 @@ msgstr "เป็นเวอร์ชันล่าสุดแล้ว"
 
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr "ข้อมูลเข้าสู่ระบบของคุณจะอยู่บน Mac เครื่องนี้ TokenMon ส่งให้เฉพาะบริการที่ข้อมูลนั้นเป็นของเท่านั้น"
+
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
+msgstr "พวงกุญแจของระบบถูกล็อกอยู่ โปรดปลดล็อก (gnome-keyring หรือ KWallet จะถามรหัสผ่านของคุณ) แล้วลองอีกครั้ง"
 
 msgid "about {}"
 msgstr "ประมาณ {}"

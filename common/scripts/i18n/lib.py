@@ -12,7 +12,7 @@ CALL = re.compile(r'(@tr|\btr_noop!|\btr!|\btr_args|\bi18n::tr)\s*\(\s*')
 
 
 def source_files():
-    for base in ("common", "windows", "macos"):
+    for base in ("common", "windows", "macos", "linux"):
         for d, dirs, files in os.walk(os.path.join(ROOT, base)):
             dirs[:] = [x for x in dirs if x not in SKIP_DIRS]
             for f in files:

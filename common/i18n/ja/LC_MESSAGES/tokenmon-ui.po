@@ -183,8 +183,14 @@ msgstr "エクスポートを書き込めませんでした: {}"
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr "サインイン済みのセッションがまだ見つかりません。サインインを完了してから、もう一度お試しください。"
 
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr "システムのキーリングに接続できませんでした（{}）。TokenMon は認証情報を暗号化せずに保存することはありません。"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "サインイン情報を安全に保存できませんでした。TokenMon は認証情報を暗号化せずに保存することはありません。Windows アカウントでデータ保護を使用できるか確認し、もう一度お試しください。"
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+msgstr "サインイン情報を安全に保存できませんでした。TokenMon は認証情報を暗号化せずに保存することはありません。キーリング（gnome-keyring または KWallet）が起動していてロック解除されていることを確認し、もう一度お試しください。"
 
 msgid "Credit Budget"
 msgstr "クレジット予算"
@@ -269,6 +275,9 @@ msgstr "サインインを完了しています…"
 
 msgid "Finishing…"
 msgstr "完了しています…"
+
+msgid "Forward"
+msgstr "進む"
 
 msgid "Forward →"
 msgstr "進む →"
@@ -510,6 +519,9 @@ msgstr "11月"
 msgid "November"
 msgstr "11月"
 
+msgid "OK"
+msgstr "OK"
+
 msgid "Oct"
 msgstr "10月"
 
@@ -518,6 +530,9 @@ msgstr "10月"
 
 msgid "On pace: nothing extra to use today"
 msgstr "ペース通りです: 今日は追加で使える分はありません"
+
+msgid "Open"
+msgstr "開く"
 
 msgid "Open Overview"
 msgstr "概要を開く"
@@ -879,6 +894,9 @@ msgstr "OpenRouter のキーではないようです (sk-or-… で始まる必�
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode コンソールがこのワークスペースへのアクセスを拒否しました。"
 
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+msgstr "TokenMon のサインイン補助ツールが見つかりません。TokenMon を再インストールし、libwebkit2gtk-4.1-0（Debian、Ubuntu）または webkit2gtk4.1（Fedora、RHEL）をインストールしてください。"
+
 msgid "The app has no folder."
 msgstr "アプリにフォルダがありません。"
 
@@ -966,8 +984,14 @@ msgstr "リリースの zip のファイル数が多すぎます。"
 msgid "The release zip is unexpectedly large."
 msgstr "リリースの zip が予想外に大きいです。"
 
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr "サインインウィンドウを起動できませんでした。もう一度お試しいただくか、TokenMon を再起動してください。"
+
 msgid "The signature could not be checked."
 msgstr "署名を確認できませんでした。"
+
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
+msgstr "システムのキーリングが、TokenMon による暗号化キーへのアクセスを拒否しました。キーリングから確認が表示されたらアクセスを許可し、もう一度お試しください。"
 
 msgid "The update failed verification: {}"
 msgstr "アップデートの検証に失敗しました: {}"
@@ -980,6 +1004,12 @@ msgstr "このビルドには確認用のバージョン番号がありません
 
 msgid "This build has no version number to compare."
 msgstr "このビルドには比較用のバージョン番号がありません。"
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr "このデスクトップではトレイアイコンが表示されないため、TokenMon は代わりにウィンドウを開きました。TokenMon のアイコンを表示するには、パネルにシステムトレイまたは通知領域を追加してください。"
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
+msgstr "このデスクトップではトレイアイコンが表示されないため、TokenMon は代わりにウィンドウを開きました。トレイアイコンを表示するには、GNOME Shell 拡張機能 AppIndicator and KStatusNotifierItem Support（{}）をインストールして有効にし、再度ログインしてください。"
 
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr "このキーにはクレジット上限がないため、使用状況は支出としてのみ表示されます。"
@@ -1022,6 +1052,9 @@ msgstr "TokenMon にはサーバーがなく、パスワードを読み取った
 
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon にはサーバがなく、パスワードの読み取りや保存は一切行いません。サインインすると、ログインはプロバイダ自身のページで処理され、TokenMon は必要なセッションのみを、この PC の %LOCALAPPDATA%\\TokenMon に Windows アカウント (Windows データ保護) で常に暗号化して保持します。セッションは所属するプロバイダにのみ送信され、サインアウトすると削除されます。"
+
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
+msgstr "TokenMon はサインイン情報をシステムのキーリングに暗号化して保存しますが、キーリングが起動していません。gnome-keyring（GNOME、Cinnamon、MATE、Xfce）または kwalletmanager（KDE）をインストールし、デスクトップに再度ログインしてから、もう一度お試しください。"
 
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr "TokenMon {} をインストールしました。完了するには TokenMon を終了して再度開いてください。"
@@ -1125,6 +1158,12 @@ msgstr "すべて表示"
 msgid "Voice"
 msgstr "音声"
 
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr "Web サインインには WebKitGTK 4.1 が必要です。libwebkit2gtk-4.1-0（Debian、Ubuntu）または webkit2gtk4.1（Fedora、RHEL）をインストールして、もう一度お試しください。"
+
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr "Web サインインにはグラフィカルセッション（X11 または Wayland）が必要ですが、見つかりませんでした。"
+
 msgid "Wed"
 msgstr "水"
 
@@ -1163,6 +1202,9 @@ msgstr "最新の状態です。"
 
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr "ログイン情報はこの Mac の中にとどまります。TokenMon は、それぞれが属するサービスにだけ送信します。"
+
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
+msgstr "システムのキーリングがロックされています。ロックを解除して（gnome-keyring または KWallet がパスワードを求めます）、もう一度お試しください。"
 
 msgid "about {}"
 msgstr "約{}"

@@ -183,8 +183,14 @@ msgstr "ექსპორტის ჩაწერა ვერ მოხერ
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr "შესული სესია ჯერ ვერ მოიძებნა. დაასრულეთ შესვლა და სცადეთ ხელახლა."
 
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr "სისტემურ გასაღებების ბრელოკთან წვდომა ვერ მოხერხდა ({}). TokenMon არასოდეს ინახავს მონაცემებს დაუშიფრავად."
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "თქვენი შესვლის მონაცემების უსაფრთხოდ შენახვა ვერ მოხერხდა. TokenMon არასოდეს ინახავს მონაცემებს დაშიფვრის გარეშე. შეამოწმეთ, რომ თქვენს Windows ანგარიშს შეუძლია Data Protection-ის გამოყენება, და სცადეთ ხელახლა."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+msgstr "თქვენი შესვლის მონაცემების უსაფრთხოდ შენახვა ვერ მოხერხდა. TokenMon არასოდეს ინახავს მონაცემებს დაუშიფრავად. დარწმუნდით, რომ გასაღებების ბრელოკი (gnome-keyring ან KWallet) გაშვებულია და განბლოკილია, შემდეგ კვლავ სცადეთ."
 
 msgid "Credit Budget"
 msgstr "კრედიტების ბიუჯეტი"
@@ -269,6 +275,9 @@ msgstr "შესვლა სრულდება…"
 
 msgid "Finishing…"
 msgstr "სრულდება…"
+
+msgid "Forward"
+msgstr "წინ"
 
 msgid "Forward →"
 msgstr "წინ →"
@@ -510,6 +519,9 @@ msgstr "ნოე"
 msgid "November"
 msgstr "ნოემბერი"
 
+msgid "OK"
+msgstr "OK"
+
 msgid "Oct"
 msgstr "ოქტ"
 
@@ -518,6 +530,9 @@ msgstr "ოქტომბერი"
 
 msgid "On pace: nothing extra to use today"
 msgstr "ტემპის შესაბამისად: დღეს დამატებით გამოსაყენებელი არაფერია"
+
+msgid "Open"
+msgstr "გახსნა"
 
 msgid "Open Overview"
 msgstr "მიმოხილვის გახსნა"
@@ -879,6 +894,9 @@ msgstr "ეს OpenRouter-ის გასაღებს არ ჰგავს
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode-ის კონსოლმა ამ სამუშაო სივრცეზე წვდომა უარყო."
 
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+msgstr "TokenMon-ის შესვლის დამხმარე ვერ მოიძებნა. ხელახლა დააინსტალირეთ TokenMon და დააინსტალირეთ libwebkit2gtk-4.1-0 (Debian, Ubuntu) ან webkit2gtk4.1 (Fedora, RHEL)."
+
 msgid "The app has no folder."
 msgstr "აპს საქაღალდე არ აქვს."
 
@@ -966,8 +984,14 @@ msgstr "გამოშვების zip-ში ძალიან ბევ�
 msgid "The release zip is unexpectedly large."
 msgstr "გამოშვების zip მოულოდნელად დიდია."
 
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr "შესვლის ფანჯრის გაშვება ვერ მოხერხდა. კვლავ სცადეთ ან გადატვირთეთ TokenMon."
+
 msgid "The signature could not be checked."
 msgstr "ხელმოწერის შემოწმება ვერ მოხერხდა."
+
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
+msgstr "სისტემურმა გასაღებების ბრელოკმა TokenMon-ს უარი უთხრა დაშიფვრის გასაღებთან წვდომაზე. როცა ბრელოკი მოგთხოვთ, დაუშვით წვდომა და კვლავ სცადეთ."
 
 msgid "The update failed verification: {}"
 msgstr "განახლებამ შემოწმება ვერ გაიარა: {}"
@@ -980,6 +1004,12 @@ msgstr "ამ ვერსიას შესადარებელი ვე
 
 msgid "This build has no version number to compare."
 msgstr "ამ ვერსიას შესადარებელი ვერსიის ნომერი არ აქვს."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr "ეს სამუშაო მაგიდა არ აჩვენებს უჯრის ხატულებს, ამიტომ TokenMon-მა თავისი ფანჯარა გახსნა. TokenMon-ის ხატულის სანახავად დაამატეთ პანელზე სისტემური უჯრა ან შეტყობინებების არე."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
+msgstr "ეს სამუშაო მაგიდა არ აჩვენებს უჯრის ხატულებს, ამიტომ TokenMon-მა თავისი ფანჯარა გახსნა. უჯრის ხატულის მისაღებად დააინსტალირეთ GNOME Shell-ის გაფართოება AppIndicator and KStatusNotifierItem Support ({}), ჩართეთ და ხელახლა შედით სისტემაში."
 
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr "ამ გასაღებს კრედიტის ლიმიტი არ აქვს, ამიტომ გამოყენება მხოლოდ ხარჯად ჩანს."
@@ -1022,6 +1052,9 @@ msgstr "TokenMon-ს სერვერები არ აქვს და ა�
 
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon-ს სერვერები არ აქვს და არასოდეს კითხულობს ან ინახავს თქვენს პაროლებს. შესვლისას თქვენს ავტორიზაციას პროვაიდერის საკუთარი გვერდი ამუშავებს; TokenMon ინახავს მხოლოდ საჭირო სესიას, ყოველთვის დაშიფრულს თქვენი Windows ანგარიშით (Windows Data Protection) ამ კომპიუტერზე, საქაღალდეში %LOCALAPPDATA%\\TokenMon. იგი იგზავნება მხოლოდ იმ პროვაიდერთან, რომელსაც ეკუთვნის, ხოლო გასვლისას იშლება."
+
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
+msgstr "TokenMon თქვენს შესვლის მონაცემებს დაშიფრულად ინახავს სისტემურ გასაღებების ბრელოკში, მაგრამ არცერთი არ მუშაობს. დააინსტალირეთ gnome-keyring (GNOME, Cinnamon, MATE, Xfce) ან kwalletmanager (KDE), ხელახლა შედით სამუშაო მაგიდაზე და კვლავ სცადეთ."
 
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr "TokenMon {} დაინსტალირებულია. დასასრულებლად დახურეთ და ხელახლა გახსენით TokenMon."
@@ -1125,6 +1158,12 @@ msgstr "ყველას ნახვა"
 msgid "Voice"
 msgstr "ხმა"
 
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr "ვებით შესვლას სჭირდება WebKitGTK 4.1. დააინსტალირეთ libwebkit2gtk-4.1-0 (Debian, Ubuntu) ან webkit2gtk4.1 (Fedora, RHEL) და კვლავ სცადეთ."
+
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr "ვებით შესვლას სჭირდება გრაფიკული სესია (X11 ან Wayland), მაგრამ არცერთი მოიძებნა."
+
 msgid "Wed"
 msgstr "ოთხ"
 
@@ -1163,6 +1202,9 @@ msgstr "უახლესი ვერსია გაქვთ."
 
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr "თქვენი შესვლის მონაცემები რჩება ამ Mac-ზე. TokenMon მათ აგზავნის მხოლოდ იმ სერვისთან, რომელსაც ეკუთვნის."
+
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
+msgstr "თქვენი სისტემური გასაღებების ბრელოკი დაბლოკილია. განბლოკეთ (gnome-keyring ან KWallet მოგთხოვთ პაროლს) და კვლავ სცადეთ."
 
 msgid "about {}"
 msgstr "დაახლოებით {}"

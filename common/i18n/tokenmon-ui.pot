@@ -91,7 +91,7 @@ msgstr ""
 msgid "Auto + Composer"
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/nav.rs:35 common/crates/tokenmon-platform/src/webauth/nav.rs:91
+#: common/crates/tokenmon-platform/src/webauth/nav.rs:35 common/crates/tokenmon-platform/src/webauth/nav.rs:91 linux/crates/tokenmon-platform-linux/src/webauth/host.rs:81
 msgid "Back"
 msgstr ""
 
@@ -159,7 +159,7 @@ msgstr ""
 msgid "Clear…"
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/nav.rs:36 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:469 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:612
+#: common/crates/tokenmon-platform/src/webauth/nav.rs:36 linux/crates/tokenmon-platform-linux/src/webauth/host.rs:86 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:469 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:612
 msgid "Close popup"
 msgstr ""
 
@@ -187,7 +187,7 @@ msgstr ""
 msgid "Console session expired — showing local estimate. Sign in again for official numbers."
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/keychain_notice.rs:68
+#: macos/crates/tokenmon-macos/src/keychain_notice.rs:100
 msgid "Continue"
 msgstr ""
 
@@ -243,8 +243,16 @@ msgstr ""
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/auth.rs:22
+#: linux/crates/tokenmon-platform-linux/src/secrets/key_store.rs:43
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr ""
+
+#: common/crates/tokenmon-core/src/auth.rs:23
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
+msgstr ""
+
+#: common/crates/tokenmon-core/src/auth.rs:30
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
 msgstr ""
 
 #: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:497
@@ -295,7 +303,7 @@ msgstr ""
 msgid "December"
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/keychain_notice.rs:67
+#: macos/crates/tokenmon-macos/src/keychain_notice.rs:99
 msgid "Don't show this again"
 msgstr ""
 
@@ -357,6 +365,10 @@ msgstr ""
 
 #: common/crates/tokenmon-platform/src/webauth/machine.rs:285
 msgid "Finishing…"
+msgstr ""
+
+#: linux/crates/tokenmon-platform-linux/src/webauth/host.rs:82
+msgid "Forward"
 msgstr ""
 
 #: windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:594
@@ -559,7 +571,7 @@ msgstr ""
 msgid "Next week"
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/keychain_notice.rs:59
+#: macos/crates/tokenmon-macos/src/keychain_notice.rs:91
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr ""
 
@@ -679,6 +691,10 @@ msgstr ""
 msgid "November"
 msgstr ""
 
+#: linux/crates/tokenmon-linux/src/dialog.rs:132 linux/crates/tokenmon-linux/src/dialog.rs:161
+msgid "OK"
+msgstr ""
+
 #: common/crates/tokenmon-core/src/util/format.rs:30
 msgid "Oct"
 msgstr ""
@@ -689,6 +705,10 @@ msgstr ""
 
 #: common/crates/tokenmon-core/src/usage/pace.rs:201
 msgid "On pace: nothing extra to use today"
+msgstr ""
+
+#: linux/crates/tokenmon-platform-linux/src/notify/plan.rs:102
+msgid "Open"
 msgstr ""
 
 #: common/crates/tokenmon-ui/src/tray_icon/menu.rs:105
@@ -779,15 +799,15 @@ msgstr ""
 msgid "Refreshing…"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/feed.rs:263 common/crates/tokenmon-core/src/update/feed.rs:269
+#: common/crates/tokenmon-core/src/update/feed.rs:287 common/crates/tokenmon-core/src/update/feed.rs:293
 msgid "Release carries no usable version tag"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/feed.rs:230 common/crates/tokenmon-platform/src/install/feed.rs:55
+#: common/crates/tokenmon-core/src/update/feed.rs:254 common/crates/tokenmon-platform/src/install/feed.rs:55
 msgid "Release payload is too large"
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:454 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:770 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:600 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:763
+#: linux/crates/tokenmon-platform-linux/src/webauth/host.rs:83 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:454 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:770 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:600
 msgid "Reload"
 msgstr ""
 
@@ -1135,7 +1155,7 @@ msgstr ""
 msgid "Stats"
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:768 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:761
+#: linux/crates/tokenmon-platform-linux/src/webauth/host.rs:84 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:768 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:761
 msgid "Stop"
 msgstr ""
 
@@ -1169,6 +1189,10 @@ msgstr ""
 
 #: common/crates/tokenmon-provider-opencode/src/console.rs:359
 msgid "The OpenCode console denied access to this workspace."
+msgstr ""
+
+#: linux/crates/tokenmon-platform-linux/src/webauth/error.rs:30
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
 msgstr ""
 
 #: macos/crates/tokenmon-macos/src/update.rs:177
@@ -1215,7 +1239,7 @@ msgstr ""
 msgid "The download is not the version the release announced."
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/install/swap.rs:65
+#: common/crates/tokenmon-platform/src/install/swap.rs:65 linux/crates/tokenmon-platform-linux/src/install/swap.rs:53
 msgid "The executable has no folder."
 msgstr ""
 
@@ -1287,8 +1311,16 @@ msgstr ""
 msgid "The release zip is unexpectedly large."
 msgstr ""
 
+#: linux/crates/tokenmon-platform-linux/src/webauth/error.rs:40
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr ""
+
 #: macos/crates/tokenmon-macos/src/update.rs:470
 msgid "The signature could not be checked."
+msgstr ""
+
+#: linux/crates/tokenmon-platform-linux/src/secrets/key_store.rs:40
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
 msgstr ""
 
 #: common/crates/tokenmon-core/src/update/error.rs:67
@@ -1305,6 +1337,14 @@ msgstr ""
 
 #: common/crates/tokenmon-core/src/update/checker.rs:200
 msgid "This build has no version number to compare."
+msgstr ""
+
+#: linux/crates/tokenmon-linux/src/dialog.rs:150
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr ""
+
+#: linux/crates/tokenmon-linux/src/dialog.rs:146
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
 msgstr ""
 
 #: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:499
@@ -1327,7 +1367,7 @@ msgstr ""
 msgid "Thursday"
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/keychain_notice.rs:65
+#: macos/crates/tokenmon-macos/src/keychain_notice.rs:97
 msgid "Tip: if you see the button \"Always Allow\", click it so your Mac stops asking."
 msgstr ""
 
@@ -1361,6 +1401,10 @@ msgstr ""
 
 #: common/crates/tokenmon-ui/src/settings/screen.rs:29
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
+msgstr ""
+
+#: linux/crates/tokenmon-platform-linux/src/secrets/key_store.rs:34
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
 msgstr ""
 
 #: common/crates/tokenmon-core/src/update/checker.rs:328
@@ -1415,7 +1459,7 @@ msgstr ""
 msgid "Unexpected HTML response"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/feed.rs:235 common/crates/tokenmon-core/src/update/feed.rs:243 common/crates/tokenmon-core/src/update/feed.rs:255
+#: common/crates/tokenmon-core/src/update/feed.rs:259 common/crates/tokenmon-core/src/update/feed.rs:267 common/crates/tokenmon-core/src/update/feed.rs:279
 msgid "Unexpected release payload"
 msgstr ""
 
@@ -1499,6 +1543,14 @@ msgstr ""
 msgid "Voice"
 msgstr ""
 
+#: linux/crates/tokenmon-platform-linux/src/webauth/error.rs:33
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr ""
+
+#: linux/crates/tokenmon-platform-linux/src/webauth/error.rs:36
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr ""
+
 #: common/crates/tokenmon-core/src/util/format.rs:48
 msgid "Wed"
 msgstr ""
@@ -1527,7 +1579,7 @@ msgstr ""
 msgid "While menu is open"
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/keychain_notice.rs:56
+#: macos/crates/tokenmon-macos/src/keychain_notice.rs:88
 msgid "Why is TokenMon about to ask for your password?"
 msgstr ""
 
@@ -1547,8 +1599,12 @@ msgstr ""
 msgid "You're up to date."
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/keychain_notice.rs:62
+#: macos/crates/tokenmon-macos/src/keychain_notice.rs:94
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
+msgstr ""
+
+#: linux/crates/tokenmon-platform-linux/src/secrets/key_store.rs:37
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr ""
 
 #: common/crates/tokenmon-provider-claude/src/hover.rs:187

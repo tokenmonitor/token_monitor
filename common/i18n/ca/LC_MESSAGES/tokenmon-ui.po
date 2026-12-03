@@ -183,8 +183,14 @@ msgstr "No s'ha pogut escriure l'exportació: {}"
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr "Encara no s'ha trobat cap sessió iniciada. Acabeu d'iniciar la sessió i torneu-ho a provar."
 
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr "No s'ha pogut accedir al clauer del sistema ({}). TokenMon mai desa les credencials sense xifrar."
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "No s'ha pogut desar la sessió de manera segura. TokenMon mai desa credencials sense xifrar. Comproveu que el vostre compte de Windows pugui usar la protecció de dades i torneu-ho a provar."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+msgstr "No s'ha pogut desar l'inici de sessió de manera segura. TokenMon mai desa les credencials sense xifrar. Comprova que hi hagi un clauer (gnome-keyring o KWallet) en execució i desbloquejat, i torna-ho a provar."
 
 msgid "Credit Budget"
 msgstr "Pressupost de crèdit"
@@ -269,6 +275,9 @@ msgstr "S'està acabant l'inici de sessió…"
 
 msgid "Finishing…"
 msgstr "S'està acabant…"
+
+msgid "Forward"
+msgstr "Endavant"
 
 msgid "Forward →"
 msgstr "Endavant →"
@@ -510,6 +519,9 @@ msgstr "nov."
 msgid "November"
 msgstr "novembre"
 
+msgid "OK"
+msgstr "OK"
+
 msgid "Oct"
 msgstr "oct."
 
@@ -518,6 +530,9 @@ msgstr "octubre"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Al ritme: res més per usar avui"
+
+msgid "Open"
+msgstr "Obre"
 
 msgid "Open Overview"
 msgstr "Obre el resum"
@@ -879,6 +894,9 @@ msgstr "Això no sembla una clau d'OpenRouter (s'esperava sk-or-…)."
 msgid "The OpenCode console denied access to this workspace."
 msgstr "La consola d'OpenCode ha denegat l'accés a aquest espai de treball."
 
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+msgstr "No s'ha trobat l'ajudant d'inici de sessió de TokenMon. Reinstal·la TokenMon i instal·la libwebkit2gtk-4.1-0 (Debian, Ubuntu) o webkit2gtk4.1 (Fedora, RHEL)."
+
 msgid "The app has no folder."
 msgstr "L'aplicació no té carpeta."
 
@@ -966,8 +984,14 @@ msgstr "El zip de la versió té massa fitxers."
 msgid "The release zip is unexpectedly large."
 msgstr "El zip de la versió és inesperadament gran."
 
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr "No s'ha pogut iniciar la finestra d'inici de sessió. Torna-ho a provar o reinicia TokenMon."
+
 msgid "The signature could not be checked."
 msgstr "No s'ha pogut comprovar la signatura."
+
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
+msgstr "El clauer del sistema ha denegat a TokenMon l'accés a la seva clau de xifratge. Permet l'accés quan el clauer ho demani i torna-ho a provar."
 
 msgid "The update failed verification: {}"
 msgstr "L'actualització no ha superat la verificació: {}"
@@ -980,6 +1004,12 @@ msgstr "Aquesta compilació no té número de versió per comparar — s'obre la
 
 msgid "This build has no version number to compare."
 msgstr "Aquesta compilació no té número de versió per comparar."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr "Aquest escriptori no mostra les icones de la safata, de manera que TokenMon ha obert la seva finestra. Afegeix una safata del sistema o una àrea de notificacions al teu quadre per veure la icona de TokenMon."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
+msgstr "Aquest escriptori no mostra les icones de la safata, de manera que TokenMon ha obert la seva finestra. Per obtenir la icona de la safata, instal·la l'extensió de GNOME Shell AppIndicator and KStatusNotifierItem Support ({}), activa-la i torna a iniciar la sessió."
 
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr "Aquesta clau no té límit de crèdit, de manera que l'ús es mostra només com a despesa."
@@ -1022,6 +1052,9 @@ msgstr "TokenMon no té servidors i mai llegeix ni emmagatzema les teves contras
 
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "TokenMon no té servidors i mai llegeix ni desa les vostres contrasenyes. Quan inicieu la sessió, la pàgina del mateix proveïdor gestiona el vostre accés; TokenMon només conserva la sessió que necessita, sempre xifrada amb el vostre compte de Windows (Windows Data Protection) en aquest PC a %LOCALAPPDATA%\\TokenMon. Només s'envia al proveïdor al qual pertany, i en tancar la sessió s'elimina."
+
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
+msgstr "TokenMon desa el teu inici de sessió xifrat al clauer del sistema, però no n'hi ha cap en execució. Instal·la gnome-keyring (GNOME, Cinnamon, MATE, Xfce) o kwalletmanager (KDE), torna a iniciar la sessió a l'escriptori i torna-ho a provar."
 
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr "TokenMon {} està instal·lat. Sortiu de TokenMon i torneu-lo a obrir per acabar."
@@ -1125,6 +1158,12 @@ msgstr "Mostra-ho tot"
 msgid "Voice"
 msgstr "Veu"
 
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr "L'inici de sessió web requereix WebKitGTK 4.1. Instal·la libwebkit2gtk-4.1-0 (Debian, Ubuntu) o webkit2gtk4.1 (Fedora, RHEL) i torna-ho a provar."
+
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr "L'inici de sessió web requereix una sessió gràfica (X11 o Wayland), però no se n'ha trobat cap."
+
 msgid "Wed"
 msgstr "dc."
 
@@ -1163,6 +1202,9 @@ msgstr "Esteu al dia."
 
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr "Els teus accessos es queden en aquest Mac. TokenMon només els envia al servei al qual pertanyen."
+
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
+msgstr "El clauer del sistema està bloquejat. Desbloqueja'l (gnome-keyring o KWallet et demanarà la contrasenya) i torna-ho a provar."
 
 msgid "about {}"
 msgstr "uns {}"

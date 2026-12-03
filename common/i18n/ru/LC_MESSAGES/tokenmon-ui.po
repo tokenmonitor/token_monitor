@@ -183,8 +183,14 @@ msgstr "Не удалось записать экспорт: {}"
 msgid "Couldn't find a signed-in session yet. Finish signing in, then try again."
 msgstr "Сеанс входа пока не найден. Завершите вход и повторите попытку."
 
+msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
+msgstr "Не удалось подключиться к системной связке ключей ({}). TokenMon никогда не хранит учётные данные в незашифрованном виде."
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Не удалось безопасно сохранить данные входа. TokenMon никогда не хранит учётные данные в незашифрованном виде. Убедитесь, что ваша учётная запись Windows может использовать защиту данных, и повторите попытку."
+
+msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
+msgstr "Не удалось надёжно сохранить данные для входа. TokenMon никогда не хранит учётные данные в незашифрованном виде. Убедитесь, что связка ключей (gnome-keyring или KWallet) запущена и разблокирована, и повторите попытку."
 
 msgid "Credit Budget"
 msgstr "Бюджет кредитов"
@@ -269,6 +275,9 @@ msgstr "Завершение входа…"
 
 msgid "Finishing…"
 msgstr "Завершение…"
+
+msgid "Forward"
+msgstr "Вперёд"
 
 msgid "Forward →"
 msgstr "Вперёд →"
@@ -510,6 +519,9 @@ msgstr "ноя"
 msgid "November"
 msgstr "ноябрь"
 
+msgid "OK"
+msgstr "OK"
+
 msgid "Oct"
 msgstr "окт"
 
@@ -518,6 +530,9 @@ msgstr "октябрь"
 
 msgid "On pace: nothing extra to use today"
 msgstr "В графике: сегодня сверх плана ничего"
+
+msgid "Open"
+msgstr "Открыть"
 
 msgid "Open Overview"
 msgstr "Открыть обзор"
@@ -879,6 +894,9 @@ msgstr "Это не похоже на ключ OpenRouter (ожидается sk
 msgid "The OpenCode console denied access to this workspace."
 msgstr "Консоль OpenCode отказала в доступе к этому рабочему пространству."
 
+msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL)."
+msgstr "Помощник входа TokenMon не найден. Переустановите TokenMon и установите libwebkit2gtk-4.1-0 (Debian, Ubuntu) или webkit2gtk4.1 (Fedora, RHEL)."
+
 msgid "The app has no folder."
 msgstr "У приложения нет папки."
 
@@ -966,8 +984,14 @@ msgstr "В zip-архиве релиза слишком много файлов.
 msgid "The release zip is unexpectedly large."
 msgstr "Zip-архив релиза неожиданно велик."
 
+msgid "The sign-in window could not start. Try again, or restart TokenMon."
+msgstr "Не удалось открыть окно входа. Повторите попытку или перезапустите TokenMon."
+
 msgid "The signature could not be checked."
 msgstr "Не удалось проверить подпись."
+
+msgid "The system keyring refused TokenMon access to its encryption key. Allow access when the keyring asks, then try again."
+msgstr "Системная связка ключей не разрешила TokenMon доступ к ключу шифрования. Разрешите доступ, когда связка ключей запросит его, и повторите попытку."
 
 msgid "The update failed verification: {}"
 msgstr "Обновление не прошло проверку: {}"
@@ -980,6 +1004,12 @@ msgstr "У этой сборки нет номера версии для сра�
 
 msgid "This build has no version number to compare."
 msgstr "У этой сборки нет номера версии для сравнения."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. Add a system tray or notification area to your panel to get the TokenMon icon."
+msgstr "На этом рабочем столе не отображаются значки в трее, поэтому TokenMon открыл окно. Добавьте на панель системный трей или область уведомлений, чтобы увидеть значок TokenMon."
+
+msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
+msgstr "На этом рабочем столе не отображаются значки в трее, поэтому TokenMon открыл окно. Чтобы получить значок в трее, установите расширение GNOME Shell AppIndicator and KStatusNotifierItem Support ({}), включите его и войдите в систему заново."
 
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr "У этого ключа нет лимита кредитов, поэтому использование показано только как расходы."
@@ -1022,6 +1052,9 @@ msgstr "У TokenMon нет серверов, и он никогда не чит�
 
 msgid "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
 msgstr "У TokenMon нет серверов, и он никогда не читает и не хранит ваши пароли. Когда вы входите, вход обрабатывает страница самого провайдера; TokenMon хранит только нужный ему сеанс, всегда в зашифрованном виде с помощью вашей учётной записи Windows (защита данных Windows) на этом компьютере в %LOCALAPPDATA%\\TokenMon. Он отправляется только тому провайдеру, которому принадлежит, а при выходе удаляется."
+
+msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
+msgstr "TokenMon хранит данные для входа в зашифрованном виде в системной связке ключей, но она не запущена. Установите gnome-keyring (GNOME, Cinnamon, MATE, Xfce) или kwalletmanager (KDE), заново войдите в систему и повторите попытку."
 
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr "TokenMon {} установлен. Закройте и снова откройте TokenMon, чтобы завершить."
@@ -1125,6 +1158,12 @@ msgstr "Показать все"
 msgid "Voice"
 msgstr "Голос"
 
+msgid "Web sign-in needs WebKitGTK 4.1. Install libwebkit2gtk-4.1-0 (Debian, Ubuntu) or webkit2gtk4.1 (Fedora, RHEL), then try again."
+msgstr "Для веб-входа требуется WebKitGTK 4.1. Установите libwebkit2gtk-4.1-0 (Debian, Ubuntu) или webkit2gtk4.1 (Fedora, RHEL) и повторите попытку."
+
+msgid "Web sign-in needs a graphical session (X11 or Wayland), but none was found."
+msgstr "Для веб-входа требуется графический сеанс (X11 или Wayland), но он не найден."
+
 msgid "Wed"
 msgstr "Ср"
 
@@ -1163,6 +1202,9 @@ msgstr "У вас последняя версия."
 
 msgid "Your logins stay on this Mac. TokenMon only sends them to the service they belong to."
 msgstr "Ваши данные входа остаются на этом Mac. TokenMon отправляет их только тому сервису, которому они принадлежат."
+
+msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
+msgstr "Системная связка ключей заблокирована. Разблокируйте её (gnome-keyring или KWallet запросит пароль) и повторите попытку."
 
 msgid "about {}"
 msgstr "около {}"
