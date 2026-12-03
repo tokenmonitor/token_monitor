@@ -3,6 +3,7 @@
 //! desktop glue (tray, panel window) is kept thin.
 
 pub mod anchor;
+pub mod services;
 pub mod startup;
 pub mod tray_model;
 pub mod updater;
