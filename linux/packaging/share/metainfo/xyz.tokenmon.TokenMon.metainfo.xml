@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>xyz.tokenmon.TokenMon</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>TokenMon</name>
+  <summary>Watch your AI coding-tool usage and limits from the system tray</summary>
+  <description>
+    <p>
+      TokenMon keeps an eye on how much of your Claude, ChatGPT, Cursor, Grok,
+      OpenRouter and OpenCode quota you have used and when it resets, in a small
+      panel one click away from the system tray.
+    </p>
+    <p>
+      Sign-in credentials are kept in your desktop's Secret Service keyring
+      (GNOME Keyring, KWallet or KeePassXC).
+    </p>
+  </description>
+  <launchable type="desktop-id">tokenmon.desktop</launchable>
+  <provides>
+    <binary>tokenmon</binary>
+  </provides>
+  <url type="homepage">https://tokenmon.xyz</url>
+  <url type="bugtracker">https://github.com/tokenmonitor/token_monitor/issues</url>
+  <developer id="xyz.tokenmon">
+    <name>The TokenMon authors</name>
+  </developer>
+  <categories>
+    <category>Utility</category>
+    <category>Monitor</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

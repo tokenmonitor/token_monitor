@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=TokenMon
+GenericName=AI usage monitor
+Comment=Watch your AI coding-tool usage and limits from the system tray
+Exec=tokenmon
+TryExec=tokenmon
+Icon=tokenmon
+Terminal=false
+Categories=Utility;Monitor;
+Keywords=AI;tokens;usage;quota;limits;Claude;ChatGPT;Cursor;Grok;
+StartupNotify=false
+StartupWMClass=tokenmon
+X-GNOME-UsesNotifications=true
+Actions=Show;
+
+[Desktop Action Show]
+Name=Show TokenMon
+Exec=tokenmon --show
