@@ -172,7 +172,7 @@ async fn test_events_reduce_to_actions() {
     assert_eq!(state.handle(&PanelEvent::Quit, &g, &[]), vec![Action::Quit]);
     assert_eq!(
         state.handle(&PanelEvent::ManageResets(ProviderId::ChatGpt), &g, &[]),
-        vec![Action::OpenUrl("https://chatgpt.com/codex/settings/usage")]
+        vec![Action::OpenUrl("https://chatgpt.com/settings/usage?tab=overview#usage-limit-resets")]
     );
     assert_eq!(
         state.handle(&PanelEvent::ManageResets(ProviderId::Cursor), &g, &[]),

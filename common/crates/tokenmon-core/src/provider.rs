@@ -192,7 +192,7 @@ impl ProviderId {
     /// ```
     pub const fn resets_page_url(self) -> Option<&'static str> {
         match self {
-            Self::ChatGpt => Some("https://chatgpt.com/codex/settings/usage"),
+            Self::ChatGpt => Some("https://chatgpt.com/settings/usage?tab=overview#usage-limit-resets"),
             Self::Claude => Some("https://claude.ai/settings/usage"),
             Self::Grok => Some("https://grok.com/"),
             _ => None,
