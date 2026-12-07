@@ -501,6 +501,7 @@ impl Ui {
                 self.app.settings.set_expanded(!expanded, section);
                 self.render(false);
             }
+            Action::OpenUrl(url) => self.updates.open_url(url),
             Action::InstallUpdate => {
                 let updates = Arc::clone(&self.updates);
                 self.handle.spawn(async move {

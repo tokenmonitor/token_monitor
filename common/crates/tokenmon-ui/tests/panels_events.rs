@@ -9,8 +9,8 @@ use slint::platform::software_renderer::{MinimalSoftwareWindow, RepaintBufferTyp
 use slint::platform::{Platform, WindowAdapter};
 use tokenmon_core::ProviderId;
 use tokenmon_ui::panels::events::{
-    PanelEvent, PanelHandler, connect_chrome, connect_grok, connect_grokbot, connect_openrouter,
-    connect_overview,
+    PanelEvent, PanelHandler, connect_chatgpt, connect_chrome, connect_claude, connect_grok,
+    connect_grokbot, connect_openrouter, connect_overview,
 };
 use tokenmon_ui::panels::ui;
 
@@ -41,6 +41,13 @@ fn test_panel_callbacks_emit_events() {
     grok.invoke_sign_out();
     grok.invoke_previous_week();
     grok.invoke_next_week();
+    grok.invoke_manage_resets();
+    let claude = w.global::<ui::ClaudeVm>();
+    connect_claude(&claude, &handler);
+    claude.invoke_manage_resets();
+    let chatgpt = w.global::<ui::ChatGptVm>();
+    connect_chatgpt(&chatgpt, &handler);
+    chatgpt.invoke_manage_resets();
     w.invoke_select_tab(1, 2);
     connect_chrome(&w, &handler);
     w.global::<ui::PanelChrome>().invoke_quit();
@@ -68,6 +75,9 @@ fn test_panel_callbacks_emit_events() {
             PanelEvent::SignOut(ProviderId::Grok),
             PanelEvent::PreviousPeriod(ProviderId::Grok),
             PanelEvent::NextPeriod(ProviderId::Grok),
+            PanelEvent::ManageResets(ProviderId::Grok),
+            PanelEvent::ManageResets(ProviderId::Claude),
+            PanelEvent::ManageResets(ProviderId::ChatGpt),
             PanelEvent::SelectTab { row: 1, col: 2 },
             PanelEvent::Quit,
             // Grokbot signs in through Cursor.

@@ -826,6 +826,10 @@ impl Ui {
                     }
                     self.render(false);
                 }
+                Action::OpenUrl(url) => {
+                    self.hide_panel();
+                    self.updates.open_url(url);
+                }
                 Action::InstallUpdate => self.install_update(),
             }
         }

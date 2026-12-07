@@ -178,6 +178,27 @@ impl ProviderId {
         }
     }
 
+    /// The provider's own page for managing saved usage-limit resets, for the
+    /// providers that report them; `None` for every other provider.
+    ///
+    /// The apps cannot spend a reset themselves (the redemption call is not a
+    /// documented API and its grant ids are never read), so the "Resets
+    /// available" pill opens this page in the default browser instead.
+    ///
+    /// ```
+    /// use tokenmon_core::ProviderId;
+    /// assert!(ProviderId::ChatGpt.resets_page_url().unwrap().starts_with("https://"));
+    /// assert!(ProviderId::Cursor.resets_page_url().is_none());
+    /// ```
+    pub const fn resets_page_url(self) -> Option<&'static str> {
+        match self {
+            Self::ChatGpt => Some("https://chatgpt.com/codex/settings/usage"),
+            Self::Claude => Some("https://claude.ai/settings/usage"),
+            Self::Grok => Some("https://grok.com/"),
+            _ => None,
+        }
+    }
+
     /// Label on the provider switcher (`Overview` shows as "All").
     pub const fn switcher_label(self) -> &'static str {
         match self {

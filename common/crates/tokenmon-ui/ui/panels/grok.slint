@@ -7,6 +7,7 @@ export global GrokVm {
     callback sign-in();
     callback sign-in-again();
     callback sign-out();
+    callback manage-resets();
     in property <HeaderData> header;
     in property <bool> has-usage;
     in property <string> message;
@@ -46,5 +47,6 @@ export component GrokBody inherits VerticalLayout {
         data: GrokVm.footer;
         sign-in-again => { GrokVm.sign-in-again(); }
         sign-out => { GrokVm.sign-out(); }
+        manage-resets => { GrokVm.manage-resets(); }
     }
 }

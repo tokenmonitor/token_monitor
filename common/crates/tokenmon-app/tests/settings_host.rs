@@ -334,6 +334,7 @@ async fn service_with_update(installer: FakeInstaller) -> Arc<UpdateService> {
     Arc::new(UpdateService {
         checker,
         installer: Arc::new(installer),
+        opener: Arc::new(NoOpener),
     })
 }
 

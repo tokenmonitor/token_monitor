@@ -347,6 +347,7 @@ export component FooterBlock inherits VerticalLayout {
     in property <FooterData> data;
     callback sign-in-again();
     callback sign-out();
+    callback manage-resets();
     in-out property <bool> confirming: false;
     spacing: 6px;
     if root.data.stale-message != "": StaleDataCaption {
@@ -367,6 +368,8 @@ export component FooterBlock inherits VerticalLayout {
             value: root.data.pill-value;
             help: root.data.pill-help;
             tint: root.data.pill-tint;
+            pressable: true;
+            clicked => { root.manage-resets(); }
         }
         if root.data.pill-label != "": Rectangle { horizontal-stretch: 1; }
         if !root.confirming: Rectangle {

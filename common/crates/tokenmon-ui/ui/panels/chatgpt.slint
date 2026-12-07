@@ -8,6 +8,7 @@ export global ChatGptVm {
     callback sign-in();
     callback sign-in-again();
     callback sign-out();
+    callback manage-resets();
     callback previous-week();
     callback next-week();
     in property <DailyData> daily;
@@ -43,5 +44,6 @@ export component ChatGptBody inherits VerticalLayout {
         data: ChatGptVm.footer;
         sign-in-again => { ChatGptVm.sign-in-again(); }
         sign-out => { ChatGptVm.sign-out(); }
+        manage-resets => { ChatGptVm.manage-resets(); }
     }
 }

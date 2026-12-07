@@ -31,6 +31,8 @@ pub struct UpdateService {
     pub checker: Arc<UpdateChecker>,
     /// Installs an available update over the running executable.
     pub installer: Arc<dyn UpdateInstaller>,
+    /// Opens pages in the default browser.
+    pub opener: Arc<dyn UrlOpener>,
 }
 
 impl UpdateService {
@@ -56,10 +58,16 @@ impl UpdateService {
                 AppVersion::parse(version),
                 Arc::new(SettingsSwitch(Arc::clone(settings))),
                 fetcher,
-                opener,
+                Arc::clone(&opener),
             )),
             installer,
+            opener,
         })
+    }
+
+    /// Opens `url` in the default browser, the way the update page opens.
+    pub fn open_url(&self, url: &str) {
+        self.opener.open(url);
     }
 
     /// Checks now and then every [`CHECK_INTERVAL_SECS`] until aborted. A

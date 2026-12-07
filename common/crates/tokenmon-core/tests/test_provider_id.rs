@@ -191,3 +191,17 @@ fn test_select_poll_interval() {
         None
     );
 }
+
+/// Only the providers that report saved resets have a page to manage them,
+/// and every page is https.
+#[test]
+fn test_resets_page_url_only_for_saved_reset_providers() {
+    let with_page: Vec<_> = ProviderId::ALL_CASES
+        .into_iter()
+        .filter(|p| p.resets_page_url().is_some())
+        .collect();
+    assert_eq!(with_page, vec![Grok, Claude, ChatGpt]);
+    for p in with_page {
+        assert!(p.resets_page_url().unwrap().starts_with("https://"));
+    }
+}

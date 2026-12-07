@@ -1,5 +1,6 @@
 TokenMon v1.16.1 UNRELEASED
  - change:"Update available" opens the TokenMon download page (tokenmon.xyz) instead of the GitHub release page, on Windows, macOS and Linux
+ - new:clicking "Resets available" in the Claude, ChatGPT and Grok panels opens that provider's usage page in your browser to manage your saved resets
  - new:TokenMon for Linux (tarball with install.sh for Ubuntu, Debian, Fedora, RHEL, Rocky, Alma and others; GNOME, KDE Plasma, Cinnamon, Xfce and more)
 
 TokenMon v1.16.0 2026-12-02

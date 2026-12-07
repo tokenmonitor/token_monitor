@@ -61,6 +61,9 @@ pub enum PanelEvent {
     ReplaceApiKey,
     /// The "Update available" pill was pressed: install the release.
     InstallUpdate,
+    /// The "Resets available" pill was pressed: open the provider's page for
+    /// managing saved resets.
+    ManageResets(ProviderId),
 }
 
 /// The single sink the app provides for all panel actions.
@@ -135,6 +138,8 @@ pub fn connect_grok(w: &ui::GrokVm<'_>, handler: &PanelHandler) {
     common!(w, handler);
     auth!(w, handler, ProviderId::Grok, ProviderId::Grok);
     weeks!(w, handler, ProviderId::Grok);
+    let h = handler.clone();
+    w.on_manage_resets(move || h(PanelEvent::ManageResets(ProviderId::Grok)));
 }
 
 /// Connects a Grokbot panel (its sign-in and sign-out act on Cursor's session).
@@ -157,6 +162,8 @@ pub fn connect_claude(w: &ui::ClaudeVm<'_>, handler: &PanelHandler) {
     auth!(w, handler, ProviderId::Claude, ProviderId::Claude);
     weeks!(w, handler, ProviderId::Claude);
     let h = handler.clone();
+    w.on_manage_resets(move || h(PanelEvent::ManageResets(ProviderId::Claude)));
+    let h = handler.clone();
     w.on_toggle_code_models(move || h(PanelEvent::ToggleModelsSection(ProviderId::Claude)));
     let h = handler.clone();
     w.on_toggle_show_all_models(move || h(PanelEvent::ToggleShowAllModels(ProviderId::Claude)));
@@ -167,6 +174,8 @@ pub fn connect_chatgpt(w: &ui::ChatGptVm<'_>, handler: &PanelHandler) {
     common!(w, handler);
     auth!(w, handler, ProviderId::ChatGpt, ProviderId::ChatGpt);
     weeks!(w, handler, ProviderId::ChatGpt);
+    let h = handler.clone();
+    w.on_manage_resets(move || h(PanelEvent::ManageResets(ProviderId::ChatGpt)));
 }
 
 /// Connects an OpenCode panel.

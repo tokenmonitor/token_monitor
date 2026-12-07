@@ -111,6 +111,8 @@ pub enum Action {
     SubmitApiKey(String),
     /// Install the available update.
     InstallUpdate,
+    /// Open this URL in the default browser.
+    OpenUrl(&'static str),
 }
 
 /// What the panels remember between redraws.
@@ -207,6 +209,11 @@ impl PanelState {
             }
             PanelEvent::SubmitApiKey(key) => vec![Action::SubmitApiKey(key.clone())],
             PanelEvent::InstallUpdate => vec![Action::InstallUpdate],
+            PanelEvent::ManageResets(p) => p
+                .resets_page_url()
+                .map(Action::OpenUrl)
+                .into_iter()
+                .collect(),
             PanelEvent::ReplaceApiKey => {
                 self.replacing_key = true;
                 vec![Action::Redraw]

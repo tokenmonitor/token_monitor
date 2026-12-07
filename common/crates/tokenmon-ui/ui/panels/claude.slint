@@ -8,6 +8,7 @@ export global ClaudeVm {
     callback sign-in();
     callback sign-in-again();
     callback sign-out();
+    callback manage-resets();
     in property <HeaderData> header;
     in property <bool> has-usage;
     in property <string> message;
@@ -51,5 +52,6 @@ export component ClaudeBody inherits VerticalLayout {
         data: ClaudeVm.footer;
         sign-in-again => { ClaudeVm.sign-in-again(); }
         sign-out => { ClaudeVm.sign-out(); }
+        manage-resets => { ClaudeVm.manage-resets(); }
     }
 }
