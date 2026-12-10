@@ -249,6 +249,11 @@ jobs:
     env:
       VERSION: ${{ needs.version.outputs.version }}
       ARCH: ${{ matrix.arch }}
+      # Use the toolchain installed below as is. Without this, rustup reads the
+      # repository's rust-toolchain.toml, tries to add its components (clippy,
+      # rustfmt, llvm-tools) and fails with "detected conflict: bin/cargo-clippy"
+      # on the arm runner. The release builds nothing that needs them.
+      RUSTUP_TOOLCHAIN: ${{ needs.version.outputs.toolchain }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
