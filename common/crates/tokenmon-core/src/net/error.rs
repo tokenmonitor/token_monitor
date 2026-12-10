@@ -86,6 +86,8 @@ pub enum ProviderErrorContext {
     OpenCode,
     /// OpenRouter (API key, no sign-in window).
     OpenRouter,
+    /// Gemini, read from the Antigravity CLI (`agy`), no sign-in window.
+    Gemini,
 }
 
 impl ProviderErrorContext {
@@ -99,6 +101,7 @@ impl ProviderErrorContext {
             Self::Grokbot => "Grokbot",
             Self::OpenCode => "OpenCode console",
             Self::OpenRouter => "OpenRouter",
+            Self::Gemini => "Gemini",
         }
     }
 
@@ -114,6 +117,9 @@ impl ProviderErrorContext {
                 crate::tr!("Sign in to the OpenCode console to load official Go usage.")
             }
             Self::OpenRouter => crate::tr!("Add an OpenRouter API key to load usage."),
+            Self::Gemini => crate::tr!(
+                "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
+            ),
         }
     }
 
@@ -130,6 +136,7 @@ impl ProviderErrorContext {
             Self::OpenRouter => {
                 crate::tr!("OpenRouter rejected the API key. Check or replace it.")
             }
+            Self::Gemini => crate::tr!("The Antigravity CLI is signed out. Run agy and sign in."),
         }
     }
 

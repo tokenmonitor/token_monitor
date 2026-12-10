@@ -6696,6 +6696,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "tokenmon-provider-gemini"
+version = "1.16.0"
+dependencies = [
+ "chrono",
+ "serde_json",
+ "tempfile",
+ "tokenmon-core",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "tokenmon-provider-grok"
 version = "1.16.0"
 dependencies = [

@@ -39,16 +39,20 @@ fn test_provider_orders_match_spec() {
     assert_eq!(
         ProviderId::ALL_CASES,
         [
-            Overview, Grok, Cursor, OpenCode, Claude, ChatGpt, OpenRouter, Grokbot
+            Overview, Grok, Cursor, OpenCode, Claude, ChatGpt, OpenRouter, Grokbot, Gemini
         ]
     );
     assert_eq!(
         ProviderId::USAGE_PROVIDERS,
-        [Grok, Cursor, OpenCode, Claude, ChatGpt, OpenRouter, Grokbot]
+        [
+            Grok, Cursor, OpenCode, Claude, ChatGpt, OpenRouter, Grokbot, Gemini
+        ]
     );
     assert_eq!(
         ProviderId::MENU_BAR_GRAPH_PROVIDERS,
-        [Grok, Grokbot, Claude, Cursor, OpenCode, ChatGpt, OpenRouter]
+        [
+            Grok, Grokbot, Claude, Cursor, OpenCode, ChatGpt, OpenRouter, Gemini
+        ]
     );
 }
 
@@ -134,13 +138,17 @@ fn test_normalized_order() {
     );
     assert_eq!(
         ProviderId::normalized_order(&[Claude, Overview, Claude, Grok]),
-        [Claude, Grok, Cursor, OpenCode, ChatGpt, OpenRouter, Grokbot]
+        [
+            Claude, Grok, Cursor, OpenCode, ChatGpt, OpenRouter, Grokbot, Gemini
+        ]
     );
     assert_eq!(
         ProviderId::normalized_order(&[
             Grokbot, OpenRouter, ChatGpt, Claude, OpenCode, Cursor, Grok
         ]),
-        [Grokbot, OpenRouter, ChatGpt, Claude, OpenCode, Cursor, Grok]
+        [
+            Grokbot, OpenRouter, ChatGpt, Claude, OpenCode, Cursor, Grok, Gemini
+        ]
     );
 }
 

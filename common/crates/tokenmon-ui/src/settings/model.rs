@@ -133,7 +133,7 @@ pub struct SettingsSnapshot {
     /// `enabledProviderIDs`.
     pub enabled_providers: Vec<ProviderId>,
     /// `orderedUsageProviders` (already normalized).
-    pub provider_order: [ProviderId; 7],
+    pub provider_order: [ProviderId; 8],
     /// `visibleProductIDs`.
     pub visible_products: Vec<ProductCategory>,
     /// `selectedProvider` (Overview switches the refresh status to per-provider lines).

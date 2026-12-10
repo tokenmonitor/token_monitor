@@ -55,8 +55,10 @@ fn test_defaults() {
     assert_eq!(s.menu_bar_graph_providers, set_of(&[Grok]));
     assert_eq!(s.selected_provider, Grok);
     assert_eq!(s.provider_order, ProviderId::USAGE_PROVIDERS);
+    // Gemini needs the Antigravity CLI, so it starts switched off.
     assert_eq!(s.enabled_provider_ids.len(), 7);
-    assert_eq!(s.alert_providers.len(), 7);
+    assert!(!s.enabled_provider_ids.contains(&Gemini));
+    assert_eq!(s.alert_providers.len(), 8);
     assert_eq!(s.visible_product_ids.len(), 6);
     assert!(s.collapsed_panel_sections.is_empty());
     assert_eq!(decode_settings(b""), s);
@@ -204,7 +206,7 @@ fn test_provider_lists() {
     let s = Settings::default();
     assert_eq!(
         s.visible_usage_providers(),
-        ProviderId::USAGE_PROVIDERS.to_vec()
+        ProviderId::USAGE_PROVIDERS[..7].to_vec()
     );
     let moved = s.clone().move_provider(Claude, Grok);
     assert_eq!(&moved.provider_order[..3], &[Claude, Grok, Cursor]);
@@ -212,7 +214,7 @@ fn test_provider_lists() {
     assert_eq!(back.provider_order[6], Claude);
     let norm = s.with_provider_order(&[Overview, Claude, Claude, Cursor]);
     assert_eq!(&norm.provider_order[..2], &[Claude, Cursor]);
-    assert_eq!(norm.provider_order.len(), 7);
+    assert_eq!(norm.provider_order.len(), 8);
 }
 
 /// Order persists in its normalized form and appends newly added providers.
@@ -225,7 +227,7 @@ fn test_provider_order_persists_normalized_value() {
     assert_eq!(reopen(&dir).snapshot().provider_order[0], Claude);
     let old = decode_settings(br#"{"providerOrder":["claude","zzz"]}"#);
     assert_eq!(old.provider_order[0], Claude);
-    assert_eq!(old.provider_order.len(), 7);
+    assert_eq!(old.provider_order.len(), 8);
 }
 
 /// Empty or non-usage enabled sets are rejected; stored junk is ignored on load.
@@ -429,4 +431,17 @@ fn test_changing_a_value_writes_its_key() {
     s.set_active_poll_seconds(45);
     let text = std::fs::read_to_string(&path).expect("file");
     assert!(text.contains("activePollSeconds"), "{text}");
+}
+
+/// A settings file written before Gemini existed keeps Gemini off, and one
+/// that enables it keeps it on.
+#[test]
+fn test_gemini_stays_off_for_old_settings_and_on_when_chosen() {
+    let old = decode_settings(
+        br#"{"enabledProviderIDs":["grok","cursor","opencode","claude","chatgpt","openrouter","grokbot"]}"#,
+    );
+    assert!(!old.is_provider_enabled(Gemini));
+    let chosen = decode_settings(br#"{"enabledProviderIDs":["claude","gemini"]}"#);
+    assert!(chosen.is_provider_enabled(Gemini));
+    assert!(chosen.visible_usage_providers().contains(&Gemini));
 }

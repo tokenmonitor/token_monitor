@@ -110,11 +110,13 @@ pub enum ProviderId {
     OpenRouter,
     /// Grok Bot, billed through Cursor.
     Grokbot,
+    /// Google Gemini, read from the Antigravity CLI (`agy usage`).
+    Gemini,
 }
 
 impl ProviderId {
-    /// `MonitorProvider.allCases`: overview first, then the 7 providers.
-    pub const ALL_CASES: [Self; 8] = [
+    /// `MonitorProvider.allCases`: overview first, then the 8 providers.
+    pub const ALL_CASES: [Self; 9] = [
         Self::Overview,
         Self::Grok,
         Self::Cursor,
@@ -123,11 +125,12 @@ impl ProviderId {
         Self::ChatGpt,
         Self::OpenRouter,
         Self::Grokbot,
+        Self::Gemini,
     ];
 
-    /// `usageProviders`: the 7 real providers in default dropdown, registry
+    /// `usageProviders`: the 8 real providers in default dropdown, registry
     /// and menu-bar composite order.
-    pub const USAGE_PROVIDERS: [Self; 7] = [
+    pub const USAGE_PROVIDERS: [Self; 8] = [
         Self::Grok,
         Self::Cursor,
         Self::OpenCode,
@@ -135,12 +138,13 @@ impl ProviderId {
         Self::ChatGpt,
         Self::OpenRouter,
         Self::Grokbot,
+        Self::Gemini,
     ];
 
     /// `menuBarGraphProviders`: the order Settings lists the menu-bar graph
     /// toggles. This is NOT the drawing order (drawing follows the user's
     /// normalized provider order).
-    pub const MENU_BAR_GRAPH_PROVIDERS: [Self; 7] = [
+    pub const MENU_BAR_GRAPH_PROVIDERS: [Self; 8] = [
         Self::Grok,
         Self::Grokbot,
         Self::Claude,
@@ -148,6 +152,7 @@ impl ProviderId {
         Self::OpenCode,
         Self::ChatGpt,
         Self::OpenRouter,
+        Self::Gemini,
     ];
 
     /// Persisted id (also the serde and `Display` form).
@@ -161,6 +166,7 @@ impl ProviderId {
             Self::ChatGpt => "chatgpt",
             Self::OpenRouter => "openrouter",
             Self::Grokbot => "grokbot",
+            Self::Gemini => "gemini",
         }
     }
 
@@ -175,6 +181,7 @@ impl ProviderId {
             Self::ChatGpt => "ChatGPT",
             Self::OpenRouter => "OpenRouter",
             Self::Grokbot => "Grokbot",
+            Self::Gemini => "Gemini",
         }
     }
 
@@ -192,7 +199,9 @@ impl ProviderId {
     /// ```
     pub const fn resets_page_url(self) -> Option<&'static str> {
         match self {
-            Self::ChatGpt => Some("https://chatgpt.com/settings/usage?tab=overview#usage-limit-resets"),
+            Self::ChatGpt => {
+                Some("https://chatgpt.com/settings/usage?tab=overview#usage-limit-resets")
+            }
             Self::Claude => Some("https://claude.ai/settings/usage"),
             Self::Grok => Some("https://grok.com/"),
             _ => None,
@@ -224,6 +233,7 @@ impl ProviderId {
             Self::ChatGpt => Some("openai"),
             Self::OpenRouter => Some("openrouter"),
             Self::Grokbot => Some("grokbot"),
+            Self::Gemini => Some("gemini"),
         }
     }
 
@@ -241,6 +251,7 @@ impl ProviderId {
             Self::ChatGpt => Srgb::rgb(0.16, 0.52, 0.46),
             Self::OpenRouter => Srgb::rgb(0.45, 0.36, 0.90),
             Self::Grokbot => Srgb::rgb(0.38, 0.42, 0.50),
+            Self::Gemini => Srgb::rgb(0.26, 0.52, 0.96),
         }
     }
 
@@ -266,10 +277,10 @@ impl ProviderId {
     }
 
     /// Whether this provider has an embedded-browser sign-in window.
-    /// OpenRouter connects with an API key in Settings instead; Overview has
-    /// no session at all.
+    /// OpenRouter connects with an API key in Settings instead, Gemini reads the
+    /// Antigravity CLI's own login; Overview has no session at all.
     pub const fn has_sign_in_window(self) -> bool {
-        !matches!(self, Self::Overview | Self::OpenRouter)
+        !matches!(self, Self::Overview | Self::OpenRouter | Self::Gemini)
     }
 
     /// `polls(provider)` on a selected mode `self`: true when `self` is that
@@ -280,17 +291,17 @@ impl ProviderId {
 
     /// `normalizedOrder(raw)`: drops Overview, duplicates and unknowns, keeps
     /// the rest in order, then appends missing providers in
-    /// [`Self::USAGE_PROVIDERS`] order. Always yields exactly 7 entries.
+    /// [`Self::USAGE_PROVIDERS`] order. Always yields exactly 8 entries.
     ///
     /// # Examples
     ///
     /// ```
     /// use tokenmon_core::ProviderId::*;
     /// let order = tokenmon_core::ProviderId::normalized_order(&[Claude, Overview, Claude, Grok]);
-    /// assert_eq!(order, [Claude, Grok, Cursor, OpenCode, ChatGpt, OpenRouter, Grokbot]);
+    /// assert_eq!(order, [Claude, Grok, Cursor, OpenCode, ChatGpt, OpenRouter, Grokbot, Gemini]);
     /// ```
-    pub fn normalized_order(raw: &[Self]) -> [Self; 7] {
-        let mut seen: Vec<Self> = Vec::with_capacity(7);
+    pub fn normalized_order(raw: &[Self]) -> [Self; 8] {
+        let mut seen: Vec<Self> = Vec::with_capacity(8);
         for p in raw {
             if Self::USAGE_PROVIDERS.contains(p) && !seen.contains(p) {
                 seen.push(*p);
@@ -304,7 +315,7 @@ impl ProviderId {
                 .collect::<Vec<_>>(),
         );
         seen.try_into()
-            .expect("normalized order has exactly 7 entries")
+            .expect("normalized order has exactly 8 entries")
     }
 }
 

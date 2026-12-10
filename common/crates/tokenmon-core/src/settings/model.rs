@@ -322,7 +322,7 @@ pub struct Settings {
     /// Providers that are switched on.
     pub enabled_provider_ids: BTreeSet<ProviderId>,
     /// Normalized tab / card order.
-    pub provider_order: [ProviderId; 7],
+    pub provider_order: [ProviderId; 8],
     /// Grok product categories shown in the breakdown.
     pub visible_product_ids: BTreeSet<GrokProduct>,
     /// Closed dropdown sections.
@@ -336,6 +336,14 @@ pub struct Settings {
 
 fn usage_set() -> BTreeSet<ProviderId> {
     ProviderId::USAGE_PROVIDERS.into_iter().collect()
+}
+
+/// Providers on by default: every usage provider except Gemini, which needs
+/// the Antigravity CLI and is switched on in Settings.
+fn default_enabled() -> BTreeSet<ProviderId> {
+    let mut set = usage_set();
+    set.remove(&ProviderId::Gemini);
+    set
 }
 
 fn all_products() -> BTreeSet<GrokProduct> {
@@ -355,7 +363,7 @@ impl Default for Settings {
             threshold_percent: DEFAULT_THRESHOLD_PERCENT,
             alert_providers: usage_set(),
             selected_provider: ProviderId::Grok,
-            enabled_provider_ids: usage_set(),
+            enabled_provider_ids: default_enabled(),
             provider_order: ProviderId::USAGE_PROVIDERS,
             visible_product_ids: all_products(),
             collapsed_panel_sections: BTreeSet::new(),
@@ -440,7 +448,7 @@ impl Settings {
         let enabled: BTreeSet<ProviderId> = read_providers(map, SettingsKey::EnabledProviderIds)
             .map(|v| v.into_iter().filter(|p| usage.contains(p)).collect())
             .filter(|s: &BTreeSet<_>| !s.is_empty())
-            .unwrap_or_else(usage_set);
+            .unwrap_or_else(default_enabled);
         Self {
             show_categories_in_menu_bar: read_bool(map, SettingsKey::ShowCategoriesInMenuBar, true),
             menu_bar_graph_providers: decode_graph_providers(map),
@@ -501,7 +509,7 @@ impl Settings {
     // ---- derived values -------------------------------------------------
 
     /// `orderedUsageProviders`.
-    pub fn ordered_usage_providers(&self) -> [ProviderId; 7] {
+    pub fn ordered_usage_providers(&self) -> [ProviderId; 8] {
         ProviderId::normalized_order(&self.provider_order)
     }
 
