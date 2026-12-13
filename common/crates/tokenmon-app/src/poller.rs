@@ -52,6 +52,7 @@ managed_via_loop!(
     tokenmon_provider_chatgpt::ChatGptPoller,
     tokenmon_provider_grokbot::GrokbotUsagePoller,
     tokenmon_provider_openrouter::OpenRouterUsagePoller,
+    tokenmon_provider_gemini::GeminiUsagePoller,
 );
 
 /// Shared handle to a managed poller.

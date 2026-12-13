@@ -90,6 +90,16 @@ async fn test_every_provider_panel_builds_signed_out() {
             (ProviderId::OpenRouter, PanelView::OpenRouter(vm)) => {
                 assert!(vm.key_entry.is_some(), "signed out shows the key field");
             }
+            (ProviderId::Gemini, PanelView::Gemini(vm)) => {
+                // Not installed or signed out into `agy`: the setup prompt.
+                assert_eq!(vm.kind, PanelKind::SignedOut);
+                assert_eq!(vm.sign_in.expect("button").provider, ProviderId::Gemini);
+            }
+            (ProviderId::Gemini, PanelView::Gemini(vm)) => {
+                // Not installed or signed out into `agy`: the setup prompt.
+                assert_eq!(vm.kind, PanelKind::SignedOut);
+                assert_eq!(vm.sign_in.expect("button").provider, ProviderId::Gemini);
+            }
             (p, v) => panic!("wrong view for {p}: {v:?}"),
         }
     }
@@ -161,6 +171,11 @@ async fn test_events_reduce_to_actions() {
         state.handle(&PanelEvent::SignIn(ProviderId::Cursor), &g, &[]),
         vec![Action::SignIn(ProviderId::Cursor)]
     );
+    // Gemini has no sign-in window: its button opens the Antigravity page.
+    assert_eq!(
+        state.handle(&PanelEvent::SignIn(ProviderId::Gemini), &g, &[]),
+        vec![Action::OpenUrl("https://antigravity.google/")]
+    );
     assert_eq!(
         state.handle(&PanelEvent::SignOut(ProviderId::Grok), &g, &[]),
         vec![Action::SignOut(ProviderId::Grok)]
@@ -172,7 +187,9 @@ async fn test_events_reduce_to_actions() {
     assert_eq!(state.handle(&PanelEvent::Quit, &g, &[]), vec![Action::Quit]);
     assert_eq!(
         state.handle(&PanelEvent::ManageResets(ProviderId::ChatGpt), &g, &[]),
-        vec![Action::OpenUrl("https://chatgpt.com/settings/usage?tab=overview#usage-limit-resets")]
+        vec![Action::OpenUrl(
+            "https://chatgpt.com/settings/usage?tab=overview#usage-limit-resets"
+        )]
     );
     assert_eq!(
         state.handle(&PanelEvent::ManageResets(ProviderId::Cursor), &g, &[]),

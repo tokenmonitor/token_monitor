@@ -34,6 +34,7 @@ use tokenmon_provider_opencode::poller::{
 
 use tokenmon_provider_chatgpt::client::HttpTransport as ChatGptHttp;
 use tokenmon_provider_chatgpt::{AccessTokenCache, ChatGptPoller, ChatGptPollerConfig};
+use tokenmon_provider_gemini::{AgyRunner, GeminiPollerConfig, GeminiUsagePoller};
 use tokenmon_provider_grokbot::{
     GrokbotPollerConfig, GrokbotPublisher, GrokbotUsageClient, GrokbotUsagePoller,
 };
@@ -451,6 +452,14 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
         interval_for(ProviderId::OpenRouter),
     );
 
+    let gemini = GeminiUsagePoller::new(GeminiPollerConfig {
+        source: Arc::new(AgyRunner::live()),
+        clock: Arc::clone(clock),
+        access: Arc::clone(&sessions.gemini),
+        is_enabled: enabled_for(ProviderId::Gemini),
+        poll_interval: interval_for(ProviderId::Gemini),
+    });
+
     let registry = ProviderRegistry::new(vec![
         entry(ProviderId::Grok, grok.clone(), sessions),
         entry(ProviderId::Cursor, cursor.clone(), sessions),
@@ -459,6 +468,7 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
         entry(ProviderId::ChatGpt, chatgpt.clone(), sessions),
         entry(ProviderId::OpenRouter, openrouter.clone(), sessions),
         entry(ProviderId::Grokbot, grokbot.clone(), sessions),
+        entry(ProviderId::Gemini, gemini.clone(), sessions),
     ]);
     Ok(registry
         .with_view(ProviderId::Grok, sources::grok_source(&grok))
@@ -471,6 +481,7 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
             sources::openrouter_source(&openrouter),
         )
         .with_view(ProviderId::Grokbot, sources::grokbot_source(&grokbot))
+        .with_view(ProviderId::Gemini, sources::gemini_source(&gemini))
         .with_history(sources::grok_history(&grok))
         .with_hourly(ProviderId::Grok, sources::grok_hourly(&grok_hourly))
         .with_hourly(ProviderId::Cursor, sources::cursor_hourly(&cursor))

@@ -19,6 +19,7 @@ use tokenmon_ui::panels::common::{
     PanelContext, PanelVm, ProviderStatus, week_next, week_previous,
 };
 use tokenmon_ui::panels::events::PanelEvent;
+use tokenmon_ui::panels::gemini::{ANTIGRAVITY_URL, GeminiInput, GeminiUsage, build_gemini};
 use tokenmon_ui::panels::grok::{GrokInput, GrokUsage, build as build_grok};
 use tokenmon_ui::panels::grokbot_cursor::{
     CursorInput, CursorUsage, GrokbotInput, GrokbotUsage, build_cursor, build_grokbot,
@@ -72,6 +73,8 @@ pub enum PanelView {
     OpenCode(PanelVm<OpenCodeUsage>),
     /// OpenRouter.
     OpenRouter(OpenRouterPanelVm),
+    /// Gemini.
+    Gemini(PanelVm<GeminiUsage>),
 }
 
 impl PanelView {
@@ -86,6 +89,7 @@ impl PanelView {
             Self::ChatGpt(_) => ProviderId::ChatGpt,
             Self::OpenCode(_) => ProviderId::OpenCode,
             Self::OpenRouter(_) => ProviderId::OpenRouter,
+            Self::Gemini(_) => ProviderId::Gemini,
         }
     }
 }
@@ -175,6 +179,8 @@ impl PanelState {
                 .map(Action::Show)
                 .into_iter()
                 .collect(),
+            // Gemini has no sign-in window: its button opens the Antigravity CLI page.
+            PanelEvent::SignIn(ProviderId::Gemini) => vec![Action::OpenUrl(ANTIGRAVITY_URL)],
             PanelEvent::SignIn(p) | PanelEvent::SignInAgain(p) => vec![Action::SignIn(*p)],
             PanelEvent::SignOut(p) => vec![Action::SignOut(*p)],
             PanelEvent::PreviousPeriod(p) => self.page(*p, week_previous),
@@ -348,7 +354,8 @@ fn openrouter_card_facts(
 /// current period, for the Overview card to repeat under its reset caption.
 fn pace_sentence(view: &PanelView) -> Option<String> {
     let daily = match view {
-        PanelView::Overview(_) => return None,
+        // Gemini has no daily budget card, so there is no pace sentence.
+        PanelView::Overview(_) | PanelView::Gemini(_) => return None,
         PanelView::Grok(v) => v.usage.as_ref()?.daily.as_ref(),
         PanelView::Grokbot(v) => v.usage.as_ref()?.daily.as_ref(),
         PanelView::Cursor(v) => v.usage.as_ref()?.daily.as_ref(),
@@ -469,6 +476,16 @@ pub fn build_view(env: &ViewEnv<'_>, state: &PanelState, provider: ProviderId) -
                 status,
                 snapshot: v.and_then(|v| match v {
                     SnapshotView::OpenCode(s) => s,
+                    _ => None,
+                }),
+            },
+            &ctx,
+        )),
+        (ProviderId::Gemini, v) => PanelView::Gemini(build_gemini(
+            &GeminiInput {
+                status,
+                snapshot: v.and_then(|v| match v {
+                    SnapshotView::Gemini(s) => s,
                     _ => None,
                 }),
             },

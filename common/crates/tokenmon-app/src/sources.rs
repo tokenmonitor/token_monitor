@@ -18,6 +18,7 @@ use tokenmon_core::usage::{Calendar, WeekOffset};
 use tokenmon_provider_chatgpt::ChatGptPoller;
 use tokenmon_provider_claude::poller::ClaudeUsagePoller;
 use tokenmon_provider_cursor::poller::CursorUsagePoller;
+use tokenmon_provider_gemini::GeminiUsagePoller;
 use tokenmon_provider_grok::provider_poller::GrokProviderPoller;
 use tokenmon_provider_grokbot::GrokbotUsagePoller;
 use tokenmon_provider_opencode::poller::OpenCodeUsagePoller;
@@ -29,6 +30,7 @@ use tokenmon_provider_openrouter::{ChartKind, OpenRouterDailyChart, OpenRouterUs
 use tokenmon_ui::panels::claude_chatgpt::{
     ChatGptSnapshotInput, ClaudeCodeInput, ClaudeSnapshotInput,
 };
+use tokenmon_ui::panels::gemini::GeminiSnapshotInput;
 use tokenmon_ui::panels::grok::GrokSnapshotInput;
 use tokenmon_ui::panels::grokbot_cursor::{CursorSnapshotInput, GrokbotSnapshotInput};
 use tokenmon_ui::panels::opencode_openrouter::{OpenCodeSnapshotInput, OpenRouterSnapshotInput};
@@ -75,6 +77,8 @@ pub enum SnapshotView {
     OpenCode(Option<OpenCodeSnapshotInput>),
     /// OpenRouter.
     OpenRouter(Option<OpenRouterSnapshotInput>),
+    /// Gemini (Antigravity CLI quota).
+    Gemini(Option<GeminiSnapshotInput>),
 }
 
 impl fmt::Debug for ViewQuery<'_> {
@@ -279,6 +283,14 @@ pub fn chatgpt_source(poller: &Arc<ChatGptPoller>) -> ViewSource {
                 ..ChatGptSnapshotInput::from(&snapshot)
             }
         }))
+    })
+}
+
+/// Gemini: the Antigravity CLI's quota groups.
+pub fn gemini_source(poller: &Arc<GeminiUsagePoller>) -> ViewSource {
+    let poller = Arc::clone(poller);
+    Arc::new(move |_| {
+        SnapshotView::Gemini(poller.snapshot().as_ref().map(GeminiSnapshotInput::from))
     })
 }
 

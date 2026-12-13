@@ -16,6 +16,7 @@ use tokenmon_platform::secrets::{
     SecretRoutingCredentialStore, SecretStoreError, VAULT_UNAVAILABLE_REASON, Vault,
 };
 use tokenmon_platform::webauth::WebAuthHost;
+use tokenmon_provider_gemini::GeminiAccess;
 use tokenmon_provider_openrouter::auth::OpenRouterAuthSession;
 
 use crate::registry::SessionKey;
@@ -63,7 +64,10 @@ pub fn auth_config_of(provider: ProviderId) -> Option<AuthConfig> {
         ProviderId::Claude => Some(tokenmon_provider_claude::auth::claude_auth_config()),
         ProviderId::ChatGpt => Some(tokenmon_provider_chatgpt::auth::chatgpt_auth_config()),
         ProviderId::OpenCode => Some(tokenmon_provider_opencode::auth::auth_config()),
-        ProviderId::Overview | ProviderId::OpenRouter | ProviderId::Grokbot => None,
+        ProviderId::Overview
+        | ProviderId::OpenRouter
+        | ProviderId::Grokbot
+        | ProviderId::Gemini => None,
     }
 }
 
@@ -93,6 +97,8 @@ pub struct Sessions {
     pub opencode: Arc<CookieAuthSession>,
     /// OpenRouter API key.
     pub openrouter: Arc<OpenRouterAuthSession>,
+    /// Whether the Antigravity CLI is installed and signed in (Gemini).
+    pub gemini: Arc<GeminiAccess>,
     sign_in_errors: Mutex<BTreeMap<ProviderId, String>>,
 }
 
@@ -129,6 +135,7 @@ impl Sessions {
             chatgpt: cookie(ProviderId::ChatGpt),
             opencode: cookie(ProviderId::OpenCode),
             openrouter: Arc::new(OpenRouterAuthSession::new(store(OPENROUTER_STORE_PREFIX))),
+            gemini: GeminiAccess::new(),
             sign_in_errors: Mutex::new(BTreeMap::new()),
         }
     }
@@ -185,6 +192,7 @@ impl Sessions {
             ProviderId::Claude => self.claude.state(),
             ProviderId::ChatGpt => self.chatgpt.state(),
             ProviderId::OpenCode => self.opencode.state(),
+            ProviderId::Gemini => self.gemini.state(),
             _ => self.openrouter.state(),
         }
     }
@@ -204,6 +212,7 @@ impl Sessions {
             ProviderId::Claude => SessionKey::of(&self.claude),
             ProviderId::ChatGpt => SessionKey::of(&self.chatgpt),
             ProviderId::OpenCode => SessionKey::of(&self.opencode),
+            ProviderId::Gemini => SessionKey::of(&self.gemini),
             _ => SessionKey::of(&self.openrouter),
         }
     }

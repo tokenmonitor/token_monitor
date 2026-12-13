@@ -94,6 +94,9 @@ impl PanelWindow {
             PanelView::OpenRouter(v) => {
                 bridge::apply_openrouter(&w.global::<ui::OpenRouterVm>(), v);
             }
+            PanelView::Gemini(v) => {
+                bridge::apply_gemini(&w.global::<ui::GeminiVm>(), v);
+            }
         }
         w.set_selected(bridge::provider_tab(view.provider()));
     }

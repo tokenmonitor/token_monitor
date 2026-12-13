@@ -31,5 +31,6 @@ pub fn logo_svg(provider: ProviderId) -> &'static [u8] {
         ProviderId::ChatGpt => logo!("openai.svg"),
         ProviderId::OpenCode => logo!("opencode.svg"),
         ProviderId::OpenRouter => logo!("openrouter.svg"),
+        ProviderId::Gemini => logo!("gemini.svg"),
     }
 }
