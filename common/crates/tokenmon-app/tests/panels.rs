@@ -95,11 +95,6 @@ async fn test_every_provider_panel_builds_signed_out() {
                 assert_eq!(vm.kind, PanelKind::SignedOut);
                 assert_eq!(vm.sign_in.expect("button").provider, ProviderId::Gemini);
             }
-            (ProviderId::Gemini, PanelView::Gemini(vm)) => {
-                // Not installed or signed out into `agy`: the setup prompt.
-                assert_eq!(vm.kind, PanelKind::SignedOut);
-                assert_eq!(vm.sign_in.expect("button").provider, ProviderId::Gemini);
-            }
             (p, v) => panic!("wrong view for {p}: {v:?}"),
         }
     }
