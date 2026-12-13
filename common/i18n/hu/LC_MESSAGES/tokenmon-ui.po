@@ -111,6 +111,9 @@ msgstr "A GitHubon keres újabb kiadást. A Frissítés letölti a kiadást, és
 msgid "Choose which graphs stay pinned in the menu bar."
 msgstr "Válassza ki, mely grafikonok maradjanak rögzítve a menüsoron."
 
+msgid "Claude and GPT Models"
+msgstr "Claude és GPT modellek"
+
 msgid "Claude organization id not found in session. Sign in again."
 msgstr "A Claude-szervezet azonosítója nem található a munkamenetben. Jelentkezzen be újra."
 
@@ -288,8 +291,17 @@ msgstr "Pé"
 msgid "Friday"
 msgstr "péntek"
 
+msgid "Gemini Models"
+msgstr "Gemini modellek"
+
+msgid "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
+msgstr "A Gemini-használat az Antigravity CLI-ből érkezik. Telepítsd, futtasd egyszer az agy-t, és jelentkezz be."
+
 msgid "General"
 msgstr "Általános"
+
+msgid "Get the Antigravity CLI…"
+msgstr "Antigravity CLI letöltése…"
 
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "A Grok Bot nem érhető el ezen a Cursor-fiókon."
@@ -404,6 +416,9 @@ msgstr "Vegyes"
 
 msgid "Models This Month"
 msgstr "E havi modellek"
+
+msgid "Models in this group: {}"
+msgstr "Modellek ebben a csoportban: {}"
 
 msgid "Mon"
 msgstr "Hé"
@@ -890,6 +905,9 @@ msgstr "Rendszer alapértelmezése"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Ez nem tűnik OpenRouter-kulcsnak (sk-or-… várt)."
+
+msgid "The Antigravity CLI is signed out. Run agy and sign in."
+msgstr "Az Antigravity CLI ki van jelentkeztetve. Futtasd az agy-t, és jelentkezz be."
 
 msgid "The OpenCode console denied access to this workspace."
 msgstr "Az OpenCode-konzol megtagadta a hozzáférést ehhez a munkaterülethez."

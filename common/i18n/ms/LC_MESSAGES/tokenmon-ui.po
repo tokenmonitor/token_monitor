@@ -111,6 +111,9 @@ msgstr "Menyemak GitHub untuk keluaran yang lebih baharu. Kemas kini memuat turu
 msgid "Choose which graphs stay pinned in the menu bar."
 msgstr "Pilih graf yang kekal disematkan dalam bar menu."
 
+msgid "Claude and GPT Models"
+msgstr "Model Claude dan GPT"
+
 msgid "Claude organization id not found in session. Sign in again."
 msgstr "ID organisasi Claude tidak ditemui dalam sesi. Log masuk semula."
 
@@ -288,8 +291,17 @@ msgstr "Jum"
 msgid "Friday"
 msgstr "Jumaat"
 
+msgid "Gemini Models"
+msgstr "Model Gemini"
+
+msgid "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
+msgstr "Penggunaan Gemini datang daripada Antigravity CLI. Pasangnya, jalankan agy sekali dan log masuk."
+
 msgid "General"
 msgstr "Umum"
+
+msgid "Get the Antigravity CLI…"
+msgstr "Dapatkan Antigravity CLI…"
 
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot tidak tersedia pada akaun Cursor ini."
@@ -404,6 +416,9 @@ msgstr "Campuran"
 
 msgid "Models This Month"
 msgstr "Model Bulan Ini"
+
+msgid "Models in this group: {}"
+msgstr "Model dalam kumpulan ini: {}"
 
 msgid "Mon"
 msgstr "Isn"
@@ -890,6 +905,9 @@ msgstr "Lalai sistem"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Ini tidak kelihatan seperti kunci OpenRouter (dijangka sk-or-…)."
+
+msgid "The Antigravity CLI is signed out. Run agy and sign in."
+msgstr "Antigravity CLI telah log keluar. Jalankan agy dan log masuk."
 
 msgid "The OpenCode console denied access to this workspace."
 msgstr "Konsol OpenCode menafikan akses ke ruang kerja ini."

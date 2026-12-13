@@ -111,6 +111,9 @@ msgstr "Ελέγχει στο GitHub για νεότερη έκδοση. Η εν
 msgid "Choose which graphs stay pinned in the menu bar."
 msgstr "Επιλέξτε ποια γραφήματα παραμένουν καρφιτσωμένα στη γραμμή μενού."
 
+msgid "Claude and GPT Models"
+msgstr "Μοντέλα Claude και GPT"
+
 msgid "Claude organization id not found in session. Sign in again."
 msgstr "Το αναγνωριστικό οργανισμού Claude δεν βρέθηκε στη συνεδρία. Συνδεθείτε ξανά."
 
@@ -288,8 +291,17 @@ msgstr "Παρ"
 msgid "Friday"
 msgstr "Παρασκευή"
 
+msgid "Gemini Models"
+msgstr "Μοντέλα Gemini"
+
+msgid "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
+msgstr "Η χρήση του Gemini προέρχεται από το Antigravity CLI. Εγκαταστήστε το, εκτελέστε το agy μία φορά και συνδεθείτε."
+
 msgid "General"
 msgstr "Γενικά"
+
+msgid "Get the Antigravity CLI…"
+msgstr "Λήψη του Antigravity CLI…"
 
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Το Grok Bot δεν είναι διαθέσιμο σε αυτόν τον λογαριασμό Cursor."
@@ -404,6 +416,9 @@ msgstr "Μικτό"
 
 msgid "Models This Month"
 msgstr "Μοντέλα αυτού του μήνα"
+
+msgid "Models in this group: {}"
+msgstr "Μοντέλα σε αυτή την ομάδα: {}"
 
 msgid "Mon"
 msgstr "Δευ"
@@ -890,6 +905,9 @@ msgstr "Προεπιλογή συστήματος"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Αυτό δεν μοιάζει με κλειδί OpenRouter (αναμενόταν sk-or-…)."
+
+msgid "The Antigravity CLI is signed out. Run agy and sign in."
+msgstr "Το Antigravity CLI έχει αποσυνδεθεί. Εκτελέστε το agy και συνδεθείτε."
 
 msgid "The OpenCode console denied access to this workspace."
 msgstr "Η κονσόλα OpenCode απέρριψε την πρόσβαση σε αυτόν τον χώρο εργασίας."

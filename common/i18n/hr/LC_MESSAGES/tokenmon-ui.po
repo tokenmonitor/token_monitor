@@ -111,6 +111,9 @@ msgstr "Provjerava postoji li novije izdanje na GitHubu. Ažuriranje preuzima iz
 msgid "Choose which graphs stay pinned in the menu bar."
 msgstr "Odaberite koji grafikoni ostaju prikvačeni na traci izbornika."
 
+msgid "Claude and GPT Models"
+msgstr "Modeli Claude i GPT"
+
 msgid "Claude organization id not found in session. Sign in again."
 msgstr "ID Claude organizacije nije pronađen u sesiji. Prijavite se ponovno."
 
@@ -288,8 +291,17 @@ msgstr "pet"
 msgid "Friday"
 msgstr "petak"
 
+msgid "Gemini Models"
+msgstr "Modeli Gemini"
+
+msgid "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
+msgstr "Korištenje Geminija dolazi iz Antigravity CLI-ja. Instalirajte ga, jednom pokrenite agy i prijavite se."
+
 msgid "General"
 msgstr "Općenito"
+
+msgid "Get the Antigravity CLI…"
+msgstr "Nabavite Antigravity CLI…"
 
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot nije dostupan na ovom Cursor računu."
@@ -404,6 +416,9 @@ msgstr "Miješano"
 
 msgid "Models This Month"
 msgstr "Modeli ovog mjeseca"
+
+msgid "Models in this group: {}"
+msgstr "Modeli u ovoj grupi: {}"
 
 msgid "Mon"
 msgstr "pon"
@@ -890,6 +905,9 @@ msgstr "Zadano sustava"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Ovo ne izgleda kao OpenRouter ključ (očekuje se sk-or-…)."
+
+msgid "The Antigravity CLI is signed out. Run agy and sign in."
+msgstr "Odjavljeni ste iz Antigravity CLI-ja. Pokrenite agy i prijavite se."
 
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode konzola odbila je pristup ovom radnom prostoru."

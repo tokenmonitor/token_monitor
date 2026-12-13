@@ -111,6 +111,9 @@ msgstr "GitHub에서 새 릴리스를 확인합니다. 업데이트하면 릴리
 msgid "Choose which graphs stay pinned in the menu bar."
 msgstr "메뉴 막대에 고정할 그래프를 선택하세요."
 
+msgid "Claude and GPT Models"
+msgstr "Claude 및 GPT 모델"
+
 msgid "Claude organization id not found in session. Sign in again."
 msgstr "세션에서 Claude 조직 ID를 찾을 수 없습니다. 다시 로그인하세요."
 
@@ -288,8 +291,17 @@ msgstr "금"
 msgid "Friday"
 msgstr "금요일"
 
+msgid "Gemini Models"
+msgstr "Gemini 모델"
+
+msgid "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
+msgstr "Gemini 사용량은 Antigravity CLI에서 가져옵니다. 설치한 뒤 agy를 한 번 실행하고 로그인하세요."
+
 msgid "General"
 msgstr "일반"
+
+msgid "Get the Antigravity CLI…"
+msgstr "Antigravity CLI 받기…"
 
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "이 Cursor 계정에서는 Grok Bot을 사용할 수 없습니다."
@@ -404,6 +416,9 @@ msgstr "혼합"
 
 msgid "Models This Month"
 msgstr "이번 달 모델"
+
+msgid "Models in this group: {}"
+msgstr "이 그룹의 모델: {}"
 
 msgid "Mon"
 msgstr "월"
@@ -890,6 +905,9 @@ msgstr "시스템 기본값"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "OpenRouter 키가 아닌 것 같습니다(sk-or-…로 시작해야 합니다)."
+
+msgid "The Antigravity CLI is signed out. Run agy and sign in."
+msgstr "Antigravity CLI에서 로그아웃되었습니다. agy를 실행하고 로그인하세요."
 
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode 콘솔에서 이 작업 공간에 대한 접근을 거부했습니다."

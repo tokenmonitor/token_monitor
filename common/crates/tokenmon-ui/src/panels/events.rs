@@ -131,6 +131,7 @@ pub fn connect_all(w: &ui::PanelWindow, handler: &PanelHandler) {
     connect_chatgpt(&w.global::<ui::ChatGptVm>(), handler);
     connect_opencode(&w.global::<ui::OpenCodeVm>(), handler);
     connect_openrouter(&w.global::<ui::OpenRouterVm>(), handler);
+    connect_gemini(&w.global::<ui::GeminiVm>(), handler);
 }
 
 /// Connects a Grok panel.
@@ -176,6 +177,14 @@ pub fn connect_chatgpt(w: &ui::ChatGptVm<'_>, handler: &PanelHandler) {
     weeks!(w, handler, ProviderId::ChatGpt);
     let h = handler.clone();
     w.on_manage_resets(move || h(PanelEvent::ManageResets(ProviderId::ChatGpt)));
+}
+
+/// Connects a Gemini panel. Its button opens the Antigravity CLI page; there is
+/// no sign-out and no week paging.
+pub fn connect_gemini(w: &ui::GeminiVm<'_>, handler: &PanelHandler) {
+    common!(w, handler);
+    let h = handler.clone();
+    w.on_sign_in(move || h(PanelEvent::SignIn(ProviderId::Gemini)));
 }
 
 /// Connects an OpenCode panel.

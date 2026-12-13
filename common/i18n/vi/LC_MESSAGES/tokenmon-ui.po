@@ -111,6 +111,9 @@ msgstr "Kiểm tra GitHub để tìm bản phát hành mới hơn. Cập nhật 
 msgid "Choose which graphs stay pinned in the menu bar."
 msgstr "Chọn các biểu đồ được ghim trên thanh menu."
 
+msgid "Claude and GPT Models"
+msgstr "Mô hình Claude và GPT"
+
 msgid "Claude organization id not found in session. Sign in again."
 msgstr "Không tìm thấy ID tổ chức Claude trong phiên. Hãy đăng nhập lại."
 
@@ -288,8 +291,17 @@ msgstr "T6"
 msgid "Friday"
 msgstr "Thứ Sáu"
 
+msgid "Gemini Models"
+msgstr "Mô hình Gemini"
+
+msgid "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
+msgstr "Mức dùng Gemini lấy từ Antigravity CLI. Hãy cài đặt, chạy agy một lần rồi đăng nhập."
+
 msgid "General"
 msgstr "Chung"
+
+msgid "Get the Antigravity CLI…"
+msgstr "Tải Antigravity CLI…"
 
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot không khả dụng trên tài khoản Cursor này."
@@ -404,6 +416,9 @@ msgstr "Hỗn hợp"
 
 msgid "Models This Month"
 msgstr "Mô hình tháng này"
+
+msgid "Models in this group: {}"
+msgstr "Các mô hình trong nhóm này: {}"
 
 msgid "Mon"
 msgstr "T2"
@@ -890,6 +905,9 @@ msgstr "Mặc định hệ thống"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Có vẻ đây không phải khóa OpenRouter (cần có dạng sk-or-…)."
+
+msgid "The Antigravity CLI is signed out. Run agy and sign in."
+msgstr "Antigravity CLI đã đăng xuất. Hãy chạy agy và đăng nhập."
 
 msgid "The OpenCode console denied access to this workspace."
 msgstr "Bảng điều khiển OpenCode đã từ chối truy cập không gian làm việc này."

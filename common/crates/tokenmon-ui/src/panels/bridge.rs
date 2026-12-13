@@ -11,6 +11,7 @@ use super::common::{
     DailyBudgetVm, DayBarVm, FooterVm, HeaderVm, HoverCardVm, HoverTotalVm, HoverVm, MetricGridVm,
     ModelsCardVm, PanelVm, TrackVm, UpdatePillVm, geometry,
 };
+use super::gemini::GeminiUsage;
 use super::grok::GrokUsage;
 use super::grokbot_cursor::{CursorUsage, GrokbotUsage};
 use super::opencode_openrouter::{OpenCodeUsage, OpenRouterPanelVm};
@@ -341,6 +342,7 @@ pub fn provider_tab(provider: ProviderId) -> ui::ProviderTab {
         ProviderId::ChatGpt => ui::ProviderTab::Chatgpt,
         ProviderId::OpenCode => ui::ProviderTab::Opencode,
         ProviderId::OpenRouter => ui::ProviderTab::Openrouter,
+        ProviderId::Gemini => ui::ProviderTab::Gemini,
     }
 }
 
@@ -431,6 +433,28 @@ pub fn apply_chatgpt(w: &ui::ChatGptVm<'_>, p: &PanelVm<ChatGptUsage>) {
         w.set_blocked(opt_tr(u.blocked_text));
         w.set_unattributed_limit(opt_tr(u.unattributed_limit));
         w.set_daily(daily(u.daily.as_ref()));
+        w.set_footer(footer(&u.footer, None));
+    }
+}
+
+/// Fills a [`ui::GeminiVm`].
+pub fn apply_gemini(w: &ui::GeminiVm<'_>, p: &PanelVm<GeminiUsage>) {
+    let (message, button) = frame_text(p);
+    w.set_header(header(&p.header));
+    w.set_has_usage(p.usage.is_some());
+    w.set_message(message);
+    w.set_button(button);
+    if let Some(u) = &p.usage {
+        w.set_groups(model(
+            u.groups
+                .iter()
+                .map(|g| ui::PoolGroupData {
+                    title: upper(&g.title),
+                    description: opt(g.description.as_deref()),
+                    tracks: tracks(&g.tracks),
+                })
+                .collect(),
+        ));
         w.set_footer(footer(&u.footer, None));
     }
 }

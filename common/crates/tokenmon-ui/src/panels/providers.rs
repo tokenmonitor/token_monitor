@@ -16,6 +16,7 @@ use tokenmon_provider_claude::{
     ClaudeCodeUsageSummary, ClaudeSnapshot, ClaudeUsageWindow, UsageTotals,
 };
 use tokenmon_provider_cursor::{CursorSnapshot, PoolKind};
+use tokenmon_provider_gemini::{GeminiSnapshot, QuotaBucket, WindowKind as GeminiWindow};
 use tokenmon_provider_grok::models::{ProductCatalog, ProductUsage, WeeklyUsageSnapshot};
 use tokenmon_provider_grokbot::{BreakdownUnit, GrokbotSnapshot, GrokbotUsageBreakdown};
 use tokenmon_provider_opencode::snapshot::{
@@ -31,6 +32,7 @@ use super::claude_chatgpt::{
 };
 use super::common::DailyBudgetInput;
 use super::format;
+use super::gemini::{GeminiGroupInput, GeminiSnapshotInput, GeminiWindowInput};
 use super::grok::{GrokSnapshotInput, ProductInput};
 use super::grokbot_cursor::{
     CursorCostInput, CursorPoolInput, CursorSnapshotInput, GrokbotSnapshotInput,
@@ -256,6 +258,33 @@ impl From<&ChatGptSnapshot> for ChatGptSnapshotInput {
             allowed: s.allowed,
             saved_resets: s.saved_resets,
             daily: None,
+        }
+    }
+}
+
+// --------------------------------- Gemini ----------------------------------
+
+fn gemini_window(b: Option<&QuotaBucket>) -> Option<GeminiWindowInput> {
+    b.map(|b| GeminiWindowInput {
+        used_percent: b.used_percent(),
+        resets_at: b.resets_at,
+    })
+}
+
+impl From<&GeminiSnapshot> for GeminiSnapshotInput {
+    fn from(s: &GeminiSnapshot) -> Self {
+        Self {
+            groups: s
+                .groups
+                .iter()
+                .map(|g| GeminiGroupInput {
+                    name: g.name.clone(),
+                    description: g.description.clone(),
+                    five_hour: gemini_window(g.bucket(GeminiWindow::FiveHour)),
+                    weekly: gemini_window(g.bucket(GeminiWindow::Weekly)),
+                    untouched: g.is_untouched(),
+                })
+                .collect(),
         }
     }
 }

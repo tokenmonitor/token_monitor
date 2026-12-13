@@ -111,6 +111,9 @@ msgstr "Cerca su GitHub una versione più recente. Aggiorna scarica la versione 
 msgid "Choose which graphs stay pinned in the menu bar."
 msgstr "Scegliere quali grafici restano fissati nella barra dei menu."
 
+msgid "Claude and GPT Models"
+msgstr "Modelli Claude e GPT"
+
 msgid "Claude organization id not found in session. Sign in again."
 msgstr "ID organizzazione Claude non trovato nella sessione. Accedere di nuovo."
 
@@ -288,8 +291,17 @@ msgstr "ven"
 msgid "Friday"
 msgstr "venerdì"
 
+msgid "Gemini Models"
+msgstr "Modelli Gemini"
+
+msgid "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
+msgstr "L'utilizzo di Gemini proviene dalla CLI di Antigravity. Installala, esegui agy una volta e accedi."
+
 msgid "General"
 msgstr "Generali"
+
+msgid "Get the Antigravity CLI…"
+msgstr "Ottieni la CLI di Antigravity…"
 
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot non è disponibile su questo account Cursor."
@@ -404,6 +416,9 @@ msgstr "Misto"
 
 msgid "Models This Month"
 msgstr "Modelli di questo mese"
+
+msgid "Models in this group: {}"
+msgstr "Modelli di questo gruppo: {}"
 
 msgid "Mon"
 msgstr "lun"
@@ -890,6 +905,9 @@ msgstr "Predefinito di sistema"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Non sembra una chiave OpenRouter (previsto sk-or-…)."
+
+msgid "The Antigravity CLI is signed out. Run agy and sign in."
+msgstr "La CLI di Antigravity è disconnessa. Esegui agy e accedi."
 
 msgid "The OpenCode console denied access to this workspace."
 msgstr "La console di OpenCode ha negato l’accesso a questo spazio di lavoro."

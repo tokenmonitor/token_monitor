@@ -111,6 +111,9 @@ msgstr "GitHub-এ নতুন রিলিজ আছে কি না দে�
 msgid "Choose which graphs stay pinned in the menu bar."
 msgstr "কোন গ্রাফগুলি মেনু বারে পিন থাকবে তা বেছে নিন।"
 
+msgid "Claude and GPT Models"
+msgstr "Claude ও GPT মডেল"
+
 msgid "Claude organization id not found in session. Sign in again."
 msgstr "সেশনে Claude সংস্থার আইডি পাওয়া যায়নি। আবার সাইন ইন করুন।"
 
@@ -288,8 +291,17 @@ msgstr "শুক্র"
 msgid "Friday"
 msgstr "শুক্রবার"
 
+msgid "Gemini Models"
+msgstr "Gemini মডেল"
+
+msgid "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
+msgstr "Gemini ব্যবহারের তথ্য Antigravity CLI থেকে আসে। এটি ইনস্টল করুন, একবার agy চালান এবং সাইন ইন করুন।"
+
 msgid "General"
 msgstr "সাধারণ"
+
+msgid "Get the Antigravity CLI…"
+msgstr "Antigravity CLI নিন…"
 
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "এই Cursor অ্যাকাউন্টে Grok Bot উপলব্ধ নয়।"
@@ -404,6 +416,9 @@ msgstr "মিশ্র"
 
 msgid "Models This Month"
 msgstr "এই মাসের মডেল"
+
+msgid "Models in this group: {}"
+msgstr "এই গ্রুপের মডেল: {}"
 
 msgid "Mon"
 msgstr "সোম"
@@ -890,6 +905,9 @@ msgstr "সিস্টেমের ডিফল্ট"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "এটি OpenRouter কী বলে মনে হচ্ছে না (sk-or-… প্রত্যাশিত)।"
+
+msgid "The Antigravity CLI is signed out. Run agy and sign in."
+msgstr "Antigravity CLI থেকে সাইন আউট হয়েছে। agy চালান এবং সাইন ইন করুন।"
 
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode কনসোল এই ওয়ার্কস্পেসে অ্যাক্সেস অস্বীকার করেছে।"

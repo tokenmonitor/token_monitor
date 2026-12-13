@@ -8,6 +8,7 @@ pub mod claude_chatgpt;
 pub mod common;
 pub mod events;
 pub mod format;
+pub mod gemini;
 pub mod grok;
 pub mod grokbot_cursor;
 pub mod opencode_openrouter;

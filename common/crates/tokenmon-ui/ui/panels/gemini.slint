@@ -1,0 +1,35 @@
+import { PanelHeader, PoolCard, FooterBlock, MessageBlock, Caption } from "parts.slint";
+import { HeaderData, FooterData, PoolGroupData } from "types.slint";
+
+/// State and actions of the Gemini panel body; the host sets and connects these once.
+export global GeminiVm {
+    callback open-settings();
+    callback sign-in();
+    in property <HeaderData> header;
+    in property <bool> has-usage;
+    in property <string> message;
+    in property <string> button;
+    in property <[PoolGroupData]> groups;
+    in property <FooterData> footer;
+}
+
+// Gemini panel: one pool card per model group (5-hour and weekly windows),
+// read from the Antigravity CLI. There is no sign-out: `agy` holds the login.
+export component GeminiBody inherits VerticalLayout {
+    spacing: 10px;
+    PanelHeader { data: GeminiVm.header; open-settings => { GeminiVm.open-settings(); } }
+    if !GeminiVm.has-usage: MessageBlock {
+        text: GeminiVm.message;
+        button: GeminiVm.button;
+        clicked => { GeminiVm.sign-in(); }
+    }
+    if GeminiVm.has-usage: VerticalLayout {
+        spacing: 10px;
+        for g in GeminiVm.groups: PoolCard {
+            title: g.title;
+            tracks: g.tracks;
+            if g.description != "": Caption { text: g.description; }
+        }
+        FooterBlock { data: GeminiVm.footer; }
+    }
+}

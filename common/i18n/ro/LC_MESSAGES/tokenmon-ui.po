@@ -111,6 +111,9 @@ msgstr "Verifică pe GitHub dacă există o versiune mai nouă. Actualizarea des
 msgid "Choose which graphs stay pinned in the menu bar."
 msgstr "Alegeți ce grafice rămân fixate în bara de meniu."
 
+msgid "Claude and GPT Models"
+msgstr "Modele Claude și GPT"
+
 msgid "Claude organization id not found in session. Sign in again."
 msgstr "ID-ul organizației Claude nu a fost găsit în sesiune. Conectați-vă din nou."
 
@@ -288,8 +291,17 @@ msgstr "Vin"
 msgid "Friday"
 msgstr "vineri"
 
+msgid "Gemini Models"
+msgstr "Modele Gemini"
+
+msgid "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
+msgstr "Utilizarea Gemini provine din Antigravity CLI. Instalează-l, rulează agy o dată și autentifică-te."
+
 msgid "General"
 msgstr "General"
+
+msgid "Get the Antigravity CLI…"
+msgstr "Obține Antigravity CLI…"
 
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot nu este disponibil pe acest cont Cursor."
@@ -404,6 +416,9 @@ msgstr "Mixt"
 
 msgid "Models This Month"
 msgstr "Modele luna aceasta"
+
+msgid "Models in this group: {}"
+msgstr "Modele din acest grup: {}"
 
 msgid "Mon"
 msgstr "Lun"
@@ -890,6 +905,9 @@ msgstr "Implicit sistem"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Aceasta nu pare o cheie OpenRouter (se aștepta sk-or-…)."
+
+msgid "The Antigravity CLI is signed out. Run agy and sign in."
+msgstr "Antigravity CLI este deconectat. Rulează agy și autentifică-te."
 
 msgid "The OpenCode console denied access to this workspace."
 msgstr "Consola OpenCode a refuzat accesul la acest spațiu de lucru."

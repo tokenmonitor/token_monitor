@@ -211,6 +211,20 @@ pub fn draw_logo(
             circle(pm, (0.34, 0.55, 0.07), None, paint, t);
             circle(pm, (0.66, 0.55, 0.07), None, paint, t);
         }
+        ProviderId::Gemini => line(
+            pm,
+            &[
+                (0.5, 0.04),
+                (0.62, 0.38),
+                (0.96, 0.5),
+                (0.62, 0.62),
+                (0.5, 0.96),
+                (0.38, 0.62),
+                (0.04, 0.5),
+                (0.38, 0.38),
+            ],
+            true,
+        ),
         ProviderId::Overview => {
             fill_rrect(pm, x, y, side, side, side * 0.28, paint);
         }

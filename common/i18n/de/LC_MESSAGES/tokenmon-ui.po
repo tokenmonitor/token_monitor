@@ -111,6 +111,9 @@ msgstr "Sucht auf GitHub nach einer neueren Version. „Aktualisieren“ lädt d
 msgid "Choose which graphs stay pinned in the menu bar."
 msgstr "Wählen Sie, welche Diagramme in der Menüleiste angeheftet bleiben."
 
+msgid "Claude and GPT Models"
+msgstr "Claude- und GPT-Modelle"
+
 msgid "Claude organization id not found in session. Sign in again."
 msgstr "Die Claude-Organisations-ID wurde in der Sitzung nicht gefunden. Melden Sie sich erneut an."
 
@@ -288,8 +291,17 @@ msgstr "Fr."
 msgid "Friday"
 msgstr "Freitag"
 
+msgid "Gemini Models"
+msgstr "Gemini-Modelle"
+
+msgid "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
+msgstr "Die Gemini-Nutzung stammt aus der Antigravity CLI. Installiere sie, starte agy einmal und melde dich an."
+
 msgid "General"
 msgstr "Allgemein"
+
+msgid "Get the Antigravity CLI…"
+msgstr "Antigravity CLI holen…"
 
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot ist in diesem Cursor-Konto nicht verfügbar."
@@ -404,6 +416,9 @@ msgstr "Gemischt"
 
 msgid "Models This Month"
 msgstr "Modelle diesen Monat"
+
+msgid "Models in this group: {}"
+msgstr "Modelle in dieser Gruppe: {}"
 
 msgid "Mon"
 msgstr "Mo."
@@ -890,6 +905,9 @@ msgstr "Systemstandard"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Das sieht nicht nach einem OpenRouter-Schlüssel aus (erwartet wird sk-or-…)."
+
+msgid "The Antigravity CLI is signed out. Run agy and sign in."
+msgstr "Die Antigravity CLI ist abgemeldet. Starte agy und melde dich an."
 
 msgid "The OpenCode console denied access to this workspace."
 msgstr "Die OpenCode-Konsole hat den Zugriff auf diesen Arbeitsbereich verweigert."

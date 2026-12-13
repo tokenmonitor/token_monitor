@@ -111,6 +111,9 @@ msgstr "检查 GitHub 上是否有新版本。点击“更新”将下载该版�
 msgid "Choose which graphs stay pinned in the menu bar."
 msgstr "选择要固定在菜单栏中的图表。"
 
+msgid "Claude and GPT Models"
+msgstr "Claude 和 GPT 模型"
+
 msgid "Claude organization id not found in session. Sign in again."
 msgstr "会话中未找到 Claude 组织 ID。请重新登录。"
 
@@ -288,8 +291,17 @@ msgstr "周五"
 msgid "Friday"
 msgstr "星期五"
 
+msgid "Gemini Models"
+msgstr "Gemini 模型"
+
+msgid "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
+msgstr "Gemini 用量来自 Antigravity CLI。请安装它，运行一次 agy 并登录。"
+
 msgid "General"
 msgstr "通用"
+
+msgid "Get the Antigravity CLI…"
+msgstr "获取 Antigravity CLI…"
 
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "此 Cursor 账户无法使用 Grok Bot。"
@@ -404,6 +416,9 @@ msgstr "混合"
 
 msgid "Models This Month"
 msgstr "本月模型"
+
+msgid "Models in this group: {}"
+msgstr "此组中的模型：{}"
 
 msgid "Mon"
 msgstr "周一"
@@ -890,6 +905,9 @@ msgstr "系统默认"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "这看起来不是 OpenRouter 密钥(应以 sk-or-… 开头)。"
+
+msgid "The Antigravity CLI is signed out. Run agy and sign in."
+msgstr "Antigravity CLI 已退出登录。请运行 agy 并登录。"
 
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode 控制台拒绝访问此工作区。"

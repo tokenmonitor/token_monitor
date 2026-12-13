@@ -39,6 +39,7 @@ export global Theme {
     out property <color> accent-cursor: rgb(46, 135, 97);
     out property <color> accent-claude: rgb(217, 120, 87);
     out property <color> accent-chatgpt: rgb(41, 133, 117);
+    out property <color> accent-gemini: rgb(66, 133, 245);
     out property <color> accent-openrouter: rgb(115, 92, 230);
     out property <color> accent-grokbot: rgb(97, 107, 128);
 
@@ -49,6 +50,7 @@ export global Theme {
     out property <color> panel-accent-cursor: rgba(46, 135, 97, 0.85);
     out property <color> panel-accent-claude: rgba(217, 120, 87, 0.85);
     out property <color> panel-accent-chatgpt: rgba(41, 133, 117, 0.85);
+    out property <color> panel-accent-gemini: rgba(66, 133, 245, 0.85);
     out property <color> panel-accent-openrouter: rgba(115, 92, 230, 0.85);
     out property <color> panel-accent-grokbot: rgba(97, 107, 128, 0.85);
 
@@ -71,6 +73,7 @@ export global Theme {
         : provider == "chatgpt" ? panel-accent-chatgpt
         : provider == "openrouter" ? panel-accent-openrouter
         : provider == "grokbot" ? panel-accent-grokbot
+        : provider == "gemini" ? panel-accent-gemini
         : panel-accent-overview
     }
 
@@ -83,6 +86,7 @@ export global Theme {
         : provider == "chatgpt" ? accent-chatgpt
         : provider == "openrouter" ? accent-openrouter
         : provider == "grokbot" ? accent-grokbot
+        : provider == "gemini" ? accent-gemini
         : accent-overview
     }
 }

@@ -111,6 +111,9 @@ msgstr "ตรวจหารุ่นใหม่บน GitHub การอั�
 msgid "Choose which graphs stay pinned in the menu bar."
 msgstr "เลือกกราฟที่ปักหมุดไว้ในแถบเมนู"
 
+msgid "Claude and GPT Models"
+msgstr "โมเดล Claude และ GPT"
+
 msgid "Claude organization id not found in session. Sign in again."
 msgstr "ไม่พบรหัสองค์กร Claude ในเซสชัน โปรดลงชื่อเข้าใช้อีกครั้ง"
 
@@ -288,8 +291,17 @@ msgstr "ศ."
 msgid "Friday"
 msgstr "วันศุกร์"
 
+msgid "Gemini Models"
+msgstr "โมเดล Gemini"
+
+msgid "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
+msgstr "ข้อมูลการใช้งาน Gemini มาจาก Antigravity CLI ติดตั้ง รัน agy หนึ่งครั้ง แล้วลงชื่อเข้าใช้"
+
 msgid "General"
 msgstr "ทั่วไป"
+
+msgid "Get the Antigravity CLI…"
+msgstr "รับ Antigravity CLI…"
 
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot ใช้งานไม่ได้บนบัญชี Cursor นี้"
@@ -404,6 +416,9 @@ msgstr "ผสม"
 
 msgid "Models This Month"
 msgstr "โมเดลเดือนนี้"
+
+msgid "Models in this group: {}"
+msgstr "โมเดลในกลุ่มนี้: {}"
 
 msgid "Mon"
 msgstr "จ."
@@ -890,6 +905,9 @@ msgstr "ค่าเริ่มต้นของระบบ"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "ดูเหมือนไม่ใช่คีย์ OpenRouter (ต้องขึ้นต้นด้วย sk-or-…)"
+
+msgid "The Antigravity CLI is signed out. Run agy and sign in."
+msgstr "Antigravity CLI ออกจากระบบแล้ว รัน agy แล้วลงชื่อเข้าใช้"
 
 msgid "The OpenCode console denied access to this workspace."
 msgstr "คอนโซล OpenCode ปฏิเสธการเข้าถึงเวิร์กสเปซนี้"

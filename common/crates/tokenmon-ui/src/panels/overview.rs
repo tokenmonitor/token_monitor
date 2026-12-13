@@ -74,7 +74,9 @@ pub struct OverviewCardVm {
 
 fn meta(p: ProviderId) -> &'static str {
     match p {
-        ProviderId::Grok | ProviderId::Claude | ProviderId::Grokbot => tr_noop!("— Weekly"),
+        ProviderId::Grok | ProviderId::Claude | ProviderId::Grokbot | ProviderId::Gemini => {
+            tr_noop!("— Weekly")
+        }
         ProviderId::OpenCode | ProviderId::Cursor => tr_noop!("— Monthly"),
         ProviderId::ChatGpt => tr_noop!("— Codex"),
         ProviderId::OpenRouter => tr_noop!("— Credits"),
@@ -103,6 +105,13 @@ pub fn build_card(c: &OverviewCardInput, ctx: &PanelContext) -> OverviewCardVm {
                     CardAction::OpenSignIn(ProviderId::Cursor),
                 )
             }),
+            None,
+        ),
+        // Gemini reads the Antigravity CLI: nothing to sign out of, and the
+        // setup button lives on its own tab.
+        ProviderId::Gemini => (
+            (c.needs_sign_in && !c.has_snapshot)
+                .then(|| (tr!("Get the Antigravity CLI…"), CardAction::SelectTab(p))),
             None,
         ),
         ProviderId::OpenRouter => (

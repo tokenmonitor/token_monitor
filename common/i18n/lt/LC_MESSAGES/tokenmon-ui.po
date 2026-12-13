@@ -111,6 +111,9 @@ msgstr "Tikrina GitHub, ar yra naujesnė versija. Naujinimas atsisiunčia versij
 msgid "Choose which graphs stay pinned in the menu bar."
 msgstr "Pasirinkite, kurios diagramos lieka prisegtos meniu juostoje."
 
+msgid "Claude and GPT Models"
+msgstr "Claude ir GPT modeliai"
+
 msgid "Claude organization id not found in session. Sign in again."
 msgstr "Sesijoje nerastas Claude organizacijos ID. Prisijunkite iš naujo."
 
@@ -288,8 +291,17 @@ msgstr "pn"
 msgid "Friday"
 msgstr "penktadienis"
 
+msgid "Gemini Models"
+msgstr "Gemini modeliai"
+
+msgid "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
+msgstr "Gemini naudojimo duomenys gaunami iš Antigravity CLI. Įdiekite jį, vieną kartą paleiskite agy ir prisijunkite."
+
 msgid "General"
 msgstr "Bendra"
+
+msgid "Get the Antigravity CLI…"
+msgstr "Gauti Antigravity CLI…"
 
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot nepasiekiamas šioje Cursor paskyroje."
@@ -404,6 +416,9 @@ msgstr "Mišrus"
 
 msgid "Models This Month"
 msgstr "Šio mėnesio modeliai"
+
+msgid "Models in this group: {}"
+msgstr "Šios grupės modeliai: {}"
 
 msgid "Mon"
 msgstr "pr"
@@ -890,6 +905,9 @@ msgstr "Sistemos numatytoji"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Tai nepanašu į OpenRouter raktą (tikėtasi sk-or-…)."
+
+msgid "The Antigravity CLI is signed out. Run agy and sign in."
+msgstr "Antigravity CLI atjungta. Paleiskite agy ir prisijunkite."
 
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode konsolė neleido prieigos prie šios darbo srities."

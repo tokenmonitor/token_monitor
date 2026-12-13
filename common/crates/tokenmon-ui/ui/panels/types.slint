@@ -35,6 +35,13 @@ export struct TrackData {
     caption-warning: bool,
 }
 
+/// One pool card of the Gemini panel: a model group with its windows.
+export struct PoolGroupData {
+    title: string,
+    description: string,
+    tracks: [TrackData],
+}
+
 export struct ModelRowData {
     name: string,
     cost: string,

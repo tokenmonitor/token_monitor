@@ -23,7 +23,7 @@ msgstr ""
 msgid "5-Hour"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:241 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:337 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:340 common/crates/tokenmon-ui/src/panels/providers.rs:253
+#: common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:241 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:337 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:340 common/crates/tokenmon-ui/src/panels/gemini.rs:144
 msgid "5-Hour Window"
 msgstr ""
 
@@ -47,7 +47,7 @@ msgstr ""
 msgid "Add Key"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/net/error.rs:116
+#: common/crates/tokenmon-core/src/net/error.rs:119
 msgid "Add an OpenRouter API key to load usage."
 msgstr ""
 
@@ -145,6 +145,10 @@ msgstr ""
 
 #: common/crates/tokenmon-ui/src/settings/screen.rs:25
 msgid "Choose which graphs stay pinned in the menu bar."
+msgstr ""
+
+#: common/crates/tokenmon-ui/src/panels/gemini.rs:86
+msgid "Claude and GPT Models"
 msgstr ""
 
 #: common/crates/tokenmon-provider-claude/src/usage.rs:340
@@ -383,11 +387,23 @@ msgstr ""
 msgid "Friday"
 msgstr ""
 
+#: common/crates/tokenmon-ui/src/panels/gemini.rs:85
+msgid "Gemini Models"
+msgstr ""
+
+#: common/crates/tokenmon-core/src/net/error.rs:120 common/crates/tokenmon-ui/src/panels/gemini.rs:15
+msgid "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
+msgstr ""
+
 #: common/crates/tokenmon-ui/ui/settings/settings.slint:448
 msgid "General"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/net/error.rs:139
+#: common/crates/tokenmon-ui/src/panels/gemini.rs:119 common/crates/tokenmon-ui/src/panels/gemini.rs:17 common/crates/tokenmon-ui/src/panels/overview.rs:114
+msgid "Get the Antigravity CLI…"
+msgstr ""
+
+#: common/crates/tokenmon-core/src/net/error.rs:146
 msgid "Grok Bot is not available on this Cursor account."
 msgstr ""
 
@@ -539,6 +555,10 @@ msgstr ""
 msgid "Models This Month"
 msgstr ""
 
+#: common/crates/tokenmon-ui/src/panels/gemini.rs:93
+msgid "Models in this group: {}"
+msgstr ""
+
 #: common/crates/tokenmon-core/src/util/format.rs:46
 msgid "Mon"
 msgstr ""
@@ -595,7 +615,7 @@ msgstr ""
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/overview/chart.rs:428 common/crates/tokenmon-ui/src/panels/overview.rs:428
+#: common/crates/tokenmon-core/src/overview/chart.rs:428 common/crates/tokenmon-ui/src/panels/overview.rs:437
 msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
 msgstr ""
 
@@ -607,7 +627,7 @@ msgstr ""
 msgid "No OpenCode workspace on this account."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/overview/chart.rs:430 common/crates/tokenmon-ui/src/panels/overview.rs:430
+#: common/crates/tokenmon-core/src/overview/chart.rs:430 common/crates/tokenmon-ui/src/panels/overview.rs:439
 msgid "No activity recorded on this day."
 msgstr ""
 
@@ -619,11 +639,11 @@ msgstr ""
 msgid "No credit limit"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:132
+#: common/crates/tokenmon-ui/src/panels/overview.rs:141
 msgid "No credit limit — {} spent on this key"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/checker.rs:296
+#: common/crates/tokenmon-core/src/update/checker.rs:297
 msgid "No installer was published — opening the release page."
 msgstr ""
 
@@ -655,7 +675,7 @@ msgstr ""
 msgid "No usage yet · {}%/day"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:127
+#: common/crates/tokenmon-ui/src/panels/overview.rs:136
 msgid "No {} data yet"
 msgstr ""
 
@@ -727,7 +747,7 @@ msgstr ""
 msgid "OpenCode usage database not found at {}. Install and use OpenCode to track usage."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/net/error.rs:131
+#: common/crates/tokenmon-core/src/net/error.rs:137
 msgid "OpenRouter rejected the API key. Check or replace it."
 msgstr ""
 
@@ -799,11 +819,11 @@ msgstr ""
 msgid "Refreshing…"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/feed.rs:287 common/crates/tokenmon-core/src/update/feed.rs:293
+#: common/crates/tokenmon-core/src/update/feed.rs:312 common/crates/tokenmon-core/src/update/feed.rs:318
 msgid "Release carries no usable version tag"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/feed.rs:254 common/crates/tokenmon-platform/src/install/feed.rs:55
+#: common/crates/tokenmon-core/src/update/feed.rs:279 common/crates/tokenmon-platform/src/install/feed.rs:55
 msgid "Release payload is too large"
 msgstr ""
 
@@ -815,7 +835,7 @@ msgstr ""
 msgid "Remaining"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/bridge.rs:482
+#: common/crates/tokenmon-ui/src/panels/bridge.rs:506
 msgid "Replace API Key…"
 msgstr ""
 
@@ -823,7 +843,7 @@ msgstr ""
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/net/error.rs:188
+#: common/crates/tokenmon-core/src/net/error.rs:195
 msgid "Request cancelled"
 msgstr ""
 
@@ -951,7 +971,7 @@ msgstr ""
 msgid "September"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/net/error.rs:129
+#: common/crates/tokenmon-core/src/net/error.rs:135
 msgid "Session expired. Please sign in again."
 msgstr ""
 
@@ -999,7 +1019,7 @@ msgstr ""
 msgid "Sign In Again…"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/i18n/mod.rs:118 common/crates/tokenmon-ui/src/panels/common.rs:107 common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:68 common/crates/tokenmon-ui/src/panels/overview.rs:102
+#: common/crates/tokenmon-core/src/i18n/mod.rs:118 common/crates/tokenmon-ui/src/panels/common.rs:107 common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:68 common/crates/tokenmon-ui/src/panels/overview.rs:104
 msgid "Sign In to {}…"
 msgstr ""
 
@@ -1023,7 +1043,7 @@ msgstr ""
 msgid "Sign in to Cursor"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/net/error.rs:112
+#: common/crates/tokenmon-core/src/net/error.rs:115
 msgid "Sign in to Cursor to load your Grokbot allowance."
 msgstr ""
 
@@ -1059,7 +1079,7 @@ msgstr ""
 msgid "Sign in to load your usage."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/net/error.rs:114
+#: common/crates/tokenmon-core/src/net/error.rs:117
 msgid "Sign in to the OpenCode console to load official Go usage."
 msgstr ""
 
@@ -1083,7 +1103,7 @@ msgstr ""
 msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/net/error.rs:109 common/crates/tokenmon-core/src/net/error.rs:111
+#: common/crates/tokenmon-core/src/net/error.rs:112 common/crates/tokenmon-core/src/net/error.rs:114
 msgid "Sign in to {} to load usage."
 msgstr ""
 
@@ -1091,7 +1111,7 @@ msgstr ""
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/common.rs:309 common/crates/tokenmon-ui/ui/panels/overview.slint:69 common/crates/tokenmon-ui/ui/panels/parts.slint:376
+#: common/crates/tokenmon-ui/src/panels/common.rs:309 common/crates/tokenmon-ui/ui/panels/overview.slint:69 common/crates/tokenmon-ui/ui/panels/parts.slint:379
 msgid "Sign out"
 msgstr ""
 
@@ -1187,6 +1207,10 @@ msgstr ""
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr ""
 
+#: common/crates/tokenmon-core/src/net/error.rs:139
+msgid "The Antigravity CLI is signed out. Run agy and sign in."
+msgstr ""
+
 #: common/crates/tokenmon-provider-opencode/src/console.rs:359
 msgid "The OpenCode console denied access to this workspace."
 msgstr ""
@@ -1195,7 +1219,7 @@ msgstr ""
 msgid "The TokenMon sign-in helper was not found. Reinstall TokenMon, and install WebKitGTK: webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10)."
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/update.rs:177
+#: macos/crates/tokenmon-macos/src/update.rs:178
 msgid "The app has no folder."
 msgstr ""
 
@@ -1203,19 +1227,19 @@ msgstr ""
 msgid "The download does not declare a readable version."
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/update.rs:352 windows/crates/tokenmon-platform-windows/src/install/installer.rs:168
+#: macos/crates/tokenmon-macos/src/update.rs:353 windows/crates/tokenmon-platform-windows/src/install/installer.rs:169
 msgid "The download does not match the release checksum."
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/update.rs:480
+#: macos/crates/tokenmon-macos/src/update.rs:481
 msgid "The download has no readable Info.plist."
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/update.rs:314
+#: macos/crates/tokenmon-macos/src/update.rs:315
 msgid "The download is not TokenMon."
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/update.rs:475
+#: macos/crates/tokenmon-macos/src/update.rs:476
 msgid "The download is not a TokenMon app signed by the same developer."
 msgstr ""
 
@@ -1227,7 +1251,7 @@ msgstr ""
 msgid "The download is not a Windows program."
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/update.rs:319 windows/crates/tokenmon-platform-windows/src/install/installer.rs:186 windows/crates/tokenmon-platform-windows/src/install/installer.rs:204
+#: macos/crates/tokenmon-macos/src/update.rs:320 windows/crates/tokenmon-platform-windows/src/install/installer.rs:187 windows/crates/tokenmon-platform-windows/src/install/installer.rs:205
 msgid "The download is not newer than this version."
 msgstr ""
 
@@ -1235,7 +1259,7 @@ msgstr ""
 msgid "The download is not signed by a trusted publisher."
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/update.rs:324 windows/crates/tokenmon-platform-windows/src/install/installer.rs:209
+#: macos/crates/tokenmon-macos/src/update.rs:325 windows/crates/tokenmon-platform-windows/src/install/installer.rs:210
 msgid "The download is not the version the release announced."
 msgstr ""
 
@@ -1255,7 +1279,7 @@ msgstr ""
 msgid "The menu bar shows only the active provider's icon, percentage, and usage bar."
 msgstr ""
 
-#: windows/crates/tokenmon-platform-windows/src/install/installer.rs:267
+#: windows/crates/tokenmon-platform-windows/src/install/installer.rs:268
 msgid "The package changed after it was verified."
 msgstr ""
 
@@ -1263,7 +1287,7 @@ msgstr ""
 msgid "The release file is not hosted on GitHub."
 msgstr ""
 
-#: windows/crates/tokenmon-platform-windows/src/install/installer.rs:181
+#: windows/crates/tokenmon-platform-windows/src/install/installer.rs:182
 msgid "The release file is not one of this project's GitHub releases."
 msgstr ""
 
@@ -1275,15 +1299,15 @@ msgstr ""
 msgid "The release file was not available."
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/update.rs:338
+#: macos/crates/tokenmon-macos/src/update.rs:339
 msgid "The release has no app zip."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/checker.rs:304
+#: common/crates/tokenmon-core/src/update/checker.rs:305
 msgid "The release has no checksum to verify — opening the release page."
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/install/archive.rs:136 common/crates/tokenmon-platform/src/install/archive.rs:60 macos/crates/tokenmon-macos/src/update.rs:109
+#: common/crates/tokenmon-platform/src/install/archive.rs:136 common/crates/tokenmon-platform/src/install/archive.rs:60 macos/crates/tokenmon-macos/src/update.rs:110
 msgid "The release zip contains a symbolic link."
 msgstr ""
 
@@ -1299,7 +1323,7 @@ msgstr ""
 msgid "The release zip could not be read."
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/install/archive.rs:129 macos/crates/tokenmon-macos/src/update.rs:102
+#: common/crates/tokenmon-platform/src/install/archive.rs:129 macos/crates/tokenmon-macos/src/update.rs:103
 msgid "The release zip does not contain {} at its top level."
 msgstr ""
 
@@ -1315,7 +1339,7 @@ msgstr ""
 msgid "The sign-in window could not start. Try again, or restart TokenMon."
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/update.rs:470
+#: macos/crates/tokenmon-macos/src/update.rs:471
 msgid "The signature could not be checked."
 msgstr ""
 
@@ -1331,7 +1355,7 @@ msgstr ""
 msgid "Theme"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/checker.rs:311
+#: common/crates/tokenmon-core/src/update/checker.rs:312
 msgid "This build has no version number to check against — opening the release page."
 msgstr ""
 
@@ -1375,7 +1399,7 @@ msgstr ""
 msgid "TokenMon Alert"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/checker.rs:294 common/crates/tokenmon-core/src/update/error.rs:73
+#: common/crates/tokenmon-core/src/update/checker.rs:295 common/crates/tokenmon-core/src/update/error.rs:73
 msgid "TokenMon cannot replace itself from this folder."
 msgstr ""
 
@@ -1411,7 +1435,7 @@ msgstr ""
 msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/checker.rs:328
+#: common/crates/tokenmon-core/src/update/checker.rs:329
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr ""
 
@@ -1463,7 +1487,7 @@ msgstr ""
 msgid "Unexpected HTML response"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/feed.rs:259 common/crates/tokenmon-core/src/update/feed.rs:267 common/crates/tokenmon-core/src/update/feed.rs:279
+#: common/crates/tokenmon-core/src/update/feed.rs:284 common/crates/tokenmon-core/src/update/feed.rs:292 common/crates/tokenmon-core/src/update/feed.rs:304
 msgid "Unexpected release payload"
 msgstr ""
 
@@ -1511,11 +1535,11 @@ msgstr ""
 msgid "Usage Pool {}"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/overview/chart.rs:419 common/crates/tokenmon-ui/src/panels/overview.rs:494
+#: common/crates/tokenmon-core/src/overview/chart.rs:419 common/crates/tokenmon-ui/src/panels/overview.rs:503
 msgid "Usage Today"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/overview/chart.rs:420 common/crates/tokenmon-ui/src/panels/overview.rs:495
+#: common/crates/tokenmon-core/src/overview/chart.rs:420 common/crates/tokenmon-ui/src/panels/overview.rs:504
 msgid "Usage Yesterday"
 msgstr ""
 
@@ -1523,7 +1547,7 @@ msgstr ""
 msgid "Usage request failed (HTTP {})."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/overview/chart.rs:421 common/crates/tokenmon-ui/src/panels/overview.rs:496
+#: common/crates/tokenmon-core/src/overview/chart.rs:421 common/crates/tokenmon-ui/src/panels/overview.rs:505
 msgid "Usage {}"
 msgstr ""
 
@@ -1655,7 +1679,7 @@ msgstr ""
 msgid "{} hr"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/net/error.rs:225
+#: common/crates/tokenmon-core/src/net/error.rs:232
 msgid "{} is rate limiting requests. Retrying later."
 msgstr ""
 
@@ -1675,11 +1699,11 @@ msgstr ""
 msgid "{} more than {}"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/net/error.rs:175
+#: common/crates/tokenmon-core/src/net/error.rs:182
 msgid "{} network error: {}"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:137
+#: common/crates/tokenmon-ui/src/panels/overview.rs:146
 msgid "{} of credits left"
 msgstr ""
 
@@ -1691,7 +1715,7 @@ msgstr ""
 msgid "{} on this {}"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/net/error.rs:172
+#: common/crates/tokenmon-core/src/net/error.rs:179
 msgid "{} response error: {}"
 msgstr ""
 
@@ -1699,7 +1723,7 @@ msgstr ""
 msgid "{} sec"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/net/error.rs:124 common/crates/tokenmon-core/src/net/error.rs:127
+#: common/crates/tokenmon-core/src/net/error.rs:130 common/crates/tokenmon-core/src/net/error.rs:133
 msgid "{} session expired. Sign in again."
 msgstr ""
 
@@ -1727,15 +1751,15 @@ msgstr ""
 msgid "{} {} · {} vs {}"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/overview/chart.rs:63 common/crates/tokenmon-ui/src/panels/overview.rs:261
+#: common/crates/tokenmon-core/src/overview/chart.rs:63 common/crates/tokenmon-ui/src/panels/overview.rs:270
 msgid "{} {}% of 5-hour window"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/overview/chart.rs:61 common/crates/tokenmon-ui/src/panels/overview.rs:260
+#: common/crates/tokenmon-core/src/overview/chart.rs:61 common/crates/tokenmon-ui/src/panels/overview.rs:269
 msgid "{} {}% of weekly"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/overview/chart.rs:65 common/crates/tokenmon-ui/src/panels/overview.rs:263
+#: common/crates/tokenmon-core/src/overview/chart.rs:65 common/crates/tokenmon-ui/src/panels/overview.rs:272
 msgid "{} {}% of weekly share"
 msgstr ""
 
@@ -1787,27 +1811,27 @@ msgstr ""
 msgid "{}: {} tokens"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:403
+#: common/crates/tokenmon-ui/src/panels/overview.rs:412
 msgid "{}a"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:405
+#: common/crates/tokenmon-ui/src/panels/overview.rs:414
 msgid "{}p"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:79
+#: common/crates/tokenmon-ui/src/panels/overview.rs:81
 msgid "— Codex"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:80
+#: common/crates/tokenmon-ui/src/panels/overview.rs:82
 msgid "— Credits"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:78
+#: common/crates/tokenmon-ui/src/panels/overview.rs:80
 msgid "— Monthly"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:77
+#: common/crates/tokenmon-ui/src/panels/overview.rs:78
 msgid "— Weekly"
 msgstr ""
 

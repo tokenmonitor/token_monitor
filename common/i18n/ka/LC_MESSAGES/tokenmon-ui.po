@@ -111,6 +111,9 @@ msgstr "ამოწმებს GitHub-ზე ახალ გამოშვ�
 msgid "Choose which graphs stay pinned in the menu bar."
 msgstr "აირჩიეთ, რომელი გრაფიკები დარჩეს მენიუს ზოლში მიმაგრებული."
 
+msgid "Claude and GPT Models"
+msgstr "Claude-ისა და GPT-ის მოდელები"
+
 msgid "Claude organization id not found in session. Sign in again."
 msgstr "სესიაში Claude-ის ორგანიზაციის ID ვერ მოიძებნა. შედით ხელახლა."
 
@@ -288,8 +291,17 @@ msgstr "პარ"
 msgid "Friday"
 msgstr "პარასკევი"
 
+msgid "Gemini Models"
+msgstr "Gemini-ის მოდელები"
+
+msgid "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
+msgstr "Gemini-ის გამოყენება იკითხება Antigravity CLI-დან. დააინსტალირეთ, ერთხელ გაუშვით agy და შედით."
+
 msgid "General"
 msgstr "ზოგადი"
+
+msgid "Get the Antigravity CLI…"
+msgstr "მიიღეთ Antigravity CLI…"
 
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot ამ Cursor ანგარიშზე მიუწვდომელია."
@@ -404,6 +416,9 @@ msgstr "შერეული"
 
 msgid "Models This Month"
 msgstr "ამ თვის მოდელები"
+
+msgid "Models in this group: {}"
+msgstr "ამ ჯგუფის მოდელები: {}"
 
 msgid "Mon"
 msgstr "ორშ"
@@ -890,6 +905,9 @@ msgstr "სისტემის ნაგულისხმევი"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "ეს OpenRouter-ის გასაღებს არ ჰგავს (მოსალოდნელია sk-or-…)."
+
+msgid "The Antigravity CLI is signed out. Run agy and sign in."
+msgstr "Antigravity CLI-დან გასული ხართ. გაუშვით agy და შედით."
 
 msgid "The OpenCode console denied access to this workspace."
 msgstr "OpenCode-ის კონსოლმა ამ სამუშაო სივრცეზე წვდომა უარყო."

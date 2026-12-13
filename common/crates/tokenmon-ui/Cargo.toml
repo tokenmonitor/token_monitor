@@ -20,6 +20,7 @@ tokenmon-provider-claude = { workspace = true }
 tokenmon-provider-chatgpt = { workspace = true }
 tokenmon-provider-opencode = { workspace = true }
 tokenmon-provider-openrouter = { workspace = true }
+tokenmon-provider-gemini = { workspace = true }
 tiny-skia = { workspace = true }
 chrono = { workspace = true }
 slint = { workspace = true, features = ["std", "compat-1-18", "image-default-formats", "renderer-software", "backend-winit", "software-renderer-systemfonts"] }

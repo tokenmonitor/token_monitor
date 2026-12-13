@@ -14,6 +14,7 @@ import { ClaudeBody } from "claude.slint";
 import { ChatGptBody } from "chatgpt.slint";
 import { OpenCodeBody } from "opencode.slint";
 import { OpenRouterBody } from "openrouter.slint";
+import { GeminiBody } from "gemini.slint";
 
 /// Which provider's body the panel window shows.
 export enum ProviderTab {
@@ -25,6 +26,7 @@ export enum ProviderTab {
     chatgpt,
     opencode,
     openrouter,
+    gemini,
 }
 
 export component PanelWindow inherits Window {
@@ -108,6 +110,7 @@ export component PanelWindow inherits Window {
         if root.selected == ProviderTab.chatgpt: ChatGptBody { }
         if root.selected == ProviderTab.opencode: OpenCodeBody { }
         if root.selected == ProviderTab.openrouter: OpenRouterBody { }
+        if root.selected == ProviderTab.gemini: GeminiBody { }
         if root.update-label != "": VerticalLayout {
             padding-top: 10px;
             spacing: 4px;
