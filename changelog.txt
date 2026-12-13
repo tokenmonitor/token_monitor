@@ -1,6 +1,8 @@
 TokenMon v1.16.1 UNRELEASED
  - change:"Update available" opens the TokenMon download page (tokenmon.xyz) instead of the GitHub release page, on Windows, macOS and Linux
  - new:clicking "Resets available" in the Claude, ChatGPT and Grok panels opens that provider's usage page in your browser to manage your saved resets
+ - fix:macOS updates install in the app again: the release zip was never selected, so "Update available" only opened the download page
+ - new:Gemini is a provider on Windows, macOS and Linux: it reads your 5-hour and weekly quota from the Antigravity CLI (agy), and is turned on in Settings
  - new:TokenMon for Linux (tarball with install.sh for Ubuntu, Debian, Fedora, RHEL, Rocky, Alma and others; GNOME, KDE Plasma, Cinnamon, Xfce and more)
 
 TokenMon v1.16.0 2026-12-02

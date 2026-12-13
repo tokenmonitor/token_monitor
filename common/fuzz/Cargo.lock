@@ -1668,6 +1668,7 @@ dependencies = [
  "tokenmon-provider-chatgpt",
  "tokenmon-provider-claude",
  "tokenmon-provider-cursor",
+ "tokenmon-provider-gemini",
  "tokenmon-provider-grok",
  "tokenmon-provider-grokbot",
  "tokenmon-provider-opencode",
@@ -1738,6 +1739,17 @@ dependencies = [
  "futures",
  "serde_json",
  "tokenmon-core",
+ "tracing",
+]
+
+[[package]]
+name = "tokenmon-provider-gemini"
+version = "1.16.0"
+dependencies = [
+ "chrono",
+ "serde_json",
+ "tokenmon-core",
+ "tokio",
  "tracing",
 ]
 

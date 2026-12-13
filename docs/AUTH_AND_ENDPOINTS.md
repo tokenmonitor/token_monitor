@@ -1,6 +1,6 @@
 # Auth and endpoints
 
-TokenMon reads usage from seven providers. None of them publishes a stable consumer API for the numbers the app shows, so six of them use the same authenticated surfaces their own web dashboards use, with defensive decoding. OpenRouter uses its documented REST API with an API key.
+TokenMon reads usage from eight providers. None of them publishes a stable consumer API for the numbers the app shows, so six of them use the same authenticated surfaces their own web dashboards use, with defensive decoding. OpenRouter uses its documented REST API with an API key. Gemini makes no network request of its own: it runs the Antigravity CLI.
 
 | Provider | Credential | Sent as | Endpoints |
 |----------|------------|---------|-----------|
@@ -11,6 +11,7 @@ TokenMon reads usage from seven providers. None of them publishes a stable consu
 | Claude | claude.ai session cookies | `Cookie` | `claude.ai/api/organizations/{org}/usage` |
 | ChatGPT | chatgpt.com session cookie, exchanged for an access token | `Cookie`, then `Authorization: Bearer` | `chatgpt.com/api/auth/session`, `/backend-api/wham/usage` |
 | OpenRouter | API key (`sk-or-…`) | `Authorization: Bearer` | `openrouter.ai/api/v1/key`, `/credits`, `/activity` |
+| Gemini | None of its own: the Antigravity CLI (`agy`) holds the Google login | n/a | runs `agy usage --json` locally |
 
 ## Shared mechanics
 
@@ -258,6 +259,16 @@ No browser sign-in: the user pastes an API key (`sk-or-v1-…`) in Settings. It 
 | GET | `https://openrouter.ai/api/v1/activity` | Daily activity; management keys only, so a failure degrades quietly |
 
 All three send `Authorization: Bearer <key>`. A rejected key follows the same three-strike rule.
+
+## Gemini
+
+TokenMon never sees a Google credential. It runs the user's installed Antigravity CLI and parses its output; the CLI talks to Google with its own login.
+
+| Step | Command | Notes |
+|------|---------|-------|
+| 1 | `agy usage --json` | Quota groups (`Gemini Models`, `Claude and GPT models`), each with a `5h` and a `weekly` bucket carrying `remaining_fraction` and `reset_time`. Run with a timeout; stdout only |
+
+`agy` is looked up on `PATH` and in the usual install folders. If it is missing, or signed out, the panel shows the setup message and a button to the Antigravity page; it is never treated as a TokenMon sign-in. A group that has not been used reports a remaining fraction of 1 and the Unix epoch as its reset time; the epoch is read as "no reset". Gemini is off until the user enables it in Settings.
 
 ## Update checks
 
