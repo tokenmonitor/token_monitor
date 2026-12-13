@@ -173,6 +173,8 @@ export component PoolCard inherits PanelCard {
     in property <string> title;
     in property <string> trailing;
     in property <[TrackData]> tracks;
+    // A quiet line under the tracks (Gemini: which models the group covers).
+    in property <string> footnote;
     HorizontalLayout {
         spacing: 8px;
         min-height: 13px;
@@ -184,6 +186,7 @@ export component PoolCard inherits PanelCard {
         UsageTrack { data: t; }
         if t.caption-warning && t.caption != "": Caption { text: t.caption; warning: true; }
     }
+    if root.footnote != "": Caption { text: root.footnote; }
     @children
 }
 

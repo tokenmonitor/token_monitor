@@ -1,4 +1,4 @@
-import { PanelHeader, PoolCard, FooterBlock, MessageBlock, Caption } from "parts.slint";
+import { PanelHeader, PoolCard, FooterBlock, MessageBlock } from "parts.slint";
 import { HeaderData, FooterData, PoolGroupData } from "types.slint";
 
 /// State and actions of the Gemini panel body; the host sets and connects these once.
@@ -28,7 +28,7 @@ export component GeminiBody inherits VerticalLayout {
         for g in GeminiVm.groups: PoolCard {
             title: g.title;
             tracks: g.tracks;
-            if g.description != "": Caption { text: g.description; }
+            footnote: g.description;
         }
         FooterBlock { data: GeminiVm.footer; }
     }
