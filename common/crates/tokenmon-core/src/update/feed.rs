@@ -392,7 +392,7 @@ fn preferred_asset(
         .iter()
         .find(|a| {
             let n = a.name.to_ascii_lowercase();
-            n.starts_with(&source.asset_prefix)
+            n.starts_with(&source.asset_prefix.to_ascii_lowercase())
                 && n.ends_with(&suffix)
                 && contains.is_none_or(|c| n.contains(c))
                 && !n.contains("dsym")
