@@ -137,7 +137,9 @@ Then register the provider in `tokenmon-app` (name, accent colour, whether it ha
   | OpenCode | `~/.local/share/opencode/opencode.db` | Cost and activity estimates |
   | Claude | Claude Code's session logs (`~/.claude/projects`, `~/.config/claude/projects`, or each `CLAUDE_CONFIG_DIR`) | Token counts; daily per-model totals are saved under Application Support so all-time totals outlast Claude Code's log cleanup |
 
-- **Local history** (daily usage, the Overview chart's days, SuperGrok snapshots) is saved as files under `~/Library/Application Support/TokenMon/`. It never leaves the Mac. No third-party telemetry.
+- **Local history** (daily usage, the Overview chart's days, SuperGrok snapshots) is saved as files under `~/Library/Application Support/TokenMon/`. It stays on this computer unless you opt in to the global leaderboard below. No third-party telemetry.
+- **Global leaderboard (optional, off by default, coming soon).** You will be able to join an anonymous global leaderboard and the weekly reports on which providers and models people use most. Nothing is sent unless you turn it on, and nothing is sent today. When on, TokenMon sends only token counts per provider, per model and per day, signed with a random Ed25519 key that is your anonymous ID (back it up, or import your own key, from Settings). It never sends prompts, file paths, project names, credentials or account emails, and you can turn it off or rotate the key at any time. A yearly membership (planned: $10 a year for up to 25 private leaderboards of up to 1,000 people each, like Advent of Code's private boards) will add private leaderboards for teams and friends; the global one stays free.
+- **Gemini** is read from the Antigravity CLI on your computer (`agy usage --json`): TokenMon never sees a Google credential.
 - Provider responses are never cached to disk, and provider cookies never enter a shared cookie jar.
 - The app is **not sandboxed** (needed to read local usage logs and databases).
 
