@@ -212,8 +212,12 @@ smoke: ## [W] Release build, then TokenMon.exe --smoke (headless, one refresh)
 
 ##@ Quality
 
-test: ## cargo test --workspace
-	$(CARGO) test $(LOCKED) --workspace
+# On Windows the Linux crate is only a stub, and its tokenmon.exe would
+# overwrite TokenMon.exe in the case-insensitive target dir: leave it out there.
+WS_TEST_EXCLUDE := $(if $(IS_WINDOWS),--exclude tokenmon-linux)
+
+test: ## cargo test --workspace (without the Linux stub on Windows)
+	$(CARGO) test $(LOCKED) --workspace $(WS_TEST_EXCLUDE)
 
 # The gate before every push: format, then clippy with every warning an error
 # over all targets (src, tests, benches, examples) of the workspace and of the
