@@ -186,8 +186,11 @@ fn test_hover_labels_on_the_real_panel() {
     slint::platform::set_platform(Box::new(TestPlatform { last: last.clone() })).unwrap();
     register_fonts();
     let c = ctx();
+    // The pointer coordinates below were measured on a two-row switcher
+    // ("All" + 7 providers). Pin it so a new provider, which adds a third
+    // row and moves every card down 28 px, does not move the targets.
     let tabs = tab_rows(&build_switcher(
-        &ProviderId::USAGE_PROVIDERS,
+        &ProviderId::USAGE_PROVIDERS[..7],
         ProviderId::Claude,
     ));
     let w = ui::PanelWindow::new().unwrap();

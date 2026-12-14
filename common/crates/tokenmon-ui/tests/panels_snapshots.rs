@@ -320,7 +320,10 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
         w.set_selected(ui::ProviderTab::Gemini);
         font!(w);
         w.set_tabs(tabs.clone());
-        apply_gemini(&w.global::<ui::GeminiVm>(), &gemini::build_gemini(&gemini_input, &c));
+        apply_gemini(
+            &w.global::<ui::GeminiVm>(),
+            &gemini::build_gemini(&gemini_input, &c),
+        );
         let (buf, h) = render(&w, last, |w| w.get_content_height());
         check_and_save("gemini_usage_long_models", &buf, h);
         // The wrapped model list must count toward the height: the last rows are
@@ -818,7 +821,10 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
         let (buf, h) = render(&w, last, |w| w.get_content_height());
         check_and_save(name, &buf, h);
         if name == "overview_populated" {
-            assert_edges_match(&buf, 26, 150);
+            // y = 150 is inside the first card under a two-row switcher;
+            // each extra row of tabs (28 px) moves the cards down.
+            let rows = (ProviderId::USAGE_PROVIDERS.len() + 1).div_ceil(4);
+            assert_edges_match(&buf, 26, 150 + 28 * (rows - 2));
         }
         count += 1;
     }
