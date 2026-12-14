@@ -45,8 +45,9 @@ fn test_rows_pad_the_last_row_to_full_width() {
 fn test_switcher_labels_selection_and_dividers() {
     let vis = &ProviderId::USAGE_PROVIDERS[..];
     let g = build_switcher(vis, ProviderId::Cursor);
-    assert_eq!(g.len(), 2);
-    assert!(!g[0].top_divider && g[1].top_divider);
+    // "All" plus every usage provider, four to a row.
+    assert_eq!(g.len(), (vis.len() + 1).div_ceil(4));
+    assert!(!g[0].top_divider && g.iter().skip(1).all(|r| r.top_divider));
     assert_eq!(g[0].cells[0].tab.as_ref().unwrap().label, "All");
     assert!(g[0].cells[0].tab.as_ref().unwrap().logo.is_none());
     assert!(!g[0].cells[0].leading_divider && g[0].cells[1].leading_divider);
@@ -58,7 +59,9 @@ fn test_switcher_labels_selection_and_dividers() {
         .map(|t| t.provider)
         .collect();
     assert_eq!(selected, [ProviderId::Cursor]);
-    // 8 tabs fill both rows completely.
+    // 8 tabs ("All" + 7 providers) fill both rows completely.
+    let g = build_switcher(&vis[..7], ProviderId::Cursor);
+    assert_eq!(g.len(), 2);
     assert!(g[1].cells.iter().all(|c| c.tab.is_some()));
     // Row 2 of a 5-tab grid: one real tab then padding; divider after the real tab only.
     let g = build_switcher(&vis[..4], ProviderId::Overview);

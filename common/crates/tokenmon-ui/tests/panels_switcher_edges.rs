@@ -87,7 +87,7 @@ fn test_grid_edges_match_card_edges_for_every_provider_count() {
             w.global::<ui::Typo>().set_family("Inter".into());
             ink_extent(&w, &last, 80, scale)
         };
-        // [overview] + the usage providers: 1..=8 tabs.
+        // [overview] + the usage providers: 1..=USAGE_PROVIDERS.len()+1 tabs.
         for count in 1..=ProviderId::USAGE_PROVIDERS.len() + 1 {
             let rows = build_switcher(
                 &ProviderId::USAGE_PROVIDERS[..count - 1],
@@ -113,5 +113,6 @@ fn test_grid_edges_match_card_edges_for_every_provider_count() {
             checked += 1;
         }
     }
-    assert_eq!(checked, 16, "1..=8 tabs at two scales");
+    let tabs = ProviderId::USAGE_PROVIDERS.len() + 1;
+    assert_eq!(checked, 2 * tabs, "1..={tabs} tabs at two scales");
 }
