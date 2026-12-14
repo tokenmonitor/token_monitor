@@ -4,9 +4,9 @@
   <img src="docs/tokenmon-logo.png" alt="TokenMon" width="280">
 </p>
 
-TokenMon is a menu bar / tray app that shows how much of your AI usage allowances you have used, across the coding assistants, chat subscriptions and model APIs you connect, in real time. The macOS and Windows apps are Rust and share one backend. See [Repository layout](#repository-layout) for which folder is which.
+TokenMon is a menu bar / tray app that shows how much of your AI usage allowances you have used, across the coding assistants, chat subscriptions and model APIs you connect, in real time. The macOS, Windows and Linux apps are Rust and share one backend. See [Repository layout](#repository-layout) for which folder is which.
 
-[![Platform](https://img.shields.io/badge/platform-macOS%2014%2B-blue)](https://github.com/tokenmonitor/token_monitor)
+[![Platform](https://img.shields.io/badge/platform-macOS%2014%2B%20%7C%20Windows%2010%2B%20%7C%20Linux-blue)](https://github.com/tokenmonitor/token_monitor)
 [![Rust](https://img.shields.io/badge/Rust-2024-orange)](https://www.rust-lang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![CI](https://github.com/tokenmonitor/token_monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/tokenmonitor/token_monitor/actions/workflows/ci.yml)
@@ -52,14 +52,14 @@ Every window is anchored to the provider's own reset metadata (`resetsAt`, billi
 
 ## Requirements
 
-- macOS 14 Sonoma or later, or Windows 10/11
+- macOS 14 Sonoma or later, Windows 10/11, or Linux on x86_64 or aarch64 (glibc 2.28 or newer: Ubuntu, Debian, Mint, Pop!_OS, Fedora, RHEL, Rocky, Alma, openSUSE, Arch). On GNOME the tray needs the AppIndicator extension; see [linux/README.md](linux/README.md)
 - A signed-in account for at least one supported provider
 
 ## Getting started
 
 Download the installer for your system from the [download page](https://tokenmon.xyz/download.html) or from the latest [GitHub release](https://github.com/tokenmonitor/token_monitor/releases), then:
 
-1. Click the menu bar (macOS) or tray (Windows) icon and pick a provider from the switcher (or start on **Overview**)
+1. Click the menu bar (macOS) or tray (Windows, Linux) icon and pick a provider from the switcher (or start on **Overview**)
 2. Choose **Sign In…** and complete the login on that provider's own page
 3. The window finishes on its own once you're back on the provider page, shows **"Signed in as …"**, and closes. If it lingers, choose **Finish Sign-In**; use **Back** or **Close popup** to leave an OAuth popup.
 4. Usage appears after the first refresh; repeat for any other providers you want to track
@@ -74,7 +74,8 @@ Install Rust with [rustup](https://rustup.rs/) (the toolchain is pinned in `rust
 git clone https://github.com/tokenmonitor/token_monitor.git
 cd token_monitor
 make -C macos run        # macOS: build and launch (needs the Xcode command line tools)
-make -C windows run           # Windows
+make -C windows run      # Windows
+make -C linux build      # Linux: release build (see linux/README.md for the build dependencies)
 make -C macos help       # every target
 ```
 
@@ -84,19 +85,20 @@ make -C macos help       # every target
 
 ## Repository layout
 
-One repository, two apps. Both are Rust and share one backend in `common/`.
+One repository, three apps. All are Rust and share one backend in `common/`.
 
 | Folder | What | Build and test with |
 |---|---|---|
 | `macos/` | The macOS app (Rust + Slint, AppKit and WebKit adapters); `TokenMon.app` (bundle id `com.modelmonitor.app`) | `make -C macos <target>` |
 | `windows/` | The Windows app (Rust + Slint): tray shell, Win32 adapters, MSI | `make -C windows <target>` |
-| `common/` | Shared Rust: core, the seven providers, UI kit, platform traits, app library, fuzzing, CI scripts | `make -C common <target>` |
+| `linux/` | The Linux app (Rust + Slint): SNI tray, GTK/WebKitGTK sign-in helper, Secret Service key store, tarball/`.deb`/`.rpm` and `install.sh` | `make -C linux <target>` |
+| `common/` | Shared Rust: core, the eight providers, UI kit, platform traits, app library, fuzzing, CI scripts | `make -C common <target>` |
 | `skills/` | Engineering skills for agents and contributors | |
 | `docs/`, `plans/` | Architecture, auth/endpoints; open plans (index: `plans/OPEN_WORK.md`) | |
 
 The Rust crates form one Cargo workspace at the repository root (`Cargo.toml`), so `cargo` works from any folder.
 
-### Rust Makefiles (common, windows, macos)
+### Rust Makefiles (common, windows, macos, linux)
 
 Run each as `make -C <folder> <target>` from the repository root. The gate before any push is `make -C common clippy` (fmt, then clippy with `-D warnings`, fuzz harnesses included), then `cargo test --workspace`.
 
@@ -105,6 +107,7 @@ Run each as `make -C <folder> <target>` from the repository root. The gate befor
 | `common/` | `help`, `test`, `clippy`, `lint`, `fmt`, `fuzz-check`, `coverage` |
 | `windows/` | the same, plus `build`, `release`, `run`, `run-debug`, `smoke`, `xcheck` (lint Windows code from macOS/Linux), `tools`, `installer` (MSI), `zip`, `dist`, `install`, `uninstall`, `clean`, `distclean`. Targets marked `[W]` need a Windows host. See [windows/README.md](windows/README.md) |
 | `macos/` | `build` (`TokenMon.app` into `target/macos/`, Developer ID signed when an identity is in the keychain, else ad hoc), `run` (real mode; an ad-hoc build asks once for Keychain access), `run-mock` (local mock OpenRouter, no credentials), `stop`, `test`, `pkg`, `zip` (the update zip), `dist` (both), `clean` |
+| `linux/` | `build` (release build, glibc 2.28 baseline with cargo-zigbuild), `build-signin` (WebKitGTK sign-in helper), `package` (tar.gz + SHA256SUMS, plus `.deb`/`.rpm` when the tools exist), `test` (packaging tests), `clippy`, `install-local`, `clean`. See [linux/README.md](linux/README.md) |
 
 `make -C <folder> help` lists the targets of any folder.
 
@@ -151,6 +154,7 @@ Then register the provider in `tokenmon-app` (name, accent colour, whether it ha
 | [macos/docs/NOTARIZATION.md](macos/docs/NOTARIZATION.md) | Developer ID signing, notarization and in-app updates |
 | [windows/README.md](windows/README.md) | Windows app: build, run, installer |
 | [macos/docs/RUST_M0_REPORT.md](macos/docs/RUST_M0_REPORT.md) | Rust macOS client spike report |
+| [linux/README.md](linux/README.md) | Linux app: install, update, uninstall, desktops and distros, troubleshooting |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to develop and open PRs |
 | [SECURITY.md](SECURITY.md) | How to report vulnerabilities |
 
