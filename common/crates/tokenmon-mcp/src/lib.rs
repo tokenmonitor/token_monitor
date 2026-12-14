@@ -11,11 +11,11 @@
 //! - [`handler`]: the JSON-RPC 2.0 / MCP handler that turns one request body
 //!   into one reply, answered from a [`handler::ReportSource`] the app
 //!   implements over its pollers and stores.
-//!
-//! The loopback HTTP transport (bearer token, Host and Origin checks, body
-//! limits) sits on top of [`handler::McpHandler::handle`].
+//! - [`server`]: the loopback HTTP transport (bearer token, Host and Origin
+//!   checks, body limits) on top of [`handler::McpHandler::handle`].
 
 pub mod handler;
 pub mod ranking;
 pub mod report;
+pub mod server;
 pub mod tools;

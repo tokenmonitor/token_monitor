@@ -68,6 +68,14 @@ chrono = { version = "0.4", default-features = false, features = ["std", "clock"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 url = "2.5"
+# The MCP server's loopback HTTP transport (tokenmon-mcp); all already in the
+# tree through reqwest, only the server features are added.
+hyper = { version = "1.12", default-features = false, features = ["server", "http1"] }
+hyper-util = { version = "0.1.21", default-features = false, features = ["tokio"] }
+http = "1.5"
+http-body-util = "0.1.5"
+bytes = "1.12"
+getrandom = "0.3"
 rust_decimal = { version = "1", default-features = false, features = ["std"] }
 sha2 = "0.10"
 zip = { version = "9", default-features = false, features = ["deflate"] }

@@ -6601,11 +6601,18 @@ dependencies = [
 name = "tokenmon-mcp"
 version = "1.16.0"
 dependencies = [
+ "bytes",
  "chrono",
+ "getrandom 0.3.4",
+ "http",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
  "tokenmon-core",
+ "tokio",
 ]
 
 [[package]]
