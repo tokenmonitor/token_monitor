@@ -148,7 +148,9 @@ impl GeminiUsagePoller {
             }
             Err(RunError::Failed(message)) => {
                 if signed_out(&message) {
-                    self.access.set_unavailable(None);
+                    // An auth error (unlike the missing-CLI case) tells the
+                    // panel agy is installed and only needs a sign-in.
+                    self.access.set_unavailable(Some(message));
                     s.snapshot = None;
                     s.last_error = Some(ProviderError::Unauthorized(ProviderErrorContext::Gemini));
                 } else {

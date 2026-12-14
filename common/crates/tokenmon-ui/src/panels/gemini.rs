@@ -9,10 +9,14 @@ use super::common::{
     standard_frame,
 };
 
-/// What the panel says when `agy` is missing or signed out; also the wording
-/// of the matching provider error.
+/// What the panel says when `agy` is not installed; also the wording of the
+/// matching provider error.
 pub const SETUP_TEXT: &str =
     tr_noop!("Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in.");
+/// What the panel says when `agy` is installed but signed out (the session
+/// carries an auth error); the wording of the Gemini `Unauthorized` error.
+pub const SIGNED_OUT_TEXT: &str =
+    tr_noop!("The Antigravity CLI is signed out. Run agy and sign in.");
 /// The setup button.
 pub const SETUP_BUTTON: &str = tr_noop!("Get the Antigravity CLI…");
 /// Where the setup button goes.
@@ -114,7 +118,11 @@ pub fn build_gemini(input: &GeminiInput, ctx: &PanelContext) -> PanelVm<GeminiUs
         header,
         s,
         input.snapshot.is_some(),
-        SETUP_TEXT,
+        if s.has_auth_error {
+            SIGNED_OUT_TEXT
+        } else {
+            SETUP_TEXT
+        },
         SignInAction {
             label: tr!("Get the Antigravity CLI…"),
             provider: ProviderId::Gemini,

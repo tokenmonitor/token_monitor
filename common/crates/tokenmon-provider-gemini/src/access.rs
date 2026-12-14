@@ -26,7 +26,9 @@ impl GeminiAccess {
         s.last_auth_error = None;
     }
 
-    /// `agy` is missing or signed out; `reason` is what the panel shows.
+    /// `agy` is missing (`reason` is `None`) or signed out (`reason` is what
+    /// `agy` said). The panel tells the two apart by whether there is a
+    /// reason, and words each its own way.
     pub fn set_unavailable(&self, reason: Option<String>) {
         let mut s = self.state.lock().unwrap_or_else(PoisonError::into_inner);
         s.is_signed_in = false;

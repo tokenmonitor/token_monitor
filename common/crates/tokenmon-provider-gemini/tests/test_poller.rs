@@ -99,6 +99,8 @@ async fn test_not_installed_shows_the_prompt() {
     r.answer(Err(RunError::NotInstalled));
     assert_eq!(r.poller.perform_refresh().await, PollOutcome::Skipped);
     assert!(r.access.state().needs_sign_in);
+    // No auth error: the panel shows the install text, not the sign-in one.
+    assert_eq!(r.access.state().last_auth_error, None);
     assert!(r.poller.snapshot().is_none());
     assert_eq!(
         r.poller.last_error(),
@@ -116,6 +118,13 @@ async fn test_signed_out_agy_is_unauthorized() {
         PollOutcome::Failure { .. }
     ));
     assert!(r.access.state().needs_sign_in);
+    // Regression: signed out used to look exactly like not installed. agy's
+    // message is kept as the auth error, which the panel reads as "installed,
+    // needs a sign-in".
+    assert_eq!(
+        r.access.state().last_auth_error.as_deref(),
+        Some("Please sign in to continue")
+    );
     assert_eq!(
         r.poller.last_error(),
         Some(ProviderError::Unauthorized(ProviderErrorContext::Gemini))
