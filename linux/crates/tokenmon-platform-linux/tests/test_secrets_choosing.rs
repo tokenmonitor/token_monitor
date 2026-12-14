@@ -264,3 +264,70 @@ fn no_keyring_and_no_machine_id_fails_cleanly() {
     assert_eq!(enc.last_error(), Some(KeyStoreError::ServiceMissing));
     assert!(!rig.marker().exists());
 }
+
+/// `store_key` on first use writes to the keyring and remembers it; with no
+/// keyring it falls back to the machine key; once a source is remembered,
+/// later stores and provisions go straight to it.
+#[test]
+fn store_key_chooses_then_follows_the_remembered_source() {
+    let key = [7_u8; KEY_LEN];
+
+    let rig = Rig::new();
+    let chooser = rig.chooser();
+    chooser.store_key(&key).expect("store in the keyring");
+    assert_eq!(
+        std::fs::read_to_string(rig.marker()).expect("marker"),
+        "secret-service\n"
+    );
+    assert_eq!(rig.keyring.current_key().as_deref(), Some(&key[..]));
+    // Remembered: the next store and a provision use the keyring directly.
+    chooser.store_key(&[8_u8; KEY_LEN]).expect("store again");
+    assert_eq!(
+        rig.keyring.current_key().as_deref(),
+        Some(&[8_u8; KEY_LEN][..])
+    );
+    assert_eq!(chooser.provision_key().expect("provision").len(), KEY_LEN);
+
+    let rig = Rig::new();
+    rig.keyring.set_failure(Some(KeyStoreError::ServiceMissing));
+    rig.chooser().store_key(&key).expect("fall back");
+    assert_eq!(
+        std::fs::read_to_string(rig.marker()).expect("marker"),
+        "machine-key\n"
+    );
+    assert!(rig.keyring.current_key().is_none());
+}
+
+/// When the key-source marker cannot be written (read-only data folder), the
+/// choice fails with a typed error and leaves no temporary file behind.
+#[test]
+fn an_unwritable_marker_fails_the_choice_cleanly() {
+    let rig = Rig::new();
+    let dir = rig.dir.path();
+    std::fs::set_permissions(dir, std::fs::Permissions::from_mode(0o500)).expect("chmod");
+    let result = rig.chooser().store_key(&[1_u8; KEY_LEN]);
+    std::fs::set_permissions(dir, std::fs::Permissions::from_mode(0o700)).expect("chmod back");
+    if rustix::process::geteuid().is_root() {
+        return; // root ignores the mode; nothing to assert
+    }
+    match result {
+        Err(KeyStoreError::Other(message)) => {
+            assert!(
+                message.contains("could not record the key source"),
+                "{message}"
+            );
+        }
+        other => panic!("expected a marker error, got {other:?}"),
+    }
+    assert!(!rig.marker().exists());
+    let leftovers: Vec<_> = std::fs::read_dir(dir)
+        .expect("read dir")
+        .filter_map(Result::ok)
+        .filter(|e| {
+            e.file_name()
+                .to_string_lossy()
+                .contains(KEY_SOURCE_FILE_NAME)
+        })
+        .collect();
+    assert_eq!(leftovers.len(), 0, "{leftovers:?}");
+}

@@ -182,3 +182,53 @@ fn entry_file_mode_is_0644() {
         .mode();
     assert_eq!(mode & 0o777, 0o644);
 }
+
+/// `Exec=` values written by other tools: desktop-entry escapes (`\s`, `\n`,
+/// `\t`, `\r`, any other escaped character, a trailing backslash), quoted
+/// escapes, `%%`, tabs and repeated separators all split as the spec says.
+#[test]
+fn split_exec_reads_escapes_written_by_other_tools() {
+    // `\s` unescapes to a space before splitting, so unquoted it separates.
+    assert_eq!(split_exec(r"/opt/a\sb --x"), ["/opt/a", "b", "--x"]);
+    assert_eq!(split_exec(r#""/opt/a\sb""#), ["/opt/a b"]);
+    assert_eq!(
+        split_exec(r#""line\nbreak" "t\tab" "c\rr""#),
+        ["line\nbreak", "t\tab", "c\rr"]
+    );
+    assert_eq!(split_exec(r"a\;b"), ["a;b"]);
+    assert_eq!(split_exec("trailing\\"), ["trailing\\"]);
+    assert_eq!(split_exec("\"say \\\\\"hi\\\\\"\""), ["say \"hi\""]);
+    assert_eq!(split_exec("100%% \t  --flag   "), ["100%", "--flag"]);
+    assert_eq!(split_exec("%u"), ["%u"]);
+    assert_eq!(split_exec("   "), Vec::<String>::new());
+}
+
+/// An entry path that cannot be read, written or removed (a directory, or a
+/// parent that is a file) is reported as a login-item error, never a panic or
+/// a silent success.
+#[test]
+fn unreadable_or_unwritable_entries_are_errors() {
+    let dir = tempfile::tempdir().unwrap();
+
+    // The entry path is a directory with something in it.
+    let as_dir = dir.path().join("entry.desktop");
+    std::fs::create_dir_all(as_dir.join("inside")).unwrap();
+    let s = DesktopAutostart::new(&as_dir, "/usr/bin/tokenmon");
+    assert!(s.is_stale().is_err());
+    assert!(s.register().is_err());
+    assert!(s.unregister().is_err());
+
+    // The entry's parent is a file, so the folder cannot be created.
+    let file = dir.path().join("plain-file");
+    std::fs::write(&file, b"x").unwrap();
+    let s = DesktopAutostart::new(file.join("tokenmon.desktop"), "/usr/bin/tokenmon");
+    assert!(s.register().is_err());
+
+    // Registering twice leaves the identical entry in place.
+    let s = service(dir.path(), "/usr/bin/tokenmon");
+    s.register().unwrap();
+    s.register().unwrap();
+    assert!(!s.is_stale().unwrap());
+    s.unregister().unwrap();
+    s.unregister().unwrap();
+}
