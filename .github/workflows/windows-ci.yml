@@ -19,6 +19,10 @@ on:
     paths:
       - "windows/**"
       - "common/**"
+      # The Makefile and coverage jobs test the whole workspace, which
+      # includes the Linux and macOS crates.
+      - "linux/**"
+      - "macos/**"
       - "Cargo.toml"
       - "Cargo.lock"
       - "rust-toolchain.toml"
@@ -31,6 +35,10 @@ on:
     paths:
       - "windows/**"
       - "common/**"
+      # The Makefile and coverage jobs test the whole workspace, which
+      # includes the Linux and macOS crates.
+      - "linux/**"
+      - "macos/**"
       - "Cargo.toml"
       - "Cargo.lock"
       - "rust-toolchain.toml"
