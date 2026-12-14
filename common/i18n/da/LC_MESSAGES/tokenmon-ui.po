@@ -1164,6 +1164,9 @@ msgstr "Forbrugsanmodningen mislykkedes (HTTP {})."
 msgid "Usage {}"
 msgstr "Forbrug {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Brug den, før den udløber: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Brug op til {} % mere i dag for at række hele måneden"
 

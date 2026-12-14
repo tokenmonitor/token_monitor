@@ -1164,6 +1164,9 @@ msgstr "Error en la solicitud de uso (HTTP {})."
 msgid "Usage {}"
 msgstr "Uso {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Úsalo antes de que caduque: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Puede usar hasta un {}% más hoy para que dure todo el mes"
 

@@ -1164,6 +1164,9 @@ msgstr "使用状況のリクエストに失敗しました (HTTP {})。"
 msgid "Usage {}"
 msgstr "使用状況 {}"
 
+msgid "Use it before it expires: {}"
+msgstr "期限が切れる前にご利用ください: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "今月もたせるには、今日はあと {}% まで使えます"
 

@@ -1164,6 +1164,9 @@ msgstr "사용량 요청에 실패했습니다(HTTP {})."
 msgid "Usage {}"
 msgstr "사용량 {}"
 
+msgid "Use it before it expires: {}"
+msgstr "만료되기 전에 사용하세요: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "이번 달을 버티려면 오늘 {}%까지 더 사용할 수 있습니다"
 

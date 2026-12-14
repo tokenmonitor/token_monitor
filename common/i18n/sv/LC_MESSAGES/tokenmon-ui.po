@@ -1164,6 +1164,9 @@ msgstr "Användningsbegäran misslyckades (HTTP {})."
 msgid "Usage {}"
 msgstr "Användning {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Använd innan den går ut: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Använd upp till {} % mer idag för att räcka hela månaden"
 

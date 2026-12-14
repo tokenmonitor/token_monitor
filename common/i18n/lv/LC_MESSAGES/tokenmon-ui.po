@@ -1164,6 +1164,9 @@ msgstr "Lietojuma pieprasījums neizdevās (HTTP {})."
 msgid "Usage {}"
 msgstr "Lietojums {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Izmantojiet pirms derīguma beigām: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Šodien varat izmantot līdz {}% vairāk, lai pietiktu līdz mēneša beigām"
 

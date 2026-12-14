@@ -1164,6 +1164,9 @@ msgstr "Notkunarbeiðni mistókst (HTTP {})."
 msgid "Usage {}"
 msgstr "Notkun {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Notaðu áður en það rennur út: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Þú getur notað allt að {}% meira í dag til að endast út mánuðinn"
 

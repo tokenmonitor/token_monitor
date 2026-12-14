@@ -1164,6 +1164,9 @@ msgstr "درخواست مصرف ناموفق بود (HTTP {})."
 msgid "Usage {}"
 msgstr "مصرف {}"
 
+msgid "Use it before it expires: {}"
+msgstr "قبل از انقضا استفاده کنید: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "امروز تا {}% بیشتر مصرف کنید تا تا پایان ماه کفایت کند"
 

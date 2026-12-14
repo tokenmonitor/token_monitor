@@ -1164,6 +1164,9 @@ msgstr "გამოყენების მოთხოვნა ვერ შ
 msgid "Usage {}"
 msgstr "გამოყენება {}"
 
+msgid "Use it before it expires: {}"
+msgstr "გამოიყენეთ ვადის გასვლამდე: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "დღეს კიდევ {}%-მდე შეგიძლიათ გამოიყენოთ, რომ მთელ თვეს გაგივიდეთ"
 

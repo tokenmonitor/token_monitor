@@ -1164,6 +1164,9 @@ msgstr "उपयोग अनुरोध विफल रहा (HTTP {})।"
 msgid "Usage {}"
 msgstr "{} उपयोग"
 
+msgid "Use it before it expires: {}"
+msgstr "समाप्त होने से पहले उपयोग करें: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "पूरा महीना चलाने के लिए आज {}% तक और उपयोग कर सकते हैं"
 

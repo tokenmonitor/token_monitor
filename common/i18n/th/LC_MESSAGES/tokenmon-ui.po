@@ -1164,6 +1164,9 @@ msgstr "คำขอข้อมูลการใช้งานล้มเห
 msgid "Usage {}"
 msgstr "การใช้งาน {}"
 
+msgid "Use it before it expires: {}"
+msgstr "ใช้ก่อนหมดอายุ: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "ใช้เพิ่มได้สูงสุด {}% วันนี้ เพื่อให้พอใช้ทั้งเดือน"
 

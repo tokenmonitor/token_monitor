@@ -1164,6 +1164,9 @@ msgstr "La petició d'ús ha fallat (HTTP {})."
 msgid "Usage {}"
 msgstr "Ús {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Useu-lo abans que caduqui: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Podeu usar fins a un {}% més avui per arribar a final de mes"
 

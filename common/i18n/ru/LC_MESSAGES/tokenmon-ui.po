@@ -1164,6 +1164,9 @@ msgstr "Не удалось выполнить запрос об использ�
 msgid "Usage {}"
 msgstr "Использование {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Используйте до истечения срока: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Сегодня можно использовать ещё до {}%, чтобы хватило на весь месяц"
 

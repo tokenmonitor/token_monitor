@@ -1164,6 +1164,9 @@ msgstr "ব্যবহারের অনুরোধ ব্যর্থ হয
 msgid "Usage {}"
 msgstr "{} ব্যবহার"
 
+msgid "Use it before it expires: {}"
+msgstr "মেয়াদ শেষ হওয়ার আগে ব্যবহার করুন: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "পুরো মাস চালাতে আজ আরও {}% পর্যন্ত ব্যবহার করতে পারেন"
 

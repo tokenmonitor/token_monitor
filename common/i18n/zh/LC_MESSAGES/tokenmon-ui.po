@@ -1164,6 +1164,9 @@ msgstr "用量请求失败 (HTTP {})。"
 msgid "Usage {}"
 msgstr "用量 {}"
 
+msgid "Use it before it expires: {}"
+msgstr "请在到期前使用：{}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "为撑过本月,今天最多还可多用 {}%"
 

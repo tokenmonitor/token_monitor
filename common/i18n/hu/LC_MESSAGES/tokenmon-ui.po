@@ -1164,6 +1164,9 @@ msgstr "A használati kérés sikertelen (HTTP {})."
 msgid "Usage {}"
 msgstr "Használat {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Használja fel a lejárat előtt: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Ma legfeljebb {}%-kal többet használhat, hogy kitartson egész hónapban"
 

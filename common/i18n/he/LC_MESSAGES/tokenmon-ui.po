@@ -1164,6 +1164,9 @@ msgstr "בקשת השימוש נכשלה (HTTP {})."
 msgid "Usage {}"
 msgstr "שימוש {}"
 
+msgid "Use it before it expires: {}"
+msgstr "נצלו לפני שיפוג: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "אפשר להשתמש בעד {}% נוספים היום כדי שיספיק לכל החודש"
 

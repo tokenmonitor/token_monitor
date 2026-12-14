@@ -1164,6 +1164,9 @@ msgstr "Požiadavka na využitie zlyhala (HTTP {})."
 msgid "Usage {}"
 msgstr "Využitie {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Využite pred vypršaním: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Dnes môžete využiť až o {} % viac, aby to vydržalo celý mesiac"
 

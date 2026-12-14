@@ -1164,6 +1164,9 @@ msgstr "Барањето за користење не успеа (HTTP {})."
 msgid "Usage {}"
 msgstr "Користење {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Искористете пред да истече: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Денес можете да користите до {}% повеќе за да ви стигне до крајот на месецот"
 

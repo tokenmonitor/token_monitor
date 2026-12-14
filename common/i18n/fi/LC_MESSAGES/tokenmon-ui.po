@@ -1164,6 +1164,9 @@ msgstr "Käyttöpyyntö epäonnistui (HTTP {})."
 msgid "Usage {}"
 msgstr "Käyttö {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Käytä ennen vanhenemista: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Voit käyttää tänään enintään {} % lisää, jotta kiintiö riittää koko kuukauden"
 

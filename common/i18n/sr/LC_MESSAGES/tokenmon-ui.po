@@ -1164,6 +1164,9 @@ msgstr "Захтев за потрошњу није успео (HTTP {})."
 msgid "Usage {}"
 msgstr "Потрошња {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Искористите пре истека: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Данас можете потрошити до {}% више да издржи цео месец"
 

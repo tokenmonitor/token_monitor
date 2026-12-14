@@ -1164,6 +1164,9 @@ msgstr "Bruksforespørselen mislyktes (HTTP {})."
 msgid "Usage {}"
 msgstr "Bruk {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Bruk den før den utløper: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Bruk opptil {} % mer i dag for å rekke hele måneden"
 

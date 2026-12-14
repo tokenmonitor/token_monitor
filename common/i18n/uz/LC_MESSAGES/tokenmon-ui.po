@@ -1164,6 +1164,9 @@ msgstr "Foydalanish so‘rovi muvaffaqiyatsiz (HTTP {})."
 msgid "Usage {}"
 msgstr "Foydalanish {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Muddati tugamasdan foydalaning: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Butun oyga yetishi uchun bugun yana {}% gacha ishlatishingiz mumkin"
 

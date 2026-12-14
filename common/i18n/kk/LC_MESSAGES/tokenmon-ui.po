@@ -1164,6 +1164,9 @@ msgstr "Пайдалану сұрауы сәтсіз болды (HTTP {})."
 msgid "Usage {}"
 msgstr "Пайдалану {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Мерзімі біткенше пайдаланыңыз: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Бүкіл айға жетуі үшін бүгін тағы {}% дейін пайдалана аласыз"
 

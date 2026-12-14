@@ -1164,6 +1164,9 @@ msgstr "Échec de la requête d’utilisation (HTTP {})."
 msgid "Usage {}"
 msgstr "Utilisation {}"
 
+msgid "Use it before it expires: {}"
+msgstr "À utiliser avant l’expiration : {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Vous pouvez utiliser jusqu’à {}% de plus aujourd’hui pour tenir tout le mois"
 

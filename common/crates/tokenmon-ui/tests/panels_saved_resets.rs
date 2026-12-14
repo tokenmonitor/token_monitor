@@ -179,3 +179,24 @@ fn test_update_pill_while_installing_is_disabled() {
     assert_eq!(pill.help, "Installing TokenMon 1.14.0");
     assert!(!pill.enabled);
 }
+
+/// A reset that expires within a week turns the pill orange and the tooltip
+/// tells the user to use it; one further out, or without a date, keeps the
+/// provider accent, and one already expired is flagged as nothing special.
+#[test]
+fn test_saved_resets_pill_warns_when_expiry_is_within_seven_days() {
+    // `ctx()` is 2026-07-15 12:00 UTC.
+    let soon = SavedResets::new(1, Some(at(2026, 7, 20, 0, 0))).unwrap();
+    let pill = SavedResetsVm::new(&soon, ProviderId::Claude, &ctx());
+    assert!(pill.expires_soon);
+    assert_eq!(pill.accent, SavedResetsVm::WARNING_ACCENT);
+    assert_eq!(pill.help, "Use it before it expires: Mon 20 July 12:00am");
+
+    let later = SavedResets::new(1, Some(at(2026, 7, 23, 0, 0))).unwrap();
+    let pill = SavedResetsVm::new(&later, ProviderId::Claude, &ctx());
+    assert!(!pill.expires_soon);
+    assert_eq!(pill.accent, ProviderId::Claude.accent());
+
+    let undated = SavedResets::new(1, None).unwrap();
+    assert!(!SavedResetsVm::new(&undated, ProviderId::ChatGpt, &ctx()).expires_soon);
+}

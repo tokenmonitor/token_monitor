@@ -1164,6 +1164,9 @@ msgstr "Naudojimo užklausa nepavyko (HTTP {})."
 msgid "Usage {}"
 msgstr "Naudojimas {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Panaudokite, kol nepasibaigė: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Šiandien galite panaudoti iki {} % daugiau, kad pakaktų visam mėnesiui"
 

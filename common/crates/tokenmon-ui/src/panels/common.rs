@@ -345,11 +345,18 @@ pub struct SavedResetsVm {
     pub count_text: String,
     /// Tooltip: `Next expires <date>`, or the generic text without a date.
     pub help: String,
-    /// Provider accent the pill is tinted with.
+    /// Provider accent the pill is tinted with; the warning orange while a
+    /// reset is about to expire ([`Self::expires_soon`]).
     pub accent: Srgb,
+    /// A saved reset expires within [`Self::WARNING_DAYS`] days: use it or lose it.
+    pub expires_soon: bool,
 }
 
 impl SavedResetsVm {
+    /// A reset expiring within this many days is flagged.
+    pub const WARNING_DAYS: i64 = 7;
+    /// The warning tint, the same orange as the other warnings in the panel.
+    pub const WARNING_ACCENT: Srgb = Srgb::rgb(1.0, 140.0 / 255.0, 0.0);
     /// The pill's label.
     pub const LABEL: &'static str = tr_noop!("Resets available");
     /// Tooltip when the provider reports no expiry.
@@ -358,24 +365,34 @@ impl SavedResetsVm {
     /// The pill for `resets`, tinted with `provider`'s accent; the expiry is
     /// shown in the local zone of `ctx`.
     pub fn new(resets: &SavedResets, provider: ProviderId, ctx: &PanelContext) -> Self {
+        let expires_soon = resets.next_expiry().is_some_and(|at| {
+            at > ctx.now && at - ctx.now <= chrono::Duration::days(Self::WARNING_DAYS)
+        });
         let help = resets.next_expiry().map_or_else(
             || tokenmon_core::i18n::tr(Self::GENERIC_HELP).into_owned(),
             |at| {
-                tr!(
-                    "Next expires {}",
-                    Format::reset_date(
-                        at,
-                        Format::DEFAULT_RESET_PATTERN,
-                        ctx.calendar.offset_at(at)
-                    )
-                )
+                let date = Format::reset_date(
+                    at,
+                    Format::DEFAULT_RESET_PATTERN,
+                    ctx.calendar.offset_at(at),
+                );
+                if expires_soon {
+                    tr!("Use it before it expires: {}", date)
+                } else {
+                    tr!("Next expires {}", date)
+                }
             },
         );
         Self {
             label: Self::LABEL,
             count_text: resets.count().to_string(),
             help,
-            accent: provider.accent(),
+            accent: if expires_soon {
+                Self::WARNING_ACCENT
+            } else {
+                provider.accent()
+            },
+            expires_soon,
         }
     }
 }

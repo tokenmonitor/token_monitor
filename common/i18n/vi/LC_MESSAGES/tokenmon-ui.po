@@ -1164,6 +1164,9 @@ msgstr "Yêu cầu mức sử dụng thất bại (HTTP {})."
 msgid "Usage {}"
 msgstr "Mức sử dụng {}"
 
+msgid "Use it before it expires: {}"
+msgstr "Hãy dùng trước khi hết hạn: {}"
+
 msgid "Use up to {}% more today to last all month"
 msgstr "Có thể dùng thêm tối đa {}% hôm nay để đủ dùng cả tháng"
 
