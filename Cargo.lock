@@ -6598,6 +6598,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "tokenmon-mcp"
+version = "1.16.0"
+dependencies = [
+ "chrono",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokenmon-core",
+]
+
+[[package]]
 name = "tokenmon-platform"
 version = "1.16.0"
 dependencies = [

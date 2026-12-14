@@ -1,0 +1,19 @@
+[package]
+name = "tokenmon-mcp"
+description = "TokenMon MCP server core: quota report model, load-balancing ranking and the JSON-RPC/MCP request handler"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+tokenmon-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }

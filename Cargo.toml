@@ -16,6 +16,7 @@ members = [
     "common/crates/tokenmon-provider-opencode",
     "common/crates/tokenmon-provider-openrouter",
     "common/crates/tokenmon-provider-gemini",
+    "common/crates/tokenmon-mcp",
     "common/crates/tokenmon-platform",
     "windows/crates/tokenmon-platform-windows",
     "common/crates/tokenmon-ui",
@@ -48,6 +49,7 @@ tokenmon-provider-chatgpt = { path = "common/crates/tokenmon-provider-chatgpt" }
 tokenmon-provider-opencode = { path = "common/crates/tokenmon-provider-opencode" }
 tokenmon-provider-openrouter = { path = "common/crates/tokenmon-provider-openrouter" }
 tokenmon-provider-gemini = { path = "common/crates/tokenmon-provider-gemini" }
+tokenmon-mcp = { path = "common/crates/tokenmon-mcp" }
 tokenmon-platform = { path = "common/crates/tokenmon-platform" }
 tokenmon-platform-windows = { path = "windows/crates/tokenmon-platform-windows" }
 tokenmon-platform-linux = { path = "linux/crates/tokenmon-platform-linux" }
