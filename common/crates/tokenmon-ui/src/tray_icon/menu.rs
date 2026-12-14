@@ -42,9 +42,12 @@ impl MenuAction {
             2 => Some(Self::Settings),
             3 => Some(Self::CheckForUpdates),
             4 => Some(Self::Quit),
-            100..=106 => Some(Self::OpenProvider(
-                ProviderId::USAGE_PROVIDERS[(id - 100) as usize],
-            )),
+            // Every usage provider, however many there are: a hardcoded
+            // range once left the newest provider (Gemini) unreachable.
+            100.. => ProviderId::USAGE_PROVIDERS
+                .get((id - 100) as usize)
+                .copied()
+                .map(Self::OpenProvider),
             _ => None,
         }
     }

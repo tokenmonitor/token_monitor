@@ -558,7 +558,18 @@ fn test_menu_action_ids_roundtrip() {
     ids.dedup();
     assert_eq!(ids.len(), actions.len());
     assert_eq!(MenuAction::from_id(0), None);
-    assert_eq!(MenuAction::from_id(107), None);
+    let past_the_end = 100 + ProviderId::USAGE_PROVIDERS.len() as u32;
+    assert_eq!(MenuAction::from_id(past_the_end), None);
+    assert_eq!(MenuAction::from_id(5), None);
+    assert_eq!(MenuAction::from_id(99), None);
+}
+
+/// Regression: `from_id` matched a hardcoded 100..=106, so the eighth usage
+/// provider (Gemini, id 107) chosen from the tray menu did nothing.
+#[test]
+fn test_gemini_menu_item_maps_back_to_gemini() {
+    let gemini = MenuAction::OpenProvider(ProviderId::Gemini);
+    assert_eq!(MenuAction::from_id(gemini.id()), Some(gemini));
 }
 
 /// Issue #61: the tooltip is derived from the same content as the icon, so a
