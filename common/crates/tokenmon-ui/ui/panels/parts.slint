@@ -1,6 +1,6 @@
 // Panel building blocks composed from the ws-ui-kit components. Every string
 // is decided in Rust (src/panels); these only lay out what they are given.
-import { Theme, Typo, PanelCard, PanelSectionHeader, DigitText, SlimUsageTrack, SegmentedUsageBar, UsageLegendChip, MetricStatGrid, ProviderHeaderRow, StaleDataCaption, CollapsibleSectionHeader, SourceTag, DailyBudgetBars, HoverOverlay, Logos } from "../components/kit.slint";
+import { Theme, Typo, PanelMetrics, PanelCard, PanelSectionHeader, DigitText, SlimUsageTrack, SegmentedUsageBar, UsageLegendChip, MetricStatGrid, ProviderHeaderRow, StaleDataCaption, CollapsibleSectionHeader, SourceTag, DailyBudgetBars, HoverOverlay, Logos } from "../components/kit.slint";
 import { TrackData, ModelsData, DailyData, FooterData, HeaderData, BreakdownData } from "types.slint";
 
 /// Plain 12pt caption (secondary, or warning orange).
@@ -186,7 +186,11 @@ export component PoolCard inherits PanelCard {
         UsageTrack { data: t; }
         if t.caption-warning && t.caption != "": Caption { text: t.caption; warning: true; }
     }
-    if root.footnote != "": Caption { text: root.footnote; }
+    // An explicit width so the wrapped lines count toward the window height.
+    if root.footnote != "": Caption {
+        text: root.footnote;
+        width: root.width - 2 * PanelMetrics.card-padding - 2px;
+    }
     @children
 }
 

@@ -32,6 +32,9 @@ use tokenmon_core::{AppTheme, ProviderId, Srgb};
 use tokenmon_ui::panels::bridge::*;
 use tokenmon_ui::panels::claude_chatgpt::*;
 use tokenmon_ui::panels::common::*;
+use tokenmon_ui::panels::gemini::{
+    self, GeminiGroupInput, GeminiInput, GeminiSnapshotInput, GeminiWindowInput,
+};
 use tokenmon_ui::panels::grok::{self, GrokInput, GrokSnapshotInput, ProductInput};
 use tokenmon_ui::panels::grokbot_cursor::*;
 use tokenmon_ui::panels::opencode_openrouter::*;
@@ -279,6 +282,55 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
         apply_grok(&w.global::<ui::GrokVm>(), &grok::build(&input, &c));
         let (buf, h) = render(&w, last, |w| w.get_content_height());
         check_and_save(name, &buf, h);
+        count += 1;
+    }
+
+    // Gemini: two groups, the first with a long model list that wraps to three lines.
+    let window = |used: f64| {
+        Some(GeminiWindowInput {
+            used_percent: used,
+            resets_at: Some(at(2026, 7, 16, 1, 0)),
+        })
+    };
+    let gemini_input = GeminiInput {
+        status: status(),
+        snapshot: Some(GeminiSnapshotInput {
+            groups: vec![
+                GeminiGroupInput {
+                    name: "Gemini Models".into(),
+                    description: Some(
+                        "Models within this group: Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, Orchestrator (Neon), Orchestrator (Carbon), Orchestrator (Argon)".into(),
+                    ),
+                    five_hour: window(0.0),
+                    weekly: window(100.0),
+                    untouched: false,
+                },
+                GeminiGroupInput {
+                    name: "Claude and GPT models".into(),
+                    description: Some("Models within this group: Claude Opus 5.5, Claude Sonnet 5.5".into()),
+                    five_hour: window(0.0),
+                    weekly: window(100.0),
+                    untouched: false,
+                },
+            ],
+        }),
+    };
+    {
+        let w = ui::PanelWindow::new().unwrap();
+        w.set_selected(ui::ProviderTab::Gemini);
+        font!(w);
+        w.set_tabs(tabs.clone());
+        apply_gemini(&w.global::<ui::GeminiVm>(), &gemini::build_gemini(&gemini_input, &c));
+        let (buf, h) = render(&w, last, |w| w.get_content_height());
+        check_and_save("gemini_usage_long_models", &buf, h);
+        // The wrapped model list must count toward the height: the last rows are
+        // plain window background (card padding), not clipped card content.
+        let bg = buf[0];
+        let tail = &buf[buf.len() - 6 * 420..];
+        assert!(
+            tail.iter().all(|p| (p.r, p.g, p.b) == (bg.r, bg.g, bg.b)),
+            "gemini panel is clipped at the bottom"
+        );
         count += 1;
     }
 
@@ -771,5 +823,5 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
         count += 1;
     }
     win(&ui::PanelWindow::new().unwrap(), "unused");
-    assert!(count == 28, "expected the full scenario table, ran {count}");
+    assert!(count == 29, "expected the full scenario table, ran {count}");
 }
