@@ -169,7 +169,10 @@ jobs:
           set -euo pipefail
           dnf install -y dnf-plugins-core
           dnf config-manager --set-enabled powertools || true
-          dnf install -y git gcc gcc-c++ make pkgconf-pkg-config curl ca-certificates binutils \
+          # --nobest: Rocky's AppStream can publish a gcc whose libgcc/libstdc++
+          # have not reached BaseOS yet ("nothing provides libgcc >= ..."); take
+          # the newest gcc that matches the installed runtime libraries.
+          dnf install -y --nobest git gcc gcc-c++ make pkgconf-pkg-config curl ca-certificates binutils \
             webkit2gtk3-devel gtk3-devel libsoup-devel openssl-devel
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
