@@ -8,9 +8,32 @@ use std::time::Duration;
 
 use tokenmon_provider_gemini::{AgyRunner, RunError, UsageSource, agy_candidates, locate_agy};
 
+/// Writes an executable shell script through a child `sh`, never through a
+/// file handle of this process: a handle open for writing while another test
+/// thread forks is inherited by that child until it execs, and running the
+/// script meanwhile fails with ETXTBSY ("Text file busy", seen on CI).
 fn script(dir: &Path, name: &str, body: &str, mode: u32) -> PathBuf {
+    use std::io::Write;
+    use std::process::{Command, Stdio};
+
     let path = dir.join(name);
-    std::fs::write(&path, format!("#!/bin/sh\n{body}\n")).unwrap();
+    let mut writer = Command::new("/bin/sh")
+        .args(["-c", r#"cat > "$1""#, "sh"])
+        .arg(&path)
+        .stdin(Stdio::piped())
+        .spawn()
+        .unwrap();
+    writer
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(format!("#!/bin/sh\n{body}\n").as_bytes())
+        .unwrap();
+    assert!(
+        writer.wait().unwrap().success(),
+        "writing {}",
+        path.display()
+    );
     std::fs::set_permissions(&path, std::fs::Permissions::from_mode(mode)).unwrap();
     path
 }
