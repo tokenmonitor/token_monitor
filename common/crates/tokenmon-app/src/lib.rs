@@ -14,6 +14,7 @@ pub mod daily;
 pub mod flush;
 pub mod language;
 pub mod logging;
+pub mod mcp;
 pub mod model;
 pub mod observe;
 pub mod overview;

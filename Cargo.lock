@@ -6507,6 +6507,7 @@ dependencies = [
  "tempfile",
  "thiserror 2.0.21",
  "tokenmon-core",
+ "tokenmon-mcp",
  "tokenmon-platform",
  "tokenmon-provider-chatgpt",
  "tokenmon-provider-claude",

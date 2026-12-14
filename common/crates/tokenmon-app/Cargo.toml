@@ -23,6 +23,7 @@ tokenmon-provider-chatgpt = { workspace = true }
 tokenmon-provider-opencode = { workspace = true }
 tokenmon-provider-openrouter = { workspace = true }
 tokenmon-provider-gemini = { workspace = true }
+tokenmon-mcp = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
 tokio = { workspace = true, features = ["rt", "rt-multi-thread", "time", "sync"] }
