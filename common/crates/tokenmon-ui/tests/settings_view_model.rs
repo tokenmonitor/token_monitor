@@ -40,7 +40,7 @@ fn test_general_defaults() {
     assert!(!g.threshold_enabled);
     assert_eq!(g.threshold_text, "Alert at 80%");
     assert_eq!(g.refresh_lines, Vec::<String>::new());
-    assert_eq!(g.alert_rows.len(), 7);
+    assert_eq!(g.alert_rows.len(), ProviderId::USAGE_PROVIDERS.len());
     assert!(!g.desktop_menu, "desktop menu is off by default");
 }
 
@@ -93,7 +93,8 @@ fn test_alert_rows_follow_visible_providers_and_order() {
             "opencode",
             "chatgpt",
             "openrouter",
-            "grokbot"
+            "grokbot",
+            "gemini"
         ]
     );
     f.vm.set_alert_provider("claude", false);
@@ -174,6 +175,7 @@ fn test_last_enabled_provider_cannot_be_disabled() {
         "chatgpt",
         "openrouter",
         "grokbot",
+        "gemini",
     ] {
         f.vm.set_provider_enabled(id, false);
     }
@@ -232,7 +234,8 @@ fn test_menu_bar_section_rows_and_footers() {
             "Cursor bar graph",
             "OpenCode bar graph",
             "ChatGPT bar graph",
-            "OpenRouter bar graph"
+            "OpenRouter bar graph",
+            "Gemini bar graph"
         ]
     );
     assert_eq!(p.menu_bar_footer, MENU_BAR_FOOTER_OFF);
