@@ -154,3 +154,27 @@ fn test_errors_carry_a_reason() {
     assert!(ParseError::Status("E".into()).to_string().contains('E'));
     assert!(ParseError::NotJson("x".into()).to_string().contains('x'));
 }
+
+/// Every spelling of the 5-hour window agy might use ("5h", "five", "5-hour",
+/// "5 hour") maps to `FiveHour`, case and spaces aside.
+#[test]
+fn test_five_hour_window_spellings() {
+    let json = r#"{"groups":[{"name":"G","buckets":[
+        {"id":"a","window":" 5H ","remaining_fraction":0.5},
+        {"id":"b","window":"Five Hour","remaining_fraction":0.5},
+        {"id":"c","window":"rolling 5-hour","remaining_fraction":0.5},
+        {"id":"d","window":"5 hour","remaining_fraction":0.5},
+        {"id":"e","window":"WEEK","remaining_fraction":0.5}]}]}"#;
+    let snap = parse_usage(json, now()).unwrap();
+    let kinds: Vec<_> = snap.groups[0].buckets.iter().map(|b| b.window).collect();
+    assert_eq!(
+        kinds,
+        [
+            WindowKind::FiveHour,
+            WindowKind::FiveHour,
+            WindowKind::FiveHour,
+            WindowKind::FiveHour,
+            WindowKind::Weekly
+        ]
+    );
+}

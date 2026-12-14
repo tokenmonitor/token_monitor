@@ -155,3 +155,29 @@ fn test_reset_caption_relative_matches_swift_relative_style() {
         );
     }
 }
+
+/// Past reset times read "… ago" in every unit, singular and plural (each
+/// guarded "in …" arm falls through for a negative offset), and a NaN
+/// percent clamps to zero.
+#[test]
+fn test_relative_caption_in_the_past_and_nan_percent() {
+    let now = chrono::DateTime::from_timestamp(1_783_900_800, 0).expect("a valid instant");
+    let ago = |d: Duration| reset_caption_relative(now - d, now);
+    assert_eq!(ago(Duration::seconds(1)), "Resets 1 second ago");
+    assert_eq!(ago(Duration::seconds(5)), "Resets 5 seconds ago");
+    assert_eq!(ago(Duration::seconds(60)), "Resets 1 minute ago");
+    assert_eq!(ago(Duration::minutes(5)), "Resets 5 minutes ago");
+    assert_eq!(ago(Duration::hours(1)), "Resets 1 hour ago");
+    assert_eq!(ago(Duration::hours(5)), "Resets 5 hours ago");
+    assert_eq!(ago(Duration::days(1)), "Resets yesterday");
+    assert_eq!(ago(Duration::days(3)), "Resets 3 days ago");
+    assert_eq!(
+        reset_caption_relative(now + Duration::days(1), now),
+        "Resets tomorrow"
+    );
+    assert_eq!(
+        reset_caption_relative(now + Duration::days(4), now),
+        "Resets in 4 days"
+    );
+    assert_eq!(clamp_percent(f64::NAN), 0.0);
+}
