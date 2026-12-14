@@ -1,0 +1,1 @@
+{"jsonrpc":"2.0","id":"h","method":"tools/call","params":{"name":"get_history","arguments":{"provider":"claude","days":30}}}
