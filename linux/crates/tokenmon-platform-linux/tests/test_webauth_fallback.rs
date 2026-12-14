@@ -87,13 +87,22 @@ fn missing_webkit_falls_back_to_the_next_helper() {
             })
             .expect("send");
         }),
-        ready(),
+        // Stays up until the host closes it: a helper that returned right
+        // after `ready` would drop its link, and the host could see it exit
+        // before `is_open` is checked (flaked on CI).
+        script(|h| {
+            h.handshake();
+            h.expect("close", |m| matches!(m, HostMsg::Close));
+            h.tx.send(HelperMsg::Closed).expect("send");
+        }),
     ]);
-    let (delegate, _e) = Recorder::new();
+    let (delegate, events) = Recorder::new();
     let host = host(launcher, timeouts());
     host.open(config(), delegate).expect("the fallback opens");
     assert_eq!(*probe.launches.lock().expect("lock"), 2);
     assert!(host.is_open("claude"));
+    host.sign_out("claude");
+    wait_for(&events, "closed");
 }
 
 /// When both helpers lack WebKitGTK the error names the packages of every
