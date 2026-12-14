@@ -289,3 +289,19 @@ fn get_history_without_records_is_a_tool_error() {
 fn the_source_is_reachable() {
     assert_eq!(handler().source().0, sample());
 }
+
+/// Deeply nested JSON, as deep as a body under the transport's 64 KiB limit
+/// allows, is a parse error and never overflows the stack (the serde_json
+/// stack-overflow advisory fixed in 1.0.157).
+#[test]
+fn deeply_nested_json_is_a_parse_error() {
+    let depth = 32 * 1024 - 1;
+    for (open, close) in [("[", "]"), ("{\"a\":", "}")] {
+        let body = format!("{}1{}", open.repeat(depth), close.repeat(depth));
+        let r = match handler().handle(body.as_bytes()) {
+            Reply::Json(v) => v,
+            Reply::Accepted => panic!("a parse error is answered"),
+        };
+        assert_eq!(error_code(&r), ErrorCode::ParseError.code());
+    }
+}
