@@ -27,7 +27,7 @@ rights on `tokenmonitor/token_monitor_website`). `make help` lists the tasks:
 
 | Step | What it does |
 | --- | --- |
-| `bump --version X.Y.Z` | Edits the version in `Cargo.toml`, refreshes both lockfiles, runs the gate (clippy, translation catalogs), commits, pushes and waits for CI. |
+| `bump --version X.Y.Z` | Updates the root and both Linux sign-in helper manifests, refreshes all four release lockfiles, runs the gate (clippy, translation catalogs), commits, pushes and waits for CI. |
 | `preflight` | Refuses unless: on `master`, clean, equal to `origin/master`; none of the tags exists; `CI` and `Translations` are green on HEAD (`Windows CI` and `Linux CI` too when they ran). |
 | `tag` | Pushes `v<version>`, `windows-v<version>`, then `linux-v<version>` (the Linux tag only while `.github/workflows/linux-release.yml` exists). |
 | `wait` | Waits for the tag-triggered workflows and fails on any failure: **Release** (`release.yml`: gates, the macOS app's pkg and zip from `macos`, published to the `v` release), **Windows release** (`windows-release.yml`: gates, MSI and portable zip, install/upgrade/uninstall test, **draft** release) and **Linux release** (`linux-release.yml`: Linux CI gates, x86_64 and aarch64 tarballs, `.deb`, `.rpm`, `SHA256SUMS`, **draft** release). |
@@ -53,7 +53,7 @@ in the tree).
    yes. Do not tag on your own initiative. A yes to "release 1.15.0" counts.
 2. Run `make release VERSION=1.15.0`.
    It bumps and pushes the version commit when 1.15.0 is new (the version
-   lives in `Cargo.toml`, plus both
+   lives in the root and both Linux sign-in helper manifests, plus four
    lockfiles), waits for CI, then preflights, tags, waits for the builds,
    publishes and verifies. Run the steps one at a time when something needs a
    look. The script refuses a version that is not newer than the current one.

@@ -156,6 +156,8 @@ def bump_text(kind: str, text: str, current: str, version: str) -> str:
 
 VERSION_FILES = [
     ("cargo", "Cargo.toml"),
+    ("cargo", "linux/crates/tokenmon-signin/Cargo.toml"),
+    ("cargo", "linux/crates/tokenmon-signin/webkit40/Cargo.toml"),
 ]
 
 
@@ -189,8 +191,9 @@ def bump(version: str) -> None:
     for kind, rel in VERSION_FILES:
         path = ROOT / rel
         path.write_text(bump_text(kind, path.read_text(encoding="utf-8"), current, version), encoding="utf-8")
-    sh("cargo", "update", "--workspace", "--offline")
-    sh("cargo", "update", "--workspace", "--offline", "--manifest-path", "common/fuzz/Cargo.toml")
+    # Each helper has a separate lockfile referencing the shared protocol crate.
+    for manifest in [rel for _, rel in VERSION_FILES] + ["common/fuzz/Cargo.toml"]:
+        sh("cargo", "update", "--workspace", "--offline", "--manifest-path", manifest)
     sh("make", "-C", "common", "clippy")
     sh(sys.executable, "-I", "common/scripts/i18n/check.py", "--complete")
     sh("git", "add", "-A")

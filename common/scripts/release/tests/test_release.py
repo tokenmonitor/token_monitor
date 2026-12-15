@@ -5,6 +5,7 @@ import io
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -165,6 +166,25 @@ class Bump(unittest.TestCase):
         """Anything that is not X.Y.Z is refused before a file is touched."""
         with self.assertRaises(release.ReleaseError):
             release.newer("1.15", "1.14.2")
+
+    def test_bump_updates_both_standalone_linux_helpers_and_all_lockfiles(self):
+        helpers = ["linux/crates/tokenmon-signin", "linux/crates/tokenmon-signin/webkit40"]
+        with tempfile.TemporaryDirectory() as d, patch.object(release, "ROOT", Path(d)), \
+                patch.object(release, "workspace_version", return_value="1.16.0"), \
+                patch.object(release, "sh") as run:
+            for directory in [".", *helpers]:
+                path = Path(d, directory, "Cargo.toml")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('version = "1.16.0"\n')
+            run.side_effect = lambda *cmd: "master" if cmd[:2] == ("git", "branch") else ""
+            with patch.object(release, "wait_for_ci"), contextlib.redirect_stdout(io.StringIO()):
+                release.bump("1.16.1")
+            for directory in [".", *helpers, "common/fuzz"]:
+                manifest = Path(directory, "Cargo.toml")
+                if directory != "common/fuzz":
+                    self.assertEqual((Path(d) / manifest).read_text(), 'version = "1.16.1"\n')
+                run.assert_any_call("cargo", "update", "--workspace", "--offline",
+                                    "--manifest-path", manifest.as_posix())
 
     def test_cargo_bump_changes_only_the_package_version(self):
         """A dependency pinned to the same number is left alone; only the line-start version moves."""
