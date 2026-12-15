@@ -71,6 +71,7 @@ fn day(d: u32, spent: f64, t: Option<TokensInput>) -> DayInput {
 
 fn daily(days: Vec<DayInput>) -> DailyBudgetInput {
     DailyBudgetInput {
+        week_ending: None,
         days,
         accent: ProviderId::Claude.panel_accent(),
         noun: AllowanceNoun::Weekly,

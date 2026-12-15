@@ -212,3 +212,103 @@ fn test_grok_earlier_week_hides_pace() {
     assert!(!input.show_live_footer);
     assert!(input.can_go_next);
 }
+
+/// Week arrows move exactly seven calendar days, regardless of reset weekday,
+/// quota length, month boundaries or which renderer the provider uses.
+#[test]
+fn rolling_pages_align_across_providers() {
+    use tokenmon_app::daily::rolling_input;
+    use tokenmon_ui::panels::common::{PanelContext, build_daily_budget};
+    let cal = Calendar::utc();
+    let panel = PanelContext {
+        now: now(),
+        calendar: cal,
+    };
+    for provider in ProviderId::USAGE_PROVIDERS {
+        if provider == ProviderId::Gemini {
+            continue;
+        }
+        for width in [6_i64, 7, 8] {
+            for offset in [0, -1, -2, -12] {
+                let mut context = ctx(&cal, offset);
+                context.provider = provider;
+                context.noun = noun_for(provider);
+                let chart = rolling_input(&context, |n| {
+                    let base = now() + chrono::Duration::days(i64::from(n.get()) * width - 2);
+                    if provider == ProviderId::Grok {
+                        let mut w = week(usize::try_from(width).ok()?, false, true);
+                        for (i, d) in w.days.iter_mut().enumerate() {
+                            d.day_start = base + chrono::Duration::days(i64::try_from(i).ok()?);
+                        }
+                        return grok_week_input(&w, &context);
+                    }
+                    let days: Vec<_> = (0..width)
+                        .map(|i| {
+                            DailyBudgetDay::new(
+                                base + chrono::Duration::days(i),
+                                if n.get() == 0 { 1.0 } else { 5.0 },
+                                14.3,
+                            )
+                        })
+                        .collect();
+                    daily_input(&days, &context)
+                })
+                .expect("provider period");
+                let expected =
+                    now().date_naive() + chrono::Duration::days(i64::from(offset) * 7 - 6);
+                assert_eq!(chart.days.len(), 7, "{provider:?}, {offset}, {width}");
+                for (date, day) in expected.iter_days().zip(&chart.days) {
+                    assert_eq!(day.date, date);
+                }
+                let vm = build_daily_budget(&chart, &panel).expect("visible");
+                assert_eq!(vm.bars.len(), 7);
+                assert_eq!(vm.can_go_next, offset < 0);
+                if offset == 0 && provider != ProviderId::Grok {
+                    assert_eq!(vm.range_label, "July 2 – 8");
+                    assert_eq!(vm.bars[0].value_label, "5%");
+                    assert_eq!(vm.bars[6].value_label, "1%");
+                }
+            }
+        }
+    }
+}
+
+/// A short live period keeps its own pace. Missing history must not become
+/// zeros in the chart or synthetic entries in MCP history.
+#[test]
+fn rolling_week_after_reset_keeps_gaps_and_pace() {
+    use tokenmon_app::daily::rolling_input;
+    use tokenmon_ui::panels::common::{PanelContext, build_daily_budget};
+    let cal = Calendar::utc();
+    let context = ctx(&cal, 0);
+    let live = daily_input(&[DailyBudgetDay::new(now(), 0.0, 14.3)], &context).expect("today");
+    let chart = rolling_input(&context, |offset| match offset.get() {
+        0 => Some(live.clone()),
+        -1 => daily_input(
+            &[DailyBudgetDay::new(
+                now() - chrono::Duration::days(1),
+                8.0,
+                14.3,
+            )],
+            &context,
+        ),
+        _ => None,
+    })
+    .expect("page");
+    assert_eq!(chart.days.len(), 2);
+    assert_eq!(chart.pace, live.pace);
+    assert!(chart.days[0].is_prior_window);
+    let vm = build_daily_budget(
+        &chart,
+        &PanelContext {
+            now: now(),
+            calendar: cal,
+        },
+    )
+    .expect("card");
+    assert_eq!(vm.bars.len(), 7);
+    assert_eq!(vm.bars[0].value_label, "—");
+    assert!(vm.bars[0].hover.usage_line.is_none());
+    assert_eq!(vm.bars[5].value_label, "8%");
+    assert_eq!(vm.bars[6].value_label, "0%");
+}

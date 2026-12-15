@@ -84,6 +84,7 @@ fn week(spent: [f64; 7]) -> Vec<DayInput> {
 
 fn daily(provider: ProviderId, spent: [f64; 7], headroom: f64) -> DailyBudgetInput {
     DailyBudgetInput {
+        week_ending: None,
         days: week(spent),
         accent: provider.panel_accent(),
         noun: AllowanceNoun::Weekly,

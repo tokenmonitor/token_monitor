@@ -5,10 +5,11 @@
 //! Pure and portable: the poller supplies the bars, this module decides pace,
 //! navigation state and the over-budget flag.
 
-use chrono::{DateTime, Utc};
+use chrono::{DateTime, Days, Utc};
 use tokenmon_core::ProviderId;
 use tokenmon_core::usage::{
     AllowancePeriod, Calendar, DailyBudget, DailyBudgetDay, DailyTokenUsage, PaceHeadroom,
+    WeekOffset,
 };
 use tokenmon_provider_grok::models::{DAILY_CAP_PERCENT, DailyUsageWeek};
 use tokenmon_ui::panels::common::{
@@ -126,6 +127,7 @@ pub fn daily_input(days: &[DailyBudgetDay], ctx: &ChartContext<'_>) -> Option<Da
     let current = ctx.week_offset >= 0;
     let pace = current.then(|| pace(days, ctx)).flatten();
     Some(DailyBudgetInput {
+        week_ending: None,
         days: days.iter().map(|d| day_input(d, ctx.calendar)).collect(),
         accent: ctx.provider.panel_accent(),
         noun: ctx.noun,
@@ -151,6 +153,7 @@ pub fn grok_week_input(week: &DailyUsageWeek, ctx: &ChartContext<'_>) -> Option<
         .collect();
     let pace = current.then(|| pace(&bars, ctx)).flatten();
     Some(DailyBudgetInput {
+        week_ending: None,
         days: bars.iter().map(|d| day_input(d, ctx.calendar)).collect(),
         accent: ProviderId::Grok.panel_accent(),
         noun: AllowanceNoun::Weekly,
@@ -164,4 +167,63 @@ pub fn grok_week_input(week: &DailyUsageWeek, ctx: &ChartContext<'_>) -> Option<
         // Unused for `GrokWeek`: the chart applies Swift's > 0.05% rule itself.
         fill_threshold: GENERIC_FILL_THRESHOLD,
     })
+}
+
+/// Project provider periods onto seven consecutive local dates. Use the native
+/// period's pace and footer, even when the display crosses a quota reset.
+/// Only real observations enter the day list (also used by MCP history).
+pub fn rolling_input(
+    ctx: &ChartContext<'_>,
+    load: impl Fn(WeekOffset) -> Option<DailyBudgetInput>,
+) -> Option<DailyBudgetInput> {
+    let offset = WeekOffset::new(ctx.week_offset);
+    let end = ctx
+        .calendar
+        .date_of(ctx.now)
+        .checked_sub_days(Days::new(u64::from(offset.get().unsigned_abs()) * 7))?;
+    let start = end.checked_sub_days(Days::new(6))?;
+    let mut chart = load(offset)?;
+    let first = chart.days.first()?.date;
+    let last = chart.days.last()?.date;
+    // Most windows span seven days. Grokbot can report six or eight,
+    // so a distant page can land several provider windows away.
+    let width = (last - first).num_days() + 1;
+    let mut extra = std::collections::BTreeSet::new();
+    for date in [start, end] {
+        let delta = if offset == WeekOffset::CURRENT {
+            // An early reset can shorten or extend the live window.
+            if date < first { -1 } else { 0 }
+        } else {
+            (date - first).num_days().div_euclid(width.max(1))
+        };
+        let index = i64::from(offset.get()) + delta;
+        if let Ok(index) = i32::try_from(index) {
+            let other = WeekOffset::new(index);
+            if other != offset {
+                extra.insert(other);
+            }
+        }
+    }
+    for other in extra {
+        if let Some(neighbor) = load(other) {
+            for mut day in neighbor.days {
+                if offset == WeekOffset::CURRENT {
+                    day.is_prior_window = match ctx.noun {
+                        AllowanceNoun::Weekly => true,
+                        AllowanceNoun::Monthly => ctx
+                            .period_start
+                            .is_some_and(|at| day.date < ctx.calendar.date_of(at)),
+                    };
+                }
+                chart.days.push(day);
+            }
+        }
+    }
+    chart.days.retain(|d| (start..=end).contains(&d.date));
+    // A reset can include a lead-in from the previous window. Keep the
+    // primary window's copy, including its tokens and prior-window flag.
+    chart.days.sort_by_key(|d| d.date);
+    chart.days.dedup_by_key(|d| d.date);
+    chart.week_ending = Some(end);
+    Some(chart)
 }

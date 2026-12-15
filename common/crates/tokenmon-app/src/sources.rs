@@ -14,7 +14,7 @@ use chrono::{DateTime, Utc};
 use tokenmon_core::ProviderId;
 use tokenmon_core::overview::{CursorDay, DayHourly, OpenCodeDay};
 use tokenmon_core::settings::Settings;
-use tokenmon_core::usage::{Calendar, WeekOffset};
+use tokenmon_core::usage::Calendar;
 use tokenmon_provider_chatgpt::ChatGptPoller;
 use tokenmon_provider_claude::poller::ClaudeUsagePoller;
 use tokenmon_provider_cursor::poller::CursorUsagePoller;
@@ -39,7 +39,7 @@ use tokenmon_ui::panels::providers::grokbot_breakdown_items;
 use tokenmon_core::Clock;
 use tokenmon_provider_grok::models::ProductCatalog;
 
-use crate::daily::{ChartContext, daily_input, grok_week_input, noun_for};
+use crate::daily::{ChartContext, daily_input, grok_week_input, noun_for, rolling_input};
 use tokenmon_ui::panels::common::AllowanceNoun;
 
 /// OpenCode's default monthly plan limit when no window carries one.
@@ -166,9 +166,11 @@ pub fn grok_source(poller: &Arc<GrokProviderPoller>) -> ViewSource {
             snapshot.resets_at,
             &calendar,
         );
-        let week = usage
-            .week(i64::from(q.week_offset))
-            .and_then(|w| grok_week_input(&w, &ctx));
+        let week = rolling_input(&ctx, |offset| {
+            usage
+                .week(i64::from(offset.get()))
+                .and_then(|w| grok_week_input(&w, &ctx))
+        });
         let ids: Vec<String> = q
             .settings
             .visible_product_ids
@@ -198,8 +200,9 @@ pub fn grokbot_source(poller: &Arc<GrokbotUsagePoller>) -> ViewSource {
             snapshot.resets_at,
             &calendar,
         );
-        let days = poller.daily_budget_days(WeekOffset::new(q.week_offset));
-        let daily = daily_input(&days, &ctx);
+        let daily = rolling_input(&ctx, |offset| {
+            daily_input(&poller.daily_budget_days(offset), &ctx)
+        });
         let mut input = GrokbotSnapshotInput::from_snapshot(&snapshot, &calendar, daily);
         input.breakdown = poller
             .breakdown()
@@ -224,11 +227,11 @@ pub fn cursor_source(poller: &Arc<CursorUsagePoller>) -> ViewSource {
             snapshot.resets_at(),
             &calendar,
         );
-        let days = poller
-            .daily_budget_days_at(WeekOffset::new(q.week_offset))
-            .unwrap_or_default();
+        let daily = rolling_input(&ctx, |offset| {
+            daily_input(&poller.daily_budget_days_at(offset)?, &ctx)
+        });
         let mut input = CursorSnapshotInput::from(&snapshot);
-        input.daily = daily_input(&days, &ctx);
+        input.daily = daily;
         SnapshotView::Cursor(Some(input))
     })
 }
@@ -251,8 +254,9 @@ pub fn claude_source(poller: &Arc<ClaudeUsagePoller>) -> ViewSource {
         let resets_at = poller.weekly_resets_at(q.now);
         let used = snapshot.seven_day.as_ref().map(|w| w.used_percent);
         let ctx = chart(ProviderId::Claude, q, used, None, resets_at, &calendar);
-        let days = poller.daily_budget_days_at(WeekOffset::new(q.week_offset));
-        let daily = daily_input(&days, &ctx);
+        let daily = rolling_input(&ctx, |offset| {
+            daily_input(&poller.daily_budget_days_at(offset), &ctx)
+        });
         SnapshotView::Claude(
             Some(ClaudeSnapshotInput::from_snapshot(
                 &snapshot, resets_at, daily,
@@ -277,9 +281,10 @@ pub fn chatgpt_source(poller: &Arc<ChatGptPoller>) -> ViewSource {
                 poller.weekly_resets_at(q.now),
                 &calendar,
             );
-            let days = poller.daily_budget_days_at(WeekOffset::new(q.week_offset));
             ChatGptSnapshotInput {
-                daily: daily_input(&days, &ctx),
+                daily: rolling_input(&ctx, |offset| {
+                    daily_input(&poller.daily_budget_days_at(offset), &ctx)
+                }),
                 ..ChatGptSnapshotInput::from(&snapshot)
             }
         }))
@@ -323,15 +328,15 @@ pub fn opencode_source(poller: &Arc<OpenCodeUsagePoller>) -> ViewSource {
             monthly.and_then(|w| w.resets_at),
             &calendar,
         );
-        let days = poller
-            .daily_budget_days_at(WeekOffset::new(q.week_offset))
-            .unwrap_or_default();
+        let daily = rolling_input(&ctx, |offset| {
+            daily_input(&poller.daily_budget_days_at(offset)?, &ctx)
+        });
         SnapshotView::OpenCode(Some(OpenCodeSnapshotInput::from_snapshot(
             &snapshot,
             q.show_all_models,
             q.settings
                 .is_expanded(tokenmon_core::settings::PanelSection::OpenCodeModels),
-            daily_input(&days, &ctx),
+            daily,
         )))
     })
 }
@@ -351,8 +356,9 @@ pub fn openrouter_source(poller: &Arc<OpenRouterUsagePoller>) -> ViewSource {
                     },
                     ..chart_context(ProviderId::OpenRouter, q, &bars, &calendar)
                 };
-                let days = bars.days(WeekOffset::new(q.week_offset), &calendar);
-                daily_input(&days, &ctx)
+                rolling_input(&ctx, |offset| {
+                    daily_input(&bars.days(offset, &calendar), &ctx)
+                })
             });
             OpenRouterSnapshotInput {
                 daily,

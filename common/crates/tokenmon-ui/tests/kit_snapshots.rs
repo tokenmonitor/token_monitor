@@ -191,7 +191,7 @@ fn day(date: NaiveDate, spent: f64, tokens: Option<DayTokensText>) -> DailyBudge
     }
 }
 
-/// Mon Oct 13 .. Sun Oct 19 2025 with today = Thu Oct 16.
+/// Fri Oct 10 through Thu Oct 16, with future allowance days excluded.
 fn week() -> (Vec<DailyBudgetDay>, NaiveDate) {
     let d = |n| NaiveDate::from_ymd_opt(2025, 10, n).expect("valid date");
     let tokens = DayTokensText {
@@ -208,6 +208,9 @@ fn week() -> (Vec<DailyBudgetDay>, NaiveDate) {
         ],
     };
     let mut days = vec![
+        day(d(10), 3.0, None),
+        day(d(11), 0.0, None),
+        day(d(12), 7.0, None),
         day(d(13), 9.0, None),
         day(d(14), 31.0, Some(tokens)),
         day(d(15), 0.0, None),
@@ -339,9 +342,9 @@ fn test_kit_component_snapshots() {
     c.show().expect("show");
     let w = h.latest();
     w.set_size(PhysicalSize::new(WIDTH, 260));
-    // Bars row: card padding 12 + 12 window padding; 4 visible columns of 372/4 px.
+    // Bars row: card padding 12 + 12 window padding; 7 visible columns of 372/7 px.
     w.dispatch_event(WindowEvent::PointerMoved {
-        position: LogicalPosition::new(12.0 + 1.5 * 372.0 / 4.0 + 12.0, 140.0),
+        position: LogicalPosition::new(12.0 + 4.5 * 372.0 / 7.0 + 12.0, 140.0),
     });
     check(&w, "daily_budget_hover", 260, &mut failures);
 
