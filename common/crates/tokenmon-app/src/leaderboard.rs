@@ -151,6 +151,19 @@ impl Board {
         self.changes.send_replace(None);
     }
     pub(crate) async fn run(&self, history: Arc<dyn HistoryAccess>) {
+        self.run_with(history, |request| async move {
+            request.send().await.ok().map(|r| r.status())
+        })
+        .await;
+    }
+
+    /// Run the consent watcher with an injected HTTP transport. Dropping the
+    /// active submit future cancels pending work when the identity changes.
+    pub async fn run_with<F: Future<Output = Option<reqwest::StatusCode>>>(
+        &self,
+        history: Arc<dyn HistoryAccess>,
+        send: impl Fn(reqwest::RequestBuilder) -> F,
+    ) {
         let mut rx = self.changes.subscribe();
         loop {
             let state = rx.borrow_and_update().clone();
@@ -158,7 +171,7 @@ impl Board {
                 tokio::select! {
                     biased;
                     _ = rx.changed() => {},
-                    () = submit(&c, history.as_ref()) => {}
+                    () = submit(&c, history.as_ref(), &send) => {}
                 }
             } else if rx.changed().await.is_err() {
                 return;
@@ -206,7 +219,11 @@ pub fn reports(
     out
 }
 
-async fn submit(c: &Consent, history: &dyn HistoryAccess) {
+async fn submit<F: Future<Output = Option<reqwest::StatusCode>>>(
+    c: &Consent,
+    history: &dyn HistoryAccess,
+    send: &impl Fn(reqwest::RequestBuilder) -> F,
+) {
     let mut sent = std::collections::BTreeSet::new();
     loop {
         let today = Utc::now().date_naive();
@@ -234,15 +251,13 @@ async fn submit(c: &Consent, history: &dyn HistoryAccess) {
                 })
                 .to_string();
                 let sig = c.key.sign(&[DOMAIN, body.as_bytes()].concat());
-                let result = client
+                let request = client
                     .post(URL)
                     .header("Content-Type", "application/json")
                     .header("X-TokenMon-Key", hex::encode(c.key.public_key()))
                     .header("X-TokenMon-Signature", hex::encode(sig))
-                    .body(body)
-                    .send()
-                    .await;
-                if result.is_ok_and(|r| r.status() == reqwest::StatusCode::ACCEPTED) {
+                    .body(body);
+                if send(request).await == Some(reqwest::StatusCode::ACCEPTED) {
                     sent.insert(id);
                 } else {
                     break;

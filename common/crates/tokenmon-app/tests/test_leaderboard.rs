@@ -75,3 +75,72 @@ fn disclosure_bounds() {
     );
     assert_eq!(reports(&rows, day, today + chrono::Days::new(29)), vec![]);
 }
+
+/// Missing keys and invalid backups fail closed. An idempotent switch never rotates the identity.
+#[test]
+fn incomplete_key_material_is_rejected() {
+    let dir = tempfile::tempdir().expect("temp");
+    let vault = Arc::new(Vault::new(dir.path(), Arc::new(FakeEncryptor::default())));
+    let file = Arc::new(tokenmon_core::settings::SettingsFile::in_memory());
+    let b = Board::open(vault, file);
+    let path = dir.path().join("missing");
+    assert!(b.enable(false));
+    assert!(!b.export(&path));
+    assert!(!b.import(&path));
+    std::fs::write(&path, "a".repeat(500)).expect("long file");
+    assert!(!b.import(&path));
+    assert!(b.enable(true));
+    let status = b.status();
+    assert!(b.enable(true));
+    assert_eq!(b.status(), status);
+    let day = NaiveDate::from_ymd_opt(2026, 12, 1).expect("day");
+    let rows = [
+        (ProviderId::Claude, 0),
+        (ProviderId::Cursor, u64::MAX),
+        (ProviderId::Gemini, 42),
+    ]
+    .map(|(provider, tokens)| TokenRow {
+        day,
+        provider,
+        model: "none".to_owned(),
+        tokens,
+    });
+    assert_eq!(reports(&rows, day, day + chrono::Days::new(1)), vec![]);
+}
+
+/// A new opt-in must wait for a complete day, and a missing archive never
+/// initiates a request even when an older consent date is restored.
+#[tokio::test(start_paused = true)]
+async fn disabled_and_unavailable_history_are_idle() {
+    use tokenmon_app::sources::NoHistory;
+    let dir = tempfile::tempdir().expect("temp");
+    let vault = Arc::new(Vault::new(dir.path(), Arc::new(FakeEncryptor::default())));
+    let settings = Arc::new(tokenmon_core::settings::SettingsFile::in_memory());
+    for restored in [false, true] {
+        if restored {
+            settings.set("leaderboardEnabled", true.into());
+            assert!(vault.set(
+                &format!("2024-01-01:{}", "ab".repeat(32)),
+                "tokenmon.leaderboard.v1"
+            ));
+        }
+        let b = Arc::new(Board::open(vault.clone(), settings.clone()));
+        let watcher = b.clone();
+        let task = tokio::spawn(async move {
+            watcher
+                .run_with(Arc::new(NoHistory), |_| async {
+                    panic!("unexpected upload")
+                })
+                .await;
+        });
+        tokio::task::yield_now().await;
+        assert!(b.enable(true));
+        tokio::task::yield_now().await;
+        tokio::time::advance(std::time::Duration::from_secs(3601)).await;
+        tokio::task::yield_now().await;
+        assert!(b.enable(false));
+        tokio::task::yield_now().await;
+        assert!(!task.is_finished());
+        task.abort();
+    }
+}

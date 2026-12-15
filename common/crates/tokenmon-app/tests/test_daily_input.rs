@@ -312,3 +312,17 @@ fn rolling_week_after_reset_keeps_gaps_and_pace() {
     assert_eq!(vm.bars[5].value_label, "8%");
     assert_eq!(vm.bars[6].value_label, "0%");
 }
+
+/// An unavailable adjacent window leaves empty dates instead of blocking the live panel.
+#[test]
+fn missing_previous_window_preserves_live_values() {
+    let cal = Calendar::utc();
+    let context = ctx(&cal, 0);
+    let current = daily_input(&bars(), &context).expect("current");
+    let chart = tokenmon_app::daily::rolling_input(&context, |offset| {
+        (offset.get() == 0).then(|| current.clone())
+    })
+    .expect("chart");
+    assert_eq!(chart.days, current.days[..3]);
+    assert_eq!(chart.pace, current.pace);
+}

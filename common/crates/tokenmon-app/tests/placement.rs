@@ -352,3 +352,26 @@ fn test_anchor_resolution_order() {
         AnchorSource::Fallback
     );
 }
+
+/// Tray icons outside any one edge of the overflow window must anchor to the icon.
+#[test]
+fn overflow_boundary_excludes_outside_icons() {
+    let bounds = Rect {
+        x: 10,
+        y: 10,
+        width: 30,
+        height: 30,
+    };
+    for (x, y) in [(0, 20), (39, 20), (20, 0), (20, 39)] {
+        let icon = Rect {
+            x,
+            y,
+            width: 2,
+            height: 2,
+        };
+        assert_eq!(
+            resolve_anchor(Some(icon), Some(bounds), None, bounds, bounds, 96),
+            (icon, AnchorSource::Icon)
+        );
+    }
+}

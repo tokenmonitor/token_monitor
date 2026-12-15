@@ -105,3 +105,18 @@ async fn rebinds_and_stops() {
     assert!(!c.enabled());
     task.abort();
 }
+
+/// A corrupt saved bearer must never cause an unauthenticated listener to start.
+#[test]
+fn invalid_saved_token_requires_explicit_rotation() {
+    let dir = tempfile::tempdir().expect("temp");
+    let file = Arc::new(SettingsFile::in_memory());
+    file.set("mcpEnabled", true.into());
+    let vault = Arc::new(Vault::new(dir.path(), Arc::new(FakeEncryptor::default())));
+    assert!(vault.set("broken", "tokenmon.mcp.bearer.v1"));
+    let control = McpControl::new(vault, file);
+    assert!(control.token().is_none());
+    assert_eq!(control.bound_port(), 0);
+    assert!(control.configure(true, DEFAULT_PORT, true));
+    assert!(control.token().is_some());
+}

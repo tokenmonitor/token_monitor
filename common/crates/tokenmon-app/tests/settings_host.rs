@@ -370,3 +370,35 @@ async fn test_manual_restart_install_keeps_the_app_running() {
     tokio::time::sleep(std::time::Duration::from_millis(150)).await;
     assert!(!f.quit.load(Ordering::SeqCst));
 }
+
+/// The real Settings host routes both local controls and keeps secrets out of preferences.
+#[tokio::test]
+async fn data_controls_round_trip() {
+    let f = fixture();
+    let h = f.host;
+    assert!(h.confirm("Continue?"));
+    assert_eq!(h.token_rows(), (Vec::new(), false));
+    assert_eq!(h.board_status(), (false, String::new()));
+    assert!(!h.board_action("export", None));
+    assert!(!h.board_action("bad", None));
+    assert!(h.board_action("on", None));
+    let id = h.board_status();
+    assert!(id.0);
+    let path = f.dir.path().join("key");
+    assert!(h.board_action("export", Some(&path)));
+    assert!(h.board_action("rotate", None));
+    assert_ne!(h.board_status(), id);
+    assert!(h.board_action("import", Some(&path)));
+    assert_eq!(h.board_status(), id);
+    assert!(h.board_action("off", None));
+    assert!(!h.board_status().0);
+    assert_eq!(h.mcp_status(), (false, 47291, 0));
+    assert!(h.mcp_token().is_none());
+    assert!(h.configure_mcp(true, 47321, false));
+    let old = h.mcp_token().expect("token");
+    assert_eq!(h.mcp_status(), (true, 47321, 0));
+    assert!(h.configure_mcp(true, 47321, true));
+    assert_ne!(h.mcp_token().expect("rotated"), old);
+    assert!(h.configure_mcp(false, 47321, false));
+    assert!(h.mcp_token().is_none());
+}

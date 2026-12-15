@@ -73,3 +73,139 @@ async fn test_wake_callbacks_drive_the_model() {
     (cb.on_ready)();
     app.model.quit();
 }
+
+/// The MCP source prefers the local UTC token archive and filters by provider and age.
+#[tokio::test]
+async fn archived_usage_reaches_mcp() {
+    use tokenmon_core::storage::tokens::TokenBatch;
+    use tokenmon_mcp::handler::ReportSource;
+    let dir = tempfile::tempdir().expect("tempdir");
+    let app = App::build(inputs(dir.path()), tokio::runtime::Handle::current()).expect("build");
+    let now = chrono::Utc::now();
+    let source = tokenmon_app::mcp::AppReportSource::new(
+        app.model.registry().clone(),
+        app.settings.clone(),
+        Arc::new(tokenmon_core::FixedClock::new(now)),
+    );
+    assert_eq!(
+        source.quota().providers.len(),
+        ProviderId::USAGE_PROVIDERS.len()
+    );
+    assert!(source.history(ProviderId::Claude, 2).is_none());
+    let history = app.model.registry().history();
+    let archive = history.tokens().expect("app archive");
+    let mut batch = TokenBatch::default();
+    let day = now.date_naive();
+    batch.add(day, "model-a", 42);
+    batch.add(day, "model-b", 5);
+    batch.add(day - chrono::Days::new(2), "old", 10);
+    archive.record(ProviderId::Claude, batch);
+    let mut other = TokenBatch::default();
+    other.add(day, "private", 1234);
+    archive.record(ProviderId::Cursor, other);
+    let report = source.history(ProviderId::Claude, 2).expect("report");
+    assert_eq!(report.days.len(), 1);
+    assert_eq!(report.days[0].tokens, Some(47));
+    assert_eq!(report.models.len(), 2);
+    assert_eq!(report.models[0].model, "model-a");
+    assert_eq!(report.models[0].tokens, Some(42));
+    assert!(report.days[0].used_percent.is_none());
+}
+
+/// Verify the exact signed request without network access. Retry failed uploads,
+/// suppress accepted duplicates, send corrections, and stop at opt-out.
+#[tokio::test(start_paused = true)]
+async fn signed_upload_lifecycle() {
+    use ring::signature::{ED25519, UnparsedPublicKey};
+    use tokenmon_app::leaderboard::Board;
+    use tokenmon_core::storage::tokens::TokenBatch;
+    use tokenmon_platform::secrets::Vault;
+    let dir = tempfile::tempdir().expect("tempdir");
+    let app = App::build(inputs(dir.path()), tokio::runtime::Handle::current()).expect("build");
+    let history = app.model.registry().history();
+    let today = chrono::Utc::now().date_naive();
+    let record = |n| {
+        let mut batch = TokenBatch::default();
+        batch.add(today - chrono::Days::new(1), "private-alias", n);
+        history
+            .tokens()
+            .expect("archive")
+            .record(ProviderId::Claude, batch);
+    };
+    record(20);
+    let file = Arc::new(tokenmon_core::settings::SettingsFile::in_memory());
+    std::fs::create_dir(dir.path().join("keys")).expect("keys");
+    let vault = Arc::new(Vault::new(
+        dir.path().join("keys"),
+        Arc::new(FakeEncryptor::default()),
+    ));
+    file.set("leaderboardEnabled", true.into());
+    let board = Board::open(vault.clone(), file.clone());
+    assert!(!board.status().0);
+    let first = today - chrono::Days::new(5);
+    assert!(vault.set(
+        &format!("{first}:{}", "ab".repeat(32)),
+        "tokenmon.leaderboard.v1"
+    ));
+    let board = Arc::new(Board::open(vault, file));
+    let key = board.status().1;
+    let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
+    let worker = board.clone();
+    let archive = history.clone();
+    let task = tokio::spawn(async move {
+        let calls = std::sync::atomic::AtomicUsize::new(0);
+        worker
+            .run_with(archive, move |builder| {
+                tx.send(builder.build().expect("request"))
+                    .expect("receiver");
+                let attempt = calls.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+                std::future::ready(Some(if attempt == 0 {
+                    reqwest::StatusCode::SERVICE_UNAVAILABLE
+                } else {
+                    reqwest::StatusCode::ACCEPTED
+                }))
+            })
+            .await;
+    });
+    tokio::task::yield_now().await;
+    let hour = Duration::from_secs(3601);
+    for expected in [Some(20), Some(20), None, Some(45), None] {
+        if let Some(n) = expected {
+            let request = rx.try_recv().expect("scheduled upload");
+            assert_eq!(request.url().as_str(), "https://tokenmon.xyz/api/v1/stats");
+            assert_eq!(request.headers()["X-TokenMon-Key"], key.as_str());
+            let signature =
+                hex::decode(request.headers()["X-TokenMon-Signature"].as_bytes()).expect("sig");
+            let body = request
+                .body()
+                .and_then(reqwest::Body::as_bytes)
+                .expect("body");
+            UnparsedPublicKey::new(&ED25519, hex::decode(&key).expect("key"))
+                .verify(
+                    &[b"tokenmon.xyz/v1/stats\0".as_slice(), body].concat(),
+                    &signature,
+                )
+                .expect("valid signature");
+            let data: serde_json::Value = serde_json::from_slice(body).expect("json");
+            assert_eq!(
+                data["rows"],
+                serde_json::json!([{"provider":"claude","model":"other","tokens":n}])
+            );
+            if n == 45 {
+                assert!(board.enable(false));
+                tokio::task::yield_now().await;
+                record(70);
+            }
+        } else {
+            assert!(rx.try_recv().is_err());
+        }
+        // The first idle pass sees no change, then the next pass sees a correction.
+        if expected.is_none() && board.status().0 {
+            record(45);
+        }
+        tokio::time::advance(hour).await;
+        tokio::task::yield_now().await;
+    }
+    assert!(!task.is_finished());
+    task.abort();
+}
