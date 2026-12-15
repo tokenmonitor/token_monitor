@@ -442,6 +442,14 @@ export component SettingsWindow inherits Window {
     // Data
     in property <[ToggleRowData]> category-rows;
     in property <string> categories-footer;
+    in property <bool> mcp-enabled;
+    in property <bool> mcp-ready;
+    in-out property <string> mcp-port;
+    in-out property <string> mcp-secret;
+    in property <bool> mcp-error;
+    callback configure-mcp(bool,string,bool);
+    callback reveal-mcp();
+    callback check-mcp();
     in property <[UsageLine]> trend;
     in property <[UsageLine]> top-models;
     in property <string> token-total;
@@ -453,7 +461,10 @@ export component SettingsWindow inherits Window {
     in property <bool> has-older;
     callback update-report();
     callback export-tokens(string);
-    changed current-tab => { if root.current-tab == 3 { root.update-report(); } }
+    changed current-tab => {
+        root.mcp-secret = "";
+        if root.current-tab == 3 { root.update-report(); root.check-mcp(); }
+    }
     in property <string> history-footer;
     in property <string> export-error;
     in property <string> store-failed-text;
@@ -905,6 +916,37 @@ export component SettingsWindow inherits Window {
                 padding: 20px;
                 spacing: 22px;
                 alignment: start;
+                Section {
+                    title: "MCP";
+                    footer: root.mcp-enabled ? "http://127.0.0.1:" + root.mcp-port + "/mcp" : "";
+                    SwitchRow {
+                        first: true;
+                        label: "MCP · 127.0.0.1";
+                        checked: root.mcp-enabled;
+                        toggled(on) => { root.configure-mcp(on,root.mcp-port,false); }
+                    }
+                    if root.mcp-enabled: Row {
+                        Text { text: "TCP"; vertical-alignment: center; }
+                        LineEdit { width: 85px; input-type: number; text <=> root.mcp-port; }
+                        Button { text: @tr("Save"); clicked => { root.configure-mcp(true,root.mcp-port,false); } }
+                        Text { horizontal-stretch: 1; vertical-alignment: center; text: root.mcp-ready ? "✓" : @tr("Not connected"); }
+                        Button { text: @tr("Refresh"); clicked => { root.check-mcp(); } }
+                    }
+                    if root.mcp-enabled: Row {
+                        Text { text: "Bearer"; vertical-alignment: center; }
+                        secret := LineEdit { horizontal-stretch: 1; read-only: true; text: root.mcp-secret; placeholder-text: "••••••••"; }
+                        Button {
+                            text: root.mcp-secret == "" ? "◉" : "×";
+                            clicked => { if root.mcp-secret == "" { root.reveal-mcp(); } else { root.mcp-secret = ""; } }
+                        }
+                        Button {
+                            text: @tr("Copy");
+                            clicked => { root.reveal-mcp(); secret.select-all(); secret.copy(); root.mcp-secret = ""; }
+                        }
+                        Button { text: @tr("Replace API Key…"); clicked => { root.configure-mcp(true,root.mcp-port,true); } }
+                    }
+                    if root.mcp-error: Caption { text: @tr("Not connected"); color: SettingsStyle.error; }
+                }
                 Section {
                     title: @tr("Usage Breakdown");
                     footer: @tr("Export history") + " · " + @tr("All providers") + " · UTC";

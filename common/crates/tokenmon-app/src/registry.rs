@@ -35,6 +35,7 @@ pub struct ProviderEntry {
 /// All registered providers, in registry order.
 #[derive(Clone, Default)]
 pub struct ProviderRegistry {
+    pub(crate) chatgpt_quota: Option<crate::mcp::QuotaSource>,
     entries: Vec<ProviderEntry>,
     views: BTreeMap<ProviderId, ViewSource>,
     hourly: BTreeMap<ProviderId, HourlySource>,
@@ -46,6 +47,7 @@ impl ProviderRegistry {
     pub fn new(mut entries: Vec<ProviderEntry>) -> Self {
         entries.sort_by_key(|e| e.provider);
         Self {
+            chatgpt_quota: None,
             entries,
             views: BTreeMap::new(),
             hourly: BTreeMap::new(),

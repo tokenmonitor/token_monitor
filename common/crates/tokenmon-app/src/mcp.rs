@@ -103,7 +103,11 @@ pub fn view_quota(view: &SnapshotView) -> QuotaView {
             ]
             .into_iter()
             .flatten()
-            .filter_map(|(kind, w, resets)| Some(window(kind, w.used_percent?, resets)))
+            .filter_map(|(kind, w, resets)| {
+                let mut q = window(kind, w.used_percent?, resets);
+                q.pool = w.label.as_deref().and_then(nonempty);
+                Some(q)
+            })
             .collect(),
         },
         SnapshotView::OpenCode(Some(o)) => QuotaView {
@@ -342,10 +346,13 @@ impl AppReportSource {
         settings: Arc<AppSettings>,
         clock: Arc<dyn Clock>,
     ) -> Self {
-        let quotas = ProviderId::USAGE_PROVIDERS
+        let mut quotas: BTreeMap<_, _> = ProviderId::USAGE_PROVIDERS
             .into_iter()
             .filter_map(|p| Some((p, view_quota_source(registry.view(p)?.clone()))))
             .collect();
+        if let Some(chatgpt) = &registry.chatgpt_quota {
+            quotas.insert(ProviderId::ChatGpt, chatgpt.clone());
+        }
         Self {
             registry,
             settings,
@@ -404,6 +411,47 @@ impl ReportSource for AppReportSource {
     }
 
     fn history(&self, provider: ProviderId, days: u32) -> Option<ProviderHistory> {
+        if let Some(history) = self.registry.history().tokens() {
+            let today = self.clock.now().date_naive();
+            let rows: Vec<_> = history
+                .rows()
+                .into_iter()
+                .filter(|r| {
+                    r.provider == provider
+                        && (0..i64::from(days)).contains(&(today - r.day).num_days())
+                })
+                .collect();
+            if !rows.is_empty() {
+                let report = tokenmon_core::storage::tokens::report(
+                    &rows,
+                    None,
+                    tokenmon_core::storage::tokens::Period::Day,
+                );
+                return Some(ProviderHistory {
+                    provider,
+                    days: report
+                        .trend
+                        .into_iter()
+                        .map(|(date, tokens)| HistoryDay {
+                            date,
+                            tokens: Some(tokens),
+                            cost_usd: None,
+                            used_percent: None,
+                        })
+                        .collect(),
+                    models: report
+                        .models
+                        .into_iter()
+                        .map(|(model, tokens)| ModelUsage {
+                            model,
+                            tokens: Some(tokens),
+                            requests: None,
+                            cost_usd: None,
+                        })
+                        .collect(),
+                });
+            }
+        }
         let view = self.registry.view(provider)?;
         let bars: Vec<DayInput> = (0..HISTORY_WEEKS)
             .flat_map(|w| view_days(&view(&self.query(-w))))

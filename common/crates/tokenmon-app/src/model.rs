@@ -57,6 +57,7 @@ fn graph_providers(settings: &Settings) -> BTreeSet<ProviderId> {
 /// Lifecycle owner: registry, settings and the runtime handle that runs
 /// refreshes.
 pub struct AppModel {
+    pub(crate) mcp: std::sync::OnceLock<Arc<crate::mcp_service::McpControl>>,
     registry: ProviderRegistry,
     settings: Arc<AppSettings>,
     handle: Handle,
@@ -73,6 +74,7 @@ impl AppModel {
         handle: Handle,
     ) -> Arc<Self> {
         Arc::new(Self {
+            mcp: std::sync::OnceLock::new(),
             registry,
             settings,
             handle,

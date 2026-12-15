@@ -245,6 +245,26 @@ impl AppHost {
 }
 
 impl SettingsHost for AppHost {
+    fn mcp_status(&self) -> (bool, u16, u16) {
+        self.parts
+            .model
+            .mcp
+            .get()
+            .map_or((false, tokenmon_mcp::server::DEFAULT_PORT, 0), |m| {
+                (m.enabled(), m.port(), m.bound_port())
+            })
+    }
+    fn configure_mcp(&self, enabled: bool, port: u16, rotate: bool) -> bool {
+        self.parts
+            .model
+            .mcp
+            .get()
+            .is_some_and(|m| m.configure(enabled, port, rotate))
+    }
+    fn mcp_token(&self) -> Option<String> {
+        Some(self.parts.model.mcp.get()?.token()?.expose().to_owned())
+    }
+
     fn status(&self) -> HostStatus {
         let p = &self.parts;
         let settings = p.settings.snapshot();

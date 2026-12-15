@@ -296,6 +296,19 @@ pub struct OpenRouterStatus {
 /// wiring ws-shell, the update checker, ws-webauth, the secrets vault and the
 /// Grok history.
 pub trait SettingsHost: Send + Sync {
+    /// Local listener preference, configured port and actual bound port.
+    fn mcp_status(&self) -> (bool, u16, u16) {
+        (false, 47291, 0)
+    }
+    /// Enable, disable or rotate the local bearer.
+    fn configure_mcp(&self, _enabled: bool, _port: u16, _rotate: bool) -> bool {
+        false
+    }
+    /// Reveal the credential only at the user's request.
+    fn mcp_token(&self) -> Option<String> {
+        None
+    }
+
     /// Current external state.
     fn status(&self) -> HostStatus;
     /// Writes or removes the autostart entry.

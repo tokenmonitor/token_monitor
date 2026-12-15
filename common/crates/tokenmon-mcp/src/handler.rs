@@ -122,6 +122,39 @@ fn valid_id(id: Option<&Value>) -> Option<&Value> {
     id.filter(|v| v.is_string() || v.is_number())
 }
 
+/// Distinguish absent measurements from blocked windows and unsupported cadences.
+/// A multi-pool provider is exhausted only when every matching pool is blocked.
+fn window_status(p: &ProviderReport, kind: crate::report::WindowKind) -> &'static str {
+    use crate::report::WindowKind;
+    if !p.enabled {
+        return "disabled";
+    }
+    let mut matches = p.windows.iter().filter(|w| w.kind == kind).peekable();
+    if matches.peek().is_some() {
+        return if matches.all(|w| w.limit_reached) {
+            "exhausted"
+        } else {
+            "available"
+        };
+    }
+    match p.provider {
+        ProviderId::Cursor | ProviderId::OpenRouter | ProviderId::Overview => "unsupported",
+        ProviderId::Grok | ProviderId::Grokbot if kind == WindowKind::FiveHour => "unsupported",
+        _ => "missing",
+    }
+}
+
+fn provider_value(p: &ProviderReport, summary: bool) -> Value {
+    use crate::report::WindowKind;
+    let mut v = if summary {
+        json!(ProviderSummary::from(p))
+    } else {
+        json!(p)
+    };
+    v["window_status"] = json!({"five_hour":window_status(p,WindowKind::FiveHour),"weekly":window_status(p,WindowKind::Weekly)});
+    v
+}
+
 impl<S: ReportSource> McpHandler<S> {
     /// A handler that reports `server_version` (the app version) in
     /// `initialize`.
@@ -248,16 +281,20 @@ impl<S: ReportSource> McpHandler<S> {
         match call {
             ToolCall::ListProviders => {
                 let report = self.source.quota();
-                let providers: Vec<ProviderSummary<'_>> =
-                    report.providers.iter().map(ProviderSummary::from).collect();
+                let providers: Vec<_> = report
+                    .providers
+                    .iter()
+                    .map(|p| provider_value(p, true))
+                    .collect();
                 tool_result(json!({ "generated_at": report.generated_at, "providers": providers }))
             }
             ToolCall::GetQuota(provider) => {
                 let report = self.source.quota();
-                let providers: Vec<&ProviderReport> = report
+                let providers: Vec<_> = report
                     .providers
                     .iter()
                     .filter(|p| provider.is_none_or(|want| p.provider == want))
+                    .map(|p| provider_value(p, false))
                     .collect();
                 if let (Some(want), true) = (provider, providers.is_empty()) {
                     return tool_error(&format!("TokenMon does not monitor {want}"));

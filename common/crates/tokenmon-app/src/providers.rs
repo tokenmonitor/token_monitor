@@ -468,7 +468,7 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
     opencode.attach_history(tokens.clone());
     cursor.attach_history(tokens.clone());
     openrouter.attach_history(tokens.clone());
-    let registry = ProviderRegistry::new(vec![
+    let mut registry = ProviderRegistry::new(vec![
         entry(ProviderId::Grok, grok.clone(), sessions),
         entry(ProviderId::Cursor, cursor.clone(), sessions),
         entry(ProviderId::Claude, claude.clone(), sessions),
@@ -478,6 +478,7 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
         entry(ProviderId::Grokbot, grokbot.clone(), sessions),
         entry(ProviderId::Gemini, gemini.clone(), sessions),
     ]);
+    registry.chatgpt_quota = Some(crate::mcp::chatgpt_quota_source(&chatgpt));
     Ok(registry
         .with_view(ProviderId::Grok, sources::grok_source(&grok))
         .with_view(ProviderId::Cursor, sources::cursor_source(&cursor))

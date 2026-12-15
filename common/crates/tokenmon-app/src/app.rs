@@ -57,6 +57,7 @@ pub struct App {
     pub signin: Arc<SignInService>,
     /// The settings store.
     pub settings: Arc<AppSettings>,
+    mcp_handler: Arc<tokenmon_mcp::handler::McpHandler<crate::mcp::AppReportSource>>,
     alerts: AlertWatcher,
     handle: Handle,
 }
@@ -91,7 +92,16 @@ impl App {
             claude_config_dir: inputs.claude_config_dir,
             opencode_env: inputs.opencode_env,
         })?;
+        let source =
+            crate::mcp::AppReportSource::new(registry.clone(), settings.clone(), inputs.clock);
+        let mcp_handler = Arc::new(tokenmon_mcp::handler::McpHandler::new(
+            source,
+            inputs.version,
+        ));
         let model = AppModel::new(registry, Arc::clone(&settings), handle.clone());
+        let control = Arc::new(crate::mcp_service::McpControl::new(vault, settings.file()));
+        let _ = model.mcp.set(control.clone());
+        model.on_quit(move || control.stop());
         // Rows appended since the last debounced flush must survive a quit.
         flush_on_quit(&model, model.registry().history());
 
@@ -120,6 +130,7 @@ impl App {
             sessions,
             signin,
             settings,
+            mcp_handler,
             alerts,
             handle,
         })
@@ -129,7 +140,14 @@ impl App {
     /// loop and the settings and alert watchers. Returns the watcher tasks.
     pub fn launch(&self) -> Vec<JoinHandle<()>> {
         self.model.start_all();
+        let control = self.model.mcp.get().cloned();
+        let handler = self.mcp_handler.clone();
         vec![
+            self.handle.spawn(async move {
+                if let Some(control) = control {
+                    control.run(handler).await;
+                }
+            }),
             self.model.watch_settings(),
             self.alerts.clone().spawn(&self.handle),
             spawn_history_flusher(&self.handle, self.model.registry().history()),

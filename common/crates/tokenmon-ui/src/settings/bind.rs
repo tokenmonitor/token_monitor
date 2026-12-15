@@ -147,6 +147,7 @@ pub fn create_settings_window(
     apply_screen(&w, &vm.screen());
     wire(&w, &vm);
     wire_report(&w, &vm);
+    wire_mcp(&w, &vm);
     Ok(w)
 }
 
@@ -160,6 +161,8 @@ pub fn apply_theme(w: &SettingsWindow, theme: tokenmon_core::AppTheme) {
 /// external status changes such as a completed sign-in).
 pub fn refresh(w: &SettingsWindow, vm: &SettingsViewModel) {
     apply_screen(w, &vm.screen());
+    w.set_mcp_secret(SharedString::new());
+    update_mcp(w, vm);
     if w.get_current_tab() == 3 {
         update_report(w, vm);
     }
@@ -319,4 +322,55 @@ fn update_report(w: &SettingsWindow, vm: &SettingsViewModel) {
             .collect(),
     ));
     w.set_top_models(lines(data.models.into_iter().take(5).collect()));
+}
+
+fn update_mcp(w: &SettingsWindow, vm: &SettingsViewModel) {
+    let (enabled, port, bound) = vm.host.mcp_status();
+    w.set_mcp_enabled(enabled);
+    w.set_mcp_port(port.to_string().into());
+    w.set_mcp_ready(enabled && bound == port);
+}
+
+fn wire_mcp(w: &Rc<SettingsWindow>, vm: &Arc<SettingsViewModel>) {
+    update_mcp(w, vm);
+    let weak = w.as_weak();
+    let model = vm.clone();
+    w.on_check_mcp(move || {
+        if let Some(w) = weak.upgrade() {
+            update_mcp(&w, &model);
+        }
+    });
+    let weak = w.as_weak();
+    let model = vm.clone();
+    w.on_reveal_mcp(move || {
+        if let Some(w) = weak.upgrade() {
+            w.set_mcp_secret(model.host.mcp_token().unwrap_or_default().into());
+        }
+    });
+    let weak = w.as_weak();
+    let model = vm.clone();
+    w.on_configure_mcp(move |enable, raw, rotate| {
+        let Some(w) = weak.upgrade() else {
+            return;
+        };
+        w.set_mcp_secret(SharedString::new());
+        if rotate && !model.confirm(&tokenmon_core::tr!("Replace API Key…")) {
+            return;
+        }
+        let port = if enable && !rotate {
+            raw.parse::<u16>().ok()
+        } else {
+            Some(model.host.mcp_status().1)
+        };
+        let ok = port.is_some_and(|p| p != 0 && model.host.configure_mcp(enable, p, rotate));
+        w.set_mcp_error(!ok);
+        update_mcp(&w, &model);
+        let weak = w.as_weak();
+        let model = model.clone();
+        slint::Timer::single_shot(std::time::Duration::from_millis(350), move || {
+            if let Some(w) = weak.upgrade() {
+                update_mcp(&w, &model);
+            }
+        });
+    });
 }

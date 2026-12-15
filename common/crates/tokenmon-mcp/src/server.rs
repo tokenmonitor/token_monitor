@@ -402,10 +402,8 @@ async fn accept_loop<S: ReportSource + 'static>(
             let mut conn = std::pin::pin!(conn);
             tokio::select! {
                 _ = conn.as_mut() => {}
-                _ = stop.changed() => {
-                    conn.as_mut().graceful_shutdown();
-                    let _ = conn.await;
-                }
+                // Drop even partially read requests on disable or rotation.
+                _ = stop.changed() => {}
             }
             drop(permit);
         });

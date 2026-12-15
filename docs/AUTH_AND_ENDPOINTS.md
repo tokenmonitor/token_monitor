@@ -280,3 +280,24 @@ Not a provider, but the app's only other network traffic (Settings → Check for
 | GET | `https://github.com/<owner>/<repo>/releases/download/…` | Release zip / pkg; redirects are allowed only to `objects.githubusercontent.com` and `release-assets.githubusercontent.com` |
 
 See [macos/docs/NOTARIZATION.md](../macos/docs/NOTARIZATION.md) for how a download is verified before it is installed.
+
+## Local read-only MCP server
+
+On macOS, Windows and Linux, open **Settings → Data → MCP**. The listener is off by default. Enabling it generates a random bearer in the app's secure vault. The settings file contains only the switch and port. The default Streamable HTTP endpoint is `http://127.0.0.1:47291/mcp`. Change the TCP port with **Save**. **Refresh** checks the listener. Use the eye button to reveal the bearer, **Copy** to copy it, or **Replace API Key…** to revoke it and issue a new one.
+
+Keep the bearer out of shell history, source control, screenshots and chat. Give it only to a trusted local client using its secret store. For Codex, inject `TOKENMON_MCP_TOKEN` into the client process from a secret manager and use this configuration.
+
+```toml
+[mcp_servers.tokenmon]
+url = "http://127.0.0.1:47291/mcp"
+bearer_token_env_var = "TOKENMON_MCP_TOKEN"
+```
+
+Send JSON-RPC 2.0 using POST with `Content-Type: application/json` and `Authorization: Bearer <token>`. The server validates Host and Origin and rejects bodies larger than 64 KiB. It returns JSON and keeps no client session. Disable MCP to stop accepting connections. Replacing a key requires updating every client.
+
+* `tools/list` advertises four read-only tools. Use `tools/call` to invoke them.
+* `list_providers` reports all providers. `get_quota` adds windows. Omit `provider` for all eight or pass `claude` or `chatgpt` (Codex). Check `enabled`, `data_state`, `problem`, and `last_refreshed_at` before routing. A fresh result reflects the last successful poll. Compare timestamps against your own freshness limit.
+* `window_status` distinguishes disabled, unsupported, missing, available and exhausted five-hour and weekly windows. Check individual pools for `limit_reached`, `remaining_percent` and UTC `resets_at`. Absent reset times are unknown. A stale reading cannot guarantee current capacity.
+* `best_provider` ranks available pools by headroom. `get_history` accepts `provider` and 1–30 days (default 7). It uses the UTC token archive where available and otherwise falls back to local daily charts.
+
+A client with the bearer can read usage, plan and model information even for cached history. The server exposes no provider credentials, prompts or account emails. It cannot trigger refreshes or edit settings.

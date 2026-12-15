@@ -15,6 +15,7 @@ pub mod flush;
 pub mod language;
 pub mod logging;
 pub mod mcp;
+pub mod mcp_service;
 pub mod model;
 pub mod observe;
 pub mod overview;

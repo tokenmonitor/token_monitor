@@ -26,7 +26,7 @@ pub enum Step {
 /// Plain-Rust view model of the Settings window (no Slint types).
 pub struct SettingsViewModel {
     backend: Arc<dyn SettingsBackend>,
-    host: Arc<dyn SettingsHost>,
+    pub(super) host: Arc<dyn SettingsHost>,
     dialog: Arc<dyn SaveDialog>,
     local: Mutex<LocalState>,
 }

@@ -305,3 +305,34 @@ fn deeply_nested_json_is_a_parse_error() {
         assert_eq!(error_code(&r), ErrorCode::ParseError.code());
     }
 }
+
+/// A blocked window differs from a missing reading, a disabled provider and an unsupported cadence.
+#[test]
+fn window_status_is_explicit() {
+    use tokenmon_core::ProviderId;
+    use tokenmon_mcp::report::ProviderReport;
+    let mut disabled = ProviderReport::empty(ProviderId::ChatGpt);
+    disabled.enabled = false;
+    let source = common::FakeSource(common::report(vec![
+        disabled,
+        common::fresh(ProviderId::Claude, vec![common::weekly(100.0, 2)]),
+        ProviderReport::empty(ProviderId::Cursor),
+    ]));
+    let handler = tokenmon_mcp::handler::McpHandler::new(source, "test");
+    for name in ["list_providers", "get_quota"] {
+        let req = json!({"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":name,"arguments":{}}});
+        let Reply::Json(data) = handler.handle(req.to_string().as_bytes()) else {
+            panic!("no reply")
+        };
+        let p = &data["result"]["structuredContent"]["providers"];
+        assert_eq!(p[0]["window_status"]["weekly"], "disabled");
+        assert_eq!(p[1]["window_status"]["weekly"], "exhausted");
+        assert_eq!(p[1]["window_status"]["five_hour"], "missing");
+        assert_eq!(p[2]["window_status"]["weekly"], "unsupported");
+    }
+    let r = call("get_quota", &json!({"provider":"codex"}));
+    assert_eq!(
+        r["result"]["structuredContent"]["providers"][0]["provider"],
+        "chatgpt"
+    );
+}

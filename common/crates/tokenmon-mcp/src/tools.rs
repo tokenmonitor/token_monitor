@@ -145,7 +145,7 @@ pub fn definition(tool: ToolName) -> Value {
         ),
         ToolName::GetQuota => (
             "Get quota",
-            "Quota windows (five_hour, daily, weekly, monthly, credits) with used and remaining percent, reset time, limit-reached flag and plan. Omit provider for all providers.",
+            "Quota windows (five_hour, daily, weekly, monthly, credits) with used and remaining percent, reset time, limit-reached flag and plan. ChatGPT includes Codex (provider chatgpt). Check data_state, last_refreshed_at and window_status before routing. Omit provider for all providers.",
             json!({
                 "type": "object",
                 "properties": { "provider": provider_schema() },
@@ -222,6 +222,9 @@ fn provider(args: &Map<String, Value>) -> Result<Option<ProviderId>, ArgumentErr
         name: "provider",
         reason: format!("must be one of: {}", provider_names()),
     };
+    if v.as_str() == Some("codex") {
+        return Ok(Some(ProviderId::ChatGpt));
+    }
     let id: ProviderId = v
         .as_str()
         .ok_or_else(invalid)?
