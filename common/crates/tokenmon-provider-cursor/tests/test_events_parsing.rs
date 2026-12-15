@@ -339,3 +339,31 @@ fn test_cursor_is_monthly() {
         parse_summary(common::summary_body(now).to_string().as_bytes(), now).unwrap();
     assert_eq!(snap.usage_pool(), tokenmon_core::usage::UsagePool::Monthly);
 }
+
+/// Cached totals and incremental fetches must not cross a new billing
+/// window or a clock rollback. Even a short refresh crosses local midnight.
+#[test]
+fn rollover_invalidates_event_caches() {
+    use tokenmon_provider_cursor::CursorEventLedger;
+    let now = at(2026, 8, 10, 23, 59);
+    let start = now - chrono::Duration::days(5);
+    let snap = parse_summary(common::summary_body(now).to_string().as_bytes(), now).unwrap();
+    let a = aggregate_events(&utc(), &[], &snap, start, now);
+    let ledger = CursorEventLedger {
+        window_start: start,
+        events: Vec::new(),
+        fetched_through: now,
+        full_fetch_at: now,
+    };
+    assert!(a.is_fresh(&utc(), start, now));
+    assert!(ledger.can_extend(start, now));
+    for (window, checked) in [
+        (now, now),
+        (start, now - chrono::Duration::seconds(1)),
+        (start, now + chrono::Duration::hours(1)),
+    ] {
+        assert!(!a.is_fresh(&utc(), window, checked));
+        assert!(!ledger.can_extend(window, checked));
+    }
+    assert!(!a.is_fresh(&utc(), start, now + chrono::Duration::minutes(1)));
+}

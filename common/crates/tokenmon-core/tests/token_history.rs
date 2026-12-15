@@ -112,3 +112,28 @@ fn portable_exports() {
         b"day,provider,model,tokens\r\n2026-12-14,claude,\"' =x,\"\"y\"\"\nz\",42\r\n"
     );
 }
+
+/// Spreadsheet-safe quoting must distinguish ordinary slugs from leading control characters.
+#[test]
+fn csv_model_prefixes() {
+    for (name, guard) in [
+        ("model", ""),
+        ("  safe", ""),
+        ("\tmodel", "'"),
+        ("\rname", "'"),
+        ("\nname", "'"),
+        (" @name", "'"),
+        ("+123", "'"),
+        ("-1", "'"),
+    ] {
+        let row = TokenRow {
+            day: day("2026-12-14"),
+            provider: Claude,
+            model: name.into(),
+            tokens: 7,
+        };
+        let expected =
+            format!("day,provider,model,tokens\r\n2026-12-14,claude,\"{guard}{name}\",7\r\n");
+        assert_eq!(csv(&[row]), expected.as_bytes());
+    }
+}

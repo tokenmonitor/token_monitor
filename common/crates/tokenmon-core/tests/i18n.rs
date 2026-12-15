@@ -152,3 +152,31 @@ fn test_catalog_size_helpers() {
     assert!(!one.is_empty());
     assert_eq!(one.len(), 1);
 }
+
+/// Ignore metadata, malformed lines and unfinished entries while retaining the
+/// next translated message and its continued text.
+#[test]
+fn catalog_recovers_after_incomplete_and_context_entries() {
+    let c = Catalog::parse(
+        r#"
+# translator comment
+msgctxt "context"
+"continued"
+msgid "incomplete"
+
+msgid "one"
+msgid_plural "many"
+"continued"
+msgstr[0] "uno"
+unknown directive
+
+msgid "two"
+" words"
+msgstr "dos"
+" palabras"
+"#,
+    );
+    assert_eq!(c.get("incomplete"), None);
+    assert_eq!(c.get("one"), Some("uno"));
+    assert_eq!(c.get("two words"), Some("dos palabras"));
+}

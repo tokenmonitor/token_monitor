@@ -120,3 +120,25 @@ fn foreign_start_url_is_rejected_before_launch() {
     assert!(matches!(err, WebAuthError::InvalidConfig(_)));
     assert_eq!(*probe.launches.lock().expect("lock"), 0);
 }
+
+/// Recognize alternate loader and GTK diagnostics even when the process
+/// terminates before sending a typed error.
+#[test]
+fn alternate_startup_diagnostics() {
+    for (code, detail) in [
+        (None, "libjavascriptcoregtk-4.1.so"),
+        (Some(1), "ERROR WHILE LOADING SHARED LIBRARIES"),
+        (Some(127), ""),
+    ] {
+        assert_eq!(
+            classify_startup_failure(code, detail),
+            SignInHelperError::WebKitMissing
+        );
+    }
+    for detail in ["Failed to open display :0", "Failed to initialize GTK"] {
+        assert_eq!(
+            classify_startup_failure(Some(1), detail),
+            SignInHelperError::NoDisplay
+        );
+    }
+}

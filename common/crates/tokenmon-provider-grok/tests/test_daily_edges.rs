@@ -265,3 +265,19 @@ fn test_samples_after_window_do_not_appear_on_past_page() {
     near(day_on(&w, utc(2026, 7, 11, 0, 0)).total_percent(), 20.0);
     assert!(w.days.iter().all(|d| d.total_percent() < 25.0));
 }
+
+/// A same-day quota reset takes precedence over the previous pool. A late
+/// response carrying the old reset must not replace the new sample.
+#[test]
+fn same_day_reset_beats_late_old_pool() {
+    let now = utc(2026, 7, 16, 20, 0);
+    let old = Some(utc(2026, 7, 16, 12, 0));
+    let new = Some(utc(2026, 7, 23, 12, 0));
+    let history = [
+        snap(utc(2026, 7, 16, 11, 0), 92.0, old, &[]),
+        snap(utc(2026, 7, 16, 13, 0), 6.0, new, &[]),
+        snap(utc(2026, 7, 16, 14, 0), 96.0, old, &[]),
+    ];
+    let w = build(&history, None, 0, new, now).unwrap();
+    near(day_on(&w, now).total_percent(), 6.0);
+}
