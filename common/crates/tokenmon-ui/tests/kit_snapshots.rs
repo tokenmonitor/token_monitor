@@ -339,9 +339,9 @@ fn test_kit_component_snapshots() {
     c.show().expect("show");
     let w = h.latest();
     w.set_size(PhysicalSize::new(WIDTH, 260));
-    // Bars row: card padding 12 + 12 window padding; 7 columns of 372/7 px.
+    // Bars row: card padding 12 + 12 window padding; 4 visible columns of 372/4 px.
     w.dispatch_event(WindowEvent::PointerMoved {
-        position: LogicalPosition::new(12.0 + 1.5 * 372.0 / 7.0 + 12.0, 140.0),
+        position: LogicalPosition::new(12.0 + 1.5 * 372.0 / 4.0 + 12.0, 140.0),
     });
     check(&w, "daily_budget_hover", 260, &mut failures);
 

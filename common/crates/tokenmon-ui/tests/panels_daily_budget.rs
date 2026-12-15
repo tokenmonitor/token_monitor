@@ -50,21 +50,22 @@ fn test_usage_line_describes_the_day() {
 fn test_bars_fill_labels_and_future_days() {
     let mut days = week([0.0, 5.0, 100.0, 0.001, 7.0, 0.0, 30.0]);
     days[3].is_prior_window = true;
+    days[5].date = day(2026, 7, 15);
     days[6].date = day(2026, 7, 16); // future relative to 07-15
     let vm = build_daily_budget(&daily(days), &ctx()).unwrap();
     assert_eq!(vm.title, "Daily Budget");
     assert_eq!(vm.allowance_text.as_deref(), Some("14.3%"));
-    assert_eq!(vm.range_label, "July 9 – 16");
-    assert_eq!(vm.bars.len(), 7);
+    assert_eq!(vm.range_label, "July 9 – 15");
+    assert_eq!(vm.bars.len(), 6);
     assert_eq!(vm.bars[0].fill_height, 0.0);
     // 5 / 14.29 = 35% -> 23.8px
     assert!((vm.bars[1].fill_height - 68.0 * 5.0 / (100.0 / 7.0)).abs() < 1e-9);
     assert_eq!(vm.bars[2].fill_height, 68.0, "capped at the stem height");
     assert_eq!(vm.bars[3].fill_height, 0.0, "below the 0.005 threshold");
     assert_eq!(vm.bars[3].fill_opacity, 0.45);
-    assert_eq!(vm.bars[6].fill_height, 0.0, "future days draw no fill");
-    assert_eq!(vm.bars[6].label_opacity, 0.5);
-    assert!(vm.bars[6].hover.usage_line.is_none());
+    assert_eq!(vm.bars[5].hover.title, "Wednesday, Jul 15");
+    assert_eq!(vm.bars[5].value_label, "0%");
+    assert!(vm.bars[5].hover.usage_line.is_some());
     assert_eq!(vm.bars[0].weekday, "Th");
     assert_eq!(vm.bars[0].value_label, "0%");
     assert_eq!(vm.bars[0].hover.title, "Thursday, Jul 9");
@@ -265,4 +266,45 @@ fn test_grok_chart_range_label_and_threshold() {
         grok_range_label(day(2026, 11, 3), day(2026, 11, 9)),
         "Nov 3 \u{2013} Nov 9"
     );
+}
+
+/// A local midnight reveals today's column for both chart styles, including monthly pools.
+#[test]
+fn daily_budget_uses_local_midnight_and_preserves_past_periods() {
+    let mut context = ctx();
+    context.calendar =
+        tokenmon_core::usage::Calendar::fixed(chrono::FixedOffset::west_opt(7 * 3600).unwrap());
+    for (kind, noun, first, last) in [
+        (
+            FooterKind::Generic,
+            AllowanceNoun::Monthly,
+            "July 9",
+            "July 9 – 15",
+        ),
+        (
+            FooterKind::GrokWeek {
+                show_estimate_note: false,
+            },
+            AllowanceNoun::Weekly,
+            "Jul 9",
+            "Jul 9 – Jul 15",
+        ),
+    ] {
+        let mut input = daily(week([0.0; 7]));
+        input.footer_kind = kind;
+        input.noun = noun;
+        context.now = at(2026, 7, 9, 6, 59);
+        assert!(build_daily_budget(&input, &context).is_none());
+        context.now = at(2026, 7, 9, 7, 0);
+        let vm = build_daily_budget(&input, &context).unwrap();
+        assert_eq!(vm.bars.len(), 1);
+        assert_eq!(vm.range_label, first);
+        context.now = at(2026, 7, 16, 7, 0);
+        input.show_live_footer = false;
+        input.can_go_next = true;
+        let vm = build_daily_budget(&input, &context).unwrap();
+        assert_eq!(vm.bars.len(), 7);
+        assert_eq!(vm.range_label, last);
+        assert!(vm.can_go_next && vm.footer.is_none());
+    }
 }

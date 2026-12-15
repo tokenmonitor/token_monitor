@@ -117,9 +117,13 @@ fn label_values(pairs: impl Iterator<Item = (String, String)>) -> ModelRc<LabelV
     ModelRc::new(VecModel::from(items))
 }
 
-/// Builds every column of a chart.
+/// Builds chart columns through the current local day, including empty days.
 pub fn day_bars(days: &[DailyBudgetDay], today: NaiveDate, noun: &str) -> ModelRc<DayBar> {
-    let bars: Vec<DayBar> = days.iter().map(|d| day_bar(d, today, noun)).collect();
+    let bars: Vec<DayBar> = days
+        .iter()
+        .filter(|d| d.date <= today)
+        .map(|d| day_bar(d, today, noun))
+        .collect();
     ModelRc::new(VecModel::from(bars))
 }
 
@@ -137,6 +141,9 @@ pub fn day_bars(days: &[DailyBudgetDay], today: NaiveDate, noun: &str) -> ModelR
 /// ```
 pub fn range_label(first: NaiveDate, last: NaiveDate) -> String {
     let start = first.format("%B %-d");
+    if first == last {
+        return start.to_string();
+    }
     if first.month() == last.month() && first.year() == last.year() {
         format!("{start} – {}", last.day())
     } else {

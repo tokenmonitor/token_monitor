@@ -198,7 +198,7 @@ fn day_bar(b: &DayBarVm) -> ui::DayBar {
         fill_percent: (b.fill_height / geometry::STEM_HEIGHT * 100.0) as f32,
         show_fill: b.fill_height > 0.0,
         prior_window: b.fill_opacity < 1.0,
-        future: b.label_opacity < 1.0,
+        future: false,
         label_percent: text(&b.value_label),
         label_weekday: text(&b.weekday),
         hover: hover_card(&day_hover(&b.hover)),
