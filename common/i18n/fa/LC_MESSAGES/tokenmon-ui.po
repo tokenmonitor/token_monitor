@@ -1382,3 +1382,9 @@ msgstr "— هفتگی"
 
 msgid "← Back"
 msgstr "← بازگشت"
+
+msgid "All providers"
+msgstr "همهٔ ارائه‌دهندگان"
+
+msgid "Most used models"
+msgstr "پرکاربردترین مدل‌ها"

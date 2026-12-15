@@ -337,6 +337,13 @@ impl SettingsHost for AppHost {
         self.parts.signin.sign_out(ProviderId::OpenRouter);
     }
 
+    fn token_rows(&self) -> (Vec<tokenmon_core::storage::tokens::TokenRow>, bool) {
+        self.parts
+            .history
+            .tokens()
+            .map_or_else(Default::default, |h| (h.rows(), h.failed()))
+    }
+
     fn export_history(&self, format: ExportFormat, path: &Path) -> Result<(), String> {
         let format = match format {
             ExportFormat::Csv => GrokFormat::Csv,

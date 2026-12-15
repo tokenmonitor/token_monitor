@@ -146,6 +146,7 @@ pub fn create_settings_window(
     crate::i18n::reapply();
     apply_screen(&w, &vm.screen());
     wire(&w, &vm);
+    wire_report(&w, &vm);
     Ok(w)
 }
 
@@ -159,6 +160,9 @@ pub fn apply_theme(w: &SettingsWindow, theme: tokenmon_core::AppTheme) {
 /// external status changes such as a completed sign-in).
 pub fn refresh(w: &SettingsWindow, vm: &SettingsViewModel) {
     apply_screen(w, &vm.screen());
+    if w.get_current_tab() == 3 {
+        update_report(w, vm);
+    }
 }
 
 /// Selects the tab Settings opens on (call each time the window is shown, not
@@ -243,4 +247,76 @@ fn wire_openrouter_save(w: &Rc<SettingsWindow>, vm: &Arc<SettingsViewModel>) {
             apply_screen(&win, &vm.screen());
         }
     });
+}
+
+fn wire_report(w: &Rc<SettingsWindow>, vm: &Arc<SettingsViewModel>) {
+    let weak = w.as_weak();
+    let model = Arc::clone(vm);
+    w.on_update_report(move || {
+        if let Some(win) = weak.upgrade() {
+            update_report(&win, &model);
+        }
+    });
+    let weak = w.as_weak();
+    let model = Arc::clone(vm);
+    w.on_export_tokens(move |extension| {
+        if let (Some(win), Some(format)) = (
+            weak.upgrade(),
+            ExportFormat::from_extension(extension.as_str()),
+        ) {
+            let error = model.export_tokens(format).err().unwrap_or_default();
+            win.set_token_error(error.into());
+        }
+    });
+}
+
+fn lines(items: Vec<(String, u64)>) -> ModelRc<generated::UsageLine> {
+    let max = items.iter().map(|(_, n)| *n).max().unwrap_or(1).max(1);
+    let rows: Vec<_> = items
+        .into_iter()
+        .map(|(label, n)| generated::UsageLine {
+            label: label.replace(char::is_control, " ").into(),
+            count: n.to_string().into(),
+            fraction: n as f32 / max as f32,
+        })
+        .collect();
+    ModelRc::new(VecModel::from(rows))
+}
+
+fn update_report(w: &SettingsWindow, vm: &SettingsViewModel) {
+    use tokenmon_core::{
+        ProviderId,
+        storage::tokens::{Period, report},
+    };
+    const PAGE: usize = 7;
+    let provider = match w.get_report_provider() {
+        1 => Some(ProviderId::Claude),
+        2 => Some(ProviderId::Cursor),
+        3 => Some(ProviderId::OpenCode),
+        4 => Some(ProviderId::OpenRouter),
+        _ => None,
+    };
+    let period = match w.get_report_period() {
+        1 => Period::Week,
+        2 => Period::Month,
+        _ => Period::Day,
+    };
+    let (rows, failed) = vm.token_rows();
+    let data = report(&rows, provider, period);
+    let offset = usize::try_from(w.get_report_page())
+        .unwrap_or(0)
+        .saturating_mul(PAGE);
+    w.set_archive_failed(failed);
+    w.set_has_older(data.trend.len() > offset.saturating_add(PAGE));
+    w.set_token_total(data.total.to_string().into());
+    w.set_trend(lines(
+        data.trend
+            .into_iter()
+            .rev()
+            .skip(offset)
+            .take(PAGE)
+            .map(|(date, n)| (date.to_string(), n))
+            .collect(),
+    ));
+    w.set_top_models(lines(data.models.into_iter().take(5).collect()));
 }

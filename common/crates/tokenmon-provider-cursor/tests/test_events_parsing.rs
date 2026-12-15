@@ -300,6 +300,9 @@ fn test_aggregate_events_bundles_cost_hourly_and_tokens() {
     assert!(!a.hourly.is_empty());
     assert_eq!(a.hourly.day_start, at(2026, 8, 10, 0, 0));
     assert_eq!(a.tokens_by_day.len(), 1);
+    let mut batch = tokenmon_core::storage::tokens::TokenBatch::default();
+    batch.add(now.date_naive(), "m", 15);
+    assert_eq!(a.utc_tokens, batch);
 }
 
 /// `testCursorEventsRollUpPerDay`: `chargedCents` 150 gives $1.50 and the

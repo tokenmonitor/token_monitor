@@ -15,9 +15,11 @@
 //! the poller, so dropping the poller ends the loop.
 
 use std::collections::BTreeMap;
+use std::sync::OnceLock;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError, Weak};
 use std::time::Duration;
+use tokenmon_core::storage::tokens::TokenHistory;
 
 use chrono::{DateTime, NaiveDate, Utc};
 use tokenmon_core::polling::{PollOutcome, PollingLoop, ProviderRefresh};
@@ -145,6 +147,7 @@ impl AuthEventListener for SessionEvents {
 
 /// Polls Cursor usage and builds billing-cycle daily bars.
 pub struct CursorUsagePoller {
+    history: OnceLock<Arc<TokenHistory>>,
     session: Arc<dyn ProviderAuthSession>,
     daily: Mutex<DailyQuotaDeltaStore>,
     clock: Arc<dyn Clock>,
@@ -159,6 +162,11 @@ pub struct CursorUsagePoller {
 }
 
 impl CursorUsagePoller {
+    /// Attach the application's local token history before polling starts.
+    pub fn attach_history(&self, history: Arc<TokenHistory>) {
+        let _ = self.history.set(history);
+    }
+
     /// Wires the poller to its session and builds (but does not start) its
     /// polling loop.
     ///
@@ -186,6 +194,7 @@ impl CursorUsagePoller {
             .clock(Arc::clone(&config.clock))
             .build();
             Self {
+                history: OnceLock::new(),
                 session: config.session,
                 daily: Mutex::new(config.daily),
                 clock: config.clock,
@@ -358,6 +367,9 @@ impl CursorUsagePoller {
             snapshot.used_percent,
             (100.0 - snapshot.used_percent).round()
         );
+        if let Some(history) = self.history.get() {
+            history.record(ProviderId::Cursor, snapshot.utc_tokens.clone());
+        }
         let context = BudgetContext {
             estimated_weight_by_day,
             used_percent: snapshot.used_percent,

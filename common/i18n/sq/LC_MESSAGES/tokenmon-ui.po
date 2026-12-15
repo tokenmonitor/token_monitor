@@ -1382,3 +1382,9 @@ msgstr "— Javor"
 
 msgid "← Back"
 msgstr "← Prapa"
+
+msgid "All providers"
+msgstr "Të gjithë ofruesit"
+
+msgid "Most used models"
+msgstr "Modelet më të përdorura"

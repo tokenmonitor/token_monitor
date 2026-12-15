@@ -241,6 +241,19 @@ fn loader(summary: ClaudeCodeUsageSummary) -> Arc<LoadCodeUsageFn> {
         Box::pin(async move {
             Some(ClaudeCodeUsageScan {
                 summary,
+                utc_daily_tokens: [(
+                    tokenmon_provider_claude::DayKey::for_date(t0().date_naive()),
+                    [(
+                        "opus".into(),
+                        tokenmon_provider_claude::ModelTokens {
+                            input_tokens: 17,
+                            output_tokens: 3,
+                            ..Default::default()
+                        },
+                    )]
+                    .into(),
+                )]
+                .into(),
                 local_daily_tokens: std::collections::BTreeMap::default(),
             })
         })
@@ -532,7 +545,14 @@ async fn test_claude_code_usage_loads_without_session_and_on_fetch_failure() {
         .auth(Arc::new(FakeSession::default()))
         .load(loader(code_summary()))
         .build();
+    let dir = tempfile::tempdir().unwrap();
+    let archive = Arc::new(tokenmon_core::storage::tokens::TokenHistory::open(
+        dir.path().join("history"),
+        Arc::new(tokenmon_core::storage::NoopPermissions),
+    ));
+    signed_out.poller.attach_history(archive.clone());
     signed_out.poller.refresh_now().await;
+    assert_eq!(archive.rows()[0].tokens, 20);
     assert_eq!(script.calls(), 0, "no fetch without a session");
     assert!(signed_out.poller.snapshot().is_none());
     assert_eq!(signed_out.poller.code_usage(), Some(code_summary()));

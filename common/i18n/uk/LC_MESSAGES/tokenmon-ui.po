@@ -1382,3 +1382,9 @@ msgstr "— Тиждень"
 
 msgid "← Back"
 msgstr "← Назад"
+
+msgid "All providers"
+msgstr "Усі постачальники"
+
+msgid "Most used models"
+msgstr "Найуживаніші моделі"

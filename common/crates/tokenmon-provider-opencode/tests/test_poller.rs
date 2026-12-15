@@ -336,8 +336,14 @@ async fn test_local_estimate_publishes_when_started_signed_out() {
         scan_seam(local_scan()),
     );
 
+    let dir = tempfile::tempdir().unwrap();
+    let archive = Arc::new(tokenmon_core::storage::tokens::TokenHistory::open(
+        dir.path().join("history"),
+        Arc::new(tokenmon_core::storage::NoopPermissions),
+    ));
+    rig.poller.attach_history(archive.clone());
     rig.poller.refresh_now().await;
-
+    assert_eq!(archive.rows()[0].tokens, 110);
     let snapshot = rig.poller.snapshot().unwrap();
     assert!(snapshot.is_estimated);
     assert_eq!(rig.poller.data_source_label(), Some(captions::SOURCE_LOCAL));

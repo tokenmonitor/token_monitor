@@ -1382,3 +1382,9 @@ msgstr "— 주간"
 
 msgid "← Back"
 msgstr "← 뒤로"
+
+msgid "All providers"
+msgstr "모든 제공업체"
+
+msgid "Most used models"
+msgstr "가장 많이 사용한 모델"

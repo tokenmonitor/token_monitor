@@ -1382,3 +1382,9 @@ msgstr "— साप्ताहिक"
 
 msgid "← Back"
 msgstr "← वापस"
+
+msgid "All providers"
+msgstr "सभी प्रदाता"
+
+msgid "Most used models"
+msgstr "सबसे अधिक उपयोग किए गए मॉडल"

@@ -75,6 +75,7 @@ fn claude_poller(env: &Env, with_code: bool, fail: bool) -> Arc<ClaudeUsagePolle
                         chrono::DateTime::<Utc>::UNIX_EPOCH,
                     )
                 },
+                utc_daily_tokens: std::collections::BTreeMap::default(),
                 local_daily_tokens: std::collections::BTreeMap::default(),
             })
         })

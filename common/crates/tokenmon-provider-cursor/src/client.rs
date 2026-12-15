@@ -113,6 +113,7 @@ impl CursorUsageClient {
             },
             Some(a) => {
                 snapshot.cost_stats = Some(a.cost_stats);
+                snapshot.utc_tokens = a.utc_tokens;
                 snapshot.daily_tokens = a.tokens_by_day;
                 let hourly = if a.hourly.day_start == today {
                     a.hourly

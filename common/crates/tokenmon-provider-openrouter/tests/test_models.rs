@@ -211,6 +211,13 @@ fn test_parse_activity_payload() {
     assert_eq!(rows[1].model, "stealth/ox-alpha");
     assert_eq!(rows[1].prompt_tokens, 3_489_882);
     assert_eq!(rows[1].completion_tokens, 110_726);
+    let now = Utc.with_ymd_and_hms(2026, 9, 20, 15, 0, 0).unwrap();
+    let snapshot =
+        OpenRouterSnapshot::build(&key(1.0, None), None, Some(&rows), now, &NoCostEstimator);
+    let mut batch = tokenmon_core::storage::tokens::TokenBatch::default();
+    batch.add(now.date_naive(), "z-ai/glm-5.3-flash", 1200);
+    batch.add(now.date_naive(), "stealth/ox-alpha", 3_600_608);
+    assert_eq!(snapshot.daily_tokens, batch);
 }
 
 struct Glm;

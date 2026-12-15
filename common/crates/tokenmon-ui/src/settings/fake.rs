@@ -120,6 +120,8 @@ pub enum HostCall {
 /// [`SettingsHost`] that records calls and serves a scripted [`HostStatus`].
 #[derive(Debug, Default)]
 pub struct RecordingHost {
+    /// Scripted daily history for report and export tests.
+    pub tokens: Mutex<Vec<tokenmon_core::storage::tokens::TokenRow>>,
     /// Status returned by `status()`; tests mutate it between calls.
     pub status: Mutex<HostStatus>,
     /// Calls in order.
@@ -152,6 +154,9 @@ impl RecordingHost {
 }
 
 impl SettingsHost for RecordingHost {
+    fn token_rows(&self) -> (Vec<tokenmon_core::storage::tokens::TokenRow>, bool) {
+        (self.tokens.lock().expect("tokens").clone(), false)
+    }
     fn status(&self) -> HostStatus {
         self.status.lock().expect("status lock").clone()
     }

@@ -53,6 +53,7 @@ fn test_cursor_snapshot_maps_plan_and_pools() {
         on_demand_limit_usd: None,
         cost_stats: None,
         account_email: None,
+        utc_tokens: tokenmon_core::storage::tokens::TokenBatch::default(),
         daily_tokens: std::collections::BTreeMap::default(),
     };
     let input = CursorSnapshotInput::from(&snap);

@@ -1382,3 +1382,9 @@ msgstr "— Tedensko"
 
 msgid "← Back"
 msgstr "← Nazaj"
+
+msgid "All providers"
+msgstr "Vsi ponudniki"
+
+msgid "Most used models"
+msgstr "Najpogosteje uporabljeni modeli"

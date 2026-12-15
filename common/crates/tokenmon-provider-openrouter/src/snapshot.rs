@@ -54,6 +54,8 @@ impl LimitReset {
 /// Everything the panel shows for OpenRouter.
 #[derive(Debug, Clone, PartialEq)]
 pub struct OpenRouterSnapshot {
+    /// Activity token counts by UTC day and reported model.
+    pub daily_tokens: tokenmon_core::storage::tokens::TokenBatch,
     /// Key label.
     pub key_label: Option<String>,
     /// Management-key flag (default false).
@@ -251,6 +253,16 @@ impl OpenRouterSnapshot {
             budget_usd: budget.as_ref().map(|b| b.total),
             used_usd: finite(used).max(0.0),
             remaining_usd: budget.as_ref().map(|b| b.remaining),
+            daily_tokens: {
+                let mut batch = tokenmon_core::storage::tokens::TokenBatch::default();
+                for row in activity.unwrap_or_default() {
+                    if let Some(day) = utc_day(&row.date) {
+                        batch.add(day, &row.model, row.prompt_tokens);
+                        batch.add(day, &row.model, row.completion_tokens);
+                    }
+                }
+                batch
+            },
             models: models_from_rows(activity.unwrap_or(&[]), estimator),
             spend_by_utc_day: spend_by_utc_day(activity.unwrap_or(&[]), key, fetched_at),
             fetched_at,

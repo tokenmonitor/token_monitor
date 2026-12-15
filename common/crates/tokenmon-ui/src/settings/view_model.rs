@@ -277,6 +277,27 @@ impl SettingsViewModel {
         }
     }
 
+    /// Daily rows and archive status for the usage report.
+    pub fn token_rows(&self) -> (Vec<tokenmon_core::storage::tokens::TokenRow>, bool) {
+        self.host.token_rows()
+    }
+
+    /// Export all daily counts only after an explicit destination choice.
+    pub fn export_tokens(&self, format: ExportFormat) -> Result<(), String> {
+        use tokenmon_core::storage::{PlatformPermissions, tokens, write_atomic};
+        let name = format!("token-usage.{}", format.extension());
+        let Some(path) = self.dialog.pick_save_path(&name, format) else {
+            return Ok(());
+        };
+        let rows = self.token_rows().0;
+        let bytes = match format {
+            ExportFormat::Csv => tokens::csv(&rows),
+            ExportFormat::Json => tokens::json(&rows).map_err(|e| e.to_string())?,
+        };
+        write_atomic(&path, &bytes, &PlatformPermissions)
+            .map_err(|e| tokenmon_core::tr!("Could not write the export: {}", e))
+    }
+
     /// "Clear Local History".
     pub fn clear_history(&self) {
         self.host.clear_history();

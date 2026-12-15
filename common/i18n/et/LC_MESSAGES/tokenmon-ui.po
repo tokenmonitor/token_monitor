@@ -1382,3 +1382,9 @@ msgstr "— Nädalane"
 
 msgid "← Back"
 msgstr "← Tagasi"
+
+msgid "All providers"
+msgstr "Kõik pakkujad"
+
+msgid "Most used models"
+msgstr "Enim kasutatud mudelid"

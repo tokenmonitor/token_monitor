@@ -15,9 +15,11 @@
 //! One `state` mutex; no lock is held across an `.await`.
 
 use std::collections::HashMap;
+use std::sync::OnceLock;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError, Weak};
 use std::time::Duration;
+use tokenmon_core::storage::tokens::{TokenBatch, TokenHistory};
 
 use chrono::{DateTime, Utc};
 use tokenmon_core::polling::{PollOutcome, PollingLoop, PollingLoopBuilder, ProviderRefresh};
@@ -105,6 +107,7 @@ struct BudgetSource {
 
 /// What one local read produced.
 struct Computed {
+    tokens: TokenBatch,
     snapshot: Option<OpenCodeSnapshot>,
     hourly: Option<DayHourlyUsage>,
     budget: Option<BudgetSource>,
@@ -144,6 +147,7 @@ impl AuthEventListener for SessionListener {
 
 /// Polls the OpenCode console and falls back to the local database estimate.
 pub struct OpenCodeUsagePoller {
+    history: OnceLock<Arc<TokenHistory>>,
     settings: Arc<AppSettings>,
     auth: Arc<dyn ProviderAuthSession>,
     clock: Arc<dyn Clock>,
@@ -156,6 +160,11 @@ pub struct OpenCodeUsagePoller {
 }
 
 impl OpenCodeUsagePoller {
+    /// Attach the application's local token history before polling starts.
+    pub fn attach_history(&self, history: Arc<TokenHistory>) {
+        let _ = self.history.set(history);
+    }
+
     /// Builds the poller and its (not yet started) polling loop, and registers
     /// for the session's sign-out and account-reset events.
     ///
@@ -194,6 +203,7 @@ impl OpenCodeUsagePoller {
             )
             .clock(Arc::clone(&deps.clock));
             Self {
+                history: OnceLock::new(),
                 settings: deps.settings,
                 auth: deps.auth,
                 clock: deps.clock,
@@ -292,6 +302,12 @@ impl OpenCodeUsagePoller {
                 Ok(scan) => (Some(scan), None),
                 Err(e) => (None, Some(e)),
             };
+            let mut tokens = TokenBatch::default();
+            if let Some(scan) = &scan {
+                for row in &scan.rows {
+                    tokens.add(row.date.date_naive(), &row.model_id, row.tokens.total());
+                }
+            }
             let local = scan.as_ref().map(|s| local_snapshot(s, now));
             let snapshot = match console {
                 Some(c) => Some(c.merged_with_local(local.as_ref())),
@@ -304,6 +320,7 @@ impl OpenCodeUsagePoller {
                 .as_ref()
                 .and_then(|snap| build_budget(snap, now, load.as_ref(), &cal));
             Computed {
+                tokens,
                 snapshot,
                 hourly,
                 budget,
@@ -312,6 +329,7 @@ impl OpenCodeUsagePoller {
         })
         .await
         .unwrap_or_else(|join_error| Computed {
+            tokens: TokenBatch::default(),
             snapshot: console_backup,
             hourly: None,
             budget: None,
@@ -377,6 +395,9 @@ impl OpenCodeUsagePoller {
         }
         {
             let mut state = self.state();
+            if let Some(history) = self.history.get() {
+                history.record(ProviderId::OpenCode, computed.tokens);
+            }
             state.snapshot = Some(snapshot);
             if computed.hourly.is_some() {
                 state.day_hourly_usage = computed.hourly;
@@ -408,6 +429,9 @@ impl OpenCodeUsagePoller {
             state.last_error_text = Some(unreadable_text(computed.scan_error.as_ref()));
             return console_outcome;
         };
+        if let Some(history) = self.history.get() {
+            history.record(ProviderId::OpenCode, computed.tokens);
+        }
         state.snapshot = Some(snapshot);
         state.budget = computed.budget;
         state.data_source_label = Some(captions::SOURCE_LOCAL);

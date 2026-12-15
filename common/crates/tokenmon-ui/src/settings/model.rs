@@ -318,6 +318,10 @@ pub trait SettingsHost: Send + Sync {
     fn save_openrouter_key(&self, key: &str) -> Result<(), String>;
     /// Removes the OpenRouter key.
     fn sign_out_openrouter(&self);
+    /// Current UTC rows and whether the local archive failed to load or save.
+    fn token_rows(&self) -> (Vec<tokenmon_core::storage::tokens::TokenRow>, bool) {
+        (Vec::new(), false)
+    }
     /// Writes the Grok history export to `path`.
     fn export_history(&self, format: ExportFormat, path: &Path) -> Result<(), String>;
     /// `history.clear()`.

@@ -523,3 +523,20 @@ fn test_accounts_screen_has_truthful_privacy_note() {
     assert!(note.contains(r"%LOCALAPPDATA%\TokenMon"));
     assert!(note.contains("signing out deletes it"));
 }
+
+/// Usage exports keep their own names and never invoke SuperGrok export.
+#[test]
+fn test_usage_exports_and_cancel() {
+    let cancelled = fixture(None);
+    cancelled.vm.export_tokens(ExportFormat::Csv).unwrap();
+    assert_eq!(
+        *cancelled.dialog.requested.lock().unwrap(),
+        ["token-usage.csv"]
+    );
+    assert_eq!(cancelled.host.calls(), Vec::<HostCall>::new());
+    let path = std::path::Path::new(env!("CARGO_TARGET_TMPDIR")).join("usage-export.json");
+    let f = fixture(path.to_str());
+    f.vm.export_tokens(ExportFormat::Json).unwrap();
+    assert_eq!(*f.dialog.requested.lock().unwrap(), ["token-usage.json"]);
+    assert_eq!(std::fs::read(path).unwrap(), b"[]");
+}

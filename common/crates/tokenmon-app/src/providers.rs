@@ -460,6 +460,14 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
         poll_interval: interval_for(ProviderId::Gemini),
     });
 
+    let tokens = Arc::new(tokenmon_core::storage::tokens::TokenHistory::open(
+        dir.join("token-history-v1.json"),
+        paths.permissions(),
+    ));
+    claude.attach_history(tokens.clone());
+    opencode.attach_history(tokens.clone());
+    cursor.attach_history(tokens.clone());
+    openrouter.attach_history(tokens.clone());
     let registry = ProviderRegistry::new(vec![
         entry(ProviderId::Grok, grok.clone(), sessions),
         entry(ProviderId::Cursor, cursor.clone(), sessions),
@@ -482,7 +490,7 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
         )
         .with_view(ProviderId::Grokbot, sources::grokbot_source(&grokbot))
         .with_view(ProviderId::Gemini, sources::gemini_source(&gemini))
-        .with_history(sources::grok_history(&grok))
+        .with_history(sources::app_history(&grok, tokens))
         .with_hourly(ProviderId::Grok, sources::grok_hourly(&grok_hourly))
         .with_hourly(ProviderId::Cursor, sources::cursor_hourly(&cursor))
         .with_hourly(ProviderId::Claude, sources::claude_hourly(&claude))

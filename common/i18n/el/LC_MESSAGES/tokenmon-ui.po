@@ -1382,3 +1382,9 @@ msgstr "— Εβδομαδιαίο"
 
 msgid "← Back"
 msgstr "← Πίσω"
+
+msgid "All providers"
+msgstr "Όλοι οι πάροχοι"
+
+msgid "Most used models"
+msgstr "Μοντέλα με τη μεγαλύτερη χρήση"

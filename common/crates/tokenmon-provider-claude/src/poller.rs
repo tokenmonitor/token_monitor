@@ -20,9 +20,11 @@
 
 use std::collections::HashMap;
 use std::path::Path;
+use std::sync::OnceLock;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError, Weak};
 use std::time::Duration;
+use tokenmon_core::storage::tokens::{TokenBatch, TokenHistory};
 
 use chrono::{DateTime, Utc};
 use tokenmon_core::polling::{PollOutcome, PollingLoop, PollingLoopBuilder, ProviderRefresh};
@@ -63,6 +65,8 @@ pub struct ClaudeCodeUsageScan {
     pub summary: ClaudeCodeUsageSummary,
     /// Tokens per local day and model, for the daily bars' hover label.
     pub local_daily_tokens: DailyTokens,
+    /// UTC ledger, including days whose transcripts have expired.
+    pub utc_daily_tokens: DailyTokens,
 }
 
 /// A load seam that reads nothing (what a poller with an injected fetch uses
@@ -96,8 +100,10 @@ pub fn live_code_usage(
                 let local = Calendar::local(clock.as_ref());
                 let scans = scan_daily_tokens(&projects_directories(&env), &[utc, local], &cache)?;
                 let [utc_days, local_days]: [DailyTokens; 2] = scans.try_into().ok()?;
+                let utc_daily_tokens = ledger.merge(&utc_days);
                 Some(ClaudeCodeUsageScan {
-                    summary: ClaudeCodeUsageSummary::make(&ledger.merge(&utc_days), now),
+                    summary: ClaudeCodeUsageSummary::make(&utc_daily_tokens, now),
+                    utc_daily_tokens,
                     local_daily_tokens: local_days,
                 })
             })
@@ -171,6 +177,7 @@ impl AuthEventListener for SessionListener {
 /// Polls Claude rate limits, builds the weekly-window daily bars and loads
 /// Claude Code usage.
 pub struct ClaudeUsagePoller {
+    history: OnceLock<Arc<TokenHistory>>,
     settings: Arc<AppSettings>,
     auth: Arc<dyn ProviderAuthSession>,
     clock: Arc<dyn Clock>,
@@ -185,6 +192,11 @@ pub struct ClaudeUsagePoller {
 }
 
 impl ClaudeUsagePoller {
+    /// Attach the application's local token history before polling starts.
+    pub fn attach_history(&self, history: Arc<TokenHistory>) {
+        let _ = self.history.set(history);
+    }
+
     /// Builds the poller and its (not yet started) polling loop, and registers
     /// for the session's sign-out and account-reset events.
     ///
@@ -223,6 +235,7 @@ impl ClaudeUsagePoller {
             )
             .clock(Arc::clone(&deps.clock));
             Self {
+                history: OnceLock::new(),
                 settings: deps.settings,
                 auth: deps.auth,
                 clock: deps.clock,
@@ -401,6 +414,17 @@ impl ClaudeUsagePoller {
 
     async fn load_code_usage(&self) {
         let loaded = (self.load_code_usage)(self.clock.now()).await;
+        if let (Some(history), Some(usage)) = (self.history.get(), &loaded) {
+            let mut batch = TokenBatch::default();
+            for (key, models) in &usage.utc_daily_tokens {
+                if let Some(day) = key.to_date() {
+                    for (model, counts) in models {
+                        batch.add(day, model, counts.total_tokens());
+                    }
+                }
+            }
+            history.record(ProviderId::Claude, batch);
+        }
         let mut state = self.state();
         state.code_usage = loaded.as_ref().map(|l| l.summary.clone());
         state.local_daily_tokens = loaded.map(|l| l.local_daily_tokens).unwrap_or_default();

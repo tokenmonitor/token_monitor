@@ -258,7 +258,9 @@ pub struct CursorEventAggregates {
     pub hourly: CursorDayHourlyUsage,
     /// Tokens per day, for budget estimation.
     pub estimated_weight_by_day: BTreeMap<NaiveDate, f64>,
-    /// Tokens per day, for the hover label.
+    /// UTC daily counts for history.
+    pub utc_tokens: tokenmon_core::storage::tokens::TokenBatch,
+    /// Local day breakdown for hover labels.
     pub tokens_by_day: BTreeMap<NaiveDate, DailyTokenUsage>,
 }
 
@@ -312,6 +314,13 @@ pub fn aggregate_events(
             snapshot.billing_cycle_end,
             now,
         ),
+        utc_tokens: {
+            let mut batch = tokenmon_core::storage::tokens::TokenBatch::default();
+            for event in events {
+                batch.add(event.date.date_naive(), &event.model, event.total_tokens);
+            }
+            batch
+        },
         tokens_by_day: daily_tokens(clock, events),
     }
 }

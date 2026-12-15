@@ -1382,3 +1382,9 @@ msgstr "— კვირეული"
 
 msgid "← Back"
 msgstr "← უკან"
+
+msgid "All providers"
+msgstr "ყველა პროვაიდერი"
+
+msgid "Most used models"
+msgstr "ყველაზე ხშირად გამოყენებული მოდელები"

@@ -1382,3 +1382,9 @@ msgstr "— Ugentligt"
 
 msgid "← Back"
 msgstr "← Tilbage"
+
+msgid "All providers"
+msgstr "Alle udbydere"
+
+msgid "Most used models"
+msgstr "Mest brugte modeller"

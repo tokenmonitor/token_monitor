@@ -97,7 +97,9 @@ pub struct CursorSnapshot {
     pub cost_stats: Option<CursorCostStats>,
     /// Account email from `/api/auth/me`.
     pub account_email: Option<String>,
-    /// Tokens per local day.
+    /// UTC daily counts for history.
+    pub utc_tokens: tokenmon_core::storage::tokens::TokenBatch,
+    /// Local day breakdown for hover labels.
     pub daily_tokens: BTreeMap<NaiveDate, DailyTokenUsage>,
 }
 

@@ -1382,3 +1382,9 @@ msgstr "— Hằng tuần"
 
 msgid "← Back"
 msgstr "← Quay lại"
+
+msgid "All providers"
+msgstr "Tất cả nhà cung cấp"
+
+msgid "Most used models"
+msgstr "Mô hình được sử dụng nhiều nhất"

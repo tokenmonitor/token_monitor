@@ -100,6 +100,22 @@ fn test_each_tab_renders_offscreen() {
         }],
         ..HostStatus::default()
     };
+    *f.host.tokens.lock().unwrap() = (1..=9)
+        .map(|n| tokenmon_core::storage::tokens::TokenRow {
+            day: format!("2026-12-{n:02}").parse().unwrap(),
+            provider: if n % 2 == 0 {
+                ProviderId::Cursor
+            } else {
+                ProviderId::Claude
+            },
+            model: if n % 2 == 0 {
+                "composer".into()
+            } else {
+                "claude-opus".into()
+            },
+            tokens: n * 15230,
+        })
+        .collect();
     let vm = Arc::new(SettingsViewModel::new(
         f.settings.clone(),
         f.host.clone(),
@@ -128,6 +144,17 @@ fn test_each_tab_renders_offscreen() {
                 .collect::<Vec<_>>(),
         );
     }
+    win.invoke_update_report();
+    assert!(win.get_has_older());
+    assert_eq!(win.get_token_total().as_str(), "685350");
+    win.set_report_provider(1);
+    win.set_report_period(2);
+    win.invoke_update_report();
+    assert_eq!(win.get_token_total().as_str(), "380750");
+    assert!(!win.get_has_older());
+    win.set_report_provider(0);
+    win.set_report_period(0);
+    win.invoke_update_report();
     for i in 0..renders.len() {
         for j in i + 1..renders.len() {
             assert!(

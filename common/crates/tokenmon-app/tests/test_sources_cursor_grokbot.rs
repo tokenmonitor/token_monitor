@@ -51,6 +51,7 @@ fn cursor_poller(env: &Env) -> Arc<CursorUsagePoller> {
                     on_demand_limit_usd: None,
                     cost_stats: None,
                     account_email: None,
+                    utc_tokens: tokenmon_core::storage::tokens::TokenBatch::default(),
                     daily_tokens: BTreeMap::new(),
                 },
                 hourly: CursorDayHourlyUsage::empty(

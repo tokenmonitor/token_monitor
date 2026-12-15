@@ -6,6 +6,42 @@ import { Button, ComboBox, LineEdit, Palette, ScrollView, Slider, Switch } from 
 import { Logos } from "../components/logos.slint";
 import { Flags } from "../components/flags.slint";
 
+export struct UsageLine {
+    label: string,
+    count: string,
+    fraction: float,
+}
+
+component UsageBar inherits HorizontalLayout {
+    in property <UsageLine> item;
+    height: 24px;
+    spacing: 10px;
+    Text {
+        width: 158px;
+        text: root.item.label;
+        overflow: elide;
+        vertical-alignment: center;
+    }
+    Rectangle {
+        horizontal-stretch: 1;
+        height: 6px;
+        border-radius: 3px;
+        background: SettingsStyle.divider;
+        Rectangle {
+            x: 0px;
+            width: parent.width * root.item.fraction;
+            border-radius: 3px;
+            background: #3984df;
+        }
+    }
+    Text {
+        width: 110px;
+        horizontal-alignment: right;
+        vertical-alignment: center;
+        text: root.item.count;
+    }
+}
+
 export struct ToggleRowData {
     id: string,
     label: string,
@@ -406,6 +442,18 @@ export component SettingsWindow inherits Window {
     // Data
     in property <[ToggleRowData]> category-rows;
     in property <string> categories-footer;
+    in property <[UsageLine]> trend;
+    in property <[UsageLine]> top-models;
+    in property <string> token-total;
+    in property <bool> archive-failed;
+    in property <string> token-error;
+    in-out property <int> report-provider: 0;
+    in-out property <int> report-period: 0;
+    in-out property <int> report-page: 0;
+    in property <bool> has-older;
+    callback update-report();
+    callback export-tokens(string);
+    changed current-tab => { if root.current-tab == 3 { root.update-report(); } }
     in property <string> history-footer;
     in property <string> export-error;
     in property <string> store-failed-text;
@@ -857,6 +905,62 @@ export component SettingsWindow inherits Window {
                 padding: 20px;
                 spacing: 22px;
                 alignment: start;
+                Section {
+                    title: @tr("Usage Breakdown");
+                    footer: @tr("Export history") + " · " + @tr("All providers") + " · UTC";
+                    Row {
+                        first: true;
+                        ComboBox {
+                            horizontal-stretch: 1;
+                            model: [@tr("All providers"), "Claude Code", "Cursor", "OpenCode", "OpenRouter"];
+                            current-index: root.report-provider;
+                            selected(_) => {
+                                root.report-provider = self.current-index;
+                                root.report-page = 0;
+                                root.update-report();
+                            }
+                        }
+                        ComboBox {
+                            width: 124px;
+                            model: [@tr("Daily"), @tr("Weekly"), @tr("Monthly")];
+                            current-index: root.report-period;
+                            selected(_) => {
+                                root.report-period = self.current-index;
+                                root.report-page = 0;
+                                root.update-report();
+                            }
+                        }
+                    }
+                    if root.trend.length == 0: Row {
+                        Caption { text: @tr("No usage data yet."); }
+                    }
+                    if root.trend.length > 0: Row {
+                        Text { text: @tr("Total tokens"); horizontal-stretch: 1; vertical-alignment: center; }
+                        Text { text: root.token-total; font-weight: 700; vertical-alignment: center; }
+                        Button {
+                            text: "‹";
+                            enabled: root.has-older;
+                            clicked => { root.report-page += 1; root.update-report(); }
+                        }
+                        Button {
+                            text: "›";
+                            enabled: root.report-page > 0;
+                            clicked => { root.report-page -= 1; root.update-report(); }
+                        }
+                    }
+                    for item in root.trend: UsageBar { item: item; }
+                    if root.top-models.length > 0: Row {
+                        Text { text: @tr("Most used models"); vertical-alignment: center; font-weight: 600; }
+                    }
+                    for item in root.top-models: UsageBar { item: item; }
+                    Row {
+                        Text { text: @tr("Export history"); horizontal-stretch: 1; vertical-alignment: center; }
+                        Button { text: "CSV…"; clicked => { root.export-tokens("csv"); } }
+                        Button { text: "JSON…"; clicked => { root.export-tokens("json"); } }
+                    }
+                    if root.archive-failed: Caption { color: SettingsStyle.error; text: @tr("History storage is unavailable — usage is kept for this session only and will not survive a relaunch."); }
+                    if root.token-error != "": Caption { color: SettingsStyle.error; text: root.token-error; }
+                }
                 Section {
                     title: @tr("SuperGrok Categories");
                     footer: root.categories-footer;

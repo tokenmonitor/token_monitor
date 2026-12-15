@@ -136,6 +136,7 @@ fn or_snapshot(budget: Option<f64>, used: f64) -> OpenRouterSnapshot {
         percent_of_window: pct,
     };
     OpenRouterSnapshot {
+        daily_tokens: tokenmon_core::storage::tokens::TokenBatch::default(),
         key_label: None,
         is_management_key: false,
         is_free_tier: false,
@@ -211,6 +212,7 @@ fn test_cursor_snapshot_maps_cost_stats() {
             cycle_output_tokens: -5,
         }),
         account_email: None,
+        utc_tokens: tokenmon_core::storage::tokens::TokenBatch::default(),
         daily_tokens: BTreeMap::default(),
     };
     let cost = CursorSnapshotInput::from(&snap).cost.unwrap();

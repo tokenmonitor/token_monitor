@@ -462,6 +462,11 @@ pub fn grok_hourly(store: &Arc<crate::providers::GrokHourly>) -> HourlySource {
 /// Read and clear access to the Grok usage history (Settings export and the
 /// "Clear history" button).
 pub trait HistoryAccess: Send + Sync {
+    /// Daily model counts, separate from percentage snapshots.
+    fn tokens(&self) -> Option<&tokenmon_core::storage::tokens::TokenHistory> {
+        None
+    }
+
     /// Every recorded snapshot, oldest first.
     fn snapshots(&self) -> Vec<tokenmon_provider_grok::models::WeeklyUsageSnapshot>;
     /// Deletes the history.
@@ -474,9 +479,16 @@ pub trait HistoryAccess: Send + Sync {
     fn flush(&self);
 }
 
-struct GrokHistory(Arc<GrokProviderPoller>);
+struct AppHistory(
+    Arc<GrokProviderPoller>,
+    Option<Arc<tokenmon_core::storage::tokens::TokenHistory>>,
+);
 
-impl HistoryAccess for GrokHistory {
+impl HistoryAccess for AppHistory {
+    fn tokens(&self) -> Option<&tokenmon_core::storage::tokens::TokenHistory> {
+        self.1.as_deref()
+    }
+
     fn snapshots(&self) -> Vec<tokenmon_provider_grok::models::WeeklyUsageSnapshot> {
         self.0.usage().with_history(|h| h.all_snapshots().to_vec())
     }
@@ -489,16 +501,28 @@ impl HistoryAccess for GrokHistory {
         self.0.usage().with_history(|h| h.store_failed())
     }
     fn is_dirty(&self) -> bool {
-        self.0.usage().with_history(|h| h.is_dirty())
+        self.tokens()
+            .is_some_and(tokenmon_core::storage::tokens::TokenHistory::is_dirty)
+            || self.0.usage().with_history(|h| h.is_dirty())
     }
     fn flush(&self) {
         self.0.usage().flush_history();
+        if let Some(tokens) = self.tokens() {
+            tokens.flush();
+        }
     }
 }
 
 /// Grok's history behind [`HistoryAccess`].
 pub fn grok_history(poller: &Arc<GrokProviderPoller>) -> Arc<dyn HistoryAccess> {
-    Arc::new(GrokHistory(Arc::clone(poller)))
+    Arc::new(AppHistory(Arc::clone(poller), None))
+}
+
+pub(crate) fn app_history(
+    poller: &Arc<GrokProviderPoller>,
+    tokens: Arc<tokenmon_core::storage::tokens::TokenHistory>,
+) -> Arc<dyn HistoryAccess> {
+    Arc::new(AppHistory(Arc::clone(poller), Some(tokens)))
 }
 
 /// A history that holds nothing (registries without a Grok poller).

@@ -4,9 +4,11 @@
 //! itself on core's [`PollingLoop`] and implements [`ProviderUsagePoller`] so
 //! the registry can hold it.
 
+use std::sync::OnceLock;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError, Weak};
 use std::time::Duration;
+use tokenmon_core::storage::tokens::TokenHistory;
 
 use chrono::{DateTime, Utc};
 use tokenmon_core::polling::{PollOutcome, PollingLoop, ProviderRefresh};
@@ -65,6 +67,7 @@ impl Drop for RefreshGuard<'_> {
 /// [`ProviderRefresh`]. The loop's closures hold only a [`Weak`] reference, so
 /// dropping the poller ends the loop.
 pub struct OpenRouterUsagePoller {
+    history: OnceLock<Arc<TokenHistory>>,
     auth: Arc<OpenRouterAuthSession>,
     clock: Arc<dyn Clock>,
     factory: ClientFactory,
@@ -77,6 +80,11 @@ pub struct OpenRouterUsagePoller {
 }
 
 impl OpenRouterUsagePoller {
+    /// Attach the application's local token history before polling starts.
+    pub fn attach_history(&self, history: Arc<TokenHistory>) {
+        let _ = self.history.set(history);
+    }
+
     /// Wires the poller to its session, registers the sign-out listener and
     /// builds (but does not start) its polling loop.
     ///
@@ -113,6 +121,7 @@ impl OpenRouterUsagePoller {
             .clock(Arc::clone(&clock))
             .build();
             Self {
+                history: OnceLock::new(),
                 auth,
                 clock,
                 factory,
@@ -188,6 +197,9 @@ impl OpenRouterUsagePoller {
     }
 
     fn publish(&self, snapshot: OpenRouterSnapshot) -> PollOutcome {
+        if let Some(history) = self.history.get() {
+            history.record(ProviderId::OpenRouter, snapshot.daily_tokens.clone());
+        }
         self.auth.mark_fetch_succeeded();
         let mut s = lock(&self.state);
         s.snapshot = Some(snapshot);

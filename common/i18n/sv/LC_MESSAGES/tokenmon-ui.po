@@ -1382,3 +1382,9 @@ msgstr "— Veckovis"
 
 msgid "← Back"
 msgstr "← Tillbaka"
+
+msgid "All providers"
+msgstr "Alla leverantörer"
+
+msgid "Most used models"
+msgstr "Mest använda modeller"

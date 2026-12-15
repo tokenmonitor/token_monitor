@@ -1382,3 +1382,9 @@ msgstr "— Týdně"
 
 msgid "← Back"
 msgstr "← Zpět"
+
+msgid "All providers"
+msgstr "Všichni poskytovatelé"
+
+msgid "Most used models"
+msgstr "Nejpoužívanější modely"

@@ -1382,3 +1382,9 @@ msgstr "— Sedmično"
 
 msgid "← Back"
 msgstr "← Nazad"
+
+msgid "All providers"
+msgstr "Svi pružaoci usluga"
+
+msgid "Most used models"
+msgstr "Najčešće korišteni modeli"

@@ -1382,3 +1382,9 @@ msgstr "— รายสัปดาห์"
 
 msgid "← Back"
 msgstr "← กลับ"
+
+msgid "All providers"
+msgstr "ผู้ให้บริการทั้งหมด"
+
+msgid "Most used models"
+msgstr "โมเดลที่ใช้มากที่สุด"

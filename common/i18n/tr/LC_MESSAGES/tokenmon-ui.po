@@ -1382,3 +1382,9 @@ msgstr "— Haftalık"
 
 msgid "← Back"
 msgstr "← Geri"
+
+msgid "All providers"
+msgstr "Tüm sağlayıcılar"
+
+msgid "Most used models"
+msgstr "En çok kullanılan modeller"
