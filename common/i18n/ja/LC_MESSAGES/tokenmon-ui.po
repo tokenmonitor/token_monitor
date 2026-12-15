@@ -1388,3 +1388,21 @@ msgstr "すべてのプロバイダー"
 
 msgid "Most used models"
 msgstr "最も使用されたモデル"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "プロバイダーとモデル別の1日ごとのトークン数、アプリのバージョン、プラットフォーム、公開 ID を tokenmon.xyz と共有します。"
+
+msgid "Key backups are unencrypted."
+msgstr "鍵のバックアップは暗号化されません。"
+
+msgid "Import key"
+msgstr "鍵をインポート"
+
+msgid "New key"
+msgstr "新しい鍵"
+
+msgid "Replace key?"
+msgstr "鍵を置き換えますか？"
+
+msgid "Key operation failed"
+msgstr "鍵の操作に失敗しました"

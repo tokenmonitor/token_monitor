@@ -1388,3 +1388,21 @@ msgstr "Բոլոր մատակարարները"
 
 msgid "Most used models"
 msgstr "Ամենաշատ օգտագործվող մոդելները"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Կիսվեք tokenmon.xyz-ի հետ տոքենների օրական քանակով ըստ մատակարարի և մոդելի, հավելվածի տարբերակով, հարթակով և հանրային ID-ով։"
+
+msgid "Key backups are unencrypted."
+msgstr "Բանալու պահուստային պատճենները գաղտնագրված չեն։"
+
+msgid "Import key"
+msgstr "Ներմուծել բանալի"
+
+msgid "New key"
+msgstr "Նոր բանալի"
+
+msgid "Replace key?"
+msgstr "Փոխարինե՞լ բանալին։"
+
+msgid "Key operation failed"
+msgstr "Բանալու գործողությունը ձախողվեց"

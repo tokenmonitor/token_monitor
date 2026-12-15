@@ -1388,3 +1388,21 @@ msgstr "Сви провајдери"
 
 msgid "Most used models"
 msgstr "Најчешће коришћени модели"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Поделите са tokenmon.xyz дневни број токена по добављачу и моделу, верзију апликације, платформу и јавни ID."
+
+msgid "Key backups are unencrypted."
+msgstr "Резервне копије кључа нису шифроване."
+
+msgid "Import key"
+msgstr "Увези кључ"
+
+msgid "New key"
+msgstr "Нови кључ"
+
+msgid "Replace key?"
+msgstr "Заменити кључ?"
+
+msgid "Key operation failed"
+msgstr "Радња са кључем није успела"

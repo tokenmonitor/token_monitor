@@ -296,6 +296,14 @@ pub struct OpenRouterStatus {
 /// wiring ws-shell, the update checker, ws-webauth, the secrets vault and the
 /// Grok history.
 pub trait SettingsHost: Send + Sync {
+    /// Consent and public ID for the global leaderboard.
+    fn board_status(&self) -> (bool, String) {
+        (false, String::new())
+    }
+    /// Apply a user action. Key material stays in the host.
+    fn board_action(&self, _action: &str, _path: Option<&Path>) -> bool {
+        false
+    }
     /// Local listener preference, configured port and actual bound port.
     fn mcp_status(&self) -> (bool, u16, u16) {
         (false, 47291, 0)

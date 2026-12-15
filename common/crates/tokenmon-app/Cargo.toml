@@ -12,6 +12,10 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+hex = "0.4"
+ring = "0.17"
+zeroize = "1.8"
+serde_json.workspace = true
 tokenmon-core = { workspace = true }
 tokenmon-platform = { workspace = true }
 tokenmon-ui = { workspace = true }
@@ -26,7 +30,7 @@ tokenmon-provider-gemini = { workspace = true }
 tokenmon-mcp = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
-tokio = { workspace = true, features = ["rt", "rt-multi-thread", "time", "sync"] }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "time", "sync", "macros"] }
 chrono = { workspace = true }
 thiserror = { workspace = true }
 url = { workspace = true }

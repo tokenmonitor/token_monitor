@@ -442,6 +442,11 @@ export component SettingsWindow inherits Window {
     // Data
     in property <[ToggleRowData]> category-rows;
     in property <string> categories-footer;
+    in property <bool> board-enabled;
+    in property <string> board-id;
+    in property <bool> board-error;
+    in-out property <string> board-confirm;
+    callback board-action(string);
     in property <bool> mcp-enabled;
     in property <bool> mcp-ready;
     in-out property <string> mcp-port;
@@ -462,6 +467,7 @@ export component SettingsWindow inherits Window {
     callback update-report();
     callback export-tokens(string);
     changed current-tab => {
+        root.board-confirm = "";
         root.mcp-secret = "";
         if root.current-tab == 3 { root.update-report(); root.check-mcp(); }
     }
@@ -916,6 +922,31 @@ export component SettingsWindow inherits Window {
                 padding: 20px;
                 spacing: 22px;
                 alignment: start;
+                Section {
+                    title: "tokenmon.xyz/leaderboard";
+                    footer: @tr("Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz.") + " " + @tr("Key backups are unencrypted.");
+                    SwitchRow {
+                        first: true;
+                        label: "🏆  tokenmon.xyz";
+                        checked: root.board-enabled;
+                        toggled(on) => { root.board-action(on ? "on" : "off"); }
+                    }
+                    if root.board-id != "": Row {
+                        Text { text: "Ed25519"; vertical-alignment: center; }
+                        LineEdit { horizontal-stretch: 1; read-only: true; text: root.board-id; }
+                    }
+                    if root.board-confirm == "": Row {
+                        Button { text: @tr("Import key"); clicked => { if root.board-id != "" { root.board-confirm = "import"; } else { root.board-action("import"); } } }
+                        if root.board-id != "": Button { text: @tr("Save Key"); clicked => { root.board-action("export"); } }
+                        if root.board-id != "": Button { text: @tr("New key"); clicked => { root.board-confirm = "rotate"; } }
+                    }
+                    if root.board-confirm != "": Row {
+                        Text { text: @tr("Replace key?"); vertical-alignment: center; }
+                        Button { text: @tr("Cancel"); clicked => { root.board-confirm = ""; } }
+                        Button { text: @tr("OK"); clicked => { root.board-action(root.board-confirm); } }
+                    }
+                    if root.board-error: Caption { text: @tr("Key operation failed"); color: SettingsStyle.error; }
+                }
                 Section {
                     title: "MCP";
                     footer: root.mcp-enabled ? "http://127.0.0.1:" + root.mcp-port + "/mcp" : "";

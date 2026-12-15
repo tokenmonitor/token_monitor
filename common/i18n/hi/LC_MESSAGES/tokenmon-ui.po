@@ -1388,3 +1388,21 @@ msgstr "सभी प्रदाता"
 
 msgid "Most used models"
 msgstr "सबसे अधिक उपयोग किए गए मॉडल"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "प्रदाता और मॉडल के अनुसार दैनिक टोकन संख्या, ऐप संस्करण, प्लेटफ़ॉर्म और सार्वजनिक आईडी tokenmon.xyz के साथ साझा करें।"
+
+msgid "Key backups are unencrypted."
+msgstr "कुंजी के बैकअप एन्क्रिप्ट नहीं होते।"
+
+msgid "Import key"
+msgstr "कुंजी आयात करें"
+
+msgid "New key"
+msgstr "नई कुंजी"
+
+msgid "Replace key?"
+msgstr "कुंजी बदलें?"
+
+msgid "Key operation failed"
+msgstr "कुंजी से जुड़ी कार्रवाई विफल रही"

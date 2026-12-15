@@ -1388,3 +1388,21 @@ msgstr "Tots els proveïdors"
 
 msgid "Most used models"
 msgstr "Models més utilitzats"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Comparteix amb tokenmon.xyz el recompte diari de tokens per proveïdor i model, la versió de l’aplicació, la plataforma i l’ID públic."
+
+msgid "Key backups are unencrypted."
+msgstr "Les còpies de la clau no estan xifrades."
+
+msgid "Import key"
+msgstr "Importa la clau"
+
+msgid "New key"
+msgstr "Clau nova"
+
+msgid "Replace key?"
+msgstr "Vols substituir la clau?"
+
+msgid "Key operation failed"
+msgstr "Ha fallat l’operació amb la clau"

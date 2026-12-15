@@ -6503,7 +6503,10 @@ name = "tokenmon-app"
 version = "1.16.0"
 dependencies = [
  "chrono",
+ "hex",
  "reqwest",
+ "ring",
+ "serde_json",
  "tempfile",
  "thiserror 2.0.21",
  "tokenmon-core",
@@ -6522,6 +6525,7 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "url",
+ "zeroize",
 ]
 
 [[package]]

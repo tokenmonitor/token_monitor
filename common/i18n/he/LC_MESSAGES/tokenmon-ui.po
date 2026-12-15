@@ -1388,3 +1388,21 @@ msgstr "כל הספקים"
 
 msgid "Most used models"
 msgstr "המודלים הנפוצים ביותר"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "שיתוף מספר הטוקנים היומי לפי ספק ומודל, גרסת האפליקציה, הפלטפורמה והמזהה הציבורי עם tokenmon.xyz."
+
+msgid "Key backups are unencrypted."
+msgstr "גיבויי המפתח אינם מוצפנים."
+
+msgid "Import key"
+msgstr "ייבוא מפתח"
+
+msgid "New key"
+msgstr "מפתח חדש"
+
+msgid "Replace key?"
+msgstr "להחליף מפתח?"
+
+msgid "Key operation failed"
+msgstr "פעולת המפתח נכשלה"

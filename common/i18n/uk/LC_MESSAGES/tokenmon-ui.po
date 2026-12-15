@@ -1388,3 +1388,21 @@ msgstr "Усі постачальники"
 
 msgid "Most used models"
 msgstr "Найуживаніші моделі"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Надсилати на tokenmon.xyz добову кількість токенів за постачальником і моделлю, версію застосунку, платформу й публічний ID."
+
+msgid "Key backups are unencrypted."
+msgstr "Резервні копії ключа не зашифровано."
+
+msgid "Import key"
+msgstr "Імпорт ключа"
+
+msgid "New key"
+msgstr "Новий ключ"
+
+msgid "Replace key?"
+msgstr "Замінити ключ?"
+
+msgid "Key operation failed"
+msgstr "Помилка операції з ключем"

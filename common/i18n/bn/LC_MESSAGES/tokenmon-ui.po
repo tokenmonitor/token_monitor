@@ -1388,3 +1388,21 @@ msgstr "সব প্রদানকারী"
 
 msgid "Most used models"
 msgstr "সবচেয়ে বেশি ব্যবহৃত মডেল"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "প্রদানকারী ও মডেল অনুযায়ী দৈনিক টোকেন সংখ্যা, অ্যাপের সংস্করণ, প্ল্যাটফর্ম ও পাবলিক আইডি tokenmon.xyz-এর সঙ্গে শেয়ার করুন।"
+
+msgid "Key backups are unencrypted."
+msgstr "কী-এর ব্যাকআপ এনক্রিপ্ট করা হয় না।"
+
+msgid "Import key"
+msgstr "কী আমদানি"
+
+msgid "New key"
+msgstr "নতুন কী"
+
+msgid "Replace key?"
+msgstr "কী বদলাবেন?"
+
+msgid "Key operation failed"
+msgstr "কী সংক্রান্ত কাজ ব্যর্থ হয়েছে"

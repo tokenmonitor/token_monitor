@@ -1388,3 +1388,21 @@ msgstr "所有提供商"
 
 msgid "Most used models"
 msgstr "最常用的模型"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "与 tokenmon.xyz 分享按提供商和模型统计的每日令牌数、应用版本、平台和公开 ID。"
+
+msgid "Key backups are unencrypted."
+msgstr "密钥备份未加密。"
+
+msgid "Import key"
+msgstr "导入密钥"
+
+msgid "New key"
+msgstr "新密钥"
+
+msgid "Replace key?"
+msgstr "替换密钥？"
+
+msgid "Key operation failed"
+msgstr "密钥操作失败"

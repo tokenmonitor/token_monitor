@@ -1388,3 +1388,21 @@ msgstr "Kõik pakkujad"
 
 msgid "Most used models"
 msgstr "Enim kasutatud mudelid"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Jaga saidiga tokenmon.xyz päevaseid tokenite arve teenusepakkuja ja mudeli kaupa, rakenduse versiooni, platvormi ja avalikku ID-d."
+
+msgid "Key backups are unencrypted."
+msgstr "Võtme varukoopiad ei ole krüptitud."
+
+msgid "Import key"
+msgstr "Impordi võti"
+
+msgid "New key"
+msgstr "Uus võti"
+
+msgid "Replace key?"
+msgstr "Kas asendada võti?"
+
+msgid "Key operation failed"
+msgstr "Võtmetoiming nurjus"

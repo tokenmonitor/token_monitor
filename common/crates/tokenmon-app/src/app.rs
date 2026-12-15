@@ -99,6 +99,12 @@ impl App {
             inputs.version,
         ));
         let model = AppModel::new(registry, Arc::clone(&settings), handle.clone());
+        let board = Arc::new(crate::leaderboard::Board::open(
+            vault.clone(),
+            settings.file(),
+        ));
+        let _ = model.leaderboard.set(board.clone());
+        model.on_quit(move || board.stop());
         let control = Arc::new(crate::mcp_service::McpControl::new(vault, settings.file()));
         let _ = model.mcp.set(control.clone());
         model.on_quit(move || control.stop());
@@ -142,7 +148,14 @@ impl App {
         self.model.start_all();
         let control = self.model.mcp.get().cloned();
         let handler = self.mcp_handler.clone();
+        let board = self.model.leaderboard.get().cloned();
+        let history = self.model.registry().history();
         vec![
+            self.handle.spawn(async move {
+                if let Some(board) = board {
+                    board.run(history).await;
+                }
+            }),
             self.handle.spawn(async move {
                 if let Some(control) = control {
                     control.run(handler).await;

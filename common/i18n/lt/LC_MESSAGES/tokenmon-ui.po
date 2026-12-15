@@ -1388,3 +1388,21 @@ msgstr "Visi teikėjai"
 
 msgid "Most used models"
 msgstr "Dažniausiai naudojami modeliai"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Bendrinkite su tokenmon.xyz kasdienį žetonų skaičių pagal teikėją ir modelį, programos versiją, platformą ir viešą ID."
+
+msgid "Key backups are unencrypted."
+msgstr "Rakto atsarginės kopijos nešifruojamos."
+
+msgid "Import key"
+msgstr "Importuoti raktą"
+
+msgid "New key"
+msgstr "Naujas raktas"
+
+msgid "Replace key?"
+msgstr "Pakeisti raktą?"
+
+msgid "Key operation failed"
+msgstr "Rakto operacija nepavyko"

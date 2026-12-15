@@ -1388,3 +1388,21 @@ msgstr "Semua penyedia"
 
 msgid "Most used models"
 msgstr "Model paling banyak digunakan"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Kongsi bilangan token harian mengikut penyedia dan model, versi aplikasi, platform dan ID awam dengan tokenmon.xyz."
+
+msgid "Key backups are unencrypted."
+msgstr "Sandaran kunci tidak disulitkan."
+
+msgid "Import key"
+msgstr "Import kunci"
+
+msgid "New key"
+msgstr "Kunci baharu"
+
+msgid "Replace key?"
+msgstr "Ganti kunci?"
+
+msgid "Key operation failed"
+msgstr "Operasi kunci gagal"

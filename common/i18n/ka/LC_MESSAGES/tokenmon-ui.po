@@ -1388,3 +1388,21 @@ msgstr "ყველა პროვაიდერი"
 
 msgid "Most used models"
 msgstr "ყველაზე ხშირად გამოყენებული მოდელები"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "გაუზიარეთ tokenmon.xyz-ს ტოკენების დღიური რაოდენობა პროვაიდერისა და მოდელის მიხედვით, აპის ვერსია, პლატფორმა და საჯარო ID."
+
+msgid "Key backups are unencrypted."
+msgstr "გასაღების სარეზერვო ასლები დაუშიფრავია."
+
+msgid "Import key"
+msgstr "გასაღების იმპორტი"
+
+msgid "New key"
+msgstr "ახალი გასაღები"
+
+msgid "Replace key?"
+msgstr "შეიცვალოს გასაღები?"
+
+msgid "Key operation failed"
+msgstr "გასაღების ოპერაცია ვერ შესრულდა"

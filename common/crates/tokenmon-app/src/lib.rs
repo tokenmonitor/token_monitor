@@ -13,6 +13,7 @@ pub mod app;
 pub mod daily;
 pub mod flush;
 pub mod language;
+pub mod leaderboard;
 pub mod logging;
 pub mod mcp;
 pub mod mcp_service;

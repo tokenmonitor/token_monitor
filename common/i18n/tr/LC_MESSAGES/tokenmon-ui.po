@@ -1388,3 +1388,21 @@ msgstr "Tüm sağlayıcılar"
 
 msgid "Most used models"
 msgstr "En çok kullanılan modeller"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Sağlayıcıya ve modele göre günlük token sayılarını, uygulama sürümünü, platformu ve herkese açık kimliği tokenmon.xyz ile paylaşın."
+
+msgid "Key backups are unencrypted."
+msgstr "Anahtar yedekleri şifrelenmez."
+
+msgid "Import key"
+msgstr "Anahtarı içe aktar"
+
+msgid "New key"
+msgstr "Yeni anahtar"
+
+msgid "Replace key?"
+msgstr "Anahtar değiştirilsin mi?"
+
+msgid "Key operation failed"
+msgstr "Anahtar işlemi başarısız"

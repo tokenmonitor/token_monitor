@@ -1388,3 +1388,21 @@ msgstr "Όλοι οι πάροχοι"
 
 msgid "Most used models"
 msgstr "Μοντέλα με τη μεγαλύτερη χρήση"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Μοιραστείτε με το tokenmon.xyz τα ημερήσια πλήθη token ανά πάροχο και μοντέλο, την έκδοση εφαρμογής, την πλατφόρμα και το δημόσιο ID."
+
+msgid "Key backups are unencrypted."
+msgstr "Τα αντίγραφα κλειδιού δεν είναι κρυπτογραφημένα."
+
+msgid "Import key"
+msgstr "Εισαγωγή κλειδιού"
+
+msgid "New key"
+msgstr "Νέο κλειδί"
+
+msgid "Replace key?"
+msgstr "Αντικατάσταση κλειδιού;"
+
+msgid "Key operation failed"
+msgstr "Αποτυχία ενέργειας κλειδιού"

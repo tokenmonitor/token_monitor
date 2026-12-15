@@ -1388,3 +1388,21 @@ msgstr "Barcha provayderlar"
 
 msgid "Most used models"
 msgstr "Eng ko‘p ishlatilgan modellar"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Provayder va model boʻyicha kunlik token soni, ilova versiyasi, platforma va ochiq ID ni tokenmon.xyz bilan ulashing."
+
+msgid "Key backups are unencrypted."
+msgstr "Kalitning zaxira nusxalari shifrlanmaydi."
+
+msgid "Import key"
+msgstr "Kalitni import qilish"
+
+msgid "New key"
+msgstr "Yangi kalit"
+
+msgid "Replace key?"
+msgstr "Kalit almashtirilsinmi?"
+
+msgid "Key operation failed"
+msgstr "Kalit amali bajarilmadi"

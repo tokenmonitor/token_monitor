@@ -1388,3 +1388,21 @@ msgstr "Visi pakalpojumu sniedzēji"
 
 msgid "Most used models"
 msgstr "Visbiežāk izmantotie modeļi"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Kopīgojiet ar tokenmon.xyz dienas žetonu skaitu pēc pakalpojumu sniedzēja un modeļa, lietotnes versiju, platformu un publisko ID."
+
+msgid "Key backups are unencrypted."
+msgstr "Atslēgas dublējumi nav šifrēti."
+
+msgid "Import key"
+msgstr "Importēt atslēgu"
+
+msgid "New key"
+msgstr "Jauna atslēga"
+
+msgid "Replace key?"
+msgstr "Aizstāt atslēgu?"
+
+msgid "Key operation failed"
+msgstr "Darbība ar atslēgu neizdevās"

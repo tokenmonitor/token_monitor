@@ -1388,3 +1388,21 @@ msgstr "Kaikki palveluntarjoajat"
 
 msgid "Most used models"
 msgstr "Käytetyimmät mallit"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Jaa päivittäiset tokenimäärät palveluntarjoajittain ja malleittain, sovellusversio, alusta ja julkinen tunniste tokenmon.xyz-palveluun."
+
+msgid "Key backups are unencrypted."
+msgstr "Avaimen varmuuskopioita ei salata."
+
+msgid "Import key"
+msgstr "Tuo avain"
+
+msgid "New key"
+msgstr "Uusi avain"
+
+msgid "Replace key?"
+msgstr "Korvataanko avain?"
+
+msgid "Key operation failed"
+msgstr "Avaintoiminto epäonnistui"

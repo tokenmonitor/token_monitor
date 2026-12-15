@@ -1388,3 +1388,21 @@ msgstr "Všetci poskytovatelia"
 
 msgid "Most used models"
 msgstr "Najpoužívanejšie modely"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Zdieľajte s tokenmon.xyz denné počty tokenov podľa poskytovateľa a modelu, verziu aplikácie, platformu a verejné ID."
+
+msgid "Key backups are unencrypted."
+msgstr "Zálohy kľúča nie sú šifrované."
+
+msgid "Import key"
+msgstr "Importovať kľúč"
+
+msgid "New key"
+msgstr "Nový kľúč"
+
+msgid "Replace key?"
+msgstr "Nahradiť kľúč?"
+
+msgid "Key operation failed"
+msgstr "Operácia s kľúčom zlyhala"

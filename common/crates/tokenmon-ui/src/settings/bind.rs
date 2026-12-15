@@ -147,6 +147,7 @@ pub fn create_settings_window(
     apply_screen(&w, &vm.screen());
     wire(&w, &vm);
     wire_report(&w, &vm);
+    wire_board(&w, &vm);
     wire_mcp(&w, &vm);
     Ok(w)
 }
@@ -161,6 +162,8 @@ pub fn apply_theme(w: &SettingsWindow, theme: tokenmon_core::AppTheme) {
 /// external status changes such as a completed sign-in).
 pub fn refresh(w: &SettingsWindow, vm: &SettingsViewModel) {
     apply_screen(w, &vm.screen());
+    w.set_board_confirm(SharedString::new());
+    update_board(w, vm);
     w.set_mcp_secret(SharedString::new());
     update_mcp(w, vm);
     if w.get_current_tab() == 3 {
@@ -322,6 +325,38 @@ fn update_report(w: &SettingsWindow, vm: &SettingsViewModel) {
             .collect(),
     ));
     w.set_top_models(lines(data.models.into_iter().take(5).collect()));
+}
+
+fn update_board(w: &SettingsWindow, vm: &SettingsViewModel) {
+    let (on, id) = vm.host.board_status();
+    w.set_board_enabled(on);
+    w.set_board_id(id.into());
+}
+
+fn wire_board(w: &Rc<SettingsWindow>, vm: &Arc<SettingsViewModel>) {
+    update_board(w, vm);
+    let weak = w.as_weak();
+    let model = vm.clone();
+    w.on_board_action(move |action| {
+        let Some(w) = weak.upgrade() else {
+            return;
+        };
+        w.set_board_confirm(SharedString::new());
+        w.set_board_error(false);
+        let path = match action.as_str() {
+            "export" => rfd::FileDialog::new()
+                .set_file_name("TokenMon-private.key")
+                .save_file(),
+            "import" => rfd::FileDialog::new().pick_file(),
+            _ => None,
+        };
+        if matches!(action.as_str(), "export" | "import") && path.is_none() {
+            return;
+        }
+        let ok = model.host.board_action(action.as_str(), path.as_deref());
+        update_board(&w, &model);
+        w.set_board_error(!ok);
+    });
 }
 
 fn update_mcp(w: &SettingsWindow, vm: &SettingsViewModel) {

@@ -1388,3 +1388,21 @@ msgstr "Tất cả nhà cung cấp"
 
 msgid "Most used models"
 msgstr "Mô hình được sử dụng nhiều nhất"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Chia sẻ với tokenmon.xyz số token hằng ngày theo nhà cung cấp và mô hình, phiên bản ứng dụng, nền tảng và ID công khai."
+
+msgid "Key backups are unencrypted."
+msgstr "Bản sao lưu khóa không được mã hóa."
+
+msgid "Import key"
+msgstr "Nhập khóa"
+
+msgid "New key"
+msgstr "Khóa mới"
+
+msgid "Replace key?"
+msgstr "Thay khóa?"
+
+msgid "Key operation failed"
+msgstr "Thao tác với khóa thất bại"

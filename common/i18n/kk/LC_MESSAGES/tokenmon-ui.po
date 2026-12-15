@@ -1388,3 +1388,21 @@ msgstr "Барлық провайдерлер"
 
 msgid "Most used models"
 msgstr "Ең көп қолданылатын модельдер"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Провайдер мен модель бойынша күнделікті токен санын, қолданба нұсқасын, платформаны және ашық ID-ді tokenmon.xyz сайтымен бөлісіңіз."
+
+msgid "Key backups are unencrypted."
+msgstr "Кілттің сақтық көшірмелері шифрланбайды."
+
+msgid "Import key"
+msgstr "Кілтті импорттау"
+
+msgid "New key"
+msgstr "Жаңа кілт"
+
+msgid "Replace key?"
+msgstr "Кілт ауыстырылсын ба?"
+
+msgid "Key operation failed"
+msgstr "Кілт әрекеті орындалмады"

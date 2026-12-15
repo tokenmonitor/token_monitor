@@ -1388,3 +1388,21 @@ msgstr "ผู้ให้บริการทั้งหมด"
 
 msgid "Most used models"
 msgstr "โมเดลที่ใช้มากที่สุด"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "แชร์จำนวนโทเคนรายวันแยกตามผู้ให้บริการและโมเดล เวอร์ชันแอป แพลตฟอร์ม และ ID สาธารณะกับ tokenmon.xyz"
+
+msgid "Key backups are unencrypted."
+msgstr "ไฟล์สำรองคีย์ไม่ได้เข้ารหัส"
+
+msgid "Import key"
+msgstr "นำเข้าคีย์"
+
+msgid "New key"
+msgstr "คีย์ใหม่"
+
+msgid "Replace key?"
+msgstr "แทนที่คีย์ไหม"
+
+msgid "Key operation failed"
+msgstr "ดำเนินการกับคีย์ไม่สำเร็จ"

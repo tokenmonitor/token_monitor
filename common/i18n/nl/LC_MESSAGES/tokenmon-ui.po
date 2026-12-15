@@ -1388,3 +1388,21 @@ msgstr "Alle aanbieders"
 
 msgid "Most used models"
 msgstr "Meest gebruikte modellen"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Deel dagelijkse tokenaantallen per aanbieder en model, appversie, platform en openbare ID met tokenmon.xyz."
+
+msgid "Key backups are unencrypted."
+msgstr "Sleutelback-ups zijn niet versleuteld."
+
+msgid "Import key"
+msgstr "Sleutel importeren"
+
+msgid "New key"
+msgstr "Nieuwe sleutel"
+
+msgid "Replace key?"
+msgstr "Sleutel vervangen?"
+
+msgid "Key operation failed"
+msgstr "Sleutelbewerking mislukt"

@@ -1388,3 +1388,21 @@ msgstr "모든 제공업체"
 
 msgid "Most used models"
 msgstr "가장 많이 사용한 모델"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "제공업체 및 모델별 일일 토큰 수, 앱 버전, 플랫폼과 공개 ID를 tokenmon.xyz에 공유합니다."
+
+msgid "Key backups are unencrypted."
+msgstr "키 백업은 암호화되지 않습니다."
+
+msgid "Import key"
+msgstr "키 가져오기"
+
+msgid "New key"
+msgstr "새 키"
+
+msgid "Replace key?"
+msgstr "키를 교체할까요?"
+
+msgid "Key operation failed"
+msgstr "키 작업 실패"

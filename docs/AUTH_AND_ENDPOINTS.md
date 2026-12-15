@@ -301,3 +301,11 @@ Send JSON-RPC 2.0 using POST with `Content-Type: application/json` and `Authoriz
 * `best_provider` ranks available pools by headroom. `get_history` accepts `provider` and 1–30 days (default 7). It uses the UTC token archive where available and otherwise falls back to local daily charts.
 
 A client with the bearer can read usage, plan and model information even for cached history. The server exposes no provider credentials, prompts or account emails. It cannot trigger refreshes or edit settings.
+
+## Public leaderboard
+
+Reporting defaults to off. Settings → Data → tokenmon.xyz/leaderboard creates an Ed25519 key in the vault on first opt-in. A backup contains `tokenmon-ed25519-v1:` followed by the 32-byte seed in hexadecimal. Keep the file secret. Anyone holding it can sign as your installation. Importing a backup does not transfer the exporting installation’s consent.
+
+The client sends signed JSON to `https://tokenmon.xyz/api/v1/stats` with redirects disabled. The signature covers `tokenmon.xyz/v1/stats`, one NUL byte and the exact request body. The public key and signature use hexadecimal in `X-TokenMon-Key` and `X-TokenMon-Signature`. The body contains a Unix timestamp, UTC day, platform, app version and at most 64 provider/model token totals. Only the static model catalog supplies public labels. Unknowns share an `other` bucket. Cloudflare receives the network IP for rate limiting. The queue omits IP, platform and version.
+
+Each opt-in, import or rotation starts with the next full UTC day. The app checks hourly while enabled, covering up to 28 completed days. Restarts can resend cumulative daily counts. The server retains the maximum for each installation, day, provider and model. Totals may include overlapping sources. Public rankings show the first 16 hexadecimal digits of the public key and a seven-day total. Weekly reports aggregate by provider and model. Disabling submissions or rotating the key does not remove past data.

@@ -1388,3 +1388,21 @@ msgstr "Alla leverantörer"
 
 msgid "Most used models"
 msgstr "Mest använda modeller"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Dela dagliga tokenantal per leverantör och modell, appversion, plattform och offentligt ID med tokenmon.xyz."
+
+msgid "Key backups are unencrypted."
+msgstr "Säkerhetskopior av nyckeln är okrypterade."
+
+msgid "Import key"
+msgstr "Importera nyckel"
+
+msgid "New key"
+msgstr "Ny nyckel"
+
+msgid "Replace key?"
+msgstr "Ersätta nyckeln?"
+
+msgid "Key operation failed"
+msgstr "Nyckelåtgärden misslyckades"

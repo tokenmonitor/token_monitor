@@ -1388,3 +1388,21 @@ msgstr "Tous les fournisseurs"
 
 msgid "Most used models"
 msgstr "Modèles les plus utilisés"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Partager avec tokenmon.xyz les totaux quotidiens de jetons par fournisseur et modèle, la version de l’application, la plateforme et l’identifiant public."
+
+msgid "Key backups are unencrypted."
+msgstr "Les sauvegardes de la clé ne sont pas chiffrées."
+
+msgid "Import key"
+msgstr "Importer la clé"
+
+msgid "New key"
+msgstr "Nouvelle clé"
+
+msgid "Replace key?"
+msgstr "Remplacer la clé ?"
+
+msgid "Key operation failed"
+msgstr "Échec de l’opération sur la clé"

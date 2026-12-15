@@ -1388,3 +1388,21 @@ msgstr "Minden szolgáltató"
 
 msgid "Most used models"
 msgstr "Leggyakrabban használt modellek"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Napi tokenszám szolgáltatónként és modellenként, alkalmazásverzió, platform és nyilvános azonosító megosztása a tokenmon.xyz oldallal."
+
+msgid "Key backups are unencrypted."
+msgstr "A kulcs biztonsági másolatai titkosítatlanok."
+
+msgid "Import key"
+msgstr "Kulcs importálása"
+
+msgid "New key"
+msgstr "Új kulcs"
+
+msgid "Replace key?"
+msgstr "Lecseréli a kulcsot?"
+
+msgid "Key operation failed"
+msgstr "A kulcsművelet sikertelen"

@@ -1388,3 +1388,21 @@ msgstr "Allir veitendur"
 
 msgid "Most used models"
 msgstr "Mest notuðu líkön"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Deildu daglegum fjölda tóka eftir þjónustuaðila og líkani, útgáfu forrits, kerfi og opinberu auðkenni með tokenmon.xyz."
+
+msgid "Key backups are unencrypted."
+msgstr "Afrit lykils eru ódulkóðuð."
+
+msgid "Import key"
+msgstr "Flytja inn lykil"
+
+msgid "New key"
+msgstr "Nýr lykill"
+
+msgid "Replace key?"
+msgstr "Skipta um lykil?"
+
+msgid "Key operation failed"
+msgstr "Aðgerð á lykli mistókst"

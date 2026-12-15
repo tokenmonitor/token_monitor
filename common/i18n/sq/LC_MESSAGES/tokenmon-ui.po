@@ -1388,3 +1388,21 @@ msgstr "Të gjithë ofruesit"
 
 msgid "Most used models"
 msgstr "Modelet më të përdorura"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Ndani me tokenmon.xyz numrin ditor të tokenëve sipas ofruesit dhe modelit, versionin e aplikacionit, platformën dhe ID-në publike."
+
+msgid "Key backups are unencrypted."
+msgstr "Kopjet rezervë të çelësit nuk janë të enkriptuara."
+
+msgid "Import key"
+msgstr "Importo çelësin"
+
+msgid "New key"
+msgstr "Çelës i ri"
+
+msgid "Replace key?"
+msgstr "Të zëvendësohet çelësi?"
+
+msgid "Key operation failed"
+msgstr "Veprimi me çelësin dështoi"

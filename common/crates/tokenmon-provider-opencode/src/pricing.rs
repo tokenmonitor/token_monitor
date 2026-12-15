@@ -183,3 +183,20 @@ pub fn estimate(provider_id: &str, model_id: &str, tokens: Tokens) -> f64 {
 pub fn estimate_catalog(model_id: &str, tokens: Tokens) -> f64 {
     catalog_rates(model_id).map_or(0.0, |r| r.value(tokens))
 }
+
+/// Return only a label from the compiled public catalog, never a custom alias.
+pub fn public_model_id(id: &str) -> Option<&'static str> {
+    let name = id.rsplit('/').next()?;
+    GO_RATES
+        .iter()
+        .chain(ZEN_RATES)
+        .chain(FALLBACK_RATES)
+        .find_map(|(label, _)| {
+            (name == *label
+                && label.len() <= 96
+                && label
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b"-._:".contains(&b)))
+            .then_some(*label)
+        })
+}

@@ -1388,3 +1388,21 @@ msgstr "همهٔ ارائه‌دهندگان"
 
 msgid "Most used models"
 msgstr "پرکاربردترین مدل‌ها"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "تعداد روزانهٔ توکن‌ها به تفکیک ارائه‌دهنده و مدل، نسخهٔ برنامه، پلتفرم و شناسهٔ عمومی را با tokenmon.xyz به اشتراک بگذارید."
+
+msgid "Key backups are unencrypted."
+msgstr "نسخه‌های پشتیبان کلید رمزگذاری نمی‌شوند."
+
+msgid "Import key"
+msgstr "وارد کردن کلید"
+
+msgid "New key"
+msgstr "کلید جدید"
+
+msgid "Replace key?"
+msgstr "کلید جایگزین شود؟"
+
+msgid "Key operation failed"
+msgstr "عملیات کلید ناموفق بود"

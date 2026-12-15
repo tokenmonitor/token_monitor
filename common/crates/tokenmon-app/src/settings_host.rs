@@ -245,6 +245,27 @@ impl AppHost {
 }
 
 impl SettingsHost for AppHost {
+    fn board_status(&self) -> (bool, String) {
+        self.parts
+            .model
+            .leaderboard
+            .get()
+            .map_or_else(Default::default, |b| b.status())
+    }
+    fn board_action(&self, action: &str, path: Option<&Path>) -> bool {
+        let Some(board) = self.parts.model.leaderboard.get() else {
+            return false;
+        };
+        match action {
+            "on" => board.enable(true),
+            "off" => board.enable(false),
+            "rotate" => board.rotate(),
+            "import" => path.is_some_and(|p| board.import(p)),
+            "export" => path.is_some_and(|p| board.export(p)),
+            _ => false,
+        }
+    }
+
     fn mcp_status(&self) -> (bool, u16, u16) {
         self.parts
             .model

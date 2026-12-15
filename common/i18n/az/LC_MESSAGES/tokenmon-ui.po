@@ -1388,3 +1388,21 @@ msgstr "Bütün provayderlər"
 
 msgid "Most used models"
 msgstr "Ən çox istifadə olunan modellər"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Provayder və model üzrə gündəlik token sayını, tətbiq versiyasını, platformanı və açıq ID-ni tokenmon.xyz ilə paylaşın."
+
+msgid "Key backups are unencrypted."
+msgstr "Açarın ehtiyat nüsxələri şifrələnmir."
+
+msgid "Import key"
+msgstr "Açarı idxal et"
+
+msgid "New key"
+msgstr "Yeni açar"
+
+msgid "Replace key?"
+msgstr "Açar dəyişdirilsin?"
+
+msgid "Key operation failed"
+msgstr "Açar əməliyyatı alınmadı"

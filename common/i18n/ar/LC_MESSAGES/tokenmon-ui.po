@@ -1388,3 +1388,21 @@ msgstr "كل المزوّدين"
 
 msgid "Most used models"
 msgstr "أكثر النماذج استخدامًا"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "شارك أعداد الرموز اليومية حسب المزوّد والنموذج وإصدار التطبيق والمنصة والمعرّف العام مع tokenmon.xyz."
+
+msgid "Key backups are unencrypted."
+msgstr "نسخ المفاتيح الاحتياطية غير مشفرة."
+
+msgid "Import key"
+msgstr "استيراد مفتاح"
+
+msgid "New key"
+msgstr "مفتاح جديد"
+
+msgid "Replace key?"
+msgstr "استبدال المفتاح؟"
+
+msgid "Key operation failed"
+msgstr "فشلت عملية المفتاح"

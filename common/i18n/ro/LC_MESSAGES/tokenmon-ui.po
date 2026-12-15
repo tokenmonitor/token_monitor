@@ -1388,3 +1388,21 @@ msgstr "Toți furnizorii"
 
 msgid "Most used models"
 msgstr "Cele mai utilizate modele"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Trimite către tokenmon.xyz numărul zilnic de tokenuri pe furnizor și model, versiunea aplicației, platforma și ID-ul public."
+
+msgid "Key backups are unencrypted."
+msgstr "Copiile cheii nu sunt criptate."
+
+msgid "Import key"
+msgstr "Importă cheia"
+
+msgid "New key"
+msgstr "Cheie nouă"
+
+msgid "Replace key?"
+msgstr "Înlocuiești cheia?"
+
+msgid "Key operation failed"
+msgstr "Operația cu cheia a eșuat"

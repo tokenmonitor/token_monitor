@@ -1388,3 +1388,21 @@ msgstr "Alle udbydere"
 
 msgid "Most used models"
 msgstr "Mest brugte modeller"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Del daglige tokental pr. udbyder og model, appversion, platform og offentligt ID med tokenmon.xyz."
+
+msgid "Key backups are unencrypted."
+msgstr "Sikkerhedskopier af nøglen er ukrypterede."
+
+msgid "Import key"
+msgstr "Importér nøgle"
+
+msgid "New key"
+msgstr "Ny nøgle"
+
+msgid "Replace key?"
+msgstr "Erstat nøgle?"
+
+msgid "Key operation failed"
+msgstr "Nøglehandlingen mislykkedes"
