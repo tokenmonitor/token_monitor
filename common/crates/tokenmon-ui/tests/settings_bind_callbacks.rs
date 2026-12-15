@@ -16,8 +16,15 @@ use tokenmon_ui::settings::fake::{FixedSaveDialog, HostCall, InMemorySettings, R
 use tokenmon_ui::settings::{ExportFormat, SettingsBackend, SettingsSnapshot, SettingsViewModel};
 
 struct TestPlatform;
+thread_local! {
+    static ELAPSED: std::cell::Cell<std::time::Duration> = const { std::cell::Cell::new(std::time::Duration::ZERO) };
+}
 
 impl Platform for TestPlatform {
+    fn duration_since_start(&self) -> std::time::Duration {
+        ELAPSED.get()
+    }
+
     fn create_window_adapter(&self) -> Result<Rc<dyn WindowAdapter>, slint::PlatformError> {
         Ok(MinimalSoftwareWindow::new(RepaintBufferType::NewBuffer))
     }
@@ -89,6 +96,8 @@ fn test_settings_callbacks_route_to_view_model() {
     assert_eq!(settings.snapshot().threshold_percent, 50.0);
 
     check_openrouter_save_clears_draft_only_when_accepted();
+    data_controls();
+    language_and_theme();
 }
 
 /// A saved OpenRouter key clears the draft; a rejected one keeps it.
@@ -112,4 +121,140 @@ fn check_openrouter_save_clears_draft_only_when_accepted() {
     w.set_openrouter_draft("sk-or-v1-bad".into());
     w.invoke_openrouter_save("sk-or-v1-bad".into());
     assert_eq!(w.get_openrouter_draft().as_str(), "sk-or-v1-bad");
+}
+
+/// Open Data, page and filter reports, and exercise MCP changes without binding a port.
+fn data_controls() {
+    use slint::Model;
+    use std::sync::atomic::Ordering;
+    use tokenmon_core::storage::tokens::TokenRow;
+    use tokenmon_ui::settings::bind::{refresh, select_opening_tab};
+    let f = common::fixture(None);
+    let vm = Arc::new(SettingsViewModel::new(
+        f.settings.clone(),
+        f.host.clone(),
+        f.dialog.clone(),
+    ));
+    let w = create_settings_window(vm.clone()).unwrap();
+    select_opening_tab(&w, &vm);
+    w.set_current_tab(0);
+    refresh(&w, &vm);
+    let date = chrono::NaiveDate::from_ymd_opt(2026, 12, 1).unwrap();
+    *f.host.tokens.lock().unwrap() = (0..10)
+        .map(|i| TokenRow {
+            day: date + chrono::Days::new(i),
+            provider: ProviderId::Claude,
+            model: "test".to_owned(),
+            tokens: 42,
+        })
+        .collect();
+    w.set_current_tab(3);
+    refresh(&w, &vm);
+    assert_eq!(w.get_trend().row_count(), 7);
+    assert!(w.get_has_older());
+    w.set_report_page(1);
+    w.invoke_update_report();
+    assert_eq!(w.get_trend().row_count(), 3);
+    assert!(!w.get_has_older());
+    w.set_report_page(0);
+    for period in 0..=2 {
+        w.set_report_period(period);
+        for provider in 0..=4 {
+            w.set_report_provider(provider);
+            w.invoke_update_report();
+            assert_eq!(
+                w.get_token_total().as_str(),
+                if provider <= 1 { "420" } else { "0" }
+            );
+        }
+    }
+    w.invoke_export_tokens("unknown".into());
+    w.invoke_export_tokens("csv".into());
+    assert_eq!(f.dialog.requested.lock().unwrap().len(), 1);
+    assert_eq!(w.get_token_error().as_str(), "");
+    w.set_board_confirm("rotate".into());
+    w.invoke_board_action("on".into());
+    assert!(w.get_board_error());
+    assert_eq!(w.get_board_confirm().as_str(), "");
+    assert!(!w.get_board_enabled());
+    w.invoke_reveal_mcp();
+    assert_eq!(w.get_mcp_secret().as_str(), "");
+    for raw in ["bad", "0", "65536"] {
+        w.invoke_configure_mcp(true, raw.into(), false);
+        assert!(w.get_mcp_error());
+        assert!(!w.get_mcp_enabled());
+    }
+    w.invoke_configure_mcp(true, "48888".into(), false);
+    assert!(w.get_mcp_enabled());
+    assert!(!w.get_mcp_ready());
+    assert!(!w.get_mcp_error());
+    *f.host.listener.lock().unwrap() = Some((true, 48888, 48888));
+    w.invoke_check_mcp();
+    assert!(w.get_mcp_ready());
+    w.set_mcp_secret("stale".into());
+    f.host.refuse.store(true, Ordering::SeqCst);
+    w.invoke_configure_mcp(true, "1".into(), true);
+    assert_eq!(w.get_mcp_secret().as_str(), "");
+    assert!(w.get_mcp_ready());
+    f.host.refuse.store(false, Ordering::SeqCst);
+    w.invoke_configure_mcp(true, "1".into(), true);
+    assert!(!w.get_mcp_ready());
+    assert_eq!(w.get_mcp_port().as_str(), "48888");
+    assert_eq!(f.host.questions.lock().unwrap().len(), 2);
+    w.invoke_configure_mcp(false, "".into(), false);
+    assert!(!w.get_mcp_enabled());
+    *f.host.listener.lock().unwrap() = Some((true, 48888, 48888));
+    ELAPSED.set(std::time::Duration::from_millis(380));
+    slint::platform::update_timers_and_animations();
+    assert!(w.get_mcp_ready());
+}
+
+/// Invalid dropdown indices must preserve the last valid selection.
+fn language_and_theme() {
+    use tokenmon_ui::settings::{ProductCategory, SettingsChange};
+    let f = common::fixture(None);
+    let vm = Arc::new(SettingsViewModel::new(
+        f.settings.clone(),
+        f.host.clone(),
+        f.dialog.clone(),
+    ));
+    let w = create_settings_window(vm.clone()).unwrap();
+    w.invoke_theme_changed(2);
+    w.invoke_language_changed(1);
+    for i in [-1, 9999] {
+        w.invoke_theme_changed(i);
+        w.invoke_language_changed(i);
+    }
+    let snap = f.settings.snapshot();
+    assert_eq!(snap.language, tokenmon_core::i18n::LOCALES[0].code);
+    assert_eq!(
+        snap.theme_preference,
+        tokenmon_core::settings::ThemePreference::ALL[2]
+    );
+    w.invoke_language_changed(0);
+    assert_eq!(f.settings.snapshot().language, "");
+    f.settings
+        .apply(SettingsChange::ProductVisible(ProductCategory::Voice, true));
+    assert!(
+        f.settings
+            .snapshot()
+            .visible_products
+            .contains(&ProductCategory::Voice)
+    );
+    let order = f.settings.snapshot().provider_order;
+    f.settings.apply(SettingsChange::MoveProvider {
+        moving: ProviderId::Overview,
+        target: ProviderId::Grok,
+    });
+    assert_eq!(f.settings.snapshot().provider_order, order);
+    let single = Arc::new(InMemorySettings::new(SettingsSnapshot {
+        enabled_providers: [ProviderId::Grok].into_iter().collect(),
+        selected_provider: ProviderId::Grok,
+        ..Default::default()
+    }));
+    let model = SettingsViewModel::new(single.clone(), f.host.clone(), f.dialog.clone());
+    model.set_provider_enabled("claude", false);
+    model.set_provider_enabled("claude", true);
+    model.set_provider_enabled("grok", false);
+    assert_eq!(single.snapshot().selected_provider, ProviderId::Overview);
 }

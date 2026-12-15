@@ -630,3 +630,19 @@ fn test_tooltip_with_title_rules() {
     assert!(t.ends_with(" \u{2026}"), "{t}");
     assert!(t.encode_utf16().count() <= TOOLTIP_MAX_UTF16, "{t}");
 }
+
+/// PNG export preserves dimensions, transparency and channel order.
+#[test]
+fn tray_png_round_trip() {
+    let icon = TrayBitmap {
+        size: 2,
+        rgba: vec![0, 0, 0, 0, 255, 0, 0, 255, 0, 255, 0, 128, 0, 0, 255, 64],
+    };
+    let png = icon.to_png();
+    let image = tiny_skia::Pixmap::decode_png(&png).expect("valid icon");
+    assert_eq!((image.width(), image.height()), (2, 2));
+    assert_eq!(
+        image.data(),
+        &[0, 0, 0, 0, 255, 0, 0, 255, 0, 128, 0, 128, 0, 0, 64, 64]
+    );
+}

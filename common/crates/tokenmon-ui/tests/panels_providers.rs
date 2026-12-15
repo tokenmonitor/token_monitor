@@ -1092,3 +1092,32 @@ fn test_openrouter_key_entry() {
     assert_eq!(w.panel.message.as_deref(), Some("No usage data yet."));
     assert!(w.key_entry.is_some());
 }
+
+/// Mixed priced/unpriced OpenCode usage is approximate. An exact OpenRouter
+/// bill must not inherit the estimate prefix.
+#[test]
+fn partial_and_exact_costs_are_distinct() {
+    let mut oc = oc_snap();
+    oc.models[0].is_cost_unpriced = true;
+    let card = build_opencode(
+        &OpenCodeInput {
+            status: status(),
+            snapshot: Some(oc),
+        },
+        &ctx(),
+    )
+    .usage
+    .unwrap()
+    .models
+    .unwrap();
+    assert_eq!(card.rows[0].cost_text, "~$1.50");
+    let mut or = or_snap();
+    or.models[0].is_cost_estimated = false;
+    let card = build_openrouter(&or_input(Some(or), status()), &ctx())
+        .panel
+        .usage
+        .unwrap()
+        .models
+        .unwrap();
+    assert_eq!(card.rows[0].cost_text, "$1.00");
+}

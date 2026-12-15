@@ -386,3 +386,23 @@ fn test_tab_provider_resolves_cells_and_rejects_invalid_coordinates() {
     assert_eq!(tab_provider(&rows, 0, 99), None, "column out of range");
     assert_eq!(tab_provider(&rows, 5, 0), None, "row out of range");
 }
+
+/// A stale Gemini sample still belongs to the CLI. An OpenRouter snapshot
+/// with a budget but missing the balance should not invent a credit caption.
+#[test]
+fn partial_overview_metadata() {
+    let mut g = card(ProviderId::Gemini);
+    g.needs_sign_in = true;
+    g.has_snapshot = true;
+    assert!(build_card(&g, &ctx()).sign_in.is_none());
+    g.has_snapshot = false;
+    assert_eq!(
+        build_card(&g, &ctx()).sign_in.unwrap().1,
+        CardAction::SelectTab(ProviderId::Gemini)
+    );
+    let mut r = card(ProviderId::OpenRouter);
+    r.has_snapshot = true;
+    r.has_budget_source = true;
+    r.remaining_usd = None;
+    assert!(build_card(&r, &ctx()).caption.is_none());
+}

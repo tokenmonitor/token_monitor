@@ -120,6 +120,8 @@ pub enum HostCall {
 /// [`SettingsHost`] that records calls and serves a scripted [`HostStatus`].
 #[derive(Debug, Default)]
 pub struct RecordingHost {
+    /// Scripted listener state (enabled, configured port, bound port).
+    pub listener: Mutex<Option<(bool, u16, u16)>>,
     /// Scripted daily history for report and export tests.
     pub tokens: Mutex<Vec<tokenmon_core::storage::tokens::TokenRow>>,
     /// Status returned by `status()`; tests mutate it between calls.
@@ -154,6 +156,16 @@ impl RecordingHost {
 }
 
 impl SettingsHost for RecordingHost {
+    fn mcp_status(&self) -> (bool, u16, u16) {
+        self.listener
+            .lock()
+            .expect("listener")
+            .unwrap_or((false, 47291, 0))
+    }
+    fn configure_mcp(&self, enabled: bool, port: u16, _rotate: bool) -> bool {
+        *self.listener.lock().expect("listener") = Some((enabled, port, 0));
+        true
+    }
     fn token_rows(&self) -> (Vec<tokenmon_core::storage::tokens::TokenRow>, bool) {
         (self.tokens.lock().expect("tokens").clone(), false)
     }

@@ -118,3 +118,13 @@ fn test_card_without_items_has_no_chips() {
     assert!(card.chips.is_empty());
     assert_eq!(card.chips_height, 0.0);
 }
+
+/// Individually finite costs can overflow their sum or the legend's integer range.
+#[test]
+fn overflow_cannot_produce_nan_or_saturated_percentages() {
+    let huge = [f64::MAX, f64::MAX];
+    assert_eq!(segment_percents(&huge), vec![0.0, 0.0]);
+    assert_eq!(pool_percents(&huge), vec![0, 0]);
+    assert_eq!(pool_percents(&[f64::from(u32::MAX), 1.0]), vec![0, 0]);
+    assert_eq!(pool_percents(&[0.1]), vec![0]);
+}
