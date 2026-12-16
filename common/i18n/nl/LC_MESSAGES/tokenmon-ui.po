@@ -237,9 +237,6 @@ msgstr "Niet meer tonen"
 msgid "Down {}, {}"
 msgstr "Omlaag {}, {}"
 
-msgid "Download, verify, and install TokenMon {}"
-msgstr "TokenMon {} downloaden, verifiëren en installeren"
-
 msgid "Edit"
 msgstr "Bewerken"
 

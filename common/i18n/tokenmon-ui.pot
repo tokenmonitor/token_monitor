@@ -319,10 +319,6 @@ msgstr ""
 msgid "Down {}, {}"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/common.rs:427
-msgid "Download, verify, and install TokenMon {}"
-msgstr ""
-
 #: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:835 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:842 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:866
 msgid "Edit"
 msgstr ""
@@ -667,7 +663,7 @@ msgstr ""
 msgid "No credit limit — {} spent on this key"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/checker.rs:297
+#: common/crates/tokenmon-core/src/update/checker.rs:303
 msgid "No installer was published — opening the release page."
 msgstr ""
 
@@ -1335,7 +1331,7 @@ msgstr ""
 msgid "The release has no app zip."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/checker.rs:305
+#: common/crates/tokenmon-core/src/update/checker.rs:311
 msgid "The release has no checksum to verify — opening the release page."
 msgstr ""
 
@@ -1387,11 +1383,11 @@ msgstr ""
 msgid "Theme"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/checker.rs:312
+#: common/crates/tokenmon-core/src/update/checker.rs:318
 msgid "This build has no version number to check against — opening the release page."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/checker.rs:200
+#: common/crates/tokenmon-core/src/update/checker.rs:206
 msgid "This build has no version number to compare."
 msgstr ""
 
@@ -1431,7 +1427,7 @@ msgstr ""
 msgid "TokenMon Alert"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/checker.rs:295 common/crates/tokenmon-core/src/update/error.rs:73
+#: common/crates/tokenmon-core/src/update/checker.rs:301 common/crates/tokenmon-core/src/update/error.rs:73
 msgid "TokenMon cannot replace itself from this folder."
 msgstr ""
 
@@ -1467,7 +1463,7 @@ msgstr ""
 msgid "TokenMon keeps your sign-in encrypted in the system keyring, but none is running. Install gnome-keyring (GNOME, Cinnamon, MATE, Xfce) or kwalletmanager (KDE), sign in to your desktop again, then try again."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/checker.rs:329
+#: common/crates/tokenmon-core/src/update/checker.rs:335
 msgid "TokenMon {} is installed. Quit and reopen TokenMon to finish."
 msgstr ""
 
@@ -1659,7 +1655,7 @@ msgstr ""
 msgid "You"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/update/checker.rs:235
+#: common/crates/tokenmon-core/src/update/checker.rs:241
 msgid "You're up to date."
 msgstr ""
 

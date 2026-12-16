@@ -237,9 +237,6 @@ msgstr "Daugiau nerodyti"
 msgid "Down {}, {}"
 msgstr "Mažiau {}, {}"
 
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Atsisiųsti, patikrinti ir įdiegti TokenMon {}"
-
 msgid "Edit"
 msgstr "Redaguoti"
 

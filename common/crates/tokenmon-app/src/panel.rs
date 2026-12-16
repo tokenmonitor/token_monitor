@@ -113,8 +113,8 @@ pub enum Action {
     ToggleSection(PanelSection),
     /// Store this OpenRouter key.
     SubmitApiKey(String),
-    /// Install the available update.
-    InstallUpdate,
+    /// Open the platform's download page.
+    OpenDownloadPage,
     /// Open this URL in the default browser.
     OpenUrl(&'static str),
 }
@@ -214,7 +214,7 @@ impl PanelState {
                 Vec::new()
             }
             PanelEvent::SubmitApiKey(key) => vec![Action::SubmitApiKey(key.clone())],
-            PanelEvent::InstallUpdate => vec![Action::InstallUpdate],
+            PanelEvent::OpenDownloadPage => vec![Action::OpenDownloadPage],
             PanelEvent::ManageResets(p) => p
                 .resets_page_url()
                 .map(Action::OpenUrl)

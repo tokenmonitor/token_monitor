@@ -314,8 +314,8 @@ rounded rect radius **12**:
 4. `UpdateAvailableIndicator` (upstream 41924464): only when the update checker has an available release; top padding 10; a
    tinted capsule pill (`PanelPill`: icon, label, caption scale, accent text on 14% accent fill, horizontal padding 8)
    reading `"Update available"` (or `"Installing update…"` while installing), disabled when `!checker.canAct`, tooltip
-   `"Download, verify, and install TokenMon <ver>"` (`"Installing TokenMon <ver>"` while installing); optional
-   `statusMessage` below in caption secondary; click → `performPrimaryAction()`.
+   `"TokenMon <ver> · tokenmon.xyz"` (`"Installing TokenMon <ver>"` while installing); optional
+   `statusMessage` below in caption secondary; click opens the Windows package chooser on tokenmon.xyz.
    Saved resets are a `PanelPill` too: `"Resets available"` + count in the provider accent, on the sign-out row (pill leading,
    sign-out icon trailing) of the ChatGPT, Claude and SuperGrok panels; the tooltip is `"Next expires <EEE dd MMMM h:mma>"`, or
    `"Saved usage-limit resets"` without an expiry. The earlier "Saved resets" card (9a4365ac) no longer exists.

@@ -237,9 +237,6 @@ msgstr "今後は表示しない"
 msgid "Down {}, {}"
 msgstr "{}、{} 減"
 
-msgid "Download, verify, and install TokenMon {}"
-msgstr "TokenMon {} をダウンロード、検証、インストール"
-
 msgid "Edit"
 msgstr "編集"
 

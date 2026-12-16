@@ -237,9 +237,6 @@ msgstr "عدم الإظهار مرة أخرى"
 msgid "Down {}, {}"
 msgstr "انخفاض {}، {}"
 
-msgid "Download, verify, and install TokenMon {}"
-msgstr "تنزيل TokenMon {} والتحقق منه وتثبيته"
-
 msgid "Edit"
 msgstr "تحرير"
 

@@ -42,7 +42,7 @@ pub const APP_BUNDLE_NAME: &str = "TokenMon.app";
 /// ```
 pub fn macos_release_source() -> ReleaseSource {
     ReleaseSource::new(MACOS_TAG_PREFIX, MACOS_ASSET_PREFIX)
-        .with_download_page("https://tokenmon.xyz/support?download=mac")
+        .with_download_page("https://tokenmon.xyz/download.html?platform=mac")
 }
 
 fn archive_err(msg: &str) -> InstallError {

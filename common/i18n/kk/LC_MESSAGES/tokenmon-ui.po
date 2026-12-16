@@ -237,9 +237,6 @@ msgstr "Қайта көрсетпеу"
 msgid "Down {}, {}"
 msgstr "Төмен {}, {}"
 
-msgid "Download, verify, and install TokenMon {}"
-msgstr "TokenMon {} нұсқасын жүктеу, тексеру және орнату"
-
 msgid "Edit"
 msgstr "Өңдеу"
 

@@ -502,21 +502,7 @@ impl Ui {
                 self.render(false);
             }
             Action::OpenUrl(url) => self.updates.open_url(url),
-            Action::InstallUpdate => {
-                let updates = Arc::clone(&self.updates);
-                self.handle.spawn(async move {
-                    let relaunching = updates
-                        .checker
-                        .perform_primary_action(updates.installer.as_ref())
-                        .await;
-                    // The relaunched build waits on our single-instance lock,
-                    // so a scheduled relaunch needs the normal quit path now.
-                    if relaunching {
-                        with_ui(|ui| ui.quit());
-                    }
-                });
-                self.render(false);
-            }
+            Action::OpenDownloadPage => self.updates.checker.open_download_page(),
             Action::SubmitApiKey(key) => {
                 let accepted =
                     commit_api_key(&mut self.state.borrow_mut(), &self.app.sessions, &key);

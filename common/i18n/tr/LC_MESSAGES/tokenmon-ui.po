@@ -237,9 +237,6 @@ msgstr "Bir daha gösterme"
 msgid "Down {}, {}"
 msgstr "Aşağı {}, {}"
 
-msgid "Download, verify, and install TokenMon {}"
-msgstr "TokenMon {} sürümünü indir, doğrula ve yükle"
-
 msgid "Edit"
 msgstr "Düzen"
 

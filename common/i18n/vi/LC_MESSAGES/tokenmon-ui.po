@@ -237,9 +237,6 @@ msgstr "Không hiện lại"
 msgid "Down {}, {}"
 msgstr "Giảm {}, {}"
 
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Tải xuống, xác minh và cài đặt TokenMon {}"
-
 msgid "Edit"
 msgstr "Sửa"
 

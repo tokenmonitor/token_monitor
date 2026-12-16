@@ -112,8 +112,8 @@ impl ReleaseSource {
     /// ```
     /// use tokenmon_core::update::ReleaseSource;
     /// let s = ReleaseSource::new("windows-v", "tokenmon-windows-")
-    ///     .with_download_page("https://tokenmon.xyz/support?download=windows");
-    /// assert_eq!(s.releases_page_url(), "https://tokenmon.xyz/support?download=windows");
+    ///     .with_download_page("https://tokenmon.xyz/download.html?platform=windows");
+    /// assert_eq!(s.releases_page_url(), "https://tokenmon.xyz/download.html?platform=windows");
     /// let bad = ReleaseSource::new("windows-v", "x").with_download_page("file:///etc/passwd");
     /// assert!(bad.releases_page_url().starts_with("https://github.com/"));
     /// ```

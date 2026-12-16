@@ -237,9 +237,6 @@ msgstr "Να μην εμφανιστεί ξανά"
 msgid "Down {}, {}"
 msgstr "Πτώση {}, {}"
 
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Λήψη, επαλήθευση και εγκατάσταση του TokenMon {}"
-
 msgid "Edit"
 msgstr "Επεξεργασία"
 

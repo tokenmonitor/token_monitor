@@ -237,9 +237,6 @@ msgstr "不再显示"
 msgid "Down {}, {}"
 msgstr "下降 {},{}"
 
-msgid "Download, verify, and install TokenMon {}"
-msgstr "下载、验证并安装 TokenMon {}"
-
 msgid "Edit"
 msgstr "编辑"
 

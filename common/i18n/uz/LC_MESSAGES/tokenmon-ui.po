@@ -237,9 +237,6 @@ msgstr "Boshqa ko'rsatilmasin"
 msgid "Down {}, {}"
 msgstr "Pastga {}, {}"
 
-msgid "Download, verify, and install TokenMon {}"
-msgstr "TokenMon {} ni yuklab olish, tekshirish va o‘rnatish"
-
 msgid "Edit"
 msgstr "Tahrirlash"
 

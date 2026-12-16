@@ -59,8 +59,8 @@ pub enum PanelEvent {
     SubmitApiKey(String),
     /// `Replace API Key…` was clicked.
     ReplaceApiKey,
-    /// The "Update available" pill was pressed: install the release.
-    InstallUpdate,
+    /// The "Update available" pill opens the platform's download page.
+    OpenDownloadPage,
     /// The "Resets available" pill was pressed: open the provider's page for
     /// managing saved resets.
     ManageResets(ProviderId),
@@ -113,7 +113,7 @@ pub fn connect_chrome(w: &ui::PanelWindow, handler: &PanelHandler) {
         });
     });
     let h = handler.clone();
-    w.on_update_pill_clicked(move || h(PanelEvent::InstallUpdate));
+    w.on_update_pill_clicked(move || h(PanelEvent::OpenDownloadPage));
     let h = handler.clone();
     w.global::<ui::PanelChrome>()
         .on_quit(move || h(PanelEvent::Quit));

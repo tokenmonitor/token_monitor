@@ -237,9 +237,6 @@ msgstr "Ne jelenjen meg újra"
 msgid "Down {}, {}"
 msgstr "Le {}, {}"
 
-msgid "Download, verify, and install TokenMon {}"
-msgstr "TokenMon {} letöltése, ellenőrzése és telepítése"
-
 msgid "Edit"
 msgstr "Szerkesztés"
 

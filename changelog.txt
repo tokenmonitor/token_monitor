@@ -1,3 +1,6 @@
+TokenMon v1.16.2 2026-12-16
+ - fix:clicking "Update available" opens the package chooser for your operating system on tokenmon.xyz. Settings still offers in-place updates.
+
 TokenMon v1.16.1 2026-12-15
  - change:Daily Budget shows the last seven days through today on every provider panel
  - new:optional signed daily usage reports for the global leaderboard in Settings → Data (off by default, requires separate server deployment)

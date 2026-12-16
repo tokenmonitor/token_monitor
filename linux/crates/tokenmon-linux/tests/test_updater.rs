@@ -190,6 +190,10 @@ async fn test_no_script_means_not_writable() {
 #[test]
 fn test_channel_and_script_location() {
     let source = linux_release_source();
+    assert_eq!(
+        source.releases_page_url(),
+        "https://tokenmon.xyz/download.html?platform=linux"
+    );
     assert_eq!(source.tag_prefix, "linux-v");
     assert_eq!(source.asset_prefix, "tokenmon-linux-");
     assert_eq!(source.archive_extension, "tar.gz");

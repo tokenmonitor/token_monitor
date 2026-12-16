@@ -237,9 +237,6 @@ msgstr "Vis ikke igen"
 msgid "Down {}, {}"
 msgstr "Ned {}, {}"
 
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Hent, bekræft og installér TokenMon {}"
-
 msgid "Edit"
 msgstr "Rediger"
 

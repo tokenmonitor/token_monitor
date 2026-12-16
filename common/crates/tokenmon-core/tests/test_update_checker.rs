@@ -370,3 +370,22 @@ async fn test_hostile_html_url_never_reaches_the_opener() {
         assert_eq!(opened, vec![FALLBACK_PAGE.to_owned()], "{bad}");
     }
 }
+
+/// Even a fully installable update opens the configured chooser from the panel.
+#[tokio::test]
+async fn test_notice_opens_package_chooser_with_installable_asset() {
+    let page = "https://tokenmon.xyz/download.html?platform=windows";
+    let opener = Arc::new(Opener::default());
+    let checker = UpdateChecker::new(
+        ReleaseSource::new("windows-v", "tokenmon-windows-").with_download_page(page),
+        AppVersion::parse("1.5.0"),
+        Arc::new(Settings(AtomicBool::new(true))),
+        Feed::ok(&release(&asset("tokenmon-windows-1.6.0-x64.zip", true))),
+        opener.clone(),
+    );
+    checker.check_now().await;
+    assert!(checker.state().available_release.unwrap().archive.is_some());
+    checker.open_download_page();
+    assert_eq!(*opener.0.lock().unwrap(), [page]);
+    assert!(!checker.state().is_installing);
+}

@@ -359,6 +359,10 @@ fn bundle_checks() {
     assert!(locate_app(&s.work).is_err());
     let source = macos_release_source();
     assert_eq!(
+        source.releases_page_url(),
+        "https://tokenmon.xyz/download.html?platform=mac"
+    );
+    assert_eq!(
         (source.tag_prefix.as_str(), source.asset_prefix.as_str()),
         ("v", "TokenMon-")
     );

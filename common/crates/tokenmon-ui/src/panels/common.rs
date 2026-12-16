@@ -397,8 +397,8 @@ impl SavedResetsVm {
     }
 }
 
-/// "Update available" pill at the bottom of the panel: pressing it installs
-/// the release; the tooltip names the version.
+/// "Update available" pill at the bottom of the panel: pressing it opens
+/// the download page; the tooltip names the version.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct UpdatePillVm {
     /// `Update available`, or `Installing update…` while installing.
@@ -424,7 +424,7 @@ impl UpdatePillVm {
         } else {
             (
                 tr_noop!("Update available"),
-                tr!("Download, verify, and install TokenMon {}", release.version),
+                format!("TokenMon {} · tokenmon.xyz", release.version),
             )
         };
         Some(Self {

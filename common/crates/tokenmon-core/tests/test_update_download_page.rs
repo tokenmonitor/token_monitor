@@ -14,13 +14,13 @@ fn feed() -> &'static [u8] {
 fn test_download_page_replaces_the_github_release_page() {
     let current = AppVersion::parse("1.0.0").expect("version");
     let source = ReleaseSource::new("windows-v", "tokenmon-windows-")
-        .with_download_page("https://tokenmon.xyz/support?download=windows");
+        .with_download_page("https://tokenmon.xyz/download.html?platform=windows");
     let release = newer_release(feed(), &current, &source)
         .expect("parses")
         .expect("newer");
     assert_eq!(
         release.page_url,
-        "https://tokenmon.xyz/support?download=windows"
+        "https://tokenmon.xyz/download.html?platform=windows"
     );
 }
 

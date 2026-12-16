@@ -237,9 +237,6 @@ msgstr "Ära näita uuesti"
 msgid "Down {}, {}"
 msgstr "Alla {}, {}"
 
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Laadi alla, kontrolli ja installi TokenMon {}"
-
 msgid "Edit"
 msgstr "Redigeeri"
 

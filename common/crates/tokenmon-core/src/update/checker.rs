@@ -178,6 +178,12 @@ impl UpdateChecker {
         on
     }
 
+    /// Open the platform's package chooser from the panel notice. The release
+    /// feed cannot override this destination or trigger an installation.
+    pub fn open_download_page(&self) {
+        self.opener.open(&self.source.releases_page_url());
+    }
+
     /// Installs when a release is available, otherwise checks manually.
     /// Returns `true` when the app should quit to finish a relaunch.
     pub async fn perform_primary_action(&self, installer: &dyn UpdateInstaller) -> bool {

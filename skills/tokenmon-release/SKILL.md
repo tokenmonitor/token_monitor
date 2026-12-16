@@ -38,8 +38,8 @@ rights on `tokenmonitor/token_monitor_website`). `make help` lists the tasks:
 Files that must exist: `TokenMon-<v>.pkg` and `TokenMon-<v>.zip` on `v<v>`, `tokenmon-windows-<v>-x64.msi` on
 `windows-v<v>`, and on `linux-v<v>`: `tokenmon-linux-<v>-x86_64.tar.gz`,
 `tokenmon-linux-<v>-aarch64.tar.gz`, `tokenmon_<v>_amd64.deb`, `tokenmon_<v>_arm64.deb`,
-`tokenmon-<v>-1.x86_64.rpm`, `tokenmon-<v>-1.aarch64.rpm` and `SHA256SUMS`. The website matches the Mac and
-Windows names (`pick-asset.js`); renaming one means changing both repos. The Linux installer
+`tokenmon-<v>-1.x86_64.rpm`, `tokenmon-<v>-1.aarch64.rpm` and `SHA256SUMS`. The website matches all three platforms’
+package names, including the Windows portable ZIP (`pick-asset.js`). Renaming one means changing both repos. The Linux installer
 (`linux/packaging/install.sh --update`) reads the tarball and `SHA256SUMS` by these names, so renaming them
 breaks updates of installed copies.
 
@@ -58,8 +58,7 @@ in the tree).
    publishes and verifies. Run the steps one at a time when something needs a
    look. The script refuses a version that is not newer than the current one.
 3. Report: the three release URLs, the website check result, and
-   `https://tokenmon.xyz/download.html?platform=mac|windows`. (The website does not list Linux yet; the
-   Linux release page and `install.sh` are the download path.)
+   `https://tokenmon.xyz/download.html?platform=mac|windows|linux` with the appropriate platform selected.
 
 ## No website deploy
 

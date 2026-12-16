@@ -830,7 +830,10 @@ impl Ui {
                     self.hide_panel();
                     self.updates.open_url(url);
                 }
-                Action::InstallUpdate => self.install_update(),
+                Action::OpenDownloadPage => {
+                    self.hide_panel();
+                    self.updates.checker.open_download_page();
+                }
             }
         }
     }
@@ -945,23 +948,6 @@ impl Ui {
             p.hide();
         }
         self.app.model.sync_menu_open(false);
-    }
-
-    /// Installs the available update; a scheduled relaunch quits this copy.
-    fn install_update(&self) {
-        let updates = Arc::clone(&self.updates);
-        self.handle.spawn(async move {
-            let relaunching = updates
-                .checker
-                .perform_primary_action(updates.installer.as_ref())
-                .await;
-            if relaunching {
-                let _ = slint::invoke_from_event_loop(|| {
-                    let _ = slint::quit_event_loop();
-                });
-            }
-        });
-        self.render(false);
     }
 
     fn show_panel(&self) {

@@ -161,7 +161,7 @@ fn test_update_pill_names_the_version_in_its_tooltip() {
     };
     let pill = UpdatePillVm::from_state(&state).unwrap();
     assert_eq!(pill.label, "Update available");
-    assert_eq!(pill.help, "Download, verify, and install TokenMon 1.14.0");
+    assert_eq!(pill.help, "TokenMon 1.14.0 · tokenmon.xyz");
     assert_eq!(pill.status.as_deref(), Some("Downloading"));
     assert!(pill.enabled);
 }

@@ -237,9 +237,6 @@ msgstr "Ne prikaži več"
 msgid "Down {}, {}"
 msgstr "Dol {}, {}"
 
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Prenesi, preveri in namesti TokenMon {}"
-
 msgid "Edit"
 msgstr "Uredi"
 

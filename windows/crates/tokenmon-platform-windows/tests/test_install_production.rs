@@ -12,6 +12,10 @@ use tokenmon_platform_windows::install::{
 #[test]
 fn test_release_source_is_the_windows_channel() {
     let source = windows_release_source();
+    assert_eq!(
+        source.releases_page_url(),
+        "https://tokenmon.xyz/download.html?platform=windows"
+    );
     assert_eq!(source.tag_prefix, WINDOWS_TAG_PREFIX);
     assert_eq!(source.asset_prefix, WINDOWS_ASSET_PREFIX);
     assert_eq!(WINDOWS_TAG_PREFIX, "windows-v");
