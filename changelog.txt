@@ -1,3 +1,6 @@
+TokenMon v1.16.3 2026-12-16
+ - fix:ChatGPT shows only the usage windows OpenAI reports. Accounts with a single weekly limit now see one Weekly gauge under the Weekly heading.
+
 TokenMon v1.16.2 2026-12-16
  - fix:clicking "Update available" opens the package chooser for your operating system on tokenmon.xyz. Settings still offers in-place updates.
 

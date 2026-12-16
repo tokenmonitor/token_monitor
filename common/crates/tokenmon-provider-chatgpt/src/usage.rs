@@ -27,6 +27,17 @@ impl UsageWindow {
         Percent::clamp(100.0 - self.used_percent)
     }
 
+    /// Both slots can carry a weekly window. Only use the slot as a fallback
+    /// when the duration does not identify a supported pool.
+    fn pool(&self, fallback: UsagePool) -> UsagePool {
+        match self.window_seconds {
+            Some(ChatGptSnapshot::WEEK_SECONDS) => UsagePool::Weekly,
+            Some(1..86_400) => UsagePool::Hourly,
+            Some(seconds) if seconds >= 28 * 86_400 => UsagePool::Monthly,
+            _ => fallback,
+        }
+    }
+
     /// Track label derived from the window length, or `fallback`.
     ///
     /// # Examples
@@ -45,7 +56,7 @@ impl UsageWindow {
             return fallback.to_owned();
         };
         // Integer form of the Swift `hours` switch (exact for every i64).
-        if seconds == 168 * 3600 {
+        if seconds == ChatGptSnapshot::WEEK_SECONDS {
             tokenmon_core::tr!("Weekly")
         } else if seconds == 24 * 3600 {
             tokenmon_core::tr!("Daily")
@@ -68,9 +79,9 @@ pub struct UsageResponse {
     pub allowed: bool,
     /// `limit_reached`, default false.
     pub limit_reached: bool,
-    /// 5-hour window.
+    /// Primary window, which can itself be weekly.
     pub primary: Option<UsageWindow>,
-    /// Weekly window.
+    /// Secondary window, usually weekly.
     pub secondary: Option<UsageWindow>,
     /// Saved Codex limit resets, from `rate_limit_reset_credits.available_count`.
     pub saved_resets: Option<SavedResets>,
@@ -164,9 +175,9 @@ pub struct ChatGptSnapshot {
     pub allowed: bool,
     /// Whether the limit was reached.
     pub limit_reached: bool,
-    /// 5-hour window.
+    /// Primary window, which can itself be weekly.
     pub primary: Option<UsageWindow>,
-    /// Weekly window.
+    /// Secondary window, usually weekly.
     pub secondary: Option<UsageWindow>,
     /// Saved Codex limit resets, when the account has any.
     pub saved_resets: Option<SavedResets>,
@@ -254,11 +265,11 @@ impl ChatGptSnapshot {
         }
     }
 
-    /// Five-hour primary plus weekly secondary pool.
+    /// Combine the actual cadences of the reported windows.
     pub fn usage_pool(&self) -> UsagePool {
         let pools: Vec<UsagePool> = [
-            self.primary.as_ref().map(|_| UsagePool::Hourly),
-            self.secondary.as_ref().map(|_| UsagePool::Weekly),
+            self.primary.as_ref().map(|w| w.pool(UsagePool::Hourly)),
+            self.secondary.as_ref().map(|w| w.pool(UsagePool::Weekly)),
         ]
         .into_iter()
         .flatten()

@@ -552,9 +552,10 @@ Snapshot: `{fetchedAt, planName, allowed, limitReached, primary, secondary}`;
 
 - Signed-out (needsSignIn && no snapshot): header `ChatGPT`; text
   `Sign in to chatgpt.com to load your 5-hour and weekly Codex usage.`; button `Sign In to ChatGPT…`.
-- Main: header `ChatGPT` with trailing meta label `displayPlanName`; card: `Usage Pool …`; track
-  label `primary.label(fallback: "5-Hour Window")` (or `5-Hour Window` if no primary), percent
-  `primary.usedPercent ?? 0`; track `secondary.label(fallback: "Weekly")` uses the secondary percent.
+- Main: header `ChatGPT` with trailing meta label `displayPlanName`. Show one track per reported
+  usage window, including genuine 0% readings. Use the window length for the label and pool title.
+  A weekly primary with no secondary shows only Weekly. If the duration is unavailable, use
+  `5-Hour Window` for the primary and `Weekly` for the secondary.
   Each track uses only its own reset clock: absolute date below the cap, and a countdown at full usage.
   Missing or elapsed reset times are labeled explicitly. If the account-wide `limitReached` flag is
   set but no track is full, show `Limit reached · Window not reported` without assigning it to either

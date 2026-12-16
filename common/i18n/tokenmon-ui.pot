@@ -23,7 +23,7 @@ msgstr ""
 msgid "5-Hour"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:241 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:337 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:340 common/crates/tokenmon-ui/src/panels/gemini.rs:152
+#: common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:241 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:337 common/crates/tokenmon-ui/src/panels/gemini.rs:152 common/crates/tokenmon-ui/src/panels/providers.rs:255
 msgid "5-Hour Window"
 msgstr ""
 
@@ -171,7 +171,7 @@ msgstr ""
 msgid "Close popup"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:360
+#: common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:363
 msgid "Codex access is currently blocked for this account."
 msgstr ""
 
@@ -287,7 +287,7 @@ msgstr ""
 msgid "Cut"
 msgstr ""
 
-#: common/crates/tokenmon-provider-chatgpt/src/usage.rs:51 common/crates/tokenmon-ui/ui/settings/settings.slint:998
+#: common/crates/tokenmon-provider-chatgpt/src/usage.rs:62 common/crates/tokenmon-ui/ui/settings/settings.slint:998
 msgid "Daily"
 msgstr ""
 
@@ -523,7 +523,7 @@ msgstr ""
 msgid "Limit reached · Resets in {}"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:364
+#: common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:367
 msgid "Limit reached · Window not reported"
 msgstr ""
 
@@ -675,7 +675,7 @@ msgstr ""
 msgid "No session cookies found. Finish signing in, then click Capture Session."
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/common.rs:229 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:427 common/crates/tokenmon-ui/ui/settings/settings.slint:1008
+#: common/crates/tokenmon-ui/src/panels/common.rs:229 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:427 common/crates/tokenmon-ui/ui/panels/chatgpt.slint:36 common/crates/tokenmon-ui/ui/settings/settings.slint:1008
 msgid "No usage data yet."
 msgstr ""
 
@@ -1559,7 +1559,7 @@ msgstr ""
 msgid "Usage Pool Weekly"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/usage/pool.rs:61 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:256 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:358 common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:98
+#: common/crates/tokenmon-core/src/usage/pool.rs:61 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:256 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:361 common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:98
 msgid "Usage Pool {}"
 msgstr ""
 
@@ -1619,7 +1619,7 @@ msgstr ""
 msgid "Wednesday"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/usage/pool.rs:46 common/crates/tokenmon-provider-chatgpt/src/usage.rs:49 common/crates/tokenmon-provider-claude/src/usage.rs:382 common/crates/tokenmon-provider-opencode/src/snapshot.rs:41
+#: common/crates/tokenmon-core/src/usage/pool.rs:46 common/crates/tokenmon-provider-chatgpt/src/usage.rs:60 common/crates/tokenmon-provider-claude/src/usage.rs:382 common/crates/tokenmon-provider-opencode/src/snapshot.rs:41
 msgid "Weekly"
 msgstr ""
 
@@ -1831,11 +1831,11 @@ msgstr ""
 msgid "{}, {}: {} {}, {}"
 msgstr ""
 
-#: common/crates/tokenmon-provider-chatgpt/src/usage.rs:55
+#: common/crates/tokenmon-provider-chatgpt/src/usage.rs:66
 msgid "{}-Day Window"
 msgstr ""
 
-#: common/crates/tokenmon-provider-chatgpt/src/usage.rs:53
+#: common/crates/tokenmon-provider-chatgpt/src/usage.rs:64
 msgid "{}-Hour Window"
 msgstr ""
 

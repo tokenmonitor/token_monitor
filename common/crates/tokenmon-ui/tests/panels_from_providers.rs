@@ -9,7 +9,10 @@ use tokenmon_provider_cursor::{CursorPoolUsage, CursorSnapshot, PoolKind};
 use tokenmon_provider_grok::models::{ProductUsage, WeeklyUsageSnapshot};
 use tokenmon_provider_grokbot::{GrokbotEntitlement, GrokbotSnapshot};
 use tokenmon_provider_opencode::snapshot::{OpenCodeSnapshot, WindowKind, WindowUsage};
-use tokenmon_ui::panels::claude_chatgpt::{ChatGptSnapshotInput, ClaudeSnapshotInput};
+use tokenmon_ui::panels::claude_chatgpt::{
+    ChatGptInput, ChatGptSnapshotInput, ClaudeSnapshotInput, build_chatgpt,
+};
+use tokenmon_ui::panels::common::{PanelContext, ProviderStatus};
 use tokenmon_ui::panels::grok::GrokSnapshotInput;
 use tokenmon_ui::panels::grokbot_cursor::{CursorSnapshotInput, GrokbotSnapshotInput};
 use tokenmon_ui::panels::opencode_openrouter::{OpenCodeSnapshotInput, OpenCodeWindowKind};
@@ -215,5 +218,38 @@ fn test_opencode_model_rows_use_display_name_and_palette() {
             "xai/grok-4",
             tokenmon_ui::panels::opencode_openrouter::ORANGE
         )
+    );
+}
+
+/// A weekly primary with no secondary used to produce two Weekly gauges
+/// under an Hourly title. Exercise parsing through the shared panel model.
+#[test]
+fn test_chatgpt_weekly_primary_renders_once() {
+    let response = tokenmon_provider_chatgpt::parse_usage(br#"{
+        "plan_type":"prolite","rate_limit":{
+            "primary_window":{"used_percent":19,"limit_window_seconds":604800,"reset_at":"2026-07-20T09:30:00Z"},
+            "secondary_window":null
+        }
+    }"#).unwrap();
+    let snapshot = ChatGptSnapshot::new(response, now());
+    let input = ChatGptInput {
+        status: ProviderStatus::default(),
+        snapshot: Some(ChatGptSnapshotInput::from(&snapshot)),
+    };
+    let panel = build_chatgpt(
+        &input,
+        &PanelContext {
+            now: now(),
+            calendar: Calendar::utc(),
+        },
+    );
+    let usage = panel.usage.unwrap();
+    assert_eq!(usage.pool_title, "Usage Pool Weekly");
+    assert_eq!(usage.tracks.len(), 1);
+    assert_eq!(usage.tracks[0].label, "Weekly");
+    assert_eq!(usage.tracks[0].used_text, "19% Used");
+    assert_eq!(
+        usage.tracks[0].caption.as_deref(),
+        Some("Resets Mon 20 July 9:30am")
     );
 }

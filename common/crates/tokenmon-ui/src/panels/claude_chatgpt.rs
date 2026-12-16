@@ -273,9 +273,9 @@ pub struct ChatGptSnapshotInput {
     pub plan_name: String,
     /// `Usage Pool X`.
     pub pool_name: String,
-    /// Primary (5-hour) window.
+    /// Primary window, which can itself be weekly.
     pub primary: Option<WindowInput>,
-    /// Secondary (weekly) window.
+    /// Secondary window, usually weekly.
     pub secondary: Option<WindowInput>,
     /// Limit reached flag.
     pub limit_reached: bool,
@@ -332,26 +332,29 @@ pub fn build_chatgpt(input: &ChatGptInput, ctx: &PanelContext) -> PanelVm<ChatGp
     };
     let accent = ProviderId::ChatGpt.panel_accent();
     let mut tracks = Vec::with_capacity(2);
-    let (plabel, pused) = match &snap.primary {
-        Some(w) => (
-            w.label.clone().unwrap_or_else(|| tr!("5-Hour Window")),
-            w.used_percent.unwrap_or(0.0),
-        ),
-        None => (tr!("5-Hour Window"), 0.0),
-    };
-    let pcap = ctx.limit_reset_caption(snap.primary.as_ref().and_then(|w| w.resets_at), pused);
-    tracks.push(TrackVm::new(&plabel, pused, accent, pcap));
-    // The Weekly track is always drawn, "0% Used" when the window is missing.
-    let secondary = snap.secondary.as_ref();
-    let sused = secondary.and_then(|w| w.used_percent).unwrap_or(0.0);
-    tracks.push(TrackVm::new(
-        &secondary
-            .and_then(|w| w.label.clone())
-            .unwrap_or_else(|| tr!("Weekly")),
-        sused,
-        accent,
-        ctx.limit_reset_caption(secondary.and_then(|w| w.resets_at), sused),
-    ));
+    let mut unattributed = snap.limit_reached;
+    for (window, fallback) in [
+        (&snap.primary, tr_noop!("5-Hour Window")),
+        (&snap.secondary, tr_noop!("Weekly")),
+    ] {
+        let Some(window) = window else { continue };
+        let Some(used) = window.used_percent else {
+            continue;
+        };
+        let label = window
+            .label
+            .clone()
+            .unwrap_or_else(|| tokenmon_core::i18n::tr(fallback).into_owned());
+        tracks.push(TrackVm::new(
+            &label,
+            used,
+            accent,
+            ctx.limit_reset_caption(window.resets_at, used),
+        ));
+        if used >= 100.0 {
+            unattributed = false;
+        }
+    }
     PanelVm::with_usage(
         header.with_meta(Some(snap.plan_name.clone())),
         ChatGptUsage {
@@ -360,7 +363,7 @@ pub fn build_chatgpt(input: &ChatGptInput, ctx: &PanelContext) -> PanelVm<ChatGp
             blocked_text: (!snap.allowed).then_some(tr_noop!(
                 "Codex access is currently blocked for this account."
             )),
-            unattributed_limit: (snap.limit_reached && pused < 100.0 && sused < 100.0)
+            unattributed_limit: unattributed
                 .then_some(tr_noop!("Limit reached · Window not reported")),
             daily: snap.daily.as_ref().and_then(|d| build_daily_budget(d, ctx)),
             footer: FooterVm::standard(s, ctx, ProviderId::ChatGpt, ProviderId::ChatGpt)

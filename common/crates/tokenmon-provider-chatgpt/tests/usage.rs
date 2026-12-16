@@ -236,6 +236,23 @@ fn test_chatgpt_pools() {
         secondary,
         saved_resets: None,
     };
+    let timed = |seconds| {
+        Some(UsageWindow {
+            window_seconds: Some(seconds),
+            ..window(19.0)
+        })
+    };
+    assert_eq!(snap(timed(604_800), None).usage_pool(), UsagePool::Weekly);
+    assert_eq!(snap(None, timed(18_000)).usage_pool(), UsagePool::Hourly);
+    assert_eq!(snap(timed(18_000), None).usage_pool(), UsagePool::Hourly);
+    assert_eq!(
+        snap(timed(604_800), timed(18_000)).usage_pool(),
+        UsagePool::Mixed
+    );
+    assert_eq!(
+        snap(timed(30 * 86_400), None).usage_pool(),
+        UsagePool::Monthly
+    );
     assert_eq!(
         snap(Some(window(10.0)), Some(window(20.0))).usage_pool(),
         UsagePool::Mixed

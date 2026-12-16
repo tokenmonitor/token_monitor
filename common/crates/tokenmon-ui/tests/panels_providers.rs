@@ -562,11 +562,8 @@ fn test_chatgpt_limit_reached_and_blocked() {
         u.tracks[0].caption.as_deref(),
         Some("Resets Wed 15 July 3:00pm")
     );
-    // The Weekly track is always drawn, empty when the window is missing.
-    assert_eq!(u.tracks.len(), 2);
-    assert_eq!(u.tracks[1].label, "Weekly");
-    assert_eq!(u.tracks[1].used_text, "0% Used");
-    assert!(u.tracks[1].caption.is_none());
+    assert_eq!(u.tracks.len(), 1);
+    assert_eq!(u.tracks[0].label, "5-Hour Window");
     assert!(u.blocked_text.is_none());
 }
 
@@ -585,14 +582,32 @@ fn test_chatgpt_limit_reached_without_primary() {
     )
     .usage
     .unwrap();
-    assert_eq!(u.tracks.len(), 2);
-    assert_eq!(u.tracks[0].used_text, "0% Used");
-    assert!(u.tracks[0].caption.is_none());
+    assert!(u.tracks.is_empty());
     assert_eq!(
         u.unattributed_limit,
         Some("Limit reached · Window not reported")
     );
-    assert_eq!(u.tracks[1].label, "Weekly");
+}
+
+#[test]
+fn test_chatgpt_preserves_zero_usage_and_skips_missing_percentages() {
+    let mut s = chatgpt_snap();
+    s.primary.as_mut().unwrap().used_percent = None;
+    s.secondary.as_mut().unwrap().label = None;
+    s.secondary.as_mut().unwrap().used_percent = Some(0.0);
+    let usage = build_chatgpt(
+        &ChatGptInput {
+            status: status(),
+            snapshot: Some(s),
+        },
+        &ctx(),
+    )
+    .usage
+    .unwrap();
+    assert_eq!(usage.tracks.len(), 1);
+    assert_eq!(usage.tracks[0].label, "Weekly");
+    assert_eq!(usage.tracks[0].used_text, "0% Used");
+    assert!(usage.unattributed_limit.is_some());
 }
 
 #[test]
