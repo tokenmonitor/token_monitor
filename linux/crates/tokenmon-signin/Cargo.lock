@@ -1681,7 +1681,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-signin"
-version = "1.16.1"
+version = "1.16.2"
 dependencies = [
  "gtk",
  "tokenmon-signin-protocol",
@@ -1691,7 +1691,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-signin-protocol"
-version = "1.16.1"
+version = "1.16.2"
 dependencies = [
  "serde",
  "serde_json",

@@ -729,14 +729,14 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-signin"
-version = "1.16.1"
+version = "1.16.2"
 dependencies = [
  "tokenmon-signin-protocol",
 ]
 
 [[package]]
 name = "tokenmon-signin-protocol"
-version = "1.16.1"
+version = "1.16.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -745,7 +745,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-signin-webkit40"
-version = "1.16.1"
+version = "1.16.2"
 dependencies = [
  "gtk",
  "soup2",
