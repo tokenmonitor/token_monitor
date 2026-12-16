@@ -1403,3 +1403,18 @@ msgstr "Sleutel vervangen?"
 
 msgid "Key operation failed"
 msgstr "Sleutelbewerking mislukt"
+
+msgid "At risk"
+msgstr "In gevaar"
+
+msgid "Donate"
+msgstr "Doneren"
+
+msgid "Full week"
+msgstr "Hele week"
+
+msgid "Last 7 days"
+msgstr "Laatste 7 dagen"
+
+msgid "On track"
+msgstr "Op schema"

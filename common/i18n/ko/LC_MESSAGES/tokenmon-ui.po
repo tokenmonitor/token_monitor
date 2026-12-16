@@ -1403,3 +1403,18 @@ msgstr "키를 교체할까요?"
 
 msgid "Key operation failed"
 msgstr "키 작업 실패"
+
+msgid "At risk"
+msgstr "부족 위험"
+
+msgid "Donate"
+msgstr "기부하기"
+
+msgid "Full week"
+msgstr "전체 주"
+
+msgid "Last 7 days"
+msgstr "최근 7일"
+
+msgid "On track"
+msgstr "순조로움"

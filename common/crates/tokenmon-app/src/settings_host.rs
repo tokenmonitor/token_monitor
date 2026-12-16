@@ -329,6 +329,10 @@ impl SettingsHost for AppHost {
         result.map_err(|e| e.to_string())
     }
 
+    fn donate(&self) {
+        self.parts.updates.open_url(crate::SUPPORT_URL);
+    }
+
     fn update_primary_action(&self) {
         let updates = Arc::clone(&self.parts.updates);
         let quit = Arc::clone(&self.parts.quit);

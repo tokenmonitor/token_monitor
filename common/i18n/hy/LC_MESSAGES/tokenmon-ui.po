@@ -1403,3 +1403,18 @@ msgstr "Փոխարինե՞լ բանալին։"
 
 msgid "Key operation failed"
 msgstr "Բանալու գործողությունը ձախողվեց"
+
+msgid "At risk"
+msgstr "Վտանգի տակ"
+
+msgid "Donate"
+msgstr "Նվիրաբերել"
+
+msgid "Full week"
+msgstr "Ամբողջ շաբաթը"
+
+msgid "Last 7 days"
+msgstr "Վերջին 7 օրը"
+
+msgid "On track"
+msgstr "Ըստ պլանի"

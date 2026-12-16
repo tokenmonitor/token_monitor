@@ -1403,3 +1403,18 @@ msgstr "Ersätta nyckeln?"
 
 msgid "Key operation failed"
 msgstr "Nyckelåtgärden misslyckades"
+
+msgid "At risk"
+msgstr "I riskzonen"
+
+msgid "Donate"
+msgstr "Donera"
+
+msgid "Full week"
+msgstr "Hela veckan"
+
+msgid "Last 7 days"
+msgstr "Senaste 7 dagar"
+
+msgid "On track"
+msgstr "Enligt plan"

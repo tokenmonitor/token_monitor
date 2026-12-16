@@ -1403,3 +1403,18 @@ msgstr "কী বদলাবেন?"
 
 msgid "Key operation failed"
 msgstr "কী সংক্রান্ত কাজ ব্যর্থ হয়েছে"
+
+msgid "At risk"
+msgstr "ঝুঁকিতে"
+
+msgid "Donate"
+msgstr "অনুদান দিন"
+
+msgid "Full week"
+msgstr "পুরো সপ্তাহ"
+
+msgid "Last 7 days"
+msgstr "গত ৭ দিন"
+
+msgid "On track"
+msgstr "ঠিক পথে"

@@ -1403,3 +1403,18 @@ msgstr "Замінити ключ?"
 
 msgid "Key operation failed"
 msgstr "Помилка операції з ключем"
+
+msgid "At risk"
+msgstr "Під загрозою"
+
+msgid "Donate"
+msgstr "Підтримати"
+
+msgid "Full week"
+msgstr "Увесь тиждень"
+
+msgid "Last 7 days"
+msgstr "Останні 7 днів"
+
+msgid "On track"
+msgstr "За планом"

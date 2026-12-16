@@ -1403,3 +1403,18 @@ msgstr "Pakeisti raktą?"
 
 msgid "Key operation failed"
 msgstr "Rakto operacija nepavyko"
+
+msgid "At risk"
+msgstr "Kyla rizika"
+
+msgid "Donate"
+msgstr "Paremti"
+
+msgid "Full week"
+msgstr "Visa savaitė"
+
+msgid "Last 7 days"
+msgstr "Pastarosios 7 d."
+
+msgid "On track"
+msgstr "Pagal planą"

@@ -128,6 +128,7 @@ pub fn daily_input(days: &[DailyBudgetDay], ctx: &ChartContext<'_>) -> Option<Da
     let pace = current.then(|| pace(days, ctx)).flatten();
     Some(DailyBudgetInput {
         week_ending: None,
+        window_days: Vec::new(),
         days: days.iter().map(|d| day_input(d, ctx.calendar)).collect(),
         accent: ctx.provider.panel_accent(),
         noun: ctx.noun,
@@ -154,6 +155,7 @@ pub fn grok_week_input(week: &DailyUsageWeek, ctx: &ChartContext<'_>) -> Option<
     let pace = current.then(|| pace(&bars, ctx)).flatten();
     Some(DailyBudgetInput {
         week_ending: None,
+        window_days: Vec::new(),
         days: bars.iter().map(|d| day_input(d, ctx.calendar)).collect(),
         accent: ProviderId::Grok.panel_accent(),
         noun: AllowanceNoun::Weekly,
@@ -183,6 +185,13 @@ pub fn rolling_input(
         .checked_sub_days(Days::new(u64::from(offset.get().unsigned_abs()) * 7))?;
     let start = end.checked_sub_days(Days::new(6))?;
     let mut chart = load(offset)?;
+    // Keep native dates separate from observations served to MCP/history.
+    chart.window_days = chart
+        .days
+        .iter()
+        .filter(|day| ctx.noun == AllowanceNoun::Monthly || !day.is_prior_window)
+        .cloned()
+        .collect();
     let first = chart.days.first()?.date;
     let last = chart.days.last()?.date;
     // Most windows span seven days. Grokbot can report six or eight,

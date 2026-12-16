@@ -300,6 +300,8 @@ export component CollapsibleSectionHeader inherits Rectangle {
 /// Actions of the panel chrome that are not tied to one provider. `quit` is
 /// the power icon beside the settings cog; the host asks "are you sure?".
 export global PanelChrome {
+    callback donate();
+    in-out property <bool> full-week: false;
     callback quit();
 }
 
@@ -338,8 +340,26 @@ export component ProviderHeaderRow inherits Rectangle {
             }
         }
         Rectangle { min-width: 8px; horizontal-stretch: 1; }
-        if root.trailing != "" && root.trailing-is-version: DigitText { text: root.trailing; color: Theme.tertiary; vertical-alignment: center; }
-        if root.trailing != "" && !root.trailing-is-version: PanelMetaLabel { label: root.trailing; vertical-alignment: center; }
+        if give.has-hover: PanelMetaLabel { label: @tr("Donate"); vertical-alignment: center; }
+        if !give.has-hover && root.trailing != "" && root.trailing-is-version: DigitText { text: root.trailing; color: Theme.tertiary; vertical-alignment: center; }
+        if !give.has-hover && root.trailing != "" && !root.trailing-is-version: PanelMetaLabel { label: root.trailing; vertical-alignment: center; }
+        Rectangle {
+            width: 20px;
+            accessible-role: button;
+            accessible-label: @tr("Donate");
+            Image {
+                source: @image-url("../assets/icons/heart.svg");
+                colorize: give.has-hover ? #ff4774 : (Theme.dark ? #ff829e : #be2453);
+                width: 16px;
+                height: 16px;
+                x: 2px;
+                y: (parent.height - 16px) / 2;
+            }
+            give := TouchArea {
+                mouse-cursor: pointer;
+                clicked => { PanelChrome.donate(); }
+            }
+        }
         Rectangle {
             width: 16px;
             Image {

@@ -1403,3 +1403,18 @@ msgstr "Anahtar değiştirilsin mi?"
 
 msgid "Key operation failed"
 msgstr "Anahtar işlemi başarısız"
+
+msgid "At risk"
+msgstr "Risk altında"
+
+msgid "Donate"
+msgstr "Bağış yap"
+
+msgid "Full week"
+msgstr "Tam hafta"
+
+msgid "Last 7 days"
+msgstr "Son 7 gün"
+
+msgid "On track"
+msgstr "Yolunda"

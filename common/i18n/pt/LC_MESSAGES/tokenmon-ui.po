@@ -1403,3 +1403,18 @@ msgstr "Substituir chave?"
 
 msgid "Key operation failed"
 msgstr "Falha na operação com a chave"
+
+msgid "At risk"
+msgstr "Em risco"
+
+msgid "Donate"
+msgstr "Doar"
+
+msgid "Full week"
+msgstr "Semana inteira"
+
+msgid "Last 7 days"
+msgstr "Últimos 7 dias"
+
+msgid "On track"
+msgstr "No ritmo certo"

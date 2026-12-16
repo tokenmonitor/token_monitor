@@ -167,11 +167,13 @@ impl OpenRouterDailyChart {
         utc: &Calendar<'_>,
         display: &Calendar<'_>,
     ) -> Vec<DailyBudgetDay> {
-        let today = utc.start_of_day(self.now);
-        let first = i64::from(week_offset.get()) * 7 - 6;
+        // Independent caps have no weekly reset. Supply a calendar week
+        // and let the shared rolling view load earlier observations.
+        let monday = DailyBudget::monday_of_week(self.now, utc);
+        let first = i64::from(week_offset.get()) * 7;
         (0..7)
             .filter_map(|o| {
-                let day = utc.add_days(today, first + o)?;
+                let day = utc.add_days(monday, first + o)?;
                 Some(DailyBudgetDay::new(
                     displayed(day, utc, display),
                     self.percent_on(utc.date_of(day)),

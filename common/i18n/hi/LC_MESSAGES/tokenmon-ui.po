@@ -1403,3 +1403,18 @@ msgstr "कुंजी बदलें?"
 
 msgid "Key operation failed"
 msgstr "कुंजी से जुड़ी कार्रवाई विफल रही"
+
+msgid "At risk"
+msgstr "जोखिम में"
+
+msgid "Donate"
+msgstr "दान करें"
+
+msgid "Full week"
+msgstr "पूरा सप्ताह"
+
+msgid "Last 7 days"
+msgstr "पिछले 7 दिन"
+
+msgid "On track"
+msgstr "सही गति"

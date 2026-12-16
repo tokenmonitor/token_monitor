@@ -780,6 +780,8 @@ pub enum FooterKind {
 pub struct DailyBudgetInput {
     /// End of a rolling seven-day page. Missing dates show a dash.
     pub week_ending: Option<NaiveDate>,
+    /// Native period before rolling history is merged and truncated.
+    pub window_days: Vec<DayInput>,
     /// Bars, oldest first.
     pub days: Vec<DayInput>,
     /// Fill color (accent).
@@ -830,6 +832,10 @@ pub struct HoverTokensVm {
 /// One rendered column.
 #[derive(Debug, Clone, PartialEq)]
 pub struct DayBarVm {
+    /// Future date with no observed usage.
+    pub future: bool,
+    /// Whether this date can be fully funded at the current rate, if known.
+    pub covered: Option<bool>,
     /// Fill height in px (0 = no fill drawn).
     pub fill_height: f64,
     /// Fill opacity (0.45 prior window, else 1).
@@ -847,6 +853,12 @@ pub struct DayBarVm {
 /// A rendered daily-budget card.
 #[derive(Debug, Clone, PartialEq)]
 pub struct DailyBudgetVm {
+    /// Alternate provider window, including forecast dates.
+    pub window_bars: Vec<DayBarVm>,
+    /// Date range for the alternate view.
+    pub window_range: String,
+    /// Fraction of today's allowance used, or None for neutral text.
+    pub allowance_used: Option<f64>,
     /// Section title.
     pub title: String,
     /// `%.1f%%` of the daily allowance, when budget > 0.
@@ -920,6 +932,8 @@ fn build_bar(day: &DayInput, input: &DailyBudgetInput) -> DayBarVm {
     };
     let h = geometry::STEM_HEIGHT;
     DayBarVm {
+        future: false,
+        covered: None,
         fill_height: if above_threshold {
             (h * fraction).max(6.0).min(h)
         } else {
@@ -984,6 +998,70 @@ pub fn grok_range_label(first: NaiveDate, last: NaiveDate) -> String {
     )
 }
 
+// A partial day counts as one calendar day, just as it does in pace_headroom.
+// Use the live pool total rather than summing a possibly incomplete local history.
+fn forecast(pace: PaceHeadroom, ahead: i64) -> Option<(bool, f64)> {
+    if pace.daily_budget <= 0.0 || pace.earned <= 0.0 {
+        return None;
+    }
+    let elapsed = (pace.earned / pace.daily_budget).round().max(1.0);
+    let rate = pace.period_consumed / elapsed;
+    let projected = pace.period_consumed + rate * ahead as f64;
+    Some((projected <= 100.0 + 1e-9, rate))
+}
+
+fn window_bar(day: &DayInput, input: &DailyBudgetInput, ctx: &PanelContext) -> DayBarVm {
+    if day.date <= ctx.today() {
+        return build_bar(day, input);
+    }
+    let estimate = input
+        .pace
+        .filter(|pace| {
+            input.show_live_footer
+                && pace
+                    .resets_at
+                    .is_none_or(|reset| day.date < ctx.calendar.date_of(reset))
+        })
+        .and_then(|pace| forecast(pace, (day.date - ctx.today()).num_days()));
+    let covered = estimate.map(|(ok, _)| ok);
+    DayBarVm {
+        future: true,
+        covered,
+        fill_height: 0.0,
+        fill_opacity: 1.0,
+        value_label: match covered {
+            Some(true) => "✓",
+            Some(false) => "×",
+            None => "—",
+        }
+        .into(),
+        weekday: kit_daily::weekday_label(day.date),
+        color: input.accent,
+        hover: HoverVm {
+            title: day.date.format("%A, %b %-d").to_string(),
+            usage_line: estimate.map(|(ok, rate)| {
+                let label = if ok { tr!("On track") } else { tr!("At risk") };
+                format!("{label} · ≈{rate:.1}% / 24h")
+            }),
+            tokens: None,
+        },
+    }
+}
+
+fn allowance_used(input: &DailyBudgetInput, today: NaiveDate) -> Option<f64> {
+    if !input.show_live_footer {
+        return None;
+    }
+    let day = input
+        .days
+        .iter()
+        .find(|d| d.date == today && !d.is_prior_window)?;
+    if input.pace.is_some_and(|p| p.headroom_today <= 0.0) || day.is_over_budget {
+        return Some(1.0);
+    }
+    (day.budget > 0.0).then(|| day.spent / day.budget)
+}
+
 /// Build the daily-budget card, preserving missing dates on rolling pages.
 pub fn build_daily_budget(input: &DailyBudgetInput, ctx: &PanelContext) -> Option<DailyBudgetVm> {
     let today = ctx.today();
@@ -1001,6 +1079,8 @@ pub fn build_daily_budget(input: &DailyBudgetInput, ctx: &PanelContext) -> Optio
                     return build_bar(day, input);
                 }
                 DayBarVm {
+                    future: false,
+                    covered: None,
                     fill_height: 0.0,
                     fill_opacity: 1.0,
                     value_label: "—".into(),
@@ -1023,13 +1103,26 @@ pub fn build_daily_budget(input: &DailyBudgetInput, ctx: &PanelContext) -> Optio
         )
     };
     let budget = days.last().map_or(0.0, |d| d.budget);
+    let range = |first, last| match input.footer_kind {
+        FooterKind::GrokWeek { .. } => grok_range_label(first, last),
+        FooterKind::Generic => range_label(first, last),
+    };
+    let window_range = input
+        .window_days
+        .first()
+        .zip(input.window_days.last())
+        .map_or_else(String::new, |(start, end)| range(start.date, end.date));
     Some(DailyBudgetVm {
+        window_range,
+        window_bars: input
+            .window_days
+            .iter()
+            .map(|day| window_bar(day, input, ctx))
+            .collect(),
+        allowance_used: allowance_used(input, today),
         title: tr!("Daily Budget"),
         allowance_text: (budget > 0.0).then(|| format!("{budget:.1}%")),
-        range_label: match input.footer_kind {
-            FooterKind::GrokWeek { .. } => grok_range_label(first, last),
-            FooterKind::Generic => range_label(first, last),
-        },
+        range_label: range(first, last),
         has_navigation: input.has_navigation,
         can_go_previous: input.has_navigation,
         can_go_next: input.can_go_next,

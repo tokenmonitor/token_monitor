@@ -1403,3 +1403,18 @@ msgstr "Kalit almashtirilsinmi?"
 
 msgid "Key operation failed"
 msgstr "Kalit amali bajarilmadi"
+
+msgid "At risk"
+msgstr "Xavf ostida"
+
+msgid "Donate"
+msgstr "Xayriya"
+
+msgid "Full week"
+msgstr "To‘liq hafta"
+
+msgid "Last 7 days"
+msgstr "Oxirgi 7 kun"
+
+msgid "On track"
+msgstr "Reja bo‘yicha"

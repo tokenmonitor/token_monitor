@@ -179,6 +179,10 @@ async fn test_events_reduce_to_actions() {
         state.handle(&PanelEvent::OpenSettings, &g, &[]),
         vec![Action::OpenSettings]
     );
+    assert_eq!(
+        state.handle(&PanelEvent::Donate, &g, &[]),
+        vec![Action::OpenUrl("https://tokenmon.xyz/support.html")]
+    );
     assert_eq!(state.handle(&PanelEvent::Quit, &g, &[]), vec![Action::Quit]);
     assert_eq!(
         state.handle(&PanelEvent::OpenDownloadPage, &g, &[]),

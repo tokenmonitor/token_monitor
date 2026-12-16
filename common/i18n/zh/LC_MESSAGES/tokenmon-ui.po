@@ -1403,3 +1403,18 @@ msgstr "替换密钥？"
 
 msgid "Key operation failed"
 msgstr "密钥操作失败"
+
+msgid "At risk"
+msgstr "可能不足"
+
+msgid "Donate"
+msgstr "捐赠"
+
+msgid "Full week"
+msgstr "整周"
+
+msgid "Last 7 days"
+msgstr "最近 7 天"
+
+msgid "On track"
+msgstr "进度正常"

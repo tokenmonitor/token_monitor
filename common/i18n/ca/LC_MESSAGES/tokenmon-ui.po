@@ -1403,3 +1403,18 @@ msgstr "Vols substituir la clau?"
 
 msgid "Key operation failed"
 msgstr "Ha fallat l’operació amb la clau"
+
+msgid "At risk"
+msgstr "En risc"
+
+msgid "Donate"
+msgstr "Fes un donatiu"
+
+msgid "Full week"
+msgstr "Setmana sencera"
+
+msgid "Last 7 days"
+msgstr "Últims 7 dies"
+
+msgid "On track"
+msgstr "Al ritme previst"

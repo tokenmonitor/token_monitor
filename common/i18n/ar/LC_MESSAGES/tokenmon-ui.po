@@ -1403,3 +1403,18 @@ msgstr "استبدال المفتاح؟"
 
 msgid "Key operation failed"
 msgstr "فشلت عملية المفتاح"
+
+msgid "At risk"
+msgstr "في خطر"
+
+msgid "Donate"
+msgstr "تبرع"
+
+msgid "Full week"
+msgstr "الأسبوع الكامل"
+
+msgid "Last 7 days"
+msgstr "آخر 7 أيام"
+
+msgid "On track"
+msgstr "ضمن الخطة"

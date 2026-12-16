@@ -325,6 +325,8 @@ pub trait SettingsHost: Send + Sync {
     fn set_desktop_menu(&self, on: bool) -> Result<(), String>;
     /// Runs the update checker's primary action.
     fn update_primary_action(&self);
+    /// Open the donation form.
+    fn donate(&self);
     /// Quits the app.
     fn quit(&self);
     /// Shows the app's one native "Are you sure ...?" dialog with Yes and

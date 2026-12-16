@@ -1403,3 +1403,18 @@ msgstr "Schlüssel ersetzen?"
 
 msgid "Key operation failed"
 msgstr "Schlüsselaktion fehlgeschlagen"
+
+msgid "At risk"
+msgstr "Gefährdet"
+
+msgid "Donate"
+msgstr "Spenden"
+
+msgid "Full week"
+msgstr "Ganze Woche"
+
+msgid "Last 7 days"
+msgstr "Letzte 7 Tage"
+
+msgid "On track"
+msgstr "Im Plan"

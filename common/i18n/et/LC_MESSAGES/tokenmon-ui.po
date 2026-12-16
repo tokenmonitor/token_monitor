@@ -1403,3 +1403,18 @@ msgstr "Kas asendada võti?"
 
 msgid "Key operation failed"
 msgstr "Võtmetoiming nurjus"
+
+msgid "At risk"
+msgstr "Ohus"
+
+msgid "Donate"
+msgstr "Anneta"
+
+msgid "Full week"
+msgstr "Terve nädal"
+
+msgid "Last 7 days"
+msgstr "Viimased 7 päeva"
+
+msgid "On track"
+msgstr "Plaanipärane"

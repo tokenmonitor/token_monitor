@@ -51,6 +51,7 @@ fn test_settings_callbacks_route_to_view_model() {
     w.invoke_launch_at_login_changed(true);
     w.invoke_desktop_menu_changed(true);
     w.invoke_update_action();
+    w.invoke_donate();
     w.invoke_sign_in("grok".into());
     w.invoke_sign_in("not-a-provider".into());
     w.invoke_sign_out("cursor".into());
@@ -66,6 +67,7 @@ fn test_settings_callbacks_route_to_view_model() {
             HostCall::LaunchAtLogin(true),
             HostCall::DesktopMenu(true),
             HostCall::UpdateAction,
+            HostCall::Donate,
             HostCall::SignIn(ProviderId::Grok),
             HostCall::SignOut(ProviderId::Cursor),
             HostCall::SignOutOpenRouter,

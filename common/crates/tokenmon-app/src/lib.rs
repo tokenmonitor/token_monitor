@@ -36,3 +36,6 @@ pub mod startup;
 pub mod testing;
 pub mod tray;
 pub mod updates;
+
+/// Direct link to the donation form, independent of the updater.
+const SUPPORT_URL: &str = "https://tokenmon.xyz/support.html";

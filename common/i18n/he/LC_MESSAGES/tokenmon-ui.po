@@ -1403,3 +1403,18 @@ msgstr "להחליף מפתח?"
 
 msgid "Key operation failed"
 msgstr "פעולת המפתח נכשלה"
+
+msgid "At risk"
+msgstr "בסיכון"
+
+msgid "Donate"
+msgstr "תרומה"
+
+msgid "Full week"
+msgstr "שבוע מלא"
+
+msgid "Last 7 days"
+msgstr "7 ימים אחרונים"
+
+msgid "On track"
+msgstr "בקצב הנכון"

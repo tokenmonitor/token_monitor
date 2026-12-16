@@ -61,6 +61,8 @@ pub enum PanelEvent {
     ReplaceApiKey,
     /// The "Update available" pill opens the platform's download page.
     OpenDownloadPage,
+    /// Open the TokenMon donation form.
+    Donate,
     /// The "Resets available" pill was pressed: open the provider's page for
     /// managing saved resets.
     ManageResets(ProviderId),
@@ -114,6 +116,9 @@ pub fn connect_chrome(w: &ui::PanelWindow, handler: &PanelHandler) {
     });
     let h = handler.clone();
     w.on_update_pill_clicked(move || h(PanelEvent::OpenDownloadPage));
+    let h = handler.clone();
+    w.global::<ui::PanelChrome>()
+        .on_donate(move || h(PanelEvent::Donate));
     let h = handler.clone();
     w.global::<ui::PanelChrome>()
         .on_quit(move || h(PanelEvent::Quit));

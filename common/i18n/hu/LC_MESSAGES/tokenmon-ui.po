@@ -1403,3 +1403,18 @@ msgstr "Lecseréli a kulcsot?"
 
 msgid "Key operation failed"
 msgstr "A kulcsművelet sikertelen"
+
+msgid "At risk"
+msgstr "Veszélyben"
+
+msgid "Donate"
+msgstr "Támogatás"
+
+msgid "Full week"
+msgstr "Teljes hét"
+
+msgid "Last 7 days"
+msgstr "Utolsó 7 nap"
+
+msgid "On track"
+msgstr "Terv szerint"

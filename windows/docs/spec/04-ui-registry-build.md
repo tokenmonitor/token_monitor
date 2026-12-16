@@ -392,7 +392,11 @@ Overview, SF Symbol `square.grid.2x2` 12pt medium primary; title in `title` font
 - Click → confirm state: text `"Sign out of <displayName>?"` (caption, secondary) + `checkmark.circle.fill` in **red** (tooltip/a11y "Confirm sign out") + `xmark.circle` secondary (tooltip/a11y "Cancel").
 - Confirm → back to idle and run `action` (typically `auth.signOut()`). Cancel → back to idle. Confirmation state is local, not persisted.
 
+**Support**. The heart beside Settings in Overview and every provider header opens `https://tokenmon.xyz/support.html`. The Donate action stays visible across Settings tabs. Neither action starts a download or changes the update flow.
+
 **DailyBudgetBarsView** (shared by Weekly/Monthly variants) inputs: `days[DailyBudgetDay{date, spentUSD (= % of pool), budgetUSD (= daily allowance %), percentOfBudget, isOverBudget, isPriorWindow, tokens?}]`, accent, title (default "Daily Budget"), allowancePeriod (`.weekly|.monthly`), allowanceNoun ("weekly"/"monthly"), periodUsedPercent?, resetsAt?, periodStart?, onPreviousWeek?, onNextWeek?, canGoNext, showsLiveFooter.
+The top-right switch defaults to **Last 7 days**, ending today. **Full week** uses the provider window, excluding any interrupted weekly pool. Monthly and independent daily limits use their calendar week. The selection is shared across providers in the panel window. The date range sits between the navigation arrows when the switch is visible.
+
 Layout VStack leading spacing 8:
 1. Header (first-baseline): `PanelSectionHeader(title)`; if dailyBudget (`days.first.budgetUSD`) > 0: `"%.1f%%"` of it (bodyDigit primary); spacer(min 8); range label (bodyDigit primary):
    same month → `"<MMMM d of first> – <day of last>"` (e.g. "October 13 – 19"); else `"<MMMM d> – <abbrev month + day>"` (e.g. "September 29 – Oct 5"). En dash with spaces.
@@ -404,8 +408,8 @@ Layout VStack leading spacing 8:
      allowance but is capped at the stem height.
    - Hovered column: 1pt outline `primary @ 0.35` on the stem (0 alpha otherwise).
    - Labels (height 32, VStack spacing 1): `"\(max(0, Int(round(spentUSD))))%"` (microDigit primary, min scale 0.65) and the
-     first 2 chars of the locale's abbreviated weekday (`EEE`, e.g. "Mo") (microDigit secondary). Future days: labels at 0.5 opacity.
-4. Footer (metricLabel 12, secondary), only if `showsLiveFooter`:
+     first 2 chars of the locale's abbreviated weekday (`EEE`, e.g. "Mo") (microDigit secondary). Future stems show a faint green check or red cross for whether the remaining balance covers the entire day at the average rate since reset. Count today as one elapsed day. Show a neutral dash when the pace is unknown or the date falls beyond the reset. Forecasts never enter history.
+4. Show the live footer only when `showsLiveFooter` is set. Use green below 80% of today's share, orange from 80% and red at 100% or when the period has no remaining headroom today. Unknown usage stays neutral.
    - with pace (requires `periodUsedPercent`; start = `periodStart` or `DailyBudget.pacePeriodStart`; weekly with unknown start uses nil elapsed; monthly with unknown start → no pace): `DailyBudget.paceCaption(pace)` (strings in the Core slice, e.g. "Over by 3.2%: ease off to last all week", "No usage yet · 14.3% today", "X% usage left today from unused prior days");
    - else if every day spent ≤ 0.001: `"No usage yet · %.1f%%/day"` of dailyBudget;
    - else if today's day `isOverBudget`: `"Over today's allowance"`; else no footer.

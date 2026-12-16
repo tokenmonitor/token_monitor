@@ -1403,3 +1403,18 @@ msgstr "Nahradit klíč?"
 
 msgid "Key operation failed"
 msgstr "Operace s klíčem selhala"
+
+msgid "At risk"
+msgstr "V ohrožení"
+
+msgid "Donate"
+msgstr "Přispět"
+
+msgid "Full week"
+msgstr "Celý týden"
+
+msgid "Last 7 days"
+msgstr "Posledních 7 dní"
+
+msgid "On track"
+msgstr "Podle plánu"

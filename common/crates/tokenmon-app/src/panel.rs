@@ -214,6 +214,7 @@ impl PanelState {
                 Vec::new()
             }
             PanelEvent::SubmitApiKey(key) => vec![Action::SubmitApiKey(key.clone())],
+            PanelEvent::Donate => vec![Action::OpenUrl(crate::SUPPORT_URL)],
             PanelEvent::OpenDownloadPage => vec![Action::OpenDownloadPage],
             PanelEvent::ManageResets(p) => p
                 .resets_page_url()

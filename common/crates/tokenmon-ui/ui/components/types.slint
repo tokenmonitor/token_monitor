@@ -68,8 +68,10 @@ export struct DayBar {
     show-fill: bool,
     /// The day belongs to the pool before an early provider reset (fill at 45% opacity).
     prior-window: bool,
-    /// Future day: its labels render at 50% opacity and the hover has no usage line.
+    /// Future days have dimmer labels and no measured usage.
     future: bool,
+    /// 1 covered, -1 shortfall, 0 unknown or historical.
+    forecast: int,
     /// Top label, e.g. "31%".
     label-percent: string,
     /// Bottom label, e.g. "Mo".

@@ -1403,3 +1403,18 @@ msgstr "Skipta um lykil?"
 
 msgid "Key operation failed"
 msgstr "Aðgerð á lykli mistókst"
+
+msgid "At risk"
+msgstr "Í hættu"
+
+msgid "Donate"
+msgstr "Styrkja"
+
+msgid "Full week"
+msgstr "Öll vikan"
+
+msgid "Last 7 days"
+msgstr "Síðustu 7 dagar"
+
+msgid "On track"
+msgstr "Á áætlun"

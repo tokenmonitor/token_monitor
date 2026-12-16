@@ -1403,3 +1403,18 @@ msgstr "Înlocuiești cheia?"
 
 msgid "Key operation failed"
 msgstr "Operația cu cheia a eșuat"
+
+msgid "At risk"
+msgstr "În pericol"
+
+msgid "Donate"
+msgstr "Donează"
+
+msgid "Full week"
+msgstr "Toată săptămâna"
+
+msgid "Last 7 days"
+msgstr "Ultimele 7 zile"
+
+msgid "On track"
+msgstr "În grafic"

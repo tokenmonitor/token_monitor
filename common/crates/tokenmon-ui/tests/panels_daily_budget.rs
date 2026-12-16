@@ -308,3 +308,53 @@ fn daily_budget_uses_local_midnight_and_preserves_past_periods() {
         assert!(vm.can_go_next && vm.footer.is_none());
     }
 }
+
+#[test]
+fn forecast_uses_pool_pace_and_never_reports_future_usage() {
+    let mut c = ctx();
+    c.now = at(2026, 7, 11, 12, 0);
+    let mut input = daily(week([21., 19., 20., 99., 99., 99., 99.]));
+    input.window_days = input.days.clone();
+    input.week_ending = Some(c.today());
+    input.pace = Some(PaceHeadroom {
+        daily_budget: 100.0 / 7.0,
+        earned: 300.0 / 7.0,
+        period_consumed: 60.,
+        headroom_today: -17.14,
+        resets_at: Some(at(2026, 7, 16, 0, 0)),
+    });
+    let vm = build_daily_budget(&input, &c).unwrap();
+    assert_eq!(vm.range_label, "July 5 – 11");
+    assert_eq!(vm.window_range, "July 9 – 15");
+    assert_eq!(vm.bars.last().unwrap(), &vm.window_bars[2]);
+    assert_eq!(vm.allowance_used, Some(1.0));
+    let future = &vm.window_bars[3..];
+    assert_eq!(
+        future.iter().map(|b| b.covered).collect::<Vec<_>>(),
+        [Some(true), Some(true), Some(false), Some(false)]
+    );
+    assert!(
+        future
+            .iter()
+            .all(|b| b.future && b.fill_height == 0.0 && b.hover.tokens.is_none())
+    );
+    assert_eq!(
+        future[2].hover.usage_line.as_deref(),
+        Some("At risk · ≈20.0% / 24h")
+    );
+    input.pace.as_mut().unwrap().resets_at = Some(at(2026, 7, 13, 0, 0));
+    let vm = build_daily_budget(&input, &c).unwrap();
+    assert_eq!(vm.window_bars[4].covered, None);
+    input.pace.as_mut().unwrap().earned = 0.0;
+    assert_eq!(
+        build_daily_budget(&input, &c).unwrap().window_bars[3].covered,
+        None
+    );
+    input.pace = None;
+    input.days[2].spent = 12.;
+    let vm = build_daily_budget(&input, &c).unwrap();
+    assert!((vm.allowance_used.unwrap() - 0.84).abs() < 1e-6);
+    assert_eq!(vm.window_bars[3].value_label, "—");
+    input.show_live_footer = false;
+    assert_eq!(build_daily_budget(&input, &c).unwrap().allowance_used, None);
+}

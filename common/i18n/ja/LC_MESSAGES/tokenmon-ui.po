@@ -1403,3 +1403,18 @@ msgstr "鍵を置き換えますか？"
 
 msgid "Key operation failed"
 msgstr "鍵の操作に失敗しました"
+
+msgid "At risk"
+msgstr "不足の恐れ"
+
+msgid "Donate"
+msgstr "寄付する"
+
+msgid "Full week"
+msgstr "週全体"
+
+msgid "Last 7 days"
+msgstr "過去7日間"
+
+msgid "On track"
+msgstr "順調"

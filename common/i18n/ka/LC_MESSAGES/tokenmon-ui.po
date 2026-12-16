@@ -1403,3 +1403,18 @@ msgstr "შეიცვალოს გასაღები?"
 
 msgid "Key operation failed"
 msgstr "გასაღების ოპერაცია ვერ შესრულდა"
+
+msgid "At risk"
+msgstr "რისკის ქვეშ"
+
+msgid "Donate"
+msgstr "შეწირვა"
+
+msgid "Full week"
+msgstr "მთელი კვირა"
+
+msgid "Last 7 days"
+msgstr "ბოლო 7 დღე"
+
+msgid "On track"
+msgstr "გეგმის მიხედვით"

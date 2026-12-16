@@ -204,6 +204,7 @@ fn wire(w: &Rc<SettingsWindow>, vm: &Arc<SettingsViewModel>) {
         .set_checks_for_updates(v));
     route!(w, vm, on_theme_changed, |vm, i| vm.set_theme_index(i));
     route!(w, vm, on_language_changed, |vm, i| vm.set_language_index(i));
+    route!(w, vm, on_donate, |vm| vm.donate());
     route!(w, vm, on_update_action, |vm| vm.update_primary_action());
     route!(w, vm, on_active_step, |vm, d| vm.step_active(step(d)));
     route!(w, vm, on_idle_step, |vm, d| vm.step_idle(step(d)));

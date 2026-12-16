@@ -1403,3 +1403,18 @@ msgstr "Aizstāt atslēgu?"
 
 msgid "Key operation failed"
 msgstr "Darbība ar atslēgu neizdevās"
+
+msgid "At risk"
+msgstr "Apdraudēts"
+
+msgid "Donate"
+msgstr "Ziedot"
+
+msgid "Full week"
+msgstr "Visa nedēļa"
+
+msgid "Last 7 days"
+msgstr "Pēdējās 7 dienas"
+
+msgid "On track"
+msgstr "Pēc plāna"

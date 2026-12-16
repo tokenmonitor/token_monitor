@@ -1403,3 +1403,18 @@ msgstr "Кілт ауыстырылсын ба?"
 
 msgid "Key operation failed"
 msgstr "Кілт әрекеті орындалмады"
+
+msgid "At risk"
+msgstr "Қауіп бар"
+
+msgid "Donate"
+msgstr "Қолдау"
+
+msgid "Full week"
+msgstr "Толық апта"
+
+msgid "Last 7 days"
+msgstr "Соңғы 7 күн"
+
+msgid "On track"
+msgstr "Жоспар бойынша"

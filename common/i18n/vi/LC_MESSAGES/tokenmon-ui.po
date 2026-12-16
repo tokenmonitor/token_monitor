@@ -1403,3 +1403,18 @@ msgstr "Thay khóa?"
 
 msgid "Key operation failed"
 msgstr "Thao tác với khóa thất bại"
+
+msgid "At risk"
+msgstr "Có rủi ro"
+
+msgid "Donate"
+msgstr "Ủng hộ"
+
+msgid "Full week"
+msgstr "Cả tuần"
+
+msgid "Last 7 days"
+msgstr "7 ngày qua"
+
+msgid "On track"
+msgstr "Đúng tiến độ"

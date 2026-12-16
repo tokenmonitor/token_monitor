@@ -101,6 +101,8 @@ pub enum HostCall {
     DesktopMenu(bool),
     /// `update_primary_action`.
     UpdateAction,
+    /// Open support.
+    Donate,
     /// `quit`.
     Quit,
     /// `sign_in`.
@@ -190,6 +192,9 @@ impl SettingsHost for RecordingHost {
                 .desktop_menu_enabled = on;
         }
         r
+    }
+    fn donate(&self) {
+        self.record(HostCall::Donate);
     }
     fn update_primary_action(&self) {
         self.record(HostCall::UpdateAction);

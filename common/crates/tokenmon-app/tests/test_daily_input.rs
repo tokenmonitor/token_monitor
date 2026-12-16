@@ -262,6 +262,12 @@ fn rolling_pages_align_across_providers() {
                 }
                 let vm = build_daily_budget(&chart, &panel).expect("visible");
                 assert_eq!(vm.bars.len(), 7);
+                assert_eq!(
+                    i64::try_from(vm.window_bars.len()).unwrap_or_default(),
+                    width
+                );
+                assert_eq!(vm.window_bars[3].future, offset == 0);
+                assert!(vm.bars.iter().all(|bar| !bar.future));
                 assert_eq!(vm.can_go_next, offset < 0);
                 if offset == 0 && provider != ProviderId::Grok {
                     assert_eq!(vm.range_label, "July 2 – 8");

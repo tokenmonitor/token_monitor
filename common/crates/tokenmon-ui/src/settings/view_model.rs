@@ -119,6 +119,11 @@ impl SettingsViewModel {
         self.host.confirm(question)
     }
 
+    /// Open the donation form.
+    pub fn donate(&self) {
+        self.host.donate();
+    }
+
     /// The update button.
     pub fn update_primary_action(&self) {
         self.host.update_primary_action();

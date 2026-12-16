@@ -1403,3 +1403,18 @@ msgstr "Zastąpić klucz?"
 
 msgid "Key operation failed"
 msgstr "Operacja na kluczu nie powiodła się"
+
+msgid "At risk"
+msgstr "Zagrożenie"
+
+msgid "Donate"
+msgstr "Wesprzyj"
+
+msgid "Full week"
+msgstr "Cały tydzień"
+
+msgid "Last 7 days"
+msgstr "Ostatnie 7 dni"
+
+msgid "On track"
+msgstr "Zgodnie z planem"

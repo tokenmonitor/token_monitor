@@ -74,6 +74,7 @@ fn test_nearest_row_is_none_without_rows() {
 fn one_day(tokens: TokensInput) -> DailyBudgetInput {
     DailyBudgetInput {
         week_ending: None,
+        window_days: Vec::new(),
         days: vec![DayInput {
             date: chrono::NaiveDate::from_ymd_opt(2026, 7, 9).unwrap(),
             spent: 5.0,

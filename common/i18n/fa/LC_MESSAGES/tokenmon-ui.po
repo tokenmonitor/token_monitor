@@ -1403,3 +1403,18 @@ msgstr "کلید جایگزین شود؟"
 
 msgid "Key operation failed"
 msgstr "عملیات کلید ناموفق بود"
+
+msgid "At risk"
+msgstr "در خطر"
+
+msgid "Donate"
+msgstr "کمک مالی"
+
+msgid "Full week"
+msgstr "کل هفته"
+
+msgid "Last 7 days"
+msgstr "۷ روز گذشته"
+
+msgid "On track"
+msgstr "طبق برنامه"

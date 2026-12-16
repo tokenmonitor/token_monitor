@@ -497,6 +497,7 @@ export component SettingsWindow inherits Window {
     callback openrouter-sign-out();
     callback category-changed(string, bool);
     callback export-history(string);
+    callback donate();
     callback clear-history();
 
     VerticalLayout {
@@ -531,6 +532,11 @@ export component SettingsWindow inherits Window {
                     label: @tr("Data");
                     selected: root.current-tab == 3;
                     clicked => { root.current-tab = 3; }
+                }
+                TabButton {
+                    icon: @image-url("../assets/icons/heart.svg");
+                    label: @tr("Donate");
+                    clicked => { root.donate(); }
                 }
             }
             Rectangle {

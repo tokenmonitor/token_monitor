@@ -1403,3 +1403,18 @@ msgstr "Açar dəyişdirilsin?"
 
 msgid "Key operation failed"
 msgstr "Açar əməliyyatı alınmadı"
+
+msgid "At risk"
+msgstr "Risk altında"
+
+msgid "Donate"
+msgstr "İanə et"
+
+msgid "Full week"
+msgstr "Tam həftə"
+
+msgid "Last 7 days"
+msgstr "Son 7 gün"
+
+msgid "On track"
+msgstr "Qaydasında"

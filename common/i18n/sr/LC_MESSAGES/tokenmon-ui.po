@@ -1403,3 +1403,18 @@ msgstr "Заменити кључ?"
 
 msgid "Key operation failed"
 msgstr "Радња са кључем није успела"
+
+msgid "At risk"
+msgstr "У ризику"
+
+msgid "Donate"
+msgstr "Донирај"
+
+msgid "Full week"
+msgstr "Цела недеља"
+
+msgid "Last 7 days"
+msgstr "Задњих 7 дана"
+
+msgid "On track"
+msgstr "По плану"

@@ -1,7 +1,7 @@
 // Daily bar charts, week paging and the hover label (spec 04 section 3.4).
 import { Theme, Typo, PanelMetrics } from "theme.slint";
 import { DayBar, LabelValue, HoverCardData } from "types.slint";
-import { PanelSectionHeader, DigitText } from "basics.slint";
+import { PanelChrome, PanelSectionHeader, DigitText } from "basics.slint";
 
 /// Pointer-to-chart geometry, mirrored by `tokenmon_ui::kit::hover`
 /// (unit tests pin both to the same table).
@@ -55,6 +55,7 @@ export global HoverMath {
 /// Left / right chevrons above a daily chart. The left button is enabled by
 /// `can-previous`, the right one by `can-next`.
 export component WeekChartNavigation inherits HorizontalLayout {
+    in property <string> range-label;
     in property <bool> can-previous: true;
     in property <bool> can-next: false;
     callback previous-week();
@@ -80,6 +81,10 @@ export component WeekChartNavigation inherits HorizontalLayout {
             mouse-cursor: root.can-previous ? pointer : default;
             clicked => { root.previous-week(); }
         }
+    }
+    if root.range-label != "": DigitText {
+        text: root.range-label;
+        vertical-alignment: center;
     }
     Rectangle {
         width: 22px;
@@ -278,7 +283,9 @@ component DayColumn inherits VerticalLayout {
         Rectangle {
             width: PanelMetrics.stem-width;
             height: PanelMetrics.stem-height;
-            background: Theme.usage-remaining-track;
+            background: root.day.forecast > 0 ? Theme.budget-good.transparentize(0.73)
+                : root.day.forecast < 0 ? Theme.budget-risk.transparentize(0.73)
+                : Theme.usage-remaining-track;
             border-radius: PanelMetrics.stem-radius;
             if root.day.show-fill: Rectangle {
                 width: parent.width;
@@ -299,7 +306,7 @@ component DayColumn inherits VerticalLayout {
         height: 32px;
         spacing: 1px;
         alignment: center;
-        opacity: root.day.future ? 0.5 : 1;
+        opacity: root.day.future ? 0.8 : 1;
         Text {
             text: root.day.label-percent;
             height: 13px;
@@ -308,7 +315,7 @@ component DayColumn inherits VerticalLayout {
             letter-spacing: Typo.tracking(self.font-size, self.font-weight);
             font-size: Typo.micro-size;
             font-weight: Typo.semibold;
-            color: Theme.primary;
+            color: root.day.forecast > 0 ? Theme.budget-good : root.day.forecast < 0 ? Theme.budget-risk : Theme.primary;
             horizontal-alignment: center;
             overflow: elide;
         }
@@ -326,6 +333,34 @@ component DayColumn inherits VerticalLayout {
     }
 }
 
+component RangeButton inherits Rectangle {
+    in property <string> label;
+    in property <bool> active;
+    callback selected();
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-checked: root.active;
+    height: 20px;
+    width: min(98px, caption.preferred-width + 16px);
+    border-radius: 5px;
+    background: root.active ? Theme.primary.transparentize(0.84)
+        : touch.has-hover ? Theme.nav-button-background : transparent;
+    caption := Text {
+        text: root.label;
+        font-family: Typo.family;
+        font-size: Typo.micro-size;
+        font-weight: Typo.semibold;
+        color: root.active ? Theme.primary : Theme.secondary;
+        vertical-alignment: center;
+        horizontal-alignment: center;
+        overflow: elide;
+    }
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.selected(); }
+    }
+}
+
 /// The shared chart body: header, optional paging, bars with hover, footer.
 /// `DailyBudgetBars` and `DailyUsageChart` are thin wrappers.
 component DailyChartBody inherits VerticalLayout {
@@ -334,6 +369,11 @@ component DailyChartBody inherits VerticalLayout {
     in property <string> header-percent;
     in property <string> range-label;
     in property <[DayBar]> days;
+    in property <[DayBar]> window-days;
+    in property <string> window-range;
+    in property <float> allowance-used: -1;
+    private property <bool> full-week: root.window-days.length > 0 && PanelChrome.full-week;
+    private property <[DayBar]> visible-days: root.full-week ? root.window-days : root.days;
     in property <color> accent;
     in property <string> footer;
     in property <bool> show-navigation;
@@ -349,11 +389,30 @@ component DailyChartBody inherits VerticalLayout {
         PanelSectionHeader { title: root.title; vertical-alignment: center; }
         if root.header-percent != "": DigitText { text: root.header-percent; vertical-alignment: center; }
         Rectangle { min-width: 8px; horizontal-stretch: 1; }
-        DigitText { text: root.range-label; vertical-alignment: center; }
+        if root.window-days.length == 0: DigitText { text: root.range-label; vertical-alignment: center; }
+        if root.window-days.length > 0: Rectangle {
+            height: 24px;
+            border-radius: 7px;
+            background: Theme.nav-button-background;
+            HorizontalLayout {
+                padding: 2px;
+                RangeButton {
+                    label: @tr("Last 7 days");
+                    active: !root.full-week;
+                    selected => { PanelChrome.full-week = false; }
+                }
+                RangeButton {
+                    label: @tr("Full week");
+                    active: root.full-week;
+                    selected => { PanelChrome.full-week = true; }
+                }
+            }
+        }
     }
     if root.show-navigation: WeekChartNavigation {
         // The row is 3 px taller than its buttons, as in the Swift panel.
         height: 25px;
+        range-label: root.window-days.length == 0 ? "" : root.full-week ? root.window-range : root.range-label;
         can-previous: root.can-previous;
         can-next: root.can-next;
         previous-week => { root.previous-week(); }
@@ -361,9 +420,9 @@ component DailyChartBody inherits VerticalLayout {
     }
     bars := Rectangle {
         height: PanelMetrics.stem-height + 39px;
-        private property <int> hovered: (touch.has-hover && touch.mouse-y >= 0px && touch.mouse-y <= PanelMetrics.stem-height) ? HoverMath.stem-index(touch.mouse-x, self.width / max(1, root.days.length), root.days.length, PanelMetrics.stem-width) : -1;
+        private property <int> hovered: (touch.has-hover && touch.mouse-y >= 0px && touch.mouse-y <= PanelMetrics.stem-height) ? HoverMath.stem-index(touch.mouse-x, self.width / max(1, root.visible-days.length), root.visible-days.length, PanelMetrics.stem-width) : -1;
         HorizontalLayout {
-            for day[i] in root.days: DayColumn {
+            for day[i] in root.visible-days: DayColumn {
                 day: day;
                 accent: root.accent;
                 hovered: i == bars.hovered;
@@ -376,8 +435,8 @@ component DailyChartBody inherits VerticalLayout {
         // every card; this only publishes what is hovered and where.
         function publish() {
             HoverOverlay.show(
-                self.hovered >= 0 && self.hovered < root.days.length,
-                root.days[max(0, self.hovered)].hover,
+                self.hovered >= 0 && self.hovered < root.visible-days.length,
+                root.visible-days[max(0, self.hovered)].hover,
                 self.pointer-x, self.pointer-y,
                 self.absolute-position.x, self.width, HoverMath.no-limit);
         }
@@ -391,7 +450,9 @@ component DailyChartBody inherits VerticalLayout {
         letter-spacing: Typo.tracking(self.font-size, self.font-weight);
         font-weight: Typo.regular;
         font-size: Typo.body-size;
-        color: Theme.secondary;
+        color: root.allowance-used < 0 ? Theme.secondary
+            : root.allowance-used >= 1 ? Theme.budget-risk
+            : root.allowance-used >= 0.8 ? Theme.budget-warning : Theme.budget-good;
         wrap: word-wrap;
     }
 }

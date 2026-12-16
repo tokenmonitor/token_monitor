@@ -1403,3 +1403,18 @@ msgstr "Αντικατάσταση κλειδιού;"
 
 msgid "Key operation failed"
 msgstr "Αποτυχία ενέργειας κλειδιού"
+
+msgid "At risk"
+msgstr "Σε κίνδυνο"
+
+msgid "Donate"
+msgstr "Δωρεά"
+
+msgid "Full week"
+msgstr "Όλη η εβδομάδα"
+
+msgid "Last 7 days"
+msgstr "Τελευταίες 7 ημέρες"
+
+msgid "On track"
+msgstr "Εντός στόχου"

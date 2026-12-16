@@ -1403,3 +1403,18 @@ msgstr "Erstatte nøkkel?"
 
 msgid "Key operation failed"
 msgstr "Nøkkeloperasjonen mislyktes"
+
+msgid "At risk"
+msgstr "I fare"
+
+msgid "Donate"
+msgstr "Doner"
+
+msgid "Full week"
+msgstr "Hele uken"
+
+msgid "Last 7 days"
+msgstr "Siste 7 dager"
+
+msgid "On track"
+msgstr "I rute"

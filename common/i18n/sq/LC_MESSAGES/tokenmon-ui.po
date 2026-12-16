@@ -1403,3 +1403,18 @@ msgstr "Të zëvendësohet çelësi?"
 
 msgid "Key operation failed"
 msgstr "Veprimi me çelësin dështoi"
+
+msgid "At risk"
+msgstr "Në rrezik"
+
+msgid "Donate"
+msgstr "Dhuro"
+
+msgid "Full week"
+msgstr "Java e plotë"
+
+msgid "Last 7 days"
+msgstr "7 ditët e fundit"
+
+msgid "On track"
+msgstr "Sipas planit"

@@ -338,6 +338,29 @@ async fn service_with_update(installer: FakeInstaller) -> Arc<UpdateService> {
     })
 }
 
+/// Donate opens the support form even when an update is ready to install.
+#[tokio::test]
+async fn donate_opens_support_without_installing() {
+    #[derive(Default)]
+    struct Support(AtomicBool);
+    impl UrlOpener for Support {
+        fn open(&self, url: &str) {
+            assert_eq!(url, "https://tokenmon.xyz/support.html");
+            self.0.store(true, Ordering::SeqCst);
+        }
+    }
+    let opener = Arc::new(Support::default());
+    let updates = service_with_update(FakeInstaller(InstallOutcome::Relaunching)).await;
+    let f = fixture_with(Some(Arc::new(UpdateService {
+        checker: Arc::clone(&updates.checker),
+        installer: Arc::clone(&updates.installer),
+        opener: opener.clone(),
+    })));
+    f.host.donate();
+    assert!(opener.0.load(Ordering::SeqCst));
+    assert!(!f.quit.load(Ordering::SeqCst));
+}
+
 async fn wait_until(mut done: impl FnMut() -> bool) -> bool {
     for _ in 0..200 {
         if done() {

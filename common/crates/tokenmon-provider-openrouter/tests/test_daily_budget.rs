@@ -94,11 +94,17 @@ fn test_daily_cap_is_each_days_own_limit() {
     assert_eq!(chart.period_used_percent, None);
     let days = chart.days(WeekOffset::CURRENT, &Calendar::utc());
     assert_eq!(days.len(), 7);
-    let today = days.last().unwrap();
+    assert_eq!(days[0].date, utc_midnight(2026, 1, 26));
+    assert_eq!(days[6].date, utc_midnight(2026, 2, 1));
+    let today = &days[5];
     assert_eq!(today.date.day(), 31);
     close(today.spent_usd, 50.0);
     close(today.budget_usd, 100.0);
-    assert!(days[..6].iter().all(|d| d.spent_usd == 0.0));
+    assert!(
+        days.iter()
+            .filter(|d| d.date != today.date)
+            .all(|d| d.spent_usd == 0.0)
+    );
 }
 
 /// Account credits keep the credit pool. The key's own reset is not the chart's

@@ -486,6 +486,45 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
         weekly_resets_at: Some(at(2026, 7, 20, 0, 0)),
         daily: days(),
     };
+    // Mon–Wed at 20% per day leaves Thursday and Friday covered.
+    let mut example = daily(week([8., 3., 2., 8., 21., 19., 20.]));
+    example.accent = ProviderId::Claude.panel_accent();
+    for day in &mut example.days[..4] {
+        day.is_prior_window = true;
+    }
+    example.window_days = week([21., 19., 20., 0., 0., 0., 0.]);
+    for day in &mut example.window_days {
+        day.date += chrono::Duration::days(4);
+    }
+    example.pace = Some(PaceHeadroom {
+        daily_budget: 100.0 / 7.0,
+        earned: 300.0 / 7.0,
+        period_consumed: 60.0,
+        headroom_today: 300.0 / 7.0 - 60.0,
+        resets_at: Some(at(2026, 7, 20, 0, 0)),
+    });
+    let sample = ClaudeInput {
+        status: status(),
+        snapshot: Some(ClaudeSnapshotInput {
+            daily: Some(example),
+            ..clsnap.clone()
+        }),
+        code: None,
+    };
+    let window = ui::PanelWindow::new().unwrap();
+    window.set_selected(ui::ProviderTab::Claude);
+    font!(window);
+    window.set_tabs(tab_rows(&build_switcher(
+        &ProviderId::USAGE_PROVIDERS,
+        ProviderId::Claude,
+    )));
+    apply_claude(&window.global::<ui::ClaudeVm>(), &build_claude(&sample, &c));
+    for (full, name) in [(false, "budget_rolling"), (true, "budget_full_week")] {
+        window.global::<ui::PanelChrome>().set_full_week(full);
+        let (buf, h) = render(&window, last, |w| w.get_content_height());
+        check_and_save(name, &buf, h);
+        count += 1;
+    }
     let clsnap_tall = clsnap.clone();
     let claude_cases = [
         (
@@ -829,5 +868,5 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
         count += 1;
     }
     win(&ui::PanelWindow::new().unwrap(), "unused");
-    assert!(count == 29, "expected the full scenario table, ran {count}");
+    assert!(count == 31, "expected the full scenario table, ran {count}");
 }
