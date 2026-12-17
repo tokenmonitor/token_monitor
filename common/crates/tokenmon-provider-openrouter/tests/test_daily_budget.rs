@@ -153,7 +153,8 @@ fn test_monthly_key_limit_uses_the_subscription_month() {
     assert_eq!(chart.period_start, Some(utc_midnight(2026, 1, 1)));
     let days = chart.days(WeekOffset::CURRENT, &Calendar::utc());
     assert_eq!(days.len(), 7);
-    assert_eq!(days[0].date.day(), 26);
+    // The last page of the 31-day cycle ends on its last day, Jan 31.
+    assert_eq!(days[0].date.day(), 25);
     close(day_of(&days, 31).spent_usd, 10.0 / 50.0 * 100.0);
 }
 

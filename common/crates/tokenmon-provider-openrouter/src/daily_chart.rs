@@ -137,7 +137,7 @@ impl OpenRouterDailyChart {
                 )
             }
             ChartKind::Monthly => {
-                let Some((days, _)) = DailyBudget::build_subscription_month_last_7_days(
+                let Some((days, _)) = DailyBudget::build_subscription_month_week_days(
                     100.0,
                     &spent,
                     None,

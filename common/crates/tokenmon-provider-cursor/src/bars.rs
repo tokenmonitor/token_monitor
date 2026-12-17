@@ -1,6 +1,6 @@
-//! `buildDailyBudgetDays`: the Monday-to-Sunday bars of the Cursor panel
+//! `buildDailyBudgetDays`: the seven-day bar pages of the Cursor panel
 //! (spec 02 section 3.4), composed from [`blend_daily_budget`] and core's
-//! [`DailyBudget::build_monday_week_days`].
+//! [`DailyBudget::build_cycle_week_days`].
 
 use std::collections::BTreeMap;
 
@@ -30,21 +30,20 @@ pub struct DailyBudgetInputs<'a> {
     pub cycle_start: Option<DateTime<Utc>>,
     /// Known cycle end.
     pub cycle_end: Option<DateTime<Utc>>,
-    /// Monday-week offset: `0` is the week containing `now`, `-1` the previous.
+    /// Page offset: `0` is the seven-day page holding `now`, `-1` the previous.
     pub week_offset: WeekOffset,
     /// Reference time.
     pub now: DateTime<Utc>,
 }
 
-/// `buildDailyBudgetDays`: the seven Monday-to-Sunday bars for the current
-/// billing cycle, in pool percent (`budget/day = 100 / cycle days`).
+/// `buildDailyBudgetDays`: the seven bars of one page of the current billing
+/// cycle, in pool percent (`budget/day = 100 / cycle days`). Pages count from
+/// the cycle's first day, so the first page opens on the day the cycle began.
 ///
 /// Measured days use the real day-over-day growth of the pool percent; the
-/// rest are back-filled by [`blend_daily_budget`]. Days before the cycle start
-/// are hidden, except that after an early reset the interrupted window's days
-/// show as dimmed history and a previous-week offset reads preserved history.
-/// `None` when no billing month can be derived (a calendar month is never
-/// invented).
+/// rest are back-filled by [`blend_daily_budget`]. Pages before the cycle read
+/// the interrupted window's preserved history. `None` when no billing month
+/// can be derived (a calendar month is never invented).
 ///
 /// # Examples
 ///
@@ -86,7 +85,7 @@ pub fn build_daily_budget_days(
             now: input.now,
         },
     )?;
-    Some(DailyBudget::build_monday_week_days(
+    Some(DailyBudget::build_cycle_week_days(
         blended.start,
         blended.end,
         POOL_LIMIT,

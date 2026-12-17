@@ -446,11 +446,11 @@ fn test_subscription_month_nil_without_signals() {
     assert!(DailyBudget::subscription_month(None, None, None, &CAL).is_none());
 }
 
-/// The 7-day builder needs a cycle and opens on Monday.
+/// The 7-day builder needs a cycle; its pages count from the cycle's first day.
 #[test]
-fn test_build_subscription_month_last_7_days_requires_cycle() {
+fn test_build_subscription_month_week_days_requires_cycle() {
     let now = noon(2026, 8, 25);
-    let none = DailyBudget::build_subscription_month_last_7_days(
+    let none = DailyBudget::build_subscription_month_week_days(
         100.0,
         &SpentByDay::new(),
         None,
@@ -461,30 +461,35 @@ fn test_build_subscription_month_last_7_days_requires_cycle() {
         &CAL,
     );
     assert!(none.is_none());
-    let (days, start) = DailyBudget::build_subscription_month_last_7_days(
-        100.0,
-        &SpentByDay::new(),
-        Some(noon(2026, 8, 16)),
-        Some(noon(2026, 9, 16)),
-        &SpentByDay::new(),
-        WeekOffset::CURRENT,
-        now,
-        &CAL,
-    )
-    .unwrap();
+    let page = |offset: i32| {
+        DailyBudget::build_subscription_month_week_days(
+            100.0,
+            &SpentByDay::new(),
+            Some(noon(2026, 8, 16)),
+            Some(noon(2026, 9, 16)),
+            &SpentByDay::new(),
+            WeekOffset::new(offset),
+            now,
+            &CAL,
+        )
+        .unwrap()
+    };
+    let (days, start) = page(0);
     assert_eq!(days.len(), 7);
     assert!(same_day(start, noon(2026, 8, 16)));
     close(days[0].budget_usd, 100.0 / 31.0);
-    assert_eq!(CAL.weekday_sunday_first(days[0].date), 2);
-    assert!(same_day(days[0].date, noon(2026, 8, 24)));
-    assert_eq!(CAL.weekday_sunday_first(days[6].date), 1);
+    // Aug 25 is the tenth day of the cycle, so it sits on the second page.
+    assert!(same_day(days[0].date, noon(2026, 8, 23)));
+    assert!(same_day(days[6].date, noon(2026, 8, 29)));
+    let (first_page, _) = page(-1);
+    assert!(same_day(first_page[0].date, noon(2026, 8, 16)));
 }
 
 /// The running period owns today on reset morning.
 #[test]
 fn test_monthly_last7_includes_today_on_reset_morning() {
     let morning = date(2026, 8, 16, 9);
-    let (days, _) = DailyBudget::build_subscription_month_last_7_days(
+    let (days, _) = DailyBudget::build_subscription_month_week_days(
         100.0,
         &spent(&[(morning, 12.0)]),
         Some(noon(2026, 7, 17)),
@@ -553,7 +558,7 @@ fn test_build_days_keeps_daily_share_on_final_morning() {
 /// A stale monthly end does not paint a closed suffix.
 #[test]
 fn test_stale_monthly_end_does_not_paint_closed_suffix() {
-    let (days, start) = DailyBudget::build_subscription_month_last_7_days(
+    let (days, start) = DailyBudget::build_subscription_month_week_days(
         100.0,
         &spent(&[(noon(2026, 7, 10), 50.0)]),
         Some(noon(2026, 6, 16)),
@@ -786,30 +791,139 @@ fn test_pace_headroom_ignores_prior_window_days() {
     close(p.headroom_today, daily * 2.0 - 5.0);
 }
 
-// ---- monday weeks ----
+// ---- cycle pages ----
 
-/// Prior-window days before a new cycle show preserved spend, flagged.
-#[test]
-fn test_monday_week_shows_prior_window_days_before_new_cycle_start() {
-    let days = DailyBudget::build_monday_week_days(
-        date(2026, 10, 2, 18),
-        date(2026, 11, 2, 18),
+fn cycle_page(
+    period: (DateTime<Utc>, DateTime<Utc>),
+    spent_in_period: &SpentByDay,
+    prior: &SpentByDay,
+    history: &SpentByDay,
+    offset: i32,
+    now: DateTime<Utc>,
+) -> Vec<DailyBudgetDay> {
+    DailyBudget::build_cycle_week_days(
+        period.0,
+        period.1,
         100.0,
-        &spent(&[(noon(2026, 10, 3), 1.5)]),
-        &spent(&[(noon(2026, 9, 30), 4.0), (noon(2026, 10, 1), 6.0)]),
-        &SpentByDay::new(),
-        WeekOffset::CURRENT,
-        date(2026, 10, 3, 9),
+        spent_in_period,
+        prior,
+        history,
+        WeekOffset::new(offset),
+        now,
         &CAL,
+    )
+}
+
+/// The current page opens on the cycle's first day and holds no earlier days.
+#[test]
+fn test_cycle_page_opens_on_the_first_day_of_the_cycle() {
+    let days = cycle_page(
+        (date(2026, 10, 2, 18), date(2026, 11, 2, 18)),
+        &spent(&[(noon(2026, 10, 3), 1.5)]),
+        &spent(&[(noon(2026, 9, 30), 4.0)]),
+        &SpentByDay::new(),
+        0,
+        date(2026, 10, 3, 9),
     );
     assert_eq!(days.len(), 7);
-    let flags: Vec<bool> = days.iter().map(|d| d.is_prior_window).collect();
-    // Sep 28 and 29 have no recorded spend but still belong to the prior window.
-    assert_eq!(flags, [true, true, true, true, false, false, false]);
-    assert_eq!(days[0].spent_usd, 0.0);
-    assert_eq!(days[2].spent_usd, 4.0);
-    assert_eq!(days[3].spent_usd, 6.0);
-    assert_eq!(days[5].spent_usd, 1.5);
+    assert_eq!(days[0].date, sod(noon(2026, 10, 2)));
+    assert_eq!(days[6].date, sod(noon(2026, 10, 8)));
+    assert!(days.iter().all(|d| !d.is_prior_window));
+    assert_eq!(days[1].spent_usd, 1.5);
+}
+
+/// A page before the cycle reads the preserved window's spend, at full strength.
+#[test]
+fn test_cycle_page_before_the_cycle_shows_prior_window_spend() {
+    let days = cycle_page(
+        (date(2026, 10, 2, 18), date(2026, 11, 2, 18)),
+        &SpentByDay::new(),
+        &spent(&[(noon(2026, 9, 30), 4.0), (noon(2026, 10, 1), 6.0)]),
+        &SpentByDay::new(),
+        -1,
+        date(2026, 10, 3, 9),
+    );
+    assert_eq!(days[0].date, sod(noon(2026, 9, 25)));
+    assert_eq!(days[5].spent_usd, 4.0);
+    assert_eq!(days[6].spent_usd, 6.0);
+    assert!(days.iter().all(|d| !d.is_prior_window));
+}
+
+/// Earlier pages inside the cycle keep their recorded spend.
+#[test]
+fn test_cycle_page_offset_shows_previous_page_inside_cycle() {
+    let days = cycle_page(
+        (noon(2026, 8, 1), noon(2026, 9, 1)),
+        &spent(&[(noon(2026, 8, 11), 4.0)]),
+        &SpentByDay::new(),
+        &SpentByDay::new(),
+        -1,
+        noon(2026, 8, 20),
+    );
+    // Aug 20 is the 20th day: page three (Aug 15 to 21), so page two is Aug 8 to 14.
+    assert_eq!(days[0].date, sod(noon(2026, 8, 8)));
+    assert_eq!(days[3].spent_usd, 4.0);
+    assert!(!days[3].is_prior_window);
+}
+
+/// Pages further back fall through to history for days before the cycle.
+#[test]
+fn test_cycle_page_offset_uses_history_before_the_cycle() {
+    let days = cycle_page(
+        (date(2026, 10, 2, 18), date(2026, 11, 2, 18)),
+        &SpentByDay::new(),
+        &SpentByDay::new(),
+        &spent(&[(noon(2026, 9, 22), 8.0)]),
+        -2,
+        date(2026, 10, 3, 9),
+    );
+    assert_eq!(days[0].date, sod(noon(2026, 9, 18)));
+    assert_eq!(days[4].spent_usd, 8.0);
+    assert!(!days[4].is_prior_window);
+}
+
+/// The last page ends on the cycle's last day instead of running past it.
+#[test]
+fn test_cycle_last_page_ends_on_the_last_day() {
+    let days = cycle_page(
+        (noon(2026, 8, 1), noon(2026, 9, 1)),
+        &SpentByDay::new(),
+        &SpentByDay::new(),
+        &SpentByDay::new(),
+        0,
+        noon(2026, 8, 31),
+    );
+    assert_eq!(days[0].date, sod(noon(2026, 8, 25)));
+    assert_eq!(days[6].date, sod(noon(2026, 8, 31)));
+}
+
+/// A cycle shorter than a page still opens on its first day.
+#[test]
+fn test_cycle_shorter_than_a_page_opens_on_its_first_day() {
+    let days = cycle_page(
+        (noon(2026, 8, 1), noon(2026, 8, 6)),
+        &SpentByDay::new(),
+        &SpentByDay::new(),
+        &SpentByDay::new(),
+        0,
+        noon(2026, 8, 3),
+    );
+    assert_eq!(days.len(), 7);
+    assert_eq!(days[0].date, sod(noon(2026, 8, 1)));
+}
+
+/// Before the cycle has started the first page is the current one.
+#[test]
+fn test_cycle_page_before_the_cycle_starts_is_the_first_page() {
+    let days = cycle_page(
+        (noon(2026, 8, 10), noon(2026, 9, 10)),
+        &SpentByDay::new(),
+        &SpentByDay::new(),
+        &SpentByDay::new(),
+        0,
+        noon(2026, 8, 5),
+    );
+    assert_eq!(days[0].date, sod(noon(2026, 8, 10)));
 }
 
 // ---- week offsets ----
@@ -873,67 +987,6 @@ fn test_weekly_window_offset_skips_early_reset_lead_in() {
     assert_eq!(days[6].date, sod(noon(2026, 10, 1)));
     assert_eq!(days[5].spent_usd, 12.0);
     assert_eq!(days[6].spent_usd, 18.0);
-}
-
-/// Previous Monday week inside the period keeps recorded spend.
-#[test]
-fn test_monday_week_offset_shows_previous_week_inside_period() {
-    let days = DailyBudget::build_monday_week_days(
-        noon(2026, 8, 1),
-        noon(2026, 9, 1),
-        100.0,
-        &spent(&[(noon(2026, 8, 11), 4.0)]),
-        &SpentByDay::new(),
-        &SpentByDay::new(),
-        WeekOffset::new(-1),
-        noon(2026, 8, 20),
-        &CAL,
-    );
-    assert_eq!(days.len(), 7);
-    assert_eq!(days[0].date, sod(noon(2026, 8, 10)));
-    assert_eq!(days[1].spent_usd, 4.0);
-    assert!(!days[1].is_prior_window);
-}
-
-/// The current week shows pre-period history as the previous period.
-#[test]
-fn test_monday_week_offset_zero_shows_history_before_period_as_prior_window() {
-    let days = DailyBudget::build_monday_week_days(
-        date(2026, 10, 2, 18),
-        date(2026, 11, 2, 18),
-        100.0,
-        &SpentByDay::new(),
-        &SpentByDay::new(),
-        &spent(&[(noon(2026, 9, 30), 9.0)]),
-        WeekOffset::CURRENT,
-        date(2026, 10, 3, 9),
-        &CAL,
-    );
-    let sep30 = days
-        .iter()
-        .find(|d| same_day(d.date, noon(2026, 9, 30)))
-        .unwrap();
-    assert_eq!(sep30.spent_usd, 9.0);
-    assert!(sep30.is_prior_window);
-}
-
-/// Earlier weeks use history for pre-period days.
-#[test]
-fn test_monday_week_offset_uses_history_before_period() {
-    let days = DailyBudget::build_monday_week_days(
-        date(2026, 10, 2, 18),
-        date(2026, 11, 2, 18),
-        100.0,
-        &SpentByDay::new(),
-        &SpentByDay::new(),
-        &spent(&[(noon(2026, 9, 22), 8.0)]),
-        WeekOffset::new(-1),
-        date(2026, 10, 3, 9),
-        &CAL,
-    );
-    assert_eq!(days[0].date, sod(noon(2026, 9, 21)));
-    assert_eq!(days[1].spent_usd, 8.0);
-    assert!(!days[1].is_prior_window);
 }
 
 /// A far-future reset cannot allocate unbounded bars.
