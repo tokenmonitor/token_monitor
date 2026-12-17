@@ -167,6 +167,15 @@ impl App {
         ]
     }
 
+    /// Explicitly send a snapshot of all local daily token totals under the
+    /// existing leaderboard identity. Never enable sharing implicitly.
+    pub fn send_leaderboard_history(&self) {
+        if let Some(board) = self.model.leaderboard.get() {
+            self.handle
+                .spawn(board.backfill(self.model.registry().history()));
+        }
+    }
+
     /// Callbacks for the system wake gate: sleep pauses every loop, ready
     /// resumes them.
     pub fn wake_callbacks(&self) -> GateCallbacks {

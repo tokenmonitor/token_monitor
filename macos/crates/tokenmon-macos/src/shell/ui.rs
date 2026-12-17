@@ -244,6 +244,9 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
         notifier.request_authorization();
     }
     let _tasks = app.launch();
+    if real && !options.no_keychain && options.send_leaderboard_history {
+        app.send_leaderboard_history();
+    }
     // Sleep pauses every loop; wake resumes them once the network is back.
     let events = MacEventSource::new();
     events.start(Arc::new(SystemWakeGate::new(

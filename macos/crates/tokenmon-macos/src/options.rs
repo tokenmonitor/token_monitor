@@ -18,6 +18,8 @@ pub enum StatusRenderer {
 /// Parsed command line.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Options {
+    /// Request a single public backfill for an already opted-in installation.
+    pub send_leaderboard_history: bool,
     /// Print the `Info.plist` for the bundling script and exit.
     pub print_info_plist: bool,
     /// Render both status renderers into this directory and exit.
@@ -64,6 +66,8 @@ impl Options {
     /// let o = Options::parse(&args).unwrap();
     /// assert!(o.mock_openrouter);
     /// assert_eq!(o.renderer, StatusRenderer::AppKit);
+    /// assert!(!o.send_leaderboard_history);
+    /// assert!(Options::parse(&["app".into(),"--send-leaderboard-history".into()]).unwrap().send_leaderboard_history);
     /// ```
     pub fn parse(args: &[String]) -> Result<Self, OptionsError> {
         let mut options = Self::default();
@@ -75,6 +79,7 @@ impl Options {
                     .ok_or_else(|| OptionsError(format!("{name} needs a value")))
             };
             match flag.as_str() {
+                "--send-leaderboard-history" => options.send_leaderboard_history = true,
                 "--print-info-plist" => options.print_info_plist = true,
                 "--mock-openrouter" => options.mock_openrouter = true,
                 "--keep-open" => options.keep_open = true,

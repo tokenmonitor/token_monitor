@@ -222,6 +222,34 @@ impl Board {
         }
     }
 
+    /// Explicit one-shot export. Capture consent before the background task starts.
+    pub(crate) fn backfill(
+        &self,
+        history: Arc<dyn HistoryAccess>,
+    ) -> impl Future<Output = ()> + use<> {
+        let mut rx = self.changes.subscribe();
+        let active = rx.borrow().clone();
+        async move {
+            let (Some(c), Some(tokens), Ok(client)) = (active, history.tokens(), http_client())
+            else {
+                tracing::warn!("leaderboard history requires enabled sharing and local usage");
+                return;
+            };
+            let today = Utc::now().date_naive();
+            let rows = tokens.rows();
+            let export = upload_history(&c, &client, &rows, today, deliver, || {
+                supports_history(&client)
+            });
+            tokio::select! {
+                biased;
+                _=rx.changed()=>tracing::info!("leaderboard history stopped after identity or consent change"),
+                result=tokio::time::timeout(Duration::from_hours(24),export)=>{
+                    if result.is_err(){tracing::warn!("leaderboard history timed out waiting for service");}
+                }
+            }
+        }
+    }
+
     pub(crate) async fn run(&self, history: Arc<dyn HistoryAccess>) {
         tokio::join!(self.run_with(history, deliver), handoff::watch(self));
     }
@@ -255,12 +283,19 @@ pub fn reports(
     first: NaiveDate,
     today: NaiveDate,
 ) -> Vec<(NaiveDate, Vec<Value>)> {
+    let earliest = today
+        .checked_sub_days(chrono::Days::new(28))
+        .unwrap_or(NaiveDate::MIN);
+    batches(rows, first.max(earliest), today)
+}
+
+fn batches(rows: &[TokenRow], first: NaiveDate, today: NaiveDate) -> Vec<(NaiveDate, Vec<Value>)> {
     let mut days = BTreeMap::<_, BTreeMap<_, u64>>::new();
     for row in rows {
         let provider = row.provider.as_str();
         if !matches!(provider, "claude" | "cursor" | "opencode" | "openrouter")
             || row.day < first
-            || !(0..=28).contains(&(today - row.day).num_days())
+            || row.day > today
             || row.tokens == 0
         {
             continue;
@@ -351,6 +386,80 @@ fn usage_post(
     })
     .to_string();
     signed_post(client, &c.key, URL, DOMAIN, body)
+}
+
+async fn supports_history(client: &reqwest::Client) -> bool {
+    client
+        .get(format!("{URL}?period=all"))
+        .send()
+        .await
+        .is_ok_and(|response| {
+            response.status().is_success()
+                && response
+                    .headers()
+                    .get("X-TokenMon-Period")
+                    .is_some_and(|v| v == "all")
+        })
+}
+
+/// Newest first, one freshly signed day/batch at a time. Never advance past a
+/// failed batch. The legacy Worker only accepts the current and prior 28 days.
+async fn upload_history<
+    F: Future<Output = Option<reqwest::StatusCode>>,
+    G: Future<Output = bool>,
+>(
+    c: &Consent,
+    client: &reqwest::Client,
+    rows: &[TokenRow],
+    today: NaiveDate,
+    send: impl Fn(reqwest::RequestBuilder) -> F,
+    ready: impl Fn() -> G,
+) {
+    let items = batches(
+        rows,
+        NaiveDate::from_ymd_opt(1970, 1, 1).expect("epoch"),
+        today,
+    );
+    let total = items.len();
+    tracing::info!(total, "leaderboard history started");
+    let mut upgraded = false;
+    for (i, (day, values)) in items.into_iter().enumerate() {
+        if i != 0 {
+            tokio::time::sleep(Duration::from_millis(2500)).await;
+        }
+        if !upgraded && (Utc::now().date_naive() - day).num_days() > 28 {
+            while !ready().await {
+                tracing::info!(
+                    queued = i,
+                    total,
+                    "leaderboard history waiting for server support"
+                );
+                tokio::time::sleep(Duration::from_mins(5)).await;
+            }
+            upgraded = true;
+        }
+        let rows = Value::Array(values);
+        loop {
+            let status = send(usage_post(client, c, day, &rows)).await;
+            match status {
+                Some(reqwest::StatusCode::ACCEPTED) => {
+                    tracing::info!(%day,queued=i+1,total,"leaderboard history queued");
+                    break;
+                }
+                Some(code)
+                    if code.is_client_error() && code != reqwest::StatusCode::TOO_MANY_REQUESTS =>
+                {
+                    tracing::warn!(%day,%code,queued=i,total,"leaderboard history rejected");
+                    return;
+                }
+                _ => {
+                    tracing::warn!(%day,?status,"leaderboard history retrying in one minute");
+                    tokio::time::sleep(Duration::from_mins(1)).await;
+                }
+            }
+        }
+    }
+    tracing::info!(total, "leaderboard history complete");
 }
 
 async fn manual<F: Future<Output = Option<reqwest::StatusCode>>>(
@@ -615,6 +724,57 @@ mod tests {
             manual(rx, today, async |_| true, &rows, |_| std::future::pending()).await,
             ReportOutcome::Unavailable
         );
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn history_waits_retries_and_excludes_future_days() {
+        use std::cell::{Cell, RefCell};
+        let today = Utc::now().date_naive();
+        let c = Consent {
+            first: today,
+            key: Ed25519KeyPair::from_seed_unchecked(&[3; 32]).expect("key"),
+        };
+        let old = today - chrono::Days::new(90);
+        let rows = [today, old, today + chrono::Days::new(1)].map(|day| TokenRow {
+            day,
+            provider: tokenmon_core::ProviderId::Claude,
+            model: "private".into(),
+            tokens: 123,
+        });
+        let attempts = RefCell::new(Vec::new());
+        let probes = Cell::new(0);
+        super::upload_history(
+            &c,
+            &super::http_client().expect("client"),
+            &rows,
+            today,
+            |request| {
+                let req = request.build().expect("request");
+                let body: serde_json::Value = serde_json::from_slice(
+                    req.body().and_then(reqwest::Body::as_bytes).expect("body"),
+                )
+                .expect("json");
+                assert_eq!(body["rows"][0]["model"], "other");
+                attempts
+                    .borrow_mut()
+                    .push(body["day"].as_str().expect("date").to_owned());
+                std::future::ready(Some(if attempts.borrow().len() == 2 {
+                    StatusCode::TOO_MANY_REQUESTS
+                } else {
+                    StatusCode::ACCEPTED
+                }))
+            },
+            || {
+                probes.set(probes.get() + 1);
+                std::future::ready(probes.get() >= 2)
+            },
+        )
+        .await;
+        assert_eq!(
+            attempts.into_inner(),
+            [today.to_string(), old.to_string(), old.to_string()]
+        );
+        assert_eq!(probes.get(), 2);
     }
 
     #[test]

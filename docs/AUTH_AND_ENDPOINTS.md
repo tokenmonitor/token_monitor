@@ -313,3 +313,10 @@ Automatic reporting starts with the next full UTC day after opt-in, import or ro
 Nicknames are optional, public and nonunique. Settings → Data can publish or remove one. With reporting enabled, the running app also listens on loopback at `127.0.0.1:47292/nickname` for a proposal from `https://tokenmon.xyz`. This is separate from MCP. A browser may ask for permission to contact the local app. The desktop dialog shows the public ID and requested name. Declining, closing or waiting 60 seconds cancels the request.
 
 After confirmation, TokenMon signs the exact JSON containing `changed_ms` and `nickname` using the separate `tokenmon.xyz/v1/profile` domain and one NUL byte. It submits directly to `https://tokenmon.xyz/api/v1/stats/profile` with redirects disabled. The website receives only a status. Empty names remove the association. A 202 response means the change is queued. Removing a name cannot erase copies others may have saved.
+
+
+### One-time history upload
+
+On macOS, starting the app with `--send-leaderboard-history` explicitly shares all recorded daily token totals under the currently enabled leaderboard identity, including dates before opt-in. This option takes a snapshot of the local token history. It never scans or uploads prompts. It does not move the automatic reporting start date. The ordinary launch and Send now controls keep their existing date limits.
+
+The app signs one day at a time, newest first, with a 2.5-second pause between requests. It waits for the server to advertise all-time support before uploading dates outside the original 28-day lookback. Transport errors and rate limits retry after a minute. Changing keys, disabling sharing, quitting the app or reaching the 24-hour timeout stops the job. A later explicit retry is safe because the server keeps the maximum cumulative count per day, provider, model and key.
