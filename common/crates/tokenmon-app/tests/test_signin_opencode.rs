@@ -101,6 +101,14 @@ fn test_opencode_sign_in_without_a_workspace_in_the_url_remembers_none() {
     assert!(r.sessions.opencode.state().is_signed_in);
 }
 
+/// A return page whose address does not parse is ignored, not remembered.
+#[test]
+fn test_opencode_sign_in_ignores_a_return_page_that_is_not_a_url() {
+    let r = rig();
+    sign_in_through(&r, &["not a url at all"]);
+    assert_eq!(r.sessions.opencode.workspace_id(), None);
+}
+
 /// Signing out a provider that has neither a cookie session nor a key still
 /// clears its browser profile and touches no credentials.
 #[test]

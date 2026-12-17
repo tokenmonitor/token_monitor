@@ -1,5 +1,5 @@
 //! Explicit consent and pseudonymous usage submissions to tokenmon.xyz.
-mod handoff;
+pub mod handoff;
 use crate::sources::HistoryAccess;
 use chrono::{NaiveDate, Utc};
 use ring::{
@@ -28,9 +28,21 @@ const BACKUP: &str = "tokenmon-ed25519-v1:";
 const DOMAIN: &[u8] = b"tokenmon.xyz/v1/stats\0";
 const URL: &str = "https://tokenmon.xyz/api/v1/stats";
 type Seed = Zeroizing<[u8; 32]>;
-struct Consent {
+/// The active consent: the first UTC date that may be reported and the
+/// signing key. Created by [`Board`]; tests build one with [`Consent::new`].
+pub struct Consent {
     first: NaiveDate,
     key: Ed25519KeyPair,
+}
+
+impl Consent {
+    /// Consent to report from `first` on, signing with the key of `seed`.
+    pub fn new(seed: &[u8; 32], first: NaiveDate) -> Option<Self> {
+        Some(Self {
+            first,
+            key: Ed25519KeyPair::from_seed_unchecked(seed).ok()?,
+        })
+    }
 }
 
 /// One atomic vault entry holds the key and the first permitted UTC date.
@@ -208,7 +220,7 @@ impl Board {
         self.changes.send_replace(None);
     }
     /// Capture the active consent and date at click time, before spawning.
-    pub(crate) fn send_today(
+    pub fn send_today(
         &self,
         history: Arc<dyn HistoryAccess>,
     ) -> impl Future<Output = ReportOutcome> + use<> {
@@ -223,10 +235,7 @@ impl Board {
     }
 
     /// Explicit one-shot export. Capture consent before the background task starts.
-    pub(crate) fn backfill(
-        &self,
-        history: Arc<dyn HistoryAccess>,
-    ) -> impl Future<Output = ()> + use<> {
+    pub fn backfill(&self, history: Arc<dyn HistoryAccess>) -> impl Future<Output = ()> + use<> {
         let mut rx = self.changes.subscribe();
         let active = rx.borrow().clone();
         async move {
@@ -250,7 +259,9 @@ impl Board {
         }
     }
 
-    pub(crate) async fn run(&self, history: Arc<dyn HistoryAccess>) {
+    /// Report with the real transport, and answer nickname proposals from the
+    /// website, until the board is dropped.
+    pub async fn run(&self, history: Arc<dyn HistoryAccess>) {
         tokio::join!(self.run_with(history, deliver), handoff::watch(self));
     }
 
@@ -357,7 +368,9 @@ fn signed_post(
         .body(body)
 }
 
-async fn deliver(request: reqwest::RequestBuilder) -> Option<reqwest::StatusCode> {
+/// Send one prepared request and report only its HTTP status, `None` when no
+/// response arrived.
+pub async fn deliver(request: reqwest::RequestBuilder) -> Option<reqwest::StatusCode> {
     match request.send().await {
         Ok(response) => Some(response.status()),
         Err(error) => {
@@ -389,8 +402,14 @@ fn usage_post(
 }
 
 async fn supports_history(client: &reqwest::Client) -> bool {
+    supports_history_at(client, URL).await
+}
+
+/// Whether the stats service at `endpoint` answers the all-time period, which
+/// is what lets history older than the legacy window go up.
+pub async fn supports_history_at(client: &reqwest::Client, endpoint: &str) -> bool {
     client
-        .get(format!("{URL}?period=all"))
+        .get(format!("{endpoint}?period=all"))
         .send()
         .await
         .is_ok_and(|response| {
@@ -403,8 +422,9 @@ async fn supports_history(client: &reqwest::Client) -> bool {
 }
 
 /// Newest first, one freshly signed day/batch at a time. Never advance past a
-/// failed batch. The legacy Worker only accepts the current and prior 28 days.
-async fn upload_history<
+/// failed batch. The legacy Worker only accepts the current and prior 28 days,
+/// so older days wait until `ready` says the service takes them.
+pub async fn upload_history<
     F: Future<Output = Option<reqwest::StatusCode>>,
     G: Future<Output = bool>,
 >(
@@ -462,7 +482,9 @@ async fn upload_history<
     tracing::info!(total, "leaderboard history complete");
 }
 
-async fn manual<F: Future<Output = Option<reqwest::StatusCode>>>(
+/// Send today's usage once, at the user's request. Days before the opt-in need
+/// the extra confirmation from `confirm`; a change of consent drops the work.
+pub async fn manual<F: Future<Output = Option<reqwest::StatusCode>>>(
     mut consent: watch::Receiver<Option<Arc<Consent>>>,
     today: NaiveDate,
     confirm: impl AsyncFnOnce(String) -> bool,
@@ -562,13 +584,18 @@ async fn submit<F: Future<Output = Option<reqwest::StatusCode>>>(
 
 /// Request standings only on explicit refresh. Never send a seed or the full key.
 pub(crate) async fn standings(id: &str) -> Option<String> {
+    standings_at("https://tokenmon.xyz/api/v1/stats", id).await
+}
+
+/// Fetch and describe the standings of `id` from the stats `endpoint`.
+pub async fn standings_at(endpoint: &str, id: &str) -> Option<String> {
     let id = id.get(..16)?;
     let mut res = reqwest::Client::builder()
         .timeout(Duration::from_secs(10))
         .redirect(reqwest::redirect::Policy::none())
         .build()
         .ok()?
-        .get(format!("https://tokenmon.xyz/api/v1/stats?me={id}"))
+        .get(format!("{endpoint}?me={id}"))
         .send()
         .await
         .ok()?
