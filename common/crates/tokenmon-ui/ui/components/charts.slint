@@ -280,6 +280,11 @@ component DayColumn inherits VerticalLayout {
     in property <bool> hovered;
     /// The Forecast is on and this column has one.
     private property <bool> forecasting: PanelChrome.forecast && root.day.forecast-tone >= 0;
+    // Equal columns whatever the labels say, so the bars stay put when the
+    // labels change between Usage and Forecast.
+    horizontal-stretch: 1;
+    min-width: 0px;
+    preferred-width: 0px;
     spacing: 4px;
     alignment: start;
     HorizontalLayout {
@@ -352,16 +357,16 @@ component RangeButton inherits Rectangle {
     accessible-role: button;
     accessible-label: root.label;
     accessible-checked: root.active;
-    height: 20px;
-    width: min(98px, caption.preferred-width + 16px);
-    border-radius: 5px;
+    height: 22px;
+    width: min(108px, caption.preferred-width + 20px);
+    border-radius: 6px;
     opacity: root.enabled ? 1 : 0.4;
     background: root.active ? Theme.primary.transparentize(0.84)
         : touch.has-hover && root.enabled ? Theme.nav-button-background : transparent;
     caption := Text {
         text: root.label;
         font-family: Typo.family;
-        font-size: Typo.micro-size;
+        font-size: Typo.caption-size;
         font-weight: Typo.semibold;
         color: root.active ? Theme.primary : Theme.secondary;
         vertical-alignment: center;
@@ -406,8 +411,8 @@ component DailyChartBody inherits VerticalLayout {
         Rectangle { min-width: 8px; horizontal-stretch: 1; }
         if !root.show-navigation: DigitText { text: root.range-label; vertical-alignment: center; }
         Rectangle {
-            height: 24px;
-            border-radius: 7px;
+            height: 26px;
+            border-radius: 8px;
             background: Theme.nav-button-background;
             HorizontalLayout {
                 padding: 2px;
