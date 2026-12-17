@@ -1442,3 +1442,12 @@ msgstr "Openbare bijnaam"
 
 msgid "Review"
 msgstr "Controleren"
+
+msgid "Publish nickname?"
+msgstr "Bijnaam publiceren?"
+
+msgid "Remove public nickname?"
+msgstr "Openbare bijnaam verwijderen?"
+
+msgid "Nickname change queued"
+msgstr "Wijziging van bijnaam staat in de wachtrij"

@@ -1442,3 +1442,12 @@ msgstr "প্রকাশ্য ডাকনাম"
 
 msgid "Review"
 msgstr "পর্যালোচনা"
+
+msgid "Publish nickname?"
+msgstr "ডাকনাম প্রকাশ করবেন?"
+
+msgid "Remove public nickname?"
+msgstr "প্রকাশ্য ডাকনাম সরাবেন?"
+
+msgid "Nickname change queued"
+msgstr "ডাকনাম পরিবর্তনের অনুরোধ সারিতে আছে"

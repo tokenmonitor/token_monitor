@@ -1442,3 +1442,12 @@ msgstr "Javni vzdevek"
 
 msgid "Review"
 msgstr "Preglej"
+
+msgid "Publish nickname?"
+msgstr "Objavim vzdevek?"
+
+msgid "Remove public nickname?"
+msgstr "Odstranim javni vzdevek?"
+
+msgid "Nickname change queued"
+msgstr "Sprememba vzdevka je v čakalni vrsti"

@@ -1442,3 +1442,12 @@ msgstr "Јавен прекар"
 
 msgid "Review"
 msgstr "Преглед"
+
+msgid "Publish nickname?"
+msgstr "Да се објави прекарот?"
+
+msgid "Remove public nickname?"
+msgstr "Да се отстрани јавниот прекар?"
+
+msgid "Nickname change queued"
+msgstr "Промената на прекарот чека обработка"

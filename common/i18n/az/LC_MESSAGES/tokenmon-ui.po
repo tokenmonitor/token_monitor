@@ -1442,3 +1442,12 @@ msgstr "Açıq ləqəb"
 
 msgid "Review"
 msgstr "Yoxla"
+
+msgid "Publish nickname?"
+msgstr "Ləqəb dərc edilsin?"
+
+msgid "Remove public nickname?"
+msgstr "Açıq ləqəb silinsin?"
+
+msgid "Nickname change queued"
+msgstr "Ləqəb dəyişikliyi növbəyə alındı"

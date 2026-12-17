@@ -1442,3 +1442,12 @@ msgstr "Verejná prezývka"
 
 msgid "Review"
 msgstr "Skontrolovať"
+
+msgid "Publish nickname?"
+msgstr "Zverejniť prezývku?"
+
+msgid "Remove public nickname?"
+msgstr "Odstrániť verejnú prezývku?"
+
+msgid "Nickname change queued"
+msgstr "Zmena prezývky čaká na spracovanie"

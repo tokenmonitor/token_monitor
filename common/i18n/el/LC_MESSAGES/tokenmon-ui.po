@@ -1442,3 +1442,12 @@ msgstr "Δημόσιο ψευδώνυμο"
 
 msgid "Review"
 msgstr "Έλεγχος"
+
+msgid "Publish nickname?"
+msgstr "Δημοσίευση ψευδωνύμου;"
+
+msgid "Remove public nickname?"
+msgstr "Αφαίρεση δημόσιου ψευδωνύμου;"
+
+msgid "Nickname change queued"
+msgstr "Η αλλαγή ψευδωνύμου είναι σε αναμονή"

@@ -1442,3 +1442,12 @@ msgstr "نام مستعار عمومی"
 
 msgid "Review"
 msgstr "بازبینی"
+
+msgid "Publish nickname?"
+msgstr "نام مستعار منتشر شود؟"
+
+msgid "Remove public nickname?"
+msgstr "نام مستعار عمومی حذف شود؟"
+
+msgid "Nickname change queued"
+msgstr "تغییر نام مستعار در صف است"

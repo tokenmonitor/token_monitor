@@ -1442,3 +1442,12 @@ msgstr "Opinbert gælunafn"
 
 msgid "Review"
 msgstr "Yfirfara"
+
+msgid "Publish nickname?"
+msgstr "Birta gælunafn?"
+
+msgid "Remove public nickname?"
+msgstr "Fjarlægja opinbert gælunafn?"
+
+msgid "Nickname change queued"
+msgstr "Breyting á gælunafni er í biðröð"

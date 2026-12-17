@@ -1442,3 +1442,12 @@ msgstr "Nama samaran awam"
 
 msgid "Review"
 msgstr "Semak"
+
+msgid "Publish nickname?"
+msgstr "Terbitkan nama samaran?"
+
+msgid "Remove public nickname?"
+msgstr "Buang nama samaran awam?"
+
+msgid "Nickname change queued"
+msgstr "Perubahan nama samaran dalam baris gilir"

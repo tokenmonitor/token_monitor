@@ -1442,3 +1442,12 @@ msgstr "Publisks segvārds"
 
 msgid "Review"
 msgstr "Pārskatīt"
+
+msgid "Publish nickname?"
+msgstr "Publicēt segvārdu?"
+
+msgid "Remove public nickname?"
+msgstr "Noņemt publisko segvārdu?"
+
+msgid "Nickname change queued"
+msgstr "Segvārda maiņa ir rindā"

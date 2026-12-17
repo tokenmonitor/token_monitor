@@ -1442,3 +1442,12 @@ msgstr "Avalik hüüdnimi"
 
 msgid "Review"
 msgstr "Vaata üle"
+
+msgid "Publish nickname?"
+msgstr "Kas avaldada hüüdnimi?"
+
+msgid "Remove public nickname?"
+msgstr "Kas eemaldada avalik hüüdnimi?"
+
+msgid "Nickname change queued"
+msgstr "Hüüdnime muutmine on järjekorras"

@@ -1442,3 +1442,12 @@ msgstr "Àlies públic"
 
 msgid "Review"
 msgstr "Revisa"
+
+msgid "Publish nickname?"
+msgstr "Vols publicar l’àlies?"
+
+msgid "Remove public nickname?"
+msgstr "Vols eliminar l’àlies públic?"
+
+msgid "Nickname change queued"
+msgstr "Canvi d’àlies a la cua"

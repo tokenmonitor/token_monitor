@@ -456,11 +456,14 @@ export component SettingsWindow inherits Window {
     in property <string> categories-footer;
     in property <bool> board-enabled;
     in property <string> board-id;
-    in property <bool> board-error;
+    in-out property <bool> board-error;
     in-out property <string> board-confirm;
     in-out property <string> board-name;
     in property <string> board-result;
     in property <bool> board-busy;
+    in-out property <bool> profile-review;
+    // 0 idle, 1 submitting, 2 queued, 3 failed
+    in-out property <int> profile-state;
     callback board-profile(string);
     callback board-refresh();
     callback board-action(string);
@@ -962,9 +965,26 @@ export component SettingsWindow inherits Window {
                     }
                     if root.board-result != "": Caption { text: root.board-result; }
                     if root.board-id != "": Row {
-                        LineEdit { horizontal-stretch: 1; enabled: root.board-enabled; text <=> root.board-name; placeholder-text: @tr("Public nickname"); }
-                        Button { text: @tr("Review"); clicked => { root.board-profile(root.board-name); } }
+                        LineEdit {
+                            horizontal-stretch: 1;
+                            enabled: root.board-enabled && !root.profile-review && root.profile-state != 1;
+                            text <=> root.board-name;
+                            placeholder-text: @tr("Public nickname");
+                            edited(_) => { root.profile-state = 0; root.board-error = false; }
+                        }
+                        if !root.profile-review: Button {
+                            text: root.profile-state == 1 ? "…" : root.board-name == "" ? @tr("Clear…") : @tr("Review");
+                            enabled: root.profile-state != 1;
+                            clicked => { root.profile-review = true; root.profile-state = 0; }
+                        }
                     }
+                    if root.profile-review: Row {
+                        Text { text: root.board-name == "" ? @tr("Remove public nickname?") : @tr("Publish nickname?"); vertical-alignment: center; horizontal-stretch: 1; wrap: word-wrap; }
+                        Button { text: @tr("Cancel"); clicked => { root.profile-review = false; } }
+                        Button { text: @tr("OK"); clicked => { root.board-profile(root.board-name); } }
+                    }
+                    if root.profile-state == 2: Caption { text: @tr("Nickname change queued"); }
+                    if root.profile-state == 3: Caption { text: @tr("Leaderboard unavailable"); color: SettingsStyle.error; }
                     if root.board-id != "": Caption { text: "A–Z · a–z · 0–9 · _ · -   (0–24)"; }
                     if root.board-id != "": Row {
                         Text { text: "Ed25519"; vertical-alignment: center; }

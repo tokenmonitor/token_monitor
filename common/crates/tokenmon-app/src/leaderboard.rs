@@ -95,8 +95,8 @@ impl Board {
         url
     }
 
-    /// Sign one short-lived proposal. Removal remains possible after opting out.
-    pub fn profile_url(&self, nickname: &str) -> Option<String> {
+    /// Prepare a signed POST directly to the profile endpoint. Removal remains possible after opting out.
+    pub fn profile_request(&self, nickname: &str) -> Option<reqwest::RequestBuilder> {
         if nickname.len() > 24
             || !nickname
                 .bytes()
@@ -114,12 +114,12 @@ impl Board {
         }
         let body =
             json!({"changed_ms":Utc::now().timestamp_millis(),"nickname":nickname}).to_string();
-        let sig = key.sign(&[b"tokenmon.xyz/v1/profile\0".as_slice(), body.as_bytes()].concat());
-        Some(format!(
-            "https://tokenmon.xyz/leaderboard#profile={}.{}.{}",
-            hex::encode(key.public_key()),
-            hex::encode(sig),
-            hex::encode(body)
+        Some(signed_post(
+            &http_client().ok()?,
+            &key,
+            &format!("{URL}/profile"),
+            b"tokenmon.xyz/v1/profile\0",
+            body,
         ))
     }
 
@@ -257,6 +257,29 @@ pub fn reports(
     out
 }
 
+fn http_client() -> reqwest::Result<reqwest::Client> {
+    reqwest::Client::builder()
+        .redirect(reqwest::redirect::Policy::none())
+        .timeout(Duration::from_secs(15))
+        .build()
+}
+
+fn signed_post(
+    client: &reqwest::Client,
+    key: &Ed25519KeyPair,
+    url: &str,
+    domain: &[u8],
+    body: String,
+) -> reqwest::RequestBuilder {
+    let sig = key.sign(&[domain, body.as_bytes()].concat());
+    client
+        .post(url)
+        .header("Content-Type", "application/json")
+        .header("X-TokenMon-Key", hex::encode(key.public_key()))
+        .header("X-TokenMon-Signature", hex::encode(sig))
+        .body(body)
+}
+
 async fn submit<F: Future<Output = Option<reqwest::StatusCode>>>(
     c: &Consent,
     history: &dyn HistoryAccess,
@@ -267,10 +290,7 @@ async fn submit<F: Future<Output = Option<reqwest::StatusCode>>>(
         let today = Utc::now().date_naive();
         if today > c.first
             && let Some(tokens) = history.tokens()
-            && let Ok(client) = reqwest::Client::builder()
-                .redirect(reqwest::redirect::Policy::none())
-                .timeout(Duration::from_secs(15))
-                .build()
+            && let Ok(client) = http_client()
         {
             let mut current = std::collections::BTreeSet::new();
             for (day, rows) in reports(&tokens.rows(), c.first, today) {
@@ -288,13 +308,7 @@ async fn submit<F: Future<Output = Option<reqwest::StatusCode>>>(
                     "rows": rows
                 })
                 .to_string();
-                let sig = c.key.sign(&[DOMAIN, body.as_bytes()].concat());
-                let request = client
-                    .post(URL)
-                    .header("Content-Type", "application/json")
-                    .header("X-TokenMon-Key", hex::encode(c.key.public_key()))
-                    .header("X-TokenMon-Signature", hex::encode(sig))
-                    .body(body);
+                let request = signed_post(&client, &c.key, URL, DOMAIN, body);
                 if send(request).await == Some(reqwest::StatusCode::ACCEPTED) {
                     sent.insert(id);
                 } else {

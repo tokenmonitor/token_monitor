@@ -1442,3 +1442,12 @@ msgstr "Herkese açık takma ad"
 
 msgid "Review"
 msgstr "İncele"
+
+msgid "Publish nickname?"
+msgstr "Takma ad yayımlansın mı?"
+
+msgid "Remove public nickname?"
+msgstr "Herkese açık takma ad kaldırılsın mı?"
+
+msgid "Nickname change queued"
+msgstr "Takma ad değişikliği sıraya alındı"

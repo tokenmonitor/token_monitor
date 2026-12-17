@@ -1442,3 +1442,12 @@ msgstr "Јавни надимак"
 
 msgid "Review"
 msgstr "Преглед"
+
+msgid "Publish nickname?"
+msgstr "Објавити надимак?"
+
+msgid "Remove public nickname?"
+msgstr "Уклонити јавни надимак?"
+
+msgid "Nickname change queued"
+msgstr "Промена надимка чека обраду"

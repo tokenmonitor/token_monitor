@@ -1442,3 +1442,12 @@ msgstr "Ommaviy taxallus"
 
 msgid "Review"
 msgstr "Tekshirish"
+
+msgid "Publish nickname?"
+msgstr "Taxallus e’lon qilinsinmi?"
+
+msgid "Remove public nickname?"
+msgstr "Ommaviy taxallus olib tashlansinmi?"
+
+msgid "Nickname change queued"
+msgstr "Taxallusni o‘zgartirish navbatga qo‘yildi"

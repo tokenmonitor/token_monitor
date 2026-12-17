@@ -1442,3 +1442,12 @@ msgstr "Offentlig kallenavn"
 
 msgid "Review"
 msgstr "Se over"
+
+msgid "Publish nickname?"
+msgstr "Publisere kallenavn?"
+
+msgid "Remove public nickname?"
+msgstr "Fjerne offentlig kallenavn?"
+
+msgid "Nickname change queued"
+msgstr "Endring av kallenavn er i kø"

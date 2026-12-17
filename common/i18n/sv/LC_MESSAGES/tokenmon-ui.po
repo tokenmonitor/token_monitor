@@ -1442,3 +1442,12 @@ msgstr "Offentligt smeknamn"
 
 msgid "Review"
 msgstr "Granska"
+
+msgid "Publish nickname?"
+msgstr "Publicera smeknamn?"
+
+msgid "Remove public nickname?"
+msgstr "Ta bort offentligt smeknamn?"
+
+msgid "Nickname change queued"
+msgstr "Ändringen av smeknamnet ligger i kö"

@@ -1442,3 +1442,12 @@ msgstr "Julkinen nimimerkki"
 
 msgid "Review"
 msgstr "Tarkista"
+
+msgid "Publish nickname?"
+msgstr "Julkaistaanko nimimerkki?"
+
+msgid "Remove public nickname?"
+msgstr "Poistetaanko julkinen nimimerkki?"
+
+msgid "Nickname change queued"
+msgstr "Nimimerkin muutos on jonossa"

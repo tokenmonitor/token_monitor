@@ -1442,3 +1442,12 @@ msgstr "公開ニックネーム"
 
 msgid "Review"
 msgstr "確認"
+
+msgid "Publish nickname?"
+msgstr "ニックネームを公開しますか？"
+
+msgid "Remove public nickname?"
+msgstr "公開ニックネームを削除しますか？"
+
+msgid "Nickname change queued"
+msgstr "ニックネームの変更は処理待ちです"

@@ -155,7 +155,7 @@ fn public_links() {
         Arc::new(tokenmon_core::settings::SettingsFile::in_memory()),
     );
     assert_eq!(board.standings_url(), "https://tokenmon.xyz/leaderboard");
-    assert!(board.profile_url("").is_none());
+    assert!(board.profile_request("").is_none());
     assert!(board.enable(true));
     let id = board.status().1;
     assert_eq!(
@@ -163,19 +163,22 @@ fn public_links() {
         format!("https://tokenmon.xyz/leaderboard#me={}", &id[..16])
     );
     for invalid in ["a b", "<x>", "abcdefghijklmnopqrstuvwxy"] {
-        assert!(board.profile_url(invalid).is_none());
+        assert!(board.profile_request(invalid).is_none());
     }
-    let url = board.profile_url("fox-7_").expect("link");
-    let parts = url
-        .strip_prefix("https://tokenmon.xyz/leaderboard#profile=")
-        .expect("prefix")
-        .split('.')
-        .map(|s| hex::decode(s).expect("hex"))
-        .collect::<Vec<_>>();
-    let [pk, sig, body] = parts.as_slice() else {
-        panic!("expected signed fields")
-    };
-    assert_eq!(hex::encode(pk), id);
+    let req = board
+        .profile_request("fox-7_")
+        .expect("request")
+        .build()
+        .expect("POST");
+    assert_eq!(req.method(), reqwest::Method::POST);
+    assert_eq!(
+        req.url().as_str(),
+        "https://tokenmon.xyz/api/v1/stats/profile"
+    );
+    assert_eq!(req.headers()["X-TokenMon-Key"], id);
+    let pk = hex::decode(&id).expect("public key");
+    let sig = &hex::decode(req.headers()["X-TokenMon-Signature"].as_bytes()).expect("signature");
+    let body = req.body().and_then(reqwest::Body::as_bytes).expect("body");
     let key = UnparsedPublicKey::new(&ED25519, pk);
     key.verify(
         &[b"tokenmon.xyz/v1/profile\0".as_slice(), body].concat(),
@@ -190,7 +193,7 @@ fn public_links() {
     assert_eq!(value["nickname"], "fox-7_");
     assert!(value["changed_ms"].is_i64());
     assert!(board.enable(false));
-    assert!(board.profile_url("fox").is_none());
-    assert!(board.profile_url("").is_some());
+    assert!(board.profile_request("fox").is_none());
+    assert!(board.profile_request("").is_some());
     assert!(!board.standings_url().contains('#'));
 }

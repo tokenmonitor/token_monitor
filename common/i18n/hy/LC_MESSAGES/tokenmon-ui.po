@@ -1442,3 +1442,12 @@ msgstr "Հանրային մականուն"
 
 msgid "Review"
 msgstr "Ստուգել"
+
+msgid "Publish nickname?"
+msgstr "Հրապարակե՞լ մականունը։"
+
+msgid "Remove public nickname?"
+msgstr "Հեռացնե՞լ հանրային մականունը։"
+
+msgid "Nickname change queued"
+msgstr "Մականվան փոփոխությունը հերթում է"

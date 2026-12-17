@@ -1442,3 +1442,12 @@ msgstr "Pseudonim publik"
 
 msgid "Review"
 msgstr "Rishiko"
+
+msgid "Publish nickname?"
+msgstr "Të publikohet pseudonimi?"
+
+msgid "Remove public nickname?"
+msgstr "Të hiqet pseudonimi publik?"
+
+msgid "Nickname change queued"
+msgstr "Ndryshimi i pseudonimit është në radhë"

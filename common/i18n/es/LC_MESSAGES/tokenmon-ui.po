@@ -1442,3 +1442,12 @@ msgstr "Alias público"
 
 msgid "Review"
 msgstr "Revisar"
+
+msgid "Publish nickname?"
+msgstr "¿Publicar el alias?"
+
+msgid "Remove public nickname?"
+msgstr "¿Quitar el alias público?"
+
+msgid "Nickname change queued"
+msgstr "Cambio de alias en cola"

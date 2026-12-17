@@ -1442,3 +1442,12 @@ msgstr "Öffentlicher Spitzname"
 
 msgid "Review"
 msgstr "Prüfen"
+
+msgid "Publish nickname?"
+msgstr "Spitznamen veröffentlichen?"
+
+msgid "Remove public nickname?"
+msgstr "Öffentlichen Spitznamen entfernen?"
+
+msgid "Nickname change queued"
+msgstr "Änderung in der Warteschlange"

@@ -1442,3 +1442,12 @@ msgstr "Жария лақап ат"
 
 msgid "Review"
 msgstr "Тексеру"
+
+msgid "Publish nickname?"
+msgstr "Лақап ат жариялансын ба?"
+
+msgid "Remove public nickname?"
+msgstr "Жария лақап ат жойылсын ба?"
+
+msgid "Nickname change queued"
+msgstr "Лақап атты өзгерту кезекке қойылды"

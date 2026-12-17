@@ -1442,3 +1442,12 @@ msgstr "Publiczny pseudonim"
 
 msgid "Review"
 msgstr "Sprawdź"
+
+msgid "Publish nickname?"
+msgstr "Opublikować pseudonim?"
+
+msgid "Remove public nickname?"
+msgstr "Usunąć publiczny pseudonim?"
+
+msgid "Nickname change queued"
+msgstr "Zmiana pseudonimu w kolejce"

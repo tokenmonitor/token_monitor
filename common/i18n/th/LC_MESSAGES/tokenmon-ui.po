@@ -1442,3 +1442,12 @@ msgstr "ชื่อเล่นสาธารณะ"
 
 msgid "Review"
 msgstr "ตรวจสอบ"
+
+msgid "Publish nickname?"
+msgstr "เผยแพร่ชื่อเล่นไหม"
+
+msgid "Remove public nickname?"
+msgstr "ลบชื่อเล่นสาธารณะไหม"
+
+msgid "Nickname change queued"
+msgstr "การเปลี่ยนชื่อเล่นอยู่ในคิว"

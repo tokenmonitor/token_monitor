@@ -1442,3 +1442,12 @@ msgstr "Biệt danh công khai"
 
 msgid "Review"
 msgstr "Xem lại"
+
+msgid "Publish nickname?"
+msgstr "Công khai biệt danh?"
+
+msgid "Remove public nickname?"
+msgstr "Xóa biệt danh công khai?"
+
+msgid "Nickname change queued"
+msgstr "Yêu cầu đổi biệt danh đang chờ xử lý"

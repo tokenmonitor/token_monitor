@@ -300,8 +300,8 @@ pub trait SettingsHost: Send + Sync {
     fn board_status(&self) -> (bool, String) {
         (false, String::new())
     }
-    /// Review a signed nickname proposal in the browser.
-    fn board_profile(&self, _nickname: &str) -> bool {
+    /// Submit a signed change. Return false if preparation failed, otherwise report queue acceptance asynchronously.
+    fn board_profile(&self, _nickname: &str, _done: Box<dyn FnOnce(bool) + Send>) -> bool {
         false
     }
     /// Fetch the consenting installation's latest comparison on request.

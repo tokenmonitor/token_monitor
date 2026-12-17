@@ -1442,3 +1442,12 @@ msgstr "公开昵称"
 
 msgid "Review"
 msgstr "查看"
+
+msgid "Publish nickname?"
+msgstr "公开昵称？"
+
+msgid "Remove public nickname?"
+msgstr "移除公开昵称？"
+
+msgid "Nickname change queued"
+msgstr "昵称更改已加入队列"

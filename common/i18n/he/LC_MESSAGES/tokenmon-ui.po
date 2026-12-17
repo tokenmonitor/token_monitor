@@ -1442,3 +1442,12 @@ msgstr "כינוי ציבורי"
 
 msgid "Review"
 msgstr "בדיקה"
+
+msgid "Publish nickname?"
+msgstr "לפרסם את הכינוי?"
+
+msgid "Remove public nickname?"
+msgstr "להסיר את הכינוי הציבורי?"
+
+msgid "Nickname change queued"
+msgstr "שינוי הכינוי בתור"

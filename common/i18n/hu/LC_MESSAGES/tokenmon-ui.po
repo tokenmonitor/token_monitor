@@ -1442,3 +1442,12 @@ msgstr "Nyilvános becenév"
 
 msgid "Review"
 msgstr "Ellenőrzés"
+
+msgid "Publish nickname?"
+msgstr "Közzéteszi a becenevet?"
+
+msgid "Remove public nickname?"
+msgstr "Eltávolítja a nyilvános becenevet?"
+
+msgid "Nickname change queued"
+msgstr "A becenév módosítása sorban áll"

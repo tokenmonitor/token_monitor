@@ -1442,3 +1442,12 @@ msgstr "Apelido público"
 
 msgid "Review"
 msgstr "Rever"
+
+msgid "Publish nickname?"
+msgstr "Publicar apelido?"
+
+msgid "Remove public nickname?"
+msgstr "Remover apelido público?"
+
+msgid "Nickname change queued"
+msgstr "Alteração de apelido na fila"

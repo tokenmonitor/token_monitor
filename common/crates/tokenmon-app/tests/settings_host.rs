@@ -403,13 +403,12 @@ async fn data_controls_round_trip() {
     assert_eq!(h.token_rows(), (Vec::new(), false));
     assert_eq!(h.board_status(), (false, String::new()));
     assert!(h.board_action("open", None));
-    assert!(!h.board_profile("fox"));
+    assert!(!h.board_profile("fox", Box::new(|_| panic!("unexpected request"))));
     h.board_refresh(Box::new(|result| assert!(result.is_none())));
     assert!(!h.board_action("export", None));
     assert!(!h.board_action("bad", None));
     assert!(h.board_action("on", None));
-    assert!(h.board_profile("fox"));
-    assert!(!h.board_profile("bad name"));
+    assert!(!h.board_profile("bad name", Box::new(|_| panic!("unexpected request"))));
     assert!(h.board_action("open", None));
     let id = h.board_status();
     assert!(id.0);

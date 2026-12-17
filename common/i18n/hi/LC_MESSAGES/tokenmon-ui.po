@@ -1442,3 +1442,12 @@ msgstr "सार्वजनिक उपनाम"
 
 msgid "Review"
 msgstr "समीक्षा"
+
+msgid "Publish nickname?"
+msgstr "उपनाम प्रकाशित करें?"
+
+msgid "Remove public nickname?"
+msgstr "सार्वजनिक उपनाम हटाएँ?"
+
+msgid "Nickname change queued"
+msgstr "उपनाम बदलने का अनुरोध कतार में है"

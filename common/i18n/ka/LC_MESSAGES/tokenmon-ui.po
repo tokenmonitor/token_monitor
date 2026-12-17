@@ -1442,3 +1442,12 @@ msgstr "საჯარო მეტსახელი"
 
 msgid "Review"
 msgstr "გადახედვა"
+
+msgid "Publish nickname?"
+msgstr "გამოქვეყნდეს მეტსახელი?"
+
+msgid "Remove public nickname?"
+msgstr "წაიშალოს საჯარო მეტსახელი?"
+
+msgid "Nickname change queued"
+msgstr "მეტსახელის ცვლილება რიგშია"

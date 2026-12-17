@@ -252,17 +252,24 @@ impl SettingsHost for AppHost {
             .get()
             .map_or_else(Default::default, |b| b.status())
     }
-    fn board_profile(&self, nickname: &str) -> bool {
-        let Some(url) = self
+    fn board_profile(&self, nickname: &str, done: Box<dyn FnOnce(bool) + Send>) -> bool {
+        let Some(request) = self
             .parts
             .model
             .leaderboard
             .get()
-            .and_then(|board| board.profile_url(nickname))
+            .and_then(|board| board.profile_request(nickname))
         else {
             return false;
         };
-        self.parts.updates.open_url(&url);
+        self.parts.handle.spawn(async move {
+            done(
+                request
+                    .send()
+                    .await
+                    .is_ok_and(|response| response.status() == reqwest::StatusCode::ACCEPTED),
+            );
+        });
         true
     }
     fn board_refresh(&self, done: Box<dyn FnOnce(Option<String>) + Send>) {

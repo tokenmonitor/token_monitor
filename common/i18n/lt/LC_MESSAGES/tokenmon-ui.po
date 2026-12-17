@@ -1442,3 +1442,12 @@ msgstr "Viešas slapyvardis"
 
 msgid "Review"
 msgstr "Peržiūrėti"
+
+msgid "Publish nickname?"
+msgstr "Skelbti slapyvardį?"
+
+msgid "Remove public nickname?"
+msgstr "Pašalinti viešą slapyvardį?"
+
+msgid "Nickname change queued"
+msgstr "Slapyvardžio keitimas eilėje"

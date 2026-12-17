@@ -1442,3 +1442,12 @@ msgstr "Публічний псевдонім"
 
 msgid "Review"
 msgstr "Перевірити"
+
+msgid "Publish nickname?"
+msgstr "Опублікувати псевдонім?"
+
+msgid "Remove public nickname?"
+msgstr "Видалити публічний псевдонім?"
+
+msgid "Nickname change queued"
+msgstr "Зміна псевдоніма в черзі"

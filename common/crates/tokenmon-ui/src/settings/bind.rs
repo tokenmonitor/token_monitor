@@ -381,6 +381,8 @@ fn update_board(w: &SettingsWindow, vm: &SettingsViewModel) {
     let (on, id) = vm.host.board_status();
     if w.get_board_id().as_str() != id || w.get_board_enabled() != on {
         w.set_board_name(SharedString::new());
+        w.set_profile_review(false);
+        w.set_profile_state(0);
         w.set_board_result(SharedString::new());
         w.set_board_busy(false);
     }
@@ -393,8 +395,29 @@ fn wire_board(w: &Rc<SettingsWindow>, vm: &Arc<SettingsViewModel>) {
     let weak = w.as_weak();
     let model = vm.clone();
     w.on_board_profile(move |name| {
-        if let Some(w) = weak.upgrade() {
-            w.set_board_error(!model.host.board_profile(name.as_str()));
+        let Some(w) = weak.upgrade() else {
+            return;
+        };
+        if w.get_profile_state() == 1 {
+            return;
+        }
+        w.set_profile_review(false);
+        w.set_board_error(false);
+        let id = w.get_board_id().to_string();
+        let target = w.as_weak();
+        w.set_profile_state(1);
+        if !model.host.board_profile(
+            name.as_str(),
+            Box::new(move |queued| {
+                let _ = target.upgrade_in_event_loop(move |w| {
+                    if w.get_board_id().as_str() == id {
+                        w.set_profile_state(if queued { 2 } else { 3 });
+                    }
+                });
+            }),
+        ) {
+            w.set_profile_state(0);
+            w.set_board_error(true);
         }
     });
     let weak = w.as_weak();

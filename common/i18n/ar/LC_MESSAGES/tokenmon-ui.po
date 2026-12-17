@@ -1442,3 +1442,12 @@ msgstr "لقب علني"
 
 msgid "Review"
 msgstr "مراجعة"
+
+msgid "Publish nickname?"
+msgstr "نشر اللقب؟"
+
+msgid "Remove public nickname?"
+msgstr "إزالة اللقب العلني؟"
+
+msgid "Nickname change queued"
+msgstr "تغيير اللقب في قائمة الانتظار"
