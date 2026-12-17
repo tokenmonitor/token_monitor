@@ -1404,20 +1404,11 @@ msgstr "Kas asendada võti?"
 msgid "Key operation failed"
 msgstr "Võtmetoiming nurjus"
 
-msgid "At risk"
-msgstr "Ohus"
-
 msgid "Donate"
 msgstr "Anneta"
 
-msgid "Full week"
-msgstr "Terve nädal"
-
 msgid "Last 7 days"
 msgstr "Viimased 7 päeva"
-
-msgid "On track"
-msgstr "Plaanipärane"
 
 msgid "{}M"
 msgstr "{} mln"
@@ -1463,3 +1454,15 @@ msgstr "Aruanne on järjekorras"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Kas jagada kogu tänast kasutust (UTC), ka enne nõusoleku andmist?"
+
+msgid "Usage"
+msgstr "Kasutus"
+
+msgid "Forecast"
+msgstr "Prognoos"
+
+msgid "Full {}% allowance free"
+msgstr "Kogu {}% limiit on vaba"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% kasutatud varasematel päevadel · {}% alles"

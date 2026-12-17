@@ -1404,20 +1404,11 @@ msgstr "შეიცვალოს გასაღები?"
 msgid "Key operation failed"
 msgstr "გასაღების ოპერაცია ვერ შესრულდა"
 
-msgid "At risk"
-msgstr "რისკის ქვეშ"
-
 msgid "Donate"
 msgstr "შეწირვა"
 
-msgid "Full week"
-msgstr "მთელი კვირა"
-
 msgid "Last 7 days"
 msgstr "ბოლო 7 დღე"
-
-msgid "On track"
-msgstr "გეგმის მიხედვით"
 
 msgid "{}M"
 msgstr "{} მლნ"
@@ -1463,3 +1454,15 @@ msgstr "ანგარიში რიგშია"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "გააზიაროთ დღევანდელი (UTC) სრული მოხმარება, თანხმობამდე პერიოდის ჩათვლით?"
+
+msgid "Usage"
+msgstr "გამოყენება"
+
+msgid "Forecast"
+msgstr "პროგნოზი"
+
+msgid "Full {}% allowance free"
+msgstr "მთელი {}% ლიმიტი თავისუფალია"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% გამოყენებულია წინა დღეებში · დარჩა {}%"

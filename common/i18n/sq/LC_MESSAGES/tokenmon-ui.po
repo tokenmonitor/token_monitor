@@ -1404,20 +1404,11 @@ msgstr "Të zëvendësohet çelësi?"
 msgid "Key operation failed"
 msgstr "Veprimi me çelësin dështoi"
 
-msgid "At risk"
-msgstr "Në rrezik"
-
 msgid "Donate"
 msgstr "Dhuro"
 
-msgid "Full week"
-msgstr "Java e plotë"
-
 msgid "Last 7 days"
 msgstr "7 ditët e fundit"
-
-msgid "On track"
-msgstr "Sipas planit"
 
 msgid "{}M"
 msgstr "{} mln"
@@ -1463,3 +1454,15 @@ msgstr "Raporti në radhë"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Të ndahet i gjithë përdorimi i sotëm (UTC), edhe para miratimit tuaj?"
+
+msgid "Usage"
+msgstr "Përdorimi"
+
+msgid "Forecast"
+msgstr "Parashikimi"
+
+msgid "Full {}% allowance free"
+msgstr "E gjithë kuota prej {}% është e lirë"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% e përdorur nga ditët e mëparshme · {}% mbetet"

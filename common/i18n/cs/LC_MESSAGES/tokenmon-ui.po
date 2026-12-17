@@ -1404,20 +1404,11 @@ msgstr "Nahradit klíč?"
 msgid "Key operation failed"
 msgstr "Operace s klíčem selhala"
 
-msgid "At risk"
-msgstr "V ohrožení"
-
 msgid "Donate"
 msgstr "Přispět"
 
-msgid "Full week"
-msgstr "Celý týden"
-
 msgid "Last 7 days"
 msgstr "Posledních 7 dní"
-
-msgid "On track"
-msgstr "Podle plánu"
 
 msgid "{}M"
 msgstr "{} mil."
@@ -1463,3 +1454,15 @@ msgstr "Hlášení je ve frontě"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Sdílet celé dnešní využití (UTC) včetně doby před udělením souhlasu?"
+
+msgid "Usage"
+msgstr "Využití"
+
+msgid "Forecast"
+msgstr "Předpověď"
+
+msgid "Full {}% allowance free"
+msgstr "Celý limit {}% je volný"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% spotřebováno dřívějšími dny · {}% zbývá"

@@ -1404,20 +1404,11 @@ msgstr "Sleutel vervangen?"
 msgid "Key operation failed"
 msgstr "Sleutelbewerking mislukt"
 
-msgid "At risk"
-msgstr "In gevaar"
-
 msgid "Donate"
 msgstr "Doneren"
 
-msgid "Full week"
-msgstr "Hele week"
-
 msgid "Last 7 days"
 msgstr "Laatste 7 dagen"
-
-msgid "On track"
-msgstr "Op schema"
 
 msgid "{}M"
 msgstr "{} mln."
@@ -1463,3 +1454,15 @@ msgstr "Rapport in wachtrij"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Al het gebruik van vandaag (UTC) delen, ook van vóór je toestemming?"
+
+msgid "Usage"
+msgstr "Gebruik"
+
+msgid "Forecast"
+msgstr "Prognose"
+
+msgid "Full {}% allowance free"
+msgstr "Volledig budget van {}% vrij"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% gebruikt door eerdere dagen · {}% over"

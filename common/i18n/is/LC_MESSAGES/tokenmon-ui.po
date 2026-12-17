@@ -1404,20 +1404,11 @@ msgstr "Skipta um lykil?"
 msgid "Key operation failed"
 msgstr "Aðgerð á lykli mistókst"
 
-msgid "At risk"
-msgstr "Í hættu"
-
 msgid "Donate"
 msgstr "Styrkja"
 
-msgid "Full week"
-msgstr "Öll vikan"
-
 msgid "Last 7 days"
 msgstr "Síðustu 7 dagar"
-
-msgid "On track"
-msgstr "Á áætlun"
 
 msgid "{}M"
 msgstr "{} millj."
@@ -1463,3 +1454,15 @@ msgstr "Skýrsla í biðröð"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Deila allri notkun dagsins (UTC), líka frá því áður en þú samþykktir?"
+
+msgid "Usage"
+msgstr "Notkun"
+
+msgid "Forecast"
+msgstr "Spá"
+
+msgid "Full {}% allowance free"
+msgstr "Allur {}% kvótinn er laus"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% notað fyrri daga · {}% eftir"

@@ -1404,20 +1404,11 @@ msgstr "Zamenjam ključ?"
 msgid "Key operation failed"
 msgstr "Postopek s ključem ni uspel"
 
-msgid "At risk"
-msgstr "Ogroženo"
-
 msgid "Donate"
 msgstr "Doniraj"
 
-msgid "Full week"
-msgstr "Ves teden"
-
 msgid "Last 7 days"
 msgstr "Zadnjih 7 dni"
-
-msgid "On track"
-msgstr "Po načrtu"
 
 msgid "{}M"
 msgstr "{} mio."
@@ -1463,3 +1454,15 @@ msgstr "Poročilo je v čakalni vrsti"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Želite deliti vso današnjo uporabo (UTC), tudi pred privolitvijo?"
+
+msgid "Usage"
+msgstr "Poraba"
+
+msgid "Forecast"
+msgstr "Napoved"
+
+msgid "Full {}% allowance free"
+msgstr "Celotna kvota {}% je prosta"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% porabljeno v prejšnjih dneh · {}% ostane"

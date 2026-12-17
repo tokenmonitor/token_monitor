@@ -1404,20 +1404,11 @@ msgstr "Pakeisti raktą?"
 msgid "Key operation failed"
 msgstr "Rakto operacija nepavyko"
 
-msgid "At risk"
-msgstr "Kyla rizika"
-
 msgid "Donate"
 msgstr "Paremti"
 
-msgid "Full week"
-msgstr "Visa savaitė"
-
 msgid "Last 7 days"
 msgstr "Pastarosios 7 d."
-
-msgid "On track"
-msgstr "Pagal planą"
 
 msgid "{}M"
 msgstr "{} mln."
@@ -1463,3 +1454,15 @@ msgstr "Ataskaita eilėje"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Bendrinti visus šios dienos (UTC) naudojimo duomenis, įskaitant laiką iki sutikimo?"
+
+msgid "Usage"
+msgstr "Naudojimas"
+
+msgid "Forecast"
+msgstr "Prognozė"
+
+msgid "Full {}% allowance free"
+msgstr "Visa {} % kvota laisva"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{} % panaudota ankstesnėmis dienomis · liko {} %"

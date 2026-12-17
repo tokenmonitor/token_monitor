@@ -1404,20 +1404,11 @@ msgstr "替换密钥？"
 msgid "Key operation failed"
 msgstr "密钥操作失败"
 
-msgid "At risk"
-msgstr "可能不足"
-
 msgid "Donate"
 msgstr "捐赠"
 
-msgid "Full week"
-msgstr "整周"
-
 msgid "Last 7 days"
 msgstr "最近 7 天"
-
-msgid "On track"
-msgstr "进度正常"
 
 msgid "{}M"
 msgstr "{}百万"
@@ -1463,3 +1454,15 @@ msgstr "报告已排队"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "分享今天（UTC）的全部用量，包括同意参与之前的用量吗？"
+
+msgid "Usage"
+msgstr "用量"
+
+msgid "Forecast"
+msgstr "预测"
+
+msgid "Full {}% allowance free"
+msgstr "{}% 的额度全部可用"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "此前几天已用 {}% · 剩余 {}%"

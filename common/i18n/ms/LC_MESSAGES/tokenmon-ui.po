@@ -1404,20 +1404,11 @@ msgstr "Ganti kunci?"
 msgid "Key operation failed"
 msgstr "Operasi kunci gagal"
 
-msgid "At risk"
-msgstr "Berisiko"
-
 msgid "Donate"
 msgstr "Derma"
 
-msgid "Full week"
-msgstr "Seminggu penuh"
-
 msgid "Last 7 days"
 msgstr "7 hari terakhir"
-
-msgid "On track"
-msgstr "Mengikut rancangan"
 
 msgid "{}M"
 msgstr "{} J"
@@ -1463,3 +1454,15 @@ msgstr "Laporan dalam baris gilir"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Kongsi semua penggunaan hari ini (UTC), termasuk sebelum anda bersetuju?"
+
+msgid "Usage"
+msgstr "Penggunaan"
+
+msgid "Forecast"
+msgstr "Ramalan"
+
+msgid "Full {}% allowance free"
+msgstr "Seluruh peruntukan {}% masih bebas"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% digunakan oleh hari sebelumnya · {}% berbaki"

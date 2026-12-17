@@ -1404,20 +1404,11 @@ msgstr "Vols substituir la clau?"
 msgid "Key operation failed"
 msgstr "Ha fallat l’operació amb la clau"
 
-msgid "At risk"
-msgstr "En risc"
-
 msgid "Donate"
 msgstr "Fes un donatiu"
 
-msgid "Full week"
-msgstr "Setmana sencera"
-
 msgid "Last 7 days"
 msgstr "Últims 7 dies"
-
-msgid "On track"
-msgstr "Al ritme previst"
 
 msgid "{}M"
 msgstr "{} M"
@@ -1463,3 +1454,15 @@ msgstr "Informe a la cua"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Vols compartir tot l’ús d’avui (UTC), inclòs l’anterior al consentiment?"
+
+msgid "Usage"
+msgstr "Ús"
+
+msgid "Forecast"
+msgstr "Previsió"
+
+msgid "Full {}% allowance free"
+msgstr "Tota l’assignació del {}% és lliure"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% usat en dies anteriors · {}% restant"

@@ -1404,20 +1404,11 @@ msgstr "Замінити ключ?"
 msgid "Key operation failed"
 msgstr "Помилка операції з ключем"
 
-msgid "At risk"
-msgstr "Під загрозою"
-
 msgid "Donate"
 msgstr "Підтримати"
 
-msgid "Full week"
-msgstr "Увесь тиждень"
-
 msgid "Last 7 days"
 msgstr "Останні 7 днів"
-
-msgid "On track"
-msgstr "За планом"
 
 msgid "{}M"
 msgstr "{} млн"
@@ -1463,3 +1454,15 @@ msgstr "Звіт у черзі"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Поділитися всіма даними про використання за сьогодні (UTC), включно з часом до надання згоди?"
+
+msgid "Usage"
+msgstr "Використання"
+
+msgid "Forecast"
+msgstr "Прогноз"
+
+msgid "Full {}% allowance free"
+msgstr "Увесь ліміт {}% вільний"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% витрачено в попередні дні · залишилось {}%"

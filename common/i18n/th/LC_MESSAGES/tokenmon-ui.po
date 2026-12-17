@@ -1404,20 +1404,11 @@ msgstr "แทนที่คีย์ไหม"
 msgid "Key operation failed"
 msgstr "ดำเนินการกับคีย์ไม่สำเร็จ"
 
-msgid "At risk"
-msgstr "มีความเสี่ยง"
-
 msgid "Donate"
 msgstr "บริจาค"
 
-msgid "Full week"
-msgstr "ทั้งสัปดาห์"
-
 msgid "Last 7 days"
 msgstr "7 วันที่ผ่านมา"
-
-msgid "On track"
-msgstr "ตามแผน"
 
 msgid "{}M"
 msgstr "{} ล้าน"
@@ -1463,3 +1454,15 @@ msgstr "รายงานอยู่ในคิว"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "แชร์การใช้งานทั้งหมดของวันนี้ (UTC) รวมถึงช่วงก่อนที่คุณจะยินยอมหรือไม่"
+
+msgid "Usage"
+msgstr "การใช้งาน"
+
+msgid "Forecast"
+msgstr "คาดการณ์"
+
+msgid "Full {}% allowance free"
+msgstr "โควตาเต็ม {}% ว่างอยู่"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "ใช้ไปแล้ว {}% ในวันก่อนหน้า · เหลือ {}%"

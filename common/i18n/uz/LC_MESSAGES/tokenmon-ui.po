@@ -1404,20 +1404,11 @@ msgstr "Kalit almashtirilsinmi?"
 msgid "Key operation failed"
 msgstr "Kalit amali bajarilmadi"
 
-msgid "At risk"
-msgstr "Xavf ostida"
-
 msgid "Donate"
 msgstr "Xayriya"
 
-msgid "Full week"
-msgstr "To‘liq hafta"
-
 msgid "Last 7 days"
 msgstr "Oxirgi 7 kun"
-
-msgid "On track"
-msgstr "Reja bo‘yicha"
 
 msgid "{}M"
 msgstr "{} mln"
@@ -1463,3 +1454,15 @@ msgstr "Hisobot navbatda"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Bugungi (UTC) barcha foydalanish, jumladan rozilikdan oldingi ma’lumotlar ham ulashilsinmi?"
+
+msgid "Usage"
+msgstr "Foydalanish"
+
+msgid "Forecast"
+msgstr "Prognoz"
+
+msgid "Full {}% allowance free"
+msgstr "{}% limitning barchasi bo‘sh"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "Oldingi kunlarda {}% ishlatilgan · {}% qolgan"

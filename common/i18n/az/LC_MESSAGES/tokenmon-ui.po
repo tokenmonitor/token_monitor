@@ -1404,20 +1404,11 @@ msgstr "Açar dəyişdirilsin?"
 msgid "Key operation failed"
 msgstr "Açar əməliyyatı alınmadı"
 
-msgid "At risk"
-msgstr "Risk altında"
-
 msgid "Donate"
 msgstr "İanə et"
 
-msgid "Full week"
-msgstr "Tam həftə"
-
 msgid "Last 7 days"
 msgstr "Son 7 gün"
-
-msgid "On track"
-msgstr "Qaydasında"
 
 msgid "{}M"
 msgstr "{} mln"
@@ -1463,3 +1454,15 @@ msgstr "Hesabat növbədədir"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Razılıqdan əvvəlki hissə də daxil olmaqla bugünkü (UTC) bütün istifadə paylaşılsın?"
+
+msgid "Usage"
+msgstr "İstifadə"
+
+msgid "Forecast"
+msgstr "Proqnoz"
+
+msgid "Full {}% allowance free"
+msgstr "Tam {}% limit boşdur"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "Əvvəlki günlərdə {}% istifadə olunub · {}% qalıb"

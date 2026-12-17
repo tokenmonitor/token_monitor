@@ -1404,20 +1404,11 @@ msgstr "Αντικατάσταση κλειδιού;"
 msgid "Key operation failed"
 msgstr "Αποτυχία ενέργειας κλειδιού"
 
-msgid "At risk"
-msgstr "Σε κίνδυνο"
-
 msgid "Donate"
 msgstr "Δωρεά"
 
-msgid "Full week"
-msgstr "Όλη η εβδομάδα"
-
 msgid "Last 7 days"
 msgstr "Τελευταίες 7 ημέρες"
-
-msgid "On track"
-msgstr "Εντός στόχου"
 
 msgid "{}M"
 msgstr "{} εκ."
@@ -1463,3 +1454,15 @@ msgstr "Η αναφορά είναι σε αναμονή"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Κοινοποίηση όλης της σημερινής χρήσης (UTC), ακόμη και πριν από τη συγκατάθεσή σας;"
+
+msgid "Usage"
+msgstr "Χρήση"
+
+msgid "Forecast"
+msgstr "Πρόβλεψη"
+
+msgid "Full {}% allowance free"
+msgstr "Όλο το όριο {}% είναι διαθέσιμο"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% χρησιμοποιήθηκε από προηγούμενες ημέρες · {}% απομένει"

@@ -1404,20 +1404,11 @@ msgstr "Thay khóa?"
 msgid "Key operation failed"
 msgstr "Thao tác với khóa thất bại"
 
-msgid "At risk"
-msgstr "Có rủi ro"
-
 msgid "Donate"
 msgstr "Ủng hộ"
 
-msgid "Full week"
-msgstr "Cả tuần"
-
 msgid "Last 7 days"
 msgstr "7 ngày qua"
-
-msgid "On track"
-msgstr "Đúng tiến độ"
 
 msgid "{}M"
 msgstr "{} tr"
@@ -1463,3 +1454,15 @@ msgstr "Báo cáo đang chờ xử lý"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Chia sẻ toàn bộ mức sử dụng hôm nay (UTC), kể cả trước khi bạn đồng ý?"
+
+msgid "Usage"
+msgstr "Mức sử dụng"
+
+msgid "Forecast"
+msgstr "Dự báo"
+
+msgid "Full {}% allowance free"
+msgstr "Còn trống toàn bộ hạn mức {}%"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "Đã dùng {}% ở các ngày trước · còn lại {}%"

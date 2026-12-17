@@ -1404,20 +1404,11 @@ msgstr "कुंजी बदलें?"
 msgid "Key operation failed"
 msgstr "कुंजी से जुड़ी कार्रवाई विफल रही"
 
-msgid "At risk"
-msgstr "जोखिम में"
-
 msgid "Donate"
 msgstr "दान करें"
 
-msgid "Full week"
-msgstr "पूरा सप्ताह"
-
 msgid "Last 7 days"
 msgstr "पिछले 7 दिन"
-
-msgid "On track"
-msgstr "सही गति"
 
 msgid "{}M"
 msgstr "{} मिलियन"
@@ -1463,3 +1454,15 @@ msgstr "रिपोर्ट कतार में है"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "सहमति से पहले का उपयोग भी शामिल करके आज का पूरा उपयोग (UTC) साझा करें?"
+
+msgid "Usage"
+msgstr "उपयोग"
+
+msgid "Forecast"
+msgstr "पूर्वानुमान"
+
+msgid "Full {}% allowance free"
+msgstr "पूरा {}% कोटा खाली है"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "पिछले दिनों में {}% उपयोग हुआ · {}% बचा"
