@@ -1,3 +1,8 @@
+TokenMon v1.16.4 2026-12-16
+ - new:Switch Daily Budget between Last 7 days and Full week. Faint green checks and red crosses show which upcoming days your current pace can cover.
+ - change:Daily Budget guidance turns orange at 80% of today's allowance and red at the limit or when you're over pace.
+ - new:Use the heart in Overview or any provider header, or Donate in Settings, to support TokenMon.
+
 TokenMon v1.16.3 2026-12-16
  - fix:ChatGPT shows only the usage windows OpenAI reports. Accounts with a single weekly limit now see one Weekly gauge under the Weekly heading.
 
