@@ -132,7 +132,7 @@ async fn confirm_change(
     }
 }
 
-async fn ask(message: String) -> bool {
+pub(super) async fn ask(message: String) -> bool {
     let (tx, rx) = tokio::sync::oneshot::channel();
     tokenmon_ui::dialog::ask_async(message, move |ok| {
         let _ = tx.send(ok);

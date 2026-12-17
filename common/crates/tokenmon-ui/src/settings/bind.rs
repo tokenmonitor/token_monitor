@@ -380,7 +380,6 @@ fn update_report(w: &SettingsWindow, vm: &SettingsViewModel) {
 fn update_board(w: &SettingsWindow, vm: &SettingsViewModel) {
     let (on, id) = vm.host.board_status();
     if w.get_board_id().as_str() != id || w.get_board_enabled() != on {
-        w.set_send_review(false);
         w.set_sending(false);
         w.set_send_status(SharedString::new());
         w.set_board_name(SharedString::new());
@@ -409,41 +408,30 @@ fn wire_send(w: &Rc<SettingsWindow>, vm: &Arc<SettingsViewModel>) {
         if !w.get_board_enabled() || w.get_sending() {
             return;
         }
-        let confirmed = w.get_send_review();
-        w.set_send_review(false);
         w.set_sending(true);
         w.set_send_status(SharedString::new());
         let target = w.as_weak();
         let id = w.get_board_id().to_string();
-        model.host.board_send(
-            confirmed,
-            Box::new(move |outcome| {
-                let _ = target.upgrade_in_event_loop(move |w| {
-                    if !w.get_board_enabled() || w.get_board_id().as_str() != id {
-                        return;
+        model.host.board_send(Box::new(move |outcome| {
+            let _ = target.upgrade_in_event_loop(move |w| {
+                if !w.get_board_enabled() || w.get_board_id().as_str() != id {
+                    return;
+                }
+                w.set_sending(false);
+                let message = match outcome {
+                    ReportOutcome::Cancelled => return,
+                    ReportOutcome::Queued => tokenmon_core::tr!("Report queued").to_string(),
+                    ReportOutcome::Empty => tokenmon_core::tr!("No usage data yet.").to_string(),
+                    ReportOutcome::Unavailable => {
+                        tokenmon_core::tr!("Leaderboard unavailable").to_string()
                     }
-                    w.set_sending(false);
-                    let message = match outcome {
-                        ReportOutcome::ConfirmToday => {
-                            w.set_send_review(true);
-                            return;
-                        }
-                        ReportOutcome::Queued => tokenmon_core::tr!("Report queued").to_string(),
-                        ReportOutcome::Empty => {
-                            tokenmon_core::tr!("No usage data yet.").to_string()
-                        }
-                        ReportOutcome::Unavailable => {
-                            tokenmon_core::tr!("Leaderboard unavailable").to_string()
-                        }
-                        ReportOutcome::Rejected(status) => {
-                            tokenmon_core::tr!("Usage request failed (HTTP {}).", status)
-                                .to_string()
-                        }
-                    };
-                    w.set_send_status(message.into());
-                });
-            }),
-        );
+                    ReportOutcome::Rejected(status) => {
+                        tokenmon_core::tr!("Usage request failed (HTTP {}).", status).to_string()
+                    }
+                };
+                w.set_send_status(message.into());
+            });
+        }));
     });
 }
 

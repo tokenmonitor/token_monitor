@@ -295,8 +295,8 @@ pub struct OpenRouterStatus {
 /// Outcome of an explicit request to share the current UTC day.
 #[derive(Debug, PartialEq, Eq)]
 pub enum ReportOutcome {
-    /// Today includes time before the opt-in boundary.
-    ConfirmToday,
+    /// The user declined, closed the prompt or let it expire.
+    Cancelled,
     /// All batches received HTTP 202.
     Queued,
     /// No eligible model counts today.
@@ -312,7 +312,7 @@ pub enum ReportOutcome {
 /// Grok history.
 pub trait SettingsHost: Send + Sync {
     /// Send today's totals once. Early sharing requires separate confirmation.
-    fn board_send(&self, _confirmed: bool, done: Box<dyn FnOnce(ReportOutcome) + Send>) {
+    fn board_send(&self, done: Box<dyn FnOnce(ReportOutcome) + Send>) {
         done(ReportOutcome::Unavailable);
     }
     /// Automatic reporting interval in minutes.

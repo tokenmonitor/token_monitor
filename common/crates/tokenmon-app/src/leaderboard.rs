@@ -211,7 +211,6 @@ impl Board {
     pub(crate) fn send_today(
         &self,
         history: Arc<dyn HistoryAccess>,
-        confirmed: bool,
     ) -> impl Future<Output = ReportOutcome> + use<> {
         let consent = self.changes.subscribe();
         let today = Utc::now().date_naive();
@@ -219,7 +218,7 @@ impl Board {
             let Some(tokens) = history.tokens() else {
                 return ReportOutcome::Unavailable;
             };
-            manual(consent, today, confirmed, &tokens.rows(), deliver).await
+            manual(consent, today, handoff::ask, &tokens.rows(), deliver).await
         }
     }
 
@@ -357,20 +356,32 @@ fn usage_post(
 async fn manual<F: Future<Output = Option<reqwest::StatusCode>>>(
     mut consent: watch::Receiver<Option<Arc<Consent>>>,
     today: NaiveDate,
-    confirmed: bool,
+    confirm: impl AsyncFnOnce(String) -> bool,
     rows: &[TokenRow],
     send: impl Fn(reqwest::RequestBuilder) -> F,
 ) -> ReportOutcome {
     let Some(active) = consent.borrow().clone() else {
         return ReportOutcome::Unavailable;
     };
-    if today < active.first && !confirmed {
-        return ReportOutcome::ConfirmToday;
-    }
     // Even on the initial opt-in day, this exception covers only this one UTC date.
     let batches = reports(rows, today, today);
     if batches.is_empty() {
         return ReportOutcome::Empty;
+    }
+    if today < active.first {
+        tracing::info!(%today, "manual leaderboard report awaiting confirmation");
+        let question =
+            tokenmon_core::tr!("Share all of today’s UTC usage, including before you opted in?");
+        let message = format!("tokenmon.xyz/leaderboard · {today} UTC\n\n{question}");
+        let accepted = tokio::select! {
+            biased;
+            _=consent.changed()=>return ReportOutcome::Unavailable,
+            choice=confirm(message)=>choice,
+        };
+        if !accepted {
+            return ReportOutcome::Cancelled;
+        }
+        tracing::info!(%today, "manual leaderboard report confirmed");
     }
     let Ok(client) = http_client() else {
         return ReportOutcome::Unavailable;
@@ -523,13 +534,13 @@ mod tests {
         let (tx, _) = watch::channel(None);
         let never = |_: reqwest::RequestBuilder| async { panic!("unexpected send") };
         assert_eq!(
-            manual(tx.subscribe(), today, true, &rows, never).await,
+            manual(tx.subscribe(), today, async |_| true, &rows, never).await,
             ReportOutcome::Unavailable
         );
         tx.send_replace(consent(today.succ_opt().expect("tomorrow")));
         assert_eq!(
-            manual(tx.subscribe(), today, false, &rows, never).await,
-            ReportOutcome::ConfirmToday
+            manual(tx.subscribe(), today, async |_| false, &rows, never).await,
+            ReportOutcome::Cancelled
         );
         let accepted = |request: reqwest::RequestBuilder| {
             let req = request.build().expect("POST");
@@ -550,20 +561,33 @@ mod tests {
             async { Some(StatusCode::ACCEPTED) }
         };
         assert_eq!(
-            manual(tx.subscribe(), today, true, &rows, accepted).await,
+            manual(tx.subscribe(), today, async |_| true, &rows, accepted).await,
             ReportOutcome::Queued
         );
         assert_eq!(
-            manual(tx.subscribe(), today, false, &rows, never).await,
-            ReportOutcome::ConfirmToday
+            manual(tx.subscribe(), today, async |_| false, &rows, never).await,
+            ReportOutcome::Cancelled
         );
-        tx.send_replace(consent(today));
+        let pending = tx.subscribe();
+        let outcome = manual(
+            pending,
+            today,
+            async |message: String| {
+                assert!(message.contains("tokenmon.xyz/leaderboard"));
+                tx.send_replace(consent(today));
+                true
+            },
+            &rows,
+            never,
+        )
+        .await;
+        assert_eq!(outcome, ReportOutcome::Unavailable);
         assert_eq!(
-            manual(tx.subscribe(), today, false, &rows[..1], never).await,
+            manual(tx.subscribe(), today, async |_| false, &rows[..1], never).await,
             ReportOutcome::Empty
         );
         assert_eq!(
-            manual(tx.subscribe(), today, false, &rows, accepted).await,
+            manual(tx.subscribe(), today, async |_| false, &rows, accepted).await,
             ReportOutcome::Queued
         );
         for (response, result) in [
@@ -574,14 +598,21 @@ mod tests {
             ),
         ] {
             assert_eq!(
-                manual(tx.subscribe(), today, false, &rows, |_| async { response }).await,
+                manual(
+                    tx.subscribe(),
+                    today,
+                    async |_| false,
+                    &rows,
+                    |_| async { response }
+                )
+                .await,
                 result
             );
         }
         let rx = tx.subscribe();
         tx.send_replace(consent(today));
         assert_eq!(
-            manual(rx, today, true, &rows, |_| std::future::pending()).await,
+            manual(rx, today, async |_| true, &rows, |_| std::future::pending()).await,
             ReportOutcome::Unavailable
         );
     }
