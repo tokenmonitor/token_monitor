@@ -799,6 +799,8 @@ pub struct DailyBudgetInput {
     pub show_live_footer: bool,
     /// Week arrows shown.
     pub has_navigation: bool,
+    /// Previous arrow enabled: the history holds days before this page.
+    pub can_go_previous: bool,
     /// Next arrow enabled (`offset < 0`).
     pub can_go_next: bool,
     /// Minimum fill fraction that draws a fill (0.005 generic, 0 for Grok).
@@ -886,13 +888,16 @@ pub struct DailyBudgetVm {
     pub allowance_used: Option<f64>,
     /// Section title.
     pub title: String,
+    /// What the card is about when a panel has several (a Gemini quota
+    /// group's name), under the title.
+    pub subtitle: Option<String>,
     /// `%.1f%%` of the daily allowance, when budget > 0.
     pub allowance_text: Option<String>,
     /// Range label (`October 13 – 19`).
     pub range_label: String,
     /// Week arrows shown.
     pub has_navigation: bool,
-    /// Previous arrow enabled (always when shown).
+    /// Previous arrow enabled.
     pub can_go_previous: bool,
     /// Next arrow enabled.
     pub can_go_next: bool,
@@ -1130,10 +1135,11 @@ pub fn build_daily_budget(input: &DailyBudgetInput, ctx: &PanelContext) -> Optio
         can_forecast: input.show_live_footer,
         allowance_used: allowance_used(input, today),
         title: tr!("Daily Budget"),
+        subtitle: None,
         allowance_text: (budget > 0.0).then(|| format!("{budget:.1}%")),
         range_label: range,
         has_navigation: input.has_navigation,
-        can_go_previous: input.has_navigation,
+        can_go_previous: input.has_navigation && input.can_go_previous,
         can_go_next: input.can_go_next,
         bars,
         footer: footer(input, through_today, today),

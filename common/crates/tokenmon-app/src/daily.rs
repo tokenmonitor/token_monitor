@@ -135,6 +135,7 @@ pub fn daily_input(days: &[DailyBudgetDay], ctx: &ChartContext<'_>) -> Option<Da
         footer_kind: FooterKind::Generic,
         show_live_footer: current,
         has_navigation: true,
+        can_go_previous: true,
         can_go_next: !current,
         fill_threshold: GENERIC_FILL_THRESHOLD,
     })
@@ -163,6 +164,7 @@ pub fn grok_week_input(week: &DailyUsageWeek, ctx: &ChartContext<'_>) -> Option<
         },
         show_live_footer: current,
         has_navigation: true,
+        can_go_previous: true,
         can_go_next: !current,
         // Unused for `GrokWeek`: the chart applies Swift's > 0.05% rule itself.
         fill_threshold: GENERIC_FILL_THRESHOLD,

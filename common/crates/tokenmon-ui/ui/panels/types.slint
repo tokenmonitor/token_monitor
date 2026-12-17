@@ -35,13 +35,6 @@ export struct TrackData {
     caption-warning: bool,
 }
 
-/// One pool card of the Gemini panel: a model group with its windows.
-export struct PoolGroupData {
-    title: string,
-    description: string,
-    tracks: [TrackData],
-}
-
 export struct ModelRowData {
     name: string,
     cost: string,
@@ -70,9 +63,12 @@ export struct ModelsData {
 export struct DailyData {
     present: bool,
     title: string,
+    /// What the card is about when a panel has several; empty hides it.
+    subtitle: string,
     allowance: string,
     range: string,
     has-nav: bool,
+    can-previous: bool,
     can-next: bool,
     accent: color,
     bars: [DayBar],
@@ -80,6 +76,15 @@ export struct DailyData {
     can-forecast: bool,
     allowance-used: float,
     footer: string,
+}
+
+/// One pool card of the Gemini panel: a model group with its windows.
+export struct PoolGroupData {
+    title: string,
+    description: string,
+    tracks: [TrackData],
+    /// The group's weekly window as a Daily Budget card.
+    daily: DailyData,
 }
 
 export struct FooterData {

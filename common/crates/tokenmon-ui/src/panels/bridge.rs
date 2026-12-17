@@ -261,11 +261,13 @@ fn daily(d: Option<&DailyBudgetVm>) -> ui::DailyData {
         return ui::DailyData {
             present: false,
             title: SharedString::new(),
+            subtitle: SharedString::new(),
             allowance: SharedString::new(),
             range: SharedString::new(),
             can_forecast: false,
             allowance_used: -1.0,
             has_nav: false,
+            can_previous: false,
             can_next: false,
             accent: Color::default(),
             bars: model(Vec::new()),
@@ -275,11 +277,13 @@ fn daily(d: Option<&DailyBudgetVm>) -> ui::DailyData {
     ui::DailyData {
         present: true,
         title: upper(&d.title),
+        subtitle: opt(d.subtitle.as_deref()),
         allowance: opt(d.allowance_text.as_deref()),
         range: text(&d.range_label),
         can_forecast: d.can_forecast,
         allowance_used: d.allowance_used.unwrap_or(-1.0) as f32,
         has_nav: d.has_navigation,
+        can_previous: d.can_go_previous,
         can_next: d.can_go_next,
         accent: d.bars.first().map_or(Color::default(), |b| color(b.color)),
         bars: model(d.bars.iter().map(day_bar).collect()),
@@ -469,6 +473,7 @@ pub fn apply_gemini(w: &ui::GeminiVm<'_>, p: &PanelVm<GeminiUsage>) {
                     title: upper(&g.title),
                     description: opt(g.description.as_deref()),
                     tracks: tracks(&g.tracks),
+                    daily: daily(g.daily.as_ref()),
                 })
                 .collect(),
         ));

@@ -79,6 +79,7 @@ fn daily(days: Vec<DayInput>) -> DailyBudgetInput {
         footer_kind: FooterKind::Generic,
         show_live_footer: true,
         has_navigation: true,
+        can_go_previous: true,
         can_go_next: false,
         fill_threshold: 0.005,
     }
@@ -272,6 +273,7 @@ fn gemini_groups_are_pools() {
                 five_hour: w(26.0),
                 weekly: w(8.0),
                 untouched: false,
+                daily: None,
             },
             GeminiGroupInput {
                 name: "Claude and GPT models".to_owned(),
@@ -279,6 +281,7 @@ fn gemini_groups_are_pools() {
                 five_hour: None,
                 weekly: w(0.0),
                 untouched: true,
+                daily: None,
             },
         ],
     }));

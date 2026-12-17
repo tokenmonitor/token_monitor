@@ -7,9 +7,12 @@ use std::time::Duration;
 
 use chrono::{DateTime, Utc};
 use tokenmon_core::polling::{PollOutcome, PollingLoop};
+use tokenmon_core::storage::TextStore;
+use tokenmon_core::usage::WeekOffset;
 use tokenmon_core::{Clock, ProviderError, ProviderErrorContext, ProviderId, ProviderUsagePoller};
 
 use crate::access::GeminiAccess;
+use crate::bars::{GeminiBars, GroupBars};
 use crate::runner::{RunError, UsageSource};
 use crate::usage::{GeminiSnapshot, parse_usage};
 
@@ -25,6 +28,8 @@ pub struct GeminiPollerConfig {
     pub is_enabled: Arc<dyn Fn() -> bool + Send + Sync>,
     /// `AppSettings.pollInterval(for: .gemini, menuIsOpen:)`; `None` parks.
     pub poll_interval: Arc<dyn Fn(bool) -> Option<Duration> + Send + Sync>,
+    /// Where each quota group's daily history is kept.
+    pub store: Arc<dyn TextStore>,
 }
 
 #[derive(Default)]
@@ -57,6 +62,7 @@ pub struct GeminiUsagePoller {
     is_enabled: Arc<dyn Fn() -> bool + Send + Sync>,
     poll_interval: Arc<dyn Fn(bool) -> Option<Duration> + Send + Sync>,
     state: Mutex<State>,
+    bars: Mutex<GeminiBars>,
     refreshing: AtomicBool,
     menu_open: AtomicBool,
     polling: Arc<PollingLoop>,
@@ -85,6 +91,7 @@ impl GeminiUsagePoller {
             )
             .clock(Arc::clone(&config.clock))
             .build();
+            let bars = GeminiBars::new(config.store, Arc::clone(&config.clock));
             Self {
                 source: config.source,
                 clock: config.clock,
@@ -92,6 +99,7 @@ impl GeminiUsagePoller {
                 is_enabled: config.is_enabled,
                 poll_interval: config.poll_interval,
                 state: Mutex::new(State::default()),
+                bars: Mutex::new(bars),
                 refreshing: AtomicBool::new(false),
                 menu_open: AtomicBool::new(false),
                 polling,
@@ -109,6 +117,15 @@ impl GeminiUsagePoller {
         lock(&self.state).snapshot.clone()
     }
 
+    /// The bars of the quota group named `group_name`, `week_offset` windows
+    /// back from its current weekly window; `None` before the first snapshot or
+    /// for a group without a weekly window.
+    pub fn group_bars(&self, group_name: &str, week_offset: WeekOffset) -> Option<GroupBars> {
+        let snapshot = self.snapshot()?;
+        let group = snapshot.groups.iter().find(|g| g.name == group_name)?;
+        lock(&self.bars).bars(group, week_offset, snapshot.fetched_at)
+    }
+
     fn current_interval(&self) -> Option<Duration> {
         (self.poll_interval)(self.menu_open.load(Ordering::SeqCst))
     }
@@ -124,6 +141,9 @@ impl GeminiUsagePoller {
         let now = self.clock.now();
         let parsed = fetched
             .and_then(|text| parse_usage(&text, now).map_err(|e| RunError::Failed(e.to_string())));
+        if let Ok(snapshot) = &parsed {
+            lock(&self.bars).record(snapshot);
+        }
         let mut s = lock(&self.state);
         s.last_refreshed_at = Some(now);
         match parsed {

@@ -1,4 +1,4 @@
-import { PanelHeader, PoolCard, FooterBlock, MessageBlock } from "parts.slint";
+import { PanelHeader, PoolCard, DailyCard, FooterBlock, MessageBlock } from "parts.slint";
 import { HeaderData, FooterData, PoolGroupData } from "types.slint";
 
 /// State and actions of the Gemini panel body; the host sets and connects these once.
@@ -11,10 +11,12 @@ export global GeminiVm {
     in property <string> button;
     in property <[PoolGroupData]> groups;
     in property <FooterData> footer;
+    callback previous-week();
+    callback next-week();
 }
 
 // Gemini panel: one pool card per model group (5-hour and weekly windows),
-// read from the Antigravity CLI. There is no sign-out: `agy` holds the login.
+// each followed by its Daily Budget card, read from the Antigravity CLI. There is no sign-out: `agy` holds the login.
 export component GeminiBody inherits VerticalLayout {
     spacing: 10px;
     PanelHeader { data: GeminiVm.header; open-settings => { GeminiVm.open-settings(); } }
@@ -25,10 +27,19 @@ export component GeminiBody inherits VerticalLayout {
     }
     if GeminiVm.has-usage: VerticalLayout {
         spacing: 10px;
-        for g in GeminiVm.groups: PoolCard {
-            title: g.title;
-            tracks: g.tracks;
-            footnote: g.description;
+        // Each pool is followed by the chart of its weekly window.
+        for g in GeminiVm.groups: VerticalLayout {
+            spacing: 10px;
+            PoolCard {
+                title: g.title;
+                tracks: g.tracks;
+                footnote: g.description;
+            }
+            if g.daily.present: DailyCard {
+                data: g.daily;
+                previous-week => { GeminiVm.previous-week(); }
+                next-week => { GeminiVm.next-week(); }
+            }
         }
         FooterBlock { data: GeminiVm.footer; }
     }

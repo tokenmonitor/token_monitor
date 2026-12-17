@@ -14,7 +14,7 @@ use chrono::{DateTime, Utc};
 use tokenmon_core::ProviderId;
 use tokenmon_core::overview::{CursorDay, DayHourly, OpenCodeDay};
 use tokenmon_core::settings::Settings;
-use tokenmon_core::usage::Calendar;
+use tokenmon_core::usage::{Calendar, WeekOffset};
 use tokenmon_provider_chatgpt::ChatGptPoller;
 use tokenmon_provider_claude::poller::ClaudeUsagePoller;
 use tokenmon_provider_cursor::poller::CursorUsagePoller;
@@ -30,7 +30,7 @@ use tokenmon_provider_openrouter::{ChartKind, OpenRouterDailyChart, OpenRouterUs
 use tokenmon_ui::panels::claude_chatgpt::{
     ChatGptSnapshotInput, ClaudeCodeInput, ClaudeSnapshotInput,
 };
-use tokenmon_ui::panels::gemini::GeminiSnapshotInput;
+use tokenmon_ui::panels::gemini::{GeminiGroupInput, GeminiSnapshotInput};
 use tokenmon_ui::panels::grok::GrokSnapshotInput;
 use tokenmon_ui::panels::grokbot_cursor::{CursorSnapshotInput, GrokbotSnapshotInput};
 use tokenmon_ui::panels::opencode_openrouter::{OpenCodeSnapshotInput, OpenRouterSnapshotInput};
@@ -40,7 +40,7 @@ use tokenmon_core::Clock;
 use tokenmon_provider_grok::models::ProductCatalog;
 
 use crate::daily::{ChartContext, cycle_input, daily_input, grok_week_input, noun_for};
-use tokenmon_ui::panels::common::AllowanceNoun;
+use tokenmon_ui::panels::common::{AllowanceNoun, DailyBudgetInput};
 
 /// OpenCode's default monthly plan limit when no window carries one.
 const DEFAULT_MONTHLY_LIMIT_USD: f64 = 60.0;
@@ -291,11 +291,45 @@ pub fn chatgpt_source(poller: &Arc<ChatGptPoller>) -> ViewSource {
     })
 }
 
-/// Gemini: the Antigravity CLI's quota groups.
+/// Gemini: the Antigravity CLI's quota groups, each with the Daily Budget
+/// bars of its weekly window.
 pub fn gemini_source(poller: &Arc<GeminiUsagePoller>) -> ViewSource {
     let poller = Arc::clone(poller);
-    Arc::new(move |_| {
-        SnapshotView::Gemini(poller.snapshot().as_ref().map(GeminiSnapshotInput::from))
+    Arc::new(move |q| {
+        SnapshotView::Gemini(poller.snapshot().map(|snapshot| {
+            let calendar = Calendar::local(q.clock);
+            let mut input = GeminiSnapshotInput::from(&snapshot);
+            for group in &mut input.groups {
+                group.daily = gemini_daily(&poller, q, &calendar, group);
+            }
+            input
+        }))
+    })
+}
+
+/// One group's weekly window as a chart page; `None` without a weekly window.
+fn gemini_daily(
+    poller: &GeminiUsagePoller,
+    q: &ViewQuery<'_>,
+    calendar: &Calendar<'_>,
+    group: &GeminiGroupInput,
+) -> Option<DailyBudgetInput> {
+    let used = group.weekly.as_ref()?.used_percent;
+    let live = poller.group_bars(&group.name, WeekOffset::CURRENT)?;
+    let ctx = chart(
+        ProviderId::Gemini,
+        q,
+        Some(used),
+        None,
+        live.resets_at,
+        calendar,
+    );
+    cycle_input(&ctx, |offset| {
+        let page = poller.group_bars(&group.name, offset)?;
+        daily_input(&page.days, &ctx).map(|input| DailyBudgetInput {
+            can_go_previous: page.has_earlier,
+            ..input
+        })
     })
 }
 
