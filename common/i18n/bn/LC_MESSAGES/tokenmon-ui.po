@@ -1424,3 +1424,21 @@ msgstr "{} মিলিয়ন"
 
 msgid "{}B"
 msgstr "{} বিলিয়ন"
+
+msgid "Active days"
+msgstr "সক্রিয় দিন"
+
+msgid "Busiest day"
+msgstr "ব্যস্ততম দিন"
+
+msgid "Leaderboard unavailable"
+msgstr "লিডারবোর্ড পাওয়া যাচ্ছে না"
+
+msgid "Percentile"
+msgstr "শতকরা অবস্থান"
+
+msgid "Public nickname"
+msgstr "প্রকাশ্য ডাকনাম"
+
+msgid "Review"
+msgstr "পর্যালোচনা"

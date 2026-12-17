@@ -1424,3 +1424,21 @@ msgstr "{} Mio."
 
 msgid "{}B"
 msgstr "{} Mrd."
+
+msgid "Active days"
+msgstr "Aktive Tage"
+
+msgid "Busiest day"
+msgstr "Aktivster Tag"
+
+msgid "Leaderboard unavailable"
+msgstr "Rangliste nicht verfügbar"
+
+msgid "Percentile"
+msgstr "Perzentil"
+
+msgid "Public nickname"
+msgstr "Öffentlicher Spitzname"
+
+msgid "Review"
+msgstr "Prüfen"

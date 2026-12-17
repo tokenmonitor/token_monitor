@@ -1424,3 +1424,21 @@ msgstr "{} mln"
 
 msgid "{}B"
 msgstr "{} mlrd"
+
+msgid "Active days"
+msgstr "Faol kunlar"
+
+msgid "Busiest day"
+msgstr "Eng faol kun"
+
+msgid "Leaderboard unavailable"
+msgstr "Reyting mavjud emas"
+
+msgid "Percentile"
+msgstr "Persentil"
+
+msgid "Public nickname"
+msgstr "Ommaviy taxallus"
+
+msgid "Review"
+msgstr "Tekshirish"

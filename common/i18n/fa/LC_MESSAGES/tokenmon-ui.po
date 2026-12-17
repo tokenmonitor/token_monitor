@@ -1424,3 +1424,21 @@ msgstr "{} میلیون"
 
 msgid "{}B"
 msgstr "{} میلیارد"
+
+msgid "Active days"
+msgstr "روزهای فعال"
+
+msgid "Busiest day"
+msgstr "شلوغ‌ترین روز"
+
+msgid "Leaderboard unavailable"
+msgstr "جدول رتبه‌بندی در دسترس نیست"
+
+msgid "Percentile"
+msgstr "صدک"
+
+msgid "Public nickname"
+msgstr "نام مستعار عمومی"
+
+msgid "Review"
+msgstr "بازبینی"

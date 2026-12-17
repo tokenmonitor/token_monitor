@@ -1424,3 +1424,21 @@ msgstr "{} millj."
 
 msgid "{}B"
 msgstr "{} ma."
+
+msgid "Active days"
+msgstr "Virkir dagar"
+
+msgid "Busiest day"
+msgstr "Annasti dagur"
+
+msgid "Leaderboard unavailable"
+msgstr "Stigatafla ekki tiltæk"
+
+msgid "Percentile"
+msgstr "Hundraðsröð"
+
+msgid "Public nickname"
+msgstr "Opinbert gælunafn"
+
+msgid "Review"
+msgstr "Yfirfara"

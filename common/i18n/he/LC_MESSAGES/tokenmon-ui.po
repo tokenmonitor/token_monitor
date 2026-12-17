@@ -1424,3 +1424,21 @@ msgstr "{} מיליון"
 
 msgid "{}B"
 msgstr "{} מיליארד"
+
+msgid "Active days"
+msgstr "ימים פעילים"
+
+msgid "Busiest day"
+msgstr "היום העמוס ביותר"
+
+msgid "Leaderboard unavailable"
+msgstr "טבלת הדירוג לא זמינה"
+
+msgid "Percentile"
+msgstr "אחוזון"
+
+msgid "Public nickname"
+msgstr "כינוי ציבורי"
+
+msgid "Review"
+msgstr "בדיקה"

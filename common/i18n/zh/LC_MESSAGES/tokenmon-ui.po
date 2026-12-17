@@ -1424,3 +1424,21 @@ msgstr "{}百万"
 
 msgid "{}B"
 msgstr "{}十亿"
+
+msgid "Active days"
+msgstr "活跃天数"
+
+msgid "Busiest day"
+msgstr "用量最高的一天"
+
+msgid "Leaderboard unavailable"
+msgstr "排行榜不可用"
+
+msgid "Percentile"
+msgstr "百分位"
+
+msgid "Public nickname"
+msgstr "公开昵称"
+
+msgid "Review"
+msgstr "查看"

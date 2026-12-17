@@ -1424,3 +1424,21 @@ msgstr "{}백만"
 
 msgid "{}B"
 msgstr "{}십억"
+
+msgid "Active days"
+msgstr "활동 일수"
+
+msgid "Busiest day"
+msgstr "사용량이 가장 많은 날"
+
+msgid "Leaderboard unavailable"
+msgstr "순위표를 사용할 수 없음"
+
+msgid "Percentile"
+msgstr "백분위"
+
+msgid "Public nickname"
+msgstr "공개 닉네임"
+
+msgid "Review"
+msgstr "검토"

@@ -1424,3 +1424,21 @@ msgstr "{} mi"
 
 msgid "{}B"
 msgstr "{} bi"
+
+msgid "Active days"
+msgstr "Dias ativos"
+
+msgid "Busiest day"
+msgstr "Dia de maior uso"
+
+msgid "Leaderboard unavailable"
+msgstr "Classificação indisponível"
+
+msgid "Percentile"
+msgstr "Percentil"
+
+msgid "Public nickname"
+msgstr "Apelido público"
+
+msgid "Review"
+msgstr "Rever"

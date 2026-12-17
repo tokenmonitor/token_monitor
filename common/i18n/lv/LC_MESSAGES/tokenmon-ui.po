@@ -1424,3 +1424,21 @@ msgstr "{} milj."
 
 msgid "{}B"
 msgstr "{} mljrd."
+
+msgid "Active days"
+msgstr "Aktīvās dienas"
+
+msgid "Busiest day"
+msgstr "Aktīvākā diena"
+
+msgid "Leaderboard unavailable"
+msgstr "Rangs nav pieejams"
+
+msgid "Percentile"
+msgstr "Procentile"
+
+msgid "Public nickname"
+msgstr "Publisks segvārds"
+
+msgid "Review"
+msgstr "Pārskatīt"

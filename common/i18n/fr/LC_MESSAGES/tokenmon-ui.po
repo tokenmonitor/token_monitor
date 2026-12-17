@@ -1424,3 +1424,21 @@ msgstr "{} M"
 
 msgid "{}B"
 msgstr "{} Md"
+
+msgid "Active days"
+msgstr "Jours actifs"
+
+msgid "Busiest day"
+msgstr "Jour le plus actif"
+
+msgid "Leaderboard unavailable"
+msgstr "Classement indisponible"
+
+msgid "Percentile"
+msgstr "Centile"
+
+msgid "Public nickname"
+msgstr "Pseudo public"
+
+msgid "Review"
+msgstr "Vérifier"

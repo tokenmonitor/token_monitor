@@ -144,3 +144,53 @@ async fn disabled_and_unavailable_history_are_idle() {
         task.abort();
     }
 }
+
+/// Only a one-time profile proposal is signed and only the public ID is shared.
+#[test]
+fn public_links() {
+    use ring::signature::{ED25519, UnparsedPublicKey};
+    let dir = tempfile::tempdir().expect("temp");
+    let board = Board::open(
+        Arc::new(Vault::new(dir.path(), Arc::new(FakeEncryptor::default()))),
+        Arc::new(tokenmon_core::settings::SettingsFile::in_memory()),
+    );
+    assert_eq!(board.standings_url(), "https://tokenmon.xyz/leaderboard");
+    assert!(board.profile_url("").is_none());
+    assert!(board.enable(true));
+    let id = board.status().1;
+    assert_eq!(
+        board.standings_url(),
+        format!("https://tokenmon.xyz/leaderboard#me={}", &id[..16])
+    );
+    for invalid in ["a b", "<x>", "abcdefghijklmnopqrstuvwxy"] {
+        assert!(board.profile_url(invalid).is_none());
+    }
+    let url = board.profile_url("fox-7_").expect("link");
+    let parts = url
+        .strip_prefix("https://tokenmon.xyz/leaderboard#profile=")
+        .expect("prefix")
+        .split('.')
+        .map(|s| hex::decode(s).expect("hex"))
+        .collect::<Vec<_>>();
+    let [pk, sig, body] = parts.as_slice() else {
+        panic!("expected signed fields")
+    };
+    assert_eq!(hex::encode(pk), id);
+    let key = UnparsedPublicKey::new(&ED25519, pk);
+    key.verify(
+        &[b"tokenmon.xyz/v1/profile\0".as_slice(), body].concat(),
+        sig,
+    )
+    .expect("profile");
+    assert!(
+        key.verify(&[b"tokenmon.xyz/v1/stats\0".as_slice(), body].concat(), sig)
+            .is_err()
+    );
+    let value: serde_json::Value = serde_json::from_slice(body).expect("json");
+    assert_eq!(value["nickname"], "fox-7_");
+    assert!(value["changed_ms"].is_i64());
+    assert!(board.enable(false));
+    assert!(board.profile_url("fox").is_none());
+    assert!(board.profile_url("").is_some());
+    assert!(!board.standings_url().contains('#'));
+}

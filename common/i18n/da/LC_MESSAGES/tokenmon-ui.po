@@ -1424,3 +1424,21 @@ msgstr "{} mio."
 
 msgid "{}B"
 msgstr "{} mia."
+
+msgid "Active days"
+msgstr "Aktive dage"
+
+msgid "Busiest day"
+msgstr "Travleste dag"
+
+msgid "Leaderboard unavailable"
+msgstr "Ranglisten er utilgængelig"
+
+msgid "Percentile"
+msgstr "Percentil"
+
+msgid "Public nickname"
+msgstr "Offentligt kaldenavn"
+
+msgid "Review"
+msgstr "Gennemse"

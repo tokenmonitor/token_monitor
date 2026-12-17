@@ -1424,3 +1424,21 @@ msgstr "{} M"
 
 msgid "{}B"
 msgstr "{} Mrd"
+
+msgid "Active days"
+msgstr "Aktív napok"
+
+msgid "Busiest day"
+msgstr "Legaktívabb nap"
+
+msgid "Leaderboard unavailable"
+msgstr "A ranglista nem érhető el"
+
+msgid "Percentile"
+msgstr "Percentilis"
+
+msgid "Public nickname"
+msgstr "Nyilvános becenév"
+
+msgid "Review"
+msgstr "Ellenőrzés"

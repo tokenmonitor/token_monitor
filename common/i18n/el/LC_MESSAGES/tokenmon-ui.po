@@ -1424,3 +1424,21 @@ msgstr "{} εκ."
 
 msgid "{}B"
 msgstr "{} δισ."
+
+msgid "Active days"
+msgstr "Ενεργές ημέρες"
+
+msgid "Busiest day"
+msgstr "Πιο δραστήρια ημέρα"
+
+msgid "Leaderboard unavailable"
+msgstr "Μη διαθέσιμη κατάταξη"
+
+msgid "Percentile"
+msgstr "Εκατοστημόριο"
+
+msgid "Public nickname"
+msgstr "Δημόσιο ψευδώνυμο"
+
+msgid "Review"
+msgstr "Έλεγχος"

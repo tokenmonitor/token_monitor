@@ -1424,3 +1424,21 @@ msgstr "{} млн"
 
 msgid "{}B"
 msgstr "{} млрд"
+
+msgid "Active days"
+msgstr "Активні дні"
+
+msgid "Busiest day"
+msgstr "Найактивніший день"
+
+msgid "Leaderboard unavailable"
+msgstr "Рейтинг недоступний"
+
+msgid "Percentile"
+msgstr "Процентиль"
+
+msgid "Public nickname"
+msgstr "Публічний псевдонім"
+
+msgid "Review"
+msgstr "Перевірити"

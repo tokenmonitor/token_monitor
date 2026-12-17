@@ -1424,3 +1424,21 @@ msgstr "{} mn"
 
 msgid "{}B"
 msgstr "{} md"
+
+msgid "Active days"
+msgstr "Aktiva dagar"
+
+msgid "Busiest day"
+msgstr "Mest aktiva dag"
+
+msgid "Leaderboard unavailable"
+msgstr "Topplistan är inte tillgänglig"
+
+msgid "Percentile"
+msgstr "Percentil"
+
+msgid "Public nickname"
+msgstr "Offentligt smeknamn"
+
+msgid "Review"
+msgstr "Granska"

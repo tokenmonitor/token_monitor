@@ -1424,3 +1424,21 @@ msgstr "{} mill."
 
 msgid "{}B"
 msgstr "{} mrd."
+
+msgid "Active days"
+msgstr "Aktive dager"
+
+msgid "Busiest day"
+msgstr "Travleste dag"
+
+msgid "Leaderboard unavailable"
+msgstr "Resultatlisten er utilgjengelig"
+
+msgid "Percentile"
+msgstr "Persentil"
+
+msgid "Public nickname"
+msgstr "Offentlig kallenavn"
+
+msgid "Review"
+msgstr "Se over"

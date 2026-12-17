@@ -1424,3 +1424,21 @@ msgstr "{} մլն"
 
 msgid "{}B"
 msgstr "{} մլրդ"
+
+msgid "Active days"
+msgstr "Ակտիվ օրեր"
+
+msgid "Busiest day"
+msgstr "Ամենաակտիվ օրը"
+
+msgid "Leaderboard unavailable"
+msgstr "Վարկանիշն անհասանելի է"
+
+msgid "Percentile"
+msgstr "Պերսենտիլ"
+
+msgid "Public nickname"
+msgstr "Հանրային մականուն"
+
+msgid "Review"
+msgstr "Ստուգել"

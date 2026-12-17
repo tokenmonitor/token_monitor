@@ -1424,3 +1424,21 @@ msgstr "{} M"
 
 msgid "{}B"
 msgstr "{} mil millones"
+
+msgid "Active days"
+msgstr "Días activos"
+
+msgid "Busiest day"
+msgstr "Día de mayor uso"
+
+msgid "Leaderboard unavailable"
+msgstr "Clasificación no disponible"
+
+msgid "Percentile"
+msgstr "Percentil"
+
+msgid "Public nickname"
+msgstr "Alias público"
+
+msgid "Review"
+msgstr "Revisar"

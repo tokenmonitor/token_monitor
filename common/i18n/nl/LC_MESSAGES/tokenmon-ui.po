@@ -1424,3 +1424,21 @@ msgstr "{} mln."
 
 msgid "{}B"
 msgstr "{} mld."
+
+msgid "Active days"
+msgstr "Actieve dagen"
+
+msgid "Busiest day"
+msgstr "Drukste dag"
+
+msgid "Leaderboard unavailable"
+msgstr "Ranglijst niet beschikbaar"
+
+msgid "Percentile"
+msgstr "Percentiel"
+
+msgid "Public nickname"
+msgstr "Openbare bijnaam"
+
+msgid "Review"
+msgstr "Controleren"

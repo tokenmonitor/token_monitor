@@ -1424,3 +1424,21 @@ msgstr "{} Mn"
 
 msgid "{}B"
 msgstr "{} Mr"
+
+msgid "Active days"
+msgstr "Etkin günler"
+
+msgid "Busiest day"
+msgstr "En yoğun gün"
+
+msgid "Leaderboard unavailable"
+msgstr "Sıralama kullanılamıyor"
+
+msgid "Percentile"
+msgstr "Yüzdelik dilim"
+
+msgid "Public nickname"
+msgstr "Herkese açık takma ad"
+
+msgid "Review"
+msgstr "İncele"

@@ -1424,3 +1424,21 @@ msgstr "{} მლნ"
 
 msgid "{}B"
 msgstr "{} მლრდ"
+
+msgid "Active days"
+msgstr "აქტიური დღეები"
+
+msgid "Busiest day"
+msgstr "ყველაზე აქტიური დღე"
+
+msgid "Leaderboard unavailable"
+msgstr "რეიტინგი მიუწვდომელია"
+
+msgid "Percentile"
+msgstr "პროცენტილი"
+
+msgid "Public nickname"
+msgstr "საჯარო მეტსახელი"
+
+msgid "Review"
+msgstr "გადახედვა"

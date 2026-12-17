@@ -1424,3 +1424,21 @@ msgstr "{} mln"
 
 msgid "{}B"
 msgstr "{} mld"
+
+msgid "Active days"
+msgstr "Ditë aktive"
+
+msgid "Busiest day"
+msgstr "Dita më aktive"
+
+msgid "Leaderboard unavailable"
+msgstr "Renditja nuk është e disponueshme"
+
+msgid "Percentile"
+msgstr "Percentili"
+
+msgid "Public nickname"
+msgstr "Pseudonim publik"
+
+msgid "Review"
+msgstr "Rishiko"

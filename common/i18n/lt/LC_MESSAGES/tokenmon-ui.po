@@ -1424,3 +1424,21 @@ msgstr "{} mln."
 
 msgid "{}B"
 msgstr "{} mlrd."
+
+msgid "Active days"
+msgstr "Aktyvios dienos"
+
+msgid "Busiest day"
+msgstr "Aktyviausia diena"
+
+msgid "Leaderboard unavailable"
+msgstr "Reitingas nepasiekiamas"
+
+msgid "Percentile"
+msgstr "Procentilis"
+
+msgid "Public nickname"
+msgstr "Viešas slapyvardis"
+
+msgid "Review"
+msgstr "Peržiūrėti"

@@ -1424,3 +1424,21 @@ msgstr "{}百万"
 
 msgid "{}B"
 msgstr "{}十億"
+
+msgid "Active days"
+msgstr "利用日数"
+
+msgid "Busiest day"
+msgstr "利用量が最も多い日"
+
+msgid "Leaderboard unavailable"
+msgstr "ランキングを取得できません"
+
+msgid "Percentile"
+msgstr "パーセンタイル"
+
+msgid "Public nickname"
+msgstr "公開ニックネーム"
+
+msgid "Review"
+msgstr "確認"

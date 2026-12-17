@@ -1424,3 +1424,21 @@ msgstr "{} mil."
 
 msgid "{}B"
 msgstr "{} mld."
+
+msgid "Active days"
+msgstr "Zile active"
+
+msgid "Busiest day"
+msgstr "Cea mai activă zi"
+
+msgid "Leaderboard unavailable"
+msgstr "Clasament indisponibil"
+
+msgid "Percentile"
+msgstr "Percentilă"
+
+msgid "Public nickname"
+msgstr "Pseudonim public"
+
+msgid "Review"
+msgstr "Verifică"

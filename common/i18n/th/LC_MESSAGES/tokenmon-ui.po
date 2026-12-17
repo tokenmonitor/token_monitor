@@ -1424,3 +1424,21 @@ msgstr "{} ล้าน"
 
 msgid "{}B"
 msgstr "{} พันล้าน"
+
+msgid "Active days"
+msgstr "วันที่ใช้งาน"
+
+msgid "Busiest day"
+msgstr "วันที่ใช้งานมากที่สุด"
+
+msgid "Leaderboard unavailable"
+msgstr "ตารางอันดับไม่พร้อมใช้งาน"
+
+msgid "Percentile"
+msgstr "เปอร์เซ็นไทล์"
+
+msgid "Public nickname"
+msgstr "ชื่อเล่นสาธารณะ"
+
+msgid "Review"
+msgstr "ตรวจสอบ"

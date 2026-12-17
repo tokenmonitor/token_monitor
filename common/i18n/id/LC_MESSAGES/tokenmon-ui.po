@@ -1424,3 +1424,21 @@ msgstr "{} jt"
 
 msgid "{}B"
 msgstr "{} M"
+
+msgid "Active days"
+msgstr "Hari aktif"
+
+msgid "Busiest day"
+msgstr "Hari tersibuk"
+
+msgid "Leaderboard unavailable"
+msgstr "Papan peringkat tidak tersedia"
+
+msgid "Percentile"
+msgstr "Persentil"
+
+msgid "Public nickname"
+msgstr "Nama panggilan publik"
+
+msgid "Review"
+msgstr "Tinjau"

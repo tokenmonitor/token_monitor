@@ -252,11 +252,38 @@ impl SettingsHost for AppHost {
             .get()
             .map_or_else(Default::default, |b| b.status())
     }
+    fn board_profile(&self, nickname: &str) -> bool {
+        let Some(url) = self
+            .parts
+            .model
+            .leaderboard
+            .get()
+            .and_then(|board| board.profile_url(nickname))
+        else {
+            return false;
+        };
+        self.parts.updates.open_url(&url);
+        true
+    }
+    fn board_refresh(&self, done: Box<dyn FnOnce(Option<String>) + Send>) {
+        let (enabled, id) = self.board_status();
+        if !enabled {
+            done(None);
+            return;
+        }
+        self.parts.handle.spawn(async move {
+            done(crate::leaderboard::standings(&id).await);
+        });
+    }
     fn board_action(&self, action: &str, path: Option<&Path>) -> bool {
         let Some(board) = self.parts.model.leaderboard.get() else {
             return false;
         };
         match action {
+            "open" => {
+                self.parts.updates.open_url(&board.standings_url());
+                true
+            }
             "on" => board.enable(true),
             "off" => board.enable(false),
             "rotate" => board.rotate(),

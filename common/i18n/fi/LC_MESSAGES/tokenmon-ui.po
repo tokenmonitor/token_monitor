@@ -1424,3 +1424,21 @@ msgstr "{} milj."
 
 msgid "{}B"
 msgstr "{} mrd."
+
+msgid "Active days"
+msgstr "Aktiiviset päivät"
+
+msgid "Busiest day"
+msgstr "Vilkkain päivä"
+
+msgid "Leaderboard unavailable"
+msgstr "Tulostaulukko ei ole saatavilla"
+
+msgid "Percentile"
+msgstr "Persentiili"
+
+msgid "Public nickname"
+msgstr "Julkinen nimimerkki"
+
+msgid "Review"
+msgstr "Tarkista"

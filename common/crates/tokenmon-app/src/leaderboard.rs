@@ -85,6 +85,44 @@ impl Board {
             .unwrap_or_default();
         (self.changes.borrow().is_some(), id)
     }
+    /// Include only a public prefix, and only when sharing is enabled.
+    pub fn standings_url(&self) -> String {
+        let mut url = String::from("https://tokenmon.xyz/leaderboard");
+        if let Some(c) = self.changes.borrow().as_ref() {
+            url.push_str("#me=");
+            url.push_str(&hex::encode(&c.key.public_key().as_ref()[..8]));
+        }
+        url
+    }
+
+    /// Sign one short-lived proposal. Removal remains possible after opting out.
+    pub fn profile_url(&self, nickname: &str) -> Option<String> {
+        if nickname.len() > 24
+            || !nickname
+                .bytes()
+                .all(|c| c.is_ascii_alphanumeric() || matches!(c, b'_' | b'-'))
+        {
+            return None;
+        }
+        let (seed, _) = self.record()?;
+        let key = Ed25519KeyPair::from_seed_unchecked(seed.as_ref()).ok()?;
+        if !nickname.is_empty()
+            && self.changes.borrow().as_ref()?.key.public_key().as_ref()
+                != key.public_key().as_ref()
+        {
+            return None;
+        }
+        let body =
+            json!({"changed_ms":Utc::now().timestamp_millis(),"nickname":nickname}).to_string();
+        let sig = key.sign(&[b"tokenmon.xyz/v1/profile\0".as_slice(), body.as_bytes()].concat());
+        Some(format!(
+            "https://tokenmon.xyz/leaderboard#profile={}.{}.{}",
+            hex::encode(key.public_key()),
+            hex::encode(sig),
+            hex::encode(body)
+        ))
+    }
+
     fn save(&self, seed: &Seed, enabled: bool) -> bool {
         let first = if enabled {
             (Utc::now().date_naive() + chrono::Days::new(1)).to_string()
@@ -266,5 +304,82 @@ async fn submit<F: Future<Output = Option<reqwest::StatusCode>>>(
             sent.retain(|id| current.contains(id));
         }
         tokio::time::sleep(Duration::from_secs(3600)).await;
+    }
+}
+
+/// Request standings only on explicit refresh. Never send a seed or the full key.
+pub(crate) async fn standings(id: &str) -> Option<String> {
+    let id = id.get(..16)?;
+    let mut res = reqwest::Client::builder()
+        .timeout(Duration::from_secs(10))
+        .redirect(reqwest::redirect::Policy::none())
+        .build()
+        .ok()?
+        .get(format!("https://tokenmon.xyz/api/v1/stats?me={id}"))
+        .send()
+        .await
+        .ok()?
+        .error_for_status()
+        .ok()?;
+    let mut body = Vec::new();
+    while let Some(chunk) = res.chunk().await.ok()? {
+        if body.len() + chunk.len() > 128 * 1024 {
+            return None;
+        }
+        body.extend_from_slice(&chunk);
+    }
+    describe(&serde_json::from_slice(&body).ok()?, id)
+}
+
+fn describe(data: &Value, id: &str) -> Option<String> {
+    let rows = data.as_array()?;
+    if !rows.iter().any(|r| r["id"] == id) {
+        return Some(tokenmon_core::tr!("No usage data yet.").to_string());
+    }
+    let mut lines = Vec::new();
+    for (metric, label) in [
+        ("tokens", tokenmon_core::tr!("Total tokens")),
+        ("peak", tokenmon_core::tr!("Busiest day")),
+        ("days", tokenmon_core::tr!("Active days")),
+    ] {
+        let row = rows
+            .iter()
+            .find(|r| r["id"] == id && r["metric"] == metric)?;
+        let place = row["place"].as_u64()?;
+        let count = row["participants"].as_u64()?;
+        let below = row["below"].as_u64()?;
+        if place == 0 || place > count || below > count - place || count > u64::from(u32::MAX) {
+            return None;
+        }
+        let pct = if count == 1 {
+            String::from("—")
+        } else {
+            ((100 * below + (count - 1) / 2) / (count - 1)).to_string()
+        };
+        lines.push(format!(
+            "{label}   #{place}/{count} · {} {pct}",
+            tokenmon_core::tr!("Percentile")
+        ));
+    }
+    Some(lines.join("\n"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{describe, json};
+    #[test]
+    fn standings_match_id_and_handle_ties() {
+        let mut rows = json!([]);
+        for metric in ["tokens", "peak", "days"] {
+            rows.as_array_mut()
+                .expect("array")
+                .push(json!({"id":"mine","metric":metric,"place":2,"below":2,"participants":5}));
+        }
+        let result = describe(&rows, "mine").expect("valid");
+        assert_eq!(result.matches("#2/5").count(), 3);
+        assert_eq!(result.matches("50").count(), 3);
+        assert!(!describe(&rows, "other").expect("empty").contains('#'));
+        rows[0]["below"] = json!(5);
+        assert!(describe(&rows, "mine").is_none());
     }
 }

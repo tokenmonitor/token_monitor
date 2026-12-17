@@ -1424,3 +1424,21 @@ msgstr "{} mio."
 
 msgid "{}B"
 msgstr "{} mrd."
+
+msgid "Active days"
+msgstr "Aktivni dnevi"
+
+msgid "Busiest day"
+msgstr "Najbolj aktiven dan"
+
+msgid "Leaderboard unavailable"
+msgstr "Lestvica ni na voljo"
+
+msgid "Percentile"
+msgstr "Percentil"
+
+msgid "Public nickname"
+msgstr "Javni vzdevek"
+
+msgid "Review"
+msgstr "Preglej"

@@ -1424,3 +1424,21 @@ msgstr "{} mil."
 
 msgid "{}B"
 msgstr "{} mld."
+
+msgid "Active days"
+msgstr "Aktívne dni"
+
+msgid "Busiest day"
+msgstr "Najrušnejší deň"
+
+msgid "Leaderboard unavailable"
+msgstr "Rebríček nie je dostupný"
+
+msgid "Percentile"
+msgstr "Percentil"
+
+msgid "Public nickname"
+msgstr "Verejná prezývka"
+
+msgid "Review"
+msgstr "Skontrolovať"

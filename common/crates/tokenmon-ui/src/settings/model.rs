@@ -300,6 +300,14 @@ pub trait SettingsHost: Send + Sync {
     fn board_status(&self) -> (bool, String) {
         (false, String::new())
     }
+    /// Review a signed nickname proposal in the browser.
+    fn board_profile(&self, _nickname: &str) -> bool {
+        false
+    }
+    /// Fetch the consenting installation's latest comparison on request.
+    fn board_refresh(&self, done: Box<dyn FnOnce(Option<String>) + Send>) {
+        done(None);
+    }
     /// Apply a user action. Key material stays in the host.
     fn board_action(&self, _action: &str, _path: Option<&Path>) -> bool {
         false

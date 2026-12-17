@@ -1424,3 +1424,21 @@ msgstr "{} мил."
 
 msgid "{}B"
 msgstr "{} млрд."
+
+msgid "Active days"
+msgstr "Активни денови"
+
+msgid "Busiest day"
+msgstr "Најактивен ден"
+
+msgid "Leaderboard unavailable"
+msgstr "Рангирањето е недостапно"
+
+msgid "Percentile"
+msgstr "Перцентил"
+
+msgid "Public nickname"
+msgstr "Јавен прекар"
+
+msgid "Review"
+msgstr "Преглед"

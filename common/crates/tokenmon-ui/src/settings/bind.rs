@@ -379,12 +379,51 @@ fn update_report(w: &SettingsWindow, vm: &SettingsViewModel) {
 
 fn update_board(w: &SettingsWindow, vm: &SettingsViewModel) {
     let (on, id) = vm.host.board_status();
+    if w.get_board_id().as_str() != id || w.get_board_enabled() != on {
+        w.set_board_name(SharedString::new());
+        w.set_board_result(SharedString::new());
+        w.set_board_busy(false);
+    }
     w.set_board_enabled(on);
     w.set_board_id(id.into());
 }
 
 fn wire_board(w: &Rc<SettingsWindow>, vm: &Arc<SettingsViewModel>) {
     update_board(w, vm);
+    let weak = w.as_weak();
+    let model = vm.clone();
+    w.on_board_profile(move |name| {
+        if let Some(w) = weak.upgrade() {
+            w.set_board_error(!model.host.board_profile(name.as_str()));
+        }
+    });
+    let weak = w.as_weak();
+    let model = vm.clone();
+    w.on_board_refresh(move || {
+        let Some(w) = weak.upgrade() else {
+            return;
+        };
+        if w.get_board_busy() || !w.get_board_enabled() {
+            return;
+        }
+        let id = w.get_board_id().to_string();
+        w.set_board_busy(true);
+        let target = w.as_weak();
+        model.host.board_refresh(Box::new(move |result| {
+            let _ = target.upgrade_in_event_loop(move |w| {
+                if w.get_board_enabled() && w.get_board_id().as_str() == id {
+                    w.set_board_busy(false);
+                    w.set_board_result(
+                        result
+                            .unwrap_or_else(|| {
+                                tokenmon_core::tr!("Leaderboard unavailable").to_string()
+                            })
+                            .into(),
+                    );
+                }
+            });
+        }));
+    });
     let weak = w.as_weak();
     let model = vm.clone();
     w.on_board_action(move |action| {

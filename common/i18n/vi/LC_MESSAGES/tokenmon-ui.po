@@ -1424,3 +1424,21 @@ msgstr "{} tr"
 
 msgid "{}B"
 msgstr "{} tỷ"
+
+msgid "Active days"
+msgstr "Ngày hoạt động"
+
+msgid "Busiest day"
+msgstr "Ngày bận nhất"
+
+msgid "Leaderboard unavailable"
+msgstr "Không có bảng xếp hạng"
+
+msgid "Percentile"
+msgstr "Phân vị"
+
+msgid "Public nickname"
+msgstr "Biệt danh công khai"
+
+msgid "Review"
+msgstr "Xem lại"

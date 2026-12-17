@@ -1424,3 +1424,21 @@ msgstr "{} مليون"
 
 msgid "{}B"
 msgstr "{} مليار"
+
+msgid "Active days"
+msgstr "أيام النشاط"
+
+msgid "Busiest day"
+msgstr "اليوم الأكثر نشاطًا"
+
+msgid "Leaderboard unavailable"
+msgstr "لوحة الصدارة غير متاحة"
+
+msgid "Percentile"
+msgstr "المئين"
+
+msgid "Public nickname"
+msgstr "لقب علني"
+
+msgid "Review"
+msgstr "مراجعة"
