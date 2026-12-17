@@ -775,6 +775,15 @@ pub enum FooterKind {
     },
 }
 
+/// Which week arrows of a daily-budget chart can be pressed.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct WeekArrows {
+    /// Previous: the history holds days before this page.
+    pub previous: bool,
+    /// Next: this page is an earlier one (`offset < 0`).
+    pub next: bool,
+}
+
 /// Everything a daily-budget card needs.
 #[derive(Debug, Clone, PartialEq)]
 pub struct DailyBudgetInput {
@@ -797,12 +806,8 @@ pub struct DailyBudgetInput {
     pub footer_kind: FooterKind,
     /// Live footer and Forecast shown (false for past pages).
     pub show_live_footer: bool,
-    /// Week arrows shown.
-    pub has_navigation: bool,
-    /// Previous arrow enabled: the history holds days before this page.
-    pub can_go_previous: bool,
-    /// Next arrow enabled (`offset < 0`).
-    pub can_go_next: bool,
+    /// The week arrows; `None` hides them.
+    pub arrows: Option<WeekArrows>,
     /// Minimum fill fraction that draws a fill (0.005 generic, 0 for Grok).
     pub fill_threshold: f64,
 }
@@ -895,12 +900,8 @@ pub struct DailyBudgetVm {
     pub allowance_text: Option<String>,
     /// Range label (`October 13 – 19`).
     pub range_label: String,
-    /// Week arrows shown.
-    pub has_navigation: bool,
-    /// Previous arrow enabled.
-    pub can_go_previous: bool,
-    /// Next arrow enabled.
-    pub can_go_next: bool,
+    /// The week arrows; `None` hides them.
+    pub arrows: Option<WeekArrows>,
     /// Bars.
     pub bars: Vec<DayBarVm>,
     /// Footer caption.
@@ -1138,9 +1139,7 @@ pub fn build_daily_budget(input: &DailyBudgetInput, ctx: &PanelContext) -> Optio
         subtitle: None,
         allowance_text: (budget > 0.0).then(|| format!("{budget:.1}%")),
         range_label: range,
-        has_navigation: input.has_navigation,
-        can_go_previous: input.has_navigation && input.can_go_previous,
-        can_go_next: input.can_go_next,
+        arrows: input.arrows,
         bars,
         footer: footer(input, through_today, today),
         pace: input

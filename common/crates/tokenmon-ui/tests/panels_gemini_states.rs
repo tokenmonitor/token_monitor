@@ -4,7 +4,7 @@ mod panels_common;
 
 use panels_common::{daily, week};
 use tokenmon_core::ProviderId;
-use tokenmon_ui::panels::common::{PanelContext, PanelKind, ProviderStatus};
+use tokenmon_ui::panels::common::{PanelContext, PanelKind, ProviderStatus, WeekArrows};
 use tokenmon_ui::panels::gemini::{
     GeminiGroupInput, GeminiInput, GeminiSnapshotInput, GeminiUsage, GeminiWindowInput, SETUP_TEXT,
     SIGNED_OUT_TEXT, build_gemini,
@@ -126,7 +126,10 @@ fn test_group_titles_and_descriptions() {
 
 fn with_daily(mut g: GeminiGroupInput, can_go_previous: bool) -> GeminiGroupInput {
     let mut input = daily(week([5.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]));
-    input.can_go_previous = can_go_previous;
+    input.arrows = Some(WeekArrows {
+        previous: can_go_previous,
+        next: false,
+    });
     g.daily = Some(input);
     g
 }
@@ -170,6 +173,12 @@ fn test_previous_arrow_follows_the_history_and_a_missing_chart_hides_the_card() 
         group("Claude and GPT models", None, Some(10.0)),
     ]);
     let first = g.groups[0].daily.as_ref().unwrap();
-    assert!(first.has_navigation && !first.can_go_previous);
+    assert_eq!(
+        first.arrows,
+        Some(WeekArrows {
+            previous: false,
+            next: false
+        })
+    );
     assert!(g.groups[1].daily.is_none());
 }

@@ -304,11 +304,14 @@ fn daily_budget_uses_local_midnight_and_preserves_past_periods() {
         assert_eq!(vm.range_label, range);
         context.now = at(2026, 7, 16, 7, 0);
         input.show_live_footer = false;
-        input.can_go_next = true;
+        input.arrows = Some(WeekArrows {
+            previous: true,
+            next: true,
+        });
         let vm = build_daily_budget(&input, &context).unwrap();
         assert!(vm.bars.iter().all(|b| !b.future));
         assert_eq!(vm.range_label, range);
-        assert!(vm.can_go_next && vm.footer.is_none());
+        assert!(vm.arrows.is_some_and(|a| a.next) && vm.footer.is_none());
     }
 }
 

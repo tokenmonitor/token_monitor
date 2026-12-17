@@ -8,9 +8,9 @@ use std::sync::{Arc, Mutex};
 use chrono::NaiveDate;
 use common::{env, query};
 use tokenmon_app::sources::{SnapshotView, gemini_source};
+use tokenmon_core::BoxFuture;
 use tokenmon_core::settings::Settings;
 use tokenmon_core::storage::InMemoryStringStore;
-use tokenmon_core::{BoxFuture, ProviderUsagePoller};
 use tokenmon_provider_gemini::{
     GeminiAccess, GeminiPollerConfig, GeminiUsagePoller, RunError, UsageSource,
 };
@@ -20,7 +20,7 @@ struct Agy(Mutex<String>);
 
 impl UsageSource for Agy {
     fn fetch(&self) -> BoxFuture<'_, Result<String, RunError>> {
-        let text = self.0.lock().unwrap().clone();
+        let text = self.0.lock().expect("agy script lock").clone();
         Box::pin(async move { Ok(text) })
     }
 }
@@ -87,7 +87,7 @@ async fn an_unused_group_charts_seven_empty_days_from_today() {
     assert_eq!(chart.days.len(), 7);
     assert_eq!(chart.days[0].date, date(10, 14));
     assert!(chart.days.iter().all(|d| d.spent == 0.0));
-    assert!(!chart.can_go_previous);
+    assert_eq!(chart.arrows.map(|a| a.previous), Some(false));
     assert_eq!(chart.later_days, 0);
 }
 
@@ -106,7 +106,8 @@ async fn a_group_in_use_opens_its_chart_on_the_window_start() {
     let source = gemini_source(&poller);
     let clock = e.dyn_clock();
     poller.perform_refresh().await;
-    *agy.0.lock().unwrap() = agy_json(10.0, "2026-10-21T15:00:00Z", 0.0, "1970-01-01T00:00:00Z");
+    *agy.0.lock().expect("agy script lock") =
+        agy_json(10.0, "2026-10-21T15:00:00Z", 0.0, "1970-01-01T00:00:00Z");
     poller.perform_refresh().await;
     let input = groups(source(&query(clock.as_ref(), 0, Settings::default())));
     let gemini = input.groups[0].daily.as_ref().expect("a chart");
@@ -114,7 +115,8 @@ async fn a_group_in_use_opens_its_chart_on_the_window_start() {
     assert_eq!(gemini.days[6].date, date(10, 20));
     assert!((gemini.days[0].spent - 10.0).abs() < 1e-9);
     assert!(gemini.pace.is_some());
-    assert!(gemini.show_live_footer && !gemini.can_go_next);
+    assert!(gemini.show_live_footer);
+    assert_eq!(gemini.arrows.map(|a| a.next), Some(false));
     // The unused group is not anchored: its own page starts today, empty.
     let other = input.groups[1].daily.as_ref().expect("a chart");
     assert!(other.days.iter().all(|d| d.spent == 0.0));
@@ -137,5 +139,6 @@ async fn paging_back_shows_the_earlier_window() {
     let input = groups(source(&query(clock.as_ref(), -1, Settings::default())));
     let page = input.groups[0].daily.as_ref().expect("a chart");
     assert_eq!(page.days[0].date, date(10, 7));
-    assert!(!page.show_live_footer && page.can_go_next);
+    assert!(!page.show_live_footer);
+    assert_eq!(page.arrows.map(|a| a.next), Some(true));
 }

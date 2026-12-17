@@ -75,8 +75,8 @@ fn test_current_period_navigation_and_over_budget() {
     let cal = Calendar::utc();
     let input = daily_input(&bars(), &ctx(&cal, 0)).expect("chart");
     assert!(input.show_live_footer);
-    assert!(!input.can_go_next);
-    assert!(input.has_navigation);
+    assert!(!input.arrows.expect("arrows").next);
+    assert!(input.arrows.is_some());
     assert!(input.days[0].is_over_budget);
     assert!(!input.days[1].is_over_budget);
     assert!(input.pace.is_some());
@@ -88,7 +88,7 @@ fn test_earlier_period_hides_live_footer() {
     let cal = Calendar::utc();
     let input = daily_input(&bars(), &ctx(&cal, -1)).expect("chart");
     assert!(!input.show_live_footer);
-    assert!(input.can_go_next);
+    assert!(input.arrows.expect("arrows").next);
     assert!(input.pace.is_none());
 }
 
@@ -210,7 +210,7 @@ fn test_grok_earlier_week_hides_pace() {
     let input = grok_week_input(&week(7, false, true), &ctx(&cal, -1)).expect("chart");
     assert!(input.pace.is_none());
     assert!(!input.show_live_footer);
-    assert!(input.can_go_next);
+    assert!(input.arrows.expect("arrows").next);
 }
 
 /// Every provider's page opens on the first day of its window and holds seven
@@ -268,7 +268,7 @@ fn pages_open_on_the_window_start_and_hold_seven_bars() {
                 for (date, bar) in first.iter_days().zip(&vm.bars) {
                     assert_eq!(bar.future, date > now().date_naive(), "{label}");
                 }
-                assert_eq!(vm.can_go_next, offset < 0, "{label}");
+                assert_eq!(vm.arrows.map(|a| a.next), Some(offset < 0), "{label}");
                 assert_eq!(vm.can_forecast, offset == 0, "{label}");
                 if offset == 0 && provider != ProviderId::Grok {
                     assert_eq!(vm.range_label, "July 6 – 12", "{label}");
