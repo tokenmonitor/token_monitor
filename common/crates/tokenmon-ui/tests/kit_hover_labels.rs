@@ -88,6 +88,7 @@ fn one_day(tokens: TokensInput) -> DailyBudgetInput {
         footer_kind: FooterKind::Generic,
         show_live_footer: false,
         has_navigation: false,
+        can_go_previous: true,
         can_go_next: false,
         fill_threshold: 0.005,
     }

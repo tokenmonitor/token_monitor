@@ -5,8 +5,8 @@ use chrono::{DateTime, Utc};
 use tokenmon_core::{ProviderId, tr, tr_noop};
 
 use super::common::{
-    FooterVm, HeaderVm, PanelContext, PanelVm, ProviderStatus, SignInAction, TrackVm,
-    standard_frame,
+    DailyBudgetInput, DailyBudgetVm, FooterVm, HeaderVm, PanelContext, PanelVm, ProviderStatus,
+    SignInAction, TrackVm, build_daily_budget, standard_frame,
 };
 
 /// What the panel says when `agy` is not installed; also the wording of the
@@ -44,6 +44,8 @@ pub struct GeminiGroupInput {
     pub weekly: Option<GeminiWindowInput>,
     /// No window of the group has been used.
     pub untouched: bool,
+    /// The group's weekly window as Daily Budget bars, when it has one.
+    pub daily: Option<DailyBudgetInput>,
 }
 
 /// The panel's snapshot.
@@ -71,6 +73,8 @@ pub struct GeminiGroupVm {
     pub description: Option<String>,
     /// 5-hour then weekly.
     pub tracks: Vec<TrackVm>,
+    /// The Daily Budget card of the group's weekly window.
+    pub daily: Option<DailyBudgetVm>,
 }
 
 /// Gemini usage body.
@@ -143,6 +147,7 @@ pub fn build_gemini(input: &GeminiInput, ctx: &PanelContext) -> PanelVm<GeminiUs
     } else {
         used
     };
+    let several = shown.len() > 1;
     let groups = shown
         .into_iter()
         .map(|g| GeminiGroupVm {
@@ -152,6 +157,14 @@ pub fn build_gemini(input: &GeminiInput, ctx: &PanelContext) -> PanelVm<GeminiUs
                 track(&tr!("5-Hour Window"), g.five_hour.as_ref(), accent, ctx),
                 track(&tr!("Weekly"), g.weekly.as_ref(), accent, ctx),
             ],
+            daily: g
+                .daily
+                .as_ref()
+                .and_then(|input| build_daily_budget(input, ctx))
+                .map(|card| DailyBudgetVm {
+                    subtitle: several.then(|| group_title(&g.name)),
+                    ..card
+                }),
         })
         .collect();
     let mut footer = FooterVm::standard(s, ctx, ProviderId::Gemini, ProviderId::Gemini);

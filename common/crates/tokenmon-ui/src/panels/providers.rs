@@ -283,6 +283,7 @@ impl From<&GeminiSnapshot> for GeminiSnapshotInput {
                     five_hour: gemini_window(g.bucket(GeminiWindow::FiveHour)),
                     weekly: gemini_window(g.bucket(GeminiWindow::Weekly)),
                     untouched: g.is_untouched(),
+                    daily: None,
                 })
                 .collect(),
         }

@@ -379,6 +379,8 @@ component RangeButton inherits Rectangle {
 /// `DailyBudgetBars` and `DailyUsageChart` are thin wrappers.
 component DailyChartBody inherits VerticalLayout {
     in property <string> title;
+    /// A quieter line under the title; empty hides it.
+    in property <string> subtitle;
     /// "14.3%" next to the title; empty hides it.
     in property <string> header-percent;
     in property <string> range-label;
@@ -422,6 +424,14 @@ component DailyChartBody inherits VerticalLayout {
                 }
             }
         }
+    }
+    if root.subtitle != "": Text {
+        text: root.subtitle;
+        font-family: Typo.family;
+        letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+        font-weight: Typo.regular;
+        font-size: Typo.caption-size;
+        color: Theme.secondary;
     }
     if root.show-navigation: WeekChartNavigation {
         // The row is 3 px taller than its buttons, as in the Swift panel.

@@ -458,6 +458,7 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
         access: Arc::clone(&sessions.gemini),
         is_enabled: enabled_for(ProviderId::Gemini),
         poll_interval: interval_for(ProviderId::Gemini),
+        store: Arc::clone(&text),
     });
 
     let tokens = Arc::new(tokenmon_core::storage::tokens::TokenHistory::open(

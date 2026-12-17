@@ -6,6 +6,7 @@ use std::sync::{Arc, Mutex};
 
 use chrono::{TimeZone, Utc};
 use tokenmon_core::polling::PollOutcome;
+use tokenmon_core::storage::InMemoryStringStore;
 use tokenmon_core::{
     AuthSession, BoxFuture, ManualClock, ProviderError, ProviderErrorContext, ProviderId,
     ProviderUsagePoller, SessionGeneration,
@@ -49,6 +50,7 @@ fn rig(enabled: bool) -> Rig {
         access: access.clone(),
         is_enabled: Arc::new(move || enabled),
         poll_interval: Arc::new(|_| None),
+        store: Arc::new(InMemoryStringStore::default()),
     });
     Rig {
         poller,

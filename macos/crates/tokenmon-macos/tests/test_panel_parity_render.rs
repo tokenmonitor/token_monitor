@@ -84,9 +84,8 @@ fn week(spent: [f64; 7]) -> Vec<DayInput> {
 
 fn daily(provider: ProviderId, spent: [f64; 7], headroom: f64) -> DailyBudgetInput {
     DailyBudgetInput {
-        week_ending: None,
-        window_days: Vec::new(),
         days: week(spent),
+        later_days: 0,
         accent: provider.panel_accent(),
         noun: AllowanceNoun::Weekly,
         pace: Some(PaceHeadroom {
@@ -99,6 +98,7 @@ fn daily(provider: ProviderId, spent: [f64; 7], headroom: f64) -> DailyBudgetInp
         footer_kind: FooterKind::Generic,
         show_live_footer: true,
         has_navigation: true,
+        can_go_previous: true,
         can_go_next: false,
         fill_threshold: 0.005,
     }

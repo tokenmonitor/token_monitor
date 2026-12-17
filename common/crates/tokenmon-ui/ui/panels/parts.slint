@@ -343,8 +343,9 @@ export component DailyCard inherits PanelCard {
         header-percent: root.data.allowance;
         range-label: root.data.range;
         footer: root.data.footer;
+        subtitle: root.data.subtitle;
         show-navigation: root.data.has-nav;
-        can-previous: true;
+        can-previous: root.data.can-previous;
         can-next: root.data.can-next;
         previous-week => { root.previous-week(); }
         next-week => { root.next-week(); }

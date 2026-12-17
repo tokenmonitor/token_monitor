@@ -45,6 +45,7 @@ pub fn daily(days: Vec<DayInput>) -> DailyBudgetInput {
         footer_kind: FooterKind::Generic,
         show_live_footer: true,
         has_navigation: true,
+        can_go_previous: true,
         can_go_next: false,
         fill_threshold: 0.005,
     }

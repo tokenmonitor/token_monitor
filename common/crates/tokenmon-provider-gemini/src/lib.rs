@@ -10,11 +10,13 @@
 //! only says what is missing when `agy` is not installed or signed out.
 
 pub mod access;
+pub mod bars;
 pub mod poller;
 pub mod runner;
 pub mod usage;
 
 pub use access::GeminiAccess;
+pub use bars::{GeminiBars, GroupBars};
 pub use poller::{GeminiPollerConfig, GeminiUsagePoller};
 pub use runner::{AgyRunner, RunError, UsageSource, agy_candidates, locate_agy};
 pub use usage::{GeminiSnapshot, ParseError, QuotaBucket, QuotaGroup, WindowKind, parse_usage};

@@ -1,5 +1,8 @@
 //! Gemini panel wording for a missing Antigravity CLI versus a signed-out one.
 
+mod panels_common;
+
+use panels_common::{daily, week};
 use tokenmon_core::ProviderId;
 use tokenmon_ui::panels::common::{PanelContext, PanelKind, ProviderStatus};
 use tokenmon_ui::panels::gemini::{
@@ -62,6 +65,7 @@ fn group(name: &str, description: Option<&str>, used: Option<f64>) -> GeminiGrou
         five_hour: window.clone(),
         weekly: window,
         untouched: used.is_none(),
+        daily: None,
     }
 }
 
@@ -118,4 +122,54 @@ fn test_group_titles_and_descriptions() {
     );
     assert_eq!(g.groups[1].title, "Future Pool");
     assert_eq!(g.groups[1].description.as_deref(), Some("Something new"));
+}
+
+fn with_daily(mut g: GeminiGroupInput, can_go_previous: bool) -> GeminiGroupInput {
+    let mut input = daily(week([5.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]));
+    input.can_go_previous = can_go_previous;
+    g.daily = Some(input);
+    g
+}
+
+/// Each shown group carries the Daily Budget card of its own weekly window,
+/// named only when the panel has more than one.
+#[test]
+fn test_each_group_has_a_daily_budget_card_named_when_there_are_several() {
+    let one = usage_panel(vec![with_daily(
+        group("Gemini Models", None, Some(40.0)),
+        true,
+    )]);
+    let card = one.groups[0].daily.as_ref().expect("a chart");
+    assert_eq!(card.bars.len(), 7);
+    assert_eq!(card.subtitle, None);
+
+    let two = usage_panel(vec![
+        with_daily(group("Gemini Models", None, Some(40.0)), true),
+        with_daily(group("Claude and GPT models", None, Some(10.0)), true),
+    ]);
+    let names: Vec<_> = two
+        .groups
+        .iter()
+        .map(|g| g.daily.as_ref().and_then(|d| d.subtitle.clone()))
+        .collect();
+    assert_eq!(
+        names,
+        [
+            Some("Gemini Models".to_owned()),
+            Some("Claude and GPT Models".to_owned())
+        ]
+    );
+}
+
+/// A group with no earlier history has its Previous arrow disabled; one
+/// without a chart input shows no card.
+#[test]
+fn test_previous_arrow_follows_the_history_and_a_missing_chart_hides_the_card() {
+    let g = usage_panel(vec![
+        with_daily(group("Gemini Models", None, Some(40.0)), false),
+        group("Claude and GPT models", None, Some(10.0)),
+    ]);
+    let first = g.groups[0].daily.as_ref().unwrap();
+    assert!(first.has_navigation && !first.can_go_previous);
+    assert!(g.groups[1].daily.is_none());
 }

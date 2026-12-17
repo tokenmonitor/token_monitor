@@ -304,6 +304,7 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
                     five_hour: window(0.0),
                     weekly: window(100.0),
                     untouched: false,
+                    daily: None,
                 },
                 GeminiGroupInput {
                     name: "Claude and GPT models".into(),
@@ -311,6 +312,7 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
                     five_hour: window(0.0),
                     weekly: window(100.0),
                     untouched: false,
+                    daily: None,
                 },
             ],
         }),

@@ -185,9 +185,10 @@ pub fn connect_chatgpt(w: &ui::ChatGptVm<'_>, handler: &PanelHandler) {
 }
 
 /// Connects a Gemini panel. Its button opens the Antigravity CLI page; there is
-/// no sign-out and no week paging.
+/// no sign-out. The week arrows of every group's chart page together.
 pub fn connect_gemini(w: &ui::GeminiVm<'_>, handler: &PanelHandler) {
     common!(w, handler);
+    weeks!(w, handler, ProviderId::Gemini);
     let h = handler.clone();
     w.on_sign_in(move || h(PanelEvent::SignIn(ProviderId::Gemini)));
 }
