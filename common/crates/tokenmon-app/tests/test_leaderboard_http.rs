@@ -232,6 +232,24 @@ async fn handoff_listener_follows_consent_and_refuses_strangers() {
         assert!(status(&exchange(&addr, &post).await).contains("400"));
     }
 
+    let delete = format!("DELETE /nickname HTTP/1.1\r\nHost: {HOST}\r\nOrigin: {ORIGIN}\r\n\r\n");
+    assert!(status(&exchange(&addr, &delete).await).contains("400"));
+    let two_names = format!(
+        "POST /nickname HTTP/1.1\r\nHost: {HOST}\r\nOrigin: {ORIGIN}\r\nx-tokenmon-nickname: name=a\r\nx-tokenmon-nickname: name=b\r\nContent-Length: 0\r\n\r\n"
+    );
+    assert!(status(&exchange(&addr, &two_names).await).contains("400"));
+    for headers in [
+        format!("Host: {HOST}\r\n"),
+        format!("Origin: {ORIGIN}\r\n"),
+        format!("Host: 127.0.0.1:1\r\nOrigin: {ORIGIN}\r\n"),
+        format!("Host: {HOST}\r\nOrigin: {ORIGIN}\r\nOrigin: {ORIGIN}\r\n"),
+        format!("Host: {HOST}\r\nHost: {HOST}\r\nOrigin: {ORIGIN}\r\n"),
+    ] {
+        let request = format!("OPTIONS /nickname HTTP/1.1\r\n{headers}\r\n");
+        let response = exchange(&addr, &request).await;
+        assert!(status(&response).contains("403"), "{headers}: {response}");
+    }
+
     assert!(board.enable(false));
     tokio::time::sleep(Duration::from_millis(100)).await;
     assert!(

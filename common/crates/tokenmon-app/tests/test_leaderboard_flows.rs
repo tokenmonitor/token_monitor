@@ -371,3 +371,18 @@ async fn nickname_requests_follow_consent() {
         "removal stays possible"
     );
 }
+
+/// A key that exists but is not consenting right now can only remove a name.
+#[test]
+fn nickname_requests_need_the_key_to_be_consenting() {
+    let dir = tempfile::tempdir().expect("dir");
+    let vault = Arc::new(Vault::new(dir.path(), Arc::new(FakeEncryptor::default())));
+    assert!(vault.set(
+        &format!("{}:{}", ago(30), "ab".repeat(32)),
+        "tokenmon.leaderboard.v1"
+    ));
+    let board = Board::open(vault, Arc::new(SettingsFile::in_memory()));
+    assert!(!board.status().0);
+    assert!(board.profile_request("fox").is_none());
+    assert!(board.profile_request("").is_some());
+}
