@@ -7,9 +7,9 @@ use tokenmon_app::app::{App, AppInputs};
 use tokenmon_app::smoke::run_refresh_cycle;
 use tokenmon_core::alerts::RecordingNotifier;
 use tokenmon_core::storage::AppPaths;
-use tokenmon_core::{ProviderId, SystemClock};
+use tokenmon_core::{AuthSession, ProviderId, SystemClock};
 use tokenmon_platform::secrets::{FakeEncryptor, VaultBacking};
-use tokenmon_platform::webauth::FakeWebAuthHost;
+use tokenmon_platform::webauth::{FakeWebAuthHost, Input, ViewKind, WebCookie};
 use tokenmon_provider_opencode::db::DataDirEnv;
 
 fn inputs(dir: &std::path::Path) -> AppInputs {
@@ -208,4 +208,50 @@ async fn signed_upload_lifecycle() {
     }
     assert!(!task.is_finished());
     task.abort();
+}
+
+/// Asking for a history export while sharing is off ends quietly.
+#[tokio::test]
+async fn test_history_export_without_sharing_is_quiet() {
+    let dir = tempfile::tempdir().expect("tempdir");
+    let app = App::build(inputs(dir.path()), tokio::runtime::Handle::current()).expect("builds");
+    let tasks = app.launch();
+    app.send_leaderboard_history();
+    tokio::time::sleep(Duration::from_millis(50)).await;
+    for t in tasks {
+        t.abort();
+    }
+}
+
+/// A finished sign-in reaches the model, which refreshes the provider.
+#[tokio::test]
+async fn test_a_finished_sign_in_reaches_the_model() {
+    let dir = tempfile::tempdir().expect("tempdir");
+    let host = Arc::new(FakeWebAuthHost::default());
+    let mut parts = inputs(dir.path());
+    parts.web_host = host.clone();
+    let app = App::build(parts, tokio::runtime::Handle::current()).expect("builds");
+    app.signin.start(ProviderId::OpenCode).expect("opens");
+    let window = host
+        .sessions
+        .lock()
+        .expect("lock")
+        .get("opencode")
+        .cloned()
+        .expect("window");
+    {
+        let mut w = window.lock().expect("lock");
+        w.set_cookies(vec![WebCookie::new("auth", "token", ".opencode.ai")]);
+        for url in [
+            "https://opencode.ai/auth/authorize",
+            "https://opencode.ai/console/wrk_abc123",
+        ] {
+            w.send(Input::NavigationFinished {
+                view: ViewKind::Main,
+                url: url.to_owned(),
+            });
+        }
+        w.advance(Duration::from_secs(5));
+    }
+    assert!(app.sessions.opencode.state().is_signed_in);
 }

@@ -120,3 +120,38 @@ fn invalid_saved_token_requires_explicit_rotation() {
     assert!(control.configure(true, DEFAULT_PORT, true));
     assert!(control.token().is_some());
 }
+
+/// A port that is already taken leaves the listener off without ending the
+/// service, and a later change to a free port serves again.
+#[tokio::test]
+async fn a_taken_port_is_survived() {
+    let dir = tempfile::tempdir().expect("temp");
+    let file = Arc::new(SettingsFile::in_memory());
+    let vault = Arc::new(Vault::new(dir.path(), Arc::new(FakeEncryptor::default())));
+    let c = Arc::new(McpControl::new(vault, file.clone()));
+    let handler = Arc::new(McpHandler::new(
+        AppReportSource::new(
+            ProviderRegistry::default(),
+            Arc::new(AppSettings::new(file)),
+            Arc::new(FixedClock::new(chrono::DateTime::UNIX_EPOCH)),
+        ),
+        "test",
+    ));
+    let service = c.clone();
+    let task = tokio::spawn(async move { service.run(handler).await });
+    let taken = std::net::TcpListener::bind("127.0.0.1:0").expect("taken");
+    let busy = taken.local_addr().expect("addr").port();
+    assert!(c.configure(true, busy, false));
+    tokio::time::sleep(Duration::from_millis(200)).await;
+    assert_eq!(c.bound_port(), 0);
+    assert!(!task.is_finished());
+    let free = {
+        let probe = std::net::TcpListener::bind("127.0.0.1:0").expect("free");
+        probe.local_addr().expect("addr").port()
+    };
+    assert!(c.configure(true, free, false));
+    wait_for(|| c.bound_port() == free).await;
+    assert!(c.configure(false, free, false));
+    wait_for(|| c.bound_port() == 0).await;
+    task.abort();
+}

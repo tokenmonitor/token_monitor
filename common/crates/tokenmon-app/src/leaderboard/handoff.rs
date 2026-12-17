@@ -9,10 +9,18 @@ use hyper_util::rt::TokioIo;
 use std::convert::Infallible;
 use tokio::{net::TcpListener, time::timeout};
 
-const HOST: &str = "127.0.0.1:47292";
-const ORIGIN: &str = "https://tokenmon.xyz";
+/// The loopback address the website talks to, and the `Host` it must send.
+pub const HOST: &str = "127.0.0.1:47292";
+/// The only origin allowed to propose a nickname.
+pub const ORIGIN: &str = "https://tokenmon.xyz";
 
 pub(super) async fn watch(board: &Board) {
+    watch_on(board, HOST).await;
+}
+
+/// Answer nickname proposals on `addr` while sharing is on. The browser still
+/// has to name [`HOST`] in its `Host` header, whatever address is bound.
+pub async fn watch_on(board: &Board, addr: &str) {
     let mut rx = board.changes.subscribe();
     loop {
         let current = rx.borrow_and_update().clone();
@@ -20,7 +28,7 @@ pub(super) async fn watch(board: &Board) {
             tokio::select! {
                 biased;
                 _=rx.changed()=>{},
-                ()=listen(&consent)=>{},
+                ()=listen(&consent, addr)=>{},
             }
         } else if rx.changed().await.is_err() {
             break;
@@ -28,8 +36,8 @@ pub(super) async fn watch(board: &Board) {
     }
 }
 
-async fn listen(consent: &Consent) {
-    let Ok(listener) = TcpListener::bind(HOST).await else {
+async fn listen(consent: &Consent, addr: &str) {
+    let Ok(listener) = TcpListener::bind(addr).await else {
         tokio::time::sleep(Duration::from_secs(60)).await;
         return;
     };
