@@ -255,3 +255,19 @@ async fn test_a_finished_sign_in_reaches_the_model() {
     }
     assert!(app.sessions.opencode.state().is_signed_in);
 }
+
+/// Recorded token totals make the shared history dirty until they are flushed.
+#[tokio::test]
+async fn test_recorded_token_totals_make_the_history_dirty() {
+    let dir = tempfile::tempdir().expect("tempdir");
+    let app = App::build(inputs(dir.path()), tokio::runtime::Handle::current()).expect("builds");
+    let history = app.model.registry().history();
+    assert!(!history.is_dirty());
+    let tokens = history.tokens().expect("token history");
+    let mut batch = tokenmon_core::storage::tokens::TokenBatch::default();
+    batch.add(chrono::Utc::now().date_naive(), "model", 10);
+    tokens.record(ProviderId::Claude, batch);
+    assert!(history.is_dirty());
+    history.flush();
+    assert!(!history.is_dirty());
+}

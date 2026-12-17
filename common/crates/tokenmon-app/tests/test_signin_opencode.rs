@@ -105,7 +105,7 @@ fn test_opencode_sign_in_without_a_workspace_in_the_url_remembers_none() {
 #[test]
 fn test_opencode_sign_in_ignores_a_return_page_that_is_not_a_url() {
     let r = rig();
-    sign_in_through(&r, &["not a url at all"]);
+    sign_in_through(&r, &["https://opencode.ai:bad/console"]);
     assert_eq!(r.sessions.opencode.workspace_id(), None);
 }
 
