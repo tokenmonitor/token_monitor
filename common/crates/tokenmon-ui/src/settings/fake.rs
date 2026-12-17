@@ -8,8 +8,8 @@ use std::sync::Mutex;
 use tokenmon_core::ProviderId;
 
 use super::model::{
-    ACTIVE_POLL_RANGE, ExportFormat, HostStatus, IDLE_POLL_RANGE, SaveDialog, SettingsBackend,
-    SettingsChange, SettingsHost, SettingsSnapshot,
+    ACTIVE_POLL_RANGE, ExportFormat, HostStatus, IDLE_POLL_RANGE, ReportOutcome, SaveDialog,
+    SettingsBackend, SettingsChange, SettingsHost, SettingsSnapshot,
 };
 
 /// [`SettingsBackend`] holding a [`SettingsSnapshot`] in memory.
@@ -136,6 +136,18 @@ pub struct RecordingHost {
     pub questions: Mutex<Vec<String>>,
     /// Answer Cancel instead of Yes.
     pub refuse: std::sync::atomic::AtomicBool,
+    /// Scripted leaderboard consent and public ID.
+    pub board: Mutex<(bool, String)>,
+    /// Automatic reporting interval in minutes; 0 keeps the hourly default.
+    pub board_interval: std::sync::atomic::AtomicU64,
+    /// Outcome the next `board_send` reports; `Unavailable` when unset.
+    pub send_outcome: Mutex<Option<ReportOutcome>>,
+    /// Whether `board_profile` prepares a request, and whether it is queued.
+    pub profile: Mutex<(bool, bool)>,
+    /// Standings `board_refresh` reports.
+    pub refresh_result: Mutex<Option<String>>,
+    /// Whether `board_action` succeeds.
+    pub action_ok: std::sync::atomic::AtomicBool,
 }
 
 impl RecordingHost {
@@ -158,6 +170,35 @@ impl RecordingHost {
 }
 
 impl SettingsHost for RecordingHost {
+    fn board_status(&self) -> (bool, String) {
+        self.board.lock().expect("board").clone()
+    }
+    fn board_minutes(&self) -> u64 {
+        match self
+            .board_interval
+            .load(std::sync::atomic::Ordering::SeqCst)
+        {
+            0 => 60,
+            minutes => minutes,
+        }
+    }
+    fn board_send(&self, done: Box<dyn FnOnce(ReportOutcome) + Send>) {
+        let outcome = self.send_outcome.lock().expect("send").take();
+        done(outcome.unwrap_or(ReportOutcome::Unavailable));
+    }
+    fn board_profile(&self, _nickname: &str, done: Box<dyn FnOnce(bool) + Send>) -> bool {
+        let (prepared, queued) = *self.profile.lock().expect("profile");
+        if prepared {
+            done(queued);
+        }
+        prepared
+    }
+    fn board_refresh(&self, done: Box<dyn FnOnce(Option<String>) + Send>) {
+        done(self.refresh_result.lock().expect("refresh").clone());
+    }
+    fn board_action(&self, _action: &str, _path: Option<&Path>) -> bool {
+        self.action_ok.load(std::sync::atomic::Ordering::SeqCst)
+    }
     fn mcp_status(&self) -> (bool, u16, u16) {
         self.listener
             .lock()
