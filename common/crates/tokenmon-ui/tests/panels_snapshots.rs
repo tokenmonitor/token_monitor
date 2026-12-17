@@ -292,6 +292,15 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
             resets_at: Some(at(2026, 7, 16, 1, 0)),
         })
     };
+    // Each group's weekly window as a chart: a window of Jul 13 to 19.
+    let chart = |spent: [f64; 7]| {
+        let mut input = daily(week(spent));
+        input.accent = ProviderId::Gemini.panel_accent();
+        for day in &mut input.days {
+            day.date += chrono::Duration::days(4);
+        }
+        Some(input)
+    };
     let gemini_input = GeminiInput {
         status: status(),
         snapshot: Some(GeminiSnapshotInput {
@@ -304,7 +313,7 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
                     five_hour: window(0.0),
                     weekly: window(100.0),
                     untouched: false,
-                    daily: None,
+                    daily: chart([22., 18., 15., 0., 0., 0., 0.]),
                 },
                 GeminiGroupInput {
                     name: "Claude and GPT models".into(),
@@ -312,7 +321,7 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
                     five_hour: window(0.0),
                     weekly: window(100.0),
                     untouched: false,
-                    daily: None,
+                    daily: chart([4., 11., 6., 0., 0., 0., 0.]),
                 },
             ],
         }),
