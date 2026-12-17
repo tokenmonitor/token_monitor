@@ -267,9 +267,15 @@ async fn changed_totals_follow_interval_and_consent() {
                     req.body().and_then(reqwest::Body::as_bytes).expect("body"),
                 )
                 .expect("json");
-                tx.send(data["rows"][0]["tokens"].as_u64().expect("count"))
-                    .expect("receiver");
-                async { Some(reqwest::StatusCode::ACCEPTED) }
+                let n = data["rows"][0]["tokens"].as_u64().expect("count");
+                tx.send(n).expect("receiver");
+                async move {
+                    match n {
+                        17 => None,
+                        18 => Some(reqwest::StatusCode::SERVICE_UNAVAILABLE),
+                        _ => Some(reqwest::StatusCode::ACCEPTED),
+                    }
+                }
             })
             .await;
     });
@@ -289,6 +295,15 @@ async fn changed_totals_follow_interval_and_consent() {
     tokio::time::advance(Duration::from_mins(15)).await;
     tokio::task::yield_now().await;
     assert_eq!(rx.try_recv(), Ok(16));
+    // Missing responses and 503s must not mark a report as delivered.
+    for n in [17, 18] {
+        record(n);
+        for _ in 0..2 {
+            tokio::time::advance(Duration::from_mins(15)).await;
+            tokio::task::yield_now().await;
+            assert_eq!(rx.try_recv(), Ok(u64::try_from(n).expect("positive count")));
+        }
+    }
     assert!(board.enable(false));
     record(20);
     tokio::time::advance(Duration::from_secs(3600)).await;

@@ -209,7 +209,17 @@ impl Board {
     pub(crate) async fn run(&self, history: Arc<dyn HistoryAccess>) {
         tokio::join!(
             self.run_with(history, |request| async move {
-                request.send().await.ok().map(|r| r.status())
+                match request.send().await {
+                    Ok(response) => Some(response.status()),
+                    Err(error) => {
+                        tracing::warn!(
+                            timeout = error.is_timeout(),
+                            connect = error.is_connect(),
+                            "leaderboard upload failed before an HTTP response"
+                        );
+                        None
+                    }
+                }
             }),
             handoff::watch(self)
         );
@@ -320,12 +330,15 @@ async fn submit<F: Future<Output = Option<reqwest::StatusCode>>>(
     let mut sent = std::collections::BTreeSet::new();
     loop {
         let today = Utc::now().date_naive();
-        if today >= c.first
-            && let Some(tokens) = history.tokens()
+        if today < c.first {
+            tracing::info!(first_day=%c.first,"leaderboard waiting for first eligible UTC day");
+        } else if let Some(tokens) = history.tokens()
             && let Ok(client) = http_client()
         {
             let mut current = std::collections::BTreeSet::new();
-            for (day, rows) in reports(&tokens.rows(), c.first, today) {
+            let batches = reports(&tokens.rows(), c.first, today);
+            tracing::info!(first_day=%c.first,batches=batches.len(),minutes=*interval.borrow(),"leaderboard reporting check");
+            for (day, rows) in batches {
                 let rows = Value::Array(rows);
                 let id = (day, rows.to_string());
                 current.insert(id.clone());
@@ -341,13 +354,20 @@ async fn submit<F: Future<Output = Option<reqwest::StatusCode>>>(
                 })
                 .to_string();
                 let request = signed_post(&client, &c.key, URL, DOMAIN, body);
-                if send(request).await == Some(reqwest::StatusCode::ACCEPTED) {
-                    sent.insert(id);
-                } else {
-                    break;
+                match send(request).await {
+                    Some(reqwest::StatusCode::ACCEPTED) => {
+                        tracing::info!(%day,"leaderboard report queued (HTTP 202)");
+                        sent.insert(id);
+                    }
+                    status => {
+                        tracing::warn!(%day,?status,"leaderboard report not queued, will retry");
+                        break;
+                    }
                 }
             }
             sent.retain(|id| current.contains(id));
+        } else {
+            tracing::warn!("leaderboard reporting unavailable: history or HTTP client missing");
         }
         let seconds = *interval.borrow_and_update() * 60;
         tokio::select! {
