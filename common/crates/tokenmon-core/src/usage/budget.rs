@@ -283,14 +283,40 @@ impl DailyBudget {
         shift(cal, today, -from_monday)
     }
 
-    /// Monday-to-Sunday bars for a subscription month. Days before the billing
-    /// period are present so the week still starts on Monday. On the current
-    /// week they are flagged `is_prior_window` and carry spend from
-    /// `prior_window_spent_by_day`, else `history_by_day`, else 0; on earlier
-    /// weeks they draw at full strength from the same sources.
+    /// Start of the seven-day page `week_offset` pages from the one holding
+    /// `now`, for a cycle of `cycle_days` days opening on `cycle_start`.
+    ///
+    /// Pages count from the cycle's first day: days 1 to 7, 8 to 14, and so on.
+    /// The last page ends on the cycle's last day, so every page of the cycle
+    /// shows seven days of it. Pages before the cycle continue backwards in
+    /// whole weeks.
+    fn cycle_page_start(
+        cycle_start: DateTime<Utc>,
+        cycle_days: i64,
+        week_offset: WeekOffset,
+        now: DateTime<Utc>,
+        cal: &Calendar<'_>,
+    ) -> DateTime<Utc> {
+        let pages = (cycle_days.max(1) + 6) / 7;
+        let elapsed = cal.day_diff(cycle_start, cal.start_of_day(now)).max(0);
+        let current = (elapsed / 7).min(pages - 1);
+        let page = current.saturating_add(i64::from(week_offset.get()));
+        let first_day = if page < 0 {
+            page.saturating_mul(7)
+        } else {
+            page.saturating_mul(7).min((cycle_days - 7).max(0))
+        };
+        shift(cal, cycle_start, first_day)
+    }
+
+    /// Seven bars of a subscription month, in pages that open on the cycle's
+    /// first day (see [`Self::cycle_page_start`]). The page holding `now` is
+    /// the current one; `week_offset` pages back from it. Days before the
+    /// billing period appear only on pages before the cycle: they carry spend
+    /// from `prior_window_spent_by_day`, else `history_by_day`, else 0.
     #[must_use]
     #[allow(clippy::too_many_arguments)]
-    pub fn build_monday_week_days(
+    pub fn build_cycle_week_days(
         period_start: DateTime<Utc>,
         period_end: DateTime<Utc>,
         limit: f64,
@@ -322,31 +348,23 @@ impl DailyBudget {
             .iter()
             .map(|d| (cal.start_of_day(d.date), d.spent_usd))
             .collect();
-        let base = Self::monday_of_week(now, cal);
-        let week_start = shift(cal, base, i64::from(week_offset.get()).saturating_mul(7));
         let period_start_day = cal.start_of_day(period_start);
+        let cycle_days = i64::try_from(period_days.len()).unwrap_or(i64::MAX);
+        let week_start =
+            Self::cycle_page_start(period_start_day, cycle_days, week_offset, now, cal);
         (0..7)
             .map(|o| {
                 let key = cal.start_of_day(shift(cal, week_start, o));
-                if key < period_start_day {
-                    let spent = prior_window_spent_by_day
+                let spent = if key < period_start_day {
+                    prior_window_spent_by_day
                         .get(&key)
                         .or_else(|| history_by_day.get(&key))
                         .copied()
-                        .unwrap_or(0.0);
-                    return DailyBudgetDay {
-                        // On the current week these days are the previous
-                        // period (dimmed, outside pace); on earlier weeks
-                        // they are the chart's subject and draw at full strength.
-                        is_prior_window: week_offset == WeekOffset::CURRENT,
-                        ..DailyBudgetDay::new(key, spent, per_day)
-                    };
-                }
-                DailyBudgetDay::new(
-                    key,
-                    spent_in_period.get(&key).copied().unwrap_or(0.0),
-                    per_day,
-                )
+                        .unwrap_or(0.0)
+                } else {
+                    spent_in_period.get(&key).copied().unwrap_or(0.0)
+                };
+                DailyBudgetDay::new(key, spent, per_day)
             })
             .collect()
     }
@@ -410,11 +428,11 @@ impl DailyBudget {
         Some(MonthBounds { start, end })
     }
 
-    /// Monday-to-Sunday bars for a subscription month; `None` when neither the
-    /// cycle start nor the reset is known. Returns the bars and the start of the cycle's first day.
+    /// Seven-day pages of a subscription month (see [`Self::build_cycle_week_days`]);
+    /// `None` when neither the cycle start nor the reset is known. Returns the bars and the start of the cycle's first day.
     #[must_use]
     #[allow(clippy::too_many_arguments)]
-    pub fn build_subscription_month_last_7_days(
+    pub fn build_subscription_month_week_days(
         limit: f64,
         spent_by_day: &SpentByDay,
         known_start: Option<DateTime<Utc>>,
@@ -425,7 +443,7 @@ impl DailyBudget {
         cal: &Calendar<'_>,
     ) -> Option<(Vec<DailyBudgetDay>, DateTime<Utc>)> {
         let bounds = Self::subscription_month(known_start, resets_at, Some(now), cal)?;
-        let days = Self::build_monday_week_days(
+        let days = Self::build_cycle_week_days(
             bounds.start,
             bounds.end,
             limit,

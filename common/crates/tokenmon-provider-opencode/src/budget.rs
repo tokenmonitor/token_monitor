@@ -1,7 +1,7 @@
 //! Monthly Daily Budget packaging (spec 03 section 3.8, steps 1 to 7).
 //!
 //! Turns the local scan (and the console's reset instant when signed in) into
-//! the seven Monday-to-Sunday bars of the subscription month, expressed as a
+//! the seven-day bar pages of the subscription month, expressed as a
 //! percent of the monthly limit. The calendar maths is core's
 //! [`DailyBudget`]; the percent maths is [`crate::stats`].
 
@@ -81,7 +81,7 @@ impl OpenCodeMonthBudget {
         if week_offset == WeekOffset::CURRENT {
             return Some(self.days.clone());
         }
-        DailyBudget::build_subscription_month_last_7_days(
+        DailyBudget::build_subscription_month_week_days(
             100.0,
             &self.spent_percent_by_day,
             self.known_start,
@@ -218,7 +218,7 @@ impl Packager<'_> {
         history_usd: &SpentByDay,
     ) -> Option<OpenCodeMonthBudget> {
         let history = percent_of(self.req.limit_usd, history_usd);
-        let (days, period_start) = DailyBudget::build_subscription_month_last_7_days(
+        let (days, period_start) = DailyBudget::build_subscription_month_week_days(
             100.0,
             &self.anchored,
             known_start,

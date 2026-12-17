@@ -143,12 +143,12 @@ fn week_offset_fixture() -> Fixture {
     let mut f = Fixture::new();
     f.insert(
         "s",
-        Msg::go("s", day(7, 20, 12).timestamp(), "m", 6.0),
+        Msg::go("s", day(7, 22, 12).timestamp(), "m", 6.0),
         false,
     );
     f.insert(
         "s2",
-        Msg::go("s2", day(8, 18, 12).timestamp(), "m", 4.0),
+        Msg::go("s2", day(8, 19, 12).timestamp(), "m", 4.0),
         false,
     );
     f
@@ -167,14 +167,14 @@ fn test_month_daily_budget_week_offset_keeps_history_out_of_headline_scale() {
     let current =
         month_daily_budget_days(&request(now, 20.0, resets), load.as_ref(), &cal).unwrap();
     assert!((sum(&current.days) - 20.0).abs() < 0.01);
-    assert!((spent_on(&current.days, day(8, 18, 0)) - 20.0).abs() < 0.01);
+    assert!((spent_on(&current.days, day(8, 19, 0)) - 20.0).abs() < 0.01);
 
     let previous_req = MonthBudgetRequest {
         week_offset: WeekOffset::new(-4),
         ..request(now, 20.0, resets)
     };
     let previous = month_daily_budget_days(&previous_req, load.as_ref(), &cal).unwrap();
-    assert_eq!(previous.days[0].date, day(7, 20, 0));
+    assert_eq!(previous.days[0].date, day(7, 22, 0));
     assert!((previous.days[0].spent_usd - 10.0).abs() < 0.01);
     assert!(!previous.days[0].is_prior_window);
 }
@@ -353,10 +353,10 @@ fn test_open_code_single_window_keeps_its_cadence() {
     );
 }
 
-/// Days of the current week before the billing period show the previous
-/// period's spend, flagged as the prior window, instead of 0%.
+/// The current page opens on the billing period's first day; the days before
+/// it show the previous period's spend on the page before, at full strength.
 #[test]
-fn test_month_daily_budget_shows_previous_period_days_on_the_current_week() {
+fn test_month_daily_budget_pages_open_on_the_billing_period_start() {
     let mut f = Fixture::new();
     f.insert(
         "a",
@@ -370,13 +370,23 @@ fn test_month_daily_budget_shows_previous_period_days_on_the_current_week() {
     );
     let load = scan_fn(&f);
     let now = day(11, 19, 12);
-    let budget = month_daily_budget_days(
-        &request(now, 10.0 / 3.0, Some(day(12, 18, 0))),
-        load.as_ref(),
-        &Calendar::utc(),
-    )
-    .unwrap();
-    let monday = budget
+    let request_at = |offset: i32| MonthBudgetRequest {
+        week_offset: WeekOffset::new(offset),
+        ..request(now, 10.0 / 3.0, Some(day(12, 18, 0)))
+    };
+    let current = month_daily_budget_days(&request_at(0), load.as_ref(), &Calendar::utc()).unwrap();
+    assert_eq!(current.days[0].date, day(11, 18, 0));
+    assert!(current.days.iter().all(|d| !d.is_prior_window));
+    let thursday = current
+        .days
+        .iter()
+        .find(|d| d.date == day(11, 19, 0))
+        .unwrap();
+    assert!((thursday.spent_usd - 10.0 / 3.0).abs() < 0.001);
+
+    let previous =
+        month_daily_budget_days(&request_at(-1), load.as_ref(), &Calendar::utc()).unwrap();
+    let monday = previous
         .days
         .iter()
         .find(|d| d.date == day(11, 16, 0))
@@ -386,14 +396,7 @@ fn test_month_daily_budget_shows_previous_period_days_on_the_current_week() {
         "{}",
         monday.spent_usd
     );
-    assert!(monday.is_prior_window);
-    let thursday = budget
-        .days
-        .iter()
-        .find(|d| d.date == day(11, 19, 0))
-        .unwrap();
-    assert!((thursday.spent_usd - 10.0 / 3.0).abs() < 0.001);
-    assert!(!thursday.is_prior_window);
+    assert!(!monday.is_prior_window);
 }
 
 /// Spend from the morning before a mid-day reset belongs to the old month: it

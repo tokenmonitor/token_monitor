@@ -90,10 +90,11 @@ fn test_completed_day_uses_pool_percent_delta() {
     assert!((today.spent_usd - 3.0).abs() < 0.001, "{}", today.spent_usd);
 }
 
-/// An early reset (cycle restarted Oct 2, old cycle began Sep 10): old-cycle
-/// days of the displayed week are dimmed history and leave the new pool alone.
+/// An early reset (cycle restarted Oct 2, old cycle began Sep 10): the current
+/// page opens on the new cycle's first day, so the old cycle's days are not on
+/// it and the new pool's math stays alone.
 #[test]
-fn test_early_reset_keeps_old_cycle_days_as_history_and_restarts_pool_math() {
+fn test_early_reset_current_page_opens_on_the_new_cycle() {
     let observed = [
         (day(2026, 9, 29), 2.0),
         (day(2026, 10, 1), 5.0),
@@ -109,46 +110,52 @@ fn test_early_reset_keeps_old_cycle_days_as_history_and_restarts_pool_math() {
         at(2026, 10, 4, 12, 0),
     )
     .unwrap();
-    // Week of Monday Sep 28.
     assert_eq!(days.len(), 7);
-    let (sep29, oct1, oct3) = (&days[1], &days[3], &days[5]);
-    assert!(sep29.is_prior_window);
-    assert!((sep29.spent_usd - 2.0).abs() < 0.001);
-    assert!(oct1.is_prior_window);
-    assert!((oct1.spent_usd - 5.0).abs() < 0.001);
-    assert!(!oct3.is_prior_window);
-    assert!((oct3.spent_usd - 3.0).abs() < 0.001);
+    assert_eq!(days[0].date, day(2026, 10, 2));
+    assert!(days.iter().all(|d| !d.is_prior_window));
+    assert!((days[1].spent_usd - 3.0).abs() < 0.001);
     assert!((days[0].budget_usd - 100.0 / 31.0).abs() < 1e-9);
-    let live: f64 = days
-        .iter()
-        .filter(|d| !d.is_prior_window)
-        .map(|d| d.spent_usd)
-        .sum();
+    let live: f64 = days.iter().map(|d| d.spent_usd).sum();
     assert!(live <= 4.001, "{live}");
 }
 
-/// With no early reset, days of the displayed week before the cycle start show
-/// the previous cycle's observed use, flagged as the prior window.
+/// The page before the new cycle reads the interrupted cycle's preserved
+/// days at full strength.
 #[test]
-fn test_without_early_reset_old_days_show_as_previous_cycle() {
+fn test_early_reset_previous_page_shows_the_old_cycle() {
+    let observed = [(day(2026, 9, 29), 2.0), (day(2026, 10, 1), 5.0)];
     let days = bars(
-        &[(day(2026, 10, 1), 5.0), (day(2026, 10, 3), 4.0)],
-        None,
+        &observed,
+        Some(at(2026, 9, 10, 17, 0)),
         4.0,
         (at(2026, 10, 2, 17, 0), at(2026, 11, 2, 17, 0)),
-        0,
+        -1,
         at(2026, 10, 4, 12, 0),
     )
     .unwrap();
-    let flags: Vec<bool> = days.iter().map(|d| d.is_prior_window).collect();
-    assert_eq!(flags, [true, true, true, true, false, false, false]);
-    assert!((days[3].spent_usd - 5.0).abs() < 0.001);
+    assert_eq!(days[0].date, day(2026, 9, 25));
+    assert!((days[4].spent_usd - 2.0).abs() < 0.001);
+    assert!((days[6].spent_usd - 5.0).abs() < 0.001);
+    assert!(days.iter().all(|d| !d.is_prior_window));
 }
 
-/// Chevron-left shows the previous Monday week; a day before the cycle start
-/// uses preserved history and is not dimmed.
+/// With no early reset the current page still opens on the cycle start, and
+/// the day before it sits on the previous page.
 #[test]
-fn test_build_daily_budget_days_week_offset_shows_previous_monday() {
+fn test_without_early_reset_old_days_sit_on_the_previous_page() {
+    let observed = [(day(2026, 10, 1), 5.0), (day(2026, 10, 3), 4.0)];
+    let cycle = (at(2026, 10, 2, 17, 0), at(2026, 11, 2, 17, 0));
+    let now = at(2026, 10, 4, 12, 0);
+    let current = bars(&observed, None, 4.0, cycle, 0, now).unwrap();
+    assert_eq!(current[0].date, day(2026, 10, 2));
+    assert!(current.iter().all(|d| !d.is_prior_window));
+    let previous = bars(&observed, None, 4.0, cycle, -1, now).unwrap();
+    assert!((previous[6].spent_usd - 5.0).abs() < 0.001);
+}
+
+/// Chevron-left shows the previous seven-day page of the cycle.
+#[test]
+fn test_build_daily_budget_days_week_offset_shows_previous_page() {
     let days = bars(
         &[(day(2026, 8, 18), 4.0), (day(2026, 8, 25), 3.0)],
         None,
@@ -158,7 +165,7 @@ fn test_build_daily_budget_days_week_offset_shows_previous_monday() {
         at(2026, 8, 28, 12, 0),
     )
     .unwrap();
-    assert_eq!(days[0].date, day(2026, 8, 17));
+    assert_eq!(days[0].date, day(2026, 8, 15));
     let aug18 = days.iter().find(|d| d.date == day(2026, 8, 18)).unwrap();
     assert!((aug18.spent_usd - 4.0).abs() < 0.001);
     assert!(!aug18.is_prior_window);

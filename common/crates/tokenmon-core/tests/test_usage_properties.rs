@@ -100,15 +100,19 @@ proptest! {
         prop_assert!(days.windows(2).all(|w| w[0].date < w[1].date));
     }
 
-    /// Monday weeks always have 7 bars starting on a Monday (offset 0).
+    /// Cycle pages always have 7 consecutive days, and the current page holds today.
     #[test]
-    fn monday_week_is_seven_days_from_monday(now in instant(), start in instant(), off in offset()) {
+    fn cycle_page_is_seven_consecutive_days_holding_today(now in instant(), start in instant(), off in offset()) {
         let cal = Calendar::fixed(off);
-        let days = DailyBudget::build_monday_week_days(
+        let days = DailyBudget::build_cycle_week_days(
             start, start + chrono::Duration::days(30), 100.0,
             &SpentByDay::new(), &SpentByDay::new(), &SpentByDay::new(), WeekOffset::CURRENT, now, &cal);
         prop_assert_eq!(days.len(), 7);
-        prop_assert_eq!(cal.weekday_sunday_first(days[0].date), 2);
+        prop_assert!(days.windows(2).all(|w| cal.day_diff(w[0].date, w[1].date) == 1));
+        let in_cycle = now >= start && now < start + chrono::Duration::days(30);
+        if in_cycle {
+            prop_assert!(days.iter().any(|d| cal.date_of(d.date) == cal.date_of(now)));
+        }
     }
 
     /// parse_flexible never panics, and valid output re-parses to the same instant.
