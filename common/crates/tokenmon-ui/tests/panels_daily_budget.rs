@@ -55,8 +55,8 @@ fn test_bars_fill_labels_and_future_days() {
     let vm = build_daily_budget(&daily(days), &ctx()).unwrap();
     assert_eq!(vm.title, "Daily Budget");
     assert_eq!(vm.allowance_text.as_deref(), Some("14.3%"));
-    assert_eq!(vm.range_label, "July 9 – 15");
-    assert_eq!(vm.bars.len(), 6);
+    assert_eq!(vm.range_label, "July 9 – 16");
+    assert_eq!(vm.bars.len(), 7);
     assert_eq!(vm.bars[0].fill_height, 0.0);
     // 5 / 14.29 = 35% -> 23.8px
     assert!((vm.bars[1].fill_height - 68.0 * 5.0 / (100.0 / 7.0)).abs() < 1e-9);
@@ -65,10 +65,16 @@ fn test_bars_fill_labels_and_future_days() {
     assert_eq!(vm.bars[3].fill_opacity, 0.45);
     assert_eq!(vm.bars[5].hover.title, "Wednesday, Jul 15");
     assert_eq!(vm.bars[5].value_label, "0%");
+    assert!(!vm.bars[5].future);
     assert!(vm.bars[5].hover.usage_line.is_some());
     assert_eq!(vm.bars[0].weekday, "Th");
     assert_eq!(vm.bars[0].value_label, "0%");
     assert_eq!(vm.bars[0].hover.title, "Thursday, Jul 9");
+    // A date after today is an empty bar whatever its input says.
+    assert!(vm.bars[6].future);
+    assert_eq!(vm.bars[6].fill_height, 0.0);
+    assert_eq!(vm.bars[6].value_label, "0%");
+    assert!(vm.bars[6].hover.usage_line.is_none());
 }
 
 /// Tiny non-zero usage gets the 6px minimum.
@@ -268,25 +274,20 @@ fn test_grok_chart_range_label_and_threshold() {
     );
 }
 
-/// A local midnight reveals today's column for both chart styles, including monthly pools.
+/// A local midnight moves today's column from empty future to measured, and a
+/// finished page shows every day, for both chart styles including monthly pools.
 #[test]
 fn daily_budget_uses_local_midnight_and_preserves_past_periods() {
     let mut context = ctx();
     context.calendar =
         tokenmon_core::usage::Calendar::fixed(chrono::FixedOffset::west_opt(7 * 3600).unwrap());
-    for (kind, noun, first, last) in [
-        (
-            FooterKind::Generic,
-            AllowanceNoun::Monthly,
-            "July 9",
-            "July 9 – 15",
-        ),
+    for (kind, noun, range) in [
+        (FooterKind::Generic, AllowanceNoun::Monthly, "July 9 – 15"),
         (
             FooterKind::GrokWeek {
                 show_estimate_note: false,
             },
             AllowanceNoun::Weekly,
-            "Jul 9",
             "Jul 9 – Jul 15",
         ),
     ] {
@@ -294,67 +295,148 @@ fn daily_budget_uses_local_midnight_and_preserves_past_periods() {
         input.footer_kind = kind;
         input.noun = noun;
         context.now = at(2026, 7, 9, 6, 59);
-        assert!(build_daily_budget(&input, &context).is_none());
+        let vm = build_daily_budget(&input, &context).unwrap();
+        assert!(vm.bars.iter().all(|b| b.future), "before the first day");
         context.now = at(2026, 7, 9, 7, 0);
         let vm = build_daily_budget(&input, &context).unwrap();
-        assert_eq!(vm.bars.len(), 1);
-        assert_eq!(vm.range_label, first);
+        assert!(!vm.bars[0].future && vm.bars[1].future);
+        assert_eq!(vm.bars.len(), 7);
+        assert_eq!(vm.range_label, range);
         context.now = at(2026, 7, 16, 7, 0);
         input.show_live_footer = false;
         input.can_go_next = true;
         let vm = build_daily_budget(&input, &context).unwrap();
-        assert_eq!(vm.bars.len(), 7);
-        assert_eq!(vm.range_label, last);
+        assert!(vm.bars.iter().all(|b| !b.future));
+        assert_eq!(vm.range_label, range);
         assert!(vm.can_go_next && vm.footer.is_none());
     }
 }
 
-#[test]
-fn forecast_uses_pool_pace_and_never_reports_future_usage() {
+/// Three days into a window and 17.1% over pace: the Forecast pours the
+/// overspend into the last day first, then the one before it.
+fn over_pace() -> (DailyBudgetInput, PanelContext<'static>) {
     let mut c = ctx();
     c.now = at(2026, 7, 11, 12, 0);
-    let mut input = daily(week([21., 19., 20., 99., 99., 99., 99.]));
-    input.window_days = input.days.clone();
-    input.week_ending = Some(c.today());
+    let mut input = daily(week([21., 19., 20., 0., 0., 0., 0.]));
     input.pace = Some(PaceHeadroom {
         daily_budget: 100.0 / 7.0,
         earned: 300.0 / 7.0,
         period_consumed: 60.,
-        headroom_today: -17.14,
+        headroom_today: 300.0 / 7.0 - 60.,
         resets_at: Some(at(2026, 7, 16, 0, 0)),
     });
+    (input, c)
+}
+
+/// The overspend fills the last day, then backwards; fully free days keep no fill.
+#[test]
+fn forecast_pours_overspend_into_the_last_day_first() {
+    let (input, c) = over_pace();
     let vm = build_daily_budget(&input, &c).unwrap();
-    assert_eq!(vm.range_label, "July 5 – 11");
-    assert_eq!(vm.window_range, "July 9 – 15");
-    assert_eq!(vm.bars.last().unwrap(), &vm.window_bars[2]);
+    assert!(vm.can_forecast);
+    let forecast = |i: usize| vm.bars[i].forecast.as_ref().expect("a day to come");
+    // Jul 9 to 11 are measured days; Jul 12 to 15 are still to come.
+    assert!(vm.bars[..3].iter().all(|b| b.forecast.is_none()));
+    let (last, before, first_free, second_free) =
+        (forecast(6), forecast(5), forecast(4), forecast(3));
+    assert_eq!(last.tone, ForecastTone::Empty);
+    assert_eq!(last.fill_height, 68.0);
+    assert_eq!(last.value_label, "0%");
+    assert_eq!(before.tone, ForecastTone::Partial);
+    // 17.14 of overspend, less the last day's 14.29, leaves 2.86 of this day used up.
+    let used_up = (60.0 - 300.0 / 7.0) - 100.0 / 7.0;
+    assert!((before.fill_height - 68.0 * used_up / (100.0 / 7.0)).abs() < 1e-9);
+    assert_eq!(before.value_label, "11%");
+    for bar in [first_free, second_free] {
+        assert_eq!(bar.tone, ForecastTone::Free);
+        assert_eq!(bar.fill_height, 0.0);
+        assert_eq!(bar.value_label, "14%");
+    }
     assert_eq!(vm.allowance_used, Some(1.0));
-    let future = &vm.window_bars[3..];
+}
+
+/// The Usage view of those same days stays empty, and Forecast hovers say what is left.
+#[test]
+fn forecast_leaves_the_usage_view_alone_and_words_each_day() {
+    let (input, c) = over_pace();
+    let vm = build_daily_budget(&input, &c).unwrap();
+    for bar in &vm.bars[3..] {
+        assert!(bar.future);
+        assert_eq!(bar.fill_height, 0.0);
+        assert_eq!(bar.value_label, "0%");
+        assert!(bar.hover.usage_line.is_none() && bar.hover.tokens.is_none());
+    }
+    let line = |i: usize| {
+        vm.bars[i]
+            .forecast
+            .as_ref()
+            .unwrap()
+            .hover
+            .usage_line
+            .clone()
+    };
+    assert_eq!(line(4).as_deref(), Some("Full 14.3% allowance free"));
     assert_eq!(
-        future.iter().map(|b| b.covered).collect::<Vec<_>>(),
-        [Some(true), Some(true), Some(false), Some(false)]
+        line(5).as_deref(),
+        Some("2.9% used by earlier days · 11.4% left")
     );
+    assert_eq!(
+        line(6).as_deref(),
+        Some("14.3% used by earlier days · 0.0% left")
+    );
+}
+
+/// Days of the period after the page take the overspend before any bar does.
+#[test]
+fn forecast_fills_the_later_days_of_a_monthly_page_first() {
+    let (mut input, c) = over_pace();
+    input.later_days = 2;
+    let vm = build_daily_budget(&input, &c).unwrap();
     assert!(
-        future
+        vm.bars[3..]
             .iter()
-            .all(|b| b.future && b.fill_height == 0.0 && b.hover.tokens.is_none())
+            .all(|b| b.forecast.as_ref().unwrap().tone == ForecastTone::Free)
     );
-    assert_eq!(
-        future[2].hover.usage_line.as_deref(),
-        Some("At risk · ≈20.0% / 24h")
-    );
-    input.pace.as_mut().unwrap().resets_at = Some(at(2026, 7, 13, 0, 0));
+    input.later_days = 1;
     let vm = build_daily_budget(&input, &c).unwrap();
-    assert_eq!(vm.window_bars[4].covered, None);
-    input.pace.as_mut().unwrap().earned = 0.0;
     assert_eq!(
-        build_daily_budget(&input, &c).unwrap().window_bars[3].covered,
-        None
+        vm.bars[6].forecast.as_ref().unwrap().tone,
+        ForecastTone::Partial
     );
+    assert_eq!(
+        vm.bars[5].forecast.as_ref().unwrap().tone,
+        ForecastTone::Free
+    );
+}
+
+/// Nothing pours while the pool is on pace or its pace is unknown.
+#[test]
+fn forecast_shows_every_day_free_without_an_overspend() {
+    let (mut input, c) = over_pace();
+    input.pace.as_mut().unwrap().headroom_today = 5.0;
+    let vm = build_daily_budget(&input, &c).unwrap();
+    for bar in vm.bars[3..].iter().map(|b| b.forecast.as_ref().unwrap()) {
+        assert_eq!((bar.tone, bar.fill_height), (ForecastTone::Free, 0.0));
+    }
     input.pace = None;
-    input.days[2].spent = 12.;
     let vm = build_daily_budget(&input, &c).unwrap();
-    assert!((vm.allowance_used.unwrap() - 0.84).abs() < 1e-6);
-    assert_eq!(vm.window_bars[3].value_label, "—");
+    assert!(
+        vm.bars[3..]
+            .iter()
+            .all(|b| b.forecast.as_ref().unwrap().tone == ForecastTone::Free)
+    );
+}
+
+/// An earlier page offers no Forecast, and a day without an allowance has none.
+#[test]
+fn forecast_is_only_for_the_live_page_and_days_with_an_allowance() {
+    let (mut input, c) = over_pace();
+    input.days[6].budget = 0.0;
+    let vm = build_daily_budget(&input, &c).unwrap();
+    assert!(vm.bars[6].forecast.is_none() && vm.bars[5].forecast.is_some());
     input.show_live_footer = false;
-    assert_eq!(build_daily_budget(&input, &c).unwrap().allowance_used, None);
+    let vm = build_daily_budget(&input, &c).unwrap();
+    assert!(!vm.can_forecast);
+    assert!(vm.bars.iter().all(|b| b.forecast.is_none()));
+    assert_eq!(vm.allowance_used, None);
 }

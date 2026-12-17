@@ -213,11 +213,12 @@ fn test_grok_earlier_week_hides_pace() {
     assert!(input.can_go_next);
 }
 
-/// Week arrows move exactly seven calendar days, regardless of reset weekday,
-/// quota length, month boundaries or which renderer the provider uses.
+/// Every provider's page opens on the first day of its window and holds seven
+/// bars, whatever length the provider reports for the window, on the live page
+/// and on earlier ones.
 #[test]
-fn rolling_pages_align_across_providers() {
-    use tokenmon_app::daily::rolling_input;
+fn pages_open_on_the_window_start_and_hold_seven_bars() {
+    use tokenmon_app::daily::cycle_input;
     use tokenmon_ui::panels::common::{PanelContext, build_daily_budget};
     let cal = Calendar::utc();
     let panel = PanelContext {
@@ -229,11 +230,12 @@ fn rolling_pages_align_across_providers() {
             continue;
         }
         for width in [6_i64, 7, 8] {
-            for offset in [0, -1, -2, -12] {
+            for offset in [0, -1, -2] {
                 let mut context = ctx(&cal, offset);
                 context.provider = provider;
                 context.noun = noun_for(provider);
-                let chart = rolling_input(&context, |n| {
+                let chart = cycle_input(&context, |n| {
+                    // The live window opened two days ago.
                     let base = now() + chrono::Duration::days(i64::from(n.get()) * width - 2);
                     if provider == ProviderId::Grok {
                         let mut w = week(usize::try_from(width).ok()?, false, true);
@@ -254,81 +256,89 @@ fn rolling_pages_align_across_providers() {
                     daily_input(&days, &context)
                 })
                 .expect("provider period");
-                let expected =
-                    now().date_naive() + chrono::Duration::days(i64::from(offset) * 7 - 6);
-                assert_eq!(chart.days.len(), 7, "{provider:?}, {offset}, {width}");
-                for (date, day) in expected.iter_days().zip(&chart.days) {
-                    assert_eq!(day.date, date);
+                let first =
+                    now().date_naive() + chrono::Duration::days(i64::from(offset) * width - 2);
+                let label = format!("{provider:?}, {offset}, {width}");
+                assert_eq!(chart.days.len(), 7, "{label}");
+                for (date, day) in first.iter_days().zip(&chart.days) {
+                    assert_eq!(day.date, date, "{label}");
                 }
                 let vm = build_daily_budget(&chart, &panel).expect("visible");
-                assert_eq!(vm.bars.len(), 7);
-                assert_eq!(
-                    i64::try_from(vm.window_bars.len()).unwrap_or_default(),
-                    width
-                );
-                assert_eq!(vm.window_bars[3].future, offset == 0);
-                assert!(vm.bars.iter().all(|bar| !bar.future));
-                assert_eq!(vm.can_go_next, offset < 0);
+                assert_eq!(vm.bars.len(), 7, "{label}");
+                for (date, bar) in first.iter_days().zip(&vm.bars) {
+                    assert_eq!(bar.future, date > now().date_naive(), "{label}");
+                }
+                assert_eq!(vm.can_go_next, offset < 0, "{label}");
+                assert_eq!(vm.can_forecast, offset == 0, "{label}");
                 if offset == 0 && provider != ProviderId::Grok {
-                    assert_eq!(vm.range_label, "July 2 – 8");
-                    assert_eq!(vm.bars[0].value_label, "5%");
-                    assert_eq!(vm.bars[6].value_label, "1%");
+                    assert_eq!(vm.range_label, "July 6 – 12", "{label}");
+                    assert_eq!(vm.bars[0].value_label, "1%", "{label}");
+                    assert_eq!(vm.bars[3].value_label, "0%", "{label}");
                 }
             }
         }
     }
 }
 
-/// A short live period keeps its own pace. Missing history must not become
-/// zeros in the chart or synthetic entries in MCP history.
+/// A window the provider reports shorter than a page is padded with empty days
+/// after it, and days an early reset cut off are not on the page.
 #[test]
-fn rolling_week_after_reset_keeps_gaps_and_pace() {
-    use tokenmon_app::daily::rolling_input;
-    use tokenmon_ui::panels::common::{PanelContext, build_daily_budget};
+fn short_window_is_padded_and_prior_window_days_are_dropped() {
+    use tokenmon_app::daily::cycle_input;
     let cal = Calendar::utc();
     let context = ctx(&cal, 0);
-    let live = daily_input(&[DailyBudgetDay::new(now(), 0.0, 14.3)], &context).expect("today");
-    let chart = rolling_input(&context, |offset| match offset.get() {
-        0 => Some(live.clone()),
-        -1 => daily_input(
-            &[DailyBudgetDay::new(
-                now() - chrono::Duration::days(1),
-                8.0,
-                14.3,
-            )],
-            &context,
-        ),
-        _ => None,
-    })
-    .expect("page");
-    assert_eq!(chart.days.len(), 2);
+    let mut prior = DailyBudgetDay::new(now() - chrono::Duration::days(1), 8.0, 14.3);
+    prior.is_prior_window = true;
+    let live =
+        daily_input(&[prior, DailyBudgetDay::new(now(), 2.0, 14.3)], &context).expect("live");
+    let chart = cycle_input(&context, |_| Some(live.clone())).expect("page");
+    assert_eq!(chart.days.len(), 7);
+    assert_eq!(chart.days[0].date, now().date_naive());
+    assert!(chart.days.iter().all(|d| !d.is_prior_window));
+    assert_eq!(chart.days[1].spent, 0.0);
+    assert!((chart.days[1].budget - 14.3).abs() < 1e-9);
     assert_eq!(chart.pace, live.pace);
-    assert!(chart.days[0].is_prior_window);
-    let vm = build_daily_budget(
-        &chart,
-        &PanelContext {
-            now: now(),
-            calendar: cal,
-        },
-    )
-    .expect("card");
-    assert_eq!(vm.bars.len(), 7);
-    assert_eq!(vm.bars[0].value_label, "—");
-    assert!(vm.bars[0].hover.usage_line.is_none());
-    assert_eq!(vm.bars[5].value_label, "8%");
-    assert_eq!(vm.bars[6].value_label, "0%");
 }
 
-/// An unavailable adjacent window leaves empty dates instead of blocking the live panel.
+/// The page keeps the provider's own days, pace and footer rules; a provider
+/// without a window has no page.
 #[test]
-fn missing_previous_window_preserves_live_values() {
+fn page_keeps_native_days_and_pace() {
+    use tokenmon_app::daily::cycle_input;
     let cal = Calendar::utc();
     let context = ctx(&cal, 0);
     let current = daily_input(&bars(), &context).expect("current");
-    let chart = tokenmon_app::daily::rolling_input(&context, |offset| {
-        (offset.get() == 0).then(|| current.clone())
-    })
-    .expect("chart");
-    assert_eq!(chart.days, current.days[..3]);
+    let chart = cycle_input(&context, |_| Some(current.clone())).expect("chart");
+    assert_eq!(chart.days, current.days);
     assert_eq!(chart.pace, current.pace);
+    assert!(cycle_input(&context, |_| None).is_none());
+}
+
+/// A page counts the whole days of the allowance period left after its last
+/// bar: none for a weekly window, the rest of the month for a monthly page.
+#[test]
+fn page_counts_the_days_after_it() {
+    use tokenmon_app::daily::cycle_input;
+    let cal = Calendar::utc();
+    let weekly = ChartContext {
+        resets_at: Utc.with_ymd_and_hms(2026, 7, 13, 0, 0, 0).single(),
+        ..ctx(&cal, 0)
+    };
+    let page = |context: &ChartContext<'_>| {
+        cycle_input(context, |_| daily_input(&bars(), context)).expect("page")
+    };
+    assert_eq!(page(&weekly).later_days, 0);
+    let monthly = ChartContext {
+        noun: AllowanceNoun::Monthly,
+        period_start: Utc.with_ymd_and_hms(2026, 7, 1, 0, 0, 0).single(),
+        resets_at: Utc.with_ymd_and_hms(2026, 8, 1, 0, 0, 0).single(),
+        ..ctx(&cal, 0)
+    };
+    // The bars end on Jul 12, so Jul 13 to Jul 31 remain.
+    assert_eq!(page(&monthly).later_days, 19);
+    let unknown = ChartContext {
+        resets_at: None,
+        ..monthly
+    };
+    assert_eq!(page(&unknown).later_days, 0);
 }

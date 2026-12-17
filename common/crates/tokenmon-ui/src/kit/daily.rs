@@ -85,7 +85,11 @@ pub fn day_bar(day: &DailyBudgetDay, today: NaiveDate, noun: &str) -> DayBar {
         show_fill,
         prior_window: day.is_prior_window,
         future,
-        forecast: 0,
+        forecast_fill_percent: 0.0,
+        forecast_show_fill: false,
+        forecast_label: SharedString::new(),
+        forecast_tone: -1,
+        forecast_hover: HoverCardData::default(),
         label_percent: SharedString::from(format!("{}%", (day.spent.round() as i64).max(0))),
         label_weekday: weekday_label(day.date).into(),
         hover: HoverCardData {

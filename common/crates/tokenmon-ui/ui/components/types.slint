@@ -68,10 +68,20 @@ export struct DayBar {
     show-fill: bool,
     /// The day belongs to the pool before an early provider reset (fill at 45% opacity).
     prior-window: bool,
-    /// Future days have dimmer labels and no measured usage.
+    /// A date after today: no measured usage, dimmer labels.
     future: bool,
-    /// 1 covered, -1 shortfall, 0 unknown or historical.
-    forecast: int,
+    /// The Forecast view of a day still to come: fill height as a percentage
+    /// of the day's allowance already used up by earlier days.
+    forecast-fill-percent: float,
+    /// Draw that fill.
+    forecast-show-fill: bool,
+    /// What the Forecast shows under the bar: the share of the day still free.
+    forecast-label: string,
+    /// -1 no Forecast for this column, 0 the whole allowance is free, 1 part
+    /// of the day is used up, 2 nothing is left.
+    forecast-tone: int,
+    /// The floating label of the column under the Forecast.
+    forecast-hover: HoverCardData,
     /// Top label, e.g. "31%".
     label-percent: string,
     /// Bottom label, e.g. "Mo".

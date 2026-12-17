@@ -337,8 +337,7 @@ export component DailyCard inherits PanelCard {
     callback next-week();
     DailyBudgetBars {
         days: root.data.bars;
-        window-days: root.data.window-bars;
-        window-range: root.data.window-range;
+        can-forecast: root.data.can-forecast;
         allowance-used: root.data.allowance-used;
         accent: root.data.accent;
         header-percent: root.data.allowance;

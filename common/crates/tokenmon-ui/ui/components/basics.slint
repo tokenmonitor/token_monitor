@@ -301,7 +301,8 @@ export component CollapsibleSectionHeader inherits Rectangle {
 /// the power icon beside the settings cog; the host asks "are you sure?".
 export global PanelChrome {
     callback donate();
-    in-out property <bool> full-week: false;
+    /// The Daily Budget cards show the Forecast view, not the Usage view.
+    in-out property <bool> forecast: false;
     callback quit();
 }
 
