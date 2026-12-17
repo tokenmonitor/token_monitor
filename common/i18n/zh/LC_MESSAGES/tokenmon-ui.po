@@ -1451,3 +1451,6 @@ msgstr "移除公开昵称？"
 
 msgid "Nickname change queued"
 msgstr "昵称更改已加入队列"
+
+msgid "Report usage every"
+msgstr "用量上报间隔"

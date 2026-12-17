@@ -1451,3 +1451,6 @@ msgstr "Remover apelido público?"
 
 msgid "Nickname change queued"
 msgstr "Alteração de apelido na fila"
+
+msgid "Report usage every"
+msgstr "Enviar uso a cada"

@@ -1,4 +1,5 @@
 //! Explicit consent and pseudonymous usage submissions to tokenmon.xyz.
+mod handoff;
 use crate::sources::HistoryAccess;
 use chrono::{NaiveDate, Utc};
 use ring::{
@@ -19,6 +20,7 @@ use tokenmon_platform::secrets::{Vault, create_new_owner_only};
 use tokio::sync::watch;
 use zeroize::Zeroizing;
 
+const MINUTES: &str = "leaderboardReportMinutes";
 const ENABLED: &str = "leaderboardEnabled";
 const ACCOUNT: &str = "tokenmon.leaderboard.v1";
 const BACKUP: &str = "tokenmon-ed25519-v1:";
@@ -34,7 +36,15 @@ struct Consent {
 pub struct Board {
     vault: Arc<Vault>,
     settings: Arc<SettingsFile>,
+    interval: watch::Sender<u64>,
     changes: watch::Sender<Option<Arc<Consent>>>,
+}
+
+fn valid_name(name: &str) -> bool {
+    name.len() <= 24
+        && name
+            .bytes()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, b'_' | b'-'))
 }
 
 fn generate() -> Option<Seed> {
@@ -59,7 +69,13 @@ fn consent(seed: &Seed, first: &str) -> Option<Arc<Consent>> {
 impl Board {
     /// Missing or malformed entries never authorize a submission.
     pub fn open(vault: Arc<Vault>, settings: Arc<SettingsFile>) -> Self {
+        let minutes = settings
+            .get(MINUTES)
+            .and_then(|v| v.as_u64())
+            .filter(|m| matches!(m, 15 | 30))
+            .unwrap_or(60);
         let this = Self {
+            interval: watch::channel(minutes).0,
             vault,
             settings,
             changes: watch::channel(None).0,
@@ -70,6 +86,20 @@ impl Board {
             this.changes.send_replace(consent(&seed, &first));
         }
         this
+    }
+    /// Minutes between checks for changed cumulative usage.
+    pub fn minutes(&self) -> u64 {
+        *self.interval.borrow()
+    }
+
+    /// Change the running timer without changing consent or resending accepted counts.
+    pub fn set_minutes(&self, minutes: u64) -> bool {
+        if !matches!(minutes, 15 | 30 | 60) {
+            return false;
+        }
+        self.settings.set(MINUTES, minutes.into());
+        self.interval.send_replace(minutes);
+        true
     }
     fn record(&self) -> Option<(Seed, String)> {
         let raw = Zeroizing::new(self.vault.value(ACCOUNT)?);
@@ -97,11 +127,7 @@ impl Board {
 
     /// Prepare a signed POST directly to the profile endpoint. Removal remains possible after opting out.
     pub fn profile_request(&self, nickname: &str) -> Option<reqwest::RequestBuilder> {
-        if nickname.len() > 24
-            || !nickname
-                .bytes()
-                .all(|c| c.is_ascii_alphanumeric() || matches!(c, b'_' | b'-'))
-        {
+        if !valid_name(nickname) {
             return None;
         }
         let (seed, _) = self.record()?;
@@ -112,15 +138,7 @@ impl Board {
         {
             return None;
         }
-        let body =
-            json!({"changed_ms":Utc::now().timestamp_millis(),"nickname":nickname}).to_string();
-        Some(signed_post(
-            &http_client().ok()?,
-            &key,
-            &format!("{URL}/profile"),
-            b"tokenmon.xyz/v1/profile\0",
-            body,
-        ))
+        profile_post(&key, nickname)
     }
 
     fn save(&self, seed: &Seed, enabled: bool) -> bool {
@@ -189,10 +207,12 @@ impl Board {
         self.changes.send_replace(None);
     }
     pub(crate) async fn run(&self, history: Arc<dyn HistoryAccess>) {
-        self.run_with(history, |request| async move {
-            request.send().await.ok().map(|r| r.status())
-        })
-        .await;
+        tokio::join!(
+            self.run_with(history, |request| async move {
+                request.send().await.ok().map(|r| r.status())
+            }),
+            handoff::watch(self)
+        );
     }
 
     /// Run the consent watcher with an injected HTTP transport. Dropping the
@@ -209,7 +229,7 @@ impl Board {
                 tokio::select! {
                     biased;
                     _ = rx.changed() => {},
-                    () = submit(&c, history.as_ref(), &send) => {}
+                    () = submit(&c, history.as_ref(), &send,self.interval.subscribe()) => {}
                 }
             } else if rx.changed().await.is_err() {
                 return;
@@ -218,7 +238,7 @@ impl Board {
     }
 }
 
-/// Group complete days into bounded requests using public model names only.
+/// Group eligible UTC days into bounded requests using public model names only.
 pub fn reports(
     rows: &[TokenRow],
     first: NaiveDate,
@@ -229,7 +249,7 @@ pub fn reports(
         let provider = row.provider.as_str();
         if !matches!(provider, "claude" | "cursor" | "opencode" | "openrouter")
             || row.day < first
-            || !(1..=28).contains(&(today - row.day).num_days())
+            || !(0..=28).contains(&(today - row.day).num_days())
             || row.tokens == 0
         {
             continue;
@@ -255,6 +275,17 @@ pub fn reports(
         }
     }
     out
+}
+
+fn profile_post(key: &Ed25519KeyPair, nickname: &str) -> Option<reqwest::RequestBuilder> {
+    let body = json!({"changed_ms":Utc::now().timestamp_millis(),"nickname":nickname}).to_string();
+    Some(signed_post(
+        &http_client().ok()?,
+        key,
+        &format!("{URL}/profile"),
+        b"tokenmon.xyz/v1/profile\0",
+        body,
+    ))
 }
 
 fn http_client() -> reqwest::Result<reqwest::Client> {
@@ -284,11 +315,12 @@ async fn submit<F: Future<Output = Option<reqwest::StatusCode>>>(
     c: &Consent,
     history: &dyn HistoryAccess,
     send: &impl Fn(reqwest::RequestBuilder) -> F,
+    mut interval: watch::Receiver<u64>,
 ) {
     let mut sent = std::collections::BTreeSet::new();
     loop {
         let today = Utc::now().date_naive();
-        if today > c.first
+        if today >= c.first
             && let Some(tokens) = history.tokens()
             && let Ok(client) = http_client()
         {
@@ -317,7 +349,11 @@ async fn submit<F: Future<Output = Option<reqwest::StatusCode>>>(
             }
             sent.retain(|id| current.contains(id));
         }
-        tokio::time::sleep(Duration::from_secs(3600)).await;
+        let seconds = *interval.borrow_and_update() * 60;
+        tokio::select! {
+            ()=tokio::time::sleep(Duration::from_secs(seconds))=>{},
+            _=interval.changed()=>{},
+        }
     }
 }
 

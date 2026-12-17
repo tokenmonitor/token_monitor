@@ -1451,3 +1451,6 @@ msgstr "Rimuovere l’alias pubblico?"
 
 msgid "Nickname change queued"
 msgstr "Modifica dell’alias in coda"
+
+msgid "Report usage every"
+msgstr "Invia utilizzo ogni"

@@ -1451,3 +1451,6 @@ msgstr "Xóa biệt danh công khai?"
 
 msgid "Nickname change queued"
 msgstr "Yêu cầu đổi biệt danh đang chờ xử lý"
+
+msgid "Report usage every"
+msgstr "Gửi báo cáo sử dụng mỗi"

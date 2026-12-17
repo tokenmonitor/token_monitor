@@ -68,3 +68,41 @@ pub fn build(spec: &DialogSpec) -> Result<DialogWindow, slint::PlatformError> {
     window.set_dark(spec.dark);
     Ok(window)
 }
+
+/// Ask from a background task without nesting or quitting the app event loop.
+/// Closing, timeout, and backend errors never authorize a change.
+pub fn ask_async(message: String, done: impl FnOnce(bool) + Send + 'static) {
+    let _ = slint::invoke_from_event_loop(move || {
+        let Ok(window) = build(&DialogSpec {
+            heading: "TokenMon".into(),
+            message,
+            primary: tokenmon_core::confirm::yes(),
+            secondary: tokenmon_core::confirm::cancel(),
+            dark: false,
+        }) else {
+            return;
+        };
+        let answer = Rc::new(Cell::new(Some(done)));
+        let weak = window.as_weak();
+        let finish = Rc::new(move |ok| {
+            if let Some(done) = answer.take() {
+                done(ok);
+                if let Some(window) = weak.upgrade() {
+                    let _ = window.hide();
+                }
+            }
+        });
+        let yes = finish.clone();
+        window.on_primary_clicked(move || yes(true));
+        let no = finish.clone();
+        window.on_secondary_clicked(move || no(false));
+        let closed = finish.clone();
+        window.window().on_close_requested(move || {
+            closed(false);
+            slint::CloseRequestResponse::HideWindow
+        });
+        if window.show().is_ok() {
+            slint::Timer::single_shot(std::time::Duration::from_secs(60), move || finish(false));
+        }
+    });
+}

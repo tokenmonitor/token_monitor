@@ -54,10 +54,10 @@ fn save_ppm(name: &str, buf: &[PremultipliedRgbaColor]) {
 }
 
 /// Same render as a PNG under the cargo target tmp dir (viewable without a PPM tool).
-fn save_png(name: &str, buf: &[PremultipliedRgbaColor]) {
+fn save_png(name: &str, buf: &[PremultipliedRgbaColor], width: u32, height: u32) {
     let dir = std::path::Path::new(env!("CARGO_TARGET_TMPDIR"));
     let file = std::fs::File::create(dir.join(format!("settings-{name}.png"))).expect("png");
-    let mut enc = png::Encoder::new(std::io::BufWriter::new(file), WIDTH, HEIGHT);
+    let mut enc = png::Encoder::new(std::io::BufWriter::new(file), width, height);
     enc.set_color(png::ColorType::Rgba);
     enc.set_depth(png::BitDepth::Eight);
     let data: Vec<u8> = buf
@@ -124,6 +124,22 @@ fn test_each_tab_renders_offscreen() {
     let win = create_settings_window(vm).expect("window");
     win.show().expect("show");
 
+    win.set_current_tab(3);
+    win.set_board_enabled(true);
+    win.set_board_id("ab".repeat(32).into());
+    win.set_mcp_enabled(true);
+    window.set_size(PhysicalSize::new(1024, 780));
+    let mut wide = vec![PremultipliedRgbaColor::default(); 1024 * 780];
+    slint::platform::update_timers_and_animations();
+    assert!(window.draw_if_needed(|r| {
+        r.render(&mut wide, 1024);
+    }));
+    assert!(distinct_colors(&wide) > 8);
+    save_png("wide", &wide, 1024, 780);
+    window.set_size(PhysicalSize::new(WIDTH, HEIGHT));
+    win.set_board_enabled(false);
+    win.set_board_id("".into());
+    win.set_mcp_enabled(false);
     let mut renders = Vec::new();
     for (index, name) in ["general", "providers", "accounts", "data"]
         .iter()
@@ -132,7 +148,7 @@ fn test_each_tab_renders_offscreen() {
         win.set_current_tab(i32::try_from(index).expect("tab index fits"));
         let buf = render(&window);
         save_ppm(name, &buf);
-        save_png(name, &buf);
+        save_png(name, &buf, WIDTH, HEIGHT);
         assert!(
             distinct_colors(&buf) > 8,
             "{name} tab looks blank ({} colors)",
@@ -174,7 +190,7 @@ fn test_each_tab_renders_offscreen() {
     {
         win.set_current_tab(i32::try_from(index).expect("tab index fits"));
         let buf = render(&window);
-        save_png(&format!("{name}-dark"), &buf);
+        save_png(&format!("{name}-dark"), &buf, WIDTH, HEIGHT);
         let dark_mean = mean_luma(&buf);
         let light_mean = mean_luma_of(&renders[index]);
         assert!(

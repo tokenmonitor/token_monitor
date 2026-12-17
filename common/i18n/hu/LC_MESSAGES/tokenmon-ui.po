@@ -1451,3 +1451,6 @@ msgstr "Eltávolítja a nyilvános becenevet?"
 
 msgid "Nickname change queued"
 msgstr "A becenév módosítása sorban áll"
+
+msgid "Report usage every"
+msgstr "Használati jelentés gyakorisága"

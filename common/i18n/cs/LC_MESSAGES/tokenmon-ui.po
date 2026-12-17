@@ -1451,3 +1451,6 @@ msgstr "Odebrat veřejnou přezdívku?"
 
 msgid "Nickname change queued"
 msgstr "Změna přezdívky je ve frontě"
+
+msgid "Report usage every"
+msgstr "Odesílat využití každých"

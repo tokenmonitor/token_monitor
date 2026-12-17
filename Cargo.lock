@@ -6505,6 +6505,9 @@ version = "1.16.4"
 dependencies = [
  "chrono",
  "hex",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
  "reqwest",
  "ring",
  "serde_json",

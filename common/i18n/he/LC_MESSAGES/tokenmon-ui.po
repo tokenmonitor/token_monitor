@@ -1451,3 +1451,6 @@ msgstr "להסיר את הכינוי הציבורי?"
 
 msgid "Nickname change queued"
 msgstr "שינוי הכינוי בתור"
+
+msgid "Report usage every"
+msgstr "דיווח שימוש כל"

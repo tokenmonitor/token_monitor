@@ -1451,3 +1451,6 @@ msgstr "Openbare bijnaam verwijderen?"
 
 msgid "Nickname change queued"
 msgstr "Wijziging van bijnaam staat in de wachtrij"
+
+msgid "Report usage every"
+msgstr "Gebruik melden om de"

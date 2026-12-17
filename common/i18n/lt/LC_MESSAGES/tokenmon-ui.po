@@ -1451,3 +1451,6 @@ msgstr "Pašalinti viešą slapyvardį?"
 
 msgid "Nickname change queued"
 msgstr "Slapyvardžio keitimas eilėje"
+
+msgid "Report usage every"
+msgstr "Naudojimo ataskaitos intervalas"

@@ -1451,3 +1451,6 @@ msgstr "نام مستعار عمومی حذف شود؟"
 
 msgid "Nickname change queued"
 msgstr "تغییر نام مستعار در صف است"
+
+msgid "Report usage every"
+msgstr "ارسال گزارش مصرف هر"

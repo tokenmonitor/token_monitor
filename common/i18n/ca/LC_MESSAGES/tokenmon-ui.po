@@ -1451,3 +1451,6 @@ msgstr "Vols eliminar l’àlies públic?"
 
 msgid "Nickname change queued"
 msgstr "Canvi d’àlies a la cua"
+
+msgid "Report usage every"
+msgstr "Envia l’ús cada"

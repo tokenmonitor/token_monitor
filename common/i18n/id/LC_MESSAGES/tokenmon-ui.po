@@ -1451,3 +1451,6 @@ msgstr "Hapus nama panggilan publik?"
 
 msgid "Nickname change queued"
 msgstr "Perubahan nama panggilan dalam antrean"
+
+msgid "Report usage every"
+msgstr "Kirim laporan penggunaan setiap"

@@ -1451,3 +1451,6 @@ msgstr "Kas eemaldada avalik hüüdnimi?"
 
 msgid "Nickname change queued"
 msgstr "Hüüdnime muutmine on järjekorras"
+
+msgid "Report usage every"
+msgstr "Kasutusaruande intervall"

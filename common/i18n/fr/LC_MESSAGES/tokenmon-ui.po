@@ -1451,3 +1451,6 @@ msgstr "Supprimer le pseudo public ?"
 
 msgid "Nickname change queued"
 msgstr "Changement de pseudo en attente"
+
+msgid "Report usage every"
+msgstr "Envoyer les données toutes les"

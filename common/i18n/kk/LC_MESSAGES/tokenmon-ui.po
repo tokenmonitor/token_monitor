@@ -1451,3 +1451,6 @@ msgstr "Жария лақап ат жойылсын ба?"
 
 msgid "Nickname change queued"
 msgstr "Лақап атты өзгерту кезекке қойылды"
+
+msgid "Report usage every"
+msgstr "Пайдалану есебін жіберу аралығы"

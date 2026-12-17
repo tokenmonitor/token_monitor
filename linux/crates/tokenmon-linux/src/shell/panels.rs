@@ -25,11 +25,25 @@ impl PanelWindow {
     pub fn create(
         handler: &events::PanelHandler,
         on_close: &Rc<dyn Fn()>,
+        moved: Rc<std::cell::Cell<bool>>,
     ) -> Result<Self, slint::PlatformError> {
         let window = ui::PanelWindow::new()?;
         tokenmon_ui::i18n::reapply();
         events::connect_all(&window, handler);
         window.set_closable(true);
+        window.set_movable(true);
+        let weak = window.as_weak();
+        window.on_begin_move(move || {
+            use slint::winit_030::WinitWindowAccessor;
+            if let Some(panel) = weak.upgrade()
+                && panel
+                    .window()
+                    .with_winit_window(|native| native.drag_window().is_ok())
+                    == Some(true)
+            {
+                moved.set(true);
+            }
+        });
         let close = Rc::clone(on_close);
         window.on_close_panel(move || close());
         Ok(Self { window })

@@ -1451,3 +1451,6 @@ msgstr "Ommaviy taxallus olib tashlansinmi?"
 
 msgid "Nickname change queued"
 msgstr "Taxallusni o‘zgartirish navbatga qo‘yildi"
+
+msgid "Report usage every"
+msgstr "Foydalanish hisoboti oralig‘i"

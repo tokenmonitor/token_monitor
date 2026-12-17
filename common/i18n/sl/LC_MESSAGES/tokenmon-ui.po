@@ -1451,3 +1451,6 @@ msgstr "Odstranim javni vzdevek?"
 
 msgid "Nickname change queued"
 msgstr "Sprememba vzdevka je v čakalni vrsti"
+
+msgid "Report usage every"
+msgstr "Pošlji podatke o uporabi vsakih"

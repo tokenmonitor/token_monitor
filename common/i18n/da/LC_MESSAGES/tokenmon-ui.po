@@ -1451,3 +1451,6 @@ msgstr "Fjern offentligt kaldenavn?"
 
 msgid "Nickname change queued"
 msgstr "Ændring af kaldenavn er i kø"
+
+msgid "Report usage every"
+msgstr "Send forbrug hver"

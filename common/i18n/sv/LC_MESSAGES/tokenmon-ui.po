@@ -1451,3 +1451,6 @@ msgstr "Ta bort offentligt smeknamn?"
 
 msgid "Nickname change queued"
 msgstr "Ändringen av smeknamnet ligger i kö"
+
+msgid "Report usage every"
+msgstr "Skicka användningsrapport var"

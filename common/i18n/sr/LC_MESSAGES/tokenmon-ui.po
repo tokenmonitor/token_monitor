@@ -1451,3 +1451,6 @@ msgstr "Уклонити јавни надимак?"
 
 msgid "Nickname change queued"
 msgstr "Промена надимка чека обраду"
+
+msgid "Report usage every"
+msgstr "Шаљи извештај о употреби сваких"

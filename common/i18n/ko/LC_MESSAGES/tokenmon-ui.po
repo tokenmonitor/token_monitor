@@ -1451,3 +1451,6 @@ msgstr "공개 닉네임을 삭제할까요?"
 
 msgid "Nickname change queued"
 msgstr "닉네임 변경 처리 대기 중"
+
+msgid "Report usage every"
+msgstr "사용량 보고 간격"

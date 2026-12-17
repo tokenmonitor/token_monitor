@@ -97,6 +97,7 @@ struct Ui {
     last_pill: RefCell<Option<UpdatePillVm>>,
     /// Where the tray was last clicked; the panel opens next to it.
     anchor: Cell<Option<Rect>>,
+    moved: Rc<Cell<bool>>,
     /// Whether the panel has keyboard focus, and when it last lost it (to tell
     /// "was in front" at a tray click; see [`was_foreground`]).
     focused: Cell<bool>,
@@ -264,6 +265,7 @@ impl Ui {
     /// A left click on the tray icon: opens, raises or closes the panel.
     fn tray_clicked(&self, x: i32, y: i32) {
         if let Some(anchor) = anchor_from_click(x, y) {
+            self.moved.set(false);
             self.anchor.set(Some(anchor));
         }
         match click_action(self.is_panel_visible(), self.panel_was_foreground()) {
@@ -415,7 +417,7 @@ impl Ui {
             dpi,
             logical_size: window.logical_size(),
         });
-        if self.desktop.session != SessionType::Wayland {
+        if !self.moved.get() && self.desktop.session != SessionType::Wayland {
             window.window().set_position(slint::PhysicalPosition::new(
                 placement.origin.0,
                 placement.origin.1,
@@ -645,7 +647,8 @@ fn panel_factory(
                 ui.hide_all();
             }
         });
-        let window = PanelWindow::create(&ui.handler(), &on_close).map_err(|e| e.to_string())?;
+        let window = PanelWindow::create(&ui.handler(), &on_close, ui.moved.clone())
+            .map_err(|e| e.to_string())?;
         ui.wire_window_events(&window);
         window.set_theme(ui.current_theme());
         Ok(Rc::new(window))
@@ -857,6 +860,7 @@ fn run_primary(paths: &LinuxPaths, show_panel: bool, version: &str) -> ExitCode 
         last_view: RefCell::new(None),
         last_pill: RefCell::new(None),
         anchor: Cell::new(None),
+        moved: Rc::default(),
         focused: Cell::new(false),
         focus_lost_at: Cell::new(None),
         desktop: detect_from_process(),

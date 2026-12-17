@@ -383,8 +383,8 @@ export component SettingsWindow inherits Window {
     in property <bool> has-desktop-menu: true;
     /// Platform-specific privacy note; empty uses the view model's.
     in property <string> platform-privacy-note;
-    preferred-width: 480px;
-    preferred-height: 640px;
+    preferred-width: 1024px;
+    preferred-height: 780px;
     min-width: 460px;
     min-height: 520px;
 
@@ -454,6 +454,7 @@ export component SettingsWindow inherits Window {
     // Data
     in property <[ToggleRowData]> category-rows;
     in property <string> categories-footer;
+    in property <int> board-interval;
     in property <bool> board-enabled;
     in property <string> board-id;
     in-out property <bool> board-error;
@@ -949,145 +950,172 @@ export component SettingsWindow inherits Window {
                 padding: 20px;
                 spacing: 22px;
                 alignment: start;
-                Section {
-                    title: "tokenmon.xyz/leaderboard";
-                    footer: @tr("Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz.") + " " + @tr("Key backups are unencrypted.");
-                    SwitchRow {
-                        first: true;
-                        label: "🏆  tokenmon.xyz";
-                        checked: root.board-enabled;
-                        toggled(on) => { root.board-action(on ? "on" : "off"); }
-                    }
-                    Row {
-                        Text { text: @tr("Last 7 days") + " · UTC"; vertical-alignment: center; horizontal-stretch: 1; }
-                        if root.board-enabled: Button { text: root.board-busy ? "…" : @tr("Refresh"); enabled: !root.board-busy; clicked => { root.board-refresh(); } }
-                        Button { text: @tr("Open"); clicked => { root.board-action("open"); } }
-                    }
-                    if root.board-result != "": Caption { text: root.board-result; }
-                    if root.board-id != "": Row {
-                        LineEdit {
-                            horizontal-stretch: 1;
-                            enabled: root.board-enabled && !root.profile-review && root.profile-state != 1;
-                            text <=> root.board-name;
-                            placeholder-text: @tr("Public nickname");
-                            edited(_) => { root.profile-state = 0; root.board-error = false; }
-                        }
-                        if !root.profile-review: Button {
-                            text: root.profile-state == 1 ? "…" : root.board-name == "" ? @tr("Clear…") : @tr("Review");
-                            enabled: root.profile-state != 1;
-                            clicked => { root.profile-review = true; root.profile-state = 0; }
-                        }
-                    }
-                    if root.profile-review: Row {
-                        Text { text: root.board-name == "" ? @tr("Remove public nickname?") : @tr("Publish nickname?"); vertical-alignment: center; horizontal-stretch: 1; wrap: word-wrap; }
-                        Button { text: @tr("Cancel"); clicked => { root.profile-review = false; } }
-                        Button { text: @tr("OK"); clicked => { root.board-profile(root.board-name); } }
-                    }
-                    if root.profile-state == 2: Caption { text: @tr("Nickname change queued"); }
-                    if root.profile-state == 3: Caption { text: @tr("Leaderboard unavailable"); color: SettingsStyle.error; }
-                    if root.board-id != "": Caption { text: "A–Z · a–z · 0–9 · _ · -   (0–24)"; }
-                    if root.board-id != "": Row {
-                        Text { text: "Ed25519"; vertical-alignment: center; }
-                        LineEdit { horizontal-stretch: 1; read-only: true; text: root.board-id; }
-                    }
-                    if root.board-confirm == "": Row {
-                        Button { text: @tr("Import key"); clicked => { if root.board-id != "" { root.board-confirm = "import"; } else { root.board-action("import"); } } }
-                        if root.board-id != "": Button { text: @tr("Save Key"); clicked => { root.board-action("export"); } }
-                        if root.board-id != "": Button { text: @tr("New key"); clicked => { root.board-confirm = "rotate"; } }
-                    }
-                    if root.board-confirm != "": Row {
-                        Text { text: @tr("Replace key?"); vertical-alignment: center; }
-                        Button { text: @tr("Cancel"); clicked => { root.board-confirm = ""; } }
-                        Button { text: @tr("OK"); clicked => { root.board-action(root.board-confirm); } }
-                    }
-                    if root.board-error: Caption { text: @tr("Key operation failed"); color: SettingsStyle.error; }
-                }
-                Section {
-                    title: "MCP";
-                    footer: root.mcp-enabled ? "http://127.0.0.1:" + root.mcp-port + "/mcp" : "";
-                    SwitchRow {
-                        first: true;
-                        label: "MCP · 127.0.0.1";
-                        checked: root.mcp-enabled;
-                        toggled(on) => { root.configure-mcp(on,root.mcp-port,false); }
-                    }
-                    if root.mcp-enabled: Row {
-                        Text { text: "TCP"; vertical-alignment: center; }
-                        LineEdit { width: 85px; input-type: number; text <=> root.mcp-port; }
-                        Button { text: @tr("Save"); clicked => { root.configure-mcp(true,root.mcp-port,false); } }
-                        Text { horizontal-stretch: 1; vertical-alignment: center; text: root.mcp-ready ? "✓" : @tr("Not connected"); }
-                        Button { text: @tr("Refresh"); clicked => { root.check-mcp(); } }
-                    }
-                    if root.mcp-enabled: Row {
-                        Text { text: "Bearer"; vertical-alignment: center; }
-                        secret := LineEdit { horizontal-stretch: 1; read-only: true; text: root.mcp-secret; placeholder-text: "••••••••"; }
-                        Button {
-                            text: root.mcp-secret == "" ? "◉" : "×";
-                            clicked => { if root.mcp-secret == "" { root.reveal-mcp(); } else { root.mcp-secret = ""; } }
-                        }
-                        Button {
-                            text: @tr("Copy");
-                            clicked => { root.reveal-mcp(); secret.select-all(); secret.copy(); root.mcp-secret = ""; }
-                        }
-                        Button { text: @tr("Replace API Key…"); clicked => { root.configure-mcp(true,root.mcp-port,true); } }
-                    }
-                    if root.mcp-error: Caption { text: @tr("Not connected"); color: SettingsStyle.error; }
-                }
-                Section {
-                    title: @tr("Usage Breakdown");
-                    footer: @tr("Export history") + " · " + @tr("All providers") + " · UTC";
-                    Row {
-                        first: true;
-                        ComboBox {
-                            horizontal-stretch: 1;
-                            model: [@tr("All providers"), "Claude Code", "Cursor", "OpenCode", "OpenRouter"];
-                            current-index: root.report-provider;
-                            selected(_) => {
-                                root.report-provider = self.current-index;
-                                root.report-page = 0;
-                                root.update-report();
+                // Let the usage chart sit beside reporting controls on wider screens.
+                Rectangle {
+                    property <bool> wide: self.width >= 920px;
+                    height: max(controls.height, breakdown.y + breakdown.height);
+                    controls := VerticalLayout {
+                        x: 0px;
+                        y: 0px;
+                        width: parent.wide ? (parent.width - 22px) / 2 : parent.width;
+                        height: self.preferred-height;
+                        spacing: 22px;
+                        Section {
+                            title: "tokenmon.xyz/leaderboard";
+                            footer: @tr("Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz.") + " " + @tr("Key backups are unencrypted.");
+                            SwitchRow {
+                                first: true;
+                                label: "🏆  tokenmon.xyz";
+                                checked: root.board-enabled;
+                                toggled(on) => { root.board-action(on ? "on" : "off"); }
                             }
-                        }
-                        ComboBox {
-                            width: 124px;
-                            model: [@tr("Daily"), @tr("Weekly"), @tr("Monthly")];
-                            current-index: root.report-period;
-                            selected(_) => {
-                                root.report-period = self.current-index;
-                                root.report-page = 0;
-                                root.update-report();
+                            if root.board-enabled: Row {
+                                Text { text: @tr("Report usage every"); horizontal-stretch: 1; vertical-alignment: center; }
+                                ComboBox {
+                                    width: 165px;
+                                    model: [@tr("1 hour"), @tr("{} minutes", 30), @tr("{} minutes", 15)];
+                                    current-index: root.board-interval;
+                                    selected(_) => { root.board-action(self.current-index == 2 ? "15" : self.current-index == 1 ? "30" : "60"); }
+                                }
                             }
+                            Row {
+                                Text { text: @tr("Last 7 days") + " · UTC"; vertical-alignment: center; horizontal-stretch: 1; }
+                                if root.board-enabled: Button { text: root.board-busy ? "…" : @tr("Refresh"); enabled: !root.board-busy; clicked => { root.board-refresh(); } }
+                                Button { text: @tr("Open"); clicked => { root.board-action("open"); } }
+                            }
+                            if root.board-result != "": Caption { text: root.board-result; }
+                            if root.board-id != "": Row {
+                                LineEdit {
+                                    horizontal-stretch: 1;
+                                    enabled: root.board-enabled && !root.profile-review && root.profile-state != 1;
+                                    text <=> root.board-name;
+                                    placeholder-text: @tr("Public nickname");
+                                    edited(_) => { root.profile-state = 0; root.board-error = false; }
+                                }
+                                if !root.profile-review: Button {
+                                    text: root.profile-state == 1 ? "…" : root.board-name == "" ? @tr("Clear…") : @tr("Review");
+                                    enabled: root.profile-state != 1;
+                                    clicked => { root.profile-review = true; root.profile-state = 0; }
+                                }
+                            }
+                            if root.profile-review: Row {
+                                Text { text: root.board-name == "" ? @tr("Remove public nickname?") : @tr("Publish nickname?"); vertical-alignment: center; horizontal-stretch: 1; wrap: word-wrap; }
+                                Button { text: @tr("Cancel"); clicked => { root.profile-review = false; } }
+                                Button { text: @tr("OK"); clicked => { root.board-profile(root.board-name); } }
+                            }
+                            if root.profile-state == 2: Caption { text: @tr("Nickname change queued"); }
+                            if root.profile-state == 3: Caption { text: @tr("Leaderboard unavailable"); color: SettingsStyle.error; }
+                            if root.board-id != "": Caption { text: "A–Z · a–z · 0–9 · _ · -   (0–24)"; }
+                            if root.board-id != "": Row {
+                                Text { text: "Ed25519"; vertical-alignment: center; }
+                                LineEdit { horizontal-stretch: 1; read-only: true; text: root.board-id; }
+                            }
+                            if root.board-confirm == "": Row {
+                                Button { text: @tr("Import key"); clicked => { if root.board-id != "" { root.board-confirm = "import"; } else { root.board-action("import"); } } }
+                                if root.board-id != "": Button { text: @tr("Save Key"); clicked => { root.board-action("export"); } }
+                                if root.board-id != "": Button { text: @tr("New key"); clicked => { root.board-confirm = "rotate"; } }
+                            }
+                            if root.board-confirm != "": Row {
+                                Text { text: @tr("Replace key?"); vertical-alignment: center; }
+                                Button { text: @tr("Cancel"); clicked => { root.board-confirm = ""; } }
+                                Button { text: @tr("OK"); clicked => { root.board-action(root.board-confirm); } }
+                            }
+                            if root.board-error: Caption { text: @tr("Key operation failed"); color: SettingsStyle.error; }
+                        }
+                        Section {
+                            title: "MCP";
+                            footer: root.mcp-enabled ? "http://127.0.0.1:" + root.mcp-port + "/mcp" : "";
+                            SwitchRow {
+                                first: true;
+                                label: "MCP · 127.0.0.1";
+                                checked: root.mcp-enabled;
+                                toggled(on) => { root.configure-mcp(on,root.mcp-port,false); }
+                            }
+                            if root.mcp-enabled: Row {
+                                Text { text: "TCP"; vertical-alignment: center; }
+                                LineEdit { width: 85px; input-type: number; text <=> root.mcp-port; }
+                                Button { text: @tr("Save"); clicked => { root.configure-mcp(true,root.mcp-port,false); } }
+                                Text { horizontal-stretch: 1; vertical-alignment: center; text: root.mcp-ready ? "✓" : @tr("Not connected"); }
+                                Button { text: @tr("Refresh"); clicked => { root.check-mcp(); } }
+                            }
+                            if root.mcp-enabled: Row {
+                                Text { text: "Bearer"; vertical-alignment: center; }
+                                secret := LineEdit { horizontal-stretch: 1; read-only: true; text: root.mcp-secret; placeholder-text: "••••••••"; }
+                                Button {
+                                    text: root.mcp-secret == "" ? "◉" : "×";
+                                    clicked => { if root.mcp-secret == "" { root.reveal-mcp(); } else { root.mcp-secret = ""; } }
+                                }
+                                Button {
+                                    text: @tr("Copy");
+                                    clicked => { root.reveal-mcp(); secret.select-all(); secret.copy(); root.mcp-secret = ""; }
+                                }
+                                Button { text: @tr("Replace API Key…"); clicked => { root.configure-mcp(true,root.mcp-port,true); } }
+                            }
+                            if root.mcp-error: Caption { text: @tr("Not connected"); color: SettingsStyle.error; }
                         }
                     }
-                    if root.trend.length == 0: Row {
-                        Caption { text: @tr("No usage data yet."); }
-                    }
-                    if root.trend.length > 0: Row {
-                        Text { text: @tr("Total tokens"); horizontal-stretch: 1; vertical-alignment: center; }
-                        TokenCount { compact: root.token-total; exact: root.exact-total; bold: true; }
-                        Button {
-                            text: "‹";
-                            enabled: root.has-older;
-                            clicked => { root.report-page += 1; root.update-report(); }
+                    breakdown := VerticalLayout {
+                        width: controls.width;
+                        x: parent.wide ? controls.width + 22px : 0px;
+                        y: parent.wide ? 0px : controls.height + 22px;
+                        height: self.preferred-height;
+                        Section {
+                            title: @tr("Usage Breakdown");
+                            footer: @tr("Export history") + " · " + @tr("All providers") + " · UTC";
+                            Row {
+                                first: true;
+                                ComboBox {
+                                    horizontal-stretch: 1;
+                                    model: [@tr("All providers"), "Claude Code", "Cursor", "OpenCode", "OpenRouter"];
+                                    current-index: root.report-provider;
+                                    selected(_) => {
+                                        root.report-provider = self.current-index;
+                                        root.report-page = 0;
+                                        root.update-report();
+                                    }
+                                }
+                                ComboBox {
+                                    width: 124px;
+                                    model: [@tr("Daily"), @tr("Weekly"), @tr("Monthly")];
+                                    current-index: root.report-period;
+                                    selected(_) => {
+                                        root.report-period = self.current-index;
+                                        root.report-page = 0;
+                                        root.update-report();
+                                    }
+                                }
+                            }
+                            if root.trend.length == 0: Row {
+                                Caption { text: @tr("No usage data yet."); }
+                            }
+                            if root.trend.length > 0: Row {
+                                Text { text: @tr("Total tokens"); horizontal-stretch: 1; vertical-alignment: center; }
+                                TokenCount { compact: root.token-total; exact: root.exact-total; bold: true; }
+                                Button {
+                                    text: "‹";
+                                    enabled: root.has-older;
+                                    clicked => { root.report-page += 1; root.update-report(); }
+                                }
+                                Button {
+                                    text: "›";
+                                    enabled: root.report-page > 0;
+                                    clicked => { root.report-page -= 1; root.update-report(); }
+                                }
+                            }
+                            for item in root.trend: UsageBar { item: item; }
+                            if root.top-models.length > 0: Row {
+                                Text { text: @tr("Most used models"); vertical-alignment: center; font-weight: 600; }
+                            }
+                            for item in root.top-models: UsageBar { item: item; }
+                            Row {
+                                Text { text: @tr("Export history"); horizontal-stretch: 1; vertical-alignment: center; }
+                                Button { text: "CSV…"; clicked => { root.export-tokens("csv"); } }
+                                Button { text: "JSON…"; clicked => { root.export-tokens("json"); } }
+                            }
+                            if root.archive-failed: Caption { color: SettingsStyle.error; text: @tr("History storage is unavailable — usage is kept for this session only and will not survive a relaunch."); }
+                            if root.token-error != "": Caption { color: SettingsStyle.error; text: root.token-error; }
                         }
-                        Button {
-                            text: "›";
-                            enabled: root.report-page > 0;
-                            clicked => { root.report-page -= 1; root.update-report(); }
-                        }
                     }
-                    for item in root.trend: UsageBar { item: item; }
-                    if root.top-models.length > 0: Row {
-                        Text { text: @tr("Most used models"); vertical-alignment: center; font-weight: 600; }
-                    }
-                    for item in root.top-models: UsageBar { item: item; }
-                    Row {
-                        Text { text: @tr("Export history"); horizontal-stretch: 1; vertical-alignment: center; }
-                        Button { text: "CSV…"; clicked => { root.export-tokens("csv"); } }
-                        Button { text: "JSON…"; clicked => { root.export-tokens("json"); } }
-                    }
-                    if root.archive-failed: Caption { color: SettingsStyle.error; text: @tr("History storage is unavailable — usage is kept for this session only and will not survive a relaunch."); }
-                    if root.token-error != "": Caption { color: SettingsStyle.error; text: root.token-error; }
                 }
                 Section {
                     title: @tr("SuperGrok Categories");

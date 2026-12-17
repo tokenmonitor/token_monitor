@@ -1451,3 +1451,6 @@ msgstr "প্রকাশ্য ডাকনাম সরাবেন?"
 
 msgid "Nickname change queued"
 msgstr "ডাকনাম পরিবর্তনের অনুরোধ সারিতে আছে"
+
+msgid "Report usage every"
+msgstr "ব্যবহারের প্রতিবেদন পাঠানোর বিরতি"

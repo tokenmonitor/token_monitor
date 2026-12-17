@@ -1451,3 +1451,6 @@ msgstr "Հեռացնե՞լ հանրային մականունը։"
 
 msgid "Nickname change queued"
 msgstr "Մականվան փոփոխությունը հերթում է"
+
+msgid "Report usage every"
+msgstr "Օգտագործման հաշվետվության միջակայք"

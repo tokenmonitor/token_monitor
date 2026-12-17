@@ -1451,3 +1451,6 @@ msgstr "Fjarlægja opinbert gælunafn?"
 
 msgid "Nickname change queued"
 msgstr "Breyting á gælunafni er í biðröð"
+
+msgid "Report usage every"
+msgstr "Senda notkun á fresti"

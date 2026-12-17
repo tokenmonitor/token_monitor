@@ -1451,3 +1451,6 @@ msgstr "Herkese açık takma ad kaldırılsın mı?"
 
 msgid "Nickname change queued"
 msgstr "Takma ad değişikliği sıraya alındı"
+
+msgid "Report usage every"
+msgstr "Kullanım raporu aralığı"

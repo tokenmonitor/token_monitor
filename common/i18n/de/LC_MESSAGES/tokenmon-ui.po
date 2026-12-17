@@ -1451,3 +1451,6 @@ msgstr "Öffentlichen Spitznamen entfernen?"
 
 msgid "Nickname change queued"
 msgstr "Änderung in der Warteschlange"
+
+msgid "Report usage every"
+msgstr "Nutzung melden alle"

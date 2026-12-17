@@ -1451,3 +1451,6 @@ msgstr "Noņemt publisko segvārdu?"
 
 msgid "Nickname change queued"
 msgstr "Segvārda maiņa ir rindā"
+
+msgid "Report usage every"
+msgstr "Lietojuma pārskata intervāls"

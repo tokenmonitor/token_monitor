@@ -386,6 +386,11 @@ fn update_board(w: &SettingsWindow, vm: &SettingsViewModel) {
         w.set_board_result(SharedString::new());
         w.set_board_busy(false);
     }
+    w.set_board_interval(match vm.host.board_minutes() {
+        15 => 2,
+        30 => 1,
+        _ => 0,
+    });
     w.set_board_enabled(on);
     w.set_board_id(id.into());
 }

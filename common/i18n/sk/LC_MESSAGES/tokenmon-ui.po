@@ -1451,3 +1451,6 @@ msgstr "Odstrániť verejnú prezývku?"
 
 msgid "Nickname change queued"
 msgstr "Zmena prezývky čaká na spracovanie"
+
+msgid "Report usage every"
+msgstr "Interval odosielania údajov o používaní"

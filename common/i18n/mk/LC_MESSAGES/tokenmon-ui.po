@@ -1451,3 +1451,6 @@ msgstr "Да се отстрани јавниот прекар?"
 
 msgid "Nickname change queued"
 msgstr "Промената на прекарот чека обработка"
+
+msgid "Report usage every"
+msgstr "Испраќај извештај на секои"

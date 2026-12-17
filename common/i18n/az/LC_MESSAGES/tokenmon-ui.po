@@ -1451,3 +1451,6 @@ msgstr "Açıq ləqəb silinsin?"
 
 msgid "Nickname change queued"
 msgstr "Ləqəb dəyişikliyi növbəyə alındı"
+
+msgid "Report usage every"
+msgstr "İstifadə hesabatı intervalı"

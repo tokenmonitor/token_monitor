@@ -14,6 +14,16 @@ fn identity_lifecycle() {
     let settings = Arc::new(tokenmon_core::settings::SettingsFile::in_memory());
     let board = Board::open(vault.clone(), settings.clone());
     assert_eq!(board.status(), (false, String::new()));
+    assert_eq!(board.minutes(), 60);
+    for minutes in [15, 30, 60] {
+        assert!(board.set_minutes(minutes));
+        assert_eq!(
+            Board::open(vault.clone(), settings.clone()).minutes(),
+            minutes
+        );
+        assert!(!board.status().0);
+    }
+    assert!(!board.set_minutes(1));
     enc.set_fail_protect(true);
     assert!(!board.enable(true));
     assert!(!board.status().0);
@@ -46,7 +56,7 @@ fn identity_lifecycle() {
     assert!(!Board::open(vault, settings).status().0);
 }
 
-/// Send complete days within the consent window and aggregate private model aliases.
+/// Send eligible days within the consent window and aggregate private model aliases.
 #[test]
 fn disclosure_bounds() {
     let day = NaiveDate::from_ymd_opt(2026, 12, 12).expect("date");
@@ -62,18 +72,20 @@ fn disclosure_bounds() {
         row(day, "/home/name/project"),
         row(day, "anthropic/claude-opus-4-6"),
         row(today, "today"),
+        row(today.succ_opt().expect("tomorrow"), "future"),
         row(day.pred_opt().expect("earlier"), "before"),
     ];
     let batches = reports(&rows, day, today);
-    assert_eq!(batches.len(), 1);
+    assert_eq!(batches.len(), 2);
+    assert_eq!(batches[0].0, today);
     assert_eq!(
-        batches[0].1,
+        batches[1].1,
         vec![
             serde_json::json!({"provider":"claude","model":"claude-opus-4-6","tokens":10}),
             serde_json::json!({"provider":"claude","model":"other","tokens":20})
         ]
     );
-    assert_eq!(reports(&rows, day, today + chrono::Days::new(29)), vec![]);
+    assert_eq!(reports(&rows, day, today + chrono::Days::new(30)), vec![]);
 }
 
 /// Missing keys and invalid backups fail closed. An idempotent switch never rotates the identity.
@@ -196,4 +208,91 @@ fn public_links() {
     assert!(board.profile_request("fox").is_none());
     assert!(board.profile_request("").is_some());
     assert!(!board.standings_url().contains('#'));
+}
+
+/// Observe the real watcher without sending any data outside this process.
+#[tokio::test(start_paused = true)]
+async fn changed_totals_follow_interval_and_consent() {
+    use std::time::Duration;
+    use tokenmon_app::sources::HistoryAccess;
+    use tokenmon_core::storage::{
+        NoopPermissions,
+        tokens::{TokenBatch, TokenHistory},
+    };
+    struct History(TokenHistory);
+    impl HistoryAccess for History {
+        fn tokens(&self) -> Option<&TokenHistory> {
+            Some(&self.0)
+        }
+        fn snapshots(&self) -> Vec<tokenmon_provider_grok::models::WeeklyUsageSnapshot> {
+            vec![]
+        }
+        fn clear(&self) {}
+        fn store_failed(&self) -> bool {
+            false
+        }
+        fn is_dirty(&self) -> bool {
+            false
+        }
+        fn flush(&self) {}
+    }
+    let dir = tempfile::tempdir().expect("dir");
+    let vault = Arc::new(Vault::new(dir.path(), Arc::new(FakeEncryptor::default())));
+    let settings = Arc::new(tokenmon_core::settings::SettingsFile::in_memory());
+    settings.set("leaderboardEnabled", true.into());
+    let today = chrono::Utc::now().date_naive();
+    assert!(vault.set(
+        &format!("{today}:{}", "ab".repeat(32)),
+        "tokenmon.leaderboard.v1"
+    ));
+    let board = Arc::new(Board::open(vault, settings));
+    let history = Arc::new(History(TokenHistory::open(
+        dir.path().join("usage"),
+        Arc::new(NoopPermissions),
+    )));
+    let record = |n| {
+        let mut batch = TokenBatch::default();
+        batch.add(today, "test", n);
+        history.0.record(ProviderId::Claude, batch);
+    };
+    record(10);
+    let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
+    let source = history.clone();
+    let watcher = board.clone();
+    let task = tokio::spawn(async move {
+        watcher
+            .run_with(source, |request| {
+                let req = request.build().expect("post");
+                let data: serde_json::Value = serde_json::from_slice(
+                    req.body().and_then(reqwest::Body::as_bytes).expect("body"),
+                )
+                .expect("json");
+                tx.send(data["rows"][0]["tokens"].as_u64().expect("count"))
+                    .expect("receiver");
+                async { Some(reqwest::StatusCode::ACCEPTED) }
+            })
+            .await;
+    });
+    tokio::task::yield_now().await;
+    assert_eq!(rx.try_recv(), Ok(10));
+    record(12);
+    tokio::time::advance(Duration::from_secs(3599)).await;
+    tokio::task::yield_now().await;
+    assert!(rx.try_recv().is_err());
+    tokio::time::advance(Duration::from_secs(1)).await;
+    tokio::task::yield_now().await;
+    assert_eq!(rx.try_recv(), Ok(12));
+    assert!(board.set_minutes(15));
+    tokio::task::yield_now().await;
+    assert!(rx.try_recv().is_err());
+    record(16);
+    tokio::time::advance(Duration::from_mins(15)).await;
+    tokio::task::yield_now().await;
+    assert_eq!(rx.try_recv(), Ok(16));
+    assert!(board.enable(false));
+    record(20);
+    tokio::time::advance(Duration::from_secs(3600)).await;
+    tokio::task::yield_now().await;
+    assert!(rx.try_recv().is_err());
+    task.abort();
 }

@@ -1451,3 +1451,6 @@ msgstr "إزالة اللقب العلني؟"
 
 msgid "Nickname change queued"
 msgstr "تغيير اللقب في قائمة الانتظار"
+
+msgid "Report usage every"
+msgstr "إرسال الاستخدام كل"

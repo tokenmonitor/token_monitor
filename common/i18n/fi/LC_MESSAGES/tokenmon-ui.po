@@ -1451,3 +1451,6 @@ msgstr "Poistetaanko julkinen nimimerkki?"
 
 msgid "Nickname change queued"
 msgstr "Nimimerkin muutos on jonossa"
+
+msgid "Report usage every"
+msgstr "Käyttöraportin lähetysväli"

@@ -1451,3 +1451,6 @@ msgstr "सार्वजनिक उपनाम हटाएँ?"
 
 msgid "Nickname change queued"
 msgstr "उपनाम बदलने का अनुरोध कतार में है"
+
+msgid "Report usage every"
+msgstr "उपयोग रिपोर्ट का अंतराल"

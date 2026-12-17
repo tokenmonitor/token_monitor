@@ -1451,3 +1451,6 @@ msgstr "Të hiqet pseudonimi publik?"
 
 msgid "Nickname change queued"
 msgstr "Ndryshimi i pseudonimit është në radhë"
+
+msgid "Report usage every"
+msgstr "Raporto përdorimin çdo"

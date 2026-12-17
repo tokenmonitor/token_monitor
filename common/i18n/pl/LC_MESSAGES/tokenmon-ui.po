@@ -1451,3 +1451,6 @@ msgstr "Usunąć publiczny pseudonim?"
 
 msgid "Nickname change queued"
 msgstr "Zmiana pseudonimu w kolejce"
+
+msgid "Report usage every"
+msgstr "Wysyłaj dane o użyciu co"

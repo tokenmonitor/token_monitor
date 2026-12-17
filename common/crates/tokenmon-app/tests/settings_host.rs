@@ -407,6 +407,11 @@ async fn data_controls_round_trip() {
     h.board_refresh(Box::new(|result| assert!(result.is_none())));
     assert!(!h.board_action("export", None));
     assert!(!h.board_action("bad", None));
+    assert_eq!(h.board_minutes(), 60);
+    assert!(h.board_action("15", None));
+    assert_eq!(h.board_minutes(), 15);
+    assert!(!h.board_action("5", None));
+    assert!(!h.board_status().0);
     assert!(h.board_action("on", None));
     assert!(!h.board_profile("bad name", Box::new(|_| panic!("unexpected request"))));
     assert!(h.board_action("open", None));

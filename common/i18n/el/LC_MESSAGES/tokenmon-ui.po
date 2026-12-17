@@ -1451,3 +1451,6 @@ msgstr "Αφαίρεση δημόσιου ψευδωνύμου;"
 
 msgid "Nickname change queued"
 msgstr "Η αλλαγή ψευδωνύμου είναι σε αναμονή"
+
+msgid "Report usage every"
+msgstr "Αποστολή χρήσης κάθε"

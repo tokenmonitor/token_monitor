@@ -1451,3 +1451,6 @@ msgstr "წაიშალოს საჯარო მეტსახელი?
 
 msgid "Nickname change queued"
 msgstr "მეტსახელის ცვლილება რიგშია"
+
+msgid "Report usage every"
+msgstr "მოხმარების ანგარიშის ინტერვალი"

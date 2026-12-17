@@ -1451,3 +1451,6 @@ msgstr "Buang nama samaran awam?"
 
 msgid "Nickname change queued"
 msgstr "Perubahan nama samaran dalam baris gilir"
+
+msgid "Report usage every"
+msgstr "Hantar laporan penggunaan setiap"

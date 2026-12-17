@@ -1451,3 +1451,6 @@ msgstr "¿Quitar el alias público?"
 
 msgid "Nickname change queued"
 msgstr "Cambio de alias en cola"
+
+msgid "Report usage every"
+msgstr "Enviar uso cada"

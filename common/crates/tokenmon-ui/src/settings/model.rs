@@ -296,6 +296,10 @@ pub struct OpenRouterStatus {
 /// wiring ws-shell, the update checker, ws-webauth, the secrets vault and the
 /// Grok history.
 pub trait SettingsHost: Send + Sync {
+    /// Automatic reporting interval in minutes.
+    fn board_minutes(&self) -> u64 {
+        60
+    }
     /// Consent and public ID for the global leaderboard.
     fn board_status(&self) -> (bool, String) {
         (false, String::new())

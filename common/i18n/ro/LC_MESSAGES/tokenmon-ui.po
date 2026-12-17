@@ -1451,3 +1451,6 @@ msgstr "Elimini pseudonimul public?"
 
 msgid "Nickname change queued"
 msgstr "Schimbarea pseudonimului este în așteptare"
+
+msgid "Report usage every"
+msgstr "Raportează utilizarea la fiecare"

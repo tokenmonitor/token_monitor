@@ -1451,3 +1451,6 @@ msgstr "Премахване на публичния псевдоним?"
 
 msgid "Nickname change queued"
 msgstr "Промяната е на опашка"
+
+msgid "Report usage every"
+msgstr "Изпращай данни за употребата на всеки"

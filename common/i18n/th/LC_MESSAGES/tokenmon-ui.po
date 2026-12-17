@@ -1451,3 +1451,6 @@ msgstr "ลบชื่อเล่นสาธารณะไหม"
 
 msgid "Nickname change queued"
 msgstr "การเปลี่ยนชื่อเล่นอยู่ในคิว"
+
+msgid "Report usage every"
+msgstr "ส่งรายงานการใช้งานทุก"

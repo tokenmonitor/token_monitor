@@ -37,6 +37,8 @@ export component PanelWindow inherits Window {
     // shows a close button (the host sets this; snapshots keep it off).
     in property <bool> closable: false;
     callback close-panel();
+    in property <bool> movable;
+    callback begin-move();
     // The "Update available" pill under the body; an empty label hides it.
     in property <string> update-label;
     in property <string> update-help;
@@ -79,6 +81,24 @@ export component PanelWindow inherits Window {
         if root.closable: HorizontalLayout {
             height: 20px;
             alignment: end;
+            if root.movable: Rectangle {
+                width: root.width - 44px;
+                height: 20px;
+                Text {
+                    text: "⠿  TokenMon";
+                    font-size: 12px;
+                    color: Theme.secondary;
+                    vertical-alignment: center;
+                }
+                TouchArea {
+                    mouse-cursor: move;
+                    pointer-event(event) => {
+                        if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+                            root.begin-move();
+                        }
+                    }
+                }
+            }
             Rectangle {
                 width: 20px;
                 height: 20px;

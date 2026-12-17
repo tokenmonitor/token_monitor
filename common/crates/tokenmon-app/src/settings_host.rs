@@ -245,6 +245,13 @@ impl AppHost {
 }
 
 impl SettingsHost for AppHost {
+    fn board_minutes(&self) -> u64 {
+        self.parts
+            .model
+            .leaderboard
+            .get()
+            .map_or(60, |board| board.minutes())
+    }
     fn board_status(&self) -> (bool, String) {
         self.parts
             .model
@@ -291,6 +298,7 @@ impl SettingsHost for AppHost {
                 self.parts.updates.open_url(&board.standings_url());
                 true
             }
+            "15" | "30" | "60" => board.set_minutes(action.parse().unwrap_or_default()),
             "on" => board.enable(true),
             "off" => board.enable(false),
             "rotate" => board.rotate(),
