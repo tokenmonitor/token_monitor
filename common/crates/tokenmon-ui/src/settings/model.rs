@@ -292,10 +292,29 @@ pub struct OpenRouterStatus {
     pub last_error: Option<String>,
 }
 
+/// Outcome of an explicit request to share the current UTC day.
+#[derive(Debug, PartialEq, Eq)]
+pub enum ReportOutcome {
+    /// Today includes time before the opt-in boundary.
+    ConfirmToday,
+    /// All batches received HTTP 202.
+    Queued,
+    /// No eligible model counts today.
+    Empty,
+    /// Server declined a batch.
+    Rejected(u16),
+    /// Disabled, identity changed, or no connection.
+    Unavailable,
+}
+
 /// Everything the window asks of the rest of the app. ws-app implements it by
 /// wiring ws-shell, the update checker, ws-webauth, the secrets vault and the
 /// Grok history.
 pub trait SettingsHost: Send + Sync {
+    /// Send today's totals once. Early sharing requires separate confirmation.
+    fn board_send(&self, _confirmed: bool, done: Box<dyn FnOnce(ReportOutcome) + Send>) {
+        done(ReportOutcome::Unavailable);
+    }
     /// Automatic reporting interval in minutes.
     fn board_minutes(&self) -> u64 {
         60

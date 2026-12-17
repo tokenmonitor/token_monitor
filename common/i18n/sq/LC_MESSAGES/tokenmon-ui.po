@@ -1454,3 +1454,12 @@ msgstr "Ndryshimi i pseudonimit është në radhë"
 
 msgid "Report usage every"
 msgstr "Raporto përdorimin çdo"
+
+msgid "Send now"
+msgstr "Dërgo tani"
+
+msgid "Report queued"
+msgstr "Raporti në radhë"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Të ndahet i gjithë përdorimi i sotëm (UTC), edhe para miratimit tuaj?"

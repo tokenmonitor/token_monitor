@@ -1454,3 +1454,12 @@ msgstr "Ändringen av smeknamnet ligger i kö"
 
 msgid "Report usage every"
 msgstr "Skicka användningsrapport var"
+
+msgid "Send now"
+msgstr "Skicka nu"
+
+msgid "Report queued"
+msgstr "Rapport i kö"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Dela hela dagens användning (UTC), även från innan du gav ditt samtycke?"

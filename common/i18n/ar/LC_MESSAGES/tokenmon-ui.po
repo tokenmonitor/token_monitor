@@ -1454,3 +1454,12 @@ msgstr "تغيير اللقب في قائمة الانتظار"
 
 msgid "Report usage every"
 msgstr "إرسال الاستخدام كل"
+
+msgid "Send now"
+msgstr "أرسل الآن"
+
+msgid "Report queued"
+msgstr "التقرير في قائمة الانتظار"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "هل تريد مشاركة استخدام اليوم بالكامل بتوقيت UTC، بما في ذلك ما قبل موافقتك؟"

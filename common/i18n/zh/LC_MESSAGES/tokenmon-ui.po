@@ -1454,3 +1454,12 @@ msgstr "昵称更改已加入队列"
 
 msgid "Report usage every"
 msgstr "用量上报间隔"
+
+msgid "Send now"
+msgstr "立即发送"
+
+msgid "Report queued"
+msgstr "报告已排队"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "分享今天（UTC）的全部用量，包括同意参与之前的用量吗？"

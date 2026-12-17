@@ -1454,3 +1454,12 @@ msgstr "ডাকনাম পরিবর্তনের অনুরোধ স
 
 msgid "Report usage every"
 msgstr "ব্যবহারের প্রতিবেদন পাঠানোর বিরতি"
+
+msgid "Send now"
+msgstr "এখন পাঠান"
+
+msgid "Report queued"
+msgstr "প্রতিবেদন সারিতে আছে"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "সম্মতি দেওয়ার আগের ব্যবহারসহ আজকের (UTC) সব ব্যবহার শেয়ার করবেন?"

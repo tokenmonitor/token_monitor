@@ -1454,3 +1454,12 @@ msgstr "Breyting á gælunafni er í biðröð"
 
 msgid "Report usage every"
 msgstr "Senda notkun á fresti"
+
+msgid "Send now"
+msgstr "Senda núna"
+
+msgid "Report queued"
+msgstr "Skýrsla í biðröð"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Deila allri notkun dagsins (UTC), líka frá því áður en þú samþykktir?"

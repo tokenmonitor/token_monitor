@@ -1454,3 +1454,12 @@ msgstr "닉네임 변경 처리 대기 중"
 
 msgid "Report usage every"
 msgstr "사용량 보고 간격"
+
+msgid "Send now"
+msgstr "지금 전송"
+
+msgid "Report queued"
+msgstr "보고서 처리 대기 중"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "동의하기 전을 포함해 오늘(UTC)의 전체 사용량을 공유할까요?"

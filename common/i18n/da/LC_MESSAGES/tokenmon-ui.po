@@ -1454,3 +1454,12 @@ msgstr "Ændring af kaldenavn er i kø"
 
 msgid "Report usage every"
 msgstr "Send forbrug hver"
+
+msgid "Send now"
+msgstr "Send nu"
+
+msgid "Report queued"
+msgstr "Rapport i kø"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Del hele dagens forbrug (UTC), også fra før du gav samtykke?"

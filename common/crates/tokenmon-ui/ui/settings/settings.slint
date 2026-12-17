@@ -466,6 +466,10 @@ export component SettingsWindow inherits Window {
     // 0 idle, 1 submitting, 2 queued, 3 failed
     in-out property <int> profile-state;
     callback board-profile(string);
+    in property <bool> sending;
+    in-out property <bool> send-review;
+    in property <string> send-status;
+    callback board-send();
     callback board-refresh();
     callback board-action(string);
     in property <bool> mcp-enabled;
@@ -490,6 +494,7 @@ export component SettingsWindow inherits Window {
     callback export-tokens(string);
     changed current-tab => {
         root.board-confirm = "";
+        root.send-review = false;
         root.mcp-secret = "";
         if root.current-tab == 3 { root.update-report(); root.check-mcp(); }
     }
@@ -977,7 +982,23 @@ export component SettingsWindow inherits Window {
                                     current-index: root.board-interval;
                                     selected(_) => { root.board-action(self.current-index == 2 ? "15" : self.current-index == 1 ? "30" : "60"); }
                                 }
+                                if !root.send-review: Button {
+                                    text: root.sending ? "…" : @tr("Send now");
+                                    enabled: !root.sending;
+                                    clicked => { root.board-send(); }
+                                }
                             }
+                            if root.board-enabled && root.send-review: VerticalLayout {
+                                spacing: 6px;
+                                Caption { text: @tr("Share all of today’s UTC usage, including before you opted in?"); }
+                                HorizontalLayout {
+                                    alignment: end;
+                                    spacing: 8px;
+                                    Button { text: @tr("Cancel"); clicked => { root.send-review = false; } }
+                                    Button { text: @tr("Send now"); clicked => { root.board-send(); } }
+                                }
+                            }
+                            if root.send-status != "": Caption { text: root.send-status; }
                             Row {
                                 Text { text: @tr("Last 7 days") + " · UTC"; vertical-alignment: center; horizontal-stretch: 1; }
                                 if root.board-enabled: Button { text: root.board-busy ? "…" : @tr("Refresh"); enabled: !root.board-busy; clicked => { root.board-refresh(); } }

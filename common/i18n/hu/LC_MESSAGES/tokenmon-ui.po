@@ -1454,3 +1454,12 @@ msgstr "A becenév módosítása sorban áll"
 
 msgid "Report usage every"
 msgstr "Használati jelentés gyakorisága"
+
+msgid "Send now"
+msgstr "Küldés most"
+
+msgid "Report queued"
+msgstr "Jelentés sorba állítva"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Megosztja a teljes mai használatot (UTC), a hozzájárulás előtti részt is?"

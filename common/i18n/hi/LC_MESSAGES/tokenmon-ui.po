@@ -1454,3 +1454,12 @@ msgstr "उपनाम बदलने का अनुरोध कतार �
 
 msgid "Report usage every"
 msgstr "उपयोग रिपोर्ट का अंतराल"
+
+msgid "Send now"
+msgstr "अभी भेजें"
+
+msgid "Report queued"
+msgstr "रिपोर्ट कतार में है"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "सहमति से पहले का उपयोग भी शामिल करके आज का पूरा उपयोग (UTC) साझा करें?"

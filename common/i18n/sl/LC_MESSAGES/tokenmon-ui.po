@@ -1454,3 +1454,12 @@ msgstr "Sprememba vzdevka je v čakalni vrsti"
 
 msgid "Report usage every"
 msgstr "Pošlji podatke o uporabi vsakih"
+
+msgid "Send now"
+msgstr "Pošlji zdaj"
+
+msgid "Report queued"
+msgstr "Poročilo je v čakalni vrsti"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Želite deliti vso današnjo uporabo (UTC), tudi pred privolitvijo?"

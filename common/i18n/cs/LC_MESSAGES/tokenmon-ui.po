@@ -1454,3 +1454,12 @@ msgstr "Změna přezdívky je ve frontě"
 
 msgid "Report usage every"
 msgstr "Odesílat využití každých"
+
+msgid "Send now"
+msgstr "Odeslat nyní"
+
+msgid "Report queued"
+msgstr "Hlášení je ve frontě"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Sdílet celé dnešní využití (UTC) včetně doby před udělením souhlasu?"

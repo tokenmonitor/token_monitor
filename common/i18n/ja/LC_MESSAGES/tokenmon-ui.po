@@ -1454,3 +1454,12 @@ msgstr "ニックネームの変更は処理待ちです"
 
 msgid "Report usage every"
 msgstr "使用状況の送信間隔"
+
+msgid "Send now"
+msgstr "今すぐ送信"
+
+msgid "Report queued"
+msgstr "レポートは処理待ちです"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "同意前の分も含め、本日（UTC）の使用量をすべて共有しますか？"

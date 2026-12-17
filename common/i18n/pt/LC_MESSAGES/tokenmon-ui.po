@@ -1454,3 +1454,12 @@ msgstr "Alteração de apelido na fila"
 
 msgid "Report usage every"
 msgstr "Enviar uso a cada"
+
+msgid "Send now"
+msgstr "Enviar agora"
+
+msgid "Report queued"
+msgstr "Relatório na fila"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Compartilhar todo o uso de hoje (UTC), inclusive antes do consentimento?"

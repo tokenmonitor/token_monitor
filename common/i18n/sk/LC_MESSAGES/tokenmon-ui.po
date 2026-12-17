@@ -1454,3 +1454,12 @@ msgstr "Zmena prezývky čaká na spracovanie"
 
 msgid "Report usage every"
 msgstr "Interval odosielania údajov o používaní"
+
+msgid "Send now"
+msgstr "Odoslať teraz"
+
+msgid "Report queued"
+msgstr "Hlásenie čaká na spracovanie"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Zdieľať celé dnešné využitie (UTC) vrátane času pred udelením súhlasu?"

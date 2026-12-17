@@ -1454,3 +1454,12 @@ msgstr "Промяната е на опашка"
 
 msgid "Report usage every"
 msgstr "Изпращай данни за употребата на всеки"
+
+msgid "Send now"
+msgstr "Изпрати сега"
+
+msgid "Report queued"
+msgstr "Отчетът е на опашка"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Да се сподели ли цялото използване за днес (UTC), включително преди съгласието ви?"

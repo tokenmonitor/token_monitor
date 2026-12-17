@@ -1454,3 +1454,12 @@ msgstr "Promjena nadimka čeka obradu"
 
 msgid "Report usage every"
 msgstr "Šalji izvješće o uporabi svakih"
+
+msgid "Send now"
+msgstr "Pošalji sada"
+
+msgid "Report queued"
+msgstr "Izvješće čeka obradu"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Podijeliti svu današnju uporabu (UTC), uključujući onu prije pristanka?"

@@ -1454,3 +1454,12 @@ msgstr "Зміна псевдоніма в черзі"
 
 msgid "Report usage every"
 msgstr "Надсилати звіт кожні"
+
+msgid "Send now"
+msgstr "Надіслати"
+
+msgid "Report queued"
+msgstr "Звіт у черзі"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Поділитися всіма даними про використання за сьогодні (UTC), включно з часом до надання згоди?"

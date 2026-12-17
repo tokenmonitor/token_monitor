@@ -17,6 +17,7 @@ use std::{
 use tokenmon_core::settings::SettingsFile;
 use tokenmon_core::storage::tokens::TokenRow;
 use tokenmon_platform::secrets::{Vault, create_new_owner_only};
+use tokenmon_ui::settings::model::ReportOutcome;
 use tokio::sync::watch;
 use zeroize::Zeroizing;
 
@@ -206,23 +207,24 @@ impl Board {
     pub(crate) fn stop(&self) {
         self.changes.send_replace(None);
     }
+    /// Capture the active consent and date at click time, before spawning.
+    pub(crate) fn send_today(
+        &self,
+        history: Arc<dyn HistoryAccess>,
+        confirmed: bool,
+    ) -> impl Future<Output = ReportOutcome> + use<> {
+        let consent = self.changes.subscribe();
+        let today = Utc::now().date_naive();
+        async move {
+            let Some(tokens) = history.tokens() else {
+                return ReportOutcome::Unavailable;
+            };
+            manual(consent, today, confirmed, &tokens.rows(), deliver).await
+        }
+    }
+
     pub(crate) async fn run(&self, history: Arc<dyn HistoryAccess>) {
-        tokio::join!(
-            self.run_with(history, |request| async move {
-                match request.send().await {
-                    Ok(response) => Some(response.status()),
-                    Err(error) => {
-                        tracing::warn!(
-                            timeout = error.is_timeout(),
-                            connect = error.is_connect(),
-                            "leaderboard upload failed before an HTTP response"
-                        );
-                        None
-                    }
-                }
-            }),
-            handoff::watch(self)
-        );
+        tokio::join!(self.run_with(history, deliver), handoff::watch(self));
     }
 
     /// Run the consent watcher with an injected HTTP transport. Dropping the
@@ -321,6 +323,75 @@ fn signed_post(
         .body(body)
 }
 
+async fn deliver(request: reqwest::RequestBuilder) -> Option<reqwest::StatusCode> {
+    match request.send().await {
+        Ok(response) => Some(response.status()),
+        Err(error) => {
+            tracing::warn!(
+                timeout = error.is_timeout(),
+                connect = error.is_connect(),
+                "leaderboard upload failed before an HTTP response"
+            );
+            None
+        }
+    }
+}
+
+fn usage_post(
+    client: &reqwest::Client,
+    c: &Consent,
+    day: NaiveDate,
+    rows: &Value,
+) -> reqwest::RequestBuilder {
+    let body = json!({
+        "sent_at": Utc::now().timestamp(),
+        "day": day,
+        "version": env!("CARGO_PKG_VERSION"),
+        "platform": std::env::consts::OS,
+        "rows": rows
+    })
+    .to_string();
+    signed_post(client, &c.key, URL, DOMAIN, body)
+}
+
+async fn manual<F: Future<Output = Option<reqwest::StatusCode>>>(
+    mut consent: watch::Receiver<Option<Arc<Consent>>>,
+    today: NaiveDate,
+    confirmed: bool,
+    rows: &[TokenRow],
+    send: impl Fn(reqwest::RequestBuilder) -> F,
+) -> ReportOutcome {
+    let Some(active) = consent.borrow().clone() else {
+        return ReportOutcome::Unavailable;
+    };
+    if today < active.first && !confirmed {
+        return ReportOutcome::ConfirmToday;
+    }
+    // Even on the initial opt-in day, this exception covers only this one UTC date.
+    let batches = reports(rows, today, today);
+    if batches.is_empty() {
+        return ReportOutcome::Empty;
+    }
+    let Ok(client) = http_client() else {
+        return ReportOutcome::Unavailable;
+    };
+    for (day, batch) in batches {
+        let request = usage_post(&client, &active, day, &Value::Array(batch));
+        let status = tokio::select! {
+            biased;
+            _=consent.changed()=>return ReportOutcome::Unavailable,
+            response=send(request)=>response,
+        };
+        tracing::info!(%day,?status,"manual leaderboard submission");
+        match status {
+            Some(reqwest::StatusCode::ACCEPTED) => {}
+            Some(code) => return ReportOutcome::Rejected(code.as_u16()),
+            None => return ReportOutcome::Unavailable,
+        }
+    }
+    ReportOutcome::Queued
+}
+
 async fn submit<F: Future<Output = Option<reqwest::StatusCode>>>(
     c: &Consent,
     history: &dyn HistoryAccess,
@@ -345,15 +416,7 @@ async fn submit<F: Future<Output = Option<reqwest::StatusCode>>>(
                 if sent.contains(&id) {
                     continue;
                 }
-                let body = json!({
-                    "sent_at": Utc::now().timestamp(),
-                    "day": day,
-                    "version": env!("CARGO_PKG_VERSION"),
-                    "platform": std::env::consts::OS,
-                    "rows": rows
-                })
-                .to_string();
-                let request = signed_post(&client, &c.key, URL, DOMAIN, body);
+                let request = usage_post(&client, c, day, &rows);
                 match send(request).await {
                     Some(reqwest::StatusCode::ACCEPTED) => {
                         tracing::info!(%day,"leaderboard report queued (HTTP 202)");
@@ -436,7 +499,93 @@ fn describe(data: &Value, id: &str) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{describe, json};
+    use super::{
+        Arc, Consent, Ed25519KeyPair, ReportOutcome, TokenRow, Utc, describe, json, manual, watch,
+    };
+    use reqwest::StatusCode;
+
+    #[tokio::test]
+    async fn manual_report_respects_consent_and_utc_date() {
+        let today = Utc::now().date_naive();
+        let row = |day| TokenRow {
+            day,
+            provider: tokenmon_core::ProviderId::Claude,
+            model: "private".into(),
+            tokens: 42,
+        };
+        let rows = [row(today.pred_opt().expect("yesterday")), row(today)];
+        let consent = |first| {
+            Some(Arc::new(Consent {
+                first,
+                key: Ed25519KeyPair::from_seed_unchecked(&[42; 32]).expect("seed"),
+            }))
+        };
+        let (tx, _) = watch::channel(None);
+        let never = |_: reqwest::RequestBuilder| async { panic!("unexpected send") };
+        assert_eq!(
+            manual(tx.subscribe(), today, true, &rows, never).await,
+            ReportOutcome::Unavailable
+        );
+        tx.send_replace(consent(today.succ_opt().expect("tomorrow")));
+        assert_eq!(
+            manual(tx.subscribe(), today, false, &rows, never).await,
+            ReportOutcome::ConfirmToday
+        );
+        let accepted = |request: reqwest::RequestBuilder| {
+            let req = request.build().expect("POST");
+            assert_eq!(req.url().as_str(), "https://tokenmon.xyz/api/v1/stats");
+            let bytes = req.body().and_then(reqwest::Body::as_bytes).expect("body");
+            let body: serde_json::Value = serde_json::from_slice(bytes).expect("json");
+            assert_eq!(body["day"], today.to_string());
+            assert_eq!(
+                body["rows"],
+                json!([{"provider":"claude","model":"other","tokens":42}])
+            );
+            let key = hex::decode(req.headers()["X-TokenMon-Key"].as_bytes()).expect("public");
+            let sig =
+                hex::decode(req.headers()["X-TokenMon-Signature"].as_bytes()).expect("signature");
+            ring::signature::UnparsedPublicKey::new(&ring::signature::ED25519, key)
+                .verify(&[super::DOMAIN, bytes].concat(), &sig)
+                .expect("valid signature");
+            async { Some(StatusCode::ACCEPTED) }
+        };
+        assert_eq!(
+            manual(tx.subscribe(), today, true, &rows, accepted).await,
+            ReportOutcome::Queued
+        );
+        assert_eq!(
+            manual(tx.subscribe(), today, false, &rows, never).await,
+            ReportOutcome::ConfirmToday
+        );
+        tx.send_replace(consent(today));
+        assert_eq!(
+            manual(tx.subscribe(), today, false, &rows[..1], never).await,
+            ReportOutcome::Empty
+        );
+        assert_eq!(
+            manual(tx.subscribe(), today, false, &rows, accepted).await,
+            ReportOutcome::Queued
+        );
+        for (response, result) in [
+            (None, ReportOutcome::Unavailable),
+            (
+                Some(StatusCode::TOO_MANY_REQUESTS),
+                ReportOutcome::Rejected(429),
+            ),
+        ] {
+            assert_eq!(
+                manual(tx.subscribe(), today, false, &rows, |_| async { response }).await,
+                result
+            );
+        }
+        let rx = tx.subscribe();
+        tx.send_replace(consent(today));
+        assert_eq!(
+            manual(rx, today, true, &rows, |_| std::future::pending()).await,
+            ReportOutcome::Unavailable
+        );
+    }
+
     #[test]
     fn standings_match_id_and_handle_ties() {
         let mut rows = json!([]);

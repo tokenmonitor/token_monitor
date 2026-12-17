@@ -1454,3 +1454,12 @@ msgstr "Ləqəb dəyişikliyi növbəyə alındı"
 
 msgid "Report usage every"
 msgstr "İstifadə hesabatı intervalı"
+
+msgid "Send now"
+msgstr "İndi göndər"
+
+msgid "Report queued"
+msgstr "Hesabat növbədədir"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Razılıqdan əvvəlki hissə də daxil olmaqla bugünkü (UTC) bütün istifadə paylaşılsın?"

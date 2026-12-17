@@ -1454,3 +1454,12 @@ msgstr "Yêu cầu đổi biệt danh đang chờ xử lý"
 
 msgid "Report usage every"
 msgstr "Gửi báo cáo sử dụng mỗi"
+
+msgid "Send now"
+msgstr "Gửi ngay"
+
+msgid "Report queued"
+msgstr "Báo cáo đang chờ xử lý"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Chia sẻ toàn bộ mức sử dụng hôm nay (UTC), kể cả trước khi bạn đồng ý?"

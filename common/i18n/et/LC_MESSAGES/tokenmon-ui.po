@@ -1454,3 +1454,12 @@ msgstr "Hüüdnime muutmine on järjekorras"
 
 msgid "Report usage every"
 msgstr "Kasutusaruande intervall"
+
+msgid "Send now"
+msgstr "Saada kohe"
+
+msgid "Report queued"
+msgstr "Aruanne on järjekorras"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Kas jagada kogu tänast kasutust (UTC), ka enne nõusoleku andmist?"

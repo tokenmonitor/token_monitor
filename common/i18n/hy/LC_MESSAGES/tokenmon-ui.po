@@ -1454,3 +1454,12 @@ msgstr "Մականվան փոփոխությունը հերթում է"
 
 msgid "Report usage every"
 msgstr "Օգտագործման հաշվետվության միջակայք"
+
+msgid "Send now"
+msgstr "Ուղարկել հիմա"
+
+msgid "Report queued"
+msgstr "Հաշվետվությունը հերթում է"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Կիսվե՞լ այսօրվա ամբողջ օգտագործմամբ (UTC), ներառյալ մինչև համաձայնությունը։"

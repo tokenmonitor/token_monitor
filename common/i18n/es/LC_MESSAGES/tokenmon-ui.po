@@ -1454,3 +1454,12 @@ msgstr "Cambio de alias en cola"
 
 msgid "Report usage every"
 msgstr "Enviar uso cada"
+
+msgid "Send now"
+msgstr "Enviar ahora"
+
+msgid "Report queued"
+msgstr "Informe en cola"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "¿Compartir todo el uso de hoy (UTC), incluido el anterior a tu consentimiento?"

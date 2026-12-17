@@ -153,6 +153,8 @@ fn data_controls() {
     w.set_current_tab(3);
     refresh(&w, &vm);
     assert_eq!(w.get_trend().row_count(), 7);
+    w.invoke_board_send();
+    assert!(!w.get_sending());
     w.invoke_board_refresh();
     assert!(!w.get_board_busy());
     w.invoke_board_profile("fox".into());

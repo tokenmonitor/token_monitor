@@ -1454,3 +1454,12 @@ msgstr "Canvi d’àlies a la cua"
 
 msgid "Report usage every"
 msgstr "Envia l’ús cada"
+
+msgid "Send now"
+msgstr "Envia ara"
+
+msgid "Report queued"
+msgstr "Informe a la cua"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Vols compartir tot l’ús d’avui (UTC), inclòs l’anterior al consentiment?"

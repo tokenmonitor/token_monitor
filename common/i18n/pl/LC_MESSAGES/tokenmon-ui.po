@@ -1454,3 +1454,12 @@ msgstr "Zmiana pseudonimu w kolejce"
 
 msgid "Report usage every"
 msgstr "Wysyłaj dane o użyciu co"
+
+msgid "Send now"
+msgstr "Wyślij teraz"
+
+msgid "Report queued"
+msgstr "Raport w kolejce"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Udostępnić całe dzisiejsze użycie (UTC), także sprzed wyrażenia zgody?"

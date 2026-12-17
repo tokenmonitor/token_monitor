@@ -1454,3 +1454,12 @@ msgstr "Η αλλαγή ψευδωνύμου είναι σε αναμονή"
 
 msgid "Report usage every"
 msgstr "Αποστολή χρήσης κάθε"
+
+msgid "Send now"
+msgstr "Αποστολή τώρα"
+
+msgid "Report queued"
+msgstr "Η αναφορά είναι σε αναμονή"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Κοινοποίηση όλης της σημερινής χρήσης (UTC), ακόμη και πριν από τη συγκατάθεσή σας;"

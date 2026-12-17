@@ -1454,3 +1454,12 @@ msgstr "Schimbarea pseudonimului este în așteptare"
 
 msgid "Report usage every"
 msgstr "Raportează utilizarea la fiecare"
+
+msgid "Send now"
+msgstr "Trimite acum"
+
+msgid "Report queued"
+msgstr "Raport în așteptare"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Partajezi toată utilizarea de azi (UTC), inclusiv cea de dinainte de a-ți da acordul?"

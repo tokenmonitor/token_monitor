@@ -1454,3 +1454,12 @@ msgstr "Perubahan nama panggilan dalam antrean"
 
 msgid "Report usage every"
 msgstr "Kirim laporan penggunaan setiap"
+
+msgid "Send now"
+msgstr "Kirim sekarang"
+
+msgid "Report queued"
+msgstr "Laporan dalam antrean"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Bagikan semua penggunaan hari ini (UTC), termasuk sebelum Anda menyetujuinya?"

@@ -1454,3 +1454,12 @@ msgstr "მეტსახელის ცვლილება რიგში�
 
 msgid "Report usage every"
 msgstr "მოხმარების ანგარიშის ინტერვალი"
+
+msgid "Send now"
+msgstr "ახლა გაგზავნა"
+
+msgid "Report queued"
+msgstr "ანგარიში რიგშია"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "გააზიაროთ დღევანდელი (UTC) სრული მოხმარება, თანხმობამდე პერიოდის ჩათვლით?"

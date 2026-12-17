@@ -1454,3 +1454,12 @@ msgstr "Slapyvardžio keitimas eilėje"
 
 msgid "Report usage every"
 msgstr "Naudojimo ataskaitos intervalas"
+
+msgid "Send now"
+msgstr "Siųsti dabar"
+
+msgid "Report queued"
+msgstr "Ataskaita eilėje"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Bendrinti visus šios dienos (UTC) naudojimo duomenis, įskaitant laiką iki sutikimo?"

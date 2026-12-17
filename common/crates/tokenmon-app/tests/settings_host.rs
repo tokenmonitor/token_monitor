@@ -407,6 +407,15 @@ async fn data_controls_round_trip() {
     h.board_refresh(Box::new(|result| assert!(result.is_none())));
     assert!(!h.board_action("export", None));
     assert!(!h.board_action("bad", None));
+    let (tx, rx) = tokio::sync::oneshot::channel();
+    h.board_send(
+        false,
+        Box::new(move |result| tx.send(result).expect("result")),
+    );
+    assert_eq!(
+        rx.await.expect("callback"),
+        tokenmon_ui::settings::model::ReportOutcome::Unavailable
+    );
     assert_eq!(h.board_minutes(), 60);
     assert!(h.board_action("15", None));
     assert_eq!(h.board_minutes(), 15);

@@ -1454,3 +1454,12 @@ msgstr "Лақап атты өзгерту кезекке қойылды"
 
 msgid "Report usage every"
 msgstr "Пайдалану есебін жіберу аралығы"
+
+msgid "Send now"
+msgstr "Қазір жіберу"
+
+msgid "Report queued"
+msgstr "Есеп кезекте"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Келісім бергенге дейінгі уақытты қоса, бүгінгі (UTC) барлық пайдалануды бөлісесіз бе?"

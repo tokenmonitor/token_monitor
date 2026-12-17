@@ -1454,3 +1454,12 @@ msgstr "Nimimerkin muutos on jonossa"
 
 msgid "Report usage every"
 msgstr "Käyttöraportin lähetysväli"
+
+msgid "Send now"
+msgstr "Lähetä nyt"
+
+msgid "Report queued"
+msgstr "Raportti on jonossa"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Jaetaanko koko tämän päivän käyttö (UTC), myös ajalta ennen suostumustasi?"

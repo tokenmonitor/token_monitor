@@ -1454,3 +1454,12 @@ msgstr "Промената на прекарот чека обработка"
 
 msgid "Report usage every"
 msgstr "Испраќај извештај на секои"
+
+msgid "Send now"
+msgstr "Испрати сега"
+
+msgid "Report queued"
+msgstr "Извештајот чека обработка"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Да се сподели целата денешна употреба (UTC), вклучувајќи ја и онаа пред согласноста?"

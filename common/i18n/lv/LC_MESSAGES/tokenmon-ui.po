@@ -1454,3 +1454,12 @@ msgstr "Segvārda maiņa ir rindā"
 
 msgid "Report usage every"
 msgstr "Lietojuma pārskata intervāls"
+
+msgid "Send now"
+msgstr "Sūtīt tagad"
+
+msgid "Report queued"
+msgstr "Pārskats rindā"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Kopīgot visu šodienas lietojumu (UTC), arī pirms piekrišanas?"

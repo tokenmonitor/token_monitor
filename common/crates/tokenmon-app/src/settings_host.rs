@@ -245,6 +245,20 @@ impl AppHost {
 }
 
 impl SettingsHost for AppHost {
+    fn board_send(
+        &self,
+        confirmed: bool,
+        done: Box<dyn FnOnce(tokenmon_ui::settings::model::ReportOutcome) + Send>,
+    ) {
+        let Some(board) = self.parts.model.leaderboard.get() else {
+            done(tokenmon_ui::settings::model::ReportOutcome::Unavailable);
+            return;
+        };
+        let submission = board.send_today(self.parts.history.clone(), confirmed);
+        self.parts.handle.spawn(async move {
+            done(submission.await);
+        });
+    }
     fn board_minutes(&self) -> u64 {
         self.parts
             .model
