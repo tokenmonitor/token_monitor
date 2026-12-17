@@ -40,7 +40,7 @@ use tokenmon_core::Clock;
 use tokenmon_provider_grok::models::ProductCatalog;
 
 use crate::daily::{ChartContext, cycle_input, daily_input, grok_week_input, noun_for};
-use tokenmon_ui::panels::common::{AllowanceNoun, DailyBudgetInput};
+use tokenmon_ui::panels::common::{AllowanceNoun, DailyBudgetInput, WeekArrows};
 
 /// OpenCode's default monthly plan limit when no window carries one.
 const DEFAULT_MONTHLY_LIMIT_USD: f64 = 60.0;
@@ -327,7 +327,10 @@ fn gemini_daily(
     cycle_input(&ctx, |offset| {
         let page = poller.group_bars(&group.name, offset)?;
         daily_input(&page.days, &ctx).map(|input| DailyBudgetInput {
-            can_go_previous: page.has_earlier,
+            arrows: input.arrows.map(|a| WeekArrows {
+                previous: page.has_earlier,
+                ..a
+            }),
             ..input
         })
     })

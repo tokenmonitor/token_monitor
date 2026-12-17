@@ -18,7 +18,7 @@ use tokenmon_mcp::report::{AmountUnit, DataState, ProblemKind, QuotaWindow, Wind
 use tokenmon_provider_chatgpt::{ChatGptSnapshot, UsageWindow};
 use tokenmon_ui::panels::claude_chatgpt::{ChatGptSnapshotInput, ClaudeSnapshotInput, WindowInput};
 use tokenmon_ui::panels::common::{
-    AllowanceNoun, DailyBudgetInput, DayInput, FooterKind, TokensInput,
+    AllowanceNoun, DailyBudgetInput, DayInput, FooterKind, TokensInput, WeekArrows,
 };
 use tokenmon_ui::panels::gemini::{GeminiGroupInput, GeminiSnapshotInput, GeminiWindowInput};
 use tokenmon_ui::panels::grok::GrokSnapshotInput;
@@ -78,9 +78,10 @@ fn daily(days: Vec<DayInput>) -> DailyBudgetInput {
         pace: None,
         footer_kind: FooterKind::Generic,
         show_live_footer: true,
-        has_navigation: true,
-        can_go_previous: true,
-        can_go_next: false,
+        arrows: Some(WeekArrows {
+            previous: true,
+            next: false,
+        }),
         fill_threshold: 0.005,
     }
 }

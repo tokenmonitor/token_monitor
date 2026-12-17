@@ -5,7 +5,7 @@ use chrono::{DateTime, NaiveDate, TimeZone, Utc};
 use tokenmon_core::Srgb;
 use tokenmon_core::usage::Calendar;
 use tokenmon_ui::panels::common::{
-    AllowanceNoun, DailyBudgetInput, DayInput, FooterKind, PanelContext, ProviderStatus,
+    AllowanceNoun, DailyBudgetInput, DayInput, FooterKind, PanelContext, ProviderStatus, WeekArrows,
 };
 
 /// 2026-07-15 12:00 UTC, zone UTC.
@@ -44,9 +44,10 @@ pub fn daily(days: Vec<DayInput>) -> DailyBudgetInput {
         pace: None,
         footer_kind: FooterKind::Generic,
         show_live_footer: true,
-        has_navigation: true,
-        can_go_previous: true,
-        can_go_next: false,
+        arrows: Some(WeekArrows {
+            previous: true,
+            next: false,
+        }),
         fill_threshold: 0.005,
     }
 }

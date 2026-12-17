@@ -13,7 +13,7 @@ use tokenmon_core::usage::{
 };
 use tokenmon_provider_grok::models::{DAILY_CAP_PERCENT, DailyUsageWeek};
 use tokenmon_ui::panels::common::{
-    AllowanceNoun, DailyBudgetInput, DayInput, FooterKind, TokensInput,
+    AllowanceNoun, DailyBudgetInput, DayInput, FooterKind, TokensInput, WeekArrows,
 };
 
 /// Smallest fill fraction that draws a bar for the generic chart.
@@ -134,9 +134,10 @@ pub fn daily_input(days: &[DailyBudgetDay], ctx: &ChartContext<'_>) -> Option<Da
         pace,
         footer_kind: FooterKind::Generic,
         show_live_footer: current,
-        has_navigation: true,
-        can_go_previous: true,
-        can_go_next: !current,
+        arrows: Some(WeekArrows {
+            previous: true,
+            next: !current,
+        }),
         fill_threshold: GENERIC_FILL_THRESHOLD,
     })
 }
@@ -163,9 +164,10 @@ pub fn grok_week_input(week: &DailyUsageWeek, ctx: &ChartContext<'_>) -> Option<
             show_estimate_note: week.is_estimated || !week.has_daily_data,
         },
         show_live_footer: current,
-        has_navigation: true,
-        can_go_previous: true,
-        can_go_next: !current,
+        arrows: Some(WeekArrows {
+            previous: true,
+            next: !current,
+        }),
         // Unused for `GrokWeek`: the chart applies Swift's > 0.05% rule itself.
         fill_threshold: GENERIC_FILL_THRESHOLD,
     })

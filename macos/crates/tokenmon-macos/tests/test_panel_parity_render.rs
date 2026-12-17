@@ -97,9 +97,10 @@ fn daily(provider: ProviderId, spent: [f64; 7], headroom: f64) -> DailyBudgetInp
         }),
         footer_kind: FooterKind::Generic,
         show_live_footer: true,
-        has_navigation: true,
-        can_go_previous: true,
-        can_go_next: false,
+        arrows: Some(WeekArrows {
+            previous: true,
+            next: false,
+        }),
         fill_threshold: 0.005,
     }
 }
