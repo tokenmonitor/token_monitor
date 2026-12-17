@@ -73,8 +73,6 @@ fn test_nearest_row_is_none_without_rows() {
 
 fn one_day(tokens: TokensInput) -> DailyBudgetInput {
     DailyBudgetInput {
-        week_ending: None,
-        window_days: Vec::new(),
         days: vec![DayInput {
             date: chrono::NaiveDate::from_ymd_opt(2026, 7, 9).unwrap(),
             spent: 5.0,
@@ -83,6 +81,7 @@ fn one_day(tokens: TokensInput) -> DailyBudgetInput {
             is_over_budget: false,
             tokens: Some(tokens),
         }],
+        later_days: 0,
         accent: tokenmon_core::Srgb::rgb(0.1, 0.2, 0.3),
         noun: AllowanceNoun::Weekly,
         pace: None,

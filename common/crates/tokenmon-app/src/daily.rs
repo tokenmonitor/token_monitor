@@ -127,9 +127,8 @@ pub fn daily_input(days: &[DailyBudgetDay], ctx: &ChartContext<'_>) -> Option<Da
     let current = ctx.week_offset >= 0;
     let pace = current.then(|| pace(days, ctx)).flatten();
     Some(DailyBudgetInput {
-        week_ending: None,
-        window_days: Vec::new(),
         days: days.iter().map(|d| day_input(d, ctx.calendar)).collect(),
+        later_days: 0,
         accent: ctx.provider.panel_accent(),
         noun: ctx.noun,
         pace,
@@ -154,9 +153,8 @@ pub fn grok_week_input(week: &DailyUsageWeek, ctx: &ChartContext<'_>) -> Option<
         .collect();
     let pace = current.then(|| pace(&bars, ctx)).flatten();
     Some(DailyBudgetInput {
-        week_ending: None,
-        window_days: Vec::new(),
         days: bars.iter().map(|d| day_input(d, ctx.calendar)).collect(),
+        later_days: 0,
         accent: ProviderId::Grok.panel_accent(),
         noun: AllowanceNoun::Weekly,
         pace,
@@ -171,68 +169,48 @@ pub fn grok_week_input(week: &DailyUsageWeek, ctx: &ChartContext<'_>) -> Option<
     })
 }
 
-/// Project provider periods onto seven consecutive local dates. Use the native
-/// period's pace and footer, even when the display crosses a quota reset.
-/// Only real observations enter the day list (also used by MCP history).
-pub fn rolling_input(
+/// Bars on every page of a Daily Budget chart.
+pub const PAGE_DAYS: usize = 7;
+
+/// The page of bars for the provider's own allowance window: seven days that
+/// open on the day the window (or, for a monthly plan, the page) began, with
+/// the days still to come included. Pace and the footer stay those of the
+/// native window.
+///
+/// Days an early provider reset cut off are history, not part of the page. A
+/// window the provider reports longer or shorter than a page keeps its first
+/// seven days or is padded with empty days after its last.
+pub fn cycle_input(
     ctx: &ChartContext<'_>,
     load: impl Fn(WeekOffset) -> Option<DailyBudgetInput>,
 ) -> Option<DailyBudgetInput> {
-    let offset = WeekOffset::new(ctx.week_offset);
-    let end = ctx
-        .calendar
-        .date_of(ctx.now)
-        .checked_sub_days(Days::new(u64::from(offset.get().unsigned_abs()) * 7))?;
-    let start = end.checked_sub_days(Days::new(6))?;
-    let mut chart = load(offset)?;
-    // Keep native dates separate from observations served to MCP/history.
-    chart.window_days = chart
-        .days
-        .iter()
-        .filter(|day| ctx.noun == AllowanceNoun::Monthly || !day.is_prior_window)
-        .cloned()
-        .collect();
-    let first = chart.days.first()?.date;
-    let last = chart.days.last()?.date;
-    // Most windows span seven days. Grokbot can report six or eight,
-    // so a distant page can land several provider windows away.
-    let width = (last - first).num_days() + 1;
-    let mut extra = std::collections::BTreeSet::new();
-    for date in [start, end] {
-        let delta = if offset == WeekOffset::CURRENT {
-            // An early reset can shorten or extend the live window.
-            if date < first { -1 } else { 0 }
-        } else {
-            (date - first).num_days().div_euclid(width.max(1))
-        };
-        let index = i64::from(offset.get()) + delta;
-        if let Ok(index) = i32::try_from(index) {
-            let other = WeekOffset::new(index);
-            if other != offset {
-                extra.insert(other);
-            }
-        }
+    let mut chart = load(WeekOffset::new(ctx.week_offset))?;
+    if ctx.noun == AllowanceNoun::Weekly {
+        chart.days.retain(|day| !day.is_prior_window);
     }
-    for other in extra {
-        if let Some(neighbor) = load(other) {
-            for mut day in neighbor.days {
-                if offset == WeekOffset::CURRENT {
-                    day.is_prior_window = match ctx.noun {
-                        AllowanceNoun::Weekly => true,
-                        AllowanceNoun::Monthly => ctx
-                            .period_start
-                            .is_some_and(|at| day.date < ctx.calendar.date_of(at)),
-                    };
-                }
-                chart.days.push(day);
-            }
-        }
+    chart.days.truncate(PAGE_DAYS);
+    let last = chart.days.last()?.clone();
+    for offset in 1..=(PAGE_DAYS - chart.days.len()) {
+        let date = last
+            .date
+            .checked_add_days(Days::new(u64::try_from(offset).unwrap_or(0)))?;
+        chart.days.push(DayInput {
+            date,
+            spent: 0.0,
+            is_over_budget: false,
+            tokens: None,
+            ..last.clone()
+        });
     }
-    chart.days.retain(|d| (start..=end).contains(&d.date));
-    // A reset can include a lead-in from the previous window. Keep the
-    // primary window's copy, including its tokens and prior-window flag.
-    chart.days.sort_by_key(|d| d.date);
-    chart.days.dedup_by_key(|d| d.date);
-    chart.week_ending = Some(end);
+    chart.later_days = later_days(ctx, &chart.days);
     Some(chart)
+}
+
+/// Whole days between the last bar and the day the allowance period resets.
+fn later_days(ctx: &ChartContext<'_>, days: &[DayInput]) -> u32 {
+    let (Some(resets_at), Some(last)) = (ctx.resets_at, days.last()) else {
+        return 0;
+    };
+    let between = (ctx.calendar.date_of(resets_at) - last.date).num_days() - 1;
+    u32::try_from(between).unwrap_or(0)
 }

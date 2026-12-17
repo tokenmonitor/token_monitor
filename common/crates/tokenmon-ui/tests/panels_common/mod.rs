@@ -37,9 +37,8 @@ pub fn signed_out() -> ProviderStatus {
 
 pub fn daily(days: Vec<DayInput>) -> DailyBudgetInput {
     DailyBudgetInput {
-        week_ending: None,
-        window_days: Vec::new(),
         days,
+        later_days: 0,
         accent: Srgb::rgb(0.1, 0.2, 0.3),
         noun: AllowanceNoun::Weekly,
         pace: None,

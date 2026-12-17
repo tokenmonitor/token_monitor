@@ -76,8 +76,8 @@ export struct DailyData {
     can-next: bool,
     accent: color,
     bars: [DayBar],
-    window-bars: [DayBar],
-    window-range: string,
+    /// The Forecast view is offered (the live page).
+    can-forecast: bool,
     allowance-used: float,
     footer: string,
 }

@@ -486,14 +486,11 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
         weekly_resets_at: Some(at(2026, 7, 20, 0, 0)),
         daily: days(),
     };
-    // Mon–Wed at 20% per day leaves Thursday and Friday covered.
-    let mut example = daily(week([8., 3., 2., 8., 21., 19., 20.]));
+    // A window of Jul 13 to 19, three days in and 17% over pace: the Forecast
+    // pours the overspend into the last day, then the one before it.
+    let mut example = daily(week([21., 19., 20., 0., 0., 0., 0.]));
     example.accent = ProviderId::Claude.panel_accent();
-    for day in &mut example.days[..4] {
-        day.is_prior_window = true;
-    }
-    example.window_days = week([21., 19., 20., 0., 0., 0., 0.]);
-    for day in &mut example.window_days {
+    for day in &mut example.days {
         day.date += chrono::Duration::days(4);
     }
     example.pace = Some(PaceHeadroom {
@@ -519,8 +516,8 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
         ProviderId::Claude,
     )));
     apply_claude(&window.global::<ui::ClaudeVm>(), &build_claude(&sample, &c));
-    for (full, name) in [(false, "budget_rolling"), (true, "budget_full_week")] {
-        window.global::<ui::PanelChrome>().set_full_week(full);
+    for (forecast, name) in [(false, "budget_usage"), (true, "budget_forecast")] {
+        window.global::<ui::PanelChrome>().set_forecast(forecast);
         let (buf, h) = render(&window, last, |w| w.get_content_height());
         check_and_save(name, &buf, h);
         count += 1;

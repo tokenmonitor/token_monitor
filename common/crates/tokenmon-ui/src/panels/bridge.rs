@@ -8,8 +8,8 @@ use tokenmon_core::{AppTheme, ProviderId, Srgb};
 
 use super::claude_chatgpt::{ChatGptUsage, ClaudePanelVm, ClaudeUsage};
 use super::common::{
-    DailyBudgetVm, DayBarVm, FooterVm, HeaderVm, HoverCardVm, HoverTotalVm, HoverVm, MetricGridVm,
-    ModelsCardVm, PanelVm, TrackVm, UpdatePillVm, geometry,
+    DailyBudgetVm, DayBarVm, FooterVm, ForecastTone, HeaderVm, HoverCardVm, HoverTotalVm, HoverVm,
+    MetricGridVm, ModelsCardVm, PanelVm, TrackVm, UpdatePillVm, geometry,
 };
 use super::gemini::GeminiUsage;
 use super::grok::GrokUsage;
@@ -194,12 +194,24 @@ fn day_hover(h: &HoverVm) -> HoverCardVm {
 /// Kit `DayBar` for one rendered column: the percent is recovered from the
 /// fill height (`min(68, max(6, 68 * pct / 100))` is its own inverse).
 fn day_bar(b: &DayBarVm) -> ui::DayBar {
+    let percent = |height: f64| (height / geometry::STEM_HEIGHT * 100.0) as f32;
+    let forecast = b.forecast.as_ref();
     ui::DayBar {
-        fill_percent: (b.fill_height / geometry::STEM_HEIGHT * 100.0) as f32,
+        fill_percent: percent(b.fill_height),
         show_fill: b.fill_height > 0.0,
         prior_window: b.fill_opacity < 1.0,
         future: b.future,
-        forecast: b.covered.map_or(0, |ok| if ok { 1 } else { -1 }),
+        forecast_fill_percent: forecast.map_or(0.0, |f| percent(f.fill_height)),
+        forecast_show_fill: forecast.is_some_and(|f| f.fill_height > 0.0),
+        forecast_label: forecast.map_or_else(SharedString::new, |f| text(&f.value_label)),
+        forecast_tone: forecast.map_or(-1, |f| match f.tone {
+            ForecastTone::Free => 0,
+            ForecastTone::Partial => 1,
+            ForecastTone::Empty => 2,
+        }),
+        forecast_hover: forecast.map_or_else(ui::HoverCardData::default, |f| {
+            hover_card(&day_hover(&f.hover))
+        }),
         label_percent: text(&b.value_label),
         label_weekday: text(&b.weekday),
         hover: hover_card(&day_hover(&b.hover)),
@@ -251,8 +263,7 @@ fn daily(d: Option<&DailyBudgetVm>) -> ui::DailyData {
             title: SharedString::new(),
             allowance: SharedString::new(),
             range: SharedString::new(),
-            window_range: SharedString::new(),
-            window_bars: model(Vec::new()),
+            can_forecast: false,
             allowance_used: -1.0,
             has_nav: false,
             can_next: false,
@@ -266,8 +277,7 @@ fn daily(d: Option<&DailyBudgetVm>) -> ui::DailyData {
         title: upper(&d.title),
         allowance: opt(d.allowance_text.as_deref()),
         range: text(&d.range_label),
-        window_range: text(&d.window_range),
-        window_bars: model(d.window_bars.iter().map(day_bar).collect()),
+        can_forecast: d.can_forecast,
         allowance_used: d.allowance_used.unwrap_or(-1.0) as f32,
         has_nav: d.has_navigation,
         can_next: d.can_go_next,
