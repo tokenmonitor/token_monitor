@@ -1404,20 +1404,11 @@ msgstr "Lecseréli a kulcsot?"
 msgid "Key operation failed"
 msgstr "A kulcsművelet sikertelen"
 
-msgid "At risk"
-msgstr "Veszélyben"
-
 msgid "Donate"
 msgstr "Támogatás"
 
-msgid "Full week"
-msgstr "Teljes hét"
-
 msgid "Last 7 days"
 msgstr "Utolsó 7 nap"
-
-msgid "On track"
-msgstr "Terv szerint"
 
 msgid "{}M"
 msgstr "{} M"
@@ -1463,3 +1454,15 @@ msgstr "Jelentés sorba állítva"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Megosztja a teljes mai használatot (UTC), a hozzájárulás előtti részt is?"
+
+msgid "Usage"
+msgstr "Használat"
+
+msgid "Forecast"
+msgstr "Előrejelzés"
+
+msgid "Full {}% allowance free"
+msgstr "A teljes {}% keret szabad"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% felhasználva korábbi napokon · {}% maradt"

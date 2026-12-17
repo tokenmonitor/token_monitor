@@ -1,8 +1,8 @@
 //! Daily-budget blending for the monthly Cursor bars (spec 02 section 3.4,
 //! `buildDailyBudgetDays` steps 1 to 6).
 //!
-//! The Monday-to-Sunday bar construction (`buildMondayWeekDays`) belongs to
-//! ws-core-usage; this module produces the per-day values it consumes.
+//! The seven-day page construction (`DailyBudget::build_cycle_week_days`)
+//! belongs to ws-core-usage; this module produces the per-day values it consumes.
 //! Inputs may be extreme (fuzzed): every output value is finite and
 //! non-negative.
 

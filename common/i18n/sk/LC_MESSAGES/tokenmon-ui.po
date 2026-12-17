@@ -1404,20 +1404,11 @@ msgstr "Nahradiť kľúč?"
 msgid "Key operation failed"
 msgstr "Operácia s kľúčom zlyhala"
 
-msgid "At risk"
-msgstr "V ohrození"
-
 msgid "Donate"
 msgstr "Prispieť"
 
-msgid "Full week"
-msgstr "Celý týždeň"
-
 msgid "Last 7 days"
 msgstr "Posledných 7 dní"
-
-msgid "On track"
-msgstr "Podľa plánu"
 
 msgid "{}M"
 msgstr "{} mil."
@@ -1463,3 +1454,15 @@ msgstr "Hlásenie čaká na spracovanie"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Zdieľať celé dnešné využitie (UTC) vrátane času pred udelením súhlasu?"
+
+msgid "Usage"
+msgstr "Využitie"
+
+msgid "Forecast"
+msgstr "Predpoveď"
+
+msgid "Full {}% allowance free"
+msgstr "Celý limit {}% je voľný"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% spotrebované predchádzajúcimi dňami · zostáva {}%"

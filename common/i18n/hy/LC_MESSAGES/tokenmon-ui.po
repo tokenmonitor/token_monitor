@@ -1404,20 +1404,11 @@ msgstr "Փոխարինե՞լ բանալին։"
 msgid "Key operation failed"
 msgstr "Բանալու գործողությունը ձախողվեց"
 
-msgid "At risk"
-msgstr "Վտանգի տակ"
-
 msgid "Donate"
 msgstr "Նվիրաբերել"
 
-msgid "Full week"
-msgstr "Ամբողջ շաբաթը"
-
 msgid "Last 7 days"
 msgstr "Վերջին 7 օրը"
-
-msgid "On track"
-msgstr "Ըստ պլանի"
 
 msgid "{}M"
 msgstr "{} մլն"
@@ -1463,3 +1454,15 @@ msgstr "Հաշվետվությունը հերթում է"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Կիսվե՞լ այսօրվա ամբողջ օգտագործմամբ (UTC), ներառյալ մինչև համաձայնությունը։"
+
+msgid "Usage"
+msgstr "Օգտագործում"
+
+msgid "Forecast"
+msgstr "Կանխատեսում"
+
+msgid "Full {}% allowance free"
+msgstr "Ամբողջ {}% բաժինը ազատ է"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% օգտագործվել է նախորդ օրերին · մնացել է {}%"

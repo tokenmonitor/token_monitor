@@ -1404,20 +1404,11 @@ msgstr "Erstat nøgle?"
 msgid "Key operation failed"
 msgstr "Nøglehandlingen mislykkedes"
 
-msgid "At risk"
-msgstr "I fare"
-
 msgid "Donate"
 msgstr "Donér"
 
-msgid "Full week"
-msgstr "Hele ugen"
-
 msgid "Last 7 days"
 msgstr "Seneste 7 dage"
-
-msgid "On track"
-msgstr "På rette spor"
 
 msgid "{}M"
 msgstr "{} mio."
@@ -1463,3 +1454,15 @@ msgstr "Rapport i kø"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Del hele dagens forbrug (UTC), også fra før du gav samtykke?"
+
+msgid "Usage"
+msgstr "Forbrug"
+
+msgid "Forecast"
+msgstr "Prognose"
+
+msgid "Full {}% allowance free"
+msgstr "Hele kvoten på {}% er ledig"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% brugt af tidligere dage · {}% tilbage"

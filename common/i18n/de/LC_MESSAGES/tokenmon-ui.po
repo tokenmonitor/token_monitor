@@ -1404,20 +1404,11 @@ msgstr "Schlüssel ersetzen?"
 msgid "Key operation failed"
 msgstr "Schlüsselaktion fehlgeschlagen"
 
-msgid "At risk"
-msgstr "Gefährdet"
-
 msgid "Donate"
 msgstr "Spenden"
 
-msgid "Full week"
-msgstr "Ganze Woche"
-
 msgid "Last 7 days"
 msgstr "Letzte 7 Tage"
-
-msgid "On track"
-msgstr "Im Plan"
 
 msgid "{}M"
 msgstr "{} Mio."
@@ -1463,3 +1454,15 @@ msgstr "Bericht in der Warteschlange"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Die gesamte heutige Nutzung (UTC) teilen, auch aus der Zeit vor deiner Zustimmung?"
+
+msgid "Usage"
+msgstr "Nutzung"
+
+msgid "Forecast"
+msgstr "Prognose"
+
+msgid "Full {}% allowance free"
+msgstr "Volles Kontingent von {}% frei"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% von früheren Tagen verbraucht · {}% übrig"

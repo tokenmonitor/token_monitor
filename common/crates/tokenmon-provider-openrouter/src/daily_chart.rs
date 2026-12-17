@@ -17,7 +17,7 @@ use crate::snapshot::{BudgetSource, LimitReset, OpenRouterSnapshot};
 pub enum ChartKind {
     /// A Monday-to-Sunday window of a weekly pool.
     Weekly,
-    /// The last seven days of a monthly pool.
+    /// A seven-day page of a monthly pool, counted from the cycle start.
     Monthly,
     /// Seven independent daily caps; each stem is that day's own limit.
     DailyCap,

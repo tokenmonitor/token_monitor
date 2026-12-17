@@ -1404,20 +1404,11 @@ msgstr "استبدال المفتاح؟"
 msgid "Key operation failed"
 msgstr "فشلت عملية المفتاح"
 
-msgid "At risk"
-msgstr "في خطر"
-
 msgid "Donate"
 msgstr "تبرع"
 
-msgid "Full week"
-msgstr "الأسبوع الكامل"
-
 msgid "Last 7 days"
 msgstr "آخر 7 أيام"
-
-msgid "On track"
-msgstr "ضمن الخطة"
 
 msgid "{}M"
 msgstr "{} مليون"
@@ -1463,3 +1454,15 @@ msgstr "التقرير في قائمة الانتظار"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "هل تريد مشاركة استخدام اليوم بالكامل بتوقيت UTC، بما في ذلك ما قبل موافقتك؟"
+
+msgid "Usage"
+msgstr "الاستخدام"
+
+msgid "Forecast"
+msgstr "التوقعات"
+
+msgid "Full {}% allowance free"
+msgstr "المخصص الكامل {}% متاح"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% استُخدم في الأيام السابقة · {}% متبقٍ"

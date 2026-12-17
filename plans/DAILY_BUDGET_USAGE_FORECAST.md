@@ -1,6 +1,6 @@
 # Daily Budget: Usage and Forecast views
 
-Status: design agreed with Austin on 2026-12-17, not started. Needs agreement from Angel (@gubatron) before code, because it replaces the "Last 7 days / Full week" switch from 1.16.1 and 1.16.4. Applies to the shared UI in `common/`, so macOS, Windows and Linux change together.
+Status: design agreed with Austin on 2026-12-17 and implemented on `feat/budget-actual-forecast`, awaiting review. It replaces the "Last 7 days / Full week" switch from 1.16.1 and 1.16.4, so Angel (@gubatron) needs to agree. Applies to the shared UI in `common/`, so macOS, Windows and Linux change together.
 
 ## Goals
 
@@ -38,11 +38,17 @@ Status: design agreed with Austin on 2026-12-17, not started. Needs agreement fr
   - It cannot be backfilled. Charts fill in from the day the update is installed, and the previous button stays disabled until there is earlier history.
   - An unused window has no fixed reset time (it moves on every check). Until a group is used, its chart shows seven empty bars starting today with "No usage yet", and the first bar becomes the first day of use.
 
+## Decided during the build
+
+- **O1** Cursor, OpenCode and OpenRouter's monthly pools page from the billing date: days 1 to 7, 8 to 14, and so on, with the last page ending on the cycle's last day. Earlier pages continue backwards in whole weeks into the previous cycle.
+- **O2** The Usage / Forecast choice is not saved: it resets to Usage when the app restarts.
+- Gemini's week arrows page every group's chart together. A chart's Previous arrow is disabled until its history reaches back past the page.
+- A page keeps the first seven days of a window the provider reports longer than seven (Grok's reset-morning eighth bar is not charted) and pads a shorter window with empty days after it.
+- The rolling data is gone from the chart. MCP history reads the same pages, so it covers consecutive windows rather than the seven days ending today.
+
 ## Open
 
-- **O1** Cursor and OpenCode are monthly plans. Proposal: seven-day pages counted from the billing date (days 1 to 7, 8 to 14, and so on) instead of Monday to Sunday weeks. Not yet agreed.
-- **O2** Whether the Usage / Forecast choice is saved in settings or resets to Usage on restart. Proposal: in memory only.
-- **O3** Agreement from Angel to retire the rolling "Last 7 days" view. The rolling data stays for MCP and history.
+- **O3** Agreement from Angel to retire the rolling "Last 7 days" view.
 
 ## Review material
 

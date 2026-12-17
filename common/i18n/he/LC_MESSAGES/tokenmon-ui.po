@@ -1404,20 +1404,11 @@ msgstr "להחליף מפתח?"
 msgid "Key operation failed"
 msgstr "פעולת המפתח נכשלה"
 
-msgid "At risk"
-msgstr "בסיכון"
-
 msgid "Donate"
 msgstr "תרומה"
 
-msgid "Full week"
-msgstr "שבוע מלא"
-
 msgid "Last 7 days"
 msgstr "7 ימים אחרונים"
-
-msgid "On track"
-msgstr "בקצב הנכון"
 
 msgid "{}M"
 msgstr "{} מיליון"
@@ -1463,3 +1454,15 @@ msgstr "הדוח בתור"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "לשתף את כל השימוש של היום לפי UTC, כולל לפני מתן ההסכמה?"
+
+msgid "Usage"
+msgstr "שימוש"
+
+msgid "Forecast"
+msgstr "תחזית"
+
+msgid "Full {}% allowance free"
+msgstr "כל המכסה של {}% פנויה"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% נוצלו בימים קודמים · {}% נותרו"

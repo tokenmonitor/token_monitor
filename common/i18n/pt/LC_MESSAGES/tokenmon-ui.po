@@ -1404,20 +1404,11 @@ msgstr "Substituir chave?"
 msgid "Key operation failed"
 msgstr "Falha na operação com a chave"
 
-msgid "At risk"
-msgstr "Em risco"
-
 msgid "Donate"
 msgstr "Doar"
 
-msgid "Full week"
-msgstr "Semana inteira"
-
 msgid "Last 7 days"
 msgstr "Últimos 7 dias"
-
-msgid "On track"
-msgstr "No ritmo certo"
 
 msgid "{}M"
 msgstr "{} mi"
@@ -1463,3 +1454,15 @@ msgstr "Relatório na fila"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Compartilhar todo o uso de hoje (UTC), inclusive antes do consentimento?"
+
+msgid "Usage"
+msgstr "Uso"
+
+msgid "Forecast"
+msgstr "Previsão"
+
+msgid "Full {}% allowance free"
+msgstr "Cota completa de {}% livre"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% usado em dias anteriores · {}% restante"

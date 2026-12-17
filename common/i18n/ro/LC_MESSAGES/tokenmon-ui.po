@@ -1404,20 +1404,11 @@ msgstr "Înlocuiești cheia?"
 msgid "Key operation failed"
 msgstr "Operația cu cheia a eșuat"
 
-msgid "At risk"
-msgstr "În pericol"
-
 msgid "Donate"
 msgstr "Donează"
 
-msgid "Full week"
-msgstr "Toată săptămâna"
-
 msgid "Last 7 days"
 msgstr "Ultimele 7 zile"
-
-msgid "On track"
-msgstr "În grafic"
 
 msgid "{}M"
 msgstr "{} mil."
@@ -1463,3 +1454,15 @@ msgstr "Raport în așteptare"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Partajezi toată utilizarea de azi (UTC), inclusiv cea de dinainte de a-ți da acordul?"
+
+msgid "Usage"
+msgstr "Utilizare"
+
+msgid "Forecast"
+msgstr "Prognoză"
+
+msgid "Full {}% allowance free"
+msgstr "Întreaga alocare de {}% este liberă"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% folosit în zilele anterioare · {}% rămas"

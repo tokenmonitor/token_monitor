@@ -1404,20 +1404,11 @@ msgstr "কী বদলাবেন?"
 msgid "Key operation failed"
 msgstr "কী সংক্রান্ত কাজ ব্যর্থ হয়েছে"
 
-msgid "At risk"
-msgstr "ঝুঁকিতে"
-
 msgid "Donate"
 msgstr "অনুদান দিন"
 
-msgid "Full week"
-msgstr "পুরো সপ্তাহ"
-
 msgid "Last 7 days"
 msgstr "গত ৭ দিন"
-
-msgid "On track"
-msgstr "ঠিক পথে"
 
 msgid "{}M"
 msgstr "{} মিলিয়ন"
@@ -1463,3 +1454,15 @@ msgstr "প্রতিবেদন সারিতে আছে"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "সম্মতি দেওয়ার আগের ব্যবহারসহ আজকের (UTC) সব ব্যবহার শেয়ার করবেন?"
+
+msgid "Usage"
+msgstr "ব্যবহার"
+
+msgid "Forecast"
+msgstr "পূর্বাভাস"
+
+msgid "Full {}% allowance free"
+msgstr "পুরো {}% বরাদ্দ ফাঁকা"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "আগের দিনগুলোতে {}% ব্যবহৃত · {}% বাকি"

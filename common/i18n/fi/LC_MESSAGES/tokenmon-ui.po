@@ -1404,20 +1404,11 @@ msgstr "Korvataanko avain?"
 msgid "Key operation failed"
 msgstr "Avaintoiminto epäonnistui"
 
-msgid "At risk"
-msgstr "Vaarassa"
-
 msgid "Donate"
 msgstr "Lahjoita"
 
-msgid "Full week"
-msgstr "Koko viikko"
-
 msgid "Last 7 days"
 msgstr "Viimeiset 7 pv"
-
-msgid "On track"
-msgstr "Aikataulussa"
 
 msgid "{}M"
 msgstr "{} milj."
@@ -1463,3 +1454,15 @@ msgstr "Raportti on jonossa"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Jaetaanko koko tämän päivän käyttö (UTC), myös ajalta ennen suostumustasi?"
+
+msgid "Usage"
+msgstr "Käyttö"
+
+msgid "Forecast"
+msgstr "Ennuste"
+
+msgid "Full {}% allowance free"
+msgstr "Koko {} %:n osuus on vapaana"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{} % käytetty aiempina päivinä · {} % jäljellä"

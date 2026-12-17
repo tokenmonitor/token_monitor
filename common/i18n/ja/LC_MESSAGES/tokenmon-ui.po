@@ -1404,20 +1404,11 @@ msgstr "鍵を置き換えますか？"
 msgid "Key operation failed"
 msgstr "鍵の操作に失敗しました"
 
-msgid "At risk"
-msgstr "不足の恐れ"
-
 msgid "Donate"
 msgstr "寄付する"
 
-msgid "Full week"
-msgstr "週全体"
-
 msgid "Last 7 days"
 msgstr "過去7日間"
-
-msgid "On track"
-msgstr "順調"
 
 msgid "{}M"
 msgstr "{}百万"
@@ -1463,3 +1454,15 @@ msgstr "レポートは処理待ちです"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "同意前の分も含め、本日（UTC）の使用量をすべて共有しますか？"
+
+msgid "Usage"
+msgstr "使用量"
+
+msgid "Forecast"
+msgstr "予測"
+
+msgid "Full {}% allowance free"
+msgstr "{}% の枠がすべて空いています"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "前日までに {}% 使用 · 残り {}%"

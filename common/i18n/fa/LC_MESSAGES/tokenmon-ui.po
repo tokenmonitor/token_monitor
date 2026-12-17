@@ -1404,20 +1404,11 @@ msgstr "کلید جایگزین شود؟"
 msgid "Key operation failed"
 msgstr "عملیات کلید ناموفق بود"
 
-msgid "At risk"
-msgstr "در خطر"
-
 msgid "Donate"
 msgstr "کمک مالی"
 
-msgid "Full week"
-msgstr "کل هفته"
-
 msgid "Last 7 days"
 msgstr "۷ روز گذشته"
-
-msgid "On track"
-msgstr "طبق برنامه"
 
 msgid "{}M"
 msgstr "{} میلیون"
@@ -1463,3 +1454,15 @@ msgstr "گزارش در صف است"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "تمام مصرف امروز به وقت UTC، حتی پیش از اعلام رضایت، به اشتراک گذاشته شود؟"
+
+msgid "Usage"
+msgstr "مصرف"
+
+msgid "Forecast"
+msgstr "پیش‌بینی"
+
+msgid "Full {}% allowance free"
+msgstr "کل سهم {}% آزاد است"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% در روزهای قبل مصرف شده · {}% باقی مانده"

@@ -1404,20 +1404,11 @@ msgstr "Кілт ауыстырылсын ба?"
 msgid "Key operation failed"
 msgstr "Кілт әрекеті орындалмады"
 
-msgid "At risk"
-msgstr "Қауіп бар"
-
 msgid "Donate"
 msgstr "Қолдау"
 
-msgid "Full week"
-msgstr "Толық апта"
-
 msgid "Last 7 days"
 msgstr "Соңғы 7 күн"
-
-msgid "On track"
-msgstr "Жоспар бойынша"
 
 msgid "{}M"
 msgstr "{} млн"
@@ -1463,3 +1454,15 @@ msgstr "Есеп кезекте"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Келісім бергенге дейінгі уақытты қоса, бүгінгі (UTC) барлық пайдалануды бөлісесіз бе?"
+
+msgid "Usage"
+msgstr "Пайдалану"
+
+msgid "Forecast"
+msgstr "Болжам"
+
+msgid "Full {}% allowance free"
+msgstr "{}% лимиттің барлығы бос"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "Алдыңғы күндері {}% пайдаланылды · {}% қалды"

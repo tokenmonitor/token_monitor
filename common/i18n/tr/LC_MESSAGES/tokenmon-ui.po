@@ -1404,20 +1404,11 @@ msgstr "Anahtar değiştirilsin mi?"
 msgid "Key operation failed"
 msgstr "Anahtar işlemi başarısız"
 
-msgid "At risk"
-msgstr "Risk altında"
-
 msgid "Donate"
 msgstr "Bağış yap"
 
-msgid "Full week"
-msgstr "Tam hafta"
-
 msgid "Last 7 days"
 msgstr "Son 7 gün"
-
-msgid "On track"
-msgstr "Yolunda"
 
 msgid "{}M"
 msgstr "{} Mn"
@@ -1463,3 +1454,15 @@ msgstr "Rapor sıraya alındı"
 
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr "Onayınızdan öncesi de dahil olmak üzere bugünkü tüm kullanım (UTC) paylaşılsın mı?"
+
+msgid "Usage"
+msgstr "Kullanım"
+
+msgid "Forecast"
+msgstr "Tahmin"
+
+msgid "Full {}% allowance free"
+msgstr "Tüm %{} hak boş"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "Önceki günlerde %{} kullanıldı · %{} kaldı"
