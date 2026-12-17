@@ -1418,3 +1418,9 @@ msgstr "ბოლო 7 დღე"
 
 msgid "On track"
 msgstr "გეგმის მიხედვით"
+
+msgid "{}M"
+msgstr "{} მლნ"
+
+msgid "{}B"
+msgstr "{} მლრდ"

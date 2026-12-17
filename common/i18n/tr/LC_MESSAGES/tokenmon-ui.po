@@ -1418,3 +1418,9 @@ msgstr "Son 7 gün"
 
 msgid "On track"
 msgstr "Yolunda"
+
+msgid "{}M"
+msgstr "{} Mn"
+
+msgid "{}B"
+msgstr "{} Mr"

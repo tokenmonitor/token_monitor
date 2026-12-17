@@ -5,6 +5,7 @@
 use std::rc::Rc;
 use std::sync::Arc;
 
+use icu_decimal::{DecimalFormatter, input::Decimal, options::DecimalFormatterOptions};
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 
 use super::model::ExportFormat;
@@ -277,14 +278,58 @@ fn wire_report(w: &Rc<SettingsWindow>, vm: &Arc<SettingsViewModel>) {
     });
 }
 
-fn lines(items: Vec<(String, u64)>) -> ModelRc<generated::UsageLine> {
+// Format once per report language. Never scale chart weights or exported counts.
+struct TokenCounts(Option<DecimalFormatter>);
+
+impl TokenCounts {
+    fn current() -> Self {
+        let formatter = tokenmon_core::i18n::language()
+            .parse::<icu_locale_core::Locale>()
+            .ok()
+            .and_then(|locale| {
+                DecimalFormatter::try_new(locale.into(), DecimalFormatterOptions::default()).ok()
+            });
+        Self(formatter)
+    }
+
+    fn format(&self, count: u64) -> (SharedString, SharedString) {
+        let mut value = Decimal::from(count);
+        let render = |n: &Decimal| {
+            self.0
+                .as_ref()
+                .map_or_else(|| n.to_string(), |f| f.format_to_string(n))
+        };
+        let exact = SharedString::from(render(&value));
+        if count < 1_000_000 {
+            return (exact.clone(), exact);
+        }
+        // Promote at the rounding boundary so the label never says 1,000M.
+        let billions = count >= 999_995_000;
+        value.multiply_pow10(if billions { -9 } else { -6 });
+        value.round(-2);
+        value.trim_end();
+        let number = render(&value);
+        let short = if billions {
+            tokenmon_core::tr!("{}B", number)
+        } else {
+            tokenmon_core::tr!("{}M", number)
+        };
+        (short.into(), exact)
+    }
+}
+
+fn lines(counts: &TokenCounts, items: Vec<(String, u64)>) -> ModelRc<generated::UsageLine> {
     let max = items.iter().map(|(_, n)| *n).max().unwrap_or(1).max(1);
     let rows: Vec<_> = items
         .into_iter()
-        .map(|(label, n)| generated::UsageLine {
-            label: label.replace(char::is_control, " ").into(),
-            count: n.to_string().into(),
-            fraction: n as f32 / max as f32,
+        .map(|(label, n)| {
+            let (count, exact) = counts.format(n);
+            generated::UsageLine {
+                label: label.replace(char::is_control, " ").into(),
+                count,
+                exact,
+                fraction: n as f32 / max as f32,
+            }
         })
         .collect();
     ModelRc::new(VecModel::from(rows))
@@ -315,8 +360,12 @@ fn update_report(w: &SettingsWindow, vm: &SettingsViewModel) {
         .saturating_mul(PAGE);
     w.set_archive_failed(failed);
     w.set_has_older(data.trend.len() > offset.saturating_add(PAGE));
-    w.set_token_total(data.total.to_string().into());
+    let counts = TokenCounts::current();
+    let (total, exact) = counts.format(data.total);
+    w.set_token_total(total);
+    w.set_exact_total(exact);
     w.set_trend(lines(
+        &counts,
         data.trend
             .into_iter()
             .rev()
@@ -325,7 +374,7 @@ fn update_report(w: &SettingsWindow, vm: &SettingsViewModel) {
             .map(|(date, n)| (date.to_string(), n))
             .collect(),
     ));
-    w.set_top_models(lines(data.models.into_iter().take(5).collect()));
+    w.set_top_models(lines(&counts, data.models.into_iter().take(5).collect()));
 }
 
 fn update_board(w: &SettingsWindow, vm: &SettingsViewModel) {

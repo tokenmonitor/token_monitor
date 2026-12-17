@@ -1418,3 +1418,9 @@ msgstr "Pēdējās 7 dienas"
 
 msgid "On track"
 msgstr "Pēc plāna"
+
+msgid "{}M"
+msgstr "{} milj."
+
+msgid "{}B"
+msgstr "{} mljrd."

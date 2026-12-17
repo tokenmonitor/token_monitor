@@ -1418,3 +1418,9 @@ msgstr "গত ৭ দিন"
 
 msgid "On track"
 msgstr "ঠিক পথে"
+
+msgid "{}M"
+msgstr "{} মিলিয়ন"
+
+msgid "{}B"
+msgstr "{} বিলিয়ন"

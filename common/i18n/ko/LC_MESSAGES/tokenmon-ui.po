@@ -1418,3 +1418,9 @@ msgstr "최근 7일"
 
 msgid "On track"
 msgstr "순조로움"
+
+msgid "{}M"
+msgstr "{}백만"
+
+msgid "{}B"
+msgstr "{}십억"

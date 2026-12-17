@@ -1418,3 +1418,9 @@ msgstr "Seneste 7 dage"
 
 msgid "On track"
 msgstr "På rette spor"
+
+msgid "{}M"
+msgstr "{} mio."
+
+msgid "{}B"
+msgstr "{} mia."

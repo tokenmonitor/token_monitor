@@ -9,7 +9,24 @@ import { Flags } from "../components/flags.slint";
 export struct UsageLine {
     label: string,
     count: string,
+    exact: string,
     fraction: float,
+}
+
+component TokenCount inherits Rectangle {
+    in property <string> compact;
+    in property <string> exact;
+    in property <bool> bold;
+    width: max(110px, digits.preferred-width);
+    accessible-role: text;
+    accessible-label: root.exact;
+    digits := Text {
+        text: touch.has-hover ? root.exact : root.compact;
+        font-weight: root.bold ? 700 : 400;
+        horizontal-alignment: right;
+        vertical-alignment: center;
+    }
+    touch := TouchArea { }
 }
 
 component UsageBar inherits HorizontalLayout {
@@ -34,12 +51,7 @@ component UsageBar inherits HorizontalLayout {
             background: #3984df;
         }
     }
-    Text {
-        width: 110px;
-        horizontal-alignment: right;
-        vertical-alignment: center;
-        text: root.item.count;
-    }
+    TokenCount { compact: root.item.count; exact: root.item.exact; }
 }
 
 export struct ToggleRowData {
@@ -458,6 +470,7 @@ export component SettingsWindow inherits Window {
     in property <[UsageLine]> trend;
     in property <[UsageLine]> top-models;
     in property <string> token-total;
+    in property <string> exact-total;
     in property <bool> archive-failed;
     in property <string> token-error;
     in-out property <int> report-provider: 0;
@@ -1015,7 +1028,7 @@ export component SettingsWindow inherits Window {
                     }
                     if root.trend.length > 0: Row {
                         Text { text: @tr("Total tokens"); horizontal-stretch: 1; vertical-alignment: center; }
-                        Text { text: root.token-total; font-weight: 700; vertical-alignment: center; }
+                        TokenCount { compact: root.token-total; exact: root.exact-total; bold: true; }
                         Button {
                             text: "‹";
                             enabled: root.has-older;

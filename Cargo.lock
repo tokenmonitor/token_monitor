@@ -2922,6 +2922,7 @@ dependencies = [
  "icu_locale_fallback",
  "icu_plurals",
  "icu_provider",
+ "serde",
  "writeable",
  "zerovec",
 ]
@@ -6806,6 +6807,8 @@ name = "tokenmon-ui"
 version = "1.16.4"
 dependencies = [
  "chrono",
+ "icu_decimal",
+ "icu_locale_core",
  "png 0.17.16",
  "rfd",
  "slint",

@@ -1418,3 +1418,9 @@ msgstr "Síðustu 7 dagar"
 
 msgid "On track"
 msgstr "Á áætlun"
+
+msgid "{}M"
+msgstr "{} millj."
+
+msgid "{}B"
+msgstr "{} ma."

@@ -1418,3 +1418,9 @@ msgstr "Viimased 7 päeva"
 
 msgid "On track"
 msgstr "Plaanipärane"
+
+msgid "{}M"
+msgstr "{} mln"
+
+msgid "{}B"
+msgstr "{} mld"

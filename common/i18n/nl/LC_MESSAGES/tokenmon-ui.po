@@ -1418,3 +1418,9 @@ msgstr "Laatste 7 dagen"
 
 msgid "On track"
 msgstr "Op schema"
+
+msgid "{}M"
+msgstr "{} mln."
+
+msgid "{}B"
+msgstr "{} mld."

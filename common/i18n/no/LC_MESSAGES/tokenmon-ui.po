@@ -1418,3 +1418,9 @@ msgstr "Siste 7 dager"
 
 msgid "On track"
 msgstr "I rute"
+
+msgid "{}M"
+msgstr "{} mill."
+
+msgid "{}B"
+msgstr "{} mrd."

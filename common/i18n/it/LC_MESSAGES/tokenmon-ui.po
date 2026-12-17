@@ -1418,3 +1418,9 @@ msgstr "Ultimi 7 giorni"
 
 msgid "On track"
 msgstr "In linea"
+
+msgid "{}M"
+msgstr "{} mln"
+
+msgid "{}B"
+msgstr "{} mld"

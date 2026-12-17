@@ -1418,3 +1418,9 @@ msgstr "Соңғы 7 күн"
 
 msgid "On track"
 msgstr "Жоспар бойынша"
+
+msgid "{}M"
+msgstr "{} млн"
+
+msgid "{}B"
+msgstr "{} млрд"

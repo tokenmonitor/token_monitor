@@ -1418,3 +1418,9 @@ msgstr "Последни 7 дни"
 
 msgid "On track"
 msgstr "По план"
+
+msgid "{}M"
+msgstr "{} млн."
+
+msgid "{}B"
+msgstr "{} млрд."

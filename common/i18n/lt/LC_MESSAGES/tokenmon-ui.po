@@ -1418,3 +1418,9 @@ msgstr "Pastarosios 7 d."
 
 msgid "On track"
 msgstr "Pagal planą"
+
+msgid "{}M"
+msgstr "{} mln."
+
+msgid "{}B"
+msgstr "{} mlrd."

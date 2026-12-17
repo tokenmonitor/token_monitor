@@ -23,6 +23,8 @@ tokenmon-provider-openrouter = { workspace = true }
 tokenmon-provider-gemini = { workspace = true }
 tiny-skia = { workspace = true }
 chrono = { workspace = true }
+icu_decimal = { workspace = true }
+icu_locale_core = { workspace = true }
 slint = { workspace = true, features = ["std", "compat-1-18", "image-default-formats", "renderer-software", "backend-winit", "software-renderer-systemfonts"] }
 rfd = { workspace = true, features = ["xdg-portal", "pollster", "common-controls-v6"] }
 

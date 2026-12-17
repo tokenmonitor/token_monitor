@@ -1418,3 +1418,9 @@ msgstr "7 ימים אחרונים"
 
 msgid "On track"
 msgstr "בקצב הנכון"
+
+msgid "{}M"
+msgstr "{} מיליון"
+
+msgid "{}B"
+msgstr "{} מיליארד"

@@ -170,6 +170,30 @@ fn data_controls() {
             );
         }
     }
+    w.set_report_provider(0);
+    w.set_report_period(0);
+    let mut tokens = f.host.tokens.lock().unwrap();
+    tokens.truncate(1);
+    drop(tokens);
+    for (lang, count, label, exact) in [
+        ("en", 33_671_870_300, "33.67B", "33,671,870,300"),
+        ("en", 14_932_044, "14.93M", "14,932,044"),
+        ("en", 1_000_000, "1M", "1,000,000"),
+        ("en", 999_995_000, "1B", "999,995,000"),
+        ("de", 1_234_567_890, "1,23\u{a0}Mrd.", "1.234.567.890"),
+        ("es", 685_350, "685.350", "685.350"),
+        ("hi", 685_350, "6,85,350", "6,85,350"),
+    ] {
+        f.host.tokens.lock().unwrap()[0].tokens = count;
+        tokenmon_core::i18n::with_language(lang, || w.invoke_update_report());
+        assert_eq!(w.get_token_total().as_str(), label);
+        assert_eq!(w.get_exact_total().as_str(), exact);
+        for rows in [w.get_trend(), w.get_top_models()] {
+            let row = rows.row_data(0).unwrap();
+            assert_eq!(row.count.as_str(), label);
+            assert_eq!(row.exact.as_str(), exact);
+        }
+    }
     w.invoke_export_tokens("unknown".into());
     w.invoke_export_tokens("csv".into());
     assert_eq!(f.dialog.requested.lock().unwrap().len(), 1);

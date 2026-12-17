@@ -1418,3 +1418,9 @@ msgstr "Últimos 7 dias"
 
 msgid "On track"
 msgstr "No ritmo certo"
+
+msgid "{}M"
+msgstr "{} mi"
+
+msgid "{}B"
+msgstr "{} bi"

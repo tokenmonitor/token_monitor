@@ -146,11 +146,11 @@ fn test_each_tab_renders_offscreen() {
     }
     win.invoke_update_report();
     assert!(win.get_has_older());
-    assert_eq!(win.get_token_total().as_str(), "685350");
+    assert_eq!(win.get_token_total().as_str(), "685,350");
     win.set_report_provider(1);
     win.set_report_period(2);
     win.invoke_update_report();
-    assert_eq!(win.get_token_total().as_str(), "380750");
+    assert_eq!(win.get_token_total().as_str(), "380,750");
     assert!(!win.get_has_older());
     win.set_report_provider(0);
     win.set_report_period(0);

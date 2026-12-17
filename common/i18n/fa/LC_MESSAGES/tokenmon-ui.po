@@ -1418,3 +1418,9 @@ msgstr "۷ روز گذشته"
 
 msgid "On track"
 msgstr "طبق برنامه"
+
+msgid "{}M"
+msgstr "{} میلیون"
+
+msgid "{}B"
+msgstr "{} میلیارد"

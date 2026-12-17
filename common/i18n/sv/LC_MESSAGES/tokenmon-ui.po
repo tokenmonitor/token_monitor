@@ -1418,3 +1418,9 @@ msgstr "Senaste 7 dagar"
 
 msgid "On track"
 msgstr "Enligt plan"
+
+msgid "{}M"
+msgstr "{} mn"
+
+msgid "{}B"
+msgstr "{} md"

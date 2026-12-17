@@ -1418,3 +1418,9 @@ msgstr "Oxirgi 7 kun"
 
 msgid "On track"
 msgstr "Reja bo‘yicha"
+
+msgid "{}M"
+msgstr "{} mln"
+
+msgid "{}B"
+msgstr "{} mlrd"

@@ -1418,3 +1418,9 @@ msgstr "Utolsó 7 nap"
 
 msgid "On track"
 msgstr "Terv szerint"
+
+msgid "{}M"
+msgstr "{} M"
+
+msgid "{}B"
+msgstr "{} Mrd"

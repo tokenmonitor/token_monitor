@@ -1418,3 +1418,9 @@ msgstr "Τελευταίες 7 ημέρες"
 
 msgid "On track"
 msgstr "Εντός στόχου"
+
+msgid "{}M"
+msgstr "{} εκ."
+
+msgid "{}B"
+msgstr "{} δισ."

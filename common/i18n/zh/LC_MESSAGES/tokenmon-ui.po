@@ -1418,3 +1418,9 @@ msgstr "最近 7 天"
 
 msgid "On track"
 msgstr "进度正常"
+
+msgid "{}M"
+msgstr "{}百万"
+
+msgid "{}B"
+msgstr "{}十亿"

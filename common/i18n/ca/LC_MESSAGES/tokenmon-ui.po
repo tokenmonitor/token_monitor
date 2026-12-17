@@ -1418,3 +1418,9 @@ msgstr "Últims 7 dies"
 
 msgid "On track"
 msgstr "Al ritme previst"
+
+msgid "{}M"
+msgstr "{} M"
+
+msgid "{}B"
+msgstr "{} mil M"

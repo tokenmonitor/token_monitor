@@ -1418,3 +1418,9 @@ msgstr "Ultimele 7 zile"
 
 msgid "On track"
 msgstr "În grafic"
+
+msgid "{}M"
+msgstr "{} mil."
+
+msgid "{}B"
+msgstr "{} mld."

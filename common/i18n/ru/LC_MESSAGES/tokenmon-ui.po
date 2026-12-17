@@ -1418,3 +1418,9 @@ msgstr "За 7 дней"
 
 msgid "On track"
 msgstr "По плану"
+
+msgid "{}M"
+msgstr "{} млн"
+
+msgid "{}B"
+msgstr "{} млрд"

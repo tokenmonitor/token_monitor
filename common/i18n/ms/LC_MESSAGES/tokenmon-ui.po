@@ -1418,3 +1418,9 @@ msgstr "7 hari terakhir"
 
 msgid "On track"
 msgstr "Mengikut rancangan"
+
+msgid "{}M"
+msgstr "{} J"
+
+msgid "{}B"
+msgstr "{} B"

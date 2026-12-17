@@ -1418,3 +1418,9 @@ msgstr "पिछले 7 दिन"
 
 msgid "On track"
 msgstr "सही गति"
+
+msgid "{}M"
+msgstr "{} मिलियन"
+
+msgid "{}B"
+msgstr "{} बिलियन"

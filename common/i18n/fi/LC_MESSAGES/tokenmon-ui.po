@@ -1418,3 +1418,9 @@ msgstr "Viimeiset 7 pv"
 
 msgid "On track"
 msgstr "Aikataulussa"
+
+msgid "{}M"
+msgstr "{} milj."
+
+msgid "{}B"
+msgstr "{} mrd."

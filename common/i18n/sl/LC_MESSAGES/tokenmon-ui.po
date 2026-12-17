@@ -1418,3 +1418,9 @@ msgstr "Zadnjih 7 dni"
 
 msgid "On track"
 msgstr "Po načrtu"
+
+msgid "{}M"
+msgstr "{} mio."
+
+msgid "{}B"
+msgstr "{} mrd."
