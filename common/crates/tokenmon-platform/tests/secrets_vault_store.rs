@@ -6,8 +6,8 @@ use std::sync::{Arc, Mutex};
 
 use tempfile::TempDir;
 use tokenmon_platform::secrets::{
-    FakeEncryptor, PENDING_FILE_NAME, VAULT_FILE_NAME, Vault, VaultBacking, VaultStore,
-    VaultStoreError, decode_payload,
+    FakeEncryptor, PENDING_FILE_NAME, PrimedStore, VAULT_FILE_NAME, Vault, VaultBacking,
+    VaultStore, VaultStoreError, decode_payload,
 };
 use zeroize::Zeroizing;
 
@@ -245,4 +245,56 @@ fn a_store_that_does_not_confirm_saves_is_read_back() {
     let vault = Vault::with_store(dir.path(), store.clone());
     assert!(vault.set("one", "a"));
     assert_eq!(store.loads(), 2);
+}
+
+/// A primed read serves the vault's first load without reaching the store
+/// again; later loads, and loads after a save, read the store.
+#[test]
+fn a_primed_read_serves_the_first_load_once() {
+    let store = PrimedStore::new(CountingStore::default());
+    store.save(b"payload").unwrap();
+    store.prime().unwrap();
+    assert_eq!(
+        store.load().unwrap().as_deref().map(Vec::as_slice),
+        Some(&b"payload"[..])
+    );
+    assert_eq!(store.inner().loads(), 1);
+    store.load().unwrap();
+    assert_eq!(store.inner().loads(), 2);
+    store.prime().unwrap();
+    store.save(b"newer").unwrap();
+    assert_eq!(
+        store.load().unwrap().as_deref().map(Vec::as_slice),
+        Some(&b"newer"[..])
+    );
+    assert_eq!(store.location(), "counting");
+    assert!(!store.confirms_saves());
+}
+
+/// A failed priming read is not kept: the vault's first load asks again,
+/// which gives the user a second chance at the password prompt.
+#[test]
+fn a_failed_priming_read_is_not_kept() {
+    let inner = CountingStore::default();
+    *inner.fail_load.lock().unwrap() = true;
+    let store = PrimedStore::new(inner);
+    assert!(store.prime().is_err());
+    assert!(store.load().is_err());
+}
+
+/// The vault over a primed store reads the store once in all: the priming
+/// read, which its first load reuses.
+#[test]
+fn the_vault_reuses_a_primed_read() {
+    let dir = TempDir::new().unwrap();
+    let store = Arc::new(PrimedStore::new(CountingStore {
+        confirms: true,
+        ..CountingStore::default()
+    }));
+    store.prime().unwrap();
+    let vault = Vault::with_store(dir.path(), store.clone());
+    assert!(vault.set("one", "a"));
+    assert_eq!(vault.value("a").as_deref(), Some("one"));
+    assert!(store.confirms_saves());
+    assert_eq!(store.inner().loads(), 1);
 }
