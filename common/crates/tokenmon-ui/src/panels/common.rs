@@ -1034,16 +1034,20 @@ pub fn grok_range_label(first: NaiveDate, last: NaiveDate) -> String {
 /// which a day with nothing left still counts as having some left.
 const FORECAST_EPSILON: f64 = 0.05;
 
-/// The Forecast of the days still to come: the overspend so far (the pool
-/// used beyond the allowance earned through today) pours into the days ahead,
-/// the last day of the period first. A monthly page's later days take it
-/// before any bar does. Nothing pours while the pool is on pace.
+/// The Forecast of the days still to come: the overspend so far pours into
+/// the days ahead, the last day of the period first. The overspend assumes
+/// today uses at least its full allowance: it is the pool used before today
+/// beyond the allowance earned before today, plus whatever today uses beyond
+/// its own allowance. A monthly page's later days take it before any bar
+/// does. Nothing pours while the pool is on pace.
 fn forecast_bars(input: &DailyBudgetInput, today: NaiveDate) -> Vec<Option<ForecastBar>> {
     let mut bars = vec![None; input.days.len()];
     if !input.show_live_footer {
         return bars;
     }
-    let overspend = input.pace.map_or(0.0, |p| (-p.headroom_today).max(0.0));
+    let overspend = input.pace.map_or(0.0, |p| {
+        (today_unspent(input, today) - p.headroom_today).max(0.0)
+    });
     let later = input
         .days
         .last()
@@ -1061,6 +1065,16 @@ fn forecast_bars(input: &DailyBudgetInput, today: NaiveDate) -> Vec<Option<Forec
         *slot = Some(forecast_bar(day, used_up));
     }
     bars
+}
+
+/// The part of today's allowance not used yet (0 when today has no bar in the
+/// current window or is already past its allowance).
+fn today_unspent(input: &DailyBudgetInput, today: NaiveDate) -> f64 {
+    input
+        .days
+        .iter()
+        .find(|d| d.date == today && !d.is_prior_window)
+        .map_or(0.0, |d| (d.budget - d.spent).max(0.0))
 }
 
 fn forecast_bar(day: &DayInput, used_up: f64) -> ForecastBar {

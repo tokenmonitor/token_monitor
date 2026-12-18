@@ -443,3 +443,39 @@ fn forecast_is_only_for_the_live_page_and_days_with_an_allowance() {
     assert!(vm.bars.iter().all(|b| b.forecast.is_none()));
     assert_eq!(vm.allowance_used, None);
 }
+
+/// Behind pace before today yet with some of today's allowance left: the
+/// Forecast still pours the earlier overspend into the last day, and only
+/// today's spend beyond its own allowance adds to it.
+#[test]
+fn forecast_pours_earlier_overspend_while_today_has_room() {
+    let daily_share = 100.0 / 7.0;
+    let pace_for = |consumed: f64| PaceHeadroom {
+        daily_budget: daily_share,
+        earned: 6.0 * daily_share,
+        period_consumed: consumed,
+        headroom_today: 6.0 * daily_share - consumed,
+        resets_at: Some(at(2026, 7, 16, 0, 0)),
+    };
+    let mut c = ctx();
+    c.now = at(2026, 7, 14, 12, 0);
+    let last_day = |today_spent: f64| {
+        let mut input = daily(week([9., 17., 18., 18., 14., today_spent, 0.]));
+        input.pace = Some(pace_for(76.0 + today_spent));
+        let vm = build_daily_budget(&input, &c).unwrap();
+        vm.bars[6].forecast.clone().expect("a day to come")
+    };
+    // 76% used against 71.4% earned before today: 4.6% of Saturday is gone.
+    let earlier = 76.0 - 5.0 * daily_share;
+    for today_spent in [0.0, 9.7] {
+        let bar = last_day(today_spent);
+        assert_eq!(bar.tone, ForecastTone::Partial);
+        assert_eq!(bar.value_label, "5%");
+        assert!((bar.fill_height - 68.0 * earlier / daily_share).abs() < 1e-9);
+    }
+    // Today 20% against its 14.3%: the extra 5.7% eats further into Saturday.
+    let bar = last_day(20.0);
+    let used_up = earlier + (20.0 - daily_share);
+    assert!((bar.fill_height - 68.0 * used_up / daily_share).abs() < 1e-9);
+    assert_eq!(bar.value_label, "10%");
+}
