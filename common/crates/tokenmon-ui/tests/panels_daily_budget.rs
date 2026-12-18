@@ -344,16 +344,16 @@ fn forecast_pours_overspend_into_the_last_day_first() {
         (forecast(6), forecast(5), forecast(4), forecast(3));
     assert_eq!(last.tone, ForecastTone::Empty);
     assert_eq!(last.fill_height, 68.0);
-    assert_eq!(last.value_label, "0%");
+    assert_eq!(last.value_label, "14%");
     assert_eq!(before.tone, ForecastTone::Partial);
     // 17.14 of overspend, less the last day's 14.29, leaves 2.86 of this day used up.
     let used_up = (60.0 - 300.0 / 7.0) - 100.0 / 7.0;
     assert!((before.fill_height - 68.0 * used_up / (100.0 / 7.0)).abs() < 1e-9);
-    assert_eq!(before.value_label, "11%");
+    assert_eq!(before.value_label, "3%");
     for bar in [first_free, second_free] {
         assert_eq!(bar.tone, ForecastTone::Free);
         assert_eq!(bar.fill_height, 0.0);
-        assert_eq!(bar.value_label, "14%");
+        assert_eq!(bar.value_label, "0%");
     }
     assert_eq!(vm.allowance_used, Some(1.0));
 }

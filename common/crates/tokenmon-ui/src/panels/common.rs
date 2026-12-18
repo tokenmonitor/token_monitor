@@ -855,7 +855,7 @@ pub enum ForecastTone {
 pub struct ForecastBar {
     /// Fill height in px for the part already used up (0 = no fill).
     pub fill_height: f64,
-    /// `N%` still free that day.
+    /// `N%` of the day already used up by earlier days (`0%` when it is clear).
     pub value_label: String,
     /// How much of the day is used up.
     pub tone: ForecastTone,
@@ -1087,7 +1087,7 @@ fn forecast_bar(day: &DayInput, used_up: f64) -> ForecastBar {
         } else {
             0.0
         },
-        value_label: format::percent_label(free),
+        value_label: format::percent_label(used_up),
         tone,
         hover: HoverVm {
             title: day.date.format("%A, %b %-d").to_string(),

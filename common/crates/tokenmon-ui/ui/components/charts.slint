@@ -320,7 +320,7 @@ component DayColumn inherits VerticalLayout {
         height: 32px;
         spacing: 1px;
         alignment: center;
-        opacity: root.day.future ? (root.forecasting ? 0.9 : 0.5) : 1;
+        opacity: root.day.future ? (root.forecasting && root.day.forecast-tone != 0 ? 0.9 : 0.5) : 1;
         Text {
             text: root.forecasting ? root.day.forecast-label : root.day.label-percent;
             height: 13px;
@@ -330,7 +330,7 @@ component DayColumn inherits VerticalLayout {
             font-size: Typo.micro-size;
             font-weight: Typo.semibold;
             color: !root.forecasting ? Theme.primary
-                : root.day.forecast-tone == 0 ? Theme.budget-good
+                : root.day.forecast-tone == 0 ? Theme.secondary
                 : root.day.forecast-tone == 1 ? Theme.budget-warning : Theme.budget-risk;
             horizontal-alignment: center;
             overflow: elide;
