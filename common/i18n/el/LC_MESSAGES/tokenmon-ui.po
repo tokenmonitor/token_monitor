@@ -1466,3 +1466,9 @@ msgstr "Όλο το όριο {}% είναι διαθέσιμο"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% χρησιμοποιήθηκε από προηγούμενες ημέρες · {}% απομένει"
+
+msgid "Available in {}"
+msgstr "Διαθέσιμο σε {}"
+
+msgid "Send leaderboard report"
+msgstr "Αποστολή αναφοράς κατάταξης"

@@ -1466,3 +1466,9 @@ msgstr "{}% 的额度全部可用"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "此前几天已用 {}% · 剩余 {}%"
+
+msgid "Available in {}"
+msgstr "{} 后可用"
+
+msgid "Send leaderboard report"
+msgstr "发送排行榜报告"

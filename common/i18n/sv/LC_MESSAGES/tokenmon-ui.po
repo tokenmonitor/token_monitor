@@ -1466,3 +1466,9 @@ msgstr "Hela kvoten på {} % är ledig"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{} % använt av tidigare dagar · {} % kvar"
+
+msgid "Available in {}"
+msgstr "Tillgänglig om {}"
+
+msgid "Send leaderboard report"
+msgstr "Skicka rapport till topplistan"

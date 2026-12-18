@@ -1466,3 +1466,9 @@ msgstr "पूरा {}% कोटा खाली है"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "पिछले दिनों में {}% उपयोग हुआ · {}% बचा"
+
+msgid "Available in {}"
+msgstr "{} में उपलब्ध"
+
+msgid "Send leaderboard report"
+msgstr "लीडरबोर्ड रिपोर्ट भेजें"

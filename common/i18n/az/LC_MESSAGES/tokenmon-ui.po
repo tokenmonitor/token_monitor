@@ -1466,3 +1466,9 @@ msgstr "Tam {}% limit boşdur"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "Əvvəlki günlərdə {}% istifadə olunub · {}% qalıb"
+
+msgid "Available in {}"
+msgstr "{} sonra əlçatan olacaq"
+
+msgid "Send leaderboard report"
+msgstr "Liderlər cədvəli hesabatını göndər"

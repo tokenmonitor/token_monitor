@@ -1466,3 +1466,9 @@ msgstr "E gjithë kuota prej {}% është e lirë"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% e përdorur nga ditët e mëparshme · {}% mbetet"
+
+msgid "Available in {}"
+msgstr "E disponueshme pas {}"
+
+msgid "Send leaderboard report"
+msgstr "Dërgo raportin e renditjes"

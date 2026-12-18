@@ -1466,3 +1466,9 @@ msgstr "Celý limit {}% je volný"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% spotřebováno dřívějšími dny · {}% zbývá"
+
+msgid "Available in {}"
+msgstr "Dostupné za {}"
+
+msgid "Send leaderboard report"
+msgstr "Odeslat hlášení do žebříčku"

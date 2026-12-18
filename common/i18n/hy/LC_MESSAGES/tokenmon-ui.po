@@ -1466,3 +1466,9 @@ msgstr "Ամբողջ {}% բաժինը ազատ է"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% օգտագործվել է նախորդ օրերին · մնացել է {}%"
+
+msgid "Available in {}"
+msgstr "Հասանելի կլինի {} հետո"
+
+msgid "Send leaderboard report"
+msgstr "Ուղարկել առաջատարների աղյուսակի հաշվետվությունը"

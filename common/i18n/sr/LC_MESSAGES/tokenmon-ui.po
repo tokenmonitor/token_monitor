@@ -1466,3 +1466,9 @@ msgstr "Цела квота од {}% је слободна"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% потрошено претходних дана · преостаје {}%"
+
+msgid "Available in {}"
+msgstr "Доступно за {}"
+
+msgid "Send leaderboard report"
+msgstr "Пошаљи извештај за ранг-листу"

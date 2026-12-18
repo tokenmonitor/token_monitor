@@ -1466,3 +1466,9 @@ msgstr "Seluruh peruntukan {}% masih bebas"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% digunakan oleh hari sebelumnya · {}% berbaki"
+
+msgid "Available in {}"
+msgstr "Tersedia dalam {}"
+
+msgid "Send leaderboard report"
+msgstr "Hantar laporan papan pendahulu"

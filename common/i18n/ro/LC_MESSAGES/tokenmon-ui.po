@@ -1466,3 +1466,9 @@ msgstr "Întreaga alocare de {}% este liberă"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% folosit în zilele anterioare · {}% rămas"
+
+msgid "Available in {}"
+msgstr "Disponibil în {}"
+
+msgid "Send leaderboard report"
+msgstr "Trimite raportul pentru clasament"

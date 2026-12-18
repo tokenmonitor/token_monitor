@@ -283,6 +283,12 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
         let (buf, h) = render(&w, last, |w| w.get_content_height());
         check_and_save(name, &buf, h);
         count += 1;
+        // The leaderboard button beside the heart, available and cooling down.
+        for (suffix, wait) in [("board_ready", 0), ("board_cooling", 185)] {
+            tokenmon_ui::panels::bridge::apply_board(&w, Some(wait));
+            let (buf, h) = render(&w, last, |w| w.get_content_height());
+            check_and_save(&format!("{name}_{suffix}"), &buf, h);
+        }
     }
 
     // Gemini: two groups, the first with a long model list that wraps to three lines.

@@ -1466,3 +1466,9 @@ msgstr "Visa {} % kvota ir brīva"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{} % izmantots iepriekšējās dienās · atlicis {} %"
+
+msgid "Available in {}"
+msgstr "Pieejams pēc {}"
+
+msgid "Send leaderboard report"
+msgstr "Sūtīt līderu saraksta atskaiti"

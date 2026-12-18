@@ -1466,3 +1466,9 @@ msgstr "Tüm %{} hak boş"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "Önceki günlerde %{} kullanıldı · %{} kaldı"
+
+msgid "Available in {}"
+msgstr "{} sonra kullanılabilir"
+
+msgid "Send leaderboard report"
+msgstr "Lider tablosu raporunu gönder"

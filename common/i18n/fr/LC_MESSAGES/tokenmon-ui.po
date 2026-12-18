@@ -1466,3 +1466,9 @@ msgstr "Quota complet de {}% disponible"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% utilisé les jours précédents · {}% restant"
+
+msgid "Available in {}"
+msgstr "Disponible dans {}"
+
+msgid "Send leaderboard report"
+msgstr "Envoyer le rapport au classement"

@@ -1466,3 +1466,9 @@ msgstr "โควตาเต็ม {}% ว่างอยู่"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "ใช้ไปแล้ว {}% ในวันก่อนหน้า · เหลือ {}%"
+
+msgid "Available in {}"
+msgstr "ใช้ได้ในอีก {}"
+
+msgid "Send leaderboard report"
+msgstr "ส่งรายงานไปยังกระดานผู้นำ"

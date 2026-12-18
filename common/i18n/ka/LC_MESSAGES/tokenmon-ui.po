@@ -1466,3 +1466,9 @@ msgstr "მთელი {}% ლიმიტი თავისუფალია
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% გამოყენებულია წინა დღეებში · დარჩა {}%"
+
+msgid "Available in {}"
+msgstr "ხელმისაწვდომი იქნება {}-ში"
+
+msgid "Send leaderboard report"
+msgstr "ლიდერბორდის ანგარიშის გაგზავნა"

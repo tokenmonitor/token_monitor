@@ -1466,3 +1466,9 @@ msgstr "Целият дял от {}% е свободен"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% използвани от предишни дни · {}% остават"
+
+msgid "Available in {}"
+msgstr "Достъпно след {}"
+
+msgid "Send leaderboard report"
+msgstr "Изпрати отчет за класацията"

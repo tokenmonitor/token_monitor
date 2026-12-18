@@ -117,6 +117,9 @@ pub enum Action {
     OpenDownloadPage,
     /// Open this URL in the default browser.
     OpenUrl(&'static str),
+    /// Send today's leaderboard report ([`App::send_leaderboard_report`](crate::app::App::send_leaderboard_report)),
+    /// then redraw so the button shows its cooldown.
+    SendLeaderboardReport,
 }
 
 /// What the panels remember between redraws.
@@ -215,6 +218,7 @@ impl PanelState {
             }
             PanelEvent::SubmitApiKey(key) => vec![Action::SubmitApiKey(key.clone())],
             PanelEvent::Donate => vec![Action::OpenUrl(crate::SUPPORT_URL)],
+            PanelEvent::SendLeaderboardReport => vec![Action::SendLeaderboardReport],
             PanelEvent::OpenDownloadPage => vec![Action::OpenDownloadPage],
             PanelEvent::ManageResets(p) => p
                 .resets_page_url()

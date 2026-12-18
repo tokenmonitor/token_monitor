@@ -1466,3 +1466,9 @@ msgstr "Celotna kvota {}% je prosta"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% porabljeno v prejšnjih dneh · {}% ostane"
+
+msgid "Available in {}"
+msgstr "Na voljo čez {}"
+
+msgid "Send leaderboard report"
+msgstr "Pošlji poročilo za lestvico"

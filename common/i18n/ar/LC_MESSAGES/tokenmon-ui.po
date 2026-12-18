@@ -1466,3 +1466,9 @@ msgstr "المخصص الكامل {}% متاح"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% استُخدم في الأيام السابقة · {}% متبقٍ"
+
+msgid "Available in {}"
+msgstr "متاح خلال {}"
+
+msgid "Send leaderboard report"
+msgstr "إرسال تقرير لوحة المتصدرين"

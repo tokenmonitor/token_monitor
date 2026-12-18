@@ -1466,3 +1466,9 @@ msgstr "Kogu {}% limiit on vaba"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% kasutatud varasematel päevadel · {}% alles"
+
+msgid "Available in {}"
+msgstr "Saadaval {} pärast"
+
+msgid "Send leaderboard report"
+msgstr "Saada edetabeli aruanne"

@@ -1466,3 +1466,9 @@ msgstr "Cały limit {}% wolny"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% zużyto w poprzednich dniach · zostało {}%"
+
+msgid "Available in {}"
+msgstr "Dostępne za {}"
+
+msgid "Send leaderboard report"
+msgstr "Wyślij raport do rankingu"

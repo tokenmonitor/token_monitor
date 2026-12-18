@@ -1466,3 +1466,9 @@ msgstr "পুরো {}% বরাদ্দ ফাঁকা"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "আগের দিনগুলোতে {}% ব্যবহৃত · {}% বাকি"
+
+msgid "Available in {}"
+msgstr "{} পরে উপলব্ধ"
+
+msgid "Send leaderboard report"
+msgstr "লিডারবোর্ড রিপোর্ট পাঠান"

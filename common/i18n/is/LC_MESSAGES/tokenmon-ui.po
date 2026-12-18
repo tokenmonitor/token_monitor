@@ -1466,3 +1466,9 @@ msgstr "Allur {}% kvótinn er laus"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% notað fyrri daga · {}% eftir"
+
+msgid "Available in {}"
+msgstr "Í boði eftir {}"
+
+msgid "Send leaderboard report"
+msgstr "Senda skýrslu á stigatöflu"

@@ -94,6 +94,12 @@ impl PanelWindow {
         bridge::apply_update_pill(&self.window, pill);
     }
 
+    /// Shows the leaderboard button with its cooldown in seconds, or hides it
+    /// with `None` (sharing is off).
+    pub fn set_board(&self, wait: Option<u64>) {
+        bridge::apply_board(&self.window, wait);
+    }
+
     /// Fills the window from `view` and selects its body.
     pub fn apply(&self, view: &PanelView, rows: &[RowVm]) {
         let w = &self.window;

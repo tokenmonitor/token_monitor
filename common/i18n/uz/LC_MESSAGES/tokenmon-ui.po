@@ -1466,3 +1466,9 @@ msgstr "{}% limitning barchasi bo‘sh"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "Oldingi kunlarda {}% ishlatilgan · {}% qolgan"
+
+msgid "Available in {}"
+msgstr "{} dan keyin mavjud"
+
+msgid "Send leaderboard report"
+msgstr "Peshqadamlar jadvaliga hisobot yuborish"

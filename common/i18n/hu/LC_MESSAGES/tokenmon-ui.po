@@ -1466,3 +1466,9 @@ msgstr "A teljes {}% keret szabad"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% felhasználva korábbi napokon · {}% maradt"
+
+msgid "Available in {}"
+msgstr "{} múlva elérhető"
+
+msgid "Send leaderboard report"
+msgstr "Ranglista-jelentés küldése"

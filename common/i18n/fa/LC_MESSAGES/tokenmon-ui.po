@@ -1466,3 +1466,9 @@ msgstr "کل سهم {}% آزاد است"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% در روزهای قبل مصرف شده · {}% باقی مانده"
+
+msgid "Available in {}"
+msgstr "در دسترس پس از {}"
+
+msgid "Send leaderboard report"
+msgstr "ارسال گزارش جدول رده‌بندی"

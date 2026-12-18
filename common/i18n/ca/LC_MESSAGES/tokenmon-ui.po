@@ -1466,3 +1466,9 @@ msgstr "Tota l’assignació del {}% és lliure"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% usat en dies anteriors · {}% restant"
+
+msgid "Available in {}"
+msgstr "Disponible d'aquí a {}"
+
+msgid "Send leaderboard report"
+msgstr "Envia l'informe de la classificació"

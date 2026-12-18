@@ -1466,3 +1466,9 @@ msgstr "Koko {} %:n osuus on vapaana"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{} % käytetty aiempina päivinä · {} % jäljellä"
+
+msgid "Available in {}"
+msgstr "Käytettävissä {} kuluttua"
+
+msgid "Send leaderboard report"
+msgstr "Lähetä tulostauluraportti"

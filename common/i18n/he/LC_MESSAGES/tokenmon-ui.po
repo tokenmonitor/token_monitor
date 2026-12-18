@@ -1466,3 +1466,9 @@ msgstr "כל המכסה של {}% פנויה"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% נוצלו בימים קודמים · {}% נותרו"
+
+msgid "Available in {}"
+msgstr "זמין בעוד {}"
+
+msgid "Send leaderboard report"
+msgstr "שליחת דיווח לטבלת המובילים"

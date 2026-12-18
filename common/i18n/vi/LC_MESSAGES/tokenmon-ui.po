@@ -1466,3 +1466,9 @@ msgstr "Còn trống toàn bộ hạn mức {}%"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "Đã dùng {}% ở các ngày trước · còn lại {}%"
+
+msgid "Available in {}"
+msgstr "Khả dụng sau {}"
+
+msgid "Send leaderboard report"
+msgstr "Gửi báo cáo bảng xếp hạng"

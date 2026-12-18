@@ -340,6 +340,7 @@ impl Ui {
         }
         window.apply(&view, &rows);
         window.set_update_pill(pill.as_ref());
+        window.set_board(self.app.report_wait());
         *self.last_pill.borrow_mut() = pill;
         *self.rows.borrow_mut() = rows;
         *self.last_view.borrow_mut() = Some(view);
@@ -482,6 +483,10 @@ impl Ui {
             }
             Action::OpenUrl(url) => self.updates.open_url(url),
             Action::OpenDownloadPage => self.updates.checker.open_download_page(),
+            Action::SendLeaderboardReport => {
+                self.app.send_leaderboard_report();
+                self.render(false);
+            }
             Action::SubmitApiKey(key) => {
                 let accepted =
                     commit_api_key(&mut self.state.borrow_mut(), &self.app.sessions, &key);

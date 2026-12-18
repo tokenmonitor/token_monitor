@@ -1466,3 +1466,9 @@ msgstr "{}% の枠がすべて空いています"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "前日までに {}% 使用 · 残り {}%"
+
+msgid "Available in {}"
+msgstr "{} 後に利用可能"
+
+msgid "Send leaderboard report"
+msgstr "リーダーボードにレポートを送信"

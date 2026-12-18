@@ -1466,3 +1466,9 @@ msgstr "{}% 한도 전체 사용 가능"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "이전 날짜에 {}% 사용 · {}% 남음"
+
+msgid "Available in {}"
+msgstr "{} 후 사용 가능"
+
+msgid "Send leaderboard report"
+msgstr "리더보드 보고서 보내기"

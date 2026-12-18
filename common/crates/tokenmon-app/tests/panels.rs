@@ -185,6 +185,10 @@ async fn test_events_reduce_to_actions() {
     );
     assert_eq!(state.handle(&PanelEvent::Quit, &g, &[]), vec![Action::Quit]);
     assert_eq!(
+        state.handle(&PanelEvent::SendLeaderboardReport, &g, &[]),
+        vec![Action::SendLeaderboardReport]
+    );
+    assert_eq!(
         state.handle(&PanelEvent::OpenDownloadPage, &g, &[]),
         vec![Action::OpenDownloadPage]
     );

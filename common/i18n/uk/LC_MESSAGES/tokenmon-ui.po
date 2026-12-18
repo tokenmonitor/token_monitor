@@ -1466,3 +1466,9 @@ msgstr "Увесь ліміт {}% вільний"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% витрачено в попередні дні · залишилось {}%"
+
+msgid "Available in {}"
+msgstr "Доступно через {}"
+
+msgid "Send leaderboard report"
+msgstr "Надіслати звіт до таблиці лідерів"

@@ -1466,3 +1466,9 @@ msgstr "Volledig budget van {}% vrij"
 
 msgid "{}% used by earlier days · {}% left"
 msgstr "{}% gebruikt door eerdere dagen · {}% over"
+
+msgid "Available in {}"
+msgstr "Beschikbaar over {}"
+
+msgid "Send leaderboard report"
+msgstr "Rapport naar het klassement sturen"
