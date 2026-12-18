@@ -23,8 +23,9 @@ pub const CURSOR_COOKIE_HOSTS: [&str; 4] = [
 /// Identity-provider hosts that count as "still on a sign-in page".
 /// Cursor's login page hands off through WorkOS (`api.workos.com`) to either
 /// its own AuthKit page (`authenticate.cursor.sh`) or the Grok Build account
-/// page (`accounts.spacexsi.com`), which offers Apple, GitHub and Google.
-pub const CURSOR_AUTH_HOSTS: [&str; 7] = [
+/// page (`accounts.spacexsi.com`), which offers Apple, GitHub, Google and X
+/// (X's OAuth pages live on `x.com`, `api.x.com` and `twitter.com`).
+pub const CURSOR_AUTH_HOSTS: [&str; 10] = [
     "authenticator.cursor.sh",
     "authenticator.cursor.com",
     "api.workos.com",
@@ -32,6 +33,9 @@ pub const CURSOR_AUTH_HOSTS: [&str; 7] = [
     "accounts.google.com",
     "appleid.apple.com",
     "github.com",
+    "x.com",
+    "api.x.com",
+    "twitter.com",
 ];
 
 /// Lowercase name of the one cookie that carries the Cursor session.
@@ -97,6 +101,8 @@ impl CursorSignIn {
     /// assert!(CursorSignIn::is_auth_page("api.workos.com", "/user_management/authorize"));
     /// assert!(CursorSignIn::is_auth_page("accounts.spacexsi.com", "/sign-in"));
     /// assert!(CursorSignIn::is_auth_page("appleid.apple.com", "/auth/authorize"));
+    /// assert!(CursorSignIn::is_auth_page("x.com", "/i/oauth2/authorize"));
+    /// assert!(CursorSignIn::is_auth_page("api.twitter.com", "/oauth/authenticate"));
     /// assert!(!CursorSignIn::is_auth_page("api.workos.com.evil.example", "/"));
     /// assert!(CursorSignIn::is_auth_page("cursor.com", "/login"));
     /// assert!(!CursorSignIn::is_auth_page("github.com.evil.example", "/"));
