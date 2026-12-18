@@ -1,4 +1,5 @@
 //! Explicit consent and pseudonymous usage submissions to tokenmon.xyz.
+pub mod cooldown;
 pub mod handoff;
 use crate::sources::HistoryAccess;
 use chrono::{NaiveDate, Utc};
@@ -118,6 +119,10 @@ impl Board {
         let raw = Zeroizing::new(self.vault.value(ACCOUNT)?);
         let (first, key) = raw.split_once(':')?;
         Some((decode(key)?, first.to_owned()))
+    }
+    /// Whether the user has opted in to sharing, without touching the vault.
+    pub fn sharing(&self) -> bool {
+        self.changes.borrow().is_some()
     }
     /// Public identifier for matching the displayed rank.
     pub fn status(&self) -> (bool, String) {

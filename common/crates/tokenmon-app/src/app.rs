@@ -59,6 +59,7 @@ pub struct App {
     pub settings: Arc<AppSettings>,
     mcp_handler: Arc<tokenmon_mcp::handler::McpHandler<crate::mcp::AppReportSource>>,
     alerts: AlertWatcher,
+    report_cooldown: crate::leaderboard::cooldown::Cooldown,
     handle: Handle,
 }
 
@@ -138,6 +139,7 @@ impl App {
             settings,
             mcp_handler,
             alerts,
+            report_cooldown: crate::leaderboard::cooldown::Cooldown::default(),
             handle,
         })
     }
@@ -174,6 +176,40 @@ impl App {
             self.handle
                 .spawn(board.backfill(self.model.registry().history()));
         }
+    }
+
+    /// The panel's leaderboard button: `None` hides it (sharing is off),
+    /// otherwise the seconds until it can send again (0 = available now).
+    pub fn report_wait(&self) -> Option<u64> {
+        self.model
+            .leaderboard
+            .get()
+            .filter(|board| board.sharing())
+            .map(|_| {
+                self.report_cooldown
+                    .remaining_secs(std::time::Instant::now())
+            })
+    }
+
+    /// The panel's leaderboard button was pressed: send today's signed report,
+    /// at most once per [`REPORT_COOLDOWN`](crate::leaderboard::cooldown::REPORT_COOLDOWN)
+    /// whatever the outcome. Returns whether a send started. Never enables
+    /// sharing; on the opt-in day the usual confirmation still appears.
+    pub fn send_leaderboard_report(&self) -> bool {
+        let Some(board) = self.model.leaderboard.get().filter(|b| b.sharing()) else {
+            return false;
+        };
+        if !self.report_cooldown.try_start(std::time::Instant::now()) {
+            tracing::info!("panel leaderboard report ignored during cooldown");
+            return false;
+        }
+        tracing::info!("panel leaderboard report requested");
+        let submission = board.send_today(self.model.registry().history());
+        self.handle.spawn(async move {
+            let outcome = submission.await;
+            tracing::info!(?outcome, "panel leaderboard report finished");
+        });
+        true
     }
 
     /// Callbacks for the system wake gate: sleep pauses every loop, ready
