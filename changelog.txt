@@ -1,3 +1,12 @@
+TokenMon v1.16.5 2026-12-18
+ - new:a leaderboard button beside the heart in every panel header sends today's signed report; it rests for five minutes after each press and its hover says when it's available again
+ - new:Settings → Data shows your leaderboard rankings, sends today's report on demand, reports on a timer you choose, and lets you pick and confirm your website nickname, signed on your computer
+ - change:Daily Budget has Usage and Forecast views; every page shows seven days starting on the first day of the provider's window, and monthly providers page from the first day of the billing cycle
+ - change:Forecast labels show how much of each day ahead is already used up, and overspend from earlier days shows up even while today still has room
+ - new:Gemini shows a Daily Budget chart for each quota group
+ - fix:signing in to Cursor through WorkOS, Grok Build, Apple or X no longer stalls on a spinner
+ - change:Settings → Data shows compact token counts in your language, with the exact total on hover
+
 TokenMon v1.16.4 2026-12-16
  - new:Switch Daily Budget between Last 7 days and Full week. Faint green checks and red crosses show which upcoming days your current pace can cover.
  - change:Daily Budget guidance turns orange at 80% of today's allowance and red at the limit or when you're over pace.
