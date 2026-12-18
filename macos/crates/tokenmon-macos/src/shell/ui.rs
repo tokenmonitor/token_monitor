@@ -59,6 +59,7 @@ use crate::services::{BetaDesktopVerb, HttpsOpener};
 use crate::skia_status::{self, Chrome};
 use crate::status_layout::StatusMode;
 use crate::update::MacUpdateInstaller;
+use tokenmon_platform::secrets::PrimedStore;
 
 /// How often the UI tick runs (status image, live panel).
 const TICK: Duration = Duration::from_secs(2);
@@ -179,10 +180,12 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
         eprintln!("cannot create the data directory");
         return ExitCode::FAILURE;
     };
-    if real && !options.no_keychain {
-        explain_keychain_access(mtm, &paths, &dir, env!("CARGO_PKG_VERSION"));
+    let keychain = (real && !options.no_keychain)
+        .then(|| Arc::new(PrimedStore::new(KeychainVaultStore::shared_item())));
+    if let Some(store) = &keychain {
+        explain_keychain_access(mtm, &paths, &dir, env!("CARGO_PKG_VERSION"), store);
     }
-    let Some(vault) = vault_backing(real && !options.no_keychain, &dir) else {
+    let Some(vault) = vault_backing(keychain, &dir) else {
         return ExitCode::FAILURE;
     };
     if real {
@@ -374,14 +377,16 @@ fn seed_key(app: &App, key: Option<&LoadedKey>) {
 /// Before the first Keychain access (which can make macOS ask for the Mac's
 /// password), says why in plain words, unless the user opted out or this very
 /// build already read the vault without trouble. Then it reads the vault
-/// itself, so macOS's prompt comes right after the explanation, and remembers
-/// the build when the read worked. The saved language is applied first so the
+/// through `store`, so macOS's prompt comes right after the explanation and
+/// the vault reuses that read instead of asking again, and remembers the
+/// build when the read worked. The saved language is applied first so the
 /// text is in it.
 fn explain_keychain_access(
     mtm: MainThreadMarker,
     paths: &AppPaths,
     dir: &std::path::Path,
     version: &str,
+    store: &PrimedStore<KeychainVaultStore>,
 ) {
     let exe = std::env::current_exe().unwrap_or_default();
     let build = crate::keychain_notice::build_id(&exe, version);
@@ -400,20 +405,22 @@ fn explain_keychain_access(
         }
     }
     // The read that may show macOS's password prompt.
-    if tokenmon_platform::secrets::VaultStore::load(&KeychainVaultStore::shared_item()).is_ok()
+    if store.prime().is_ok()
         && let Err(e) = crate::keychain_notice::remember_access(dir, &build)
     {
         tracing::warn!(error = %e, "could not remember the Keychain access");
     }
 }
 
-/// The shared Keychain item, or for an isolated run (mock or `--no-keychain`)
-/// a vault file sealed with a key that lives only in this process.
-fn vault_backing(keychain: bool, dir: &std::path::Path) -> Option<VaultBacking> {
-    if keychain {
-        return Some(VaultBacking::Store(Arc::new(
-            KeychainVaultStore::shared_item(),
-        )));
+/// The shared Keychain item (`keychain`), or for an isolated run (mock or
+/// `--no-keychain`) a vault file sealed with a key that lives only in this
+/// process.
+fn vault_backing(
+    keychain: Option<Arc<PrimedStore<KeychainVaultStore>>>,
+    dir: &std::path::Path,
+) -> Option<VaultBacking> {
+    if let Some(store) = keychain {
+        return Some(VaultBacking::Store(store));
     }
     // A blob from an earlier run can never be decrypted again and would leave
     // the vault "unavailable".

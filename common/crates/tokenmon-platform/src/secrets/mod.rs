@@ -22,6 +22,7 @@
 mod encryptor;
 mod files;
 mod payload;
+mod primed;
 mod routing;
 mod secure_file;
 mod vault;
@@ -31,6 +32,7 @@ pub use files::{FileBackedCredentialStore, atomic_write, secure_delete};
 pub use payload::{
     MAX_PAYLOAD_BYTES, PayloadError, VaultPayload, decode_payload, decode_pending, encode_payload,
 };
+pub use primed::PrimedStore;
 pub use routing::{SecretRoutingCredentialStore, SecretStoreError, VAULT_UNAVAILABLE_REASON};
 pub use secure_file::{
     OwnerOnlyFileCreator, create_new_default, create_new_owner_only,
