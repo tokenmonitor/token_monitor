@@ -19,8 +19,8 @@ Status: design agreed with Austin on 2026-12-17 and implemented on `feat/budget-
   - It fills the last day of the window first and works backwards, so the days nearest to today stay free longest.
   - The back of every bar stays grey. The part of a day already used up is filled yellow when the day is partly used and red when nothing is left. Fully free days have no fill.
   - Fills use the budget colours at 27% strength, with a rounded top like the other bars.
-  - The label under each day ahead is what is still free that day: green when the full allowance is free, yellow when partly used, red when none is left.
-  - When the provider is under pace, nothing spills and every day ahead shows its full daily share in green.
+  - The label under each day ahead is how much of that day is already used up by earlier days: a muted grey 0% when the day is clear, then rising from the last day backwards, yellow while the day is partly used and red once none is left. (Revised after review: the first version labelled the share still free, in green.)
+  - When the provider is under pace, nothing spills and every day ahead reads a grey 0%.
 - **D4** Earlier windows are always shown as Usage. The Forecast button is disabled while paging back.
 
 ### Layout
