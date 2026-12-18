@@ -441,3 +441,19 @@ async fn data_controls_round_trip() {
     assert!(h.configure_mcp(false, 47321, false));
     assert!(h.mcp_token().is_none());
 }
+
+/// The panel's leaderboard button: hidden and inert while sharing is off;
+/// with sharing on it is available, starts one send, then waits out its
+/// cooldown. The history is empty, so the send ends without a network call.
+#[tokio::test]
+async fn leaderboard_button_follows_sharing_and_cooldown() {
+    let f = fixture();
+    assert_eq!(f.app.report_wait(), None);
+    assert!(!f.app.send_leaderboard_report());
+    assert!(f.host.board_action("on", None));
+    assert_eq!(f.app.report_wait(), Some(0));
+    assert!(f.app.send_leaderboard_report());
+    assert!(f.app.report_wait().is_some_and(|secs| secs > 0));
+    assert!(!f.app.send_leaderboard_report());
+    tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+}
