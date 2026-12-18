@@ -143,6 +143,8 @@ impl NavigationPolicy {
     /// Whether the window may navigate to `uri`: [`is_navigation_allowed`]
     /// and a provider or identity host. The identity predicate is asked with
     /// the root path only, so a `/login` path on a foreign host never counts.
+    /// A refused `https` host is logged by host alone (never the full URL,
+    /// which can carry OAuth codes).
     pub fn allows(&self, uri: &str) -> bool {
         if uri == "about:blank" {
             return true;
@@ -154,7 +156,11 @@ impl NavigationPolicy {
             return false;
         };
         let host = u.host_str().unwrap_or("").to_lowercase();
-        (self.is_provider_host)(&host) || (self.is_auth_host)(&host, "/")
+        let allowed = (self.is_provider_host)(&host) || (self.is_auth_host)(&host, "/");
+        if !allowed {
+            tracing::info!(%host, "sign-in window blocked a navigation");
+        }
+        allowed
     }
 
     /// Whether a navigation in a frame may proceed. The window's own page
