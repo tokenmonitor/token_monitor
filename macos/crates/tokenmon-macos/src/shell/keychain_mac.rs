@@ -166,4 +166,10 @@ impl VaultStore for KeychainVaultStore {
     fn location(&self) -> String {
         format!("Keychain item {} / {}", self.service, self.account)
     }
+
+    /// `SecItemUpdate` and `SecItemAdd` replace the data atomically, and a
+    /// read-back would be one more access that can prompt for the password.
+    fn confirms_saves(&self) -> bool {
+        true
+    }
 }
