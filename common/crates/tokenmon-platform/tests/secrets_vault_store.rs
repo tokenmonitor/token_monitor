@@ -180,3 +180,69 @@ fn debug_names_the_store_only() {
 fn store_errors_display_their_reason() {
     assert_eq!(VaultStoreError("denied".into()).to_string(), "denied");
 }
+
+/// A store that counts its reads and can claim to confirm its saves.
+#[derive(Default)]
+struct CountingStore {
+    data: Mutex<Option<Vec<u8>>>,
+    loads: std::sync::atomic::AtomicUsize,
+    fail_load: Mutex<bool>,
+    confirms: bool,
+}
+
+impl CountingStore {
+    fn loads(&self) -> usize {
+        self.loads.load(std::sync::atomic::Ordering::SeqCst)
+    }
+}
+
+impl VaultStore for CountingStore {
+    fn load(&self) -> Result<Option<Zeroizing<Vec<u8>>>, VaultStoreError> {
+        self.loads.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        if *self.fail_load.lock().unwrap() {
+            return Err(VaultStoreError("denied".into()));
+        }
+        Ok(self.data.lock().unwrap().clone().map(Zeroizing::new))
+    }
+
+    fn save(&self, plain: &[u8]) -> Result<(), VaultStoreError> {
+        *self.data.lock().unwrap() = Some(plain.to_vec());
+        Ok(())
+    }
+
+    fn location(&self) -> String {
+        "counting".to_owned()
+    }
+
+    fn confirms_saves(&self) -> bool {
+        self.confirms
+    }
+}
+
+/// A store that confirms its saves is read once for the whole run: the
+/// first load, then no read-back after each write.
+#[test]
+fn a_store_that_confirms_saves_is_not_read_back() {
+    let dir = TempDir::new().unwrap();
+    let store = Arc::new(CountingStore {
+        confirms: true,
+        ..CountingStore::default()
+    });
+    let vault = Vault::with_store(dir.path(), store.clone());
+    assert!(vault.set("one", "a"));
+    assert!(vault.set("two", "b"));
+    vault.remove("a");
+    assert_eq!(store.loads(), 1);
+    assert_eq!(vault.value("b").as_deref(), Some("two"));
+    assert_eq!(vault.value("a"), None);
+}
+
+/// Any other store is still read back after every write.
+#[test]
+fn a_store_that_does_not_confirm_saves_is_read_back() {
+    let dir = TempDir::new().unwrap();
+    let store = Arc::new(CountingStore::default());
+    let vault = Vault::with_store(dir.path(), store.clone());
+    assert!(vault.set("one", "a"));
+    assert_eq!(store.loads(), 2);
+}

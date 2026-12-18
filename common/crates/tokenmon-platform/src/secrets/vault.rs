@@ -48,6 +48,15 @@ pub trait VaultStore: Send + Sync {
     /// Where the payload is kept, for diagnostics (a path or an item name,
     /// never its contents).
     fn location(&self) -> String;
+
+    /// Whether a successful [`save`](Self::save) already guarantees the stored
+    /// payload, so the vault does not read it back. True for an OS store that
+    /// replaces the payload atomically (the macOS Keychain, where every
+    /// access can cost the user a password prompt); false for a file the
+    /// vault encrypts itself.
+    fn confirms_saves(&self) -> bool {
+        false
+    }
 }
 
 /// The payload in one file, sealed by an [`Encryptor`] (DPAPI on Windows).
@@ -178,7 +187,8 @@ impl Vault {
         }
     }
 
-    /// Stores `value` under `account`, verified by reading the file back.
+    /// Stores `value` under `account`, verified by reading it back unless the
+    /// store confirms its saves.
     /// False when unavailable or the write or verification failed (the cache
     /// is then unchanged).
     pub fn set(&self, value: &str, account: &str) -> bool {
@@ -268,12 +278,16 @@ impl Vault {
         })
     }
 
-    /// Save, read back and compare.
+    /// Save, then read back and compare unless the store
+    /// [confirms its saves](VaultStore::confirms_saves).
     fn write(&self, payload: &VaultPayload) -> bool {
         let plain = encode_payload(payload);
         if let Err(e) = self.store.save(&plain) {
             tracing::warn!(error = %e, "vault write failed");
             return false;
+        }
+        if self.store.confirms_saves() {
+            return true;
         }
         match self.read_payload() {
             Ok(Some(back)) if back == *payload => true,
