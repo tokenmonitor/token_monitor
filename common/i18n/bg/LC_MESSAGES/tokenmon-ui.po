@@ -33,6 +33,9 @@ msgstr "Кредити по акаунта"
 msgid "Accounts"
 msgstr "Акаунти"
 
+msgid "Active days"
+msgstr "Активни дни"
+
 msgid "Add Key"
 msgstr "Добавяне на ключ"
 
@@ -44,6 +47,9 @@ msgstr "Известие при {}%"
 
 msgid "Alerts"
 msgstr "Известия"
+
+msgid "All providers"
+msgstr "Всички доставчици"
 
 msgid "Apr"
 msgstr "апр"
@@ -69,6 +75,9 @@ msgstr "Авто"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
+msgid "Available in {}"
+msgstr "Достъпно след {}"
+
 msgid "Back"
 msgstr "Назад"
 
@@ -80,6 +89,9 @@ msgstr "Лентите се обновяват между проверките �
 
 msgid "Bot to Bot"
 msgstr "Bot to Bot"
+
+msgid "Busiest day"
+msgstr "Най-активен ден"
 
 msgid "Cache read"
 msgstr "Четене от кеша"
@@ -234,6 +246,9 @@ msgstr "декември"
 msgid "Don't show this again"
 msgstr "Не показвай повече"
 
+msgid "Donate"
+msgstr "Дарете"
+
 msgid "Down {}, {}"
 msgstr "По-малко с {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "февруари"
 msgid "Finish Sign-In"
 msgstr "Завършване на входа"
 
+msgid "Finished day"
+msgstr "Приключил ден"
+
 msgid "Finishing sign-in…"
 msgstr "Завършване на входа…"
 
 msgid "Finishing…"
 msgstr "Завършване…"
+
+msgid "Forecast"
+msgstr "Прогноза"
 
 msgid "Forward"
 msgstr "Напред"
@@ -287,6 +308,9 @@ msgstr "Пт"
 
 msgid "Friday"
 msgstr "Петък"
+
+msgid "Full {}% allowance free"
+msgstr "Целият дял от {}% е свободен"
 
 msgid "Gemini Models"
 msgstr "Модели Gemini"
@@ -321,6 +345,9 @@ msgstr "По часове"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Импорт на ключ"
+
 msgid "Input"
 msgstr "Вход"
 
@@ -351,8 +378,14 @@ msgstr "юни"
 msgid "June"
 msgstr "юни"
 
+msgid "Key backups are unencrypted."
+msgstr "Копията на ключа не са криптирани."
+
 msgid "Key limit"
 msgstr "Лимит на ключа"
+
+msgid "Key operation failed"
+msgstr "Грешка при работа с ключа"
 
 msgid "Key spending limit"
 msgstr "Лимит на разходите по ключа"
@@ -360,11 +393,17 @@ msgstr "Лимит на разходите по ключа"
 msgid "Language"
 msgstr "Език"
 
+msgid "Last 7 days"
+msgstr "Последни 7 дни"
+
 msgid "Last refresh: {}"
 msgstr "Последно обновяване: {}"
 
 msgid "Launch at Login"
 msgstr "Стартиране при влизане"
+
+msgid "Leaderboard unavailable"
+msgstr "Класацията е недостъпна"
 
 msgid "Light"
 msgstr "Светла"
@@ -429,8 +468,14 @@ msgstr "Месечно"
 msgid "Monthly spend"
 msgstr "Месечни разходи"
 
+msgid "Most used models"
+msgstr "Най-използвани модели"
+
 msgid "Network error: {}"
 msgstr "Мрежова грешка: {}"
+
+msgid "New key"
+msgstr "Нов ключ"
 
 msgid "New this month"
 msgstr "Ново този месец"
@@ -443,6 +488,9 @@ msgstr "Следващата седмица"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Сега Mac ще поиска паролата ви. Това е нормално и безопасно. TokenMon използва Ключодържателя, заключена кутия, вградена във вашия Mac, за да запази данните за вход в акаунтите ви с ИИ, а паролата ви доказва, че наистина сте вие."
+
+msgid "Nickname change queued"
+msgstr "Промяната е на опашка"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Не е намерена бисквитка на сесията на ChatGPT. Завършете входа в chatgpt.com, след което щракнете върху „Улавяне на сесията“."
@@ -522,6 +570,9 @@ msgstr "Не е свързан"
 msgid "Not signed in"
 msgstr "Не сте влезли"
 
+msgid "Nothing left"
+msgstr "Нищо не остава"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Известяване при надвишаване на прага"
 
@@ -588,6 +639,9 @@ msgstr "Поставете API ключ (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Поставете API ключ на OpenRouter, за да следите разходите спрямо закупените кредити."
 
+msgid "Percentile"
+msgstr "Персентил"
+
 msgid "Previous week"
 msgstr "Предишната седмица"
 
@@ -596,6 +650,12 @@ msgstr "Доставчици"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Доставчиците, следени от известието, продължават да се обновяват на заден план."
+
+msgid "Public nickname"
+msgstr "Публичен псевдоним"
+
+msgid "Publish nickname?"
+msgstr "Публикуване на псевдонима?"
 
 msgid "Quit TokenMon"
 msgstr "Изход от TokenMon"
@@ -624,8 +684,20 @@ msgstr "Презареждане"
 msgid "Remaining"
 msgstr "Остава"
 
+msgid "Remove public nickname?"
+msgstr "Премахване на публичния псевдоним?"
+
 msgid "Replace API Key…"
 msgstr "Смяна на API ключа…"
+
+msgid "Replace key?"
+msgstr "Смяна на ключа?"
+
+msgid "Report queued"
+msgstr "Отчетът е на опашка"
+
+msgid "Report usage every"
+msgstr "Изпращай данни за употребата на всеки"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Заявката е блокирана от защита срещу ботове (HTTP {}). Повторен опит."
@@ -696,6 +768,9 @@ msgstr "Грешка в отговора: {}"
 msgid "Response too large"
 msgstr "Отговорът е твърде голям"
 
+msgid "Review"
+msgstr "Преглед"
+
 msgid "Routines"
 msgstr "Рутини"
 
@@ -720,6 +795,12 @@ msgstr "Запазени нулирания на лимитите"
 msgid "Select All"
 msgstr "Избор на всичко"
 
+msgid "Send leaderboard report"
+msgstr "Изпрати отчет за класацията"
+
+msgid "Send now"
+msgstr "Изпрати сега"
+
 msgid "Sep"
 msgstr "сеп"
 
@@ -740,6 +821,12 @@ msgstr "Настройки"
 
 msgid "Settings…"
 msgstr "Настройки…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Да се сподели ли цялото използване за днес (UTC), включително преди съгласието ви?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Споделяйте с tokenmon.xyz дневния брой токени по доставчик и модел, версията на приложението, платформата и публичния ID."
 
 msgid "Show TokenMon"
 msgstr "Показване на TokenMon"
@@ -899,6 +986,9 @@ msgstr "Система"
 
 msgid "System default"
 msgstr "Системен по подразбиране"
+
+msgid "Taken by earlier days"
+msgstr "Използвани от предишни дни"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Това не прилича на ключ на OpenRouter (очаква се sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "Актуализиране до {}…"
 msgid "Updates"
 msgstr "Актуализации"
 
+msgid "Usage"
+msgstr "Използване"
+
 msgid "Usage Breakdown"
 msgstr "Разбивка на използването"
 
@@ -1169,6 +1262,9 @@ msgstr "Днес можете да използвате до {}% повече, �
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Днес можете да използвате до {}% повече, за да стигне за цялата седмица"
+
+msgid "Used"
+msgstr "Използвани"
 
 msgid "Version {}"
 msgstr "Версия {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "Използвани {}%"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% остават до нулирането в {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{}% от месечното · {}% от дневната квота"
 
@@ -1343,6 +1442,12 @@ msgstr "{}% от предишния седмичен пул"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{}% от седмичното · {}% от дневната квота"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% използвани от предишни дни · {}% остават"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% използвани от предишни дни · {}% използвани днес · {}% остават"
 
 msgid "{}, about {}"
 msgstr "{}, около {}"
@@ -1358,6 +1463,12 @@ msgstr "Прозорец: {} ч"
 
 msgid "{}: {} tokens"
 msgstr "{}: токени — {}"
+
+msgid "{}B"
+msgstr "{} млрд."
+
+msgid "{}M"
+msgstr "{} млн."
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Седмично"
 
 msgid "← Back"
 msgstr "← Назад"
-
-msgid "All providers"
-msgstr "Всички доставчици"
-
-msgid "Most used models"
-msgstr "Най-използвани модели"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Споделяйте с tokenmon.xyz дневния брой токени по доставчик и модел, версията на приложението, платформата и публичния ID."
-
-msgid "Key backups are unencrypted."
-msgstr "Копията на ключа не са криптирани."
-
-msgid "Import key"
-msgstr "Импорт на ключ"
-
-msgid "New key"
-msgstr "Нов ключ"
-
-msgid "Replace key?"
-msgstr "Смяна на ключа?"
-
-msgid "Key operation failed"
-msgstr "Грешка при работа с ключа"
-
-msgid "Donate"
-msgstr "Дарете"
-
-msgid "Last 7 days"
-msgstr "Последни 7 дни"
-
-msgid "{}M"
-msgstr "{} млн."
-
-msgid "{}B"
-msgstr "{} млрд."
-
-msgid "Active days"
-msgstr "Активни дни"
-
-msgid "Busiest day"
-msgstr "Най-активен ден"
-
-msgid "Leaderboard unavailable"
-msgstr "Класацията е недостъпна"
-
-msgid "Percentile"
-msgstr "Персентил"
-
-msgid "Public nickname"
-msgstr "Публичен псевдоним"
-
-msgid "Review"
-msgstr "Преглед"
-
-msgid "Publish nickname?"
-msgstr "Публикуване на псевдонима?"
-
-msgid "Remove public nickname?"
-msgstr "Премахване на публичния псевдоним?"
-
-msgid "Nickname change queued"
-msgstr "Промяната е на опашка"
-
-msgid "Report usage every"
-msgstr "Изпращай данни за употребата на всеки"
-
-msgid "Send now"
-msgstr "Изпрати сега"
-
-msgid "Report queued"
-msgstr "Отчетът е на опашка"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Да се сподели ли цялото използване за днес (UTC), включително преди съгласието ви?"
-
-msgid "Usage"
-msgstr "Използване"
-
-msgid "Forecast"
-msgstr "Прогноза"
-
-msgid "Full {}% allowance free"
-msgstr "Целият дял от {}% е свободен"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% използвани от предишни дни · {}% остават"
-
-msgid "Available in {}"
-msgstr "Достъпно след {}"
-
-msgid "Send leaderboard report"
-msgstr "Изпрати отчет за класацията"

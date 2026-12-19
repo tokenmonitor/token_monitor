@@ -33,6 +33,9 @@ msgstr "Kredite të llogarisë"
 msgid "Accounts"
 msgstr "Llogaritë"
 
+msgid "Active days"
+msgstr "Ditë aktive"
+
 msgid "Add Key"
 msgstr "Shto çelësin"
 
@@ -44,6 +47,9 @@ msgstr "Njofto në {}%"
 
 msgid "Alerts"
 msgstr "Njoftimet"
+
+msgid "All providers"
+msgstr "Të gjithë ofruesit"
 
 msgid "Apr"
 msgstr "pri"
@@ -69,6 +75,9 @@ msgstr "Automatik"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
+msgid "Available in {}"
+msgstr "E disponueshme pas {}"
+
 msgid "Back"
 msgstr "Prapa"
 
@@ -80,6 +89,9 @@ msgstr "Shiritat përditësohen mes kontrolleve · totalet javore sipër"
 
 msgid "Bot to Bot"
 msgstr "Bot me bot"
+
+msgid "Busiest day"
+msgstr "Dita më aktive"
 
 msgid "Cache read"
 msgstr "Lexim nga cache"
@@ -234,6 +246,9 @@ msgstr "dhjetor"
 msgid "Don't show this again"
 msgstr "Mos e shfaq më"
 
+msgid "Donate"
+msgstr "Dhuro"
+
 msgid "Down {}, {}"
 msgstr "Poshtë {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "shkurt"
 msgid "Finish Sign-In"
 msgstr "Përfundo hyrjen"
 
+msgid "Finished day"
+msgstr "Ditë e mbaruar"
+
 msgid "Finishing sign-in…"
 msgstr "Po përfundon hyrja…"
 
 msgid "Finishing…"
 msgstr "Po përfundon…"
+
+msgid "Forecast"
+msgstr "Parashikimi"
 
 msgid "Forward"
 msgstr "Përpara"
@@ -287,6 +308,9 @@ msgstr "pre"
 
 msgid "Friday"
 msgstr "e premte"
+
+msgid "Full {}% allowance free"
+msgstr "E gjithë kuota prej {}% është e lirë"
 
 msgid "Gemini Models"
 msgstr "Modelet Gemini"
@@ -321,6 +345,9 @@ msgstr "Çdo orë"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Importo çelësin"
+
 msgid "Input"
 msgstr "Hyrje"
 
@@ -351,8 +378,14 @@ msgstr "qer"
 msgid "June"
 msgstr "qershor"
 
+msgid "Key backups are unencrypted."
+msgstr "Kopjet rezervë të çelësit nuk janë të enkriptuara."
+
 msgid "Key limit"
 msgstr "Kufiri i çelësit"
+
+msgid "Key operation failed"
+msgstr "Veprimi me çelësin dështoi"
 
 msgid "Key spending limit"
 msgstr "Kufiri i shpenzimeve të çelësit"
@@ -360,11 +393,17 @@ msgstr "Kufiri i shpenzimeve të çelësit"
 msgid "Language"
 msgstr "Gjuha"
 
+msgid "Last 7 days"
+msgstr "7 ditët e fundit"
+
 msgid "Last refresh: {}"
 msgstr "Rifreskimi i fundit: {}"
 
 msgid "Launch at Login"
 msgstr "Nis me hyrjen"
+
+msgid "Leaderboard unavailable"
+msgstr "Renditja nuk është e disponueshme"
 
 msgid "Light"
 msgstr "E çelët"
@@ -429,8 +468,14 @@ msgstr "Mujor"
 msgid "Monthly spend"
 msgstr "Shpenzimet mujore"
 
+msgid "Most used models"
+msgstr "Modelet më të përdorura"
+
 msgid "Network error: {}"
 msgstr "Gabim rrjeti: {}"
+
+msgid "New key"
+msgstr "Çelës i ri"
 
 msgid "New this month"
 msgstr "E re këtë muaj"
@@ -443,6 +488,9 @@ msgstr "Java tjetër"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Tani Mac do të kërkojë fjalëkalimin tuaj. Kjo është normale dhe e sigurt. TokenMon përdor Vargun e çelësave, një kuti të mbyllur të ndërtuar në Mac-un tuaj, për të ruajtur hyrjet e llogarive tuaja të AI-së, dhe fjalëkalimi juaj provon se jeni vërtet ju."
+
+msgid "Nickname change queued"
+msgstr "Ndryshimi i pseudonimit është në radhë"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Nuk u gjet cookie e sesionit ChatGPT. Përfundoni hyrjen në chatgpt.com, pastaj klikoni Kap sesionin."
@@ -522,6 +570,9 @@ msgstr "Pa lidhje"
 msgid "Not signed in"
 msgstr "Nuk keni hyrë"
 
+msgid "Nothing left"
+msgstr "Nuk mbetet asgjë"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Njofto kur përdorimi tejkalon pragun"
 
@@ -588,6 +639,9 @@ msgstr "Ngjitni një çelës API (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Ngjitni një çelës API të OpenRouter për të ndjekur shpenzimet kundrejt krediteve të blera."
 
+msgid "Percentile"
+msgstr "Percentili"
+
 msgid "Previous week"
 msgstr "Java e kaluar"
 
@@ -596,6 +650,12 @@ msgstr "Ofruesit"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Ofruesit që ndjek njoftimi vazhdojnë të rifreskohen në sfond."
+
+msgid "Public nickname"
+msgstr "Pseudonim publik"
+
+msgid "Publish nickname?"
+msgstr "Të publikohet pseudonimi?"
 
 msgid "Quit TokenMon"
 msgstr "Dil nga TokenMon"
@@ -624,8 +684,20 @@ msgstr "Ringarko"
 msgid "Remaining"
 msgstr "Të mbetura"
 
+msgid "Remove public nickname?"
+msgstr "Të hiqet pseudonimi publik?"
+
 msgid "Replace API Key…"
 msgstr "Zëvendëso çelësin API…"
+
+msgid "Replace key?"
+msgstr "Të zëvendësohet çelësi?"
+
+msgid "Report queued"
+msgstr "Raporti në radhë"
+
+msgid "Report usage every"
+msgstr "Raporto përdorimin çdo"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Kërkesa u bllokua nga një kontroll kundër robotëve (HTTP {}). Do të provohet përsëri."
@@ -696,6 +768,9 @@ msgstr "Gabim përgjigjeje: {}"
 msgid "Response too large"
 msgstr "Përgjigja është shumë e madhe"
 
+msgid "Review"
+msgstr "Rishiko"
+
 msgid "Routines"
 msgstr "Rutina"
 
@@ -720,6 +795,12 @@ msgstr "Rivendosjet e ruajtura të kufijve të përdorimit"
 msgid "Select All"
 msgstr "Zgjidh të gjitha"
 
+msgid "Send leaderboard report"
+msgstr "Dërgo raportin e renditjes"
+
+msgid "Send now"
+msgstr "Dërgo tani"
+
 msgid "Sep"
 msgstr "sht"
 
@@ -740,6 +821,12 @@ msgstr "Cilësimet"
 
 msgid "Settings…"
 msgstr "Cilësimet…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Të ndahet i gjithë përdorimi i sotëm (UTC), edhe para miratimit tuaj?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Ndani me tokenmon.xyz numrin ditor të tokenëve sipas ofruesit dhe modelit, versionin e aplikacionit, platformën dhe ID-në publike."
 
 msgid "Show TokenMon"
 msgstr "Shfaq TokenMon"
@@ -899,6 +986,9 @@ msgstr "Sistemi"
 
 msgid "System default"
 msgstr "Parazgjedhja e sistemit"
+
+msgid "Taken by earlier days"
+msgstr "E përdorur nga ditët e mëparshme"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Kjo nuk duket si çelës OpenRouter (pritej sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "Përditëso në {}…"
 msgid "Updates"
 msgstr "Përditësime"
 
+msgid "Usage"
+msgstr "Përdorimi"
+
 msgid "Usage Breakdown"
 msgstr "Ndarja e përdorimit"
 
@@ -1169,6 +1262,9 @@ msgstr "Sot mund të përdorni deri në {}% më shumë që të mjaftojë gjer n�
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Sot mund të përdorni deri në {}% më shumë që të mjaftojë gjer në fund të javës"
+
+msgid "Used"
+msgstr "E përdorur"
 
 msgid "Version {}"
 msgstr "Versioni {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% e përdorur"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% mbetet deri në rivendosjen në {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{}% e mujores · {}% e kufirit ditor"
 
@@ -1343,6 +1442,12 @@ msgstr "{}% e kuotës javore të mëparshme"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{}% e javores · {}% e kufirit ditor"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% e përdorur nga ditët e mëparshme · {}% mbetet"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% e përdorur nga ditët e mëparshme · {}% e përdorur sot · {}% mbetet"
 
 msgid "{}, about {}"
 msgstr "{}, rreth {}"
@@ -1358,6 +1463,12 @@ msgstr "Dritarja {}-orëshe"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} tokenë"
+
+msgid "{}B"
+msgstr "{} mld"
+
+msgid "{}M"
+msgstr "{} mln"
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Javor"
 
 msgid "← Back"
 msgstr "← Prapa"
-
-msgid "All providers"
-msgstr "Të gjithë ofruesit"
-
-msgid "Most used models"
-msgstr "Modelet më të përdorura"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Ndani me tokenmon.xyz numrin ditor të tokenëve sipas ofruesit dhe modelit, versionin e aplikacionit, platformën dhe ID-në publike."
-
-msgid "Key backups are unencrypted."
-msgstr "Kopjet rezervë të çelësit nuk janë të enkriptuara."
-
-msgid "Import key"
-msgstr "Importo çelësin"
-
-msgid "New key"
-msgstr "Çelës i ri"
-
-msgid "Replace key?"
-msgstr "Të zëvendësohet çelësi?"
-
-msgid "Key operation failed"
-msgstr "Veprimi me çelësin dështoi"
-
-msgid "Donate"
-msgstr "Dhuro"
-
-msgid "Last 7 days"
-msgstr "7 ditët e fundit"
-
-msgid "{}M"
-msgstr "{} mln"
-
-msgid "{}B"
-msgstr "{} mld"
-
-msgid "Active days"
-msgstr "Ditë aktive"
-
-msgid "Busiest day"
-msgstr "Dita më aktive"
-
-msgid "Leaderboard unavailable"
-msgstr "Renditja nuk është e disponueshme"
-
-msgid "Percentile"
-msgstr "Percentili"
-
-msgid "Public nickname"
-msgstr "Pseudonim publik"
-
-msgid "Review"
-msgstr "Rishiko"
-
-msgid "Publish nickname?"
-msgstr "Të publikohet pseudonimi?"
-
-msgid "Remove public nickname?"
-msgstr "Të hiqet pseudonimi publik?"
-
-msgid "Nickname change queued"
-msgstr "Ndryshimi i pseudonimit është në radhë"
-
-msgid "Report usage every"
-msgstr "Raporto përdorimin çdo"
-
-msgid "Send now"
-msgstr "Dërgo tani"
-
-msgid "Report queued"
-msgstr "Raporti në radhë"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Të ndahet i gjithë përdorimi i sotëm (UTC), edhe para miratimit tuaj?"
-
-msgid "Usage"
-msgstr "Përdorimi"
-
-msgid "Forecast"
-msgstr "Parashikimi"
-
-msgid "Full {}% allowance free"
-msgstr "E gjithë kuota prej {}% është e lirë"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% e përdorur nga ditët e mëparshme · {}% mbetet"
-
-msgid "Available in {}"
-msgstr "E disponueshme pas {}"
-
-msgid "Send leaderboard report"
-msgstr "Dërgo raportin e renditjes"

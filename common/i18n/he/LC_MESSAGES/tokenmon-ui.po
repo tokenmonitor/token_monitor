@@ -33,6 +33,9 @@ msgstr "קרדיט בחשבון"
 msgid "Accounts"
 msgstr "חשבונות"
 
+msgid "Active days"
+msgstr "ימים פעילים"
+
 msgid "Add Key"
 msgstr "הוספת מפתח"
 
@@ -44,6 +47,9 @@ msgstr "התראה ב-{}%"
 
 msgid "Alerts"
 msgstr "התראות"
+
+msgid "All providers"
+msgstr "כל הספקים"
 
 msgid "Apr"
 msgstr "אפר׳"
@@ -69,6 +75,9 @@ msgstr "אוטומטי"
 msgid "Auto + Composer"
 msgstr "אוטומטי + Composer"
 
+msgid "Available in {}"
+msgstr "זמין בעוד {}"
+
 msgid "Back"
 msgstr "חזרה"
 
@@ -80,6 +89,9 @@ msgstr "הפסים מתעדכנים בין בדיקות · סיכומי השבו
 
 msgid "Bot to Bot"
 msgstr "בוט לבוט"
+
+msgid "Busiest day"
+msgstr "היום העמוס ביותר"
 
 msgid "Cache read"
 msgstr "קריאת מטמון"
@@ -234,6 +246,9 @@ msgstr "דצמבר"
 msgid "Don't show this again"
 msgstr "אל תציג שוב"
 
+msgid "Donate"
+msgstr "תרומה"
+
 msgid "Down {}, {}"
 msgstr "ירידה {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "פברואר"
 msgid "Finish Sign-In"
 msgstr "סיום כניסה"
 
+msgid "Finished day"
+msgstr "יום שהסתיים"
+
 msgid "Finishing sign-in…"
 msgstr "מסיים כניסה…"
 
 msgid "Finishing…"
 msgstr "מסיים…"
+
+msgid "Forecast"
+msgstr "תחזית"
 
 msgid "Forward"
 msgstr "קדימה"
@@ -287,6 +308,9 @@ msgstr "ו׳"
 
 msgid "Friday"
 msgstr "יום שישי"
+
+msgid "Full {}% allowance free"
+msgstr "כל המכסה של {}% פנויה"
 
 msgid "Gemini Models"
 msgstr "מודלים של Gemini"
@@ -321,6 +345,9 @@ msgstr "לפי שעה"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "ייבוא מפתח"
+
 msgid "Input"
 msgstr "קלט"
 
@@ -351,8 +378,14 @@ msgstr "יוני"
 msgid "June"
 msgstr "יוני"
 
+msgid "Key backups are unencrypted."
+msgstr "גיבויי המפתח אינם מוצפנים."
+
 msgid "Key limit"
 msgstr "מגבלת מפתח"
+
+msgid "Key operation failed"
+msgstr "פעולת המפתח נכשלה"
 
 msgid "Key spending limit"
 msgstr "מגבלת הוצאה של המפתח"
@@ -360,11 +393,17 @@ msgstr "מגבלת הוצאה של המפתח"
 msgid "Language"
 msgstr "שפה"
 
+msgid "Last 7 days"
+msgstr "7 ימים אחרונים"
+
 msgid "Last refresh: {}"
 msgstr "רענון אחרון: {}"
 
 msgid "Launch at Login"
 msgstr "הפעלה בכניסה"
+
+msgid "Leaderboard unavailable"
+msgstr "טבלת הדירוג לא זמינה"
 
 msgid "Light"
 msgstr "בהיר"
@@ -429,8 +468,14 @@ msgstr "חודשי"
 msgid "Monthly spend"
 msgstr "הוצאה חודשית"
 
+msgid "Most used models"
+msgstr "המודלים הנפוצים ביותר"
+
 msgid "Network error: {}"
 msgstr "שגיאת רשת: {}"
+
+msgid "New key"
+msgstr "מפתח חדש"
 
 msgid "New this month"
 msgstr "חדש החודש"
@@ -443,6 +488,9 @@ msgstr "שבוע הבא"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "עכשיו ה-Mac יבקש את הסיסמה שלך. זה רגיל ובטוח. TokenMon משתמשת בשרשרת המפתחות, קופסה נעולה שמובנית ב-Mac, כדי לשמור את פרטי הכניסה לחשבונות ה-AI שלך, והסיסמה שלך מוכיחה שזה באמת אתה."
+
+msgid "Nickname change queued"
+msgstr "שינוי הכינוי בתור"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "לא נמצא עוגיית הפעלה של ChatGPT. השלימו את הכניסה ל-chatgpt.com ולחצו על לכידת הפעלה."
@@ -522,6 +570,9 @@ msgstr "לא מחובר"
 msgid "Not signed in"
 msgstr "לא מחובר לחשבון"
 
+msgid "Nothing left"
+msgstr "לא נותר דבר"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "התראה כשהשימוש חורג מהסף"
 
@@ -588,6 +639,9 @@ msgstr "הדביקו מפתח API (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "הדביקו מפתח API של OpenRouter כדי לעקוב אחר ההוצאה מול הקרדיט שנרכש."
 
+msgid "Percentile"
+msgstr "אחוזון"
+
 msgid "Previous week"
 msgstr "שבוע קודם"
 
@@ -596,6 +650,12 @@ msgstr "ספקים"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "ספקים שההתראה עוקבת אחריהם ממשיכים להתרענן ברקע."
+
+msgid "Public nickname"
+msgstr "כינוי ציבורי"
+
+msgid "Publish nickname?"
+msgstr "לפרסם את הכינוי?"
 
 msgid "Quit TokenMon"
 msgstr "יציאה מ-TokenMon"
@@ -624,8 +684,20 @@ msgstr "טעינה מחדש"
 msgid "Remaining"
 msgstr "נותר"
 
+msgid "Remove public nickname?"
+msgstr "להסיר את הכינוי הציבורי?"
+
 msgid "Replace API Key…"
 msgstr "החלפת מפתח API…"
+
+msgid "Replace key?"
+msgstr "להחליף מפתח?"
+
+msgid "Report queued"
+msgstr "הדוח בתור"
+
+msgid "Report usage every"
+msgstr "דיווח שימוש כל"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "הבקשה נחסמה על ידי בדיקת הגנה מפני בוטים (HTTP {}). ינסה שוב."
@@ -696,6 +768,9 @@ msgstr "שגיאת תגובה: {}"
 msgid "Response too large"
 msgstr "התגובה גדולה מדי"
 
+msgid "Review"
+msgstr "בדיקה"
+
 msgid "Routines"
 msgstr "שגרות"
 
@@ -720,6 +795,12 @@ msgstr "איפוסי מגבלת שימוש שמורים"
 msgid "Select All"
 msgstr "בחירת הכול"
 
+msgid "Send leaderboard report"
+msgstr "שליחת דיווח לטבלת המובילים"
+
+msgid "Send now"
+msgstr "שליחה עכשיו"
+
 msgid "Sep"
 msgstr "ספט׳"
 
@@ -740,6 +821,12 @@ msgstr "הגדרות"
 
 msgid "Settings…"
 msgstr "הגדרות…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "לשתף את כל השימוש של היום לפי UTC, כולל לפני מתן ההסכמה?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "שיתוף מספר הטוקנים היומי לפי ספק ומודל, גרסת האפליקציה, הפלטפורמה והמזהה הציבורי עם tokenmon.xyz."
 
 msgid "Show TokenMon"
 msgstr "הצגת TokenMon"
@@ -899,6 +986,9 @@ msgstr "מערכת"
 
 msgid "System default"
 msgstr "ברירת המחדל של המערכת"
+
+msgid "Taken by earlier days"
+msgstr "נוצל בימים קודמים"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "זה לא נראה כמו מפתח OpenRouter (צפוי sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "עדכון ל-{}…"
 msgid "Updates"
 msgstr "עדכונים"
 
+msgid "Usage"
+msgstr "שימוש"
+
 msgid "Usage Breakdown"
 msgstr "פירוט שימוש"
 
@@ -1169,6 +1262,9 @@ msgstr "אפשר להשתמש בעד {}% נוספים היום כדי שיספי
 
 msgid "Use up to {}% more today to last all week"
 msgstr "אפשר להשתמש בעד {}% נוספים היום כדי שיספיק לכל השבוע"
+
+msgid "Used"
+msgstr "נוצל"
 
 msgid "Version {}"
 msgstr "גרסה {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% נוצלו"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% נותרו עד האיפוס ב-{}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{}% מהחודשי · {}% מהמכסה היומית"
 
@@ -1343,6 +1442,12 @@ msgstr "{}% מהמאגר השבועי הקודם"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{}% מהשבועי · {}% מהמכסה היומית"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% נוצלו בימים קודמים · {}% נותרו"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% נוצלו בימים קודמים · {}% נוצלו היום · {}% נותרו"
 
 msgid "{}, about {}"
 msgstr "{}, כ-{}"
@@ -1358,6 +1463,12 @@ msgstr "חלון של {} שעות"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} טוקנים"
+
+msgid "{}B"
+msgstr "{} מיליארד"
+
+msgid "{}M"
+msgstr "{} מיליון"
 
 msgid "{}a"
 msgstr "{} לפנה״צ"
@@ -1379,96 +1490,3 @@ msgstr "— שבועי"
 
 msgid "← Back"
 msgstr "← חזרה"
-
-msgid "All providers"
-msgstr "כל הספקים"
-
-msgid "Most used models"
-msgstr "המודלים הנפוצים ביותר"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "שיתוף מספר הטוקנים היומי לפי ספק ומודל, גרסת האפליקציה, הפלטפורמה והמזהה הציבורי עם tokenmon.xyz."
-
-msgid "Key backups are unencrypted."
-msgstr "גיבויי המפתח אינם מוצפנים."
-
-msgid "Import key"
-msgstr "ייבוא מפתח"
-
-msgid "New key"
-msgstr "מפתח חדש"
-
-msgid "Replace key?"
-msgstr "להחליף מפתח?"
-
-msgid "Key operation failed"
-msgstr "פעולת המפתח נכשלה"
-
-msgid "Donate"
-msgstr "תרומה"
-
-msgid "Last 7 days"
-msgstr "7 ימים אחרונים"
-
-msgid "{}M"
-msgstr "{} מיליון"
-
-msgid "{}B"
-msgstr "{} מיליארד"
-
-msgid "Active days"
-msgstr "ימים פעילים"
-
-msgid "Busiest day"
-msgstr "היום העמוס ביותר"
-
-msgid "Leaderboard unavailable"
-msgstr "טבלת הדירוג לא זמינה"
-
-msgid "Percentile"
-msgstr "אחוזון"
-
-msgid "Public nickname"
-msgstr "כינוי ציבורי"
-
-msgid "Review"
-msgstr "בדיקה"
-
-msgid "Publish nickname?"
-msgstr "לפרסם את הכינוי?"
-
-msgid "Remove public nickname?"
-msgstr "להסיר את הכינוי הציבורי?"
-
-msgid "Nickname change queued"
-msgstr "שינוי הכינוי בתור"
-
-msgid "Report usage every"
-msgstr "דיווח שימוש כל"
-
-msgid "Send now"
-msgstr "שליחה עכשיו"
-
-msgid "Report queued"
-msgstr "הדוח בתור"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "לשתף את כל השימוש של היום לפי UTC, כולל לפני מתן ההסכמה?"
-
-msgid "Usage"
-msgstr "שימוש"
-
-msgid "Forecast"
-msgstr "תחזית"
-
-msgid "Full {}% allowance free"
-msgstr "כל המכסה של {}% פנויה"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% נוצלו בימים קודמים · {}% נותרו"
-
-msgid "Available in {}"
-msgstr "זמין בעוד {}"
-
-msgid "Send leaderboard report"
-msgstr "שליחת דיווח לטבלת המובילים"

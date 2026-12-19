@@ -33,6 +33,9 @@ msgstr "Πίστωση λογαριασμού"
 msgid "Accounts"
 msgstr "Λογαριασμοί"
 
+msgid "Active days"
+msgstr "Ενεργές ημέρες"
+
 msgid "Add Key"
 msgstr "Προσθήκη κλειδιού"
 
@@ -44,6 +47,9 @@ msgstr "Ειδοποίηση στο {}%"
 
 msgid "Alerts"
 msgstr "Ειδοποιήσεις"
+
+msgid "All providers"
+msgstr "Όλοι οι πάροχοι"
 
 msgid "Apr"
 msgstr "Απρ"
@@ -69,6 +75,9 @@ msgstr "Αυτόματο"
 msgid "Auto + Composer"
 msgstr "Αυτόματο + Composer"
 
+msgid "Available in {}"
+msgstr "Διαθέσιμο σε {}"
+
 msgid "Back"
 msgstr "Πίσω"
 
@@ -80,6 +89,9 @@ msgstr "Οι γραμμές ενημερώνονται μεταξύ ελέγχω
 
 msgid "Bot to Bot"
 msgstr "Bot σε Bot"
+
+msgid "Busiest day"
+msgstr "Πιο δραστήρια ημέρα"
 
 msgid "Cache read"
 msgstr "Ανάγνωση cache"
@@ -234,6 +246,9 @@ msgstr "Δεκέμβριος"
 msgid "Don't show this again"
 msgstr "Να μην εμφανιστεί ξανά"
 
+msgid "Donate"
+msgstr "Δωρεά"
+
 msgid "Down {}, {}"
 msgstr "Πτώση {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "Φεβρουάριος"
 msgid "Finish Sign-In"
 msgstr "Ολοκλήρωση σύνδεσης"
 
+msgid "Finished day"
+msgstr "Ολοκληρωμένη ημέρα"
+
 msgid "Finishing sign-in…"
 msgstr "Ολοκλήρωση σύνδεσης…"
 
 msgid "Finishing…"
 msgstr "Ολοκλήρωση…"
+
+msgid "Forecast"
+msgstr "Πρόβλεψη"
 
 msgid "Forward"
 msgstr "Μπροστά"
@@ -287,6 +308,9 @@ msgstr "Παρ"
 
 msgid "Friday"
 msgstr "Παρασκευή"
+
+msgid "Full {}% allowance free"
+msgstr "Όλο το όριο {}% είναι διαθέσιμο"
 
 msgid "Gemini Models"
 msgstr "Μοντέλα Gemini"
@@ -321,6 +345,9 @@ msgstr "Ωριαίο"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Εισαγωγή κλειδιού"
+
 msgid "Input"
 msgstr "Είσοδος"
 
@@ -351,8 +378,14 @@ msgstr "Ιουν"
 msgid "June"
 msgstr "Ιούνιος"
 
+msgid "Key backups are unencrypted."
+msgstr "Τα αντίγραφα κλειδιού δεν είναι κρυπτογραφημένα."
+
 msgid "Key limit"
 msgstr "Όριο κλειδιού"
+
+msgid "Key operation failed"
+msgstr "Αποτυχία ενέργειας κλειδιού"
 
 msgid "Key spending limit"
 msgstr "Όριο δαπανών κλειδιού"
@@ -360,11 +393,17 @@ msgstr "Όριο δαπανών κλειδιού"
 msgid "Language"
 msgstr "Γλώσσα"
 
+msgid "Last 7 days"
+msgstr "Τελευταίες 7 ημέρες"
+
 msgid "Last refresh: {}"
 msgstr "Τελευταία ανανέωση: {}"
 
 msgid "Launch at Login"
 msgstr "Εκκίνηση κατά τη σύνδεση"
+
+msgid "Leaderboard unavailable"
+msgstr "Μη διαθέσιμη κατάταξη"
 
 msgid "Light"
 msgstr "Φωτεινό"
@@ -429,8 +468,14 @@ msgstr "Μηνιαίο"
 msgid "Monthly spend"
 msgstr "Μηνιαίες δαπάνες"
 
+msgid "Most used models"
+msgstr "Μοντέλα με τη μεγαλύτερη χρήση"
+
 msgid "Network error: {}"
 msgstr "Σφάλμα δικτύου: {}"
+
+msgid "New key"
+msgstr "Νέο κλειδί"
 
 msgid "New this month"
 msgstr "Νέο αυτόν τον μήνα"
@@ -443,6 +488,9 @@ msgstr "Επόμενη εβδομάδα"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Τώρα το Mac σας θα ζητήσει τον κωδικό πρόσβασής σας. Αυτό είναι φυσιολογικό και ασφαλές. Το TokenMon χρησιμοποιεί την Κλειδοθήκη, ένα κλειδωμένο κουτί ενσωματωμένο στο Mac σας, για να αποθηκεύσει τα στοιχεία σύνδεσης των λογαριασμών AI σας, και ο κωδικός σας αποδεικνύει ότι είστε πράγματι εσείς."
+
+msgid "Nickname change queued"
+msgstr "Η αλλαγή ψευδωνύμου είναι σε αναμονή"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Δεν βρέθηκε cookie συνεδρίας ChatGPT. Ολοκληρώστε τη σύνδεση στο chatgpt.com και πατήστε Λήψη συνεδρίας."
@@ -522,6 +570,9 @@ msgstr "Χωρίς σύνδεση"
 msgid "Not signed in"
 msgstr "Δεν έχει γίνει σύνδεση"
 
+msgid "Nothing left"
+msgstr "Δεν απομένει τίποτα"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Ειδοποίηση όταν η χρήση υπερβαίνει το όριο"
 
@@ -588,6 +639,9 @@ msgstr "Επικολλήστε ένα κλειδί API (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Επικολλήστε ένα κλειδί API του OpenRouter για να παρακολουθείτε τις δαπάνες σε σχέση με τις πιστώσεις που αγοράσατε."
 
+msgid "Percentile"
+msgstr "Εκατοστημόριο"
+
 msgid "Previous week"
 msgstr "Προηγούμενη εβδομάδα"
 
@@ -596,6 +650,12 @@ msgstr "Πάροχοι"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Οι πάροχοι που παρακολουθεί η ειδοποίηση συνεχίζουν να ανανεώνονται στο παρασκήνιο."
+
+msgid "Public nickname"
+msgstr "Δημόσιο ψευδώνυμο"
+
+msgid "Publish nickname?"
+msgstr "Δημοσίευση ψευδωνύμου;"
 
 msgid "Quit TokenMon"
 msgstr "Έξοδος από το TokenMon"
@@ -624,8 +684,20 @@ msgstr "Επαναφόρτωση"
 msgid "Remaining"
 msgstr "Υπόλοιπο"
 
+msgid "Remove public nickname?"
+msgstr "Αφαίρεση δημόσιου ψευδωνύμου;"
+
 msgid "Replace API Key…"
 msgstr "Αντικατάσταση κλειδιού API…"
+
+msgid "Replace key?"
+msgstr "Αντικατάσταση κλειδιού;"
+
+msgid "Report queued"
+msgstr "Η αναφορά είναι σε αναμονή"
+
+msgid "Report usage every"
+msgstr "Αποστολή χρήσης κάθε"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Το αίτημα αποκλείστηκε από έλεγχο προστασίας από bots (HTTP {}). Γίνεται νέα προσπάθεια."
@@ -696,6 +768,9 @@ msgstr "Σφάλμα απάντησης: {}"
 msgid "Response too large"
 msgstr "Η απάντηση είναι πολύ μεγάλη"
 
+msgid "Review"
+msgstr "Έλεγχος"
+
 msgid "Routines"
 msgstr "Ρουτίνες"
 
@@ -720,6 +795,12 @@ msgstr "Αποθηκευμένες επαναφορές ορίου χρήσης"
 msgid "Select All"
 msgstr "Επιλογή όλων"
 
+msgid "Send leaderboard report"
+msgstr "Αποστολή αναφοράς κατάταξης"
+
+msgid "Send now"
+msgstr "Αποστολή τώρα"
+
 msgid "Sep"
 msgstr "Σεπ"
 
@@ -740,6 +821,12 @@ msgstr "Ρυθμίσεις"
 
 msgid "Settings…"
 msgstr "Ρυθμίσεις…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Κοινοποίηση όλης της σημερινής χρήσης (UTC), ακόμη και πριν από τη συγκατάθεσή σας;"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Μοιραστείτε με το tokenmon.xyz τα ημερήσια πλήθη token ανά πάροχο και μοντέλο, την έκδοση εφαρμογής, την πλατφόρμα και το δημόσιο ID."
 
 msgid "Show TokenMon"
 msgstr "Εμφάνιση του TokenMon"
@@ -899,6 +986,9 @@ msgstr "Σύστημα"
 
 msgid "System default"
 msgstr "Προεπιλογή συστήματος"
+
+msgid "Taken by earlier days"
+msgstr "Χρησιμοποιήθηκε από προηγούμενες ημέρες"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Αυτό δεν μοιάζει με κλειδί OpenRouter (αναμενόταν sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "Ενημέρωση σε {}…"
 msgid "Updates"
 msgstr "Ενημερώσεις"
 
+msgid "Usage"
+msgstr "Χρήση"
+
 msgid "Usage Breakdown"
 msgstr "Ανάλυση χρήσης"
 
@@ -1169,6 +1262,9 @@ msgstr "Μπορείτε να χρησιμοποιήσετε έως {}% περι
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Μπορείτε να χρησιμοποιήσετε έως {}% περισσότερο σήμερα για να φτάσετε μέχρι το τέλος της εβδομάδας"
+
+msgid "Used"
+msgstr "Χρησιμοποιήθηκε"
 
 msgid "Version {}"
 msgstr "Έκδοση {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% σε χρήση"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% απομένει έως την επαναφορά στις {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{}% του μηνιαίου · {}% του ημερήσιου ορίου"
 
@@ -1343,6 +1442,12 @@ msgstr "{}% της προηγούμενης εβδομαδιαίας δεξαμ�
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{}% του εβδομαδιαίου · {}% του ημερήσιου ορίου"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% χρησιμοποιήθηκε από προηγούμενες ημέρες · {}% απομένει"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% χρησιμοποιήθηκε από προηγούμενες ημέρες · {}% χρησιμοποιήθηκε σήμερα · {}% απομένει"
 
 msgid "{}, about {}"
 msgstr "{}, περίπου {}"
@@ -1358,6 +1463,12 @@ msgstr "Παράθυρο {} ωρών"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} tokens"
+
+msgid "{}B"
+msgstr "{} δισ."
+
+msgid "{}M"
+msgstr "{} εκ."
 
 msgid "{}a"
 msgstr "{}π"
@@ -1379,96 +1490,3 @@ msgstr "— Εβδομαδιαίο"
 
 msgid "← Back"
 msgstr "← Πίσω"
-
-msgid "All providers"
-msgstr "Όλοι οι πάροχοι"
-
-msgid "Most used models"
-msgstr "Μοντέλα με τη μεγαλύτερη χρήση"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Μοιραστείτε με το tokenmon.xyz τα ημερήσια πλήθη token ανά πάροχο και μοντέλο, την έκδοση εφαρμογής, την πλατφόρμα και το δημόσιο ID."
-
-msgid "Key backups are unencrypted."
-msgstr "Τα αντίγραφα κλειδιού δεν είναι κρυπτογραφημένα."
-
-msgid "Import key"
-msgstr "Εισαγωγή κλειδιού"
-
-msgid "New key"
-msgstr "Νέο κλειδί"
-
-msgid "Replace key?"
-msgstr "Αντικατάσταση κλειδιού;"
-
-msgid "Key operation failed"
-msgstr "Αποτυχία ενέργειας κλειδιού"
-
-msgid "Donate"
-msgstr "Δωρεά"
-
-msgid "Last 7 days"
-msgstr "Τελευταίες 7 ημέρες"
-
-msgid "{}M"
-msgstr "{} εκ."
-
-msgid "{}B"
-msgstr "{} δισ."
-
-msgid "Active days"
-msgstr "Ενεργές ημέρες"
-
-msgid "Busiest day"
-msgstr "Πιο δραστήρια ημέρα"
-
-msgid "Leaderboard unavailable"
-msgstr "Μη διαθέσιμη κατάταξη"
-
-msgid "Percentile"
-msgstr "Εκατοστημόριο"
-
-msgid "Public nickname"
-msgstr "Δημόσιο ψευδώνυμο"
-
-msgid "Review"
-msgstr "Έλεγχος"
-
-msgid "Publish nickname?"
-msgstr "Δημοσίευση ψευδωνύμου;"
-
-msgid "Remove public nickname?"
-msgstr "Αφαίρεση δημόσιου ψευδωνύμου;"
-
-msgid "Nickname change queued"
-msgstr "Η αλλαγή ψευδωνύμου είναι σε αναμονή"
-
-msgid "Report usage every"
-msgstr "Αποστολή χρήσης κάθε"
-
-msgid "Send now"
-msgstr "Αποστολή τώρα"
-
-msgid "Report queued"
-msgstr "Η αναφορά είναι σε αναμονή"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Κοινοποίηση όλης της σημερινής χρήσης (UTC), ακόμη και πριν από τη συγκατάθεσή σας;"
-
-msgid "Usage"
-msgstr "Χρήση"
-
-msgid "Forecast"
-msgstr "Πρόβλεψη"
-
-msgid "Full {}% allowance free"
-msgstr "Όλο το όριο {}% είναι διαθέσιμο"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% χρησιμοποιήθηκε από προηγούμενες ημέρες · {}% απομένει"
-
-msgid "Available in {}"
-msgstr "Διαθέσιμο σε {}"
-
-msgid "Send leaderboard report"
-msgstr "Αποστολή αναφοράς κατάταξης"

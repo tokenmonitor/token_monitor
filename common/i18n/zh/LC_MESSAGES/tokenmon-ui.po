@@ -33,6 +33,9 @@ msgstr "账户额度"
 msgid "Accounts"
 msgstr "账户"
 
+msgid "Active days"
+msgstr "活跃天数"
+
 msgid "Add Key"
 msgstr "添加密钥"
 
@@ -44,6 +47,9 @@ msgstr "达到 {}% 时提醒"
 
 msgid "Alerts"
 msgstr "提醒"
+
+msgid "All providers"
+msgstr "所有提供商"
 
 msgid "Apr"
 msgstr "4月"
@@ -69,6 +75,9 @@ msgstr "自动"
 msgid "Auto + Composer"
 msgstr "自动 + Composer"
 
+msgid "Available in {}"
+msgstr "{} 后可用"
+
 msgid "Back"
 msgstr "返回"
 
@@ -80,6 +89,9 @@ msgstr "条形图在轮询之间更新 · 上方为本周合计"
 
 msgid "Bot to Bot"
 msgstr "机器人对机器人"
+
+msgid "Busiest day"
+msgstr "用量最高的一天"
 
 msgid "Cache read"
 msgstr "缓存读取"
@@ -234,6 +246,9 @@ msgstr "十二月"
 msgid "Don't show this again"
 msgstr "不再显示"
 
+msgid "Donate"
+msgstr "捐赠"
+
 msgid "Down {}, {}"
 msgstr "下降 {},{}"
 
@@ -270,11 +285,17 @@ msgstr "二月"
 msgid "Finish Sign-In"
 msgstr "完成登录"
 
+msgid "Finished day"
+msgstr "已结束的日子"
+
 msgid "Finishing sign-in…"
 msgstr "正在完成登录…"
 
 msgid "Finishing…"
 msgstr "正在完成…"
+
+msgid "Forecast"
+msgstr "预测"
 
 msgid "Forward"
 msgstr "前进"
@@ -287,6 +308,9 @@ msgstr "周五"
 
 msgid "Friday"
 msgstr "星期五"
+
+msgid "Full {}% allowance free"
+msgstr "{}% 的额度全部可用"
 
 msgid "Gemini Models"
 msgstr "Gemini 模型"
@@ -321,6 +345,9 @@ msgstr "每小时"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "导入密钥"
+
 msgid "Input"
 msgstr "输入"
 
@@ -351,8 +378,14 @@ msgstr "6月"
 msgid "June"
 msgstr "六月"
 
+msgid "Key backups are unencrypted."
+msgstr "密钥备份未加密。"
+
 msgid "Key limit"
 msgstr "密钥上限"
+
+msgid "Key operation failed"
+msgstr "密钥操作失败"
 
 msgid "Key spending limit"
 msgstr "密钥支出上限"
@@ -360,11 +393,17 @@ msgstr "密钥支出上限"
 msgid "Language"
 msgstr "语言"
 
+msgid "Last 7 days"
+msgstr "最近 7 天"
+
 msgid "Last refresh: {}"
 msgstr "上次刷新:{}"
 
 msgid "Launch at Login"
 msgstr "登录时启动"
+
+msgid "Leaderboard unavailable"
+msgstr "排行榜不可用"
 
 msgid "Light"
 msgstr "浅色"
@@ -429,8 +468,14 @@ msgstr "每月"
 msgid "Monthly spend"
 msgstr "每月支出"
 
+msgid "Most used models"
+msgstr "最常用的模型"
+
 msgid "Network error: {}"
 msgstr "网络错误:{}"
+
+msgid "New key"
+msgstr "新密钥"
 
 msgid "New this month"
 msgstr "本月新增"
@@ -443,6 +488,9 @@ msgstr "下周"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "接下来，Mac 会要求您输入密码。这是正常且安全的。TokenMon 使用“钥匙串”（Mac 内置的一个上锁的盒子）来保存您的 AI 账户登录信息，而密码用来证明确实是您本人。"
+
+msgid "Nickname change queued"
+msgstr "昵称更改已加入队列"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "未找到 ChatGPT 会话 Cookie。请先在 chatgpt.com 完成登录,然后点击“捕获会话”。"
@@ -522,6 +570,9 @@ msgstr "未连接"
 msgid "Not signed in"
 msgstr "未登录"
 
+msgid "Nothing left"
+msgstr "已无剩余"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "用量超过阈值时通知"
 
@@ -588,6 +639,9 @@ msgstr "粘贴 API 密钥 (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "粘贴 OpenRouter API 密钥,以对照已购买额度跟踪支出。"
 
+msgid "Percentile"
+msgstr "百分位"
+
 msgid "Previous week"
 msgstr "上周"
 
@@ -596,6 +650,12 @@ msgstr "提供商"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "提醒所监视的提供商会在后台持续刷新。"
+
+msgid "Public nickname"
+msgstr "公开昵称"
+
+msgid "Publish nickname?"
+msgstr "公开昵称？"
 
 msgid "Quit TokenMon"
 msgstr "退出 TokenMon"
@@ -624,8 +684,20 @@ msgstr "重新加载"
 msgid "Remaining"
 msgstr "剩余"
 
+msgid "Remove public nickname?"
+msgstr "移除公开昵称？"
+
 msgid "Replace API Key…"
 msgstr "更换 API 密钥…"
+
+msgid "Replace key?"
+msgstr "替换密钥？"
+
+msgid "Report queued"
+msgstr "报告已排队"
+
+msgid "Report usage every"
+msgstr "用量上报间隔"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "请求被机器人防护检查拦截 (HTTP {})。正在重试。"
@@ -696,6 +768,9 @@ msgstr "响应错误:{}"
 msgid "Response too large"
 msgstr "响应过大"
 
+msgid "Review"
+msgstr "查看"
+
 msgid "Routines"
 msgstr "例程"
 
@@ -720,6 +795,12 @@ msgstr "已保存的用量上限重置"
 msgid "Select All"
 msgstr "全选"
 
+msgid "Send leaderboard report"
+msgstr "发送排行榜报告"
+
+msgid "Send now"
+msgstr "立即发送"
+
 msgid "Sep"
 msgstr "9月"
 
@@ -740,6 +821,12 @@ msgstr "设置"
 
 msgid "Settings…"
 msgstr "设置…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "分享今天（UTC）的全部用量，包括同意参与之前的用量吗？"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "与 tokenmon.xyz 分享按提供商和模型统计的每日令牌数、应用版本、平台和公开 ID。"
 
 msgid "Show TokenMon"
 msgstr "显示 TokenMon"
@@ -899,6 +986,9 @@ msgstr "系统"
 
 msgid "System default"
 msgstr "系统默认"
+
+msgid "Taken by earlier days"
+msgstr "此前几天已用"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "这看起来不是 OpenRouter 密钥(应以 sk-or-… 开头)。"
@@ -1137,6 +1227,9 @@ msgstr "更新到 {}…"
 msgid "Updates"
 msgstr "更新"
 
+msgid "Usage"
+msgstr "用量"
+
 msgid "Usage Breakdown"
 msgstr "用量明细"
 
@@ -1169,6 +1262,9 @@ msgstr "为撑过本月,今天最多还可多用 {}%"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "为撑过本周,今天最多还可多用 {}%"
+
+msgid "Used"
+msgstr "已用"
 
 msgid "Version {}"
 msgstr "版本 {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "已用 {}%"
 
+msgid "{}% left until the reset at {}"
+msgstr "剩余 {}%，{}重置"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "每月 {}% · 每日额度 {}%"
 
@@ -1343,6 +1442,12 @@ msgstr "占上周用量池的 {}%"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "每周 {}% · 每日额度 {}%"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "此前几天已用 {}% · 剩余 {}%"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "此前几天已用 {}% · 今天已用 {}% · 剩余 {}%"
 
 msgid "{}, about {}"
 msgstr "{},约 {}"
@@ -1358,6 +1463,12 @@ msgstr "{} 小时窗口"
 
 msgid "{}: {} tokens"
 msgstr "{}:{} tokens"
+
+msgid "{}B"
+msgstr "{}十亿"
+
+msgid "{}M"
+msgstr "{}百万"
 
 msgid "{}a"
 msgstr "上午 {}"
@@ -1379,96 +1490,3 @@ msgstr "— 每周"
 
 msgid "← Back"
 msgstr "← 返回"
-
-msgid "All providers"
-msgstr "所有提供商"
-
-msgid "Most used models"
-msgstr "最常用的模型"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "与 tokenmon.xyz 分享按提供商和模型统计的每日令牌数、应用版本、平台和公开 ID。"
-
-msgid "Key backups are unencrypted."
-msgstr "密钥备份未加密。"
-
-msgid "Import key"
-msgstr "导入密钥"
-
-msgid "New key"
-msgstr "新密钥"
-
-msgid "Replace key?"
-msgstr "替换密钥？"
-
-msgid "Key operation failed"
-msgstr "密钥操作失败"
-
-msgid "Donate"
-msgstr "捐赠"
-
-msgid "Last 7 days"
-msgstr "最近 7 天"
-
-msgid "{}M"
-msgstr "{}百万"
-
-msgid "{}B"
-msgstr "{}十亿"
-
-msgid "Active days"
-msgstr "活跃天数"
-
-msgid "Busiest day"
-msgstr "用量最高的一天"
-
-msgid "Leaderboard unavailable"
-msgstr "排行榜不可用"
-
-msgid "Percentile"
-msgstr "百分位"
-
-msgid "Public nickname"
-msgstr "公开昵称"
-
-msgid "Review"
-msgstr "查看"
-
-msgid "Publish nickname?"
-msgstr "公开昵称？"
-
-msgid "Remove public nickname?"
-msgstr "移除公开昵称？"
-
-msgid "Nickname change queued"
-msgstr "昵称更改已加入队列"
-
-msgid "Report usage every"
-msgstr "用量上报间隔"
-
-msgid "Send now"
-msgstr "立即发送"
-
-msgid "Report queued"
-msgstr "报告已排队"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "分享今天（UTC）的全部用量，包括同意参与之前的用量吗？"
-
-msgid "Usage"
-msgstr "用量"
-
-msgid "Forecast"
-msgstr "预测"
-
-msgid "Full {}% allowance free"
-msgstr "{}% 的额度全部可用"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "此前几天已用 {}% · 剩余 {}%"
-
-msgid "Available in {}"
-msgstr "{} 后可用"
-
-msgid "Send leaderboard report"
-msgstr "发送排行榜报告"

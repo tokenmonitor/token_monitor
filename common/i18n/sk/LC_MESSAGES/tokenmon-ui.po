@@ -33,6 +33,9 @@ msgstr "Kredity účtu"
 msgid "Accounts"
 msgstr "Účty"
 
+msgid "Active days"
+msgstr "Aktívne dni"
+
 msgid "Add Key"
 msgstr "Pridať kľúč"
 
@@ -44,6 +47,9 @@ msgstr "Upozorniť pri {} %"
 
 msgid "Alerts"
 msgstr "Upozornenia"
+
+msgid "All providers"
+msgstr "Všetci poskytovatelia"
 
 msgid "Apr"
 msgstr "apr"
@@ -69,6 +75,9 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
+msgid "Available in {}"
+msgstr "Dostupné o {}"
+
 msgid "Back"
 msgstr "Späť"
 
@@ -80,6 +89,9 @@ msgstr "Pruhy sa aktualizujú medzi kontrolami · týždenné súčty vyššie"
 
 msgid "Bot to Bot"
 msgstr "Bot to Bot"
+
+msgid "Busiest day"
+msgstr "Najrušnejší deň"
 
 msgid "Cache read"
 msgstr "Čítanie z vyrovnávacej pamäte"
@@ -234,6 +246,9 @@ msgstr "december"
 msgid "Don't show this again"
 msgstr "Už nezobrazovať"
 
+msgid "Donate"
+msgstr "Prispieť"
+
 msgid "Down {}, {}"
 msgstr "Menej o {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "február"
 msgid "Finish Sign-In"
 msgstr "Dokončiť prihlásenie"
 
+msgid "Finished day"
+msgstr "Uplynulý deň"
+
 msgid "Finishing sign-in…"
 msgstr "Dokončuje sa prihlásenie…"
 
 msgid "Finishing…"
 msgstr "Dokončuje sa…"
+
+msgid "Forecast"
+msgstr "Predpoveď"
 
 msgid "Forward"
 msgstr "Vpred"
@@ -287,6 +308,9 @@ msgstr "Pi"
 
 msgid "Friday"
 msgstr "Piatok"
+
+msgid "Full {}% allowance free"
+msgstr "Celý limit {}% je voľný"
 
 msgid "Gemini Models"
 msgstr "Modely Gemini"
@@ -321,6 +345,9 @@ msgstr "Po hodinách"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Importovať kľúč"
+
 msgid "Input"
 msgstr "Vstup"
 
@@ -351,8 +378,14 @@ msgstr "jún"
 msgid "June"
 msgstr "jún"
 
+msgid "Key backups are unencrypted."
+msgstr "Zálohy kľúča nie sú šifrované."
+
 msgid "Key limit"
 msgstr "Limit kľúča"
+
+msgid "Key operation failed"
+msgstr "Operácia s kľúčom zlyhala"
 
 msgid "Key spending limit"
 msgstr "Limit výdavkov kľúča"
@@ -360,11 +393,17 @@ msgstr "Limit výdavkov kľúča"
 msgid "Language"
 msgstr "Jazyk"
 
+msgid "Last 7 days"
+msgstr "Posledných 7 dní"
+
 msgid "Last refresh: {}"
 msgstr "Posledné obnovenie: {}"
 
 msgid "Launch at Login"
 msgstr "Spúšťať pri prihlásení"
+
+msgid "Leaderboard unavailable"
+msgstr "Rebríček nie je dostupný"
 
 msgid "Light"
 msgstr "Svetlý"
@@ -429,8 +468,14 @@ msgstr "Mesačne"
 msgid "Monthly spend"
 msgstr "Mesačné výdavky"
 
+msgid "Most used models"
+msgstr "Najpoužívanejšie modely"
+
 msgid "Network error: {}"
 msgstr "Chyba siete: {}"
+
+msgid "New key"
+msgstr "Nový kľúč"
 
 msgid "New this month"
 msgstr "Nové tento mesiac"
@@ -443,6 +488,9 @@ msgstr "Budúci týždeň"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Mac sa vás teraz opýta na heslo. Je to normálne a bezpečné. TokenMon používa Kľúčenku, zamknutú schránku zabudovanú v Macu, na uloženie prihlasovacích údajov k vašim kontám s umelou inteligenciou a vaše heslo dokazuje, že ste to naozaj vy."
+
+msgid "Nickname change queued"
+msgstr "Zmena prezývky čaká na spracovanie"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Cookie relácie ChatGPT sa nenašla. Dokončite prihlásenie na chatgpt.com a kliknite na „Zachytiť reláciu“."
@@ -522,6 +570,9 @@ msgstr "Nepripojené"
 msgid "Not signed in"
 msgstr "Neprihlásené"
 
+msgid "Nothing left"
+msgstr "Nič nezostáva"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Upozorniť, keď využitie prekročí prah"
 
@@ -588,6 +639,9 @@ msgstr "Prilepte kľúč API (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Prilepte kľúč API OpenRouter a sledujte výdavky voči zakúpeným kreditom."
 
+msgid "Percentile"
+msgstr "Percentil"
+
 msgid "Previous week"
 msgstr "Predchádzajúci týždeň"
 
@@ -596,6 +650,12 @@ msgstr "Poskytovatelia"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Poskytovatelia sledovaní upozornením sa na pozadí naďalej obnovujú."
+
+msgid "Public nickname"
+msgstr "Verejná prezývka"
+
+msgid "Publish nickname?"
+msgstr "Zverejniť prezývku?"
 
 msgid "Quit TokenMon"
 msgstr "Ukončiť TokenMon"
@@ -624,8 +684,20 @@ msgstr "Načítať znova"
 msgid "Remaining"
 msgstr "Zostáva"
 
+msgid "Remove public nickname?"
+msgstr "Odstrániť verejnú prezývku?"
+
 msgid "Replace API Key…"
 msgstr "Nahradiť kľúč API…"
+
+msgid "Replace key?"
+msgstr "Nahradiť kľúč?"
+
+msgid "Report queued"
+msgstr "Hlásenie čaká na spracovanie"
+
+msgid "Report usage every"
+msgstr "Interval odosielania údajov o používaní"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Požiadavka zablokovaná ochranou proti robotom (HTTP {}). Skúša sa znova."
@@ -696,6 +768,9 @@ msgstr "Chyba odpovede: {}"
 msgid "Response too large"
 msgstr "Odpoveď je príliš veľká"
 
+msgid "Review"
+msgstr "Skontrolovať"
+
 msgid "Routines"
 msgstr "Rutiny"
 
@@ -720,6 +795,12 @@ msgstr "Uložené resety limitov využitia"
 msgid "Select All"
 msgstr "Vybrať všetko"
 
+msgid "Send leaderboard report"
+msgstr "Odoslať hlásenie do rebríčka"
+
+msgid "Send now"
+msgstr "Odoslať teraz"
+
 msgid "Sep"
 msgstr "sep"
 
@@ -740,6 +821,12 @@ msgstr "Nastavenia"
 
 msgid "Settings…"
 msgstr "Nastavenia…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Zdieľať celé dnešné využitie (UTC) vrátane času pred udelením súhlasu?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Zdieľajte s tokenmon.xyz denné počty tokenov podľa poskytovateľa a modelu, verziu aplikácie, platformu a verejné ID."
 
 msgid "Show TokenMon"
 msgstr "Zobraziť TokenMon"
@@ -899,6 +986,9 @@ msgstr "Systém"
 
 msgid "System default"
 msgstr "Predvolené systémové"
+
+msgid "Taken by earlier days"
+msgstr "Spotrebované predchádzajúcimi dňami"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Nevyzerá to ako kľúč OpenRouter (očakáva sa sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "Aktualizovať na {}…"
 msgid "Updates"
 msgstr "Aktualizácie"
 
+msgid "Usage"
+msgstr "Využitie"
+
 msgid "Usage Breakdown"
 msgstr "Rozpis využitia"
 
@@ -1169,6 +1262,9 @@ msgstr "Dnes môžete využiť až o {} % viac, aby to vydržalo celý mesiac"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Dnes môžete využiť až o {} % viac, aby to vydržalo celý týždeň"
+
+msgid "Used"
+msgstr "Spotrebované"
 
 msgid "Version {}"
 msgstr "Verzia {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "Využité {} %"
 
+msgid "{}% left until the reset at {}"
+msgstr "Zostáva {}% do resetu o {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{} % mesačného · {} % denného limitu"
 
@@ -1343,6 +1442,12 @@ msgstr "{} % predchádzajúceho týždenného fondu"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{} % týždenného · {} % denného limitu"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% spotrebované predchádzajúcimi dňami · zostáva {}%"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% spotrebované predchádzajúcimi dňami · {}% spotrebované dnes · zostáva {}%"
 
 msgid "{}, about {}"
 msgstr "{}, asi {}"
@@ -1358,6 +1463,12 @@ msgstr "Okno: {} h"
 
 msgid "{}: {} tokens"
 msgstr "{}: tokeny — {}"
+
+msgid "{}B"
+msgstr "{} mld."
+
+msgid "{}M"
+msgstr "{} mil."
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Týždenne"
 
 msgid "← Back"
 msgstr "← Späť"
-
-msgid "All providers"
-msgstr "Všetci poskytovatelia"
-
-msgid "Most used models"
-msgstr "Najpoužívanejšie modely"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Zdieľajte s tokenmon.xyz denné počty tokenov podľa poskytovateľa a modelu, verziu aplikácie, platformu a verejné ID."
-
-msgid "Key backups are unencrypted."
-msgstr "Zálohy kľúča nie sú šifrované."
-
-msgid "Import key"
-msgstr "Importovať kľúč"
-
-msgid "New key"
-msgstr "Nový kľúč"
-
-msgid "Replace key?"
-msgstr "Nahradiť kľúč?"
-
-msgid "Key operation failed"
-msgstr "Operácia s kľúčom zlyhala"
-
-msgid "Donate"
-msgstr "Prispieť"
-
-msgid "Last 7 days"
-msgstr "Posledných 7 dní"
-
-msgid "{}M"
-msgstr "{} mil."
-
-msgid "{}B"
-msgstr "{} mld."
-
-msgid "Active days"
-msgstr "Aktívne dni"
-
-msgid "Busiest day"
-msgstr "Najrušnejší deň"
-
-msgid "Leaderboard unavailable"
-msgstr "Rebríček nie je dostupný"
-
-msgid "Percentile"
-msgstr "Percentil"
-
-msgid "Public nickname"
-msgstr "Verejná prezývka"
-
-msgid "Review"
-msgstr "Skontrolovať"
-
-msgid "Publish nickname?"
-msgstr "Zverejniť prezývku?"
-
-msgid "Remove public nickname?"
-msgstr "Odstrániť verejnú prezývku?"
-
-msgid "Nickname change queued"
-msgstr "Zmena prezývky čaká na spracovanie"
-
-msgid "Report usage every"
-msgstr "Interval odosielania údajov o používaní"
-
-msgid "Send now"
-msgstr "Odoslať teraz"
-
-msgid "Report queued"
-msgstr "Hlásenie čaká na spracovanie"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Zdieľať celé dnešné využitie (UTC) vrátane času pred udelením súhlasu?"
-
-msgid "Usage"
-msgstr "Využitie"
-
-msgid "Forecast"
-msgstr "Predpoveď"
-
-msgid "Full {}% allowance free"
-msgstr "Celý limit {}% je voľný"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% spotrebované predchádzajúcimi dňami · zostáva {}%"
-
-msgid "Available in {}"
-msgstr "Dostupné o {}"
-
-msgid "Send leaderboard report"
-msgstr "Odoslať hlásenie do rebríčka"

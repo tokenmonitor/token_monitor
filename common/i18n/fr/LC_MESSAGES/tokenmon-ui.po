@@ -33,6 +33,9 @@ msgstr "Crédits du compte"
 msgid "Accounts"
 msgstr "Comptes"
 
+msgid "Active days"
+msgstr "Jours actifs"
+
 msgid "Add Key"
 msgstr "Ajouter la clé"
 
@@ -44,6 +47,9 @@ msgstr "Alerte à {}%"
 
 msgid "Alerts"
 msgstr "Alertes"
+
+msgid "All providers"
+msgstr "Tous les fournisseurs"
 
 msgid "Apr"
 msgstr "avr."
@@ -69,6 +75,9 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
+msgid "Available in {}"
+msgstr "Disponible dans {}"
+
 msgid "Back"
 msgstr "Retour"
 
@@ -80,6 +89,9 @@ msgstr "Les barres se mettent à jour entre les relevés · totaux de la semaine
 
 msgid "Bot to Bot"
 msgstr "Bot à bot"
+
+msgid "Busiest day"
+msgstr "Jour le plus actif"
 
 msgid "Cache read"
 msgstr "Lecture du cache"
@@ -234,6 +246,9 @@ msgstr "décembre"
 msgid "Don't show this again"
 msgstr "Ne plus afficher"
 
+msgid "Donate"
+msgstr "Faire un don"
+
 msgid "Down {}, {}"
 msgstr "En baisse de {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "février"
 msgid "Finish Sign-In"
 msgstr "Terminer la connexion"
 
+msgid "Finished day"
+msgstr "Jour terminé"
+
 msgid "Finishing sign-in…"
 msgstr "Finalisation de la connexion…"
 
 msgid "Finishing…"
 msgstr "Finalisation…"
+
+msgid "Forecast"
+msgstr "Prévision"
 
 msgid "Forward"
 msgstr "Suivant"
@@ -287,6 +308,9 @@ msgstr "ven."
 
 msgid "Friday"
 msgstr "vendredi"
+
+msgid "Full {}% allowance free"
+msgstr "Quota complet de {}% disponible"
 
 msgid "Gemini Models"
 msgstr "Modèles Gemini"
@@ -321,6 +345,9 @@ msgstr "Par heure"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Importer la clé"
+
 msgid "Input"
 msgstr "Entrée"
 
@@ -351,8 +378,14 @@ msgstr "juin"
 msgid "June"
 msgstr "juin"
 
+msgid "Key backups are unencrypted."
+msgstr "Les sauvegardes de la clé ne sont pas chiffrées."
+
 msgid "Key limit"
 msgstr "Limite de la clé"
+
+msgid "Key operation failed"
+msgstr "Échec de l’opération sur la clé"
 
 msgid "Key spending limit"
 msgstr "Limite de dépenses de la clé"
@@ -360,11 +393,17 @@ msgstr "Limite de dépenses de la clé"
 msgid "Language"
 msgstr "Langue"
 
+msgid "Last 7 days"
+msgstr "7 derniers jours"
+
 msgid "Last refresh: {}"
 msgstr "Dernière actualisation : {}"
 
 msgid "Launch at Login"
 msgstr "Lancer à la connexion"
+
+msgid "Leaderboard unavailable"
+msgstr "Classement indisponible"
 
 msgid "Light"
 msgstr "Clair"
@@ -429,8 +468,14 @@ msgstr "Mensuel"
 msgid "Monthly spend"
 msgstr "Dépenses mensuelles"
 
+msgid "Most used models"
+msgstr "Modèles les plus utilisés"
+
 msgid "Network error: {}"
 msgstr "Erreur réseau : {}"
+
+msgid "New key"
+msgstr "Nouvelle clé"
 
 msgid "New this month"
 msgstr "Nouveau ce mois-ci"
@@ -443,6 +488,9 @@ msgstr "Semaine prochaine"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Votre Mac va maintenant vous demander votre mot de passe. C'est normal et sans danger. TokenMon utilise le trousseau, un coffre fermé intégré à votre Mac, pour enregistrer les identifiants de vos comptes d'IA, et votre mot de passe prouve que c'est bien vous."
+
+msgid "Nickname change queued"
+msgstr "Changement de pseudo en attente"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Cookie de session ChatGPT introuvable. Terminez la connexion à chatgpt.com, puis cliquez sur Capturer la session."
@@ -522,6 +570,9 @@ msgstr "Non connecté"
 msgid "Not signed in"
 msgstr "Non connecté"
 
+msgid "Nothing left"
+msgstr "Plus rien"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Notifier lorsque l’utilisation dépasse le seuil"
 
@@ -588,6 +639,9 @@ msgstr "Collez une clé d’API (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Collez une clé d’API OpenRouter pour suivre les dépenses par rapport à vos crédits achetés."
 
+msgid "Percentile"
+msgstr "Centile"
+
 msgid "Previous week"
 msgstr "Semaine précédente"
 
@@ -596,6 +650,12 @@ msgstr "Fournisseurs"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Les fournisseurs surveillés par l’alerte continuent de s’actualiser en arrière-plan."
+
+msgid "Public nickname"
+msgstr "Pseudo public"
+
+msgid "Publish nickname?"
+msgstr "Publier le pseudo ?"
 
 msgid "Quit TokenMon"
 msgstr "Quitter TokenMon"
@@ -624,8 +684,20 @@ msgstr "Recharger"
 msgid "Remaining"
 msgstr "Restant"
 
+msgid "Remove public nickname?"
+msgstr "Supprimer le pseudo public ?"
+
 msgid "Replace API Key…"
 msgstr "Remplacer la clé d’API…"
+
+msgid "Replace key?"
+msgstr "Remplacer la clé ?"
+
+msgid "Report queued"
+msgstr "Rapport en attente"
+
+msgid "Report usage every"
+msgstr "Envoyer les données toutes les"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Requête bloquée par une protection anti-bot (HTTP {}). Nouvelle tentative."
@@ -696,6 +768,9 @@ msgstr "Erreur de réponse : {}"
 msgid "Response too large"
 msgstr "Réponse trop volumineuse"
 
+msgid "Review"
+msgstr "Vérifier"
+
 msgid "Routines"
 msgstr "Routines"
 
@@ -720,6 +795,12 @@ msgstr "Réinitialisations de limite d’utilisation enregistrées"
 msgid "Select All"
 msgstr "Tout sélectionner"
 
+msgid "Send leaderboard report"
+msgstr "Envoyer le rapport au classement"
+
+msgid "Send now"
+msgstr "Envoyer"
+
 msgid "Sep"
 msgstr "sept."
 
@@ -740,6 +821,12 @@ msgstr "Réglages"
 
 msgid "Settings…"
 msgstr "Réglages…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Partager toute l’utilisation du jour (UTC), y compris avant votre accord ?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Partager avec tokenmon.xyz les totaux quotidiens de jetons par fournisseur et modèle, la version de l’application, la plateforme et l’identifiant public."
 
 msgid "Show TokenMon"
 msgstr "Afficher TokenMon"
@@ -899,6 +986,9 @@ msgstr "Système"
 
 msgid "System default"
 msgstr "Par défaut du système"
+
+msgid "Taken by earlier days"
+msgstr "Utilisé les jours précédents"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Cela ne ressemble pas à une clé OpenRouter (sk-or-… attendu)."
@@ -1137,6 +1227,9 @@ msgstr "Mettre à jour vers {}…"
 msgid "Updates"
 msgstr "Mises à jour"
 
+msgid "Usage"
+msgstr "Utilisation"
+
 msgid "Usage Breakdown"
 msgstr "Détail de l’utilisation"
 
@@ -1169,6 +1262,9 @@ msgstr "Vous pouvez utiliser jusqu’à {}% de plus aujourd’hui pour tenir tou
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Vous pouvez utiliser jusqu’à {}% de plus aujourd’hui pour tenir toute la semaine"
+
+msgid "Used"
+msgstr "Utilisé"
 
 msgid "Version {}"
 msgstr "Version {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% utilisé"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% restant jusqu’à la réinitialisation à {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{}% du mois · {}% du quota quotidien"
 
@@ -1343,6 +1442,12 @@ msgstr "{}% du quota hebdomadaire précédent"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{}% de la semaine · {}% du quota quotidien"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% utilisé les jours précédents · {}% restant"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% utilisé les jours précédents · {}% utilisé aujourd’hui · {}% restant"
 
 msgid "{}, about {}"
 msgstr "{}, environ {}"
@@ -1358,6 +1463,12 @@ msgstr "Fenêtre de {} heures"
 
 msgid "{}: {} tokens"
 msgstr "{} : {} tokens"
+
+msgid "{}B"
+msgstr "{} Md"
+
+msgid "{}M"
+msgstr "{} M"
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Hebdomadaire"
 
 msgid "← Back"
 msgstr "← Retour"
-
-msgid "All providers"
-msgstr "Tous les fournisseurs"
-
-msgid "Most used models"
-msgstr "Modèles les plus utilisés"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Partager avec tokenmon.xyz les totaux quotidiens de jetons par fournisseur et modèle, la version de l’application, la plateforme et l’identifiant public."
-
-msgid "Key backups are unencrypted."
-msgstr "Les sauvegardes de la clé ne sont pas chiffrées."
-
-msgid "Import key"
-msgstr "Importer la clé"
-
-msgid "New key"
-msgstr "Nouvelle clé"
-
-msgid "Replace key?"
-msgstr "Remplacer la clé ?"
-
-msgid "Key operation failed"
-msgstr "Échec de l’opération sur la clé"
-
-msgid "Donate"
-msgstr "Faire un don"
-
-msgid "Last 7 days"
-msgstr "7 derniers jours"
-
-msgid "{}M"
-msgstr "{} M"
-
-msgid "{}B"
-msgstr "{} Md"
-
-msgid "Active days"
-msgstr "Jours actifs"
-
-msgid "Busiest day"
-msgstr "Jour le plus actif"
-
-msgid "Leaderboard unavailable"
-msgstr "Classement indisponible"
-
-msgid "Percentile"
-msgstr "Centile"
-
-msgid "Public nickname"
-msgstr "Pseudo public"
-
-msgid "Review"
-msgstr "Vérifier"
-
-msgid "Publish nickname?"
-msgstr "Publier le pseudo ?"
-
-msgid "Remove public nickname?"
-msgstr "Supprimer le pseudo public ?"
-
-msgid "Nickname change queued"
-msgstr "Changement de pseudo en attente"
-
-msgid "Report usage every"
-msgstr "Envoyer les données toutes les"
-
-msgid "Send now"
-msgstr "Envoyer"
-
-msgid "Report queued"
-msgstr "Rapport en attente"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Partager toute l’utilisation du jour (UTC), y compris avant votre accord ?"
-
-msgid "Usage"
-msgstr "Utilisation"
-
-msgid "Forecast"
-msgstr "Prévision"
-
-msgid "Full {}% allowance free"
-msgstr "Quota complet de {}% disponible"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% utilisé les jours précédents · {}% restant"
-
-msgid "Available in {}"
-msgstr "Disponible dans {}"
-
-msgid "Send leaderboard report"
-msgstr "Envoyer le rapport au classement"

@@ -33,6 +33,9 @@ msgstr "アカウントクレジット"
 msgid "Accounts"
 msgstr "アカウント"
 
+msgid "Active days"
+msgstr "利用日数"
+
 msgid "Add Key"
 msgstr "キーを追加"
 
@@ -44,6 +47,9 @@ msgstr "{}% でアラート"
 
 msgid "Alerts"
 msgstr "アラート"
+
+msgid "All providers"
+msgstr "すべてのプロバイダー"
 
 msgid "Apr"
 msgstr "4月"
@@ -69,6 +75,9 @@ msgstr "自動"
 msgid "Auto + Composer"
 msgstr "自動 + Composer"
 
+msgid "Available in {}"
+msgstr "{} 後に利用可能"
+
 msgid "Back"
 msgstr "戻る"
 
@@ -80,6 +89,9 @@ msgstr "バーはポーリングの間にも更新されます · 上は週間�
 
 msgid "Bot to Bot"
 msgstr "ボット間"
+
+msgid "Busiest day"
+msgstr "利用量が最も多い日"
 
 msgid "Cache read"
 msgstr "キャッシュ読み取り"
@@ -234,6 +246,9 @@ msgstr "12月"
 msgid "Don't show this again"
 msgstr "今後は表示しない"
 
+msgid "Donate"
+msgstr "寄付する"
+
 msgid "Down {}, {}"
 msgstr "{}、{} 減"
 
@@ -270,11 +285,17 @@ msgstr "2月"
 msgid "Finish Sign-In"
 msgstr "サインインを完了"
 
+msgid "Finished day"
+msgstr "終了した日"
+
 msgid "Finishing sign-in…"
 msgstr "サインインを完了しています…"
 
 msgid "Finishing…"
 msgstr "完了しています…"
+
+msgid "Forecast"
+msgstr "予測"
 
 msgid "Forward"
 msgstr "進む"
@@ -287,6 +308,9 @@ msgstr "金"
 
 msgid "Friday"
 msgstr "金曜日"
+
+msgid "Full {}% allowance free"
+msgstr "{}% の枠がすべて空いています"
 
 msgid "Gemini Models"
 msgstr "Gemini モデル"
@@ -321,6 +345,9 @@ msgstr "毎時"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "鍵をインポート"
+
 msgid "Input"
 msgstr "入力"
 
@@ -351,8 +378,14 @@ msgstr "6月"
 msgid "June"
 msgstr "6月"
 
+msgid "Key backups are unencrypted."
+msgstr "鍵のバックアップは暗号化されません。"
+
 msgid "Key limit"
 msgstr "キーの上限"
+
+msgid "Key operation failed"
+msgstr "鍵の操作に失敗しました"
 
 msgid "Key spending limit"
 msgstr "キーの支出上限"
@@ -360,11 +393,17 @@ msgstr "キーの支出上限"
 msgid "Language"
 msgstr "言語"
 
+msgid "Last 7 days"
+msgstr "過去7日間"
+
 msgid "Last refresh: {}"
 msgstr "最終更新: {}"
 
 msgid "Launch at Login"
 msgstr "ログイン時に起動"
+
+msgid "Leaderboard unavailable"
+msgstr "ランキングを取得できません"
 
 msgid "Light"
 msgstr "ライト"
@@ -429,8 +468,14 @@ msgstr "月次"
 msgid "Monthly spend"
 msgstr "月間支出"
 
+msgid "Most used models"
+msgstr "最も使用されたモデル"
+
 msgid "Network error: {}"
 msgstr "ネットワークエラー: {}"
+
+msgid "New key"
+msgstr "新しい鍵"
 
 msgid "New this month"
 msgstr "今月の新規"
@@ -443,6 +488,9 @@ msgstr "来週"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "このあと、Mac がパスワードを求めます。これは正常で安全です。TokenMon は、AI アカウントのログイン情報を保存するために、Mac に内蔵された鍵付きの箱である「キーチェーン」を使います。パスワードは、あなた本人であることを確かめるためのものです。"
+
+msgid "Nickname change queued"
+msgstr "ニックネームの変更は処理待ちです"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT のセッション Cookie が見つかりません。chatgpt.com でのサインインを完了してから、「セッションを取得」をクリックしてください。"
@@ -522,6 +570,9 @@ msgstr "未接続"
 msgid "Not signed in"
 msgstr "未サインイン"
 
+msgid "Nothing left"
+msgstr "残りなし"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "使用量がしきい値を超えたら通知"
 
@@ -588,6 +639,9 @@ msgstr "API キーを貼り付け (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "購入したクレジットに対する支出を追跡するには、OpenRouter の API キーを貼り付けてください。"
 
+msgid "Percentile"
+msgstr "パーセンタイル"
+
 msgid "Previous week"
 msgstr "先週"
 
@@ -596,6 +650,12 @@ msgstr "プロバイダ"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "アラートの対象プロバイダはバックグラウンドで更新され続けます。"
+
+msgid "Public nickname"
+msgstr "公開ニックネーム"
+
+msgid "Publish nickname?"
+msgstr "ニックネームを公開しますか？"
 
 msgid "Quit TokenMon"
 msgstr "TokenMon を終了"
@@ -624,8 +684,20 @@ msgstr "再読み込み"
 msgid "Remaining"
 msgstr "残り"
 
+msgid "Remove public nickname?"
+msgstr "公開ニックネームを削除しますか？"
+
 msgid "Replace API Key…"
 msgstr "API キーを置き換え…"
+
+msgid "Replace key?"
+msgstr "鍵を置き換えますか？"
+
+msgid "Report queued"
+msgstr "レポートは処理待ちです"
+
+msgid "Report usage every"
+msgstr "使用状況の送信間隔"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "ボット対策チェックによりリクエストがブロックされました (HTTP {})。再試行します。"
@@ -696,6 +768,9 @@ msgstr "応答エラー: {}"
 msgid "Response too large"
 msgstr "応答が大きすぎます"
 
+msgid "Review"
+msgstr "確認"
+
 msgid "Routines"
 msgstr "ルーティン"
 
@@ -720,6 +795,12 @@ msgstr "保存済みの使用上限リセット"
 msgid "Select All"
 msgstr "すべてを選択"
 
+msgid "Send leaderboard report"
+msgstr "リーダーボードにレポートを送信"
+
+msgid "Send now"
+msgstr "今すぐ送信"
+
 msgid "Sep"
 msgstr "9月"
 
@@ -740,6 +821,12 @@ msgstr "設定"
 
 msgid "Settings…"
 msgstr "設定…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "同意前の分も含め、本日（UTC）の使用量をすべて共有しますか？"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "プロバイダーとモデル別の1日ごとのトークン数、アプリのバージョン、プラットフォーム、公開 ID を tokenmon.xyz と共有します。"
 
 msgid "Show TokenMon"
 msgstr "TokenMon を表示"
@@ -899,6 +986,9 @@ msgstr "システム"
 
 msgid "System default"
 msgstr "システムの既定"
+
+msgid "Taken by earlier days"
+msgstr "前日までに使用"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "OpenRouter のキーではないようです (sk-or-… で始まる必要があります)。"
@@ -1137,6 +1227,9 @@ msgstr "{} にアップデート…"
 msgid "Updates"
 msgstr "アップデート"
 
+msgid "Usage"
+msgstr "使用量"
+
 msgid "Usage Breakdown"
 msgstr "使用状況の内訳"
 
@@ -1169,6 +1262,9 @@ msgstr "今月もたせるには、今日はあと {}% まで使えます"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "今週もたせるには、今日はあと {}% まで使えます"
+
+msgid "Used"
+msgstr "使用済み"
 
 msgid "Version {}"
 msgstr "バージョン {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% 使用済み"
 
+msgid "{}% left until the reset at {}"
+msgstr "残り {}%（{} にリセット）"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "月間の {}% · 1日の許容量の {}%"
 
@@ -1343,6 +1442,12 @@ msgstr "前週のプールの {}%"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "週間の {}% · 1日の許容量の {}%"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "前日までに {}% 使用 · 残り {}%"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "前日までに {}% 使用 · 今日 {}% 使用 · 残り {}%"
 
 msgid "{}, about {}"
 msgstr "{}、約{}"
@@ -1358,6 +1463,12 @@ msgstr "{}時間ウィンドウ"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} トークン"
+
+msgid "{}B"
+msgstr "{}十億"
+
+msgid "{}M"
+msgstr "{}百万"
 
 msgid "{}a"
 msgstr "午前{}"
@@ -1379,96 +1490,3 @@ msgstr "— 週間"
 
 msgid "← Back"
 msgstr "← 戻る"
-
-msgid "All providers"
-msgstr "すべてのプロバイダー"
-
-msgid "Most used models"
-msgstr "最も使用されたモデル"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "プロバイダーとモデル別の1日ごとのトークン数、アプリのバージョン、プラットフォーム、公開 ID を tokenmon.xyz と共有します。"
-
-msgid "Key backups are unencrypted."
-msgstr "鍵のバックアップは暗号化されません。"
-
-msgid "Import key"
-msgstr "鍵をインポート"
-
-msgid "New key"
-msgstr "新しい鍵"
-
-msgid "Replace key?"
-msgstr "鍵を置き換えますか？"
-
-msgid "Key operation failed"
-msgstr "鍵の操作に失敗しました"
-
-msgid "Donate"
-msgstr "寄付する"
-
-msgid "Last 7 days"
-msgstr "過去7日間"
-
-msgid "{}M"
-msgstr "{}百万"
-
-msgid "{}B"
-msgstr "{}十億"
-
-msgid "Active days"
-msgstr "利用日数"
-
-msgid "Busiest day"
-msgstr "利用量が最も多い日"
-
-msgid "Leaderboard unavailable"
-msgstr "ランキングを取得できません"
-
-msgid "Percentile"
-msgstr "パーセンタイル"
-
-msgid "Public nickname"
-msgstr "公開ニックネーム"
-
-msgid "Review"
-msgstr "確認"
-
-msgid "Publish nickname?"
-msgstr "ニックネームを公開しますか？"
-
-msgid "Remove public nickname?"
-msgstr "公開ニックネームを削除しますか？"
-
-msgid "Nickname change queued"
-msgstr "ニックネームの変更は処理待ちです"
-
-msgid "Report usage every"
-msgstr "使用状況の送信間隔"
-
-msgid "Send now"
-msgstr "今すぐ送信"
-
-msgid "Report queued"
-msgstr "レポートは処理待ちです"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "同意前の分も含め、本日（UTC）の使用量をすべて共有しますか？"
-
-msgid "Usage"
-msgstr "使用量"
-
-msgid "Forecast"
-msgstr "予測"
-
-msgid "Full {}% allowance free"
-msgstr "{}% の枠がすべて空いています"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "前日までに {}% 使用 · 残り {}%"
-
-msgid "Available in {}"
-msgstr "{} 後に利用可能"
-
-msgid "Send leaderboard report"
-msgstr "リーダーボードにレポートを送信"

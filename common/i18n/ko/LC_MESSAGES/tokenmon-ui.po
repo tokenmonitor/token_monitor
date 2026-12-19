@@ -33,6 +33,9 @@ msgstr "계정 크레딧"
 msgid "Accounts"
 msgstr "계정"
 
+msgid "Active days"
+msgstr "활동 일수"
+
 msgid "Add Key"
 msgstr "키 추가"
 
@@ -44,6 +47,9 @@ msgstr "{}%에서 알림"
 
 msgid "Alerts"
 msgstr "알림"
+
+msgid "All providers"
+msgstr "모든 제공업체"
 
 msgid "Apr"
 msgstr "4월"
@@ -69,6 +75,9 @@ msgstr "자동"
 msgid "Auto + Composer"
 msgstr "자동 + Composer"
 
+msgid "Available in {}"
+msgstr "{} 후 사용 가능"
+
 msgid "Back"
 msgstr "뒤로"
 
@@ -80,6 +89,9 @@ msgstr "막대는 조회 사이에도 업데이트됩니다 · 위는 주간 합
 
 msgid "Bot to Bot"
 msgstr "봇 대 봇"
+
+msgid "Busiest day"
+msgstr "사용량이 가장 많은 날"
 
 msgid "Cache read"
 msgstr "캐시 읽기"
@@ -234,6 +246,9 @@ msgstr "12월"
 msgid "Don't show this again"
 msgstr "다시 표시하지 않기"
 
+msgid "Donate"
+msgstr "기부하기"
+
 msgid "Down {}, {}"
 msgstr "{}, {} 감소"
 
@@ -270,11 +285,17 @@ msgstr "2월"
 msgid "Finish Sign-In"
 msgstr "로그인 완료"
 
+msgid "Finished day"
+msgstr "지난 날"
+
 msgid "Finishing sign-in…"
 msgstr "로그인을 완료하는 중…"
 
 msgid "Finishing…"
 msgstr "완료하는 중…"
+
+msgid "Forecast"
+msgstr "예상"
 
 msgid "Forward"
 msgstr "앞으로"
@@ -287,6 +308,9 @@ msgstr "금"
 
 msgid "Friday"
 msgstr "금요일"
+
+msgid "Full {}% allowance free"
+msgstr "{}% 한도 전체 사용 가능"
 
 msgid "Gemini Models"
 msgstr "Gemini 모델"
@@ -321,6 +345,9 @@ msgstr "시간별"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "키 가져오기"
+
 msgid "Input"
 msgstr "입력"
 
@@ -351,8 +378,14 @@ msgstr "6월"
 msgid "June"
 msgstr "6월"
 
+msgid "Key backups are unencrypted."
+msgstr "키 백업은 암호화되지 않습니다."
+
 msgid "Key limit"
 msgstr "키 한도"
+
+msgid "Key operation failed"
+msgstr "키 작업 실패"
 
 msgid "Key spending limit"
 msgstr "키 지출 한도"
@@ -360,11 +393,17 @@ msgstr "키 지출 한도"
 msgid "Language"
 msgstr "언어"
 
+msgid "Last 7 days"
+msgstr "최근 7일"
+
 msgid "Last refresh: {}"
 msgstr "마지막 새로 고침: {}"
 
 msgid "Launch at Login"
 msgstr "로그인 시 실행"
+
+msgid "Leaderboard unavailable"
+msgstr "순위표를 사용할 수 없음"
 
 msgid "Light"
 msgstr "라이트"
@@ -429,8 +468,14 @@ msgstr "월간"
 msgid "Monthly spend"
 msgstr "월간 지출"
 
+msgid "Most used models"
+msgstr "가장 많이 사용한 모델"
+
 msgid "Network error: {}"
 msgstr "네트워크 오류: {}"
+
+msgid "New key"
+msgstr "새 키"
 
 msgid "New this month"
 msgstr "이번 달 신규"
@@ -443,6 +488,9 @@ msgstr "다음 주"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "이제 Mac이 암호를 물어봅니다. 이것은 정상이며 안전합니다. TokenMon은 AI 계정 로그인 정보를 저장하기 위해 Mac에 내장된 잠금 상자인 키체인을 사용하고, 암호는 본인임을 확인해 줍니다."
+
+msgid "Nickname change queued"
+msgstr "닉네임 변경 처리 대기 중"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT 세션 쿠키를 찾을 수 없습니다. chatgpt.com 로그인을 마친 후 '세션 가져오기'를 클릭하세요."
@@ -522,6 +570,9 @@ msgstr "연결되지 않음"
 msgid "Not signed in"
 msgstr "로그인되지 않음"
 
+msgid "Nothing left"
+msgstr "남은 양 없음"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "사용량이 임계값을 초과하면 알림"
 
@@ -588,6 +639,9 @@ msgstr "API 키 붙여넣기 (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "구매한 크레딧 대비 지출을 추적하려면 OpenRouter API 키를 붙여넣으세요."
 
+msgid "Percentile"
+msgstr "백분위"
+
 msgid "Previous week"
 msgstr "지난주"
 
@@ -596,6 +650,12 @@ msgstr "제공업체"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "알림이 감시하는 제공업체는 백그라운드에서 계속 새로 고쳐집니다."
+
+msgid "Public nickname"
+msgstr "공개 닉네임"
+
+msgid "Publish nickname?"
+msgstr "닉네임을 공개할까요?"
 
 msgid "Quit TokenMon"
 msgstr "TokenMon 종료"
@@ -624,8 +684,20 @@ msgstr "다시 로드"
 msgid "Remaining"
 msgstr "남음"
 
+msgid "Remove public nickname?"
+msgstr "공개 닉네임을 삭제할까요?"
+
 msgid "Replace API Key…"
 msgstr "API 키 교체…"
+
+msgid "Replace key?"
+msgstr "키를 교체할까요?"
+
+msgid "Report queued"
+msgstr "보고서 처리 대기 중"
+
+msgid "Report usage every"
+msgstr "사용량 보고 간격"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "봇 차단 검사로 요청이 차단되었습니다(HTTP {}). 다시 시도합니다."
@@ -696,6 +768,9 @@ msgstr "응답 오류: {}"
 msgid "Response too large"
 msgstr "응답이 너무 큽니다"
 
+msgid "Review"
+msgstr "검토"
+
 msgid "Routines"
 msgstr "루틴"
 
@@ -720,6 +795,12 @@ msgstr "저장된 사용 한도 초기화"
 msgid "Select All"
 msgstr "모두 선택"
 
+msgid "Send leaderboard report"
+msgstr "리더보드 보고서 보내기"
+
+msgid "Send now"
+msgstr "지금 전송"
+
 msgid "Sep"
 msgstr "9월"
 
@@ -740,6 +821,12 @@ msgstr "설정"
 
 msgid "Settings…"
 msgstr "설정…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "동의하기 전을 포함해 오늘(UTC)의 전체 사용량을 공유할까요?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "제공업체 및 모델별 일일 토큰 수, 앱 버전, 플랫폼과 공개 ID를 tokenmon.xyz에 공유합니다."
 
 msgid "Show TokenMon"
 msgstr "TokenMon 보기"
@@ -899,6 +986,9 @@ msgstr "시스템"
 
 msgid "System default"
 msgstr "시스템 기본값"
+
+msgid "Taken by earlier days"
+msgstr "이전 날짜에 사용"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "OpenRouter 키가 아닌 것 같습니다(sk-or-…로 시작해야 합니다)."
@@ -1137,6 +1227,9 @@ msgstr "{}(으)로 업데이트…"
 msgid "Updates"
 msgstr "업데이트"
 
+msgid "Usage"
+msgstr "사용량"
+
 msgid "Usage Breakdown"
 msgstr "사용량 세부 내역"
 
@@ -1169,6 +1262,9 @@ msgstr "이번 달을 버티려면 오늘 {}%까지 더 사용할 수 있습니�
 
 msgid "Use up to {}% more today to last all week"
 msgstr "이번 주를 버티려면 오늘 {}%까지 더 사용할 수 있습니다"
+
+msgid "Used"
+msgstr "사용함"
 
 msgid "Version {}"
 msgstr "버전 {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% 사용"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% 남음 · {} 초기화"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "월간 {}% · 일일 허용량 {}%"
 
@@ -1343,6 +1442,12 @@ msgstr "이전 주간 풀의 {}%"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "주간 {}% · 일일 허용량 {}%"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "이전 날짜에 {}% 사용 · {}% 남음"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "이전 날짜에 {}% 사용 · 오늘 {}% 사용 · {}% 남음"
 
 msgid "{}, about {}"
 msgstr "{}, 약 {}"
@@ -1358,6 +1463,12 @@ msgstr "{}시간 구간"
 
 msgid "{}: {} tokens"
 msgstr "{}: 토큰 {}"
+
+msgid "{}B"
+msgstr "{}십억"
+
+msgid "{}M"
+msgstr "{}백만"
 
 msgid "{}a"
 msgstr "오전 {}"
@@ -1379,96 +1490,3 @@ msgstr "— 주간"
 
 msgid "← Back"
 msgstr "← 뒤로"
-
-msgid "All providers"
-msgstr "모든 제공업체"
-
-msgid "Most used models"
-msgstr "가장 많이 사용한 모델"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "제공업체 및 모델별 일일 토큰 수, 앱 버전, 플랫폼과 공개 ID를 tokenmon.xyz에 공유합니다."
-
-msgid "Key backups are unencrypted."
-msgstr "키 백업은 암호화되지 않습니다."
-
-msgid "Import key"
-msgstr "키 가져오기"
-
-msgid "New key"
-msgstr "새 키"
-
-msgid "Replace key?"
-msgstr "키를 교체할까요?"
-
-msgid "Key operation failed"
-msgstr "키 작업 실패"
-
-msgid "Donate"
-msgstr "기부하기"
-
-msgid "Last 7 days"
-msgstr "최근 7일"
-
-msgid "{}M"
-msgstr "{}백만"
-
-msgid "{}B"
-msgstr "{}십억"
-
-msgid "Active days"
-msgstr "활동 일수"
-
-msgid "Busiest day"
-msgstr "사용량이 가장 많은 날"
-
-msgid "Leaderboard unavailable"
-msgstr "순위표를 사용할 수 없음"
-
-msgid "Percentile"
-msgstr "백분위"
-
-msgid "Public nickname"
-msgstr "공개 닉네임"
-
-msgid "Review"
-msgstr "검토"
-
-msgid "Publish nickname?"
-msgstr "닉네임을 공개할까요?"
-
-msgid "Remove public nickname?"
-msgstr "공개 닉네임을 삭제할까요?"
-
-msgid "Nickname change queued"
-msgstr "닉네임 변경 처리 대기 중"
-
-msgid "Report usage every"
-msgstr "사용량 보고 간격"
-
-msgid "Send now"
-msgstr "지금 전송"
-
-msgid "Report queued"
-msgstr "보고서 처리 대기 중"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "동의하기 전을 포함해 오늘(UTC)의 전체 사용량을 공유할까요?"
-
-msgid "Usage"
-msgstr "사용량"
-
-msgid "Forecast"
-msgstr "예상"
-
-msgid "Full {}% allowance free"
-msgstr "{}% 한도 전체 사용 가능"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "이전 날짜에 {}% 사용 · {}% 남음"
-
-msgid "Available in {}"
-msgstr "{} 후 사용 가능"
-
-msgid "Send leaderboard report"
-msgstr "리더보드 보고서 보내기"

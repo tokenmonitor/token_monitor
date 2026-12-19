@@ -33,6 +33,9 @@ msgstr "Tilin hyvitykset"
 msgid "Accounts"
 msgstr "Tilit"
 
+msgid "Active days"
+msgstr "Aktiiviset päivät"
+
 msgid "Add Key"
 msgstr "Lisää avain"
 
@@ -44,6 +47,9 @@ msgstr "Hälytys: {} %"
 
 msgid "Alerts"
 msgstr "Hälytykset"
+
+msgid "All providers"
+msgstr "Kaikki palveluntarjoajat"
 
 msgid "Apr"
 msgstr "huhti"
@@ -69,6 +75,9 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
+msgid "Available in {}"
+msgstr "Käytettävissä {} kuluttua"
+
 msgid "Back"
 msgstr "Takaisin"
 
@@ -80,6 +89,9 @@ msgstr "Palkit päivittyvät kyselyjen välillä · viikon summat yllä"
 
 msgid "Bot to Bot"
 msgstr "Botista bottiin"
+
+msgid "Busiest day"
+msgstr "Vilkkain päivä"
 
 msgid "Cache read"
 msgstr "Välimuistin luku"
@@ -234,6 +246,9 @@ msgstr "joulukuu"
 msgid "Don't show this again"
 msgstr "Älä näytä uudelleen"
 
+msgid "Donate"
+msgstr "Lahjoita"
+
 msgid "Down {}, {}"
 msgstr "Alas {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "helmikuu"
 msgid "Finish Sign-In"
 msgstr "Viimeistele kirjautuminen"
 
+msgid "Finished day"
+msgstr "Päättynyt päivä"
+
 msgid "Finishing sign-in…"
 msgstr "Viimeistellään kirjautumista…"
 
 msgid "Finishing…"
 msgstr "Viimeistellään…"
+
+msgid "Forecast"
+msgstr "Ennuste"
 
 msgid "Forward"
 msgstr "Eteenpäin"
@@ -287,6 +308,9 @@ msgstr "pe"
 
 msgid "Friday"
 msgstr "perjantai"
+
+msgid "Full {}% allowance free"
+msgstr "Koko {} %:n osuus on vapaana"
 
 msgid "Gemini Models"
 msgstr "Gemini-mallit"
@@ -321,6 +345,9 @@ msgstr "Tunneittain"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Tuo avain"
+
 msgid "Input"
 msgstr "Syöte"
 
@@ -351,8 +378,14 @@ msgstr "kesä"
 msgid "June"
 msgstr "kesäkuu"
 
+msgid "Key backups are unencrypted."
+msgstr "Avaimen varmuuskopioita ei salata."
+
 msgid "Key limit"
 msgstr "Avaimen raja"
+
+msgid "Key operation failed"
+msgstr "Avaintoiminto epäonnistui"
 
 msgid "Key spending limit"
 msgstr "Avaimen käyttöraja"
@@ -360,11 +393,17 @@ msgstr "Avaimen käyttöraja"
 msgid "Language"
 msgstr "Kieli"
 
+msgid "Last 7 days"
+msgstr "Viimeiset 7 pv"
+
 msgid "Last refresh: {}"
 msgstr "Viimeisin päivitys: {}"
 
 msgid "Launch at Login"
 msgstr "Käynnistä kirjautuessa"
+
+msgid "Leaderboard unavailable"
+msgstr "Tulostaulukko ei ole saatavilla"
 
 msgid "Light"
 msgstr "Vaalea"
@@ -429,8 +468,14 @@ msgstr "Kuukausittain"
 msgid "Monthly spend"
 msgstr "Kuukauden kulutus"
 
+msgid "Most used models"
+msgstr "Käytetyimmät mallit"
+
 msgid "Network error: {}"
 msgstr "Verkkovirhe: {}"
+
+msgid "New key"
+msgstr "Uusi avain"
 
 msgid "New this month"
 msgstr "Uutta tässä kuussa"
@@ -443,6 +488,9 @@ msgstr "Ensi viikko"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Seuraavaksi Mac kysyy salasanaasi. Se on normaalia ja turvallista. TokenMon käyttää Avainnippua, Macin sisäänrakennettua lukittua laatikkoa, tekoälytiliesi kirjautumistietojen tallentamiseen, ja salasanasi todistaa, että se olet todella sinä."
+
+msgid "Nickname change queued"
+msgstr "Nimimerkin muutos on jonossa"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT-istuntoevästettä ei löytynyt. Viimeistele kirjautuminen osoitteessa chatgpt.com ja valitse sitten Tallenna istunto."
@@ -522,6 +570,9 @@ msgstr "Ei yhdistetty"
 msgid "Not signed in"
 msgstr "Ei kirjautunut"
 
+msgid "Nothing left"
+msgstr "Mitään ei ole jäljellä"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Ilmoita, kun käyttö ylittää kynnyksen"
 
@@ -588,6 +639,9 @@ msgstr "Liitä API-avain (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Liitä OpenRouter API -avain seurataksesi kulutusta ostettuihin hyvityksiin nähden."
 
+msgid "Percentile"
+msgstr "Persentiili"
+
 msgid "Previous week"
 msgstr "Edellinen viikko"
 
@@ -596,6 +650,12 @@ msgstr "Palveluntarjoajat"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Hälytyksen seuraamat palveluntarjoajat päivittyvät taustalla."
+
+msgid "Public nickname"
+msgstr "Julkinen nimimerkki"
+
+msgid "Publish nickname?"
+msgstr "Julkaistaanko nimimerkki?"
 
 msgid "Quit TokenMon"
 msgstr "Lopeta TokenMon"
@@ -624,8 +684,20 @@ msgstr "Lataa uudelleen"
 msgid "Remaining"
 msgstr "Jäljellä"
 
+msgid "Remove public nickname?"
+msgstr "Poistetaanko julkinen nimimerkki?"
+
 msgid "Replace API Key…"
 msgstr "Vaihda API-avain…"
+
+msgid "Replace key?"
+msgstr "Korvataanko avain?"
+
+msgid "Report queued"
+msgstr "Raportti on jonossa"
+
+msgid "Report usage every"
+msgstr "Käyttöraportin lähetysväli"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Robottisuojaus esti pyynnön (HTTP {}). Yritetään uudelleen."
@@ -696,6 +768,9 @@ msgstr "Vastausvirhe: {}"
 msgid "Response too large"
 msgstr "Vastaus on liian suuri"
 
+msgid "Review"
+msgstr "Tarkista"
+
 msgid "Routines"
 msgstr "Rutiinit"
 
@@ -720,6 +795,12 @@ msgstr "Tallennetut käyttörajan nollaukset"
 msgid "Select All"
 msgstr "Valitse kaikki"
 
+msgid "Send leaderboard report"
+msgstr "Lähetä tulostauluraportti"
+
+msgid "Send now"
+msgstr "Lähetä nyt"
+
 msgid "Sep"
 msgstr "syys"
 
@@ -740,6 +821,12 @@ msgstr "Asetukset"
 
 msgid "Settings…"
 msgstr "Asetukset…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Jaetaanko koko tämän päivän käyttö (UTC), myös ajalta ennen suostumustasi?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Jaa päivittäiset tokenimäärät palveluntarjoajittain ja malleittain, sovellusversio, alusta ja julkinen tunniste tokenmon.xyz-palveluun."
 
 msgid "Show TokenMon"
 msgstr "Näytä TokenMon"
@@ -899,6 +986,9 @@ msgstr "Järjestelmä"
 
 msgid "System default"
 msgstr "Järjestelmän oletus"
+
+msgid "Taken by earlier days"
+msgstr "Käytetty aiempina päivinä"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Tämä ei näytä OpenRouter-avaimelta (odotettiin muotoa sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "Päivitä versioon {}…"
 msgid "Updates"
 msgstr "Päivitykset"
 
+msgid "Usage"
+msgstr "Käyttö"
+
 msgid "Usage Breakdown"
 msgstr "Käytön erittely"
 
@@ -1169,6 +1262,9 @@ msgstr "Voit käyttää tänään enintään {} % lisää, jotta kiintiö riitt�
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Voit käyttää tänään enintään {} % lisää, jotta kiintiö riittää koko viikon"
+
+msgid "Used"
+msgstr "Käytetty"
 
 msgid "Version {}"
 msgstr "Versio {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{} % käytetty"
 
+msgid "{}% left until the reset at {}"
+msgstr "{} % jäljellä nollautumiseen klo {} asti"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{} % kuukausikiintiöstä · {} % päiväkiintiöstä"
 
@@ -1343,6 +1442,12 @@ msgstr "{} % edellisestä viikkokiintiöstä"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{} % viikkokiintiöstä · {} % päiväkiintiöstä"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{} % käytetty aiempina päivinä · {} % jäljellä"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{} % käytetty aiempina päivinä · {} % käytetty tänään · {} % jäljellä"
 
 msgid "{}, about {}"
 msgstr "{}, noin {}"
@@ -1358,6 +1463,12 @@ msgstr "{} tunnin jakso"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} tokenia"
+
+msgid "{}B"
+msgstr "{} mrd."
+
+msgid "{}M"
+msgstr "{} milj."
 
 msgid "{}a"
 msgstr "{} ap."
@@ -1379,96 +1490,3 @@ msgstr "— Viikoittain"
 
 msgid "← Back"
 msgstr "← Takaisin"
-
-msgid "All providers"
-msgstr "Kaikki palveluntarjoajat"
-
-msgid "Most used models"
-msgstr "Käytetyimmät mallit"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Jaa päivittäiset tokenimäärät palveluntarjoajittain ja malleittain, sovellusversio, alusta ja julkinen tunniste tokenmon.xyz-palveluun."
-
-msgid "Key backups are unencrypted."
-msgstr "Avaimen varmuuskopioita ei salata."
-
-msgid "Import key"
-msgstr "Tuo avain"
-
-msgid "New key"
-msgstr "Uusi avain"
-
-msgid "Replace key?"
-msgstr "Korvataanko avain?"
-
-msgid "Key operation failed"
-msgstr "Avaintoiminto epäonnistui"
-
-msgid "Donate"
-msgstr "Lahjoita"
-
-msgid "Last 7 days"
-msgstr "Viimeiset 7 pv"
-
-msgid "{}M"
-msgstr "{} milj."
-
-msgid "{}B"
-msgstr "{} mrd."
-
-msgid "Active days"
-msgstr "Aktiiviset päivät"
-
-msgid "Busiest day"
-msgstr "Vilkkain päivä"
-
-msgid "Leaderboard unavailable"
-msgstr "Tulostaulukko ei ole saatavilla"
-
-msgid "Percentile"
-msgstr "Persentiili"
-
-msgid "Public nickname"
-msgstr "Julkinen nimimerkki"
-
-msgid "Review"
-msgstr "Tarkista"
-
-msgid "Publish nickname?"
-msgstr "Julkaistaanko nimimerkki?"
-
-msgid "Remove public nickname?"
-msgstr "Poistetaanko julkinen nimimerkki?"
-
-msgid "Nickname change queued"
-msgstr "Nimimerkin muutos on jonossa"
-
-msgid "Report usage every"
-msgstr "Käyttöraportin lähetysväli"
-
-msgid "Send now"
-msgstr "Lähetä nyt"
-
-msgid "Report queued"
-msgstr "Raportti on jonossa"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Jaetaanko koko tämän päivän käyttö (UTC), myös ajalta ennen suostumustasi?"
-
-msgid "Usage"
-msgstr "Käyttö"
-
-msgid "Forecast"
-msgstr "Ennuste"
-
-msgid "Full {}% allowance free"
-msgstr "Koko {} %:n osuus on vapaana"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{} % käytetty aiempina päivinä · {} % jäljellä"
-
-msgid "Available in {}"
-msgstr "Käytettävissä {} kuluttua"
-
-msgid "Send leaderboard report"
-msgstr "Lähetä tulostauluraportti"

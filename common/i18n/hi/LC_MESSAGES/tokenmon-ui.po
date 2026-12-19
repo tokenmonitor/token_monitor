@@ -33,6 +33,9 @@ msgstr "खाता क्रेडिट"
 msgid "Accounts"
 msgstr "खाते"
 
+msgid "Active days"
+msgstr "सक्रिय दिन"
+
 msgid "Add Key"
 msgstr "कुंजी जोड़ें"
 
@@ -44,6 +47,9 @@ msgstr "{}% पर अलर्ट"
 
 msgid "Alerts"
 msgstr "अलर्ट"
+
+msgid "All providers"
+msgstr "सभी प्रदाता"
 
 msgid "Apr"
 msgstr "अप्रै॰"
@@ -69,6 +75,9 @@ msgstr "ऑटो"
 msgid "Auto + Composer"
 msgstr "ऑटो + Composer"
 
+msgid "Available in {}"
+msgstr "{} में उपलब्ध"
+
 msgid "Back"
 msgstr "वापस"
 
@@ -80,6 +89,9 @@ msgstr "बार पोल के बीच अपडेट होते है
 
 msgid "Bot to Bot"
 msgstr "बॉट से बॉट"
+
+msgid "Busiest day"
+msgstr "सबसे व्यस्त दिन"
 
 msgid "Cache read"
 msgstr "कैश रीड"
@@ -234,6 +246,9 @@ msgstr "दिसंबर"
 msgid "Don't show this again"
 msgstr "दोबारा न दिखाएं"
 
+msgid "Donate"
+msgstr "दान करें"
+
 msgid "Down {}, {}"
 msgstr "कमी {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "फ़रवरी"
 msgid "Finish Sign-In"
 msgstr "साइन-इन पूरा करें"
 
+msgid "Finished day"
+msgstr "बीता हुआ दिन"
+
 msgid "Finishing sign-in…"
 msgstr "साइन-इन पूरा किया जा रहा है…"
 
 msgid "Finishing…"
 msgstr "पूरा किया जा रहा है…"
+
+msgid "Forecast"
+msgstr "पूर्वानुमान"
 
 msgid "Forward"
 msgstr "आगे"
@@ -287,6 +308,9 @@ msgstr "शुक्र"
 
 msgid "Friday"
 msgstr "शुक्रवार"
+
+msgid "Full {}% allowance free"
+msgstr "पूरा {}% कोटा खाली है"
 
 msgid "Gemini Models"
 msgstr "Gemini मॉडल"
@@ -321,6 +345,9 @@ msgstr "प्रति घंटा"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "कुंजी आयात करें"
+
 msgid "Input"
 msgstr "इनपुट"
 
@@ -351,8 +378,14 @@ msgstr "जून"
 msgid "June"
 msgstr "जून"
 
+msgid "Key backups are unencrypted."
+msgstr "कुंजी के बैकअप एन्क्रिप्ट नहीं होते।"
+
 msgid "Key limit"
 msgstr "कुंजी की सीमा"
+
+msgid "Key operation failed"
+msgstr "कुंजी से जुड़ी कार्रवाई विफल रही"
 
 msgid "Key spending limit"
 msgstr "कुंजी की खर्च सीमा"
@@ -360,11 +393,17 @@ msgstr "कुंजी की खर्च सीमा"
 msgid "Language"
 msgstr "भाषा"
 
+msgid "Last 7 days"
+msgstr "पिछले 7 दिन"
+
 msgid "Last refresh: {}"
 msgstr "पिछला रीफ़्रेश: {}"
 
 msgid "Launch at Login"
 msgstr "लॉगिन पर शुरू करें"
+
+msgid "Leaderboard unavailable"
+msgstr "लीडरबोर्ड उपलब्ध नहीं है"
 
 msgid "Light"
 msgstr "हल्का"
@@ -429,8 +468,14 @@ msgstr "मासिक"
 msgid "Monthly spend"
 msgstr "मासिक खर्च"
 
+msgid "Most used models"
+msgstr "सबसे अधिक उपयोग किए गए मॉडल"
+
 msgid "Network error: {}"
 msgstr "नेटवर्क त्रुटि: {}"
+
+msgid "New key"
+msgstr "नई कुंजी"
 
 msgid "New this month"
 msgstr "इस महीने नया"
@@ -443,6 +488,9 @@ msgstr "अगला सप्ताह"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "अब आपका Mac आपका पासवर्ड मांगेगा। यह सामान्य और सुरक्षित है। TokenMon आपके AI खातों के लॉगिन सहेजने के लिए कीचेन का उपयोग करता है, जो आपके Mac में बना एक बंद डिब्बा है, और आपका पासवर्ड साबित करता है कि वह वाकई आप हैं।"
+
+msgid "Nickname change queued"
+msgstr "उपनाम बदलने का अनुरोध कतार में है"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT सत्र कुकी नहीं मिली। chatgpt.com पर साइन-इन पूरा करें, फिर सत्र कैप्चर करें पर क्लिक करें।"
@@ -522,6 +570,9 @@ msgstr "कनेक्ट नहीं है"
 msgid "Not signed in"
 msgstr "साइन इन नहीं है"
 
+msgid "Nothing left"
+msgstr "कुछ नहीं बचा"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "उपयोग सीमा पार होने पर सूचित करें"
 
@@ -588,6 +639,9 @@ msgstr "API कुंजी पेस्ट करें (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "खरीदे गए क्रेडिट के मुकाबले खर्च ट्रैक करने के लिए OpenRouter API कुंजी पेस्ट करें।"
 
+msgid "Percentile"
+msgstr "प्रतिशतक"
+
 msgid "Previous week"
 msgstr "पिछला सप्ताह"
 
@@ -596,6 +650,12 @@ msgstr "प्रदाता"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "अलर्ट जिन प्रदाताओं पर नज़र रखता है, वे बैकग्राउंड में रीफ़्रेश होते रहते हैं।"
+
+msgid "Public nickname"
+msgstr "सार्वजनिक उपनाम"
+
+msgid "Publish nickname?"
+msgstr "उपनाम प्रकाशित करें?"
 
 msgid "Quit TokenMon"
 msgstr "TokenMon बंद करें"
@@ -624,8 +684,20 @@ msgstr "रीलोड करें"
 msgid "Remaining"
 msgstr "शेष"
 
+msgid "Remove public nickname?"
+msgstr "सार्वजनिक उपनाम हटाएँ?"
+
 msgid "Replace API Key…"
 msgstr "API कुंजी बदलें…"
+
+msgid "Replace key?"
+msgstr "कुंजी बदलें?"
+
+msgid "Report queued"
+msgstr "रिपोर्ट कतार में है"
+
+msgid "Report usage every"
+msgstr "उपयोग रिपोर्ट का अंतराल"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "बॉट-सुरक्षा जाँच ने अनुरोध रोक दिया (HTTP {})। फिर कोशिश की जाएगी।"
@@ -696,6 +768,9 @@ msgstr "प्रतिक्रिया त्रुटि: {}"
 msgid "Response too large"
 msgstr "प्रतिक्रिया बहुत बड़ी है"
 
+msgid "Review"
+msgstr "समीक्षा"
+
 msgid "Routines"
 msgstr "रूटीन"
 
@@ -720,6 +795,12 @@ msgstr "सहेजे गए उपयोग-सीमा रीसेट"
 msgid "Select All"
 msgstr "सभी चुनें"
 
+msgid "Send leaderboard report"
+msgstr "लीडरबोर्ड रिपोर्ट भेजें"
+
+msgid "Send now"
+msgstr "अभी भेजें"
+
 msgid "Sep"
 msgstr "सित॰"
 
@@ -740,6 +821,12 @@ msgstr "सेटिंग"
 
 msgid "Settings…"
 msgstr "सेटिंग…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "सहमति से पहले का उपयोग भी शामिल करके आज का पूरा उपयोग (UTC) साझा करें?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "प्रदाता और मॉडल के अनुसार दैनिक टोकन संख्या, ऐप संस्करण, प्लेटफ़ॉर्म और सार्वजनिक आईडी tokenmon.xyz के साथ साझा करें।"
 
 msgid "Show TokenMon"
 msgstr "TokenMon दिखाएँ"
@@ -899,6 +986,9 @@ msgstr "सिस्टम"
 
 msgid "System default"
 msgstr "सिस्टम डिफ़ॉल्ट"
+
+msgid "Taken by earlier days"
+msgstr "पिछले दिनों में उपयोग हुआ"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "यह OpenRouter कुंजी जैसी नहीं लगती (sk-or-… अपेक्षित है)।"
@@ -1137,6 +1227,9 @@ msgstr "{} पर अपडेट करें…"
 msgid "Updates"
 msgstr "अपडेट"
 
+msgid "Usage"
+msgstr "उपयोग"
+
 msgid "Usage Breakdown"
 msgstr "उपयोग ब्रेकडाउन"
 
@@ -1169,6 +1262,9 @@ msgstr "पूरा महीना चलाने के लिए आज {}%
 
 msgid "Use up to {}% more today to last all week"
 msgstr "पूरा सप्ताह चलाने के लिए आज {}% तक और उपयोग कर सकते हैं"
+
+msgid "Used"
+msgstr "उपयोग हुआ"
 
 msgid "Version {}"
 msgstr "संस्करण {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% उपयोग किया"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% बचा, रीसेट {} पर"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "मासिक का {}% · दैनिक सीमा का {}%"
 
@@ -1343,6 +1442,12 @@ msgstr "पिछले साप्ताहिक पूल का {}%"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "साप्ताहिक का {}% · दैनिक सीमा का {}%"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "पिछले दिनों में {}% उपयोग हुआ · {}% बचा"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "पिछले दिनों में {}% उपयोग हुआ · आज {}% उपयोग हुआ · {}% बचा"
 
 msgid "{}, about {}"
 msgstr "{}, लगभग {}"
@@ -1358,6 +1463,12 @@ msgstr "{} घंटे की विंडो"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} टोकन"
+
+msgid "{}B"
+msgstr "{} बिलियन"
+
+msgid "{}M"
+msgstr "{} मिलियन"
 
 msgid "{}a"
 msgstr "{} पूर्वा॰"
@@ -1379,96 +1490,3 @@ msgstr "— साप्ताहिक"
 
 msgid "← Back"
 msgstr "← वापस"
-
-msgid "All providers"
-msgstr "सभी प्रदाता"
-
-msgid "Most used models"
-msgstr "सबसे अधिक उपयोग किए गए मॉडल"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "प्रदाता और मॉडल के अनुसार दैनिक टोकन संख्या, ऐप संस्करण, प्लेटफ़ॉर्म और सार्वजनिक आईडी tokenmon.xyz के साथ साझा करें।"
-
-msgid "Key backups are unencrypted."
-msgstr "कुंजी के बैकअप एन्क्रिप्ट नहीं होते।"
-
-msgid "Import key"
-msgstr "कुंजी आयात करें"
-
-msgid "New key"
-msgstr "नई कुंजी"
-
-msgid "Replace key?"
-msgstr "कुंजी बदलें?"
-
-msgid "Key operation failed"
-msgstr "कुंजी से जुड़ी कार्रवाई विफल रही"
-
-msgid "Donate"
-msgstr "दान करें"
-
-msgid "Last 7 days"
-msgstr "पिछले 7 दिन"
-
-msgid "{}M"
-msgstr "{} मिलियन"
-
-msgid "{}B"
-msgstr "{} बिलियन"
-
-msgid "Active days"
-msgstr "सक्रिय दिन"
-
-msgid "Busiest day"
-msgstr "सबसे व्यस्त दिन"
-
-msgid "Leaderboard unavailable"
-msgstr "लीडरबोर्ड उपलब्ध नहीं है"
-
-msgid "Percentile"
-msgstr "प्रतिशतक"
-
-msgid "Public nickname"
-msgstr "सार्वजनिक उपनाम"
-
-msgid "Review"
-msgstr "समीक्षा"
-
-msgid "Publish nickname?"
-msgstr "उपनाम प्रकाशित करें?"
-
-msgid "Remove public nickname?"
-msgstr "सार्वजनिक उपनाम हटाएँ?"
-
-msgid "Nickname change queued"
-msgstr "उपनाम बदलने का अनुरोध कतार में है"
-
-msgid "Report usage every"
-msgstr "उपयोग रिपोर्ट का अंतराल"
-
-msgid "Send now"
-msgstr "अभी भेजें"
-
-msgid "Report queued"
-msgstr "रिपोर्ट कतार में है"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "सहमति से पहले का उपयोग भी शामिल करके आज का पूरा उपयोग (UTC) साझा करें?"
-
-msgid "Usage"
-msgstr "उपयोग"
-
-msgid "Forecast"
-msgstr "पूर्वानुमान"
-
-msgid "Full {}% allowance free"
-msgstr "पूरा {}% कोटा खाली है"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "पिछले दिनों में {}% उपयोग हुआ · {}% बचा"
-
-msgid "Available in {}"
-msgstr "{} में उपलब्ध"
-
-msgid "Send leaderboard report"
-msgstr "लीडरबोर्ड रिपोर्ट भेजें"

@@ -33,6 +33,9 @@ msgstr "Kontotillgodohavande"
 msgid "Accounts"
 msgstr "Konton"
 
+msgid "Active days"
+msgstr "Aktiva dagar"
+
 msgid "Add Key"
 msgstr "Lägg till nyckel"
 
@@ -44,6 +47,9 @@ msgstr "Avisera vid {} %"
 
 msgid "Alerts"
 msgstr "Aviseringar"
+
+msgid "All providers"
+msgstr "Alla leverantörer"
 
 msgid "Apr"
 msgstr "apr"
@@ -69,6 +75,9 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
+msgid "Available in {}"
+msgstr "Tillgänglig om {}"
+
 msgid "Back"
 msgstr "Tillbaka"
 
@@ -80,6 +89,9 @@ msgstr "Staplarna uppdateras mellan hämtningar · veckosummor ovan"
 
 msgid "Bot to Bot"
 msgstr "Bot till bot"
+
+msgid "Busiest day"
+msgstr "Mest aktiva dag"
 
 msgid "Cache read"
 msgstr "Cacheläsning"
@@ -234,6 +246,9 @@ msgstr "december"
 msgid "Don't show this again"
 msgstr "Visa inte igen"
 
+msgid "Donate"
+msgstr "Donera"
+
 msgid "Down {}, {}"
 msgstr "Ned {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "februari"
 msgid "Finish Sign-In"
 msgstr "Slutför inloggning"
 
+msgid "Finished day"
+msgstr "Avslutad dag"
+
 msgid "Finishing sign-in…"
 msgstr "Slutför inloggningen…"
 
 msgid "Finishing…"
 msgstr "Slutför…"
+
+msgid "Forecast"
+msgstr "Prognos"
 
 msgid "Forward"
 msgstr "Framåt"
@@ -287,6 +308,9 @@ msgstr "fre"
 
 msgid "Friday"
 msgstr "fredag"
+
+msgid "Full {}% allowance free"
+msgstr "Hela kvoten på {} % är ledig"
 
 msgid "Gemini Models"
 msgstr "Gemini-modeller"
@@ -321,6 +345,9 @@ msgstr "Varje timme"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Importera nyckel"
+
 msgid "Input"
 msgstr "Indata"
 
@@ -351,8 +378,14 @@ msgstr "jun"
 msgid "June"
 msgstr "juni"
 
+msgid "Key backups are unencrypted."
+msgstr "Säkerhetskopior av nyckeln är okrypterade."
+
 msgid "Key limit"
 msgstr "Nyckelgräns"
+
+msgid "Key operation failed"
+msgstr "Nyckelåtgärden misslyckades"
 
 msgid "Key spending limit"
 msgstr "Nyckelns utgiftsgräns"
@@ -360,11 +393,17 @@ msgstr "Nyckelns utgiftsgräns"
 msgid "Language"
 msgstr "Språk"
 
+msgid "Last 7 days"
+msgstr "Senaste 7 dagar"
+
 msgid "Last refresh: {}"
 msgstr "Senast uppdaterad: {}"
 
 msgid "Launch at Login"
 msgstr "Starta vid inloggning"
+
+msgid "Leaderboard unavailable"
+msgstr "Topplistan är inte tillgänglig"
 
 msgid "Light"
 msgstr "Ljust"
@@ -429,8 +468,14 @@ msgstr "Månadsvis"
 msgid "Monthly spend"
 msgstr "Månadens utgifter"
 
+msgid "Most used models"
+msgstr "Mest använda modeller"
+
 msgid "Network error: {}"
 msgstr "Nätverksfel: {}"
+
+msgid "New key"
+msgstr "Ny nyckel"
 
 msgid "New this month"
 msgstr "Nytt denna månad"
@@ -443,6 +488,9 @@ msgstr "Nästa vecka"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Nu kommer din Mac att be om ditt lösenord. Det är normalt och säkert. TokenMon använder Nyckelringen, en låst låda inbyggd i din Mac, för att spara inloggningarna till dina AI-konton, och ditt lösenord visar att det verkligen är du."
+
+msgid "Nickname change queued"
+msgstr "Ändringen av smeknamnet ligger i kö"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Ingen ChatGPT-sessionscookie hittades. Slutför inloggningen på chatgpt.com och klicka sedan på Fånga session."
@@ -522,6 +570,9 @@ msgstr "Inte ansluten"
 msgid "Not signed in"
 msgstr "Inte inloggad"
 
+msgid "Nothing left"
+msgstr "Inget kvar"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Avisera när användningen överskrider tröskeln"
 
@@ -588,6 +639,9 @@ msgstr "Klistra in en API-nyckel (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Klistra in en OpenRouter API-nyckel för att följa utgifterna mot dina köpta krediter."
 
+msgid "Percentile"
+msgstr "Percentil"
+
 msgid "Previous week"
 msgstr "Förra veckan"
 
@@ -596,6 +650,12 @@ msgstr "Leverantörer"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Leverantörer som aviseringen bevakar fortsätter att uppdateras i bakgrunden."
+
+msgid "Public nickname"
+msgstr "Offentligt smeknamn"
+
+msgid "Publish nickname?"
+msgstr "Publicera smeknamn?"
 
 msgid "Quit TokenMon"
 msgstr "Avsluta TokenMon"
@@ -624,8 +684,20 @@ msgstr "Läs in igen"
 msgid "Remaining"
 msgstr "Återstår"
 
+msgid "Remove public nickname?"
+msgstr "Ta bort offentligt smeknamn?"
+
 msgid "Replace API Key…"
 msgstr "Byt API-nyckel…"
+
+msgid "Replace key?"
+msgstr "Ersätta nyckeln?"
+
+msgid "Report queued"
+msgstr "Rapport i kö"
+
+msgid "Report usage every"
+msgstr "Skicka användningsrapport var"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Begäran blockerades av en botskyddskontroll (HTTP {}). Försöker igen."
@@ -696,6 +768,9 @@ msgstr "Svarsfel: {}"
 msgid "Response too large"
 msgstr "Svaret är för stort"
 
+msgid "Review"
+msgstr "Granska"
+
 msgid "Routines"
 msgstr "Rutiner"
 
@@ -720,6 +795,12 @@ msgstr "Sparade återställningar av användningsgräns"
 msgid "Select All"
 msgstr "Markera allt"
 
+msgid "Send leaderboard report"
+msgstr "Skicka rapport till topplistan"
+
+msgid "Send now"
+msgstr "Skicka nu"
+
 msgid "Sep"
 msgstr "sep"
 
@@ -740,6 +821,12 @@ msgstr "Inställningar"
 
 msgid "Settings…"
 msgstr "Inställningar…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Dela hela dagens användning (UTC), även från innan du gav ditt samtycke?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Dela dagliga tokenantal per leverantör och modell, appversion, plattform och offentligt ID med tokenmon.xyz."
 
 msgid "Show TokenMon"
 msgstr "Visa TokenMon"
@@ -899,6 +986,9 @@ msgstr "System"
 
 msgid "System default"
 msgstr "Systemstandard"
+
+msgid "Taken by earlier days"
+msgstr "Använt av tidigare dagar"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Det där ser inte ut som en OpenRouter-nyckel (förväntade sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "Uppdatera till {}…"
 msgid "Updates"
 msgstr "Uppdateringar"
 
+msgid "Usage"
+msgstr "Användning"
+
 msgid "Usage Breakdown"
 msgstr "Användningsfördelning"
 
@@ -1169,6 +1262,9 @@ msgstr "Använd upp till {} % mer idag för att räcka hela månaden"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Använd upp till {} % mer idag för att räcka hela veckan"
+
+msgid "Used"
+msgstr "Använt"
 
 msgid "Version {}"
 msgstr "Version {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{} % använt"
 
+msgid "{}% left until the reset at {}"
+msgstr "{} % kvar till återställningen kl. {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{} % av månaden · {} % av den dagliga kvoten"
 
@@ -1343,6 +1442,12 @@ msgstr "{} % av förra veckans pool"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{} % av veckan · {} % av den dagliga kvoten"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{} % använt av tidigare dagar · {} % kvar"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{} % använt av tidigare dagar · {} % använt i dag · {} % kvar"
 
 msgid "{}, about {}"
 msgstr "{}, cirka {}"
@@ -1358,6 +1463,12 @@ msgstr "{}-timmarsfönster"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} tokens"
+
+msgid "{}B"
+msgstr "{} md"
+
+msgid "{}M"
+msgstr "{} mn"
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Veckovis"
 
 msgid "← Back"
 msgstr "← Tillbaka"
-
-msgid "All providers"
-msgstr "Alla leverantörer"
-
-msgid "Most used models"
-msgstr "Mest använda modeller"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Dela dagliga tokenantal per leverantör och modell, appversion, plattform och offentligt ID med tokenmon.xyz."
-
-msgid "Key backups are unencrypted."
-msgstr "Säkerhetskopior av nyckeln är okrypterade."
-
-msgid "Import key"
-msgstr "Importera nyckel"
-
-msgid "New key"
-msgstr "Ny nyckel"
-
-msgid "Replace key?"
-msgstr "Ersätta nyckeln?"
-
-msgid "Key operation failed"
-msgstr "Nyckelåtgärden misslyckades"
-
-msgid "Donate"
-msgstr "Donera"
-
-msgid "Last 7 days"
-msgstr "Senaste 7 dagar"
-
-msgid "{}M"
-msgstr "{} mn"
-
-msgid "{}B"
-msgstr "{} md"
-
-msgid "Active days"
-msgstr "Aktiva dagar"
-
-msgid "Busiest day"
-msgstr "Mest aktiva dag"
-
-msgid "Leaderboard unavailable"
-msgstr "Topplistan är inte tillgänglig"
-
-msgid "Percentile"
-msgstr "Percentil"
-
-msgid "Public nickname"
-msgstr "Offentligt smeknamn"
-
-msgid "Review"
-msgstr "Granska"
-
-msgid "Publish nickname?"
-msgstr "Publicera smeknamn?"
-
-msgid "Remove public nickname?"
-msgstr "Ta bort offentligt smeknamn?"
-
-msgid "Nickname change queued"
-msgstr "Ändringen av smeknamnet ligger i kö"
-
-msgid "Report usage every"
-msgstr "Skicka användningsrapport var"
-
-msgid "Send now"
-msgstr "Skicka nu"
-
-msgid "Report queued"
-msgstr "Rapport i kö"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Dela hela dagens användning (UTC), även från innan du gav ditt samtycke?"
-
-msgid "Usage"
-msgstr "Användning"
-
-msgid "Forecast"
-msgstr "Prognos"
-
-msgid "Full {}% allowance free"
-msgstr "Hela kvoten på {} % är ledig"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{} % använt av tidigare dagar · {} % kvar"
-
-msgid "Available in {}"
-msgstr "Tillgänglig om {}"
-
-msgid "Send leaderboard report"
-msgstr "Skicka rapport till topplistan"

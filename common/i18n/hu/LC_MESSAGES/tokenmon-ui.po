@@ -33,6 +33,9 @@ msgstr "Fiókegyenleg"
 msgid "Accounts"
 msgstr "Fiókok"
 
+msgid "Active days"
+msgstr "Aktív napok"
+
 msgid "Add Key"
 msgstr "Kulcs hozzáadása"
 
@@ -44,6 +47,9 @@ msgstr "Riasztás {}%-nál"
 
 msgid "Alerts"
 msgstr "Riasztások"
+
+msgid "All providers"
+msgstr "Minden szolgáltató"
 
 msgid "Apr"
 msgstr "Ápr"
@@ -69,6 +75,9 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
+msgid "Available in {}"
+msgstr "{} múlva elérhető"
+
 msgid "Back"
 msgstr "Vissza"
 
@@ -80,6 +89,9 @@ msgstr "A sávok a lekérdezések között frissülnek · heti összesítések f
 
 msgid "Bot to Bot"
 msgstr "Bot–bot"
+
+msgid "Busiest day"
+msgstr "Legaktívabb nap"
 
 msgid "Cache read"
 msgstr "Gyorsítótár olvasása"
@@ -234,6 +246,9 @@ msgstr "december"
 msgid "Don't show this again"
 msgstr "Ne jelenjen meg újra"
 
+msgid "Donate"
+msgstr "Támogatás"
+
 msgid "Down {}, {}"
 msgstr "Le {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "február"
 msgid "Finish Sign-In"
 msgstr "Bejelentkezés befejezése"
 
+msgid "Finished day"
+msgstr "Lezárult nap"
+
 msgid "Finishing sign-in…"
 msgstr "Bejelentkezés befejezése…"
 
 msgid "Finishing…"
 msgstr "Befejezés…"
+
+msgid "Forecast"
+msgstr "Előrejelzés"
 
 msgid "Forward"
 msgstr "Előre"
@@ -287,6 +308,9 @@ msgstr "Pé"
 
 msgid "Friday"
 msgstr "péntek"
+
+msgid "Full {}% allowance free"
+msgstr "A teljes {}% keret szabad"
 
 msgid "Gemini Models"
 msgstr "Gemini modellek"
@@ -321,6 +345,9 @@ msgstr "Óránként"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Kulcs importálása"
+
 msgid "Input"
 msgstr "Bemenet"
 
@@ -351,8 +378,14 @@ msgstr "Jún"
 msgid "June"
 msgstr "június"
 
+msgid "Key backups are unencrypted."
+msgstr "A kulcs biztonsági másolatai titkosítatlanok."
+
 msgid "Key limit"
 msgstr "Kulcskorlát"
+
+msgid "Key operation failed"
+msgstr "A kulcsművelet sikertelen"
 
 msgid "Key spending limit"
 msgstr "Kulcs költési korlátja"
@@ -360,11 +393,17 @@ msgstr "Kulcs költési korlátja"
 msgid "Language"
 msgstr "Nyelv"
 
+msgid "Last 7 days"
+msgstr "Utolsó 7 nap"
+
 msgid "Last refresh: {}"
 msgstr "Utolsó frissítés: {}"
 
 msgid "Launch at Login"
 msgstr "Indítás bejelentkezéskor"
+
+msgid "Leaderboard unavailable"
+msgstr "A ranglista nem érhető el"
 
 msgid "Light"
 msgstr "Világos"
@@ -429,8 +468,14 @@ msgstr "Havi"
 msgid "Monthly spend"
 msgstr "Havi költés"
 
+msgid "Most used models"
+msgstr "Leggyakrabban használt modellek"
+
 msgid "Network error: {}"
 msgstr "Hálózati hiba: {}"
+
+msgid "New key"
+msgstr "Új kulcs"
 
 msgid "New this month"
 msgstr "Új ebben a hónapban"
@@ -443,6 +488,9 @@ msgstr "Jövő hét"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "A Mac mostantól a jelszavadat fogja kérni. Ez normális és biztonságos. A TokenMon a Kulcskarikát használja, amely egy lezárt doboz a Macedben, hogy elmentse az MI-fiókjaid bejelentkezési adatait, a jelszavad pedig bizonyítja, hogy tényleg te vagy az."
+
+msgid "Nickname change queued"
+msgstr "A becenév módosítása sorban áll"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Nem található ChatGPT-munkamenetsüti. Fejezze be a bejelentkezést a chatgpt.com oldalon, majd kattintson a Munkamenet rögzítése gombra."
@@ -522,6 +570,9 @@ msgstr "Nincs csatlakoztatva"
 msgid "Not signed in"
 msgstr "Nincs bejelentkezve"
 
+msgid "Nothing left"
+msgstr "Semmi sem maradt"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Értesítés, ha a használat meghaladja a küszöböt"
 
@@ -588,6 +639,9 @@ msgstr "Illesszen be egy API-kulcsot (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Illesszen be egy OpenRouter API-kulcsot, hogy a költést a vásárolt kreditekhez viszonyítva követhesse."
 
+msgid "Percentile"
+msgstr "Percentilis"
+
 msgid "Previous week"
 msgstr "Előző hét"
 
@@ -596,6 +650,12 @@ msgstr "Szolgáltatók"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "A riasztás által figyelt szolgáltatók a háttérben tovább frissülnek."
+
+msgid "Public nickname"
+msgstr "Nyilvános becenév"
+
+msgid "Publish nickname?"
+msgstr "Közzéteszi a becenevet?"
 
 msgid "Quit TokenMon"
 msgstr "Kilépés a TokenMonból"
@@ -624,8 +684,20 @@ msgstr "Újratöltés"
 msgid "Remaining"
 msgstr "Hátralévő"
 
+msgid "Remove public nickname?"
+msgstr "Eltávolítja a nyilvános becenevet?"
+
 msgid "Replace API Key…"
 msgstr "API-kulcs cseréje…"
+
+msgid "Replace key?"
+msgstr "Lecseréli a kulcsot?"
+
+msgid "Report queued"
+msgstr "Jelentés sorba állítva"
+
+msgid "Report usage every"
+msgstr "Használati jelentés gyakorisága"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "A kérést botvédelmi ellenőrzés blokkolta (HTTP {}). Újrapróbálja."
@@ -696,6 +768,9 @@ msgstr "Válaszhiba: {}"
 msgid "Response too large"
 msgstr "A válasz túl nagy"
 
+msgid "Review"
+msgstr "Ellenőrzés"
+
 msgid "Routines"
 msgstr "Rutinok"
 
@@ -720,6 +795,12 @@ msgstr "Mentett használati korlát-visszaállítások"
 msgid "Select All"
 msgstr "Összes kijelölése"
 
+msgid "Send leaderboard report"
+msgstr "Ranglista-jelentés küldése"
+
+msgid "Send now"
+msgstr "Küldés most"
+
 msgid "Sep"
 msgstr "Szep"
 
@@ -740,6 +821,12 @@ msgstr "Beállítások"
 
 msgid "Settings…"
 msgstr "Beállítások…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Megosztja a teljes mai használatot (UTC), a hozzájárulás előtti részt is?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Napi tokenszám szolgáltatónként és modellenként, alkalmazásverzió, platform és nyilvános azonosító megosztása a tokenmon.xyz oldallal."
 
 msgid "Show TokenMon"
 msgstr "TokenMon megjelenítése"
@@ -899,6 +986,9 @@ msgstr "Rendszer"
 
 msgid "System default"
 msgstr "Rendszer alapértelmezése"
+
+msgid "Taken by earlier days"
+msgstr "Korábbi napokon felhasználva"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Ez nem tűnik OpenRouter-kulcsnak (sk-or-… várt)."
@@ -1137,6 +1227,9 @@ msgstr "Frissítés erre: {}…"
 msgid "Updates"
 msgstr "Frissítések"
 
+msgid "Usage"
+msgstr "Használat"
+
 msgid "Usage Breakdown"
 msgstr "Használati bontás"
 
@@ -1169,6 +1262,9 @@ msgstr "Ma legfeljebb {}%-kal többet használhat, hogy kitartson egész hónapb
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Ma legfeljebb {}%-kal többet használhat, hogy kitartson egész héten"
+
+msgid "Used"
+msgstr "Felhasználva"
 
 msgid "Version {}"
 msgstr "{} verzió"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% felhasználva"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% maradt a visszaállásig ({})"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{}% a havi, {}% a napi keretből"
 
@@ -1343,6 +1442,12 @@ msgstr "Az előző heti keret {}%-a"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{}% a heti, {}% a napi keretből"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% felhasználva korábbi napokon · {}% maradt"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% felhasználva korábbi napokon · {}% felhasználva ma · {}% maradt"
 
 msgid "{}, about {}"
 msgstr "{}, kb. {}"
@@ -1358,6 +1463,12 @@ msgstr "{} órás időszak"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} token"
+
+msgid "{}B"
+msgstr "{} Mrd"
+
+msgid "{}M"
+msgstr "{} M"
 
 msgid "{}a"
 msgstr "{}de"
@@ -1379,96 +1490,3 @@ msgstr "— Heti"
 
 msgid "← Back"
 msgstr "← Vissza"
-
-msgid "All providers"
-msgstr "Minden szolgáltató"
-
-msgid "Most used models"
-msgstr "Leggyakrabban használt modellek"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Napi tokenszám szolgáltatónként és modellenként, alkalmazásverzió, platform és nyilvános azonosító megosztása a tokenmon.xyz oldallal."
-
-msgid "Key backups are unencrypted."
-msgstr "A kulcs biztonsági másolatai titkosítatlanok."
-
-msgid "Import key"
-msgstr "Kulcs importálása"
-
-msgid "New key"
-msgstr "Új kulcs"
-
-msgid "Replace key?"
-msgstr "Lecseréli a kulcsot?"
-
-msgid "Key operation failed"
-msgstr "A kulcsművelet sikertelen"
-
-msgid "Donate"
-msgstr "Támogatás"
-
-msgid "Last 7 days"
-msgstr "Utolsó 7 nap"
-
-msgid "{}M"
-msgstr "{} M"
-
-msgid "{}B"
-msgstr "{} Mrd"
-
-msgid "Active days"
-msgstr "Aktív napok"
-
-msgid "Busiest day"
-msgstr "Legaktívabb nap"
-
-msgid "Leaderboard unavailable"
-msgstr "A ranglista nem érhető el"
-
-msgid "Percentile"
-msgstr "Percentilis"
-
-msgid "Public nickname"
-msgstr "Nyilvános becenév"
-
-msgid "Review"
-msgstr "Ellenőrzés"
-
-msgid "Publish nickname?"
-msgstr "Közzéteszi a becenevet?"
-
-msgid "Remove public nickname?"
-msgstr "Eltávolítja a nyilvános becenevet?"
-
-msgid "Nickname change queued"
-msgstr "A becenév módosítása sorban áll"
-
-msgid "Report usage every"
-msgstr "Használati jelentés gyakorisága"
-
-msgid "Send now"
-msgstr "Küldés most"
-
-msgid "Report queued"
-msgstr "Jelentés sorba állítva"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Megosztja a teljes mai használatot (UTC), a hozzájárulás előtti részt is?"
-
-msgid "Usage"
-msgstr "Használat"
-
-msgid "Forecast"
-msgstr "Előrejelzés"
-
-msgid "Full {}% allowance free"
-msgstr "A teljes {}% keret szabad"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% felhasználva korábbi napokon · {}% maradt"
-
-msgid "Available in {}"
-msgstr "{} múlva elérhető"
-
-msgid "Send leaderboard report"
-msgstr "Ranglista-jelentés küldése"
