@@ -176,36 +176,48 @@ export component OverviewBody inherits VerticalLayout {
                         preferred-width: 0px;
                         Rectangle {
                             height: 68px;
-                            Rectangle {
+                            // An hour with no use: a thin track line.
+                            if h.bar-height <= 0px: Rectangle {
                                 x: (parent.width - self.width) / 2;
                                 y: parent.height - self.height;
                                 width: 12px;
-                                height: h.bar-height > 0px ? h.bar-height : 2px;
-                                border-radius: h.bar-height > 0px ? 5px : 1px;
-                                // The whole rounded stem takes the top segment's colour and
-                                // the segments below are painted over it, so a thin top
-                                // segment still shows the stem's rounded top, as the Swift
-                                // chart's clipped stack does.
-                                background: h.bar-height <= 0px ? Theme.usage-remaining-track
-                                    : h.segments.length > 0 ? h.segments[0].color : transparent;
-                                border-width: chart.hovered == hi ? 1px : 0px;
-                                border-color: Theme.stem-hover-outline;
+                                height: 2px;
+                                border-radius: 1px;
+                                background: Theme.usage-remaining-track;
+                            }
+                            // The segments are square blocks stacked from the bottom, and a
+                            // card-coloured ring round the stem masks their corners, so the
+                            // whole bar has one rounded outline whatever its top segment's
+                            // height. The software renderer clips to plain rectangles only,
+                            // so a rounded clip cannot do this.
+                            if h.bar-height > 0px: Rectangle {
+                                x: (parent.width - self.width) / 2;
+                                y: parent.height - self.height;
+                                width: 12px;
+                                height: h.bar-height;
                                 VerticalLayout {
                                     alignment: end;
-                                    // Each lower segment sits on an opaque card-coloured
-                                    // backing, so its translucent colour does not mix with the
-                                    // top colour underneath.
-                                    for s[si] in h.segments: Rectangle {
+                                    // Each segment sits on an opaque card-coloured backing, so
+                                    // a translucent colour shows as it does on the card.
+                                    for s in h.segments: Rectangle {
                                         height: s.height;
-                                        background: si == 0 ? transparent : Theme.control-background;
-                                        border-bottom-left-radius: si == h.segments.length - 1 ? 5px : 0px;
-                                        border-bottom-right-radius: si == h.segments.length - 1 ? 5px : 0px;
-                                        Rectangle {
-                                            background: si == 0 ? transparent : s.color;
-                                            border-bottom-left-radius: parent.border-bottom-left-radius;
-                                            border-bottom-right-radius: parent.border-bottom-right-radius;
-                                        }
+                                        background: Theme.control-background;
+                                        Rectangle { background: s.color; }
                                     }
+                                }
+                                Rectangle {
+                                    x: -3px;
+                                    y: -3px;
+                                    width: parent.width + 6px;
+                                    height: parent.height + 6px;
+                                    border-radius: 5px + 3px;
+                                    border-width: 3px;
+                                    border-color: Theme.control-background;
+                                }
+                                Rectangle {
+                                    border-radius: 5px;
+                                    border-width: chart.hovered == hi ? 1px : 0px;
+                                    border-color: Theme.stem-hover-outline;
                                 }
                             }
                         }
