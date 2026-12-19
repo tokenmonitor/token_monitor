@@ -33,6 +33,9 @@ msgstr "Kredit akun"
 msgid "Accounts"
 msgstr "Akun"
 
+msgid "Active days"
+msgstr "Hari aktif"
+
 msgid "Add Key"
 msgstr "Tambah Kunci"
 
@@ -44,6 +47,9 @@ msgstr "Peringatan di {}%"
 
 msgid "Alerts"
 msgstr "Peringatan"
+
+msgid "All providers"
+msgstr "Semua penyedia"
 
 msgid "Apr"
 msgstr "Apr"
@@ -69,6 +75,9 @@ msgstr "Otomatis"
 msgid "Auto + Composer"
 msgstr "Otomatis + Composer"
 
+msgid "Available in {}"
+msgstr "Tersedia dalam {}"
+
 msgid "Back"
 msgstr "Kembali"
 
@@ -80,6 +89,9 @@ msgstr "Bilah diperbarui di antara pengecekan · total minggu di atas"
 
 msgid "Bot to Bot"
 msgstr "Bot ke Bot"
+
+msgid "Busiest day"
+msgstr "Hari tersibuk"
 
 msgid "Cache read"
 msgstr "Baca cache"
@@ -234,6 +246,9 @@ msgstr "Desember"
 msgid "Don't show this again"
 msgstr "Jangan tampilkan lagi"
 
+msgid "Donate"
+msgstr "Donasi"
+
 msgid "Down {}, {}"
 msgstr "Turun {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "Februari"
 msgid "Finish Sign-In"
 msgstr "Selesaikan Proses Masuk"
 
+msgid "Finished day"
+msgstr "Hari yang selesai"
+
 msgid "Finishing sign-in…"
 msgstr "Menyelesaikan proses masuk…"
 
 msgid "Finishing…"
 msgstr "Menyelesaikan…"
+
+msgid "Forecast"
+msgstr "Perkiraan"
 
 msgid "Forward"
 msgstr "Maju"
@@ -287,6 +308,9 @@ msgstr "Jum"
 
 msgid "Friday"
 msgstr "Jumat"
+
+msgid "Full {}% allowance free"
+msgstr "Seluruh jatah {}% masih bebas"
 
 msgid "Gemini Models"
 msgstr "Model Gemini"
@@ -321,6 +345,9 @@ msgstr "Per jam"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Impor kunci"
+
 msgid "Input"
 msgstr "Input"
 
@@ -351,8 +378,14 @@ msgstr "Jun"
 msgid "June"
 msgstr "Juni"
 
+msgid "Key backups are unencrypted."
+msgstr "Cadangan kunci tidak dienkripsi."
+
 msgid "Key limit"
 msgstr "Batas kunci"
+
+msgid "Key operation failed"
+msgstr "Operasi kunci gagal"
 
 msgid "Key spending limit"
 msgstr "Batas pengeluaran kunci"
@@ -360,11 +393,17 @@ msgstr "Batas pengeluaran kunci"
 msgid "Language"
 msgstr "Bahasa"
 
+msgid "Last 7 days"
+msgstr "7 hari terakhir"
+
 msgid "Last refresh: {}"
 msgstr "Penyegaran terakhir: {}"
 
 msgid "Launch at Login"
 msgstr "Buka saat Masuk"
+
+msgid "Leaderboard unavailable"
+msgstr "Papan peringkat tidak tersedia"
 
 msgid "Light"
 msgstr "Terang"
@@ -429,8 +468,14 @@ msgstr "Bulanan"
 msgid "Monthly spend"
 msgstr "Pengeluaran bulanan"
 
+msgid "Most used models"
+msgstr "Model yang paling sering digunakan"
+
 msgid "Network error: {}"
 msgstr "Kesalahan jaringan: {}"
+
+msgid "New key"
+msgstr "Kunci baru"
 
 msgid "New this month"
 msgstr "Baru bulan ini"
@@ -443,6 +488,9 @@ msgstr "Minggu depan"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Sebentar lagi Mac Anda akan meminta kata sandi. Ini normal dan aman. TokenMon memakai Rantai Kunci, kotak terkunci bawaan Mac Anda, untuk menyimpan login akun AI Anda, dan kata sandi Anda membuktikan bahwa ini benar-benar Anda."
+
+msgid "Nickname change queued"
+msgstr "Perubahan nama panggilan dalam antrean"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Cookie sesi ChatGPT tidak ditemukan. Selesaikan proses masuk di chatgpt.com, lalu klik Tangkap Sesi."
@@ -522,6 +570,9 @@ msgstr "Tidak terhubung"
 msgid "Not signed in"
 msgstr "Belum masuk"
 
+msgid "Nothing left"
+msgstr "Tidak ada yang tersisa"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Beri tahu saat penggunaan melebihi ambang batas"
 
@@ -588,6 +639,9 @@ msgstr "Tempel kunci API (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Tempel kunci API OpenRouter untuk melacak pengeluaran terhadap kredit yang dibeli."
 
+msgid "Percentile"
+msgstr "Persentil"
+
 msgid "Previous week"
 msgstr "Minggu lalu"
 
@@ -596,6 +650,12 @@ msgstr "Penyedia"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Penyedia yang dipantau peringatan tetap disegarkan di latar belakang."
+
+msgid "Public nickname"
+msgstr "Nama panggilan publik"
+
+msgid "Publish nickname?"
+msgstr "Publikasikan nama panggilan?"
 
 msgid "Quit TokenMon"
 msgstr "Keluar dari TokenMon"
@@ -624,8 +684,20 @@ msgstr "Muat ulang"
 msgid "Remaining"
 msgstr "Tersisa"
 
+msgid "Remove public nickname?"
+msgstr "Hapus nama panggilan publik?"
+
 msgid "Replace API Key…"
 msgstr "Ganti Kunci API…"
+
+msgid "Replace key?"
+msgstr "Ganti kunci?"
+
+msgid "Report queued"
+msgstr "Laporan dalam antrean"
+
+msgid "Report usage every"
+msgstr "Kirim laporan penggunaan setiap"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Permintaan diblokir oleh pemeriksaan perlindungan bot (HTTP {}). Mencoba lagi."
@@ -696,6 +768,9 @@ msgstr "Kesalahan respons: {}"
 msgid "Response too large"
 msgstr "Respons terlalu besar"
 
+msgid "Review"
+msgstr "Tinjau"
+
 msgid "Routines"
 msgstr "Rutinitas"
 
@@ -720,6 +795,12 @@ msgstr "Reset batas penggunaan tersimpan"
 msgid "Select All"
 msgstr "Pilih Semua"
 
+msgid "Send leaderboard report"
+msgstr "Kirim laporan papan peringkat"
+
+msgid "Send now"
+msgstr "Kirim sekarang"
+
 msgid "Sep"
 msgstr "Sep"
 
@@ -740,6 +821,12 @@ msgstr "Pengaturan"
 
 msgid "Settings…"
 msgstr "Pengaturan…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Bagikan semua penggunaan hari ini (UTC), termasuk sebelum Anda menyetujuinya?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Bagikan jumlah token harian per penyedia dan model, versi aplikasi, platform, dan ID publik dengan tokenmon.xyz."
 
 msgid "Show TokenMon"
 msgstr "Tampilkan TokenMon"
@@ -899,6 +986,9 @@ msgstr "Sistem"
 
 msgid "System default"
 msgstr "Default sistem"
+
+msgid "Taken by earlier days"
+msgstr "Terpakai oleh hari sebelumnya"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Ini tampaknya bukan kunci OpenRouter (seharusnya sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "Perbarui ke {}…"
 msgid "Updates"
 msgstr "Pembaruan"
 
+msgid "Usage"
+msgstr "Penggunaan"
+
 msgid "Usage Breakdown"
 msgstr "Rincian Penggunaan"
 
@@ -1169,6 +1262,9 @@ msgstr "Gunakan hingga {}% lebih banyak hari ini agar cukup sampai akhir bulan"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Gunakan hingga {}% lebih banyak hari ini agar cukup sampai akhir minggu"
+
+msgid "Used"
+msgstr "Terpakai"
 
 msgid "Version {}"
 msgstr "Versi {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% Terpakai"
 
+msgid "{}% left until the reset at {}"
+msgstr "Sisa {}% hingga reset pukul {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{}% dari bulanan · {}% dari kuota harian"
 
@@ -1343,6 +1442,12 @@ msgstr "{}% dari pool mingguan sebelumnya"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{}% dari mingguan · {}% dari kuota harian"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% terpakai oleh hari sebelumnya · sisa {}%"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% terpakai oleh hari sebelumnya · {}% terpakai hari ini · sisa {}%"
 
 msgid "{}, about {}"
 msgstr "{}, sekitar {}"
@@ -1358,6 +1463,12 @@ msgstr "Jendela {} Jam"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} token"
+
+msgid "{}B"
+msgstr "{} M"
+
+msgid "{}M"
+msgstr "{} jt"
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Mingguan"
 
 msgid "← Back"
 msgstr "← Kembali"
-
-msgid "All providers"
-msgstr "Semua penyedia"
-
-msgid "Most used models"
-msgstr "Model yang paling sering digunakan"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Bagikan jumlah token harian per penyedia dan model, versi aplikasi, platform, dan ID publik dengan tokenmon.xyz."
-
-msgid "Key backups are unencrypted."
-msgstr "Cadangan kunci tidak dienkripsi."
-
-msgid "Import key"
-msgstr "Impor kunci"
-
-msgid "New key"
-msgstr "Kunci baru"
-
-msgid "Replace key?"
-msgstr "Ganti kunci?"
-
-msgid "Key operation failed"
-msgstr "Operasi kunci gagal"
-
-msgid "Donate"
-msgstr "Donasi"
-
-msgid "Last 7 days"
-msgstr "7 hari terakhir"
-
-msgid "{}M"
-msgstr "{} jt"
-
-msgid "{}B"
-msgstr "{} M"
-
-msgid "Active days"
-msgstr "Hari aktif"
-
-msgid "Busiest day"
-msgstr "Hari tersibuk"
-
-msgid "Leaderboard unavailable"
-msgstr "Papan peringkat tidak tersedia"
-
-msgid "Percentile"
-msgstr "Persentil"
-
-msgid "Public nickname"
-msgstr "Nama panggilan publik"
-
-msgid "Review"
-msgstr "Tinjau"
-
-msgid "Publish nickname?"
-msgstr "Publikasikan nama panggilan?"
-
-msgid "Remove public nickname?"
-msgstr "Hapus nama panggilan publik?"
-
-msgid "Nickname change queued"
-msgstr "Perubahan nama panggilan dalam antrean"
-
-msgid "Report usage every"
-msgstr "Kirim laporan penggunaan setiap"
-
-msgid "Send now"
-msgstr "Kirim sekarang"
-
-msgid "Report queued"
-msgstr "Laporan dalam antrean"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Bagikan semua penggunaan hari ini (UTC), termasuk sebelum Anda menyetujuinya?"
-
-msgid "Usage"
-msgstr "Penggunaan"
-
-msgid "Forecast"
-msgstr "Perkiraan"
-
-msgid "Full {}% allowance free"
-msgstr "Seluruh jatah {}% masih bebas"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% terpakai oleh hari sebelumnya · sisa {}%"
-
-msgid "Available in {}"
-msgstr "Tersedia dalam {}"
-
-msgid "Send leaderboard report"
-msgstr "Kirim laporan papan peringkat"

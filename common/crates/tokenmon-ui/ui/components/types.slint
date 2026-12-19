@@ -71,12 +71,19 @@ export struct DayBar {
     /// A date after today: no measured usage, dimmer labels.
     future: bool,
     /// The Forecast view of a day still to come: fill height as a percentage
-    /// of the day's allowance already used up by earlier days.
+    /// of the day's allowance already used up by earlier days. For today, its
+    /// own use plus that share.
     forecast-fill-percent: float,
     /// Draw that fill.
     forecast-show-fill: bool,
-    /// What the Forecast shows under the bar: the share of the day already used up by earlier days.
+    /// What the Forecast shows under the bar: the share of the day already
+    /// used up by earlier days, or today's own use.
     forecast-label: string,
+    /// The Forecast column is today: its fill sits behind the usage fill and
+    /// its label is today's own use.
+    forecast-today: bool,
+    /// A day before today on the live page; the Forecast dims it.
+    finished: bool,
     /// -1 no Forecast for this column, 0 the whole allowance is free, 1 part
     /// of the day is used up, 2 nothing is left.
     forecast-tone: int,

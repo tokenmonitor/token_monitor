@@ -33,6 +33,9 @@ msgstr "Tín dụng tài khoản"
 msgid "Accounts"
 msgstr "Tài khoản"
 
+msgid "Active days"
+msgstr "Ngày hoạt động"
+
 msgid "Add Key"
 msgstr "Thêm khóa"
 
@@ -44,6 +47,9 @@ msgstr "Cảnh báo ở mức {}%"
 
 msgid "Alerts"
 msgstr "Cảnh báo"
+
+msgid "All providers"
+msgstr "Tất cả nhà cung cấp"
 
 msgid "Apr"
 msgstr "Th4"
@@ -69,6 +75,9 @@ msgstr "Tự động"
 msgid "Auto + Composer"
 msgstr "Tự động + Composer"
 
+msgid "Available in {}"
+msgstr "Khả dụng sau {}"
+
 msgid "Back"
 msgstr "Quay lại"
 
@@ -80,6 +89,9 @@ msgstr "Các thanh cập nhật giữa các lần truy vấn · tổng tuần �
 
 msgid "Bot to Bot"
 msgstr "Bot với Bot"
+
+msgid "Busiest day"
+msgstr "Ngày bận nhất"
 
 msgid "Cache read"
 msgstr "Đọc bộ nhớ đệm"
@@ -234,6 +246,9 @@ msgstr "Tháng 12"
 msgid "Don't show this again"
 msgstr "Không hiện lại"
 
+msgid "Donate"
+msgstr "Ủng hộ"
+
 msgid "Down {}, {}"
 msgstr "Giảm {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "Tháng 2"
 msgid "Finish Sign-In"
 msgstr "Hoàn tất đăng nhập"
 
+msgid "Finished day"
+msgstr "Ngày đã qua"
+
 msgid "Finishing sign-in…"
 msgstr "Đang hoàn tất đăng nhập…"
 
 msgid "Finishing…"
 msgstr "Đang hoàn tất…"
+
+msgid "Forecast"
+msgstr "Dự báo"
 
 msgid "Forward"
 msgstr "Tiến"
@@ -287,6 +308,9 @@ msgstr "T6"
 
 msgid "Friday"
 msgstr "Thứ Sáu"
+
+msgid "Full {}% allowance free"
+msgstr "Còn trống toàn bộ hạn mức {}%"
 
 msgid "Gemini Models"
 msgstr "Mô hình Gemini"
@@ -321,6 +345,9 @@ msgstr "Hằng giờ"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Nhập khóa"
+
 msgid "Input"
 msgstr "Đầu vào"
 
@@ -351,8 +378,14 @@ msgstr "Th6"
 msgid "June"
 msgstr "Tháng 6"
 
+msgid "Key backups are unencrypted."
+msgstr "Bản sao lưu khóa không được mã hóa."
+
 msgid "Key limit"
 msgstr "Hạn mức khóa"
+
+msgid "Key operation failed"
+msgstr "Thao tác với khóa thất bại"
 
 msgid "Key spending limit"
 msgstr "Hạn mức chi tiêu của khóa"
@@ -360,11 +393,17 @@ msgstr "Hạn mức chi tiêu của khóa"
 msgid "Language"
 msgstr "Ngôn ngữ"
 
+msgid "Last 7 days"
+msgstr "7 ngày qua"
+
 msgid "Last refresh: {}"
 msgstr "Làm mới lần cuối: {}"
 
 msgid "Launch at Login"
 msgstr "Khởi chạy khi đăng nhập"
+
+msgid "Leaderboard unavailable"
+msgstr "Không có bảng xếp hạng"
 
 msgid "Light"
 msgstr "Sáng"
@@ -429,8 +468,14 @@ msgstr "Hằng tháng"
 msgid "Monthly spend"
 msgstr "Chi tiêu hằng tháng"
 
+msgid "Most used models"
+msgstr "Mô hình được sử dụng nhiều nhất"
+
 msgid "Network error: {}"
 msgstr "Lỗi mạng: {}"
+
+msgid "New key"
+msgstr "Khóa mới"
 
 msgid "New this month"
 msgstr "Mới trong tháng này"
@@ -443,6 +488,9 @@ msgstr "Tuần sau"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Tiếp theo, máy Mac sẽ hỏi mật khẩu của bạn. Điều này bình thường và an toàn. TokenMon dùng Chuỗi khóa, một chiếc hộp khóa có sẵn trong máy Mac, để lưu thông tin đăng nhập các tài khoản AI của bạn, và mật khẩu chứng minh đó đúng là bạn."
+
+msgid "Nickname change queued"
+msgstr "Yêu cầu đổi biệt danh đang chờ xử lý"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Không tìm thấy cookie phiên ChatGPT. Hãy hoàn tất đăng nhập vào chatgpt.com, rồi nhấp Ghi lại phiên."
@@ -522,6 +570,9 @@ msgstr "Chưa kết nối"
 msgid "Not signed in"
 msgstr "Chưa đăng nhập"
 
+msgid "Nothing left"
+msgstr "Không còn gì"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Thông báo khi mức sử dụng vượt ngưỡng"
 
@@ -588,6 +639,9 @@ msgstr "Dán khóa API (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Dán khóa API OpenRouter để theo dõi chi tiêu so với tín dụng đã mua."
 
+msgid "Percentile"
+msgstr "Phân vị"
+
 msgid "Previous week"
 msgstr "Tuần trước"
 
@@ -596,6 +650,12 @@ msgstr "Nhà cung cấp"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Các nhà cung cấp mà cảnh báo theo dõi vẫn tiếp tục làm mới trong nền."
+
+msgid "Public nickname"
+msgstr "Biệt danh công khai"
+
+msgid "Publish nickname?"
+msgstr "Công khai biệt danh?"
 
 msgid "Quit TokenMon"
 msgstr "Thoát TokenMon"
@@ -624,8 +684,20 @@ msgstr "Tải lại"
 msgid "Remaining"
 msgstr "Còn lại"
 
+msgid "Remove public nickname?"
+msgstr "Xóa biệt danh công khai?"
+
 msgid "Replace API Key…"
 msgstr "Thay khóa API…"
+
+msgid "Replace key?"
+msgstr "Thay khóa?"
+
+msgid "Report queued"
+msgstr "Báo cáo đang chờ xử lý"
+
+msgid "Report usage every"
+msgstr "Gửi báo cáo sử dụng mỗi"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Yêu cầu bị chặn bởi kiểm tra chống bot (HTTP {}). Đang thử lại."
@@ -696,6 +768,9 @@ msgstr "Lỗi phản hồi: {}"
 msgid "Response too large"
 msgstr "Phản hồi quá lớn"
 
+msgid "Review"
+msgstr "Xem lại"
+
 msgid "Routines"
 msgstr "Quy trình"
 
@@ -720,6 +795,12 @@ msgstr "Các lần đặt lại hạn mức đã lưu"
 msgid "Select All"
 msgstr "Chọn tất cả"
 
+msgid "Send leaderboard report"
+msgstr "Gửi báo cáo bảng xếp hạng"
+
+msgid "Send now"
+msgstr "Gửi ngay"
+
 msgid "Sep"
 msgstr "Th9"
 
@@ -740,6 +821,12 @@ msgstr "Cài đặt"
 
 msgid "Settings…"
 msgstr "Cài đặt…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Chia sẻ toàn bộ mức sử dụng hôm nay (UTC), kể cả trước khi bạn đồng ý?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Chia sẻ với tokenmon.xyz số token hằng ngày theo nhà cung cấp và mô hình, phiên bản ứng dụng, nền tảng và ID công khai."
 
 msgid "Show TokenMon"
 msgstr "Hiện TokenMon"
@@ -899,6 +986,9 @@ msgstr "Hệ thống"
 
 msgid "System default"
 msgstr "Mặc định hệ thống"
+
+msgid "Taken by earlier days"
+msgstr "Đã dùng ở các ngày trước"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Có vẻ đây không phải khóa OpenRouter (cần có dạng sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "Cập nhật lên {}…"
 msgid "Updates"
 msgstr "Cập nhật"
 
+msgid "Usage"
+msgstr "Mức sử dụng"
+
 msgid "Usage Breakdown"
 msgstr "Chi tiết mức sử dụng"
 
@@ -1169,6 +1262,9 @@ msgstr "Có thể dùng thêm tối đa {}% hôm nay để đủ dùng cả thá
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Có thể dùng thêm tối đa {}% hôm nay để đủ dùng cả tuần"
+
+msgid "Used"
+msgstr "Đã dùng"
 
 msgid "Version {}"
 msgstr "Phiên bản {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "Đã dùng {}%"
 
+msgid "{}% left until the reset at {}"
+msgstr "Còn lại {}% đến khi đặt lại lúc {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{}% của hằng tháng · {}% của hạn mức hằng ngày"
 
@@ -1343,6 +1442,12 @@ msgstr "{}% của nhóm hằng tuần trước"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{}% của hằng tuần · {}% của hạn mức hằng ngày"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "Đã dùng {}% ở các ngày trước · còn lại {}%"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "Đã dùng {}% ở các ngày trước · đã dùng {}% hôm nay · còn lại {}%"
 
 msgid "{}, about {}"
 msgstr "{}, khoảng {}"
@@ -1358,6 +1463,12 @@ msgstr "Khung {} giờ"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} token"
+
+msgid "{}B"
+msgstr "{} tỷ"
+
+msgid "{}M"
+msgstr "{} tr"
 
 msgid "{}a"
 msgstr "{} SA"
@@ -1379,96 +1490,3 @@ msgstr "— Hằng tuần"
 
 msgid "← Back"
 msgstr "← Quay lại"
-
-msgid "All providers"
-msgstr "Tất cả nhà cung cấp"
-
-msgid "Most used models"
-msgstr "Mô hình được sử dụng nhiều nhất"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Chia sẻ với tokenmon.xyz số token hằng ngày theo nhà cung cấp và mô hình, phiên bản ứng dụng, nền tảng và ID công khai."
-
-msgid "Key backups are unencrypted."
-msgstr "Bản sao lưu khóa không được mã hóa."
-
-msgid "Import key"
-msgstr "Nhập khóa"
-
-msgid "New key"
-msgstr "Khóa mới"
-
-msgid "Replace key?"
-msgstr "Thay khóa?"
-
-msgid "Key operation failed"
-msgstr "Thao tác với khóa thất bại"
-
-msgid "Donate"
-msgstr "Ủng hộ"
-
-msgid "Last 7 days"
-msgstr "7 ngày qua"
-
-msgid "{}M"
-msgstr "{} tr"
-
-msgid "{}B"
-msgstr "{} tỷ"
-
-msgid "Active days"
-msgstr "Ngày hoạt động"
-
-msgid "Busiest day"
-msgstr "Ngày bận nhất"
-
-msgid "Leaderboard unavailable"
-msgstr "Không có bảng xếp hạng"
-
-msgid "Percentile"
-msgstr "Phân vị"
-
-msgid "Public nickname"
-msgstr "Biệt danh công khai"
-
-msgid "Review"
-msgstr "Xem lại"
-
-msgid "Publish nickname?"
-msgstr "Công khai biệt danh?"
-
-msgid "Remove public nickname?"
-msgstr "Xóa biệt danh công khai?"
-
-msgid "Nickname change queued"
-msgstr "Yêu cầu đổi biệt danh đang chờ xử lý"
-
-msgid "Report usage every"
-msgstr "Gửi báo cáo sử dụng mỗi"
-
-msgid "Send now"
-msgstr "Gửi ngay"
-
-msgid "Report queued"
-msgstr "Báo cáo đang chờ xử lý"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Chia sẻ toàn bộ mức sử dụng hôm nay (UTC), kể cả trước khi bạn đồng ý?"
-
-msgid "Usage"
-msgstr "Mức sử dụng"
-
-msgid "Forecast"
-msgstr "Dự báo"
-
-msgid "Full {}% allowance free"
-msgstr "Còn trống toàn bộ hạn mức {}%"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "Đã dùng {}% ở các ngày trước · còn lại {}%"
-
-msgid "Available in {}"
-msgstr "Khả dụng sau {}"
-
-msgid "Send leaderboard report"
-msgstr "Gửi báo cáo bảng xếp hạng"

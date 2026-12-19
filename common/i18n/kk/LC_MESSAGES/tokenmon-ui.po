@@ -33,6 +33,9 @@ msgstr "Тіркелгі кредиттері"
 msgid "Accounts"
 msgstr "Тіркелгілер"
 
+msgid "Active days"
+msgstr "Белсенді күндер"
+
 msgid "Add Key"
 msgstr "Кілт қосу"
 
@@ -44,6 +47,9 @@ msgstr "{}% болғанда ескерту"
 
 msgid "Alerts"
 msgstr "Ескертулер"
+
+msgid "All providers"
+msgstr "Барлық провайдерлер"
 
 msgid "Apr"
 msgstr "Сәу"
@@ -69,6 +75,9 @@ msgstr "Авто"
 msgid "Auto + Composer"
 msgstr "Авто + Composer"
 
+msgid "Available in {}"
+msgstr "{} кейін қолжетімді"
+
 msgid "Back"
 msgstr "Артқа"
 
@@ -80,6 +89,9 @@ msgstr "Жолақтар сұраулар арасында жаңарады · �
 
 msgid "Bot to Bot"
 msgstr "Боттан ботқа"
+
+msgid "Busiest day"
+msgstr "Ең белсенді күн"
 
 msgid "Cache read"
 msgstr "Кэштен оқу"
@@ -234,6 +246,9 @@ msgstr "Желтоқсан"
 msgid "Don't show this again"
 msgstr "Қайта көрсетпеу"
 
+msgid "Donate"
+msgstr "Қолдау"
+
 msgid "Down {}, {}"
 msgstr "Төмен {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "Ақпан"
 msgid "Finish Sign-In"
 msgstr "Кіруді аяқтау"
 
+msgid "Finished day"
+msgstr "Аяқталған күн"
+
 msgid "Finishing sign-in…"
 msgstr "Кіру аяқталуда…"
 
 msgid "Finishing…"
 msgstr "Аяқталуда…"
+
+msgid "Forecast"
+msgstr "Болжам"
 
 msgid "Forward"
 msgstr "Алға"
@@ -287,6 +308,9 @@ msgstr "Жұм"
 
 msgid "Friday"
 msgstr "Жұма"
+
+msgid "Full {}% allowance free"
+msgstr "{}% лимиттің барлығы бос"
 
 msgid "Gemini Models"
 msgstr "Gemini модельдері"
@@ -321,6 +345,9 @@ msgstr "Сағат сайын"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Кілтті импорттау"
+
 msgid "Input"
 msgstr "Кіріс"
 
@@ -351,8 +378,14 @@ msgstr "Мау"
 msgid "June"
 msgstr "Маусым"
 
+msgid "Key backups are unencrypted."
+msgstr "Кілттің сақтық көшірмелері шифрланбайды."
+
 msgid "Key limit"
 msgstr "Кілт лимиті"
+
+msgid "Key operation failed"
+msgstr "Кілт әрекеті орындалмады"
 
 msgid "Key spending limit"
 msgstr "Кілттің жұмсау лимиті"
@@ -360,11 +393,17 @@ msgstr "Кілттің жұмсау лимиті"
 msgid "Language"
 msgstr "Тіл"
 
+msgid "Last 7 days"
+msgstr "Соңғы 7 күн"
+
 msgid "Last refresh: {}"
 msgstr "Соңғы жаңарту: {}"
 
 msgid "Launch at Login"
 msgstr "Кірген кезде іске қосу"
+
+msgid "Leaderboard unavailable"
+msgstr "Рейтинг қолжетімсіз"
 
 msgid "Light"
 msgstr "Ашық"
@@ -429,8 +468,14 @@ msgstr "Ай сайын"
 msgid "Monthly spend"
 msgstr "Айлық шығын"
 
+msgid "Most used models"
+msgstr "Ең көп қолданылатын модельдер"
+
 msgid "Network error: {}"
 msgstr "Желі қатесі: {}"
+
+msgid "New key"
+msgstr "Жаңа кілт"
 
 msgid "New this month"
 msgstr "Осы айда жаңа"
@@ -443,6 +488,9 @@ msgstr "Келесі апта"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Енді Mac құпиясөзіңізді сұрайды. Бұл қалыпты және қауіпсіз. TokenMon жасанды интеллект аккаунттарыңыздың кіру деректерін сақтау үшін Mac-ке кіріктірілген құлыпталған жәшік — Кілттер шоғырын пайдаланады, ал құпиясөз сіз екеніңізді растайды."
+
+msgid "Nickname change queued"
+msgstr "Лақап атты өзгерту кезекке қойылды"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT сеанс cookie файлы табылмады. chatgpt.com сайтында кіруді аяқтап, «Сеансты алу» түймесін басыңыз."
@@ -522,6 +570,9 @@ msgstr "Қосылмаған"
 msgid "Not signed in"
 msgstr "Кірмеген"
 
+msgid "Nothing left"
+msgstr "Ештеңе қалмады"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Пайдалану шектен асқанда хабарлау"
 
@@ -588,6 +639,9 @@ msgstr "API кілтін қойыңыз (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Сатып алынған кредиттерге қарсы шығынды бақылау үшін OpenRouter API кілтін қойыңыз."
 
+msgid "Percentile"
+msgstr "Процентиль"
+
 msgid "Previous week"
 msgstr "Өткен апта"
 
@@ -596,6 +650,12 @@ msgstr "Провайдерлер"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Ескерту бақылайтын провайдерлер фонда жаңарта береді."
+
+msgid "Public nickname"
+msgstr "Жария лақап ат"
+
+msgid "Publish nickname?"
+msgstr "Лақап ат жариялансын ба?"
 
 msgid "Quit TokenMon"
 msgstr "TokenMon-нан шығу"
@@ -624,8 +684,20 @@ msgstr "Қайта жүктеу"
 msgid "Remaining"
 msgstr "Қалды"
 
+msgid "Remove public nickname?"
+msgstr "Жария лақап ат жойылсын ба?"
+
 msgid "Replace API Key…"
 msgstr "API кілтін ауыстыру…"
+
+msgid "Replace key?"
+msgstr "Кілт ауыстырылсын ба?"
+
+msgid "Report queued"
+msgstr "Есеп кезекте"
+
+msgid "Report usage every"
+msgstr "Пайдалану есебін жіберу аралығы"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Сұрауды боттан қорғау тексерісі бұғаттады (HTTP {}). Қайталануда."
@@ -696,6 +768,9 @@ msgstr "Жауап қатесі: {}"
 msgid "Response too large"
 msgstr "Жауап тым үлкен"
 
+msgid "Review"
+msgstr "Тексеру"
+
 msgid "Routines"
 msgstr "Рутиндер"
 
@@ -720,6 +795,12 @@ msgstr "Сақталған пайдалану лимитінің қалпына 
 msgid "Select All"
 msgstr "Барлығын таңдау"
 
+msgid "Send leaderboard report"
+msgstr "Көшбасшылар кестесіне есеп жіберу"
+
+msgid "Send now"
+msgstr "Қазір жіберу"
+
 msgid "Sep"
 msgstr "Қыр"
 
@@ -740,6 +821,12 @@ msgstr "Параметрлер"
 
 msgid "Settings…"
 msgstr "Параметрлер…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Келісім бергенге дейінгі уақытты қоса, бүгінгі (UTC) барлық пайдалануды бөлісесіз бе?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Провайдер мен модель бойынша күнделікті токен санын, қолданба нұсқасын, платформаны және ашық ID-ді tokenmon.xyz сайтымен бөлісіңіз."
 
 msgid "Show TokenMon"
 msgstr "TokenMon көрсету"
@@ -899,6 +986,9 @@ msgstr "Жүйе"
 
 msgid "System default"
 msgstr "Жүйенің әдепкісі"
+
+msgid "Taken by earlier days"
+msgstr "Алдыңғы күндері пайдаланылды"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Бұл OpenRouter кілтіне ұқсамайды (sk-or-… күтілген)."
@@ -1137,6 +1227,9 @@ msgstr "{} нұсқасына жаңарту…"
 msgid "Updates"
 msgstr "Жаңартулар"
 
+msgid "Usage"
+msgstr "Пайдалану"
+
 msgid "Usage Breakdown"
 msgstr "Пайдалану бөлінісі"
 
@@ -1169,6 +1262,9 @@ msgstr "Бүкіл айға жетуі үшін бүгін тағы {}% дейі
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Бүкіл аптаға жетуі үшін бүгін тағы {}% дейін пайдалана аласыз"
+
+msgid "Used"
+msgstr "Пайдаланылды"
 
 msgid "Version {}"
 msgstr "Нұсқа {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% пайдаланылды"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% қалды, қалпына келу: {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "айлықтың {}% · күндік лимиттің {}%"
 
@@ -1343,6 +1442,12 @@ msgstr "алдыңғы апталық пулдың {}%"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "апталықтың {}% · күндік лимиттің {}%"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "Алдыңғы күндері {}% пайдаланылды · {}% қалды"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "Алдыңғы күндері {}% пайдаланылды · бүгін {}% пайдаланылды · {}% қалды"
 
 msgid "{}, about {}"
 msgstr "{}, шамамен {}"
@@ -1358,6 +1463,12 @@ msgstr "{} сағаттық терезе"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} токен"
+
+msgid "{}B"
+msgstr "{} млрд"
+
+msgid "{}M"
+msgstr "{} млн"
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Апталық"
 
 msgid "← Back"
 msgstr "← Артқа"
-
-msgid "All providers"
-msgstr "Барлық провайдерлер"
-
-msgid "Most used models"
-msgstr "Ең көп қолданылатын модельдер"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Провайдер мен модель бойынша күнделікті токен санын, қолданба нұсқасын, платформаны және ашық ID-ді tokenmon.xyz сайтымен бөлісіңіз."
-
-msgid "Key backups are unencrypted."
-msgstr "Кілттің сақтық көшірмелері шифрланбайды."
-
-msgid "Import key"
-msgstr "Кілтті импорттау"
-
-msgid "New key"
-msgstr "Жаңа кілт"
-
-msgid "Replace key?"
-msgstr "Кілт ауыстырылсын ба?"
-
-msgid "Key operation failed"
-msgstr "Кілт әрекеті орындалмады"
-
-msgid "Donate"
-msgstr "Қолдау"
-
-msgid "Last 7 days"
-msgstr "Соңғы 7 күн"
-
-msgid "{}M"
-msgstr "{} млн"
-
-msgid "{}B"
-msgstr "{} млрд"
-
-msgid "Active days"
-msgstr "Белсенді күндер"
-
-msgid "Busiest day"
-msgstr "Ең белсенді күн"
-
-msgid "Leaderboard unavailable"
-msgstr "Рейтинг қолжетімсіз"
-
-msgid "Percentile"
-msgstr "Процентиль"
-
-msgid "Public nickname"
-msgstr "Жария лақап ат"
-
-msgid "Review"
-msgstr "Тексеру"
-
-msgid "Publish nickname?"
-msgstr "Лақап ат жариялансын ба?"
-
-msgid "Remove public nickname?"
-msgstr "Жария лақап ат жойылсын ба?"
-
-msgid "Nickname change queued"
-msgstr "Лақап атты өзгерту кезекке қойылды"
-
-msgid "Report usage every"
-msgstr "Пайдалану есебін жіберу аралығы"
-
-msgid "Send now"
-msgstr "Қазір жіберу"
-
-msgid "Report queued"
-msgstr "Есеп кезекте"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Келісім бергенге дейінгі уақытты қоса, бүгінгі (UTC) барлық пайдалануды бөлісесіз бе?"
-
-msgid "Usage"
-msgstr "Пайдалану"
-
-msgid "Forecast"
-msgstr "Болжам"
-
-msgid "Full {}% allowance free"
-msgstr "{}% лимиттің барлығы бос"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "Алдыңғы күндері {}% пайдаланылды · {}% қалды"
-
-msgid "Available in {}"
-msgstr "{} кейін қолжетімді"
-
-msgid "Send leaderboard report"
-msgstr "Көшбасшылар кестесіне есеп жіберу"

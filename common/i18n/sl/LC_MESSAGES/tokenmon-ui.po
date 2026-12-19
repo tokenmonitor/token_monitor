@@ -33,6 +33,9 @@ msgstr "Krediti računa"
 msgid "Accounts"
 msgstr "Računi"
 
+msgid "Active days"
+msgstr "Aktivni dnevi"
+
 msgid "Add Key"
 msgstr "Dodaj ključ"
 
@@ -44,6 +47,9 @@ msgstr "Opozorilo pri {} %"
 
 msgid "Alerts"
 msgstr "Opozorila"
+
+msgid "All providers"
+msgstr "Vsi ponudniki"
 
 msgid "Apr"
 msgstr "apr"
@@ -69,6 +75,9 @@ msgstr "Samodejno"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
+msgid "Available in {}"
+msgstr "Na voljo čez {}"
+
 msgid "Back"
 msgstr "Nazaj"
 
@@ -80,6 +89,9 @@ msgstr "Vrstice se osvežujejo med poizvedbami · tedenske vsote zgoraj"
 
 msgid "Bot to Bot"
 msgstr "Bot z botom"
+
+msgid "Busiest day"
+msgstr "Najbolj aktiven dan"
 
 msgid "Cache read"
 msgstr "Branje predpomnilnika"
@@ -234,6 +246,9 @@ msgstr "december"
 msgid "Don't show this again"
 msgstr "Ne prikaži več"
 
+msgid "Donate"
+msgstr "Doniraj"
+
 msgid "Down {}, {}"
 msgstr "Dol {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "februar"
 msgid "Finish Sign-In"
 msgstr "Dokončaj prijavo"
 
+msgid "Finished day"
+msgstr "Končan dan"
+
 msgid "Finishing sign-in…"
 msgstr "Dokončevanje prijave …"
 
 msgid "Finishing…"
 msgstr "Dokončevanje …"
+
+msgid "Forecast"
+msgstr "Napoved"
 
 msgid "Forward"
 msgstr "Naprej"
@@ -287,6 +308,9 @@ msgstr "pet"
 
 msgid "Friday"
 msgstr "petek"
+
+msgid "Full {}% allowance free"
+msgstr "Celotna kvota {}% je prosta"
 
 msgid "Gemini Models"
 msgstr "Modeli Gemini"
@@ -321,6 +345,9 @@ msgstr "Po urah"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Uvozi ključ"
+
 msgid "Input"
 msgstr "Vhod"
 
@@ -351,8 +378,14 @@ msgstr "jun"
 msgid "June"
 msgstr "junij"
 
+msgid "Key backups are unencrypted."
+msgstr "Varnostne kopije ključa niso šifrirane."
+
 msgid "Key limit"
 msgstr "Omejitev ključa"
+
+msgid "Key operation failed"
+msgstr "Postopek s ključem ni uspel"
 
 msgid "Key spending limit"
 msgstr "Omejitev porabe ključa"
@@ -360,11 +393,17 @@ msgstr "Omejitev porabe ključa"
 msgid "Language"
 msgstr "Jezik"
 
+msgid "Last 7 days"
+msgstr "Zadnjih 7 dni"
+
 msgid "Last refresh: {}"
 msgstr "Zadnje osveževanje: {}"
 
 msgid "Launch at Login"
 msgstr "Zaženi ob prijavi"
+
+msgid "Leaderboard unavailable"
+msgstr "Lestvica ni na voljo"
 
 msgid "Light"
 msgstr "Svetla"
@@ -429,8 +468,14 @@ msgstr "Mesečno"
 msgid "Monthly spend"
 msgstr "Mesečna poraba"
 
+msgid "Most used models"
+msgstr "Najpogosteje uporabljeni modeli"
+
 msgid "Network error: {}"
 msgstr "Omrežna napaka: {}"
+
+msgid "New key"
+msgstr "Nov ključ"
 
 msgid "New this month"
 msgstr "Novo ta mesec"
@@ -443,6 +488,9 @@ msgstr "Naslednji teden"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Mac bo zdaj zahteval vaše geslo. To je običajno in varno. TokenMon uporablja Obesek ključev, zaklenjeno škatlo, vgrajeno v vaš Mac, za shranjevanje prijavnih podatkov za vaše račune UI, geslo pa dokazuje, da ste to res vi."
+
+msgid "Nickname change queued"
+msgstr "Sprememba vzdevka je v čakalni vrsti"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Piškotek seje ChatGPT ni bil najden. Dokončajte prijavo na chatgpt.com, nato kliknite Zajemi sejo."
@@ -522,6 +570,9 @@ msgstr "Ni povezano"
 msgid "Not signed in"
 msgstr "Niste prijavljeni"
 
+msgid "Nothing left"
+msgstr "Nič ne ostane"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Obvesti, ko poraba preseže prag"
 
@@ -588,6 +639,9 @@ msgstr "Prilepite ključ API (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Prilepite ključ API za OpenRouter, da spremljate porabo glede na kupljene kredite."
 
+msgid "Percentile"
+msgstr "Percentil"
+
 msgid "Previous week"
 msgstr "Prejšnji teden"
 
@@ -596,6 +650,12 @@ msgstr "Ponudniki"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Ponudniki, ki jih opozorilo spremlja, se še naprej osvežujejo v ozadju."
+
+msgid "Public nickname"
+msgstr "Javni vzdevek"
+
+msgid "Publish nickname?"
+msgstr "Objavim vzdevek?"
 
 msgid "Quit TokenMon"
 msgstr "Zapri TokenMon"
@@ -624,8 +684,20 @@ msgstr "Znova naloži"
 msgid "Remaining"
 msgstr "Preostalo"
 
+msgid "Remove public nickname?"
+msgstr "Odstranim javni vzdevek?"
+
 msgid "Replace API Key…"
 msgstr "Zamenjaj ključ API …"
+
+msgid "Replace key?"
+msgstr "Zamenjam ključ?"
+
+msgid "Report queued"
+msgstr "Poročilo je v čakalni vrsti"
+
+msgid "Report usage every"
+msgstr "Pošlji podatke o uporabi vsakih"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Zahtevo je blokirala zaščita pred roboti (HTTP {}). Poskus bo ponovljen."
@@ -696,6 +768,9 @@ msgstr "Napaka odgovora: {}"
 msgid "Response too large"
 msgstr "Odgovor je prevelik"
 
+msgid "Review"
+msgstr "Preglej"
+
 msgid "Routines"
 msgstr "Rutine"
 
@@ -720,6 +795,12 @@ msgstr "Shranjene ponastavitve omejitev porabe"
 msgid "Select All"
 msgstr "Izberi vse"
 
+msgid "Send leaderboard report"
+msgstr "Pošlji poročilo za lestvico"
+
+msgid "Send now"
+msgstr "Pošlji zdaj"
+
 msgid "Sep"
 msgstr "sep"
 
@@ -740,6 +821,12 @@ msgstr "Nastavitve"
 
 msgid "Settings…"
 msgstr "Nastavitve …"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Želite deliti vso današnjo uporabo (UTC), tudi pred privolitvijo?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Delite s tokenmon.xyz dnevno število žetonov po ponudniku in modelu, različico aplikacije, platformo in javni ID."
 
 msgid "Show TokenMon"
 msgstr "Pokaži TokenMon"
@@ -899,6 +986,9 @@ msgstr "Sistem"
 
 msgid "System default"
 msgstr "Privzeto sistemsko"
+
+msgid "Taken by earlier days"
+msgstr "Porabljeno v prejšnjih dneh"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "To ni videti kot ključ OpenRouter (pričakovano sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "Posodobi na {} …"
 msgid "Updates"
 msgstr "Posodobitve"
 
+msgid "Usage"
+msgstr "Poraba"
+
 msgid "Usage Breakdown"
 msgstr "Razčlenitev porabe"
 
@@ -1169,6 +1262,9 @@ msgstr "Danes lahko porabite do {} % več, da bo zadoščalo za ves mesec"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Danes lahko porabite do {} % več, da bo zadoščalo za ves teden"
+
+msgid "Used"
+msgstr "Porabljeno"
 
 msgid "Version {}"
 msgstr "Različica {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "Porabljeno {} %"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% ostane do ponastavitve ob {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{} % mesečnega · {} % dnevne kvote"
 
@@ -1343,6 +1442,12 @@ msgstr "{} % prejšnjega tedenskega sklada"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{} % tedenskega · {} % dnevne kvote"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% porabljeno v prejšnjih dneh · {}% ostane"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% porabljeno v prejšnjih dneh · {}% porabljeno danes · {}% ostane"
 
 msgid "{}, about {}"
 msgstr "{}, približno {}"
@@ -1358,6 +1463,12 @@ msgstr "{}-urno okno"
 
 msgid "{}: {} tokens"
 msgstr "{}: žetonov {}"
+
+msgid "{}B"
+msgstr "{} mrd."
+
+msgid "{}M"
+msgstr "{} mio."
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Tedensko"
 
 msgid "← Back"
 msgstr "← Nazaj"
-
-msgid "All providers"
-msgstr "Vsi ponudniki"
-
-msgid "Most used models"
-msgstr "Najpogosteje uporabljeni modeli"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Delite s tokenmon.xyz dnevno število žetonov po ponudniku in modelu, različico aplikacije, platformo in javni ID."
-
-msgid "Key backups are unencrypted."
-msgstr "Varnostne kopije ključa niso šifrirane."
-
-msgid "Import key"
-msgstr "Uvozi ključ"
-
-msgid "New key"
-msgstr "Nov ključ"
-
-msgid "Replace key?"
-msgstr "Zamenjam ključ?"
-
-msgid "Key operation failed"
-msgstr "Postopek s ključem ni uspel"
-
-msgid "Donate"
-msgstr "Doniraj"
-
-msgid "Last 7 days"
-msgstr "Zadnjih 7 dni"
-
-msgid "{}M"
-msgstr "{} mio."
-
-msgid "{}B"
-msgstr "{} mrd."
-
-msgid "Active days"
-msgstr "Aktivni dnevi"
-
-msgid "Busiest day"
-msgstr "Najbolj aktiven dan"
-
-msgid "Leaderboard unavailable"
-msgstr "Lestvica ni na voljo"
-
-msgid "Percentile"
-msgstr "Percentil"
-
-msgid "Public nickname"
-msgstr "Javni vzdevek"
-
-msgid "Review"
-msgstr "Preglej"
-
-msgid "Publish nickname?"
-msgstr "Objavim vzdevek?"
-
-msgid "Remove public nickname?"
-msgstr "Odstranim javni vzdevek?"
-
-msgid "Nickname change queued"
-msgstr "Sprememba vzdevka je v čakalni vrsti"
-
-msgid "Report usage every"
-msgstr "Pošlji podatke o uporabi vsakih"
-
-msgid "Send now"
-msgstr "Pošlji zdaj"
-
-msgid "Report queued"
-msgstr "Poročilo je v čakalni vrsti"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Želite deliti vso današnjo uporabo (UTC), tudi pred privolitvijo?"
-
-msgid "Usage"
-msgstr "Poraba"
-
-msgid "Forecast"
-msgstr "Napoved"
-
-msgid "Full {}% allowance free"
-msgstr "Celotna kvota {}% je prosta"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% porabljeno v prejšnjih dneh · {}% ostane"
-
-msgid "Available in {}"
-msgstr "Na voljo čez {}"
-
-msgid "Send leaderboard report"
-msgstr "Pošlji poročilo za lestvico"

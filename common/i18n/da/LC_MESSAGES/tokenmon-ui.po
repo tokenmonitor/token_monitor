@@ -33,6 +33,9 @@ msgstr "Kontokredit"
 msgid "Accounts"
 msgstr "Konti"
 
+msgid "Active days"
+msgstr "Aktive dage"
+
 msgid "Add Key"
 msgstr "Tilføj nøgle"
 
@@ -44,6 +47,9 @@ msgstr "Advar ved {} %"
 
 msgid "Alerts"
 msgstr "Advarsler"
+
+msgid "All providers"
+msgstr "Alle udbydere"
 
 msgid "Apr"
 msgstr "apr"
@@ -69,6 +75,9 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
+msgid "Available in {}"
+msgstr "Tilgængelig om {}"
+
 msgid "Back"
 msgstr "Tilbage"
 
@@ -80,6 +89,9 @@ msgstr "Søjlerne opdateres mellem hentninger · ugetotaler ovenfor"
 
 msgid "Bot to Bot"
 msgstr "Bot til bot"
+
+msgid "Busiest day"
+msgstr "Travleste dag"
 
 msgid "Cache read"
 msgstr "Cache-læsning"
@@ -234,6 +246,9 @@ msgstr "december"
 msgid "Don't show this again"
 msgstr "Vis ikke igen"
 
+msgid "Donate"
+msgstr "Donér"
+
 msgid "Down {}, {}"
 msgstr "Ned {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "februar"
 msgid "Finish Sign-In"
 msgstr "Fuldfør login"
 
+msgid "Finished day"
+msgstr "Afsluttet dag"
+
 msgid "Finishing sign-in…"
 msgstr "Fuldfører login…"
 
 msgid "Finishing…"
 msgstr "Fuldfører…"
+
+msgid "Forecast"
+msgstr "Prognose"
 
 msgid "Forward"
 msgstr "Frem"
@@ -287,6 +308,9 @@ msgstr "fre"
 
 msgid "Friday"
 msgstr "fredag"
+
+msgid "Full {}% allowance free"
+msgstr "Hele kvoten på {}% er ledig"
 
 msgid "Gemini Models"
 msgstr "Gemini-modeller"
@@ -321,6 +345,9 @@ msgstr "Hver time"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Importér nøgle"
+
 msgid "Input"
 msgstr "Input"
 
@@ -351,8 +378,14 @@ msgstr "jun"
 msgid "June"
 msgstr "juni"
 
+msgid "Key backups are unencrypted."
+msgstr "Sikkerhedskopier af nøglen er ukrypterede."
+
 msgid "Key limit"
 msgstr "Nøglegrænse"
+
+msgid "Key operation failed"
+msgstr "Nøglehandlingen mislykkedes"
 
 msgid "Key spending limit"
 msgstr "Nøglens forbrugsgrænse"
@@ -360,11 +393,17 @@ msgstr "Nøglens forbrugsgrænse"
 msgid "Language"
 msgstr "Sprog"
 
+msgid "Last 7 days"
+msgstr "Seneste 7 dage"
+
 msgid "Last refresh: {}"
 msgstr "Sidst opdateret: {}"
 
 msgid "Launch at Login"
 msgstr "Start ved login"
+
+msgid "Leaderboard unavailable"
+msgstr "Ranglisten er utilgængelig"
 
 msgid "Light"
 msgstr "Lys"
@@ -429,8 +468,14 @@ msgstr "Månedligt"
 msgid "Monthly spend"
 msgstr "Månedligt forbrug"
 
+msgid "Most used models"
+msgstr "Mest brugte modeller"
+
 msgid "Network error: {}"
 msgstr "Netværksfejl: {}"
+
+msgid "New key"
+msgstr "Ny nøgle"
 
 msgid "New this month"
 msgstr "Ny denne måned"
@@ -443,6 +488,9 @@ msgstr "Næste uge"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Nu beder din Mac om din adgangskode. Det er normalt og sikkert. TokenMon bruger Nøglering, en aflåst boks indbygget i din Mac, til at gemme logins til dine AI-konti, og din adgangskode viser, at det virkelig er dig."
+
+msgid "Nickname change queued"
+msgstr "Ændring af kaldenavn er i kø"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Der blev ikke fundet en ChatGPT-sessionscookie. Fuldfør login på chatgpt.com, og klik derefter på Hent session."
@@ -522,6 +570,9 @@ msgstr "Ikke forbundet"
 msgid "Not signed in"
 msgstr "Ikke logget ind"
 
+msgid "Nothing left"
+msgstr "Intet tilbage"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Giv besked, når forbruget overskrider grænsen"
 
@@ -588,6 +639,9 @@ msgstr "Indsæt en API-nøgle (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Indsæt en OpenRouter API-nøgle for at følge forbruget mod dine købte kreditter."
 
+msgid "Percentile"
+msgstr "Percentil"
+
 msgid "Previous week"
 msgstr "Forrige uge"
 
@@ -596,6 +650,12 @@ msgstr "Udbydere"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Udbydere, som advarslen overvåger, bliver ved med at opdatere i baggrunden."
+
+msgid "Public nickname"
+msgstr "Offentligt kaldenavn"
+
+msgid "Publish nickname?"
+msgstr "Offentliggør kaldenavn?"
 
 msgid "Quit TokenMon"
 msgstr "Afslut TokenMon"
@@ -624,8 +684,20 @@ msgstr "Genindlæs"
 msgid "Remaining"
 msgstr "Tilbage"
 
+msgid "Remove public nickname?"
+msgstr "Fjern offentligt kaldenavn?"
+
 msgid "Replace API Key…"
 msgstr "Udskift API-nøgle…"
+
+msgid "Replace key?"
+msgstr "Erstat nøgle?"
+
+msgid "Report queued"
+msgstr "Rapport i kø"
+
+msgid "Report usage every"
+msgstr "Send forbrug hver"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Anmodningen blev blokeret af en botbeskyttelseskontrol (HTTP {}). Prøver igen."
@@ -696,6 +768,9 @@ msgstr "Svarfejl: {}"
 msgid "Response too large"
 msgstr "Svaret er for stort"
 
+msgid "Review"
+msgstr "Gennemse"
+
 msgid "Routines"
 msgstr "Rutiner"
 
@@ -720,6 +795,12 @@ msgstr "Gemte nulstillinger af forbrugsgrænse"
 msgid "Select All"
 msgstr "Vælg alle"
 
+msgid "Send leaderboard report"
+msgstr "Send rapport til ranglisten"
+
+msgid "Send now"
+msgstr "Send nu"
+
 msgid "Sep"
 msgstr "sep"
 
@@ -740,6 +821,12 @@ msgstr "Indstillinger"
 
 msgid "Settings…"
 msgstr "Indstillinger…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Del hele dagens forbrug (UTC), også fra før du gav samtykke?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Del daglige tokental pr. udbyder og model, appversion, platform og offentligt ID med tokenmon.xyz."
 
 msgid "Show TokenMon"
 msgstr "Vis TokenMon"
@@ -899,6 +986,9 @@ msgstr "System"
 
 msgid "System default"
 msgstr "Systemstandard"
+
+msgid "Taken by earlier days"
+msgstr "Brugt af tidligere dage"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Det ligner ikke en OpenRouter-nøgle (forventede sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "Opdater til {}…"
 msgid "Updates"
 msgstr "Opdateringer"
 
+msgid "Usage"
+msgstr "Forbrug"
+
 msgid "Usage Breakdown"
 msgstr "Forbrugsoversigt"
 
@@ -1169,6 +1262,9 @@ msgstr "Brug op til {} % mere i dag for at række hele måneden"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Brug op til {} % mere i dag for at række hele ugen"
+
+msgid "Used"
+msgstr "Brugt"
 
 msgid "Version {}"
 msgstr "Version {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{} % brugt"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% tilbage indtil nulstilling kl. {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{} % af måneden · {} % af den daglige kvote"
 
@@ -1343,6 +1442,12 @@ msgstr "{} % af den forrige ugentlige pulje"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{} % af ugen · {} % af den daglige kvote"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% brugt af tidligere dage · {}% tilbage"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% brugt af tidligere dage · {}% brugt i dag · {}% tilbage"
 
 msgid "{}, about {}"
 msgstr "{}, omkring {}"
@@ -1358,6 +1463,12 @@ msgstr "{}-timers vindue"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} tokens"
+
+msgid "{}B"
+msgstr "{} mia."
+
+msgid "{}M"
+msgstr "{} mio."
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Ugentligt"
 
 msgid "← Back"
 msgstr "← Tilbage"
-
-msgid "All providers"
-msgstr "Alle udbydere"
-
-msgid "Most used models"
-msgstr "Mest brugte modeller"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Del daglige tokental pr. udbyder og model, appversion, platform og offentligt ID med tokenmon.xyz."
-
-msgid "Key backups are unencrypted."
-msgstr "Sikkerhedskopier af nøglen er ukrypterede."
-
-msgid "Import key"
-msgstr "Importér nøgle"
-
-msgid "New key"
-msgstr "Ny nøgle"
-
-msgid "Replace key?"
-msgstr "Erstat nøgle?"
-
-msgid "Key operation failed"
-msgstr "Nøglehandlingen mislykkedes"
-
-msgid "Donate"
-msgstr "Donér"
-
-msgid "Last 7 days"
-msgstr "Seneste 7 dage"
-
-msgid "{}M"
-msgstr "{} mio."
-
-msgid "{}B"
-msgstr "{} mia."
-
-msgid "Active days"
-msgstr "Aktive dage"
-
-msgid "Busiest day"
-msgstr "Travleste dag"
-
-msgid "Leaderboard unavailable"
-msgstr "Ranglisten er utilgængelig"
-
-msgid "Percentile"
-msgstr "Percentil"
-
-msgid "Public nickname"
-msgstr "Offentligt kaldenavn"
-
-msgid "Review"
-msgstr "Gennemse"
-
-msgid "Publish nickname?"
-msgstr "Offentliggør kaldenavn?"
-
-msgid "Remove public nickname?"
-msgstr "Fjern offentligt kaldenavn?"
-
-msgid "Nickname change queued"
-msgstr "Ændring af kaldenavn er i kø"
-
-msgid "Report usage every"
-msgstr "Send forbrug hver"
-
-msgid "Send now"
-msgstr "Send nu"
-
-msgid "Report queued"
-msgstr "Rapport i kø"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Del hele dagens forbrug (UTC), også fra før du gav samtykke?"
-
-msgid "Usage"
-msgstr "Forbrug"
-
-msgid "Forecast"
-msgstr "Prognose"
-
-msgid "Full {}% allowance free"
-msgstr "Hele kvoten på {}% er ledig"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% brugt af tidligere dage · {}% tilbage"
-
-msgid "Available in {}"
-msgstr "Tilgængelig om {}"
-
-msgid "Send leaderboard report"
-msgstr "Send rapport til ranglisten"

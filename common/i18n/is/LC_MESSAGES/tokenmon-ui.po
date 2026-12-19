@@ -33,6 +33,9 @@ msgstr "Inneign reiknings"
 msgid "Accounts"
 msgstr "Reikningar"
 
+msgid "Active days"
+msgstr "Virkir dagar"
+
 msgid "Add Key"
 msgstr "Bæta við lykli"
 
@@ -44,6 +47,9 @@ msgstr "Láta vita við {}%"
 
 msgid "Alerts"
 msgstr "Tilkynningar"
+
+msgid "All providers"
+msgstr "Allir veitendur"
 
 msgid "Apr"
 msgstr "apr"
@@ -69,6 +75,9 @@ msgstr "Sjálfvirkt"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
+msgid "Available in {}"
+msgstr "Í boði eftir {}"
+
 msgid "Back"
 msgstr "Til baka"
 
@@ -80,6 +89,9 @@ msgstr "Súlur uppfærast milli fyrirspurna · vikusamtölur að ofan"
 
 msgid "Bot to Bot"
 msgstr "Bottur við bott"
+
+msgid "Busiest day"
+msgstr "Annasti dagur"
 
 msgid "Cache read"
 msgstr "Lestur úr skyndiminni"
@@ -234,6 +246,9 @@ msgstr "desember"
 msgid "Don't show this again"
 msgstr "Ekki sýna aftur"
 
+msgid "Donate"
+msgstr "Styrkja"
+
 msgid "Down {}, {}"
 msgstr "Niður {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "febrúar"
 msgid "Finish Sign-In"
 msgstr "Ljúka innskráningu"
 
+msgid "Finished day"
+msgstr "Liðinn dagur"
+
 msgid "Finishing sign-in…"
 msgstr "Lýk innskráningu…"
 
 msgid "Finishing…"
 msgstr "Lýk…"
+
+msgid "Forecast"
+msgstr "Spá"
 
 msgid "Forward"
 msgstr "Áfram"
@@ -287,6 +308,9 @@ msgstr "fös"
 
 msgid "Friday"
 msgstr "föstudagur"
+
+msgid "Full {}% allowance free"
+msgstr "Allur {}% kvótinn er laus"
 
 msgid "Gemini Models"
 msgstr "Gemini-líkön"
@@ -321,6 +345,9 @@ msgstr "Á klukkustund"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Flytja inn lykil"
+
 msgid "Input"
 msgstr "Inntak"
 
@@ -351,8 +378,14 @@ msgstr "jún"
 msgid "June"
 msgstr "júní"
 
+msgid "Key backups are unencrypted."
+msgstr "Afrit lykils eru ódulkóðuð."
+
 msgid "Key limit"
 msgstr "Mörk lykils"
+
+msgid "Key operation failed"
+msgstr "Aðgerð á lykli mistókst"
 
 msgid "Key spending limit"
 msgstr "Útgjaldamörk lykils"
@@ -360,11 +393,17 @@ msgstr "Útgjaldamörk lykils"
 msgid "Language"
 msgstr "Tungumál"
 
+msgid "Last 7 days"
+msgstr "Síðustu 7 dagar"
+
 msgid "Last refresh: {}"
 msgstr "Síðasta uppfærsla: {}"
 
 msgid "Launch at Login"
 msgstr "Ræsa við innskráningu"
+
+msgid "Leaderboard unavailable"
+msgstr "Stigatafla ekki tiltæk"
 
 msgid "Light"
 msgstr "Ljóst"
@@ -429,8 +468,14 @@ msgstr "Mánaðarlega"
 msgid "Monthly spend"
 msgstr "Mánaðarleg útgjöld"
 
+msgid "Most used models"
+msgstr "Mest notuðu líkön"
+
 msgid "Network error: {}"
 msgstr "Netvilla: {}"
+
+msgid "New key"
+msgstr "Nýr lykill"
 
 msgid "New this month"
 msgstr "Nýtt í þessum mánuði"
@@ -443,6 +488,9 @@ msgstr "Næsta vika"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Næst biður Mac-tölvan þig um lykilorðið þitt. Það er eðlilegt og öruggt. TokenMon notar Lyklakippuna, læstan kassa sem er innbyggður í Mac-tölvuna, til að vista innskráningar á gervigreindarreikningana þína, og lykilorðið sannar að það ert í raun þú."
+
+msgid "Nickname change queued"
+msgstr "Breyting á gælunafni er í biðröð"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Engin ChatGPT-lotukaka fannst. Ljúktu innskráningu á chatgpt.com og smelltu síðan á Sækja lotu."
@@ -522,6 +570,9 @@ msgstr "Ekki tengt"
 msgid "Not signed in"
 msgstr "Ekki skráð(ur) inn"
 
+msgid "Nothing left"
+msgstr "Ekkert eftir"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Láta vita þegar notkun fer yfir þröskuld"
 
@@ -588,6 +639,9 @@ msgstr "Límdu API-lykil (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Límdu OpenRouter API-lykil til að fylgjast með útgjöldum miðað við keypta inneign."
 
+msgid "Percentile"
+msgstr "Hundraðsröð"
+
 msgid "Previous week"
 msgstr "Fyrri vika"
 
@@ -596,6 +650,12 @@ msgstr "Þjónustuveitendur"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Þjónustuveitendur sem tilkynningin fylgist með halda áfram að uppfærast í bakgrunni."
+
+msgid "Public nickname"
+msgstr "Opinbert gælunafn"
+
+msgid "Publish nickname?"
+msgstr "Birta gælunafn?"
 
 msgid "Quit TokenMon"
 msgstr "Hætta í TokenMon"
@@ -624,8 +684,20 @@ msgstr "Endurhlaða"
 msgid "Remaining"
 msgstr "Eftir"
 
+msgid "Remove public nickname?"
+msgstr "Fjarlægja opinbert gælunafn?"
+
 msgid "Replace API Key…"
 msgstr "Skipta um API-lykil…"
+
+msgid "Replace key?"
+msgstr "Skipta um lykil?"
+
+msgid "Report queued"
+msgstr "Skýrsla í biðröð"
+
+msgid "Report usage every"
+msgstr "Senda notkun á fresti"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Beiðni lokað af vélmennavörn (HTTP {}). Reyni aftur."
@@ -696,6 +768,9 @@ msgstr "Svarvilla: {}"
 msgid "Response too large"
 msgstr "Svarið er of stórt"
 
+msgid "Review"
+msgstr "Yfirfara"
+
 msgid "Routines"
 msgstr "Venjur"
 
@@ -720,6 +795,12 @@ msgstr "Vistaðar endurstillingar notkunarmarka"
 msgid "Select All"
 msgstr "Velja allt"
 
+msgid "Send leaderboard report"
+msgstr "Senda skýrslu á stigatöflu"
+
+msgid "Send now"
+msgstr "Senda núna"
+
 msgid "Sep"
 msgstr "sep"
 
@@ -740,6 +821,12 @@ msgstr "Stillingar"
 
 msgid "Settings…"
 msgstr "Stillingar…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Deila allri notkun dagsins (UTC), líka frá því áður en þú samþykktir?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Deildu daglegum fjölda tóka eftir þjónustuaðila og líkani, útgáfu forrits, kerfi og opinberu auðkenni með tokenmon.xyz."
 
 msgid "Show TokenMon"
 msgstr "Sýna TokenMon"
@@ -899,6 +986,9 @@ msgstr "Kerfi"
 
 msgid "System default"
 msgstr "Sjálfgefið kerfisins"
+
+msgid "Taken by earlier days"
+msgstr "Notað fyrri daga"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Þetta lítur ekki út eins og OpenRouter-lykill (búist var við sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "Uppfæra í {}…"
 msgid "Updates"
 msgstr "Uppfærslur"
 
+msgid "Usage"
+msgstr "Notkun"
+
 msgid "Usage Breakdown"
 msgstr "Sundurliðun notkunar"
 
@@ -1169,6 +1262,9 @@ msgstr "Þú getur notað allt að {}% meira í dag til að endast út mánuðin
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Þú getur notað allt að {}% meira í dag til að endast út vikuna"
+
+msgid "Used"
+msgstr "Notað"
 
 msgid "Version {}"
 msgstr "Útgáfa {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% notað"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% eftir þar til endurstillist kl. {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{}% af mánuði · {}% af dagheimild"
 
@@ -1343,6 +1442,12 @@ msgstr "{}% af fyrri vikukvóta"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{}% af viku · {}% af dagheimild"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% notað fyrri daga · {}% eftir"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% notað fyrri daga · {}% notað í dag · {}% eftir"
 
 msgid "{}, about {}"
 msgstr "{}, um {}"
@@ -1358,6 +1463,12 @@ msgstr "{} klst. gluggi"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} tókar"
+
+msgid "{}B"
+msgstr "{} ma."
+
+msgid "{}M"
+msgstr "{} millj."
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Vikulega"
 
 msgid "← Back"
 msgstr "← Til baka"
-
-msgid "All providers"
-msgstr "Allir veitendur"
-
-msgid "Most used models"
-msgstr "Mest notuðu líkön"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Deildu daglegum fjölda tóka eftir þjónustuaðila og líkani, útgáfu forrits, kerfi og opinberu auðkenni með tokenmon.xyz."
-
-msgid "Key backups are unencrypted."
-msgstr "Afrit lykils eru ódulkóðuð."
-
-msgid "Import key"
-msgstr "Flytja inn lykil"
-
-msgid "New key"
-msgstr "Nýr lykill"
-
-msgid "Replace key?"
-msgstr "Skipta um lykil?"
-
-msgid "Key operation failed"
-msgstr "Aðgerð á lykli mistókst"
-
-msgid "Donate"
-msgstr "Styrkja"
-
-msgid "Last 7 days"
-msgstr "Síðustu 7 dagar"
-
-msgid "{}M"
-msgstr "{} millj."
-
-msgid "{}B"
-msgstr "{} ma."
-
-msgid "Active days"
-msgstr "Virkir dagar"
-
-msgid "Busiest day"
-msgstr "Annasti dagur"
-
-msgid "Leaderboard unavailable"
-msgstr "Stigatafla ekki tiltæk"
-
-msgid "Percentile"
-msgstr "Hundraðsröð"
-
-msgid "Public nickname"
-msgstr "Opinbert gælunafn"
-
-msgid "Review"
-msgstr "Yfirfara"
-
-msgid "Publish nickname?"
-msgstr "Birta gælunafn?"
-
-msgid "Remove public nickname?"
-msgstr "Fjarlægja opinbert gælunafn?"
-
-msgid "Nickname change queued"
-msgstr "Breyting á gælunafni er í biðröð"
-
-msgid "Report usage every"
-msgstr "Senda notkun á fresti"
-
-msgid "Send now"
-msgstr "Senda núna"
-
-msgid "Report queued"
-msgstr "Skýrsla í biðröð"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Deila allri notkun dagsins (UTC), líka frá því áður en þú samþykktir?"
-
-msgid "Usage"
-msgstr "Notkun"
-
-msgid "Forecast"
-msgstr "Spá"
-
-msgid "Full {}% allowance free"
-msgstr "Allur {}% kvótinn er laus"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% notað fyrri daga · {}% eftir"
-
-msgid "Available in {}"
-msgstr "Í boði eftir {}"
-
-msgid "Send leaderboard report"
-msgstr "Senda skýrslu á stigatöflu"

@@ -33,6 +33,9 @@ msgstr "Hisob kreditlari"
 msgid "Accounts"
 msgstr "Hisoblar"
 
+msgid "Active days"
+msgstr "Faol kunlar"
+
 msgid "Add Key"
 msgstr "Kalit qo‘shish"
 
@@ -44,6 +47,9 @@ msgstr "{}% da ogohlantirish"
 
 msgid "Alerts"
 msgstr "Ogohlantirishlar"
+
+msgid "All providers"
+msgstr "Barcha provayderlar"
 
 msgid "Apr"
 msgstr "Apr"
@@ -69,6 +75,9 @@ msgstr "Avto"
 msgid "Auto + Composer"
 msgstr "Avto + Composer"
 
+msgid "Available in {}"
+msgstr "{} dan keyin mavjud"
+
 msgid "Back"
 msgstr "Orqaga"
 
@@ -80,6 +89,9 @@ msgstr "Chiziqlar so‘rovlar orasida yangilanadi · haftalik jami yuqorida"
 
 msgid "Bot to Bot"
 msgstr "Botdan botga"
+
+msgid "Busiest day"
+msgstr "Eng faol kun"
 
 msgid "Cache read"
 msgstr "Keshdan o‘qish"
@@ -234,6 +246,9 @@ msgstr "Dekabr"
 msgid "Don't show this again"
 msgstr "Boshqa ko'rsatilmasin"
 
+msgid "Donate"
+msgstr "Xayriya"
+
 msgid "Down {}, {}"
 msgstr "Pastga {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "Fevral"
 msgid "Finish Sign-In"
 msgstr "Kirishni yakunlash"
 
+msgid "Finished day"
+msgstr "Tugagan kun"
+
 msgid "Finishing sign-in…"
 msgstr "Kirish yakunlanmoqda…"
 
 msgid "Finishing…"
 msgstr "Yakunlanmoqda…"
+
+msgid "Forecast"
+msgstr "Prognoz"
 
 msgid "Forward"
 msgstr "Oldinga"
@@ -287,6 +308,9 @@ msgstr "Jum"
 
 msgid "Friday"
 msgstr "Juma"
+
+msgid "Full {}% allowance free"
+msgstr "{}% limitning barchasi bo‘sh"
 
 msgid "Gemini Models"
 msgstr "Gemini modellari"
@@ -321,6 +345,9 @@ msgstr "Soatlik"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Kalitni import qilish"
+
 msgid "Input"
 msgstr "Kirish"
 
@@ -351,8 +378,14 @@ msgstr "Iyn"
 msgid "June"
 msgstr "Iyun"
 
+msgid "Key backups are unencrypted."
+msgstr "Kalitning zaxira nusxalari shifrlanmaydi."
+
 msgid "Key limit"
 msgstr "Kalit limiti"
+
+msgid "Key operation failed"
+msgstr "Kalit amali bajarilmadi"
 
 msgid "Key spending limit"
 msgstr "Kalit sarflash limiti"
@@ -360,11 +393,17 @@ msgstr "Kalit sarflash limiti"
 msgid "Language"
 msgstr "Til"
 
+msgid "Last 7 days"
+msgstr "Oxirgi 7 kun"
+
 msgid "Last refresh: {}"
 msgstr "Oxirgi yangilanish: {}"
 
 msgid "Launch at Login"
 msgstr "Kirishda ishga tushirish"
+
+msgid "Leaderboard unavailable"
+msgstr "Reyting mavjud emas"
 
 msgid "Light"
 msgstr "Yorug‘"
@@ -429,8 +468,14 @@ msgstr "Oylik"
 msgid "Monthly spend"
 msgstr "Oylik xarajat"
 
+msgid "Most used models"
+msgstr "Eng ko‘p ishlatilgan modellar"
+
 msgid "Network error: {}"
 msgstr "Tarmoq xatosi: {}"
+
+msgid "New key"
+msgstr "Yangi kalit"
 
 msgid "New this month"
 msgstr "Shu oyda yangi"
@@ -443,6 +488,9 @@ msgstr "Keyingi hafta"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Hozir Mac sizdan parolingizni so'raydi. Bu oddiy va xavfsiz. TokenMon sun'iy intellekt hisoblaringizning kirish ma'lumotlarini saqlash uchun Mac'ingizga o'rnatilgan qulflangan quti — Kalitlar to'plamidan foydalanadi, parolingiz esa aynan siz ekaningizni tasdiqlaydi."
+
+msgid "Nickname change queued"
+msgstr "Taxallusni o‘zgartirish navbatga qo‘yildi"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT sessiya cookie fayli topilmadi. chatgpt.com’da kirishni yakunlang, so‘ng “Sessiyani olish” tugmasini bosing."
@@ -522,6 +570,9 @@ msgstr "Ulanmagan"
 msgid "Not signed in"
 msgstr "Kirilmagan"
 
+msgid "Nothing left"
+msgstr "Hech narsa qolmadi"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Foydalanish chegaradan oshganda xabar berish"
 
@@ -588,6 +639,9 @@ msgstr "API kalitini qo‘ying (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Sotib olingan kreditlarga nisbatan xarajatni kuzatish uchun OpenRouter API kalitini qo‘ying."
 
+msgid "Percentile"
+msgstr "Persentil"
+
 msgid "Previous week"
 msgstr "O‘tgan hafta"
 
@@ -596,6 +650,12 @@ msgstr "Provayderlar"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Ogohlantirish kuzatadigan provayderlar fonda yangilanishda davom etadi."
+
+msgid "Public nickname"
+msgstr "Ommaviy taxallus"
+
+msgid "Publish nickname?"
+msgstr "Taxallus e’lon qilinsinmi?"
 
 msgid "Quit TokenMon"
 msgstr "TokenMon dan chiqish"
@@ -624,8 +684,20 @@ msgstr "Qayta yuklash"
 msgid "Remaining"
 msgstr "Qoldi"
 
+msgid "Remove public nickname?"
+msgstr "Ommaviy taxallus olib tashlansinmi?"
+
 msgid "Replace API Key…"
 msgstr "API kalitini almashtirish…"
+
+msgid "Replace key?"
+msgstr "Kalit almashtirilsinmi?"
+
+msgid "Report queued"
+msgstr "Hisobot navbatda"
+
+msgid "Report usage every"
+msgstr "Foydalanish hisoboti oralig‘i"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "So‘rov botlardan himoya tekshiruvi tomonidan bloklandi (HTTP {}). Qayta uriniladi."
@@ -696,6 +768,9 @@ msgstr "Javob xatosi: {}"
 msgid "Response too large"
 msgstr "Javob juda katta"
 
+msgid "Review"
+msgstr "Tekshirish"
+
 msgid "Routines"
 msgstr "Rutinalar"
 
@@ -720,6 +795,12 @@ msgstr "Saqlangan foydalanish limiti nolga tushirishlari"
 msgid "Select All"
 msgstr "Hammasini tanlash"
 
+msgid "Send leaderboard report"
+msgstr "Peshqadamlar jadvaliga hisobot yuborish"
+
+msgid "Send now"
+msgstr "Hozir yuborish"
+
 msgid "Sep"
 msgstr "Sen"
 
@@ -740,6 +821,12 @@ msgstr "Sozlamalar"
 
 msgid "Settings…"
 msgstr "Sozlamalar…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Bugungi (UTC) barcha foydalanish, jumladan rozilikdan oldingi ma’lumotlar ham ulashilsinmi?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Provayder va model boʻyicha kunlik token soni, ilova versiyasi, platforma va ochiq ID ni tokenmon.xyz bilan ulashing."
 
 msgid "Show TokenMon"
 msgstr "TokenMon ni ko‘rsatish"
@@ -899,6 +986,9 @@ msgstr "Tizim"
 
 msgid "System default"
 msgstr "Tizim standarti"
+
+msgid "Taken by earlier days"
+msgstr "Oldingi kunlarda ishlatilgan"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Bu OpenRouter kalitiga o‘xshamaydi (sk-or-… kutilgan edi)."
@@ -1137,6 +1227,9 @@ msgstr "{} ga yangilash…"
 msgid "Updates"
 msgstr "Yangilanishlar"
 
+msgid "Usage"
+msgstr "Foydalanish"
+
 msgid "Usage Breakdown"
 msgstr "Foydalanish taqsimoti"
 
@@ -1169,6 +1262,9 @@ msgstr "Butun oyga yetishi uchun bugun yana {}% gacha ishlatishingiz mumkin"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Butun haftaga yetishi uchun bugun yana {}% gacha ishlatishingiz mumkin"
+
+msgid "Used"
+msgstr "Ishlatilgan"
 
 msgid "Version {}"
 msgstr "Versiya {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% ishlatilgan"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% qolgan, nolga tushish: {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "oylikning {}% · kunlik limitning {}%"
 
@@ -1343,6 +1442,12 @@ msgstr "oldingi haftalik pulning {}%"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "haftalikning {}% · kunlik limitning {}%"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "Oldingi kunlarda {}% ishlatilgan · {}% qolgan"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "Oldingi kunlarda {}% ishlatilgan · bugun {}% ishlatilgan · {}% qolgan"
 
 msgid "{}, about {}"
 msgstr "{}, taxminan {}"
@@ -1358,6 +1463,12 @@ msgstr "{} soatlik oyna"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} token"
+
+msgid "{}B"
+msgstr "{} mlrd"
+
+msgid "{}M"
+msgstr "{} mln"
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Haftalik"
 
 msgid "← Back"
 msgstr "← Orqaga"
-
-msgid "All providers"
-msgstr "Barcha provayderlar"
-
-msgid "Most used models"
-msgstr "Eng ko‘p ishlatilgan modellar"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Provayder va model boʻyicha kunlik token soni, ilova versiyasi, platforma va ochiq ID ni tokenmon.xyz bilan ulashing."
-
-msgid "Key backups are unencrypted."
-msgstr "Kalitning zaxira nusxalari shifrlanmaydi."
-
-msgid "Import key"
-msgstr "Kalitni import qilish"
-
-msgid "New key"
-msgstr "Yangi kalit"
-
-msgid "Replace key?"
-msgstr "Kalit almashtirilsinmi?"
-
-msgid "Key operation failed"
-msgstr "Kalit amali bajarilmadi"
-
-msgid "Donate"
-msgstr "Xayriya"
-
-msgid "Last 7 days"
-msgstr "Oxirgi 7 kun"
-
-msgid "{}M"
-msgstr "{} mln"
-
-msgid "{}B"
-msgstr "{} mlrd"
-
-msgid "Active days"
-msgstr "Faol kunlar"
-
-msgid "Busiest day"
-msgstr "Eng faol kun"
-
-msgid "Leaderboard unavailable"
-msgstr "Reyting mavjud emas"
-
-msgid "Percentile"
-msgstr "Persentil"
-
-msgid "Public nickname"
-msgstr "Ommaviy taxallus"
-
-msgid "Review"
-msgstr "Tekshirish"
-
-msgid "Publish nickname?"
-msgstr "Taxallus e’lon qilinsinmi?"
-
-msgid "Remove public nickname?"
-msgstr "Ommaviy taxallus olib tashlansinmi?"
-
-msgid "Nickname change queued"
-msgstr "Taxallusni o‘zgartirish navbatga qo‘yildi"
-
-msgid "Report usage every"
-msgstr "Foydalanish hisoboti oralig‘i"
-
-msgid "Send now"
-msgstr "Hozir yuborish"
-
-msgid "Report queued"
-msgstr "Hisobot navbatda"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Bugungi (UTC) barcha foydalanish, jumladan rozilikdan oldingi ma’lumotlar ham ulashilsinmi?"
-
-msgid "Usage"
-msgstr "Foydalanish"
-
-msgid "Forecast"
-msgstr "Prognoz"
-
-msgid "Full {}% allowance free"
-msgstr "{}% limitning barchasi bo‘sh"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "Oldingi kunlarda {}% ishlatilgan · {}% qolgan"
-
-msgid "Available in {}"
-msgstr "{} dan keyin mavjud"
-
-msgid "Send leaderboard report"
-msgstr "Peshqadamlar jadvaliga hisobot yuborish"

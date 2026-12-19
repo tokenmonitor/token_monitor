@@ -33,6 +33,9 @@ msgstr "เครดิตบัญชี"
 msgid "Accounts"
 msgstr "บัญชี"
 
+msgid "Active days"
+msgstr "วันที่ใช้งาน"
+
 msgid "Add Key"
 msgstr "เพิ่มคีย์"
 
@@ -44,6 +47,9 @@ msgstr "แจ้งเตือนที่ {}%"
 
 msgid "Alerts"
 msgstr "การแจ้งเตือน"
+
+msgid "All providers"
+msgstr "ผู้ให้บริการทั้งหมด"
 
 msgid "Apr"
 msgstr "เม.ย."
@@ -69,6 +75,9 @@ msgstr "อัตโนมัติ"
 msgid "Auto + Composer"
 msgstr "อัตโนมัติ + Composer"
 
+msgid "Available in {}"
+msgstr "ใช้ได้ในอีก {}"
+
 msgid "Back"
 msgstr "กลับ"
 
@@ -80,6 +89,9 @@ msgstr "แถบจะอัปเดตระหว่างการดึง
 
 msgid "Bot to Bot"
 msgstr "บอทถึงบอท"
+
+msgid "Busiest day"
+msgstr "วันที่ใช้งานมากที่สุด"
 
 msgid "Cache read"
 msgstr "อ่านแคช"
@@ -234,6 +246,9 @@ msgstr "ธันวาคม"
 msgid "Don't show this again"
 msgstr "ไม่ต้องแสดงอีก"
 
+msgid "Donate"
+msgstr "บริจาค"
+
 msgid "Down {}, {}"
 msgstr "ลดลง {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "กุมภาพันธ์"
 msgid "Finish Sign-In"
 msgstr "เสร็จสิ้นการลงชื่อเข้าใช้"
 
+msgid "Finished day"
+msgstr "วันที่ผ่านไปแล้ว"
+
 msgid "Finishing sign-in…"
 msgstr "กำลังเสร็จสิ้นการลงชื่อเข้าใช้…"
 
 msgid "Finishing…"
 msgstr "กำลังเสร็จสิ้น…"
+
+msgid "Forecast"
+msgstr "คาดการณ์"
 
 msgid "Forward"
 msgstr "ไปข้างหน้า"
@@ -287,6 +308,9 @@ msgstr "ศ."
 
 msgid "Friday"
 msgstr "วันศุกร์"
+
+msgid "Full {}% allowance free"
+msgstr "โควตาเต็ม {}% ว่างอยู่"
 
 msgid "Gemini Models"
 msgstr "โมเดล Gemini"
@@ -321,6 +345,9 @@ msgstr "รายชั่วโมง"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "นำเข้าคีย์"
+
 msgid "Input"
 msgstr "อินพุต"
 
@@ -351,8 +378,14 @@ msgstr "มิ.ย."
 msgid "June"
 msgstr "มิถุนายน"
 
+msgid "Key backups are unencrypted."
+msgstr "ไฟล์สำรองคีย์ไม่ได้เข้ารหัส"
+
 msgid "Key limit"
 msgstr "วงเงินของคีย์"
+
+msgid "Key operation failed"
+msgstr "ดำเนินการกับคีย์ไม่สำเร็จ"
 
 msgid "Key spending limit"
 msgstr "วงเงินใช้จ่ายของคีย์"
@@ -360,11 +393,17 @@ msgstr "วงเงินใช้จ่ายของคีย์"
 msgid "Language"
 msgstr "ภาษา"
 
+msgid "Last 7 days"
+msgstr "7 วันที่ผ่านมา"
+
 msgid "Last refresh: {}"
 msgstr "รีเฟรชล่าสุด: {}"
 
 msgid "Launch at Login"
 msgstr "เปิดเมื่อเข้าสู่ระบบ"
+
+msgid "Leaderboard unavailable"
+msgstr "ตารางอันดับไม่พร้อมใช้งาน"
 
 msgid "Light"
 msgstr "สว่าง"
@@ -429,8 +468,14 @@ msgstr "รายเดือน"
 msgid "Monthly spend"
 msgstr "ค่าใช้จ่ายรายเดือน"
 
+msgid "Most used models"
+msgstr "โมเดลที่ใช้มากที่สุด"
+
 msgid "Network error: {}"
 msgstr "ข้อผิดพลาดเครือข่าย: {}"
+
+msgid "New key"
+msgstr "คีย์ใหม่"
 
 msgid "New this month"
 msgstr "ใหม่ในเดือนนี้"
@@ -443,6 +488,9 @@ msgstr "สัปดาห์หน้า"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "ต่อไป Mac จะขอรหัสผ่านของคุณ เรื่องนี้เป็นเรื่องปกติและปลอดภัย TokenMon ใช้พวงกุญแจ ซึ่งเป็นกล่องล็อกที่มีอยู่ใน Mac ของคุณ เพื่อเก็บข้อมูลเข้าสู่ระบบบัญชี AI ของคุณ และรหัสผ่านของคุณพิสูจน์ว่าเป็นตัวคุณจริง ๆ"
+
+msgid "Nickname change queued"
+msgstr "การเปลี่ยนชื่อเล่นอยู่ในคิว"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ไม่พบคุกกี้เซสชัน ChatGPT โปรดลงชื่อเข้าใช้ chatgpt.com ให้เสร็จ แล้วคลิก บันทึกเซสชัน"
@@ -522,6 +570,9 @@ msgstr "ไม่ได้เชื่อมต่อ"
 msgid "Not signed in"
 msgstr "ยังไม่ได้ลงชื่อเข้าใช้"
 
+msgid "Nothing left"
+msgstr "ไม่เหลือเลย"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "แจ้งเตือนเมื่อการใช้งานเกินเกณฑ์"
 
@@ -588,6 +639,9 @@ msgstr "วางคีย์ API (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "วางคีย์ API ของ OpenRouter เพื่อติดตามการใช้จ่ายเทียบกับเครดิตที่ซื้อไว้"
 
+msgid "Percentile"
+msgstr "เปอร์เซ็นไทล์"
+
 msgid "Previous week"
 msgstr "สัปดาห์ก่อน"
 
@@ -596,6 +650,12 @@ msgstr "ผู้ให้บริการ"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "ผู้ให้บริการที่การแจ้งเตือนเฝ้าดูจะรีเฟรชต่อเนื่องในเบื้องหลัง"
+
+msgid "Public nickname"
+msgstr "ชื่อเล่นสาธารณะ"
+
+msgid "Publish nickname?"
+msgstr "เผยแพร่ชื่อเล่นไหม"
 
 msgid "Quit TokenMon"
 msgstr "ออกจาก TokenMon"
@@ -624,8 +684,20 @@ msgstr "โหลดใหม่"
 msgid "Remaining"
 msgstr "คงเหลือ"
 
+msgid "Remove public nickname?"
+msgstr "ลบชื่อเล่นสาธารณะไหม"
+
 msgid "Replace API Key…"
 msgstr "เปลี่ยนคีย์ API…"
+
+msgid "Replace key?"
+msgstr "แทนที่คีย์ไหม"
+
+msgid "Report queued"
+msgstr "รายงานอยู่ในคิว"
+
+msgid "Report usage every"
+msgstr "ส่งรายงานการใช้งานทุก"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "คำขอถูกบล็อกโดยการตรวจสอบป้องกันบอท (HTTP {}) กำลังลองใหม่"
@@ -696,6 +768,9 @@ msgstr "ข้อผิดพลาดการตอบกลับ: {}"
 msgid "Response too large"
 msgstr "การตอบกลับมีขนาดใหญ่เกินไป"
 
+msgid "Review"
+msgstr "ตรวจสอบ"
+
 msgid "Routines"
 msgstr "รูทีน"
 
@@ -720,6 +795,12 @@ msgstr "การรีเซ็ตขีดจำกัดการใช้ง
 msgid "Select All"
 msgstr "เลือกทั้งหมด"
 
+msgid "Send leaderboard report"
+msgstr "ส่งรายงานไปยังกระดานผู้นำ"
+
+msgid "Send now"
+msgstr "ส่งตอนนี้"
+
 msgid "Sep"
 msgstr "ก.ย."
 
@@ -740,6 +821,12 @@ msgstr "การตั้งค่า"
 
 msgid "Settings…"
 msgstr "การตั้งค่า…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "แชร์การใช้งานทั้งหมดของวันนี้ (UTC) รวมถึงช่วงก่อนที่คุณจะยินยอมหรือไม่"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "แชร์จำนวนโทเคนรายวันแยกตามผู้ให้บริการและโมเดล เวอร์ชันแอป แพลตฟอร์ม และ ID สาธารณะกับ tokenmon.xyz"
 
 msgid "Show TokenMon"
 msgstr "แสดง TokenMon"
@@ -899,6 +986,9 @@ msgstr "ระบบ"
 
 msgid "System default"
 msgstr "ค่าเริ่มต้นของระบบ"
+
+msgid "Taken by earlier days"
+msgstr "ใช้ไปในวันก่อนหน้า"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "ดูเหมือนไม่ใช่คีย์ OpenRouter (ต้องขึ้นต้นด้วย sk-or-…)"
@@ -1137,6 +1227,9 @@ msgstr "อัปเดตเป็น {}…"
 msgid "Updates"
 msgstr "การอัปเดต"
 
+msgid "Usage"
+msgstr "การใช้งาน"
+
 msgid "Usage Breakdown"
 msgstr "รายละเอียดการใช้งาน"
 
@@ -1169,6 +1262,9 @@ msgstr "ใช้เพิ่มได้สูงสุด {}% วันนี�
 
 msgid "Use up to {}% more today to last all week"
 msgstr "ใช้เพิ่มได้สูงสุด {}% วันนี้ เพื่อให้พอใช้ทั้งสัปดาห์"
+
+msgid "Used"
+msgstr "ใช้ไปแล้ว"
 
 msgid "Version {}"
 msgstr "เวอร์ชัน {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "ใช้ไป {}%"
 
+msgid "{}% left until the reset at {}"
+msgstr "เหลือ {}% จนถึงการรีเซ็ตเวลา {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{}% ของรายเดือน · {}% ของโควตารายวัน"
 
@@ -1343,6 +1442,12 @@ msgstr "{}% ของพูลรายสัปดาห์ก่อนหน�
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{}% ของรายสัปดาห์ · {}% ของโควตารายวัน"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "ใช้ไปแล้ว {}% ในวันก่อนหน้า · เหลือ {}%"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "ใช้ไปแล้ว {}% ในวันก่อนหน้า · ใช้ไป {}% วันนี้ · เหลือ {}%"
 
 msgid "{}, about {}"
 msgstr "{} ประมาณ {}"
@@ -1358,6 +1463,12 @@ msgstr "ช่วง {} ชั่วโมง"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} โทเค็น"
+
+msgid "{}B"
+msgstr "{} พันล้าน"
+
+msgid "{}M"
+msgstr "{} ล้าน"
 
 msgid "{}a"
 msgstr "{} AM"
@@ -1379,96 +1490,3 @@ msgstr "— รายสัปดาห์"
 
 msgid "← Back"
 msgstr "← กลับ"
-
-msgid "All providers"
-msgstr "ผู้ให้บริการทั้งหมด"
-
-msgid "Most used models"
-msgstr "โมเดลที่ใช้มากที่สุด"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "แชร์จำนวนโทเคนรายวันแยกตามผู้ให้บริการและโมเดล เวอร์ชันแอป แพลตฟอร์ม และ ID สาธารณะกับ tokenmon.xyz"
-
-msgid "Key backups are unencrypted."
-msgstr "ไฟล์สำรองคีย์ไม่ได้เข้ารหัส"
-
-msgid "Import key"
-msgstr "นำเข้าคีย์"
-
-msgid "New key"
-msgstr "คีย์ใหม่"
-
-msgid "Replace key?"
-msgstr "แทนที่คีย์ไหม"
-
-msgid "Key operation failed"
-msgstr "ดำเนินการกับคีย์ไม่สำเร็จ"
-
-msgid "Donate"
-msgstr "บริจาค"
-
-msgid "Last 7 days"
-msgstr "7 วันที่ผ่านมา"
-
-msgid "{}M"
-msgstr "{} ล้าน"
-
-msgid "{}B"
-msgstr "{} พันล้าน"
-
-msgid "Active days"
-msgstr "วันที่ใช้งาน"
-
-msgid "Busiest day"
-msgstr "วันที่ใช้งานมากที่สุด"
-
-msgid "Leaderboard unavailable"
-msgstr "ตารางอันดับไม่พร้อมใช้งาน"
-
-msgid "Percentile"
-msgstr "เปอร์เซ็นไทล์"
-
-msgid "Public nickname"
-msgstr "ชื่อเล่นสาธารณะ"
-
-msgid "Review"
-msgstr "ตรวจสอบ"
-
-msgid "Publish nickname?"
-msgstr "เผยแพร่ชื่อเล่นไหม"
-
-msgid "Remove public nickname?"
-msgstr "ลบชื่อเล่นสาธารณะไหม"
-
-msgid "Nickname change queued"
-msgstr "การเปลี่ยนชื่อเล่นอยู่ในคิว"
-
-msgid "Report usage every"
-msgstr "ส่งรายงานการใช้งานทุก"
-
-msgid "Send now"
-msgstr "ส่งตอนนี้"
-
-msgid "Report queued"
-msgstr "รายงานอยู่ในคิว"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "แชร์การใช้งานทั้งหมดของวันนี้ (UTC) รวมถึงช่วงก่อนที่คุณจะยินยอมหรือไม่"
-
-msgid "Usage"
-msgstr "การใช้งาน"
-
-msgid "Forecast"
-msgstr "คาดการณ์"
-
-msgid "Full {}% allowance free"
-msgstr "โควตาเต็ม {}% ว่างอยู่"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "ใช้ไปแล้ว {}% ในวันก่อนหน้า · เหลือ {}%"
-
-msgid "Available in {}"
-msgstr "ใช้ได้ในอีก {}"
-
-msgid "Send leaderboard report"
-msgstr "ส่งรายงานไปยังกระดานผู้นำ"
