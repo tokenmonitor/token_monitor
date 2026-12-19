@@ -271,6 +271,30 @@ export component HoverOverlayHost inherits Rectangle {
     }
 }
 
+/// One entry of the Forecast's colour key: a swatch and what it means.
+component ForecastKey inherits HorizontalLayout {
+    in property <color> swatch;
+    in property <string> label;
+    spacing: 4px;
+    alignment: start;
+    Rectangle {
+        y: (parent.height - self.height) / 2;
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: root.swatch;
+    }
+    Text {
+        text: root.label;
+        vertical-alignment: center;
+        font-family: Typo.family;
+        letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+        font-size: Typo.micro-size;
+        font-weight: Typo.regular;
+        color: Theme.secondary;
+    }
+}
+
 /// One day column: 12x68 stem (track + bottom-up fill) over two labels. Under
 /// the Forecast a day still to come shows how much of it earlier days already
 /// used up, and what is left.
@@ -280,6 +304,10 @@ component DayColumn inherits VerticalLayout {
     in property <bool> hovered;
     /// The Forecast is on and this column has one.
     private property <bool> forecasting: PanelChrome.forecast && root.day.forecast-tone >= 0;
+    /// A finished day under the Forecast.
+    private property <bool> dimmed: PanelChrome.forecast && root.day.finished;
+    /// The label shows the Forecast's share rather than the day's own use.
+    private property <bool> forecast-label: root.forecasting && !root.day.forecast-today;
     // Equal columns whatever the labels say, so the bars stay put when the
     // labels change between Usage and Forecast.
     horizontal-stretch: 1;
@@ -294,19 +322,22 @@ component DayColumn inherits VerticalLayout {
             height: PanelMetrics.stem-height;
             background: Theme.usage-remaining-track;
             border-radius: PanelMetrics.stem-radius;
+            opacity: root.dimmed ? 0.35 : 1;
+            // The Forecast fill goes first: on today it reaches above today's
+            // own use, which is drawn over it.
+            if root.forecasting && root.day.forecast-show-fill: Rectangle {
+                width: parent.width;
+                height: min(PanelMetrics.stem-height, max(6px, PanelMetrics.stem-height * root.day.forecast-fill-percent / 100));
+                y: parent.height - self.height;
+                background: (root.day.forecast-tone == 2 ? Theme.budget-risk : Theme.budget-warning).transparentize(0.73);
+                border-radius: PanelMetrics.stem-radius;
+            }
             if root.day.show-fill: Rectangle {
                 width: parent.width;
                 height: min(PanelMetrics.stem-height, max(6px, PanelMetrics.stem-height * root.day.fill-percent / 100));
                 y: parent.height - self.height;
                 background: root.accent;
                 opacity: root.day.prior-window ? 0.45 : 1;
-                border-radius: PanelMetrics.stem-radius;
-            }
-            if root.forecasting && root.day.forecast-show-fill: Rectangle {
-                width: parent.width;
-                height: min(PanelMetrics.stem-height, max(6px, PanelMetrics.stem-height * root.day.forecast-fill-percent / 100));
-                y: parent.height - self.height;
-                background: (root.day.forecast-tone == 2 ? Theme.budget-risk : Theme.budget-warning).transparentize(0.73);
                 border-radius: PanelMetrics.stem-radius;
             }
             Rectangle {
@@ -320,16 +351,16 @@ component DayColumn inherits VerticalLayout {
         height: 32px;
         spacing: 1px;
         alignment: center;
-        opacity: root.day.future ? (root.forecasting && root.day.forecast-tone != 0 ? 0.9 : 0.5) : 1;
+        opacity: root.day.future ? (root.forecasting && root.day.forecast-tone != 0 ? 0.9 : 0.5) : root.dimmed ? 0.5 : 1;
         Text {
-            text: root.forecasting ? root.day.forecast-label : root.day.label-percent;
+            text: root.forecast-label ? root.day.forecast-label : root.day.label-percent;
             height: 13px;
             vertical-alignment: center;
             font-family: Typo.family;
             letter-spacing: Typo.tracking(self.font-size, self.font-weight);
             font-size: Typo.micro-size;
             font-weight: Typo.semibold;
-            color: !root.forecasting ? Theme.primary
+            color: !root.forecast-label ? Theme.primary
                 : root.day.forecast-tone == 0 ? Theme.secondary
                 : root.day.forecast-tone == 1 ? Theme.budget-warning : Theme.budget-risk;
             horizontal-alignment: center;
@@ -472,6 +503,14 @@ component DailyChartBody inherits VerticalLayout {
         changed hovered => { self.publish(); }
         changed pointer-x => { self.publish(); }
         changed pointer-y => { self.publish(); }
+    }
+    if root.forecasting: HorizontalLayout {
+        spacing: 10px;
+        alignment: start;
+        ForecastKey { swatch: root.accent; label: @tr("Used"); }
+        ForecastKey { swatch: Theme.budget-warning.transparentize(0.45); label: @tr("Taken by earlier days"); }
+        ForecastKey { swatch: Theme.budget-risk.transparentize(0.45); label: @tr("Nothing left"); }
+        ForecastKey { swatch: root.accent.transparentize(0.65); label: @tr("Finished day"); }
     }
     if root.footer != "": Text {
         text: root.footer;

@@ -33,6 +33,9 @@ msgstr "Accounttegoed"
 msgid "Accounts"
 msgstr "Accounts"
 
+msgid "Active days"
+msgstr "Actieve dagen"
+
 msgid "Add Key"
 msgstr "Sleutel toevoegen"
 
@@ -44,6 +47,9 @@ msgstr "Waarschuwing bij {}%"
 
 msgid "Alerts"
 msgstr "Waarschuwingen"
+
+msgid "All providers"
+msgstr "Alle aanbieders"
 
 msgid "Apr"
 msgstr "apr"
@@ -69,6 +75,9 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
+msgid "Available in {}"
+msgstr "Beschikbaar over {}"
+
 msgid "Back"
 msgstr "Terug"
 
@@ -80,6 +89,9 @@ msgstr "Balken worden tussen controles bijgewerkt · weektotalen hierboven"
 
 msgid "Bot to Bot"
 msgstr "Bot naar bot"
+
+msgid "Busiest day"
+msgstr "Drukste dag"
 
 msgid "Cache read"
 msgstr "Cache lezen"
@@ -234,6 +246,9 @@ msgstr "december"
 msgid "Don't show this again"
 msgstr "Niet meer tonen"
 
+msgid "Donate"
+msgstr "Doneren"
+
 msgid "Down {}, {}"
 msgstr "Omlaag {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "februari"
 msgid "Finish Sign-In"
 msgstr "Aanmelden voltooien"
 
+msgid "Finished day"
+msgstr "Afgelopen dag"
+
 msgid "Finishing sign-in…"
 msgstr "Aanmelden wordt voltooid…"
 
 msgid "Finishing…"
 msgstr "Voltooien…"
+
+msgid "Forecast"
+msgstr "Prognose"
 
 msgid "Forward"
 msgstr "Vooruit"
@@ -287,6 +308,9 @@ msgstr "vr"
 
 msgid "Friday"
 msgstr "vrijdag"
+
+msgid "Full {}% allowance free"
+msgstr "Volledig budget van {}% vrij"
 
 msgid "Gemini Models"
 msgstr "Gemini-modellen"
@@ -321,6 +345,9 @@ msgstr "Per uur"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Sleutel importeren"
+
 msgid "Input"
 msgstr "Invoer"
 
@@ -351,8 +378,14 @@ msgstr "jun"
 msgid "June"
 msgstr "juni"
 
+msgid "Key backups are unencrypted."
+msgstr "Sleutelback-ups zijn niet versleuteld."
+
 msgid "Key limit"
 msgstr "Sleutellimiet"
+
+msgid "Key operation failed"
+msgstr "Sleutelbewerking mislukt"
 
 msgid "Key spending limit"
 msgstr "Bestedingslimiet van sleutel"
@@ -360,11 +393,17 @@ msgstr "Bestedingslimiet van sleutel"
 msgid "Language"
 msgstr "Taal"
 
+msgid "Last 7 days"
+msgstr "Laatste 7 dagen"
+
 msgid "Last refresh: {}"
 msgstr "Laatst vernieuwd: {}"
 
 msgid "Launch at Login"
 msgstr "Openen bij aanmelden"
+
+msgid "Leaderboard unavailable"
+msgstr "Ranglijst niet beschikbaar"
 
 msgid "Light"
 msgstr "Licht"
@@ -429,8 +468,14 @@ msgstr "Maandelijks"
 msgid "Monthly spend"
 msgstr "Maandelijkse uitgaven"
 
+msgid "Most used models"
+msgstr "Meest gebruikte modellen"
+
 msgid "Network error: {}"
 msgstr "Netwerkfout: {}"
+
+msgid "New key"
+msgstr "Nieuwe sleutel"
 
 msgid "New this month"
 msgstr "Nieuw deze maand"
@@ -443,6 +488,9 @@ msgstr "Volgende week"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Straks vraagt je Mac om je wachtwoord. Dat is normaal en veilig. TokenMon gebruikt de sleutelhanger, een afgesloten kluisje in je Mac, om de inloggegevens van je AI-accounts op te slaan, en je wachtwoord bewijst dat jij het bent."
+
+msgid "Nickname change queued"
+msgstr "Wijziging van bijnaam staat in de wachtrij"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Geen ChatGPT-sessiecookie gevonden. Voltooi het aanmelden bij chatgpt.com en klik op Sessie vastleggen."
@@ -522,6 +570,9 @@ msgstr "Niet verbonden"
 msgid "Not signed in"
 msgstr "Niet aangemeld"
 
+msgid "Nothing left"
+msgstr "Niets meer over"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Melden wanneer het gebruik de drempel overschrijdt"
 
@@ -588,6 +639,9 @@ msgstr "Plak een API-sleutel (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Plak een OpenRouter-API-sleutel om de uitgaven te volgen ten opzichte van uw gekochte tegoed."
 
+msgid "Percentile"
+msgstr "Percentiel"
+
 msgid "Previous week"
 msgstr "Vorige week"
 
@@ -596,6 +650,12 @@ msgstr "Providers"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Providers die door de waarschuwing worden bewaakt, blijven op de achtergrond vernieuwen."
+
+msgid "Public nickname"
+msgstr "Openbare bijnaam"
+
+msgid "Publish nickname?"
+msgstr "Bijnaam publiceren?"
 
 msgid "Quit TokenMon"
 msgstr "TokenMon afsluiten"
@@ -624,8 +684,20 @@ msgstr "Opnieuw laden"
 msgid "Remaining"
 msgstr "Resterend"
 
+msgid "Remove public nickname?"
+msgstr "Openbare bijnaam verwijderen?"
+
 msgid "Replace API Key…"
 msgstr "API-sleutel vervangen…"
+
+msgid "Replace key?"
+msgstr "Sleutel vervangen?"
+
+msgid "Report queued"
+msgstr "Rapport in wachtrij"
+
+msgid "Report usage every"
+msgstr "Gebruik melden om de"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Aanvraag geblokkeerd door een botbeveiligingscontrole (HTTP {}). Opnieuw proberen."
@@ -696,6 +768,9 @@ msgstr "Antwoordfout: {}"
 msgid "Response too large"
 msgstr "Antwoord te groot"
 
+msgid "Review"
+msgstr "Controleren"
+
 msgid "Routines"
 msgstr "Routines"
 
@@ -720,6 +795,12 @@ msgstr "Opgeslagen resets van gebruikslimieten"
 msgid "Select All"
 msgstr "Alles selecteren"
 
+msgid "Send leaderboard report"
+msgstr "Rapport naar het klassement sturen"
+
+msgid "Send now"
+msgstr "Nu verzenden"
+
 msgid "Sep"
 msgstr "sep"
 
@@ -740,6 +821,12 @@ msgstr "Instellingen"
 
 msgid "Settings…"
 msgstr "Instellingen…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Al het gebruik van vandaag (UTC) delen, ook van vóór je toestemming?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Deel dagelijkse tokenaantallen per aanbieder en model, appversie, platform en openbare ID met tokenmon.xyz."
 
 msgid "Show TokenMon"
 msgstr "TokenMon tonen"
@@ -899,6 +986,9 @@ msgstr "Systeem"
 
 msgid "System default"
 msgstr "Systeemstandaard"
+
+msgid "Taken by earlier days"
+msgstr "Gebruikt door eerdere dagen"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Dit lijkt niet op een OpenRouter-sleutel (sk-or-… verwacht)."
@@ -1137,6 +1227,9 @@ msgstr "Bijwerken naar {}…"
 msgid "Updates"
 msgstr "Updates"
 
+msgid "Usage"
+msgstr "Gebruik"
+
 msgid "Usage Breakdown"
 msgstr "Gebruiksuitsplitsing"
 
@@ -1169,6 +1262,9 @@ msgstr "Gebruik vandaag tot {}% meer om de hele maand toe te komen"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Gebruik vandaag tot {}% meer om de hele week toe te komen"
+
+msgid "Used"
+msgstr "Gebruikt"
 
 msgid "Version {}"
 msgstr "Versie {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% gebruikt"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% over tot de reset om {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{}% van maandelijks · {}% van het daglimiet"
 
@@ -1343,6 +1442,12 @@ msgstr "{}% van de vorige weekpool"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{}% van wekelijks · {}% van het daglimiet"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% gebruikt door eerdere dagen · {}% over"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% gebruikt door eerdere dagen · {}% vandaag gebruikt · {}% over"
 
 msgid "{}, about {}"
 msgstr "{}, ongeveer {}"
@@ -1358,6 +1463,12 @@ msgstr "Venster van {} uur"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} tokens"
+
+msgid "{}B"
+msgstr "{} mld."
+
+msgid "{}M"
+msgstr "{} mln."
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Wekelijks"
 
 msgid "← Back"
 msgstr "← Terug"
-
-msgid "All providers"
-msgstr "Alle aanbieders"
-
-msgid "Most used models"
-msgstr "Meest gebruikte modellen"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Deel dagelijkse tokenaantallen per aanbieder en model, appversie, platform en openbare ID met tokenmon.xyz."
-
-msgid "Key backups are unencrypted."
-msgstr "Sleutelback-ups zijn niet versleuteld."
-
-msgid "Import key"
-msgstr "Sleutel importeren"
-
-msgid "New key"
-msgstr "Nieuwe sleutel"
-
-msgid "Replace key?"
-msgstr "Sleutel vervangen?"
-
-msgid "Key operation failed"
-msgstr "Sleutelbewerking mislukt"
-
-msgid "Donate"
-msgstr "Doneren"
-
-msgid "Last 7 days"
-msgstr "Laatste 7 dagen"
-
-msgid "{}M"
-msgstr "{} mln."
-
-msgid "{}B"
-msgstr "{} mld."
-
-msgid "Active days"
-msgstr "Actieve dagen"
-
-msgid "Busiest day"
-msgstr "Drukste dag"
-
-msgid "Leaderboard unavailable"
-msgstr "Ranglijst niet beschikbaar"
-
-msgid "Percentile"
-msgstr "Percentiel"
-
-msgid "Public nickname"
-msgstr "Openbare bijnaam"
-
-msgid "Review"
-msgstr "Controleren"
-
-msgid "Publish nickname?"
-msgstr "Bijnaam publiceren?"
-
-msgid "Remove public nickname?"
-msgstr "Openbare bijnaam verwijderen?"
-
-msgid "Nickname change queued"
-msgstr "Wijziging van bijnaam staat in de wachtrij"
-
-msgid "Report usage every"
-msgstr "Gebruik melden om de"
-
-msgid "Send now"
-msgstr "Nu verzenden"
-
-msgid "Report queued"
-msgstr "Rapport in wachtrij"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Al het gebruik van vandaag (UTC) delen, ook van vóór je toestemming?"
-
-msgid "Usage"
-msgstr "Gebruik"
-
-msgid "Forecast"
-msgstr "Prognose"
-
-msgid "Full {}% allowance free"
-msgstr "Volledig budget van {}% vrij"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% gebruikt door eerdere dagen · {}% over"
-
-msgid "Available in {}"
-msgstr "Beschikbaar over {}"
-
-msgid "Send leaderboard report"
-msgstr "Rapport naar het klassement sturen"

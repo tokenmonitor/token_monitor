@@ -33,6 +33,9 @@ msgstr "Paskyros kreditai"
 msgid "Accounts"
 msgstr "Paskyros"
 
+msgid "Active days"
+msgstr "Aktyvios dienos"
+
 msgid "Add Key"
 msgstr "Pridėti raktą"
 
@@ -44,6 +47,9 @@ msgstr "Įspėti ties {} %"
 
 msgid "Alerts"
 msgstr "Įspėjimai"
+
+msgid "All providers"
+msgstr "Visi teikėjai"
 
 msgid "Apr"
 msgstr "bal"
@@ -69,6 +75,9 @@ msgstr "Automatiškai"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
+msgid "Available in {}"
+msgstr "Bus galima po {}"
+
 msgid "Back"
 msgstr "Atgal"
 
@@ -80,6 +89,9 @@ msgstr "Juostos atnaujinamos tarp užklausų · savaitės sumos aukščiau"
 
 msgid "Bot to Bot"
 msgstr "Botas botui"
+
+msgid "Busiest day"
+msgstr "Aktyviausia diena"
 
 msgid "Cache read"
 msgstr "Talpyklos skaitymas"
@@ -234,6 +246,9 @@ msgstr "gruodis"
 msgid "Don't show this again"
 msgstr "Daugiau nerodyti"
 
+msgid "Donate"
+msgstr "Paremti"
+
 msgid "Down {}, {}"
 msgstr "Mažiau {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "vasaris"
 msgid "Finish Sign-In"
 msgstr "Baigti prisijungimą"
 
+msgid "Finished day"
+msgstr "Pasibaigusi diena"
+
 msgid "Finishing sign-in…"
 msgstr "Baigiamas prisijungimas…"
 
 msgid "Finishing…"
 msgstr "Baigiama…"
+
+msgid "Forecast"
+msgstr "Prognozė"
 
 msgid "Forward"
 msgstr "Pirmyn"
@@ -287,6 +308,9 @@ msgstr "pn"
 
 msgid "Friday"
 msgstr "penktadienis"
+
+msgid "Full {}% allowance free"
+msgstr "Visa {} % kvota laisva"
 
 msgid "Gemini Models"
 msgstr "Gemini modeliai"
@@ -321,6 +345,9 @@ msgstr "Kas valandą"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Importuoti raktą"
+
 msgid "Input"
 msgstr "Įvestis"
 
@@ -351,8 +378,14 @@ msgstr "bir"
 msgid "June"
 msgstr "birželis"
 
+msgid "Key backups are unencrypted."
+msgstr "Rakto atsarginės kopijos nešifruojamos."
+
 msgid "Key limit"
 msgstr "Rakto riba"
+
+msgid "Key operation failed"
+msgstr "Rakto operacija nepavyko"
 
 msgid "Key spending limit"
 msgstr "Rakto išlaidų riba"
@@ -360,11 +393,17 @@ msgstr "Rakto išlaidų riba"
 msgid "Language"
 msgstr "Kalba"
 
+msgid "Last 7 days"
+msgstr "Pastarosios 7 d."
+
 msgid "Last refresh: {}"
 msgstr "Paskutinis atnaujinimas: {}"
 
 msgid "Launch at Login"
 msgstr "Paleisti prisijungus"
+
+msgid "Leaderboard unavailable"
+msgstr "Reitingas nepasiekiamas"
 
 msgid "Light"
 msgstr "Šviesi"
@@ -429,8 +468,14 @@ msgstr "Kas mėnesį"
 msgid "Monthly spend"
 msgstr "Mėnesio išlaidos"
 
+msgid "Most used models"
+msgstr "Dažniausiai naudojami modeliai"
+
 msgid "Network error: {}"
 msgstr "Tinklo klaida: {}"
+
+msgid "New key"
+msgstr "Naujas raktas"
 
 msgid "New this month"
 msgstr "Nauja šį mėnesį"
@@ -443,6 +488,9 @@ msgstr "Kita savaitė"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Dabar „Mac“ paprašys jūsų slaptažodžio. Tai normalu ir saugu. „TokenMon“ naudoja Raktų pakabuką – užrakintą dėžutę, įmontuotą jūsų „Mac“ – DI paskyrų prisijungimo duomenims saugoti, o jūsų slaptažodis įrodo, kad tai tikrai jūs."
+
+msgid "Nickname change queued"
+msgstr "Slapyvardžio keitimas eilėje"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Nerastas ChatGPT sesijos slapukas. Užbaikite prisijungimą chatgpt.com ir spustelėkite Užfiksuoti sesiją."
@@ -522,6 +570,9 @@ msgstr "Neprisijungta"
 msgid "Not signed in"
 msgstr "Neprisijungta"
 
+msgid "Nothing left"
+msgstr "Nieko neliko"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Pranešti, kai naudojimas viršija ribą"
 
@@ -588,6 +639,9 @@ msgstr "Įklijuokite API raktą (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Įklijuokite OpenRouter API raktą, kad sektumėte išlaidas pagal nupirktus kreditus."
 
+msgid "Percentile"
+msgstr "Procentilis"
+
 msgid "Previous week"
 msgstr "Praėjusi savaitė"
 
@@ -596,6 +650,12 @@ msgstr "Teikėjai"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Teikėjai, kuriuos stebi įspėjimas, toliau atnaujinami fone."
+
+msgid "Public nickname"
+msgstr "Viešas slapyvardis"
+
+msgid "Publish nickname?"
+msgstr "Skelbti slapyvardį?"
 
 msgid "Quit TokenMon"
 msgstr "Išjungti TokenMon"
@@ -624,8 +684,20 @@ msgstr "Įkelti iš naujo"
 msgid "Remaining"
 msgstr "Liko"
 
+msgid "Remove public nickname?"
+msgstr "Pašalinti viešą slapyvardį?"
+
 msgid "Replace API Key…"
 msgstr "Pakeisti API raktą…"
+
+msgid "Replace key?"
+msgstr "Pakeisti raktą?"
+
+msgid "Report queued"
+msgstr "Ataskaita eilėje"
+
+msgid "Report usage every"
+msgstr "Naudojimo ataskaitos intervalas"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Užklausą užblokavo apsaugos nuo botų patikra (HTTP {}). Bus bandoma dar kartą."
@@ -696,6 +768,9 @@ msgstr "Atsakymo klaida: {}"
 msgid "Response too large"
 msgstr "Atsakymas per didelis"
 
+msgid "Review"
+msgstr "Peržiūrėti"
+
 msgid "Routines"
 msgstr "Rutinos"
 
@@ -720,6 +795,12 @@ msgstr "Išsaugoti naudojimo ribų atstatymai"
 msgid "Select All"
 msgstr "Pasirinkti viską"
 
+msgid "Send leaderboard report"
+msgstr "Siųsti lyderių lentelės ataskaitą"
+
+msgid "Send now"
+msgstr "Siųsti dabar"
+
 msgid "Sep"
 msgstr "rgs"
 
@@ -740,6 +821,12 @@ msgstr "Nustatymai"
 
 msgid "Settings…"
 msgstr "Nustatymai…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Bendrinti visus šios dienos (UTC) naudojimo duomenis, įskaitant laiką iki sutikimo?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Bendrinkite su tokenmon.xyz kasdienį žetonų skaičių pagal teikėją ir modelį, programos versiją, platformą ir viešą ID."
 
 msgid "Show TokenMon"
 msgstr "Rodyti TokenMon"
@@ -899,6 +986,9 @@ msgstr "Sistema"
 
 msgid "System default"
 msgstr "Sistemos numatytoji"
+
+msgid "Taken by earlier days"
+msgstr "Panaudota ankstesnėmis dienomis"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Tai nepanašu į OpenRouter raktą (tikėtasi sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "Atnaujinti į {}…"
 msgid "Updates"
 msgstr "Naujiniai"
 
+msgid "Usage"
+msgstr "Naudojimas"
+
 msgid "Usage Breakdown"
 msgstr "Naudojimo suskirstymas"
 
@@ -1169,6 +1262,9 @@ msgstr "Šiandien galite panaudoti iki {} % daugiau, kad pakaktų visam mėnesiu
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Šiandien galite panaudoti iki {} % daugiau, kad pakaktų visai savaitei"
+
+msgid "Used"
+msgstr "Panaudota"
 
 msgid "Version {}"
 msgstr "Versija {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "Panaudota {} %"
 
+msgid "{}% left until the reset at {}"
+msgstr "Liko {} % iki atstatymo {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{} % mėnesio · {} % dienos kvotos"
 
@@ -1343,6 +1442,12 @@ msgstr "{} % ankstesnio savaitės fondo"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{} % savaitės · {} % dienos kvotos"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{} % panaudota ankstesnėmis dienomis · liko {} %"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{} % panaudota ankstesnėmis dienomis · {} % panaudota šiandien · liko {} %"
 
 msgid "{}, about {}"
 msgstr "{}, maždaug {}"
@@ -1358,6 +1463,12 @@ msgstr "{} val. langas"
 
 msgid "{}: {} tokens"
 msgstr "{}: žetonų {}"
+
+msgid "{}B"
+msgstr "{} mlrd."
+
+msgid "{}M"
+msgstr "{} mln."
 
 msgid "{}a"
 msgstr "{} ryto"
@@ -1379,96 +1490,3 @@ msgstr "— Savaitės"
 
 msgid "← Back"
 msgstr "← Atgal"
-
-msgid "All providers"
-msgstr "Visi teikėjai"
-
-msgid "Most used models"
-msgstr "Dažniausiai naudojami modeliai"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Bendrinkite su tokenmon.xyz kasdienį žetonų skaičių pagal teikėją ir modelį, programos versiją, platformą ir viešą ID."
-
-msgid "Key backups are unencrypted."
-msgstr "Rakto atsarginės kopijos nešifruojamos."
-
-msgid "Import key"
-msgstr "Importuoti raktą"
-
-msgid "New key"
-msgstr "Naujas raktas"
-
-msgid "Replace key?"
-msgstr "Pakeisti raktą?"
-
-msgid "Key operation failed"
-msgstr "Rakto operacija nepavyko"
-
-msgid "Donate"
-msgstr "Paremti"
-
-msgid "Last 7 days"
-msgstr "Pastarosios 7 d."
-
-msgid "{}M"
-msgstr "{} mln."
-
-msgid "{}B"
-msgstr "{} mlrd."
-
-msgid "Active days"
-msgstr "Aktyvios dienos"
-
-msgid "Busiest day"
-msgstr "Aktyviausia diena"
-
-msgid "Leaderboard unavailable"
-msgstr "Reitingas nepasiekiamas"
-
-msgid "Percentile"
-msgstr "Procentilis"
-
-msgid "Public nickname"
-msgstr "Viešas slapyvardis"
-
-msgid "Review"
-msgstr "Peržiūrėti"
-
-msgid "Publish nickname?"
-msgstr "Skelbti slapyvardį?"
-
-msgid "Remove public nickname?"
-msgstr "Pašalinti viešą slapyvardį?"
-
-msgid "Nickname change queued"
-msgstr "Slapyvardžio keitimas eilėje"
-
-msgid "Report usage every"
-msgstr "Naudojimo ataskaitos intervalas"
-
-msgid "Send now"
-msgstr "Siųsti dabar"
-
-msgid "Report queued"
-msgstr "Ataskaita eilėje"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Bendrinti visus šios dienos (UTC) naudojimo duomenis, įskaitant laiką iki sutikimo?"
-
-msgid "Usage"
-msgstr "Naudojimas"
-
-msgid "Forecast"
-msgstr "Prognozė"
-
-msgid "Full {}% allowance free"
-msgstr "Visa {} % kvota laisva"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{} % panaudota ankstesnėmis dienomis · liko {} %"
-
-msgid "Available in {}"
-msgstr "Bus galima po {}"
-
-msgid "Send leaderboard report"
-msgstr "Siųsti lyderių lentelės ataskaitą"

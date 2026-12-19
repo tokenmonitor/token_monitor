@@ -33,6 +33,9 @@ msgstr "اعتبار حساب"
 msgid "Accounts"
 msgstr "حساب‌ها"
 
+msgid "Active days"
+msgstr "روزهای فعال"
+
 msgid "Add Key"
 msgstr "افزودن کلید"
 
@@ -44,6 +47,9 @@ msgstr "هشدار در {}%"
 
 msgid "Alerts"
 msgstr "هشدارها"
+
+msgid "All providers"
+msgstr "همهٔ ارائه‌دهندگان"
 
 msgid "Apr"
 msgstr "آور"
@@ -69,6 +75,9 @@ msgstr "خودکار"
 msgid "Auto + Composer"
 msgstr "خودکار + Composer"
 
+msgid "Available in {}"
+msgstr "در دسترس پس از {}"
+
 msgid "Back"
 msgstr "بازگشت"
 
@@ -80,6 +89,9 @@ msgstr "نوارها بین دریافت‌ها به‌روز می‌شوند ·
 
 msgid "Bot to Bot"
 msgstr "ربات به ربات"
+
+msgid "Busiest day"
+msgstr "شلوغ‌ترین روز"
 
 msgid "Cache read"
 msgstr "خواندن حافظهٔ نهان"
@@ -234,6 +246,9 @@ msgstr "دسامبر"
 msgid "Don't show this again"
 msgstr "دیگر نشان نده"
 
+msgid "Donate"
+msgstr "کمک مالی"
+
 msgid "Down {}, {}"
 msgstr "کاهش {}، {}"
 
@@ -270,11 +285,17 @@ msgstr "فوریه"
 msgid "Finish Sign-In"
 msgstr "پایان ورود"
 
+msgid "Finished day"
+msgstr "روز تمام‌شده"
+
 msgid "Finishing sign-in…"
 msgstr "در حال پایان دادن به ورود…"
 
 msgid "Finishing…"
 msgstr "در حال پایان…"
+
+msgid "Forecast"
+msgstr "پیش‌بینی"
 
 msgid "Forward"
 msgstr "جلو"
@@ -287,6 +308,9 @@ msgstr "جمع"
 
 msgid "Friday"
 msgstr "جمعه"
+
+msgid "Full {}% allowance free"
+msgstr "کل سهم {}% آزاد است"
 
 msgid "Gemini Models"
 msgstr "مدل‌های Gemini"
@@ -321,6 +345,9 @@ msgstr "ساعتی"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "وارد کردن کلید"
+
 msgid "Input"
 msgstr "ورودی"
 
@@ -351,8 +378,14 @@ msgstr "ژوئن"
 msgid "June"
 msgstr "ژوئن"
 
+msgid "Key backups are unencrypted."
+msgstr "نسخه‌های پشتیبان کلید رمزگذاری نمی‌شوند."
+
 msgid "Key limit"
 msgstr "سقف کلید"
+
+msgid "Key operation failed"
+msgstr "عملیات کلید ناموفق بود"
 
 msgid "Key spending limit"
 msgstr "سقف هزینهٔ کلید"
@@ -360,11 +393,17 @@ msgstr "سقف هزینهٔ کلید"
 msgid "Language"
 msgstr "زبان"
 
+msgid "Last 7 days"
+msgstr "۷ روز گذشته"
+
 msgid "Last refresh: {}"
 msgstr "آخرین تازه‌سازی: {}"
 
 msgid "Launch at Login"
 msgstr "اجرا هنگام ورود"
+
+msgid "Leaderboard unavailable"
+msgstr "جدول رتبه‌بندی در دسترس نیست"
 
 msgid "Light"
 msgstr "روشن"
@@ -429,8 +468,14 @@ msgstr "ماهانه"
 msgid "Monthly spend"
 msgstr "هزینهٔ ماهانه"
 
+msgid "Most used models"
+msgstr "پرکاربردترین مدل‌ها"
+
 msgid "Network error: {}"
 msgstr "خطای شبکه: {}"
+
+msgid "New key"
+msgstr "کلید جدید"
 
 msgid "New this month"
 msgstr "جدید در این ماه"
@@ -443,6 +488,9 @@ msgstr "هفتهٔ آینده"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "اکنون Mac گذرواژهٔ شما را می‌خواهد. این کاملاً عادی و امن است. TokenMon برای ذخیرهٔ اطلاعات ورود حساب‌های هوش مصنوعی شما از دسته‌کلید استفاده می‌کند، یک جعبهٔ قفل‌شده که در Mac شما ساخته شده است، و گذرواژهٔ شما ثابت می‌کند که واقعاً خودتان هستید."
+
+msgid "Nickname change queued"
+msgstr "تغییر نام مستعار در صف است"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "کوکی نشست ChatGPT پیدا نشد. ورود به chatgpt.com را کامل کنید و سپس روی «گرفتن نشست» بزنید."
@@ -522,6 +570,9 @@ msgstr "متصل نیست"
 msgid "Not signed in"
 msgstr "وارد نشده‌اید"
 
+msgid "Nothing left"
+msgstr "چیزی باقی نمانده"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "اطلاع‌رسانی هنگام عبور مصرف از آستانه"
 
@@ -588,6 +639,9 @@ msgstr "یک کلید API بچسبانید (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "برای ردیابی هزینه در برابر اعتبار خریداری‌شده، یک کلید API از OpenRouter بچسبانید."
 
+msgid "Percentile"
+msgstr "صدک"
+
 msgid "Previous week"
 msgstr "هفتهٔ قبل"
 
@@ -596,6 +650,12 @@ msgstr "ارائه‌دهندگان"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "ارائه‌دهندگانی که هشدار زیر نظر دارد در پس‌زمینه به‌روز می‌شوند."
+
+msgid "Public nickname"
+msgstr "نام مستعار عمومی"
+
+msgid "Publish nickname?"
+msgstr "نام مستعار منتشر شود؟"
 
 msgid "Quit TokenMon"
 msgstr "خروج از TokenMon"
@@ -624,8 +684,20 @@ msgstr "بارگیری مجدد"
 msgid "Remaining"
 msgstr "باقی‌مانده"
 
+msgid "Remove public nickname?"
+msgstr "نام مستعار عمومی حذف شود؟"
+
 msgid "Replace API Key…"
 msgstr "جایگزینی کلید API…"
+
+msgid "Replace key?"
+msgstr "کلید جایگزین شود؟"
+
+msgid "Report queued"
+msgstr "گزارش در صف است"
+
+msgid "Report usage every"
+msgstr "ارسال گزارش مصرف هر"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "درخواست توسط بررسی محافظت در برابر ربات مسدود شد (HTTP {}). دوباره تلاش می‌شود."
@@ -696,6 +768,9 @@ msgstr "خطای پاسخ: {}"
 msgid "Response too large"
 msgstr "پاسخ بیش از حد بزرگ است"
 
+msgid "Review"
+msgstr "بازبینی"
+
 msgid "Routines"
 msgstr "روال‌ها"
 
@@ -720,6 +795,12 @@ msgstr "بازنشانی‌های ذخیره‌شدهٔ سقف مصرف"
 msgid "Select All"
 msgstr "انتخاب همه"
 
+msgid "Send leaderboard report"
+msgstr "ارسال گزارش جدول رده‌بندی"
+
+msgid "Send now"
+msgstr "ارسال اکنون"
+
 msgid "Sep"
 msgstr "سپت"
 
@@ -740,6 +821,12 @@ msgstr "تنظیمات"
 
 msgid "Settings…"
 msgstr "تنظیمات…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "تمام مصرف امروز به وقت UTC، حتی پیش از اعلام رضایت، به اشتراک گذاشته شود؟"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "تعداد روزانهٔ توکن‌ها به تفکیک ارائه‌دهنده و مدل، نسخهٔ برنامه، پلتفرم و شناسهٔ عمومی را با tokenmon.xyz به اشتراک بگذارید."
 
 msgid "Show TokenMon"
 msgstr "نمایش TokenMon"
@@ -899,6 +986,9 @@ msgstr "سیستم"
 
 msgid "System default"
 msgstr "پیش‌فرض سیستم"
+
+msgid "Taken by earlier days"
+msgstr "مصرف‌شده در روزهای قبل"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "این شبیه کلید OpenRouter نیست (باید با sk-or-… شروع شود)."
@@ -1137,6 +1227,9 @@ msgstr "به‌روزرسانی به {}…"
 msgid "Updates"
 msgstr "به‌روزرسانی‌ها"
 
+msgid "Usage"
+msgstr "مصرف"
+
 msgid "Usage Breakdown"
 msgstr "تفکیک مصرف"
 
@@ -1169,6 +1262,9 @@ msgstr "امروز تا {}% بیشتر مصرف کنید تا تا پایان م
 
 msgid "Use up to {}% more today to last all week"
 msgstr "امروز تا {}% بیشتر مصرف کنید تا تا پایان هفته کفایت کند"
+
+msgid "Used"
+msgstr "مصرف‌شده"
 
 msgid "Version {}"
 msgstr "نسخهٔ {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% مصرف‌شده"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% باقی مانده تا بازنشانی در {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{}% از ماهانه · {}% از سهمیهٔ روزانه"
 
@@ -1343,6 +1442,12 @@ msgstr "{}% از مخزن هفتگی قبلی"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{}% از هفتگی · {}% از سهمیهٔ روزانه"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% در روزهای قبل مصرف شده · {}% باقی مانده"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% در روزهای قبل مصرف شده · {}% امروز مصرف شده · {}% باقی مانده"
 
 msgid "{}, about {}"
 msgstr "{}، حدود {}"
@@ -1358,6 +1463,12 @@ msgstr "بازهٔ {} ساعته"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} توکن"
+
+msgid "{}B"
+msgstr "{} میلیارد"
+
+msgid "{}M"
+msgstr "{} میلیون"
 
 msgid "{}a"
 msgstr "{} ق.ظ"
@@ -1379,96 +1490,3 @@ msgstr "— هفتگی"
 
 msgid "← Back"
 msgstr "← بازگشت"
-
-msgid "All providers"
-msgstr "همهٔ ارائه‌دهندگان"
-
-msgid "Most used models"
-msgstr "پرکاربردترین مدل‌ها"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "تعداد روزانهٔ توکن‌ها به تفکیک ارائه‌دهنده و مدل، نسخهٔ برنامه، پلتفرم و شناسهٔ عمومی را با tokenmon.xyz به اشتراک بگذارید."
-
-msgid "Key backups are unencrypted."
-msgstr "نسخه‌های پشتیبان کلید رمزگذاری نمی‌شوند."
-
-msgid "Import key"
-msgstr "وارد کردن کلید"
-
-msgid "New key"
-msgstr "کلید جدید"
-
-msgid "Replace key?"
-msgstr "کلید جایگزین شود؟"
-
-msgid "Key operation failed"
-msgstr "عملیات کلید ناموفق بود"
-
-msgid "Donate"
-msgstr "کمک مالی"
-
-msgid "Last 7 days"
-msgstr "۷ روز گذشته"
-
-msgid "{}M"
-msgstr "{} میلیون"
-
-msgid "{}B"
-msgstr "{} میلیارد"
-
-msgid "Active days"
-msgstr "روزهای فعال"
-
-msgid "Busiest day"
-msgstr "شلوغ‌ترین روز"
-
-msgid "Leaderboard unavailable"
-msgstr "جدول رتبه‌بندی در دسترس نیست"
-
-msgid "Percentile"
-msgstr "صدک"
-
-msgid "Public nickname"
-msgstr "نام مستعار عمومی"
-
-msgid "Review"
-msgstr "بازبینی"
-
-msgid "Publish nickname?"
-msgstr "نام مستعار منتشر شود؟"
-
-msgid "Remove public nickname?"
-msgstr "نام مستعار عمومی حذف شود؟"
-
-msgid "Nickname change queued"
-msgstr "تغییر نام مستعار در صف است"
-
-msgid "Report usage every"
-msgstr "ارسال گزارش مصرف هر"
-
-msgid "Send now"
-msgstr "ارسال اکنون"
-
-msgid "Report queued"
-msgstr "گزارش در صف است"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "تمام مصرف امروز به وقت UTC، حتی پیش از اعلام رضایت، به اشتراک گذاشته شود؟"
-
-msgid "Usage"
-msgstr "مصرف"
-
-msgid "Forecast"
-msgstr "پیش‌بینی"
-
-msgid "Full {}% allowance free"
-msgstr "کل سهم {}% آزاد است"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% در روزهای قبل مصرف شده · {}% باقی مانده"
-
-msgid "Available in {}"
-msgstr "در دسترس پس از {}"
-
-msgid "Send leaderboard report"
-msgstr "ارسال گزارش جدول رده‌بندی"

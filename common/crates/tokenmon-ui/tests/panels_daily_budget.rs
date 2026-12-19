@@ -416,7 +416,9 @@ fn forecast_fills_the_later_days_of_a_monthly_page_first() {
 #[test]
 fn forecast_shows_every_day_free_without_an_overspend() {
     let (mut input, c) = over_pace();
-    input.pace.as_mut().unwrap().headroom_today = 5.0;
+    let pace = input.pace.as_mut().unwrap();
+    pace.period_consumed = pace.earned - 5.0;
+    pace.headroom_today = 5.0;
     let vm = build_daily_budget(&input, &c).unwrap();
     for bar in vm.bars[3..].iter().map(|b| b.forecast.as_ref().unwrap()) {
         assert_eq!((bar.tone, bar.fill_height), (ForecastTone::Free, 0.0));
@@ -478,4 +480,73 @@ fn forecast_pours_earlier_overspend_while_today_has_room() {
     let used_up = earlier + (20.0 - daily_share);
     assert!((bar.fill_height - 68.0 * used_up / daily_share).abs() < 1e-9);
     assert_eq!(bar.value_label, "10%");
+}
+
+/// Claude's week of Dec 13 to 19 seen on its last day: earlier days used
+/// 2.3% of today's allowance. Today's bar shows its own use with that share
+/// behind it, finished days are flagged, and the pace line says what is left
+/// before the reset.
+fn last_day() -> (DailyBudgetInput, PanelContext<'static>) {
+    let mut c = ctx();
+    c.now = at(2026, 7, 15, 12, 0);
+    let mut input = daily(week([9., 17., 18., 18., 14., 12., 1.]));
+    input.pace = Some(PaceHeadroom {
+        daily_budget: 100.0 / 7.0,
+        earned: 100.0,
+        period_consumed: 89.0,
+        headroom_today: 0.6,
+        resets_at: Some(at(2026, 7, 16, 1, 0)),
+    });
+    (input, c)
+}
+
+#[test]
+fn forecast_on_the_last_day_shows_todays_share_taken_by_earlier_days() {
+    let (input, c) = last_day();
+    let vm = build_daily_budget(&input, &c).unwrap();
+    let today = vm.bars[6]
+        .forecast
+        .as_ref()
+        .expect("today under the Forecast");
+    let budget = 100.0 / 7.0;
+    let taken = 88.0 - 6.0 * budget;
+    assert!(today.today);
+    assert_eq!(today.tone, ForecastTone::Partial);
+    assert_eq!(today.value_label, vm.bars[6].value_label);
+    assert!((today.fill_height - 68.0 * (1.0 + taken) / budget).abs() < 1e-9);
+    let hover = today.hover.usage_line.as_deref().unwrap();
+    assert_eq!(
+        hover,
+        format!(
+            "{taken:.1}% used by earlier days · 1.0% used today · {:.1}% left",
+            budget - 1.0 - taken
+        )
+    );
+    assert!(
+        vm.bars[..6]
+            .iter()
+            .all(|b| b.finished && b.forecast.is_none())
+    );
+    assert!(!vm.bars[6].finished);
+}
+
+#[test]
+fn pace_line_on_the_last_day_says_what_is_left_before_the_reset() {
+    let (input, c) = last_day();
+    let vm = build_daily_budget(&input, &c).unwrap();
+    let line = vm.pace.expect("a pace line");
+    assert!(line.starts_with("11.0% left until the reset at "), "{line}");
+}
+
+/// Today keeps no Forecast while earlier days are on pace, and a day before
+/// the last keeps today's allowance whole until the days ahead are used up.
+#[test]
+fn today_has_no_forecast_until_the_days_ahead_are_used_up() {
+    let (mut input, c) = over_pace();
+    let vm = build_daily_budget(&input, &c).unwrap();
+    assert!(vm.bars[2].forecast.is_none());
+    let pace = input.pace.as_mut().unwrap();
+    pace.period_consumed = pace.earned;
+    let vm = build_daily_budget(&input, &c).unwrap();
+    assert!(vm.bars[2].forecast.is_none());
 }

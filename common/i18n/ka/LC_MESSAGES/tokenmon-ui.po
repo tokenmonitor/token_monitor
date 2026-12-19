@@ -33,6 +33,9 @@ msgstr "ანგარიშის კრედიტები"
 msgid "Accounts"
 msgstr "ანგარიშები"
 
+msgid "Active days"
+msgstr "აქტიური დღეები"
+
 msgid "Add Key"
 msgstr "გასაღების დამატება"
 
@@ -44,6 +47,9 @@ msgstr "გაფრთხილება {}%-ზე"
 
 msgid "Alerts"
 msgstr "გაფრთხილებები"
+
+msgid "All providers"
+msgstr "ყველა პროვაიდერი"
 
 msgid "Apr"
 msgstr "აპრ"
@@ -69,6 +75,9 @@ msgstr "ავტო"
 msgid "Auto + Composer"
 msgstr "ავტო + Composer"
 
+msgid "Available in {}"
+msgstr "ხელმისაწვდომი იქნება {}-ში"
+
 msgid "Back"
 msgstr "უკან"
 
@@ -80,6 +89,9 @@ msgstr "ზოლები განახლდება მოთხოვნ�
 
 msgid "Bot to Bot"
 msgstr "ბოტი ბოტთან"
+
+msgid "Busiest day"
+msgstr "ყველაზე აქტიური დღე"
 
 msgid "Cache read"
 msgstr "ქეშიდან კითხვა"
@@ -234,6 +246,9 @@ msgstr "დეკემბერი"
 msgid "Don't show this again"
 msgstr "აღარ აჩვენო"
 
+msgid "Donate"
+msgstr "შეწირვა"
+
 msgid "Down {}, {}"
 msgstr "ქვემოთ {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "თებერვალი"
 msgid "Finish Sign-In"
 msgstr "შესვლის დასრულება"
 
+msgid "Finished day"
+msgstr "დასრულებული დღე"
+
 msgid "Finishing sign-in…"
 msgstr "შესვლა სრულდება…"
 
 msgid "Finishing…"
 msgstr "სრულდება…"
+
+msgid "Forecast"
+msgstr "პროგნოზი"
 
 msgid "Forward"
 msgstr "წინ"
@@ -287,6 +308,9 @@ msgstr "პარ"
 
 msgid "Friday"
 msgstr "პარასკევი"
+
+msgid "Full {}% allowance free"
+msgstr "მთელი {}% ლიმიტი თავისუფალია"
 
 msgid "Gemini Models"
 msgstr "Gemini-ის მოდელები"
@@ -321,6 +345,9 @@ msgstr "საათობრივი"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "გასაღების იმპორტი"
+
 msgid "Input"
 msgstr "შეყვანა"
 
@@ -351,8 +378,14 @@ msgstr "ივნ"
 msgid "June"
 msgstr "ივნისი"
 
+msgid "Key backups are unencrypted."
+msgstr "გასაღების სარეზერვო ასლები დაუშიფრავია."
+
 msgid "Key limit"
 msgstr "გასაღების ლიმიტი"
+
+msgid "Key operation failed"
+msgstr "გასაღების ოპერაცია ვერ შესრულდა"
 
 msgid "Key spending limit"
 msgstr "გასაღების ხარჯვის ლიმიტი"
@@ -360,11 +393,17 @@ msgstr "გასაღების ხარჯვის ლიმიტი"
 msgid "Language"
 msgstr "ენა"
 
+msgid "Last 7 days"
+msgstr "ბოლო 7 დღე"
+
 msgid "Last refresh: {}"
 msgstr "ბოლო განახლება: {}"
 
 msgid "Launch at Login"
 msgstr "გაშვება სისტემაში შესვლისას"
+
+msgid "Leaderboard unavailable"
+msgstr "რეიტინგი მიუწვდომელია"
 
 msgid "Light"
 msgstr "ღია"
@@ -429,8 +468,14 @@ msgstr "ყოველთვიური"
 msgid "Monthly spend"
 msgstr "თვიური ხარჯი"
 
+msgid "Most used models"
+msgstr "ყველაზე ხშირად გამოყენებული მოდელები"
+
 msgid "Network error: {}"
 msgstr "ქსელის შეცდომა: {}"
+
+msgid "New key"
+msgstr "ახალი გასაღები"
 
 msgid "New this month"
 msgstr "ახალი ამ თვეში"
@@ -443,6 +488,9 @@ msgstr "შემდეგი კვირა"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "ახლა თქვენი Mac პაროლს მოგთხოვთ. ეს ნორმალური და უსაფრთხოა. TokenMon იყენებს გასაღებების ბრელოკს — თქვენს Mac-ში ჩაშენებულ დაკეტილ ყუთს — თქვენი AI ანგარიშების შესვლის მონაცემების შესანახად, პაროლი კი ადასტურებს, რომ ეს ნამდვილად თქვენ ხართ."
+
+msgid "Nickname change queued"
+msgstr "მეტსახელის ცვლილება რიგშია"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT-ის სესიის ქუქი ვერ მოიძებნა. დაასრულეთ შესვლა chatgpt.com-ზე, შემდეგ დააჭირეთ „სესიის დაჭერა“."
@@ -522,6 +570,9 @@ msgstr "არ არის დაკავშირებული"
 msgid "Not signed in"
 msgstr "არ ხართ შესული"
 
+msgid "Nothing left"
+msgstr "აღარაფერი დარჩა"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "შეტყობინება, როცა გამოყენება ზღვარს გადააჭარბებს"
 
@@ -588,6 +639,9 @@ msgstr "ჩასვით API გასაღები (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "ჩასვით OpenRouter API გასაღები, რომ შეძენილ კრედიტებთან მიმართებაში ხარჯები თვალყური ადევნოთ."
 
+msgid "Percentile"
+msgstr "პროცენტილი"
+
 msgid "Previous week"
 msgstr "წინა კვირა"
 
@@ -596,6 +650,12 @@ msgstr "პროვაიდერები"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "პროვაიდერები, რომლებსაც გაფრთხილება აკვირდება, ფონურ რეჟიმში განახლებას აგრძელებენ."
+
+msgid "Public nickname"
+msgstr "საჯარო მეტსახელი"
+
+msgid "Publish nickname?"
+msgstr "გამოქვეყნდეს მეტსახელი?"
 
 msgid "Quit TokenMon"
 msgstr "TokenMon-იდან გასვლა"
@@ -624,8 +684,20 @@ msgstr "გადატვირთვა"
 msgid "Remaining"
 msgstr "დარჩენილი"
 
+msgid "Remove public nickname?"
+msgstr "წაიშალოს საჯარო მეტსახელი?"
+
 msgid "Replace API Key…"
 msgstr "API გასაღების შეცვლა…"
+
+msgid "Replace key?"
+msgstr "შეიცვალოს გასაღები?"
+
+msgid "Report queued"
+msgstr "ანგარიში რიგშია"
+
+msgid "Report usage every"
+msgstr "მოხმარების ანგარიშის ინტერვალი"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "მოთხოვნა დაბლოკა ბოტებისგან დაცვის შემოწმებამ (HTTP {}). მოგვიანებით ისევ სცდის."
@@ -696,6 +768,9 @@ msgstr "პასუხის შეცდომა: {}"
 msgid "Response too large"
 msgstr "პასუხი ძალიან დიდია"
 
+msgid "Review"
+msgstr "გადახედვა"
+
 msgid "Routines"
 msgstr "რუტინები"
 
@@ -720,6 +795,12 @@ msgstr "შენახული გამოყენების ლიმი�
 msgid "Select All"
 msgstr "ყველას არჩევა"
 
+msgid "Send leaderboard report"
+msgstr "ლიდერბორდის ანგარიშის გაგზავნა"
+
+msgid "Send now"
+msgstr "ახლა გაგზავნა"
+
 msgid "Sep"
 msgstr "სექ"
 
@@ -740,6 +821,12 @@ msgstr "პარამეტრები"
 
 msgid "Settings…"
 msgstr "პარამეტრები…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "გააზიაროთ დღევანდელი (UTC) სრული მოხმარება, თანხმობამდე პერიოდის ჩათვლით?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "გაუზიარეთ tokenmon.xyz-ს ტოკენების დღიური რაოდენობა პროვაიდერისა და მოდელის მიხედვით, აპის ვერსია, პლატფორმა და საჯარო ID."
 
 msgid "Show TokenMon"
 msgstr "TokenMon-ის ჩვენება"
@@ -899,6 +986,9 @@ msgstr "სისტემა"
 
 msgid "System default"
 msgstr "სისტემის ნაგულისხმევი"
+
+msgid "Taken by earlier days"
+msgstr "გამოყენებულია წინა დღეებში"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "ეს OpenRouter-ის გასაღებს არ ჰგავს (მოსალოდნელია sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "განახლება {}-მდე…"
 msgid "Updates"
 msgstr "განახლებები"
 
+msgid "Usage"
+msgstr "გამოყენება"
+
 msgid "Usage Breakdown"
 msgstr "გამოყენების დანაწილება"
 
@@ -1169,6 +1262,9 @@ msgstr "დღეს კიდევ {}%-მდე შეგიძლიათ �
 
 msgid "Use up to {}% more today to last all week"
 msgstr "დღეს კიდევ {}%-მდე შეგიძლიათ გამოიყენოთ, რომ მთელ კვირას გაგივიდეთ"
+
+msgid "Used"
+msgstr "გამოყენებული"
 
 msgid "Version {}"
 msgstr "ვერსია {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "გამოყენებულია {}%"
 
+msgid "{}% left until the reset at {}"
+msgstr "დარჩა {}% განულებამდე ({})"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{}% თვიურიდან · {}% დღიური ლიმიტიდან"
 
@@ -1343,6 +1442,12 @@ msgstr "წინა კვირეული ფონდის {}%"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{}% კვირეულიდან · {}% დღიური ლიმიტიდან"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% გამოყენებულია წინა დღეებში · დარჩა {}%"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% გამოყენებულია წინა დღეებში · {}% გამოყენებულია დღეს · დარჩა {}%"
 
 msgid "{}, about {}"
 msgstr "{}, დაახლოებით {}"
@@ -1358,6 +1463,12 @@ msgstr "{}-საათიანი ფანჯარა"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} ტოკენი"
+
+msgid "{}B"
+msgstr "{} მლრდ"
+
+msgid "{}M"
+msgstr "{} მლნ"
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— კვირეული"
 
 msgid "← Back"
 msgstr "← უკან"
-
-msgid "All providers"
-msgstr "ყველა პროვაიდერი"
-
-msgid "Most used models"
-msgstr "ყველაზე ხშირად გამოყენებული მოდელები"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "გაუზიარეთ tokenmon.xyz-ს ტოკენების დღიური რაოდენობა პროვაიდერისა და მოდელის მიხედვით, აპის ვერსია, პლატფორმა და საჯარო ID."
-
-msgid "Key backups are unencrypted."
-msgstr "გასაღების სარეზერვო ასლები დაუშიფრავია."
-
-msgid "Import key"
-msgstr "გასაღების იმპორტი"
-
-msgid "New key"
-msgstr "ახალი გასაღები"
-
-msgid "Replace key?"
-msgstr "შეიცვალოს გასაღები?"
-
-msgid "Key operation failed"
-msgstr "გასაღების ოპერაცია ვერ შესრულდა"
-
-msgid "Donate"
-msgstr "შეწირვა"
-
-msgid "Last 7 days"
-msgstr "ბოლო 7 დღე"
-
-msgid "{}M"
-msgstr "{} მლნ"
-
-msgid "{}B"
-msgstr "{} მლრდ"
-
-msgid "Active days"
-msgstr "აქტიური დღეები"
-
-msgid "Busiest day"
-msgstr "ყველაზე აქტიური დღე"
-
-msgid "Leaderboard unavailable"
-msgstr "რეიტინგი მიუწვდომელია"
-
-msgid "Percentile"
-msgstr "პროცენტილი"
-
-msgid "Public nickname"
-msgstr "საჯარო მეტსახელი"
-
-msgid "Review"
-msgstr "გადახედვა"
-
-msgid "Publish nickname?"
-msgstr "გამოქვეყნდეს მეტსახელი?"
-
-msgid "Remove public nickname?"
-msgstr "წაიშალოს საჯარო მეტსახელი?"
-
-msgid "Nickname change queued"
-msgstr "მეტსახელის ცვლილება რიგშია"
-
-msgid "Report usage every"
-msgstr "მოხმარების ანგარიშის ინტერვალი"
-
-msgid "Send now"
-msgstr "ახლა გაგზავნა"
-
-msgid "Report queued"
-msgstr "ანგარიში რიგშია"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "გააზიაროთ დღევანდელი (UTC) სრული მოხმარება, თანხმობამდე პერიოდის ჩათვლით?"
-
-msgid "Usage"
-msgstr "გამოყენება"
-
-msgid "Forecast"
-msgstr "პროგნოზი"
-
-msgid "Full {}% allowance free"
-msgstr "მთელი {}% ლიმიტი თავისუფალია"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% გამოყენებულია წინა დღეებში · დარჩა {}%"
-
-msgid "Available in {}"
-msgstr "ხელმისაწვდომი იქნება {}-ში"
-
-msgid "Send leaderboard report"
-msgstr "ლიდერბორდის ანგარიშის გაგზავნა"

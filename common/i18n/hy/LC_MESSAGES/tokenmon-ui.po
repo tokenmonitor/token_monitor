@@ -33,6 +33,9 @@ msgstr "Հաշվի կրեդիտներ"
 msgid "Accounts"
 msgstr "Հաշիվներ"
 
+msgid "Active days"
+msgstr "Ակտիվ օրեր"
+
 msgid "Add Key"
 msgstr "Ավելացնել բանալի"
 
@@ -44,6 +47,9 @@ msgstr "Զգուշացում {}%-ի դեպքում"
 
 msgid "Alerts"
 msgstr "Զգուշացումներ"
+
+msgid "All providers"
+msgstr "Բոլոր մատակարարները"
 
 msgid "Apr"
 msgstr "Ապր"
@@ -69,6 +75,9 @@ msgstr "Ավտո"
 msgid "Auto + Composer"
 msgstr "Ավտո + Composer"
 
+msgid "Available in {}"
+msgstr "Հասանելի կլինի {} հետո"
+
 msgid "Back"
 msgstr "Հետ"
 
@@ -80,6 +89,9 @@ msgstr "Գծերը թարմացվում են հարցումների միջև · 
 
 msgid "Bot to Bot"
 msgstr "Բոտ բոտին"
+
+msgid "Busiest day"
+msgstr "Ամենաակտիվ օրը"
 
 msgid "Cache read"
 msgstr "Քեշի ընթերցում"
@@ -234,6 +246,9 @@ msgstr "Դեկտեմբեր"
 msgid "Don't show this again"
 msgstr "Այլևս չցուցադրել"
 
+msgid "Donate"
+msgstr "Նվիրաբերել"
+
 msgid "Down {}, {}"
 msgstr "Ներքև {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "Փետրվար"
 msgid "Finish Sign-In"
 msgstr "Ավարտել մուտքը"
 
+msgid "Finished day"
+msgstr "Ավարտված օր"
+
 msgid "Finishing sign-in…"
 msgstr "Մուտքն ավարտվում է…"
 
 msgid "Finishing…"
 msgstr "Ավարտվում է…"
+
+msgid "Forecast"
+msgstr "Կանխատեսում"
 
 msgid "Forward"
 msgstr "Առաջ"
@@ -287,6 +308,9 @@ msgstr "Ուր"
 
 msgid "Friday"
 msgstr "Ուրբաթ"
+
+msgid "Full {}% allowance free"
+msgstr "Ամբողջ {}% բաժինը ազատ է"
 
 msgid "Gemini Models"
 msgstr "Gemini մոդելներ"
@@ -321,6 +345,9 @@ msgstr "Ժամական"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Ներմուծել բանալի"
+
 msgid "Input"
 msgstr "Մուտք"
 
@@ -351,8 +378,14 @@ msgstr "Հնս"
 msgid "June"
 msgstr "Հունիս"
 
+msgid "Key backups are unencrypted."
+msgstr "Բանալու պահուստային պատճենները գաղտնագրված չեն։"
+
 msgid "Key limit"
 msgstr "Բանալու սահմանաչափ"
+
+msgid "Key operation failed"
+msgstr "Բանալու գործողությունը ձախողվեց"
 
 msgid "Key spending limit"
 msgstr "Բանալու ծախսի սահմանաչափ"
@@ -360,11 +393,17 @@ msgstr "Բանալու ծախսի սահմանաչափ"
 msgid "Language"
 msgstr "Լեզու"
 
+msgid "Last 7 days"
+msgstr "Վերջին 7 օրը"
+
 msgid "Last refresh: {}"
 msgstr "Վերջին թարմացումը՝ {}"
 
 msgid "Launch at Login"
 msgstr "Գործարկել մուտքի ժամանակ"
+
+msgid "Leaderboard unavailable"
+msgstr "Վարկանիշն անհասանելի է"
 
 msgid "Light"
 msgstr "Լուսավոր"
@@ -429,8 +468,14 @@ msgstr "Ամսական"
 msgid "Monthly spend"
 msgstr "Ամսական ծախս"
 
+msgid "Most used models"
+msgstr "Ամենաշատ օգտագործվող մոդելները"
+
 msgid "Network error: {}"
 msgstr "Ցանցի սխալ՝ {}"
+
+msgid "New key"
+msgstr "Նոր բանալի"
 
 msgid "New this month"
 msgstr "Նոր այս ամիս"
@@ -443,6 +488,9 @@ msgstr "Հաջորդ շաբաթ"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Հիմա Mac-ը ձեր գաղտնաբառը կխնդրի։ Սա սովորական և անվտանգ է։ TokenMon-ը օգտագործում է Բանալիների մատանին՝ ձեր Mac-ում ներկառուցված փակ տուփը, որպեսզի պահի ձեր AI հաշիվների մուտքի տվյալները, իսկ ձեր գաղտնաբառը ապացուցում է, որ դա իրոք դուք եք։"
+
+msgid "Nickname change queued"
+msgstr "Մականվան փոփոխությունը հերթում է"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT-ի սեանսի cookie չի գտնվել։ Ավարտեք մուտքը chatgpt.com-ում, ապա սեղմեք «Գրանցել սեանսը»։"
@@ -522,6 +570,9 @@ msgstr "Միացված չէ"
 msgid "Not signed in"
 msgstr "Մուտք գործած չեք"
 
+msgid "Nothing left"
+msgstr "Ոչինչ չի մնացել"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Ծանուցել, երբ օգտագործումը գերազանցի շեմը"
 
@@ -588,6 +639,9 @@ msgstr "Տեղադրեք API բանալի (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Տեղադրեք OpenRouter API բանալի՝ գնված կրեդիտների դիմաց ծախսը հետևելու համար։"
 
+msgid "Percentile"
+msgstr "Պերսենտիլ"
+
 msgid "Previous week"
 msgstr "Նախորդ շաբաթ"
 
@@ -596,6 +650,12 @@ msgstr "Մատակարարներ"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Զգուշացման հետևած մատակարարները շարունակում են թարմացվել ֆոնում։"
+
+msgid "Public nickname"
+msgstr "Հանրային մականուն"
+
+msgid "Publish nickname?"
+msgstr "Հրապարակե՞լ մականունը։"
 
 msgid "Quit TokenMon"
 msgstr "Փակել TokenMon-ը"
@@ -624,8 +684,20 @@ msgstr "Վերաբեռնել"
 msgid "Remaining"
 msgstr "Մնացել է"
 
+msgid "Remove public nickname?"
+msgstr "Հեռացնե՞լ հանրային մականունը։"
+
 msgid "Replace API Key…"
 msgstr "Փոխարինել API բանալին…"
+
+msgid "Replace key?"
+msgstr "Փոխարինե՞լ բանալին։"
+
+msgid "Report queued"
+msgstr "Հաշվետվությունը հերթում է"
+
+msgid "Report usage every"
+msgstr "Օգտագործման հաշվետվության միջակայք"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Հարցումն արգելափակվել է բոտերից պաշտպանության ստուգմամբ (HTTP {}). Կրկին կփորձվի։"
@@ -696,6 +768,9 @@ msgstr "Պատասխանի սխալ՝ {}"
 msgid "Response too large"
 msgstr "Պատասխանը չափազանց մեծ է"
 
+msgid "Review"
+msgstr "Ստուգել"
+
 msgid "Routines"
 msgstr "Ռուտինաներ"
 
@@ -720,6 +795,12 @@ msgstr "Պահված օգտագործման սահմանաչափի զրոյաց�
 msgid "Select All"
 msgstr "Ընտրել բոլորը"
 
+msgid "Send leaderboard report"
+msgstr "Ուղարկել առաջատարների աղյուսակի հաշվետվությունը"
+
+msgid "Send now"
+msgstr "Ուղարկել հիմա"
+
 msgid "Sep"
 msgstr "Սպտ"
 
@@ -740,6 +821,12 @@ msgstr "Կարգավորումներ"
 
 msgid "Settings…"
 msgstr "Կարգավորումներ…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Կիսվե՞լ այսօրվա ամբողջ օգտագործմամբ (UTC), ներառյալ մինչև համաձայնությունը։"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Կիսվեք tokenmon.xyz-ի հետ տոքենների օրական քանակով ըստ մատակարարի և մոդելի, հավելվածի տարբերակով, հարթակով և հանրային ID-ով։"
 
 msgid "Show TokenMon"
 msgstr "Ցույց տալ TokenMon-ը"
@@ -899,6 +986,9 @@ msgstr "Համակարգ"
 
 msgid "System default"
 msgstr "Համակարգի լռելյայն"
+
+msgid "Taken by earlier days"
+msgstr "Օգտագործվել է նախորդ օրերին"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Սա OpenRouter-ի բանալու չի նման (սպասվում է sk-or-…)։"
@@ -1137,6 +1227,9 @@ msgstr "Թարմացնել մինչև {}…"
 msgid "Updates"
 msgstr "Թարմացումներ"
 
+msgid "Usage"
+msgstr "Օգտագործում"
+
 msgid "Usage Breakdown"
 msgstr "Օգտագործման բաշխում"
 
@@ -1169,6 +1262,9 @@ msgstr "Այսօր կարող եք օգտագործել մինչև {}%-ով ավ
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Այսօր կարող եք օգտագործել մինչև {}%-ով ավելի, որպեսզի բավականացնի ամբողջ շաբաթվա համար"
+
+msgid "Used"
+msgstr "Օգտագործված"
 
 msgid "Version {}"
 msgstr "Տարբերակ {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "Օգտագործված է {}%"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% մնացել է մինչև զրոյացումը՝ {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "ամսականի {}% · օրական սահմանաչափի {}%"
 
@@ -1343,6 +1442,12 @@ msgstr "նախորդ շաբաթական ֆոնդի {}%"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "շաբաթականի {}% · օրական սահմանաչափի {}%"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% օգտագործվել է նախորդ օրերին · մնացել է {}%"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% օգտագործվել է նախորդ օրերին · {}% օգտագործվել է այսօր · մնացել է {}%"
 
 msgid "{}, about {}"
 msgstr "{}, մոտ {}"
@@ -1358,6 +1463,12 @@ msgstr "{}-ժամյա պատուհան"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} տոկեն"
+
+msgid "{}B"
+msgstr "{} մլրդ"
+
+msgid "{}M"
+msgstr "{} մլն"
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Շաբաթական"
 
 msgid "← Back"
 msgstr "← Հետ"
-
-msgid "All providers"
-msgstr "Բոլոր մատակարարները"
-
-msgid "Most used models"
-msgstr "Ամենաշատ օգտագործվող մոդելները"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Կիսվեք tokenmon.xyz-ի հետ տոքենների օրական քանակով ըստ մատակարարի և մոդելի, հավելվածի տարբերակով, հարթակով և հանրային ID-ով։"
-
-msgid "Key backups are unencrypted."
-msgstr "Բանալու պահուստային պատճենները գաղտնագրված չեն։"
-
-msgid "Import key"
-msgstr "Ներմուծել բանալի"
-
-msgid "New key"
-msgstr "Նոր բանալի"
-
-msgid "Replace key?"
-msgstr "Փոխարինե՞լ բանալին։"
-
-msgid "Key operation failed"
-msgstr "Բանալու գործողությունը ձախողվեց"
-
-msgid "Donate"
-msgstr "Նվիրաբերել"
-
-msgid "Last 7 days"
-msgstr "Վերջին 7 օրը"
-
-msgid "{}M"
-msgstr "{} մլն"
-
-msgid "{}B"
-msgstr "{} մլրդ"
-
-msgid "Active days"
-msgstr "Ակտիվ օրեր"
-
-msgid "Busiest day"
-msgstr "Ամենաակտիվ օրը"
-
-msgid "Leaderboard unavailable"
-msgstr "Վարկանիշն անհասանելի է"
-
-msgid "Percentile"
-msgstr "Պերսենտիլ"
-
-msgid "Public nickname"
-msgstr "Հանրային մականուն"
-
-msgid "Review"
-msgstr "Ստուգել"
-
-msgid "Publish nickname?"
-msgstr "Հրապարակե՞լ մականունը։"
-
-msgid "Remove public nickname?"
-msgstr "Հեռացնե՞լ հանրային մականունը։"
-
-msgid "Nickname change queued"
-msgstr "Մականվան փոփոխությունը հերթում է"
-
-msgid "Report usage every"
-msgstr "Օգտագործման հաշվետվության միջակայք"
-
-msgid "Send now"
-msgstr "Ուղարկել հիմա"
-
-msgid "Report queued"
-msgstr "Հաշվետվությունը հերթում է"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Կիսվե՞լ այսօրվա ամբողջ օգտագործմամբ (UTC), ներառյալ մինչև համաձայնությունը։"
-
-msgid "Usage"
-msgstr "Օգտագործում"
-
-msgid "Forecast"
-msgstr "Կանխատեսում"
-
-msgid "Full {}% allowance free"
-msgstr "Ամբողջ {}% բաժինը ազատ է"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% օգտագործվել է նախորդ օրերին · մնացել է {}%"
-
-msgid "Available in {}"
-msgstr "Հասանելի կլինի {} հետո"
-
-msgid "Send leaderboard report"
-msgstr "Ուղարկել առաջատարների աղյուսակի հաշվետվությունը"

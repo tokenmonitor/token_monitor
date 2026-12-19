@@ -33,6 +33,9 @@ msgstr "Konta kredīts"
 msgid "Accounts"
 msgstr "Konti"
 
+msgid "Active days"
+msgstr "Aktīvās dienas"
+
 msgid "Add Key"
 msgstr "Pievienot atslēgu"
 
@@ -44,6 +47,9 @@ msgstr "Brīdināt pie {}%"
 
 msgid "Alerts"
 msgstr "Brīdinājumi"
+
+msgid "All providers"
+msgstr "Visi pakalpojumu sniedzēji"
 
 msgid "Apr"
 msgstr "apr"
@@ -69,6 +75,9 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
+msgid "Available in {}"
+msgstr "Pieejams pēc {}"
+
 msgid "Back"
 msgstr "Atpakaļ"
 
@@ -80,6 +89,9 @@ msgstr "Joslas atjaunojas starp pieprasījumiem · nedēļas kopsummas augšā"
 
 msgid "Bot to Bot"
 msgstr "Bots botam"
+
+msgid "Busiest day"
+msgstr "Aktīvākā diena"
 
 msgid "Cache read"
 msgstr "Kešatmiņas lasīšana"
@@ -234,6 +246,9 @@ msgstr "decembris"
 msgid "Don't show this again"
 msgstr "Vairs nerādīt"
 
+msgid "Donate"
+msgstr "Ziedot"
+
 msgid "Down {}, {}"
 msgstr "Samazinājums {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "februāris"
 msgid "Finish Sign-In"
 msgstr "Pabeigt pieteikšanos"
 
+msgid "Finished day"
+msgstr "Beigusies diena"
+
 msgid "Finishing sign-in…"
 msgstr "Pabeidz pieteikšanos…"
 
 msgid "Finishing…"
 msgstr "Pabeidz…"
+
+msgid "Forecast"
+msgstr "Prognoze"
 
 msgid "Forward"
 msgstr "Uz priekšu"
@@ -287,6 +308,9 @@ msgstr "Pk"
 
 msgid "Friday"
 msgstr "piektdiena"
+
+msgid "Full {}% allowance free"
+msgstr "Visa {} % kvota ir brīva"
 
 msgid "Gemini Models"
 msgstr "Gemini modeļi"
@@ -321,6 +345,9 @@ msgstr "Stundas"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Importēt atslēgu"
+
 msgid "Input"
 msgstr "Ievade"
 
@@ -351,8 +378,14 @@ msgstr "jūn"
 msgid "June"
 msgstr "jūnijs"
 
+msgid "Key backups are unencrypted."
+msgstr "Atslēgas dublējumi nav šifrēti."
+
 msgid "Key limit"
 msgstr "Atslēgas limits"
+
+msgid "Key operation failed"
+msgstr "Darbība ar atslēgu neizdevās"
 
 msgid "Key spending limit"
 msgstr "Atslēgas tēriņu limits"
@@ -360,11 +393,17 @@ msgstr "Atslēgas tēriņu limits"
 msgid "Language"
 msgstr "Valoda"
 
+msgid "Last 7 days"
+msgstr "Pēdējās 7 dienas"
+
 msgid "Last refresh: {}"
 msgstr "Pēdējais atjauninājums: {}"
 
 msgid "Launch at Login"
 msgstr "Palaist pēc pieteikšanās"
+
+msgid "Leaderboard unavailable"
+msgstr "Rangs nav pieejams"
 
 msgid "Light"
 msgstr "Gaišs"
@@ -429,8 +468,14 @@ msgstr "Mēneša"
 msgid "Monthly spend"
 msgstr "Mēneša tēriņi"
 
+msgid "Most used models"
+msgstr "Visbiežāk izmantotie modeļi"
+
 msgid "Network error: {}"
 msgstr "Tīkla kļūda: {}"
+
+msgid "New key"
+msgstr "Jauna atslēga"
 
 msgid "New this month"
 msgstr "Jauns šomēnes"
@@ -443,6 +488,9 @@ msgstr "Nākamā nedēļa"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Tagad Mac pieprasīs jūsu paroli. Tas ir normāli un droši. TokenMon izmanto Atslēgu saišķi — slēgtu kasti, kas iebūvēta jūsu Mac —, lai saglabātu jūsu MI kontu pieteikšanās datus, un jūsu parole pierāda, ka tas tiešām esat jūs."
+
+msgid "Nickname change queued"
+msgstr "Segvārda maiņa ir rindā"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT sesijas sīkfails nav atrasts. Pabeidziet pieteikšanos vietnē chatgpt.com un noklikšķiniet uz Tvert sesiju."
@@ -522,6 +570,9 @@ msgstr "Nav savienots"
 msgid "Not signed in"
 msgstr "Nav pieteicies"
 
+msgid "Nothing left"
+msgstr "Nekas nav atlicis"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Paziņot, kad lietojums pārsniedz slieksni"
 
@@ -588,6 +639,9 @@ msgstr "Ielīmējiet API atslēgu (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Ielīmējiet OpenRouter API atslēgu, lai sekotu tēriņiem pret nopirkto kredītu."
 
+msgid "Percentile"
+msgstr "Procentile"
+
 msgid "Previous week"
 msgstr "Iepriekšējā nedēļa"
 
@@ -596,6 +650,12 @@ msgstr "Pakalpojumu sniedzēji"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Pakalpojumu sniedzēji, kurus brīdinājums uzrauga, turpina atjaunoties fonā."
+
+msgid "Public nickname"
+msgstr "Publisks segvārds"
+
+msgid "Publish nickname?"
+msgstr "Publicēt segvārdu?"
 
 msgid "Quit TokenMon"
 msgstr "Iziet no TokenMon"
@@ -624,8 +684,20 @@ msgstr "Pārlādēt"
 msgid "Remaining"
 msgstr "Atlicis"
 
+msgid "Remove public nickname?"
+msgstr "Noņemt publisko segvārdu?"
+
 msgid "Replace API Key…"
 msgstr "Aizstāt API atslēgu…"
+
+msgid "Replace key?"
+msgstr "Aizstāt atslēgu?"
+
+msgid "Report queued"
+msgstr "Pārskats rindā"
+
+msgid "Report usage every"
+msgstr "Lietojuma pārskata intervāls"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Pieprasījumu bloķēja robotu aizsardzības pārbaude (HTTP {}). Tiks mēģināts vēlreiz."
@@ -696,6 +768,9 @@ msgstr "Atbildes kļūda: {}"
 msgid "Response too large"
 msgstr "Atbilde ir pārāk liela"
 
+msgid "Review"
+msgstr "Pārskatīt"
+
 msgid "Routines"
 msgstr "Rutīnas"
 
@@ -720,6 +795,12 @@ msgstr "Saglabātie lietojuma limita atiestatījumi"
 msgid "Select All"
 msgstr "Atlasīt visu"
 
+msgid "Send leaderboard report"
+msgstr "Sūtīt līderu saraksta atskaiti"
+
+msgid "Send now"
+msgstr "Sūtīt tagad"
+
 msgid "Sep"
 msgstr "sep"
 
@@ -740,6 +821,12 @@ msgstr "Iestatījumi"
 
 msgid "Settings…"
 msgstr "Iestatījumi…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Kopīgot visu šodienas lietojumu (UTC), arī pirms piekrišanas?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Kopīgojiet ar tokenmon.xyz dienas žetonu skaitu pēc pakalpojumu sniedzēja un modeļa, lietotnes versiju, platformu un publisko ID."
 
 msgid "Show TokenMon"
 msgstr "Rādīt TokenMon"
@@ -899,6 +986,9 @@ msgstr "Sistēma"
 
 msgid "System default"
 msgstr "Sistēmas noklusējums"
+
+msgid "Taken by earlier days"
+msgstr "Izmantots iepriekšējās dienās"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Tā neizskatās pēc OpenRouter atslēgas (gaidīts sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "Atjaunināt uz {}…"
 msgid "Updates"
 msgstr "Atjauninājumi"
 
+msgid "Usage"
+msgstr "Lietojums"
+
 msgid "Usage Breakdown"
 msgstr "Lietojuma sadalījums"
 
@@ -1169,6 +1262,9 @@ msgstr "Šodien varat izmantot līdz {}% vairāk, lai pietiktu līdz mēneša be
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Šodien varat izmantot līdz {}% vairāk, lai pietiktu līdz nedēļas beigām"
+
+msgid "Used"
+msgstr "Izmantots"
 
 msgid "Version {}"
 msgstr "Versija {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% izmantots"
 
+msgid "{}% left until the reset at {}"
+msgstr "Atlicis {} % līdz atiestatīšanai plkst. {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{}% no mēneša · {}% no dienas limita"
 
@@ -1343,6 +1442,12 @@ msgstr "{}% no iepriekšējās nedēļas kvotas"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{}% no nedēļas · {}% no dienas limita"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{} % izmantots iepriekšējās dienās · atlicis {} %"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{} % izmantots iepriekšējās dienās · {} % izmantots šodien · atlicis {} %"
 
 msgid "{}, about {}"
 msgstr "{}, apmēram {}"
@@ -1358,6 +1463,12 @@ msgstr "{} stundu logs"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} tokeni"
+
+msgid "{}B"
+msgstr "{} mljrd."
+
+msgid "{}M"
+msgstr "{} milj."
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Nedēļas"
 
 msgid "← Back"
 msgstr "← Atpakaļ"
-
-msgid "All providers"
-msgstr "Visi pakalpojumu sniedzēji"
-
-msgid "Most used models"
-msgstr "Visbiežāk izmantotie modeļi"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Kopīgojiet ar tokenmon.xyz dienas žetonu skaitu pēc pakalpojumu sniedzēja un modeļa, lietotnes versiju, platformu un publisko ID."
-
-msgid "Key backups are unencrypted."
-msgstr "Atslēgas dublējumi nav šifrēti."
-
-msgid "Import key"
-msgstr "Importēt atslēgu"
-
-msgid "New key"
-msgstr "Jauna atslēga"
-
-msgid "Replace key?"
-msgstr "Aizstāt atslēgu?"
-
-msgid "Key operation failed"
-msgstr "Darbība ar atslēgu neizdevās"
-
-msgid "Donate"
-msgstr "Ziedot"
-
-msgid "Last 7 days"
-msgstr "Pēdējās 7 dienas"
-
-msgid "{}M"
-msgstr "{} milj."
-
-msgid "{}B"
-msgstr "{} mljrd."
-
-msgid "Active days"
-msgstr "Aktīvās dienas"
-
-msgid "Busiest day"
-msgstr "Aktīvākā diena"
-
-msgid "Leaderboard unavailable"
-msgstr "Rangs nav pieejams"
-
-msgid "Percentile"
-msgstr "Procentile"
-
-msgid "Public nickname"
-msgstr "Publisks segvārds"
-
-msgid "Review"
-msgstr "Pārskatīt"
-
-msgid "Publish nickname?"
-msgstr "Publicēt segvārdu?"
-
-msgid "Remove public nickname?"
-msgstr "Noņemt publisko segvārdu?"
-
-msgid "Nickname change queued"
-msgstr "Segvārda maiņa ir rindā"
-
-msgid "Report usage every"
-msgstr "Lietojuma pārskata intervāls"
-
-msgid "Send now"
-msgstr "Sūtīt tagad"
-
-msgid "Report queued"
-msgstr "Pārskats rindā"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Kopīgot visu šodienas lietojumu (UTC), arī pirms piekrišanas?"
-
-msgid "Usage"
-msgstr "Lietojums"
-
-msgid "Forecast"
-msgstr "Prognoze"
-
-msgid "Full {}% allowance free"
-msgstr "Visa {} % kvota ir brīva"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{} % izmantots iepriekšējās dienās · atlicis {} %"
-
-msgid "Available in {}"
-msgstr "Pieejams pēc {}"
-
-msgid "Send leaderboard report"
-msgstr "Sūtīt līderu saraksta atskaiti"

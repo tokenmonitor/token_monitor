@@ -33,6 +33,9 @@ msgstr "Konto krediit"
 msgid "Accounts"
 msgstr "Kontod"
 
+msgid "Active days"
+msgstr "Aktiivsed päevad"
+
 msgid "Add Key"
 msgstr "Lisa võti"
 
@@ -44,6 +47,9 @@ msgstr "Teavita {}% juures"
 
 msgid "Alerts"
 msgstr "Teavitused"
+
+msgid "All providers"
+msgstr "Kõik pakkujad"
 
 msgid "Apr"
 msgstr "apr"
@@ -69,6 +75,9 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
+msgid "Available in {}"
+msgstr "Saadaval {} pärast"
+
 msgid "Back"
 msgstr "Tagasi"
 
@@ -80,6 +89,9 @@ msgstr "Ribad uuenevad päringute vahel · nädala summad ülal"
 
 msgid "Bot to Bot"
 msgstr "Bot-bot"
+
+msgid "Busiest day"
+msgstr "Kõige aktiivsem päev"
 
 msgid "Cache read"
 msgstr "Vahemälu lugemine"
@@ -234,6 +246,9 @@ msgstr "detsember"
 msgid "Don't show this again"
 msgstr "Ära näita uuesti"
 
+msgid "Donate"
+msgstr "Anneta"
+
 msgid "Down {}, {}"
 msgstr "Alla {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "veebruar"
 msgid "Finish Sign-In"
 msgstr "Lõpeta sisselogimine"
 
+msgid "Finished day"
+msgstr "Lõppenud päev"
+
 msgid "Finishing sign-in…"
 msgstr "Sisselogimise lõpetamine…"
 
 msgid "Finishing…"
 msgstr "Lõpetamine…"
+
+msgid "Forecast"
+msgstr "Prognoos"
 
 msgid "Forward"
 msgstr "Edasi"
@@ -287,6 +308,9 @@ msgstr "R"
 
 msgid "Friday"
 msgstr "reede"
+
+msgid "Full {}% allowance free"
+msgstr "Kogu {}% limiit on vaba"
 
 msgid "Gemini Models"
 msgstr "Gemini mudelid"
@@ -321,6 +345,9 @@ msgstr "Tunnipõhine"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Impordi võti"
+
 msgid "Input"
 msgstr "Sisend"
 
@@ -351,8 +378,14 @@ msgstr "juuni"
 msgid "June"
 msgstr "juuni"
 
+msgid "Key backups are unencrypted."
+msgstr "Võtme varukoopiad ei ole krüptitud."
+
 msgid "Key limit"
 msgstr "Võtme limiit"
+
+msgid "Key operation failed"
+msgstr "Võtmetoiming nurjus"
 
 msgid "Key spending limit"
 msgstr "Võtme kulutuslimiit"
@@ -360,11 +393,17 @@ msgstr "Võtme kulutuslimiit"
 msgid "Language"
 msgstr "Keel"
 
+msgid "Last 7 days"
+msgstr "Viimased 7 päeva"
+
 msgid "Last refresh: {}"
 msgstr "Viimane värskendus: {}"
 
 msgid "Launch at Login"
 msgstr "Käivita sisselogimisel"
+
+msgid "Leaderboard unavailable"
+msgstr "Edetabel pole saadaval"
 
 msgid "Light"
 msgstr "Hele"
@@ -429,8 +468,14 @@ msgstr "Igakuine"
 msgid "Monthly spend"
 msgstr "Kuukulu"
 
+msgid "Most used models"
+msgstr "Enim kasutatud mudelid"
+
 msgid "Network error: {}"
 msgstr "Võrguviga: {}"
+
+msgid "New key"
+msgstr "Uus võti"
 
 msgid "New this month"
 msgstr "Uus sel kuul"
@@ -443,6 +488,9 @@ msgstr "Järgmine nädal"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Nüüd küsib Mac sinu parooli. See on tavaline ja turvaline. TokenMon kasutab Võtmehoidjat, Maci sisseehitatud lukustatud kasti, et salvestada sinu tehisintellekti kontode sisselogimisandmeid, ja sinu parool tõendab, et see oled tõesti sina."
+
+msgid "Nickname change queued"
+msgstr "Hüüdnime muutmine on järjekorras"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT seansiküpsist ei leitud. Lõpetage sisselogimine aadressil chatgpt.com ja klõpsake siis nuppu Jäädvusta seanss."
@@ -522,6 +570,9 @@ msgstr "Ühendamata"
 msgid "Not signed in"
 msgstr "Pole sisse logitud"
 
+msgid "Nothing left"
+msgstr "Midagi pole alles"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Teavita, kui kasutus ületab läve"
 
@@ -588,6 +639,9 @@ msgstr "Kleepige API võti (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Kleepige OpenRouteri API võti, et jälgida kulu ostetud krediidi suhtes."
 
+msgid "Percentile"
+msgstr "Protsentiil"
+
 msgid "Previous week"
 msgstr "Eelmine nädal"
 
@@ -596,6 +650,12 @@ msgstr "Teenusepakkujad"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Teavituse jälgitavad teenusepakkujad värskenduvad taustal edasi."
+
+msgid "Public nickname"
+msgstr "Avalik hüüdnimi"
+
+msgid "Publish nickname?"
+msgstr "Kas avaldada hüüdnimi?"
 
 msgid "Quit TokenMon"
 msgstr "Välju TokenMonist"
@@ -624,8 +684,20 @@ msgstr "Laadi uuesti"
 msgid "Remaining"
 msgstr "Järel"
 
+msgid "Remove public nickname?"
+msgstr "Kas eemaldada avalik hüüdnimi?"
+
 msgid "Replace API Key…"
 msgstr "Asenda API võti…"
+
+msgid "Replace key?"
+msgstr "Kas asendada võti?"
+
+msgid "Report queued"
+msgstr "Aruanne on järjekorras"
+
+msgid "Report usage every"
+msgstr "Kasutusaruande intervall"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Päringu blokeeris robotikaitse kontroll (HTTP {}). Proovitakse uuesti."
@@ -696,6 +768,9 @@ msgstr "Vastuse viga: {}"
 msgid "Response too large"
 msgstr "Vastus on liiga suur"
 
+msgid "Review"
+msgstr "Vaata üle"
+
 msgid "Routines"
 msgstr "Rutiinid"
 
@@ -720,6 +795,12 @@ msgstr "Salvestatud kasutuslimiidi lähtestused"
 msgid "Select All"
 msgstr "Vali kõik"
 
+msgid "Send leaderboard report"
+msgstr "Saada edetabeli aruanne"
+
+msgid "Send now"
+msgstr "Saada kohe"
+
 msgid "Sep"
 msgstr "sept"
 
@@ -740,6 +821,12 @@ msgstr "Seaded"
 
 msgid "Settings…"
 msgstr "Seaded…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Kas jagada kogu tänast kasutust (UTC), ka enne nõusoleku andmist?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Jaga saidiga tokenmon.xyz päevaseid tokenite arve teenusepakkuja ja mudeli kaupa, rakenduse versiooni, platvormi ja avalikku ID-d."
 
 msgid "Show TokenMon"
 msgstr "Kuva TokenMon"
@@ -899,6 +986,9 @@ msgstr "Süsteem"
 
 msgid "System default"
 msgstr "Süsteemi vaikeväärtus"
+
+msgid "Taken by earlier days"
+msgstr "Kasutatud varasematel päevadel"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "See ei näi olevat OpenRouteri võti (oodati sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "Värskenda versioonile {}…"
 msgid "Updates"
 msgstr "Värskendused"
 
+msgid "Usage"
+msgstr "Kasutus"
+
 msgid "Usage Breakdown"
 msgstr "Kasutuse jaotus"
 
@@ -1169,6 +1262,9 @@ msgstr "Kasutage täna kuni {}% rohkem, et kuu lõpuni jaguks"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Kasutage täna kuni {}% rohkem, et nädala lõpuni jaguks"
+
+msgid "Used"
+msgstr "Kasutatud"
 
 msgid "Version {}"
 msgstr "Versioon {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% kasutatud"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% alles kuni lähtestumiseni kell {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{}% kuu limiidist · {}% päevalimiidist"
 
@@ -1343,6 +1442,12 @@ msgstr "{}% eelmisest nädalakvoodist"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{}% nädala limiidist · {}% päevalimiidist"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% kasutatud varasematel päevadel · {}% alles"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% kasutatud varasematel päevadel · {}% kasutatud täna · {}% alles"
 
 msgid "{}, about {}"
 msgstr "{}, umbes {}"
@@ -1358,6 +1463,12 @@ msgstr "{}-tunnine aken"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} tokenit"
+
+msgid "{}B"
+msgstr "{} mld"
+
+msgid "{}M"
+msgstr "{} mln"
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Nädalane"
 
 msgid "← Back"
 msgstr "← Tagasi"
-
-msgid "All providers"
-msgstr "Kõik pakkujad"
-
-msgid "Most used models"
-msgstr "Enim kasutatud mudelid"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Jaga saidiga tokenmon.xyz päevaseid tokenite arve teenusepakkuja ja mudeli kaupa, rakenduse versiooni, platvormi ja avalikku ID-d."
-
-msgid "Key backups are unencrypted."
-msgstr "Võtme varukoopiad ei ole krüptitud."
-
-msgid "Import key"
-msgstr "Impordi võti"
-
-msgid "New key"
-msgstr "Uus võti"
-
-msgid "Replace key?"
-msgstr "Kas asendada võti?"
-
-msgid "Key operation failed"
-msgstr "Võtmetoiming nurjus"
-
-msgid "Donate"
-msgstr "Anneta"
-
-msgid "Last 7 days"
-msgstr "Viimased 7 päeva"
-
-msgid "{}M"
-msgstr "{} mln"
-
-msgid "{}B"
-msgstr "{} mld"
-
-msgid "Active days"
-msgstr "Aktiivsed päevad"
-
-msgid "Busiest day"
-msgstr "Kõige aktiivsem päev"
-
-msgid "Leaderboard unavailable"
-msgstr "Edetabel pole saadaval"
-
-msgid "Percentile"
-msgstr "Protsentiil"
-
-msgid "Public nickname"
-msgstr "Avalik hüüdnimi"
-
-msgid "Review"
-msgstr "Vaata üle"
-
-msgid "Publish nickname?"
-msgstr "Kas avaldada hüüdnimi?"
-
-msgid "Remove public nickname?"
-msgstr "Kas eemaldada avalik hüüdnimi?"
-
-msgid "Nickname change queued"
-msgstr "Hüüdnime muutmine on järjekorras"
-
-msgid "Report usage every"
-msgstr "Kasutusaruande intervall"
-
-msgid "Send now"
-msgstr "Saada kohe"
-
-msgid "Report queued"
-msgstr "Aruanne on järjekorras"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Kas jagada kogu tänast kasutust (UTC), ka enne nõusoleku andmist?"
-
-msgid "Usage"
-msgstr "Kasutus"
-
-msgid "Forecast"
-msgstr "Prognoos"
-
-msgid "Full {}% allowance free"
-msgstr "Kogu {}% limiit on vaba"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% kasutatud varasematel päevadel · {}% alles"
-
-msgid "Available in {}"
-msgstr "Saadaval {} pärast"
-
-msgid "Send leaderboard report"
-msgstr "Saada edetabeli aruanne"

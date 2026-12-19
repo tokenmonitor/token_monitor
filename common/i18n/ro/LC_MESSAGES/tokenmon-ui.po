@@ -33,6 +33,9 @@ msgstr "Credite cont"
 msgid "Accounts"
 msgstr "Conturi"
 
+msgid "Active days"
+msgstr "Zile active"
+
 msgid "Add Key"
 msgstr "Adaugă cheia"
 
@@ -44,6 +47,9 @@ msgstr "Alertă la {}%"
 
 msgid "Alerts"
 msgstr "Alerte"
+
+msgid "All providers"
+msgstr "Toți furnizorii"
 
 msgid "Apr"
 msgstr "Apr"
@@ -69,6 +75,9 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
+msgid "Available in {}"
+msgstr "Disponibil în {}"
+
 msgid "Back"
 msgstr "Înapoi"
 
@@ -80,6 +89,9 @@ msgstr "Barele se actualizează între interogări · totalurile săptămânii m
 
 msgid "Bot to Bot"
 msgstr "Bot la bot"
+
+msgid "Busiest day"
+msgstr "Cea mai activă zi"
 
 msgid "Cache read"
 msgstr "Citire din cache"
@@ -234,6 +246,9 @@ msgstr "decembrie"
 msgid "Don't show this again"
 msgstr "Nu mai afișa"
 
+msgid "Donate"
+msgstr "Donează"
+
 msgid "Down {}, {}"
 msgstr "Scădere {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "februarie"
 msgid "Finish Sign-In"
 msgstr "Finalizează conectarea"
 
+msgid "Finished day"
+msgstr "Zi încheiată"
+
 msgid "Finishing sign-in…"
 msgstr "Se finalizează conectarea…"
 
 msgid "Finishing…"
 msgstr "Se finalizează…"
+
+msgid "Forecast"
+msgstr "Prognoză"
 
 msgid "Forward"
 msgstr "Înainte"
@@ -287,6 +308,9 @@ msgstr "Vin"
 
 msgid "Friday"
 msgstr "vineri"
+
+msgid "Full {}% allowance free"
+msgstr "Întreaga alocare de {}% este liberă"
 
 msgid "Gemini Models"
 msgstr "Modele Gemini"
@@ -321,6 +345,9 @@ msgstr "Orar"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Importă cheia"
+
 msgid "Input"
 msgstr "Intrare"
 
@@ -351,8 +378,14 @@ msgstr "Iun"
 msgid "June"
 msgstr "iunie"
 
+msgid "Key backups are unencrypted."
+msgstr "Copiile cheii nu sunt criptate."
+
 msgid "Key limit"
 msgstr "Limita cheii"
+
+msgid "Key operation failed"
+msgstr "Operația cu cheia a eșuat"
 
 msgid "Key spending limit"
 msgstr "Limita de cheltuieli a cheii"
@@ -360,11 +393,17 @@ msgstr "Limita de cheltuieli a cheii"
 msgid "Language"
 msgstr "Limbă"
 
+msgid "Last 7 days"
+msgstr "Ultimele 7 zile"
+
 msgid "Last refresh: {}"
 msgstr "Ultima reîmprospătare: {}"
 
 msgid "Launch at Login"
 msgstr "Pornește la autentificare"
+
+msgid "Leaderboard unavailable"
+msgstr "Clasament indisponibil"
 
 msgid "Light"
 msgstr "Luminos"
@@ -429,8 +468,14 @@ msgstr "Lunar"
 msgid "Monthly spend"
 msgstr "Cheltuieli lunare"
 
+msgid "Most used models"
+msgstr "Cele mai utilizate modele"
+
 msgid "Network error: {}"
 msgstr "Eroare de rețea: {}"
+
+msgid "New key"
+msgstr "Cheie nouă"
 
 msgid "New this month"
 msgstr "Nou luna aceasta"
@@ -443,6 +488,9 @@ msgstr "Săptămâna viitoare"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "În continuare, Mac-ul îți va cere parola. Este normal și sigur. TokenMon folosește Breloul, o casetă încuiată integrată în Mac, ca să salveze datele de conectare ale conturilor tale AI, iar parola ta dovedește că ești chiar tu."
+
+msgid "Nickname change queued"
+msgstr "Schimbarea pseudonimului este în așteptare"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "Nu s-a găsit cookie-ul de sesiune ChatGPT. Finalizați conectarea pe chatgpt.com, apoi faceți clic pe Capturează sesiunea."
@@ -522,6 +570,9 @@ msgstr "Neconectat"
 msgid "Not signed in"
 msgstr "Neautentificat"
 
+msgid "Nothing left"
+msgstr "Nu a mai rămas nimic"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Notifică când utilizarea depășește pragul"
 
@@ -588,6 +639,9 @@ msgstr "Lipiți o cheie API (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Lipiți o cheie API OpenRouter pentru a urmări cheltuielile față de creditele achiziționate."
 
+msgid "Percentile"
+msgstr "Percentilă"
+
 msgid "Previous week"
 msgstr "Săptămâna trecută"
 
@@ -596,6 +650,12 @@ msgstr "Furnizori"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Furnizorii urmăriți de alertă continuă să se actualizeze în fundal."
+
+msgid "Public nickname"
+msgstr "Pseudonim public"
+
+msgid "Publish nickname?"
+msgstr "Publici pseudonimul?"
 
 msgid "Quit TokenMon"
 msgstr "Închide TokenMon"
@@ -624,8 +684,20 @@ msgstr "Reîncarcă"
 msgid "Remaining"
 msgstr "Rămas"
 
+msgid "Remove public nickname?"
+msgstr "Elimini pseudonimul public?"
+
 msgid "Replace API Key…"
 msgstr "Înlocuiește cheia API…"
+
+msgid "Replace key?"
+msgstr "Înlocuiești cheia?"
+
+msgid "Report queued"
+msgstr "Raport în așteptare"
+
+msgid "Report usage every"
+msgstr "Raportează utilizarea la fiecare"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "Cererea a fost blocată de o verificare anti-bot (HTTP {}). Se reîncearcă."
@@ -696,6 +768,9 @@ msgstr "Eroare de răspuns: {}"
 msgid "Response too large"
 msgstr "Răspuns prea mare"
 
+msgid "Review"
+msgstr "Verifică"
+
 msgid "Routines"
 msgstr "Rutine"
 
@@ -720,6 +795,12 @@ msgstr "Resetări salvate ale limitei de utilizare"
 msgid "Select All"
 msgstr "Selectează tot"
 
+msgid "Send leaderboard report"
+msgstr "Trimite raportul pentru clasament"
+
+msgid "Send now"
+msgstr "Trimite acum"
+
 msgid "Sep"
 msgstr "Sep"
 
@@ -740,6 +821,12 @@ msgstr "Setări"
 
 msgid "Settings…"
 msgstr "Setări…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Partajezi toată utilizarea de azi (UTC), inclusiv cea de dinainte de a-ți da acordul?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Trimite către tokenmon.xyz numărul zilnic de tokenuri pe furnizor și model, versiunea aplicației, platforma și ID-ul public."
 
 msgid "Show TokenMon"
 msgstr "Afișează TokenMon"
@@ -899,6 +986,9 @@ msgstr "Sistem"
 
 msgid "System default"
 msgstr "Implicit sistem"
+
+msgid "Taken by earlier days"
+msgstr "Folosit în zilele anterioare"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Aceasta nu pare o cheie OpenRouter (se aștepta sk-or-…)."
@@ -1137,6 +1227,9 @@ msgstr "Actualizează la {}…"
 msgid "Updates"
 msgstr "Actualizări"
 
+msgid "Usage"
+msgstr "Utilizare"
+
 msgid "Usage Breakdown"
 msgstr "Detaliere utilizare"
 
@@ -1169,6 +1262,9 @@ msgstr "Puteți folosi astăzi până la {}% în plus pentru a ajunge pe toată 
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Puteți folosi astăzi până la {}% în plus pentru a ajunge pe toată săptămâna"
+
+msgid "Used"
+msgstr "Folosit"
 
 msgid "Version {}"
 msgstr "Versiunea {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "{}% folosit"
 
+msgid "{}% left until the reset at {}"
+msgstr "{}% rămas până la resetarea de la {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "{}% din cel lunar · {}% din alocația zilnică"
 
@@ -1343,6 +1442,12 @@ msgstr "{}% din grupul săptămânal anterior"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "{}% din cel săptămânal · {}% din alocația zilnică"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "{}% folosit în zilele anterioare · {}% rămas"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "{}% folosit în zilele anterioare · {}% folosit azi · {}% rămas"
 
 msgid "{}, about {}"
 msgstr "{}, aprox. {}"
@@ -1358,6 +1463,12 @@ msgstr "Fereastră de {} ore"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} tokenuri"
+
+msgid "{}B"
+msgstr "{} mld."
+
+msgid "{}M"
+msgstr "{} mil."
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Săptămânal"
 
 msgid "← Back"
 msgstr "← Înapoi"
-
-msgid "All providers"
-msgstr "Toți furnizorii"
-
-msgid "Most used models"
-msgstr "Cele mai utilizate modele"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Trimite către tokenmon.xyz numărul zilnic de tokenuri pe furnizor și model, versiunea aplicației, platforma și ID-ul public."
-
-msgid "Key backups are unencrypted."
-msgstr "Copiile cheii nu sunt criptate."
-
-msgid "Import key"
-msgstr "Importă cheia"
-
-msgid "New key"
-msgstr "Cheie nouă"
-
-msgid "Replace key?"
-msgstr "Înlocuiești cheia?"
-
-msgid "Key operation failed"
-msgstr "Operația cu cheia a eșuat"
-
-msgid "Donate"
-msgstr "Donează"
-
-msgid "Last 7 days"
-msgstr "Ultimele 7 zile"
-
-msgid "{}M"
-msgstr "{} mil."
-
-msgid "{}B"
-msgstr "{} mld."
-
-msgid "Active days"
-msgstr "Zile active"
-
-msgid "Busiest day"
-msgstr "Cea mai activă zi"
-
-msgid "Leaderboard unavailable"
-msgstr "Clasament indisponibil"
-
-msgid "Percentile"
-msgstr "Percentilă"
-
-msgid "Public nickname"
-msgstr "Pseudonim public"
-
-msgid "Review"
-msgstr "Verifică"
-
-msgid "Publish nickname?"
-msgstr "Publici pseudonimul?"
-
-msgid "Remove public nickname?"
-msgstr "Elimini pseudonimul public?"
-
-msgid "Nickname change queued"
-msgstr "Schimbarea pseudonimului este în așteptare"
-
-msgid "Report usage every"
-msgstr "Raportează utilizarea la fiecare"
-
-msgid "Send now"
-msgstr "Trimite acum"
-
-msgid "Report queued"
-msgstr "Raport în așteptare"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Partajezi toată utilizarea de azi (UTC), inclusiv cea de dinainte de a-ți da acordul?"
-
-msgid "Usage"
-msgstr "Utilizare"
-
-msgid "Forecast"
-msgstr "Prognoză"
-
-msgid "Full {}% allowance free"
-msgstr "Întreaga alocare de {}% este liberă"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "{}% folosit în zilele anterioare · {}% rămas"
-
-msgid "Available in {}"
-msgstr "Disponibil în {}"
-
-msgid "Send leaderboard report"
-msgstr "Trimite raportul pentru clasament"

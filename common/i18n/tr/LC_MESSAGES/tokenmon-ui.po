@@ -33,6 +33,9 @@ msgstr "Hesap kredisi"
 msgid "Accounts"
 msgstr "Hesaplar"
 
+msgid "Active days"
+msgstr "Etkin günler"
+
 msgid "Add Key"
 msgstr "Anahtar Ekle"
 
@@ -44,6 +47,9 @@ msgstr "%{} olduğunda uyar"
 
 msgid "Alerts"
 msgstr "Uyarılar"
+
+msgid "All providers"
+msgstr "Tüm sağlayıcılar"
 
 msgid "Apr"
 msgstr "Nis"
@@ -69,6 +75,9 @@ msgstr "Otomatik"
 msgid "Auto + Composer"
 msgstr "Otomatik + Composer"
 
+msgid "Available in {}"
+msgstr "{} sonra kullanılabilir"
+
 msgid "Back"
 msgstr "Geri"
 
@@ -80,6 +89,9 @@ msgstr "Çubuklar yoklamalar arasında güncellenir · hafta toplamları yukarı
 
 msgid "Bot to Bot"
 msgstr "Bottan Bota"
+
+msgid "Busiest day"
+msgstr "En yoğun gün"
 
 msgid "Cache read"
 msgstr "Önbellek okuma"
@@ -234,6 +246,9 @@ msgstr "Aralık"
 msgid "Don't show this again"
 msgstr "Bir daha gösterme"
 
+msgid "Donate"
+msgstr "Bağış yap"
+
 msgid "Down {}, {}"
 msgstr "Aşağı {}, {}"
 
@@ -270,11 +285,17 @@ msgstr "Şubat"
 msgid "Finish Sign-In"
 msgstr "Oturum Açmayı Bitir"
 
+msgid "Finished day"
+msgstr "Biten gün"
+
 msgid "Finishing sign-in…"
 msgstr "Oturum açma tamamlanıyor…"
 
 msgid "Finishing…"
 msgstr "Tamamlanıyor…"
+
+msgid "Forecast"
+msgstr "Tahmin"
 
 msgid "Forward"
 msgstr "İleri"
@@ -287,6 +308,9 @@ msgstr "Cum"
 
 msgid "Friday"
 msgstr "Cuma"
+
+msgid "Full {}% allowance free"
+msgstr "Tüm %{} hak boş"
 
 msgid "Gemini Models"
 msgstr "Gemini modelleri"
@@ -321,6 +345,9 @@ msgstr "Saatlik"
 msgid "Imagine"
 msgstr "Imagine"
 
+msgid "Import key"
+msgstr "Anahtarı içe aktar"
+
 msgid "Input"
 msgstr "Girdi"
 
@@ -351,8 +378,14 @@ msgstr "Haz"
 msgid "June"
 msgstr "Haziran"
 
+msgid "Key backups are unencrypted."
+msgstr "Anahtar yedekleri şifrelenmez."
+
 msgid "Key limit"
 msgstr "Anahtar sınırı"
+
+msgid "Key operation failed"
+msgstr "Anahtar işlemi başarısız"
 
 msgid "Key spending limit"
 msgstr "Anahtar harcama sınırı"
@@ -360,11 +393,17 @@ msgstr "Anahtar harcama sınırı"
 msgid "Language"
 msgstr "Dil"
 
+msgid "Last 7 days"
+msgstr "Son 7 gün"
+
 msgid "Last refresh: {}"
 msgstr "Son yenileme: {}"
 
 msgid "Launch at Login"
 msgstr "Oturum Açıldığında Başlat"
+
+msgid "Leaderboard unavailable"
+msgstr "Sıralama kullanılamıyor"
 
 msgid "Light"
 msgstr "Açık"
@@ -429,8 +468,14 @@ msgstr "Aylık"
 msgid "Monthly spend"
 msgstr "Aylık harcama"
 
+msgid "Most used models"
+msgstr "En çok kullanılan modeller"
+
 msgid "Network error: {}"
 msgstr "Ağ hatası: {}"
+
+msgid "New key"
+msgstr "Yeni anahtar"
 
 msgid "New this month"
 msgstr "Bu ay yeni"
@@ -443,6 +488,9 @@ msgstr "Gelecek hafta"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Şimdi Mac'iniz parolanızı isteyecek. Bu normal ve güvenlidir. TokenMon, yapay zekâ hesaplarınızın giriş bilgilerini kaydetmek için Mac'inizin içindeki kilitli bir kasa olan Anahtar Zinciri'ni kullanır ve parolanız gerçekten siz olduğunuzu kanıtlar."
+
+msgid "Nickname change queued"
+msgstr "Takma ad değişikliği sıraya alındı"
 
 msgid "No ChatGPT session cookie found. Finish signing in to chatgpt.com, then click Capture Session."
 msgstr "ChatGPT oturum çerezi bulunamadı. chatgpt.com'da oturum açmayı tamamlayın, ardından Oturumu Yakala'ya tıklayın."
@@ -522,6 +570,9 @@ msgstr "Bağlı değil"
 msgid "Not signed in"
 msgstr "Oturum açılmadı"
 
+msgid "Nothing left"
+msgstr "Hiçbir şey kalmadı"
+
 msgid "Notify when usage exceeds threshold"
 msgstr "Kullanım eşiği aştığında bildir"
 
@@ -588,6 +639,9 @@ msgstr "Bir API anahtarı yapıştırın (sk-or-v1-…)"
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr "Satın aldığınız kredilere karşı harcamayı izlemek için bir OpenRouter API anahtarı yapıştırın."
 
+msgid "Percentile"
+msgstr "Yüzdelik dilim"
+
 msgid "Previous week"
 msgstr "Önceki hafta"
 
@@ -596,6 +650,12 @@ msgstr "Sağlayıcılar"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Uyarının izlediği sağlayıcılar arka planda yenilenmeye devam eder."
+
+msgid "Public nickname"
+msgstr "Herkese açık takma ad"
+
+msgid "Publish nickname?"
+msgstr "Takma ad yayımlansın mı?"
 
 msgid "Quit TokenMon"
 msgstr "TokenMon'dan Çık"
@@ -624,8 +684,20 @@ msgstr "Yeniden yükle"
 msgid "Remaining"
 msgstr "Kalan"
 
+msgid "Remove public nickname?"
+msgstr "Herkese açık takma ad kaldırılsın mı?"
+
 msgid "Replace API Key…"
 msgstr "API Anahtarını Değiştir…"
+
+msgid "Replace key?"
+msgstr "Anahtar değiştirilsin mi?"
+
+msgid "Report queued"
+msgstr "Rapor sıraya alındı"
+
+msgid "Report usage every"
+msgstr "Kullanım raporu aralığı"
 
 msgid "Request blocked by a bot-protection check (HTTP {}). Retrying."
 msgstr "İstek, bot koruması denetimi tarafından engellendi (HTTP {}). Yeniden denenecek."
@@ -696,6 +768,9 @@ msgstr "Yanıt hatası: {}"
 msgid "Response too large"
 msgstr "Yanıt çok büyük"
 
+msgid "Review"
+msgstr "İncele"
+
 msgid "Routines"
 msgstr "Rutinler"
 
@@ -720,6 +795,12 @@ msgstr "Kaydedilen kullanım sınırı sıfırlamaları"
 msgid "Select All"
 msgstr "Tümünü Seç"
 
+msgid "Send leaderboard report"
+msgstr "Lider tablosu raporunu gönder"
+
+msgid "Send now"
+msgstr "Şimdi gönder"
+
 msgid "Sep"
 msgstr "Eyl"
 
@@ -740,6 +821,12 @@ msgstr "Ayarlar"
 
 msgid "Settings…"
 msgstr "Ayarlar…"
+
+msgid "Share all of today’s UTC usage, including before you opted in?"
+msgstr "Onayınızdan öncesi de dahil olmak üzere bugünkü tüm kullanım (UTC) paylaşılsın mı?"
+
+msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
+msgstr "Sağlayıcıya ve modele göre günlük token sayılarını, uygulama sürümünü, platformu ve herkese açık kimliği tokenmon.xyz ile paylaşın."
 
 msgid "Show TokenMon"
 msgstr "TokenMon'u Göster"
@@ -899,6 +986,9 @@ msgstr "Sistem"
 
 msgid "System default"
 msgstr "Sistem varsayılanı"
+
+msgid "Taken by earlier days"
+msgstr "Önceki günlerde kullanılan"
 
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Bu bir OpenRouter anahtarına benzemiyor (sk-or-… bekleniyordu)."
@@ -1137,6 +1227,9 @@ msgstr "{} Sürümüne Güncelle…"
 msgid "Updates"
 msgstr "Güncellemeler"
 
+msgid "Usage"
+msgstr "Kullanım"
+
 msgid "Usage Breakdown"
 msgstr "Kullanım Dökümü"
 
@@ -1169,6 +1262,9 @@ msgstr "Tüm ay yetmesi için bugün %{} daha fazla kullanabilirsiniz"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Tüm hafta yetmesi için bugün %{} daha fazla kullanabilirsiniz"
+
+msgid "Used"
+msgstr "Kullanılan"
 
 msgid "Version {}"
 msgstr "Sürüm {}"
@@ -1332,6 +1428,9 @@ msgstr "{} · ≈ {}"
 msgid "{}% Used"
 msgstr "%{} Kullanıldı"
 
+msgid "{}% left until the reset at {}"
+msgstr "%{} kaldı, sıfırlanma: {}"
+
 msgid "{}% of monthly · {}% of daily allowance"
 msgstr "Aylığın %{} · günlük payın %{}"
 
@@ -1343,6 +1442,12 @@ msgstr "Önceki haftalık havuzun %{}"
 
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr "Haftalığın %{} · günlük payın %{}"
+
+msgid "{}% used by earlier days · {}% left"
+msgstr "Önceki günlerde %{} kullanıldı · %{} kaldı"
+
+msgid "{}% used by earlier days · {}% used today · {}% left"
+msgstr "Önceki günlerde %{} kullanıldı · bugün %{} kullanıldı · %{} kaldı"
 
 msgid "{}, about {}"
 msgstr "{}, yaklaşık {}"
@@ -1358,6 +1463,12 @@ msgstr "{} Saatlik Pencere"
 
 msgid "{}: {} tokens"
 msgstr "{}: {} token"
+
+msgid "{}B"
+msgstr "{} Mr"
+
+msgid "{}M"
+msgstr "{} Mn"
 
 msgid "{}a"
 msgstr "{}a"
@@ -1379,96 +1490,3 @@ msgstr "— Haftalık"
 
 msgid "← Back"
 msgstr "← Geri"
-
-msgid "All providers"
-msgstr "Tüm sağlayıcılar"
-
-msgid "Most used models"
-msgstr "En çok kullanılan modeller"
-
-msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
-msgstr "Sağlayıcıya ve modele göre günlük token sayılarını, uygulama sürümünü, platformu ve herkese açık kimliği tokenmon.xyz ile paylaşın."
-
-msgid "Key backups are unencrypted."
-msgstr "Anahtar yedekleri şifrelenmez."
-
-msgid "Import key"
-msgstr "Anahtarı içe aktar"
-
-msgid "New key"
-msgstr "Yeni anahtar"
-
-msgid "Replace key?"
-msgstr "Anahtar değiştirilsin mi?"
-
-msgid "Key operation failed"
-msgstr "Anahtar işlemi başarısız"
-
-msgid "Donate"
-msgstr "Bağış yap"
-
-msgid "Last 7 days"
-msgstr "Son 7 gün"
-
-msgid "{}M"
-msgstr "{} Mn"
-
-msgid "{}B"
-msgstr "{} Mr"
-
-msgid "Active days"
-msgstr "Etkin günler"
-
-msgid "Busiest day"
-msgstr "En yoğun gün"
-
-msgid "Leaderboard unavailable"
-msgstr "Sıralama kullanılamıyor"
-
-msgid "Percentile"
-msgstr "Yüzdelik dilim"
-
-msgid "Public nickname"
-msgstr "Herkese açık takma ad"
-
-msgid "Review"
-msgstr "İncele"
-
-msgid "Publish nickname?"
-msgstr "Takma ad yayımlansın mı?"
-
-msgid "Remove public nickname?"
-msgstr "Herkese açık takma ad kaldırılsın mı?"
-
-msgid "Nickname change queued"
-msgstr "Takma ad değişikliği sıraya alındı"
-
-msgid "Report usage every"
-msgstr "Kullanım raporu aralığı"
-
-msgid "Send now"
-msgstr "Şimdi gönder"
-
-msgid "Report queued"
-msgstr "Rapor sıraya alındı"
-
-msgid "Share all of today’s UTC usage, including before you opted in?"
-msgstr "Onayınızdan öncesi de dahil olmak üzere bugünkü tüm kullanım (UTC) paylaşılsın mı?"
-
-msgid "Usage"
-msgstr "Kullanım"
-
-msgid "Forecast"
-msgstr "Tahmin"
-
-msgid "Full {}% allowance free"
-msgstr "Tüm %{} hak boş"
-
-msgid "{}% used by earlier days · {}% left"
-msgstr "Önceki günlerde %{} kullanıldı · %{} kaldı"
-
-msgid "Available in {}"
-msgstr "{} sonra kullanılabilir"
-
-msgid "Send leaderboard report"
-msgstr "Lider tablosu raporunu gönder"
