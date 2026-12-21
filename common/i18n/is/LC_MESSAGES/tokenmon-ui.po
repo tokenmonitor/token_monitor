@@ -75,9 +75,6 @@ msgstr "Sjálfvirkt"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
-msgid "Available in {}"
-msgstr "Í boði eftir {}"
-
 msgid "Back"
 msgstr "Til baka"
 
@@ -401,6 +398,9 @@ msgstr "Síðasta uppfærsla: {}"
 
 msgid "Launch at Login"
 msgstr "Ræsa við innskráningu"
+
+msgid "Leaderboard"
+msgstr "Stigatafla"
 
 msgid "Leaderboard unavailable"
 msgstr "Stigatafla ekki tiltæk"
@@ -794,9 +794,6 @@ msgstr "Vistaðar endurstillingar notkunarmarka"
 
 msgid "Select All"
 msgstr "Velja allt"
-
-msgid "Send leaderboard report"
-msgstr "Senda skýrslu á stigatöflu"
 
 msgid "Send now"
 msgstr "Senda núna"

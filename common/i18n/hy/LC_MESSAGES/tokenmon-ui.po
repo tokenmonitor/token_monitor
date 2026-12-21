@@ -75,9 +75,6 @@ msgstr "Ավտո"
 msgid "Auto + Composer"
 msgstr "Ավտո + Composer"
 
-msgid "Available in {}"
-msgstr "Հասանելի կլինի {} հետո"
-
 msgid "Back"
 msgstr "Հետ"
 
@@ -401,6 +398,9 @@ msgstr "Վերջին թարմացումը՝ {}"
 
 msgid "Launch at Login"
 msgstr "Գործարկել մուտքի ժամանակ"
+
+msgid "Leaderboard"
+msgstr "Վարկանիշային աղյուսակ"
 
 msgid "Leaderboard unavailable"
 msgstr "Վարկանիշն անհասանելի է"
@@ -794,9 +794,6 @@ msgstr "Պահված օգտագործման սահմանաչափի զրոյաց�
 
 msgid "Select All"
 msgstr "Ընտրել բոլորը"
-
-msgid "Send leaderboard report"
-msgstr "Ուղարկել առաջատարների աղյուսակի հաշվետվությունը"
 
 msgid "Send now"
 msgstr "Ուղարկել հիմա"

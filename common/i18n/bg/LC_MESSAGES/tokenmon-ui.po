@@ -75,9 +75,6 @@ msgstr "Авто"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
-msgid "Available in {}"
-msgstr "Достъпно след {}"
-
 msgid "Back"
 msgstr "Назад"
 
@@ -401,6 +398,9 @@ msgstr "Последно обновяване: {}"
 
 msgid "Launch at Login"
 msgstr "Стартиране при влизане"
+
+msgid "Leaderboard"
+msgstr "Класация"
 
 msgid "Leaderboard unavailable"
 msgstr "Класацията е недостъпна"
@@ -794,9 +794,6 @@ msgstr "Запазени нулирания на лимитите"
 
 msgid "Select All"
 msgstr "Избор на всичко"
-
-msgid "Send leaderboard report"
-msgstr "Изпрати отчет за класацията"
 
 msgid "Send now"
 msgstr "Изпрати сега"

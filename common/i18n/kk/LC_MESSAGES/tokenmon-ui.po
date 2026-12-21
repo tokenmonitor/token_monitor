@@ -75,9 +75,6 @@ msgstr "Авто"
 msgid "Auto + Composer"
 msgstr "Авто + Composer"
 
-msgid "Available in {}"
-msgstr "{} кейін қолжетімді"
-
 msgid "Back"
 msgstr "Артқа"
 
@@ -401,6 +398,9 @@ msgstr "Соңғы жаңарту: {}"
 
 msgid "Launch at Login"
 msgstr "Кірген кезде іске қосу"
+
+msgid "Leaderboard"
+msgstr "Көшбасшылар тізімі"
 
 msgid "Leaderboard unavailable"
 msgstr "Рейтинг қолжетімсіз"
@@ -794,9 +794,6 @@ msgstr "Сақталған пайдалану лимитінің қалпына 
 
 msgid "Select All"
 msgstr "Барлығын таңдау"
-
-msgid "Send leaderboard report"
-msgstr "Көшбасшылар кестесіне есеп жіберу"
 
 msgid "Send now"
 msgstr "Қазір жіберу"

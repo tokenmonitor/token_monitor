@@ -75,9 +75,6 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
-msgid "Available in {}"
-msgstr "Saadaval {} pärast"
-
 msgid "Back"
 msgstr "Tagasi"
 
@@ -401,6 +398,9 @@ msgstr "Viimane värskendus: {}"
 
 msgid "Launch at Login"
 msgstr "Käivita sisselogimisel"
+
+msgid "Leaderboard"
+msgstr "Edetabel"
 
 msgid "Leaderboard unavailable"
 msgstr "Edetabel pole saadaval"
@@ -794,9 +794,6 @@ msgstr "Salvestatud kasutuslimiidi lähtestused"
 
 msgid "Select All"
 msgstr "Vali kõik"
-
-msgid "Send leaderboard report"
-msgstr "Saada edetabeli aruanne"
 
 msgid "Send now"
 msgstr "Saada kohe"

@@ -75,9 +75,6 @@ msgstr "自动"
 msgid "Auto + Composer"
 msgstr "自动 + Composer"
 
-msgid "Available in {}"
-msgstr "{} 后可用"
-
 msgid "Back"
 msgstr "返回"
 
@@ -401,6 +398,9 @@ msgstr "上次刷新:{}"
 
 msgid "Launch at Login"
 msgstr "登录时启动"
+
+msgid "Leaderboard"
+msgstr "排行榜"
 
 msgid "Leaderboard unavailable"
 msgstr "排行榜不可用"
@@ -794,9 +794,6 @@ msgstr "已保存的用量上限重置"
 
 msgid "Select All"
 msgstr "全选"
-
-msgid "Send leaderboard report"
-msgstr "发送排行榜报告"
 
 msgid "Send now"
 msgstr "立即发送"

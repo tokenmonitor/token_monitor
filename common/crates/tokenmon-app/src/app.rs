@@ -178,27 +178,23 @@ impl App {
         }
     }
 
-    /// The panel's leaderboard button: `None` hides it (sharing is off),
-    /// otherwise the seconds until it can send again (0 = available now).
-    pub fn report_wait(&self) -> Option<u64> {
-        self.model
-            .leaderboard
-            .get()
-            .filter(|board| board.sharing())
-            .map(|_| {
-                self.report_cooldown
-                    .remaining_secs(std::time::Instant::now())
-            })
+    /// Open the standings on every press, even without a reporting identity.
+    /// Returns whether this press also started a submission.
+    pub fn open_leaderboard(&self, open: impl FnOnce(&str)) -> bool {
+        let Some(board) = self.model.leaderboard.get() else {
+            open(crate::leaderboard::STANDINGS_URL);
+            return false;
+        };
+        let started = board.sharing() && self.send_leaderboard_report(board);
+        open(&board.standings_url());
+        started
     }
 
-    /// The panel's leaderboard button was pressed: send today's signed report,
+    /// Send today's signed report,
     /// at most once per [`REPORT_COOLDOWN`](crate::leaderboard::cooldown::REPORT_COOLDOWN)
     /// whatever the outcome. Returns whether a send started. Never enables
     /// sharing; on the opt-in day the usual confirmation still appears.
-    pub fn send_leaderboard_report(&self) -> bool {
-        let Some(board) = self.model.leaderboard.get().filter(|b| b.sharing()) else {
-            return false;
-        };
+    fn send_leaderboard_report(&self, board: &crate::leaderboard::Board) -> bool {
         if !self.report_cooldown.try_start(std::time::Instant::now()) {
             tracing::info!("panel leaderboard report ignored during cooldown");
             return false;

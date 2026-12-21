@@ -75,9 +75,6 @@ msgstr "อัตโนมัติ"
 msgid "Auto + Composer"
 msgstr "อัตโนมัติ + Composer"
 
-msgid "Available in {}"
-msgstr "ใช้ได้ในอีก {}"
-
 msgid "Back"
 msgstr "กลับ"
 
@@ -401,6 +398,9 @@ msgstr "รีเฟรชล่าสุด: {}"
 
 msgid "Launch at Login"
 msgstr "เปิดเมื่อเข้าสู่ระบบ"
+
+msgid "Leaderboard"
+msgstr "กระดานผู้นำ"
 
 msgid "Leaderboard unavailable"
 msgstr "ตารางอันดับไม่พร้อมใช้งาน"
@@ -794,9 +794,6 @@ msgstr "การรีเซ็ตขีดจำกัดการใช้ง
 
 msgid "Select All"
 msgstr "เลือกทั้งหมด"
-
-msgid "Send leaderboard report"
-msgstr "ส่งรายงานไปยังกระดานผู้นำ"
 
 msgid "Send now"
 msgstr "ส่งตอนนี้"

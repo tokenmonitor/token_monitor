@@ -75,9 +75,6 @@ msgstr "Автоматски"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
-msgid "Available in {}"
-msgstr "Достапно за {}"
-
 msgid "Back"
 msgstr "Назад"
 
@@ -401,6 +398,9 @@ msgstr "Последно освежување: {}"
 
 msgid "Launch at Login"
 msgstr "Стартувај при најава"
+
+msgid "Leaderboard"
+msgstr "Ранг-листа"
 
 msgid "Leaderboard unavailable"
 msgstr "Рангирањето е недостапно"
@@ -794,9 +794,6 @@ msgstr "Зачувани ресетирања на лимитот за кори�
 
 msgid "Select All"
 msgstr "Избери сè"
-
-msgid "Send leaderboard report"
-msgstr "Испрати извештај за ранг-листата"
 
 msgid "Send now"
 msgstr "Испрати сега"

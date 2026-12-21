@@ -75,9 +75,6 @@ msgstr "Avto"
 msgid "Auto + Composer"
 msgstr "Avto + Composer"
 
-msgid "Available in {}"
-msgstr "{} dan keyin mavjud"
-
 msgid "Back"
 msgstr "Orqaga"
 
@@ -401,6 +398,9 @@ msgstr "Oxirgi yangilanish: {}"
 
 msgid "Launch at Login"
 msgstr "Kirishda ishga tushirish"
+
+msgid "Leaderboard"
+msgstr "Reyting"
 
 msgid "Leaderboard unavailable"
 msgstr "Reyting mavjud emas"
@@ -794,9 +794,6 @@ msgstr "Saqlangan foydalanish limiti nolga tushirishlari"
 
 msgid "Select All"
 msgstr "Hammasini tanlash"
-
-msgid "Send leaderboard report"
-msgstr "Peshqadamlar jadvaliga hisobot yuborish"
 
 msgid "Send now"
 msgstr "Hozir yuborish"

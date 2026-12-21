@@ -75,9 +75,6 @@ msgstr "אוטומטי"
 msgid "Auto + Composer"
 msgstr "אוטומטי + Composer"
 
-msgid "Available in {}"
-msgstr "זמין בעוד {}"
-
 msgid "Back"
 msgstr "חזרה"
 
@@ -401,6 +398,9 @@ msgstr "רענון אחרון: {}"
 
 msgid "Launch at Login"
 msgstr "הפעלה בכניסה"
+
+msgid "Leaderboard"
+msgstr "טבלת דירוג"
 
 msgid "Leaderboard unavailable"
 msgstr "טבלת הדירוג לא זמינה"
@@ -794,9 +794,6 @@ msgstr "איפוסי מגבלת שימוש שמורים"
 
 msgid "Select All"
 msgstr "בחירת הכול"
-
-msgid "Send leaderboard report"
-msgstr "שליחת דיווח לטבלת המובילים"
 
 msgid "Send now"
 msgstr "שליחה עכשיו"

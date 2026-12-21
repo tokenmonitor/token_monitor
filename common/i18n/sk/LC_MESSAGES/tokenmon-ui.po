@@ -75,9 +75,6 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
-msgid "Available in {}"
-msgstr "Dostupné o {}"
-
 msgid "Back"
 msgstr "Späť"
 
@@ -401,6 +398,9 @@ msgstr "Posledné obnovenie: {}"
 
 msgid "Launch at Login"
 msgstr "Spúšťať pri prihlásení"
+
+msgid "Leaderboard"
+msgstr "Rebríček"
 
 msgid "Leaderboard unavailable"
 msgstr "Rebríček nie je dostupný"
@@ -794,9 +794,6 @@ msgstr "Uložené resety limitov využitia"
 
 msgid "Select All"
 msgstr "Vybrať všetko"
-
-msgid "Send leaderboard report"
-msgstr "Odoslať hlásenie do rebríčka"
 
 msgid "Send now"
 msgstr "Odoslať teraz"

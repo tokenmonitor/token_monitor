@@ -27,6 +27,7 @@ const ENABLED: &str = "leaderboardEnabled";
 const ACCOUNT: &str = "tokenmon.leaderboard.v1";
 const BACKUP: &str = "tokenmon-ed25519-v1:";
 const DOMAIN: &[u8] = b"tokenmon.xyz/v1/stats\0";
+pub(crate) const STANDINGS_URL: &str = "https://tokenmon.xyz/leaderboard";
 const URL: &str = "https://tokenmon.xyz/api/v1/stats";
 type Seed = Zeroizing<[u8; 32]>;
 /// The active consent: the first UTC date that may be reported and the
@@ -135,7 +136,7 @@ impl Board {
     }
     /// Include only a public prefix, and only when sharing is enabled.
     pub fn standings_url(&self) -> String {
-        let mut url = String::from("https://tokenmon.xyz/leaderboard");
+        let mut url = String::from(STANDINGS_URL);
         if let Some(c) = self.changes.borrow().as_ref() {
             url.push_str("#me=");
             url.push_str(&hex::encode(&c.key.public_key().as_ref()[..8]));

@@ -1,12 +1,9 @@
-//! Rate limit for the panel's "send leaderboard report" button.
-//!
-//! A press starts a send and locks the button for [`REPORT_COOLDOWN`],
-//! whatever the outcome. The shell shows the remaining time on hover.
+//! Rate limit for usage submissions from the panel. Navigation is unrestricted.
 
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
-/// How long the panel button stays unavailable after a press.
+/// Minimum time between panel submission attempts, regardless of outcome.
 pub const REPORT_COOLDOWN: Duration = Duration::from_mins(5);
 
 /// When the panel button last started a send.
@@ -17,7 +14,7 @@ pub struct Cooldown {
 
 impl Cooldown {
     /// Time left before [`try_start`](Self::try_start) succeeds again; zero
-    /// when the button is available.
+    /// when another submission can start.
     ///
     /// ```
     /// use std::time::{Duration, Instant};
@@ -36,8 +33,7 @@ impl Cooldown {
             })
     }
 
-    /// Whole seconds left, rounded up so the label never reads 0 while the
-    /// button is still locked.
+    /// Whole seconds left before the next upload, rounded up.
     pub fn remaining_secs(&self, now: Instant) -> u64 {
         let left = self.remaining(now);
         left.as_secs() + u64::from(left.subsec_nanos() > 0)

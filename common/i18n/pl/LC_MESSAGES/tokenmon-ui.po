@@ -75,9 +75,6 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
-msgid "Available in {}"
-msgstr "Dostępne za {}"
-
 msgid "Back"
 msgstr "Wstecz"
 
@@ -401,6 +398,9 @@ msgstr "Ostatnie odświeżenie: {}"
 
 msgid "Launch at Login"
 msgstr "Uruchamiaj przy logowaniu"
+
+msgid "Leaderboard"
+msgstr "Ranking"
 
 msgid "Leaderboard unavailable"
 msgstr "Ranking niedostępny"
@@ -794,9 +794,6 @@ msgstr "Zapisane resety limitów użycia"
 
 msgid "Select All"
 msgstr "Zaznacz wszystko"
-
-msgid "Send leaderboard report"
-msgstr "Wyślij raport do rankingu"
 
 msgid "Send now"
 msgstr "Wyślij teraz"

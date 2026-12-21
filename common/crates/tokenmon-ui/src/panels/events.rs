@@ -63,8 +63,8 @@ pub enum PanelEvent {
     OpenDownloadPage,
     /// Open the TokenMon donation form.
     Donate,
-    /// The leaderboard button beside the heart: send today's report now.
-    SendLeaderboardReport,
+    /// The leaderboard button beside the heart: open the standings.
+    OpenLeaderboard,
     /// The "Resets available" pill was pressed: open the provider's page for
     /// managing saved resets.
     ManageResets(ProviderId),
@@ -123,7 +123,7 @@ pub fn connect_chrome(w: &ui::PanelWindow, handler: &PanelHandler) {
         .on_donate(move || h(PanelEvent::Donate));
     let h = handler.clone();
     w.global::<ui::PanelChrome>()
-        .on_send_report(move || h(PanelEvent::SendLeaderboardReport));
+        .on_open_leaderboard(move || h(PanelEvent::OpenLeaderboard));
     let h = handler.clone();
     w.global::<ui::PanelChrome>()
         .on_quit(move || h(PanelEvent::Quit));

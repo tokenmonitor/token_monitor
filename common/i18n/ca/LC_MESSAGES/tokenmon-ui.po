@@ -75,9 +75,6 @@ msgstr "Automàtic"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
-msgid "Available in {}"
-msgstr "Disponible d'aquí a {}"
-
 msgid "Back"
 msgstr "Enrere"
 
@@ -401,6 +398,9 @@ msgstr "Última actualització: {}"
 
 msgid "Launch at Login"
 msgstr "Inicia en iniciar la sessió"
+
+msgid "Leaderboard"
+msgstr "Classificació"
 
 msgid "Leaderboard unavailable"
 msgstr "Classificació no disponible"
@@ -794,9 +794,6 @@ msgstr "Restabliments de límit d'ús desats"
 
 msgid "Select All"
 msgstr "Selecciona-ho tot"
-
-msgid "Send leaderboard report"
-msgstr "Envia l'informe de la classificació"
 
 msgid "Send now"
 msgstr "Envia ara"

@@ -75,9 +75,6 @@ msgstr "Αυτόματο"
 msgid "Auto + Composer"
 msgstr "Αυτόματο + Composer"
 
-msgid "Available in {}"
-msgstr "Διαθέσιμο σε {}"
-
 msgid "Back"
 msgstr "Πίσω"
 
@@ -401,6 +398,9 @@ msgstr "Τελευταία ανανέωση: {}"
 
 msgid "Launch at Login"
 msgstr "Εκκίνηση κατά τη σύνδεση"
+
+msgid "Leaderboard"
+msgstr "Κατάταξη"
 
 msgid "Leaderboard unavailable"
 msgstr "Μη διαθέσιμη κατάταξη"
@@ -794,9 +794,6 @@ msgstr "Αποθηκευμένες επαναφορές ορίου χρήσης"
 
 msgid "Select All"
 msgstr "Επιλογή όλων"
-
-msgid "Send leaderboard report"
-msgstr "Αποστολή αναφοράς κατάταξης"
 
 msgid "Send now"
 msgstr "Αποστολή τώρα"

@@ -442,18 +442,23 @@ async fn data_controls_round_trip() {
     assert!(h.mcp_token().is_none());
 }
 
-/// The panel's leaderboard button: hidden and inert while sharing is off;
-/// with sharing on it is available, starts one send, then waits out its
-/// cooldown. The history is empty, so the send ends without a network call.
+/// Navigation works before opt-in and throughout the submission cooldown.
+/// Empty history ensures the test never submits real usage.
 #[tokio::test]
-async fn leaderboard_button_follows_sharing_and_cooldown() {
+async fn leaderboard_always_opens_but_only_submits_when_eligible() {
     let f = fixture();
-    assert_eq!(f.app.report_wait(), None);
-    assert!(!f.app.send_leaderboard_report());
+    let mut opened = Vec::new();
+    let mut open = |url: &str| opened.push(url.to_owned());
+    assert!(!f.app.open_leaderboard(&mut open));
     assert!(f.host.board_action("on", None));
-    assert_eq!(f.app.report_wait(), Some(0));
-    assert!(f.app.send_leaderboard_report());
-    assert!(f.app.report_wait().is_some_and(|secs| secs > 0));
-    assert!(!f.app.send_leaderboard_report());
-    tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+    assert!(f.app.open_leaderboard(&mut open));
+    assert!(!f.app.open_leaderboard(&mut open));
+    assert!(f.host.board_action("off", None));
+    assert!(!f.app.open_leaderboard(open));
+    let public = "https://tokenmon.xyz/leaderboard";
+    assert_eq!(opened.len(), 4);
+    assert_eq!(opened[0], public);
+    assert!(opened[1].starts_with(&format!("{public}#me=")));
+    assert_eq!(opened[1], opened[2]);
+    assert_eq!(opened[3], public);
 }

@@ -318,15 +318,6 @@ pub fn apply_update_pill(w: &ui::PanelWindow, pill: Option<&UpdatePillVm>) {
     w.set_update_enabled(pill.is_some_and(|p| p.enabled));
 }
 
-/// Shows the leaderboard button beside the heart with `Some(seconds)` until
-/// it can send again (0 = available); `None` hides it (sharing is off).
-pub fn apply_board(w: &ui::PanelWindow, wait: Option<u64>) {
-    use slint::ComponentHandle;
-    let chrome = w.global::<ui::PanelChrome>();
-    chrome.set_board_visible(wait.is_some());
-    chrome.set_board_wait(i32::try_from(wait.unwrap_or(0)).unwrap_or(i32::MAX));
-}
-
 fn frame_text<U>(p: &PanelVm<U>) -> (SharedString, SharedString) {
     (
         opt(p.message.as_deref()),

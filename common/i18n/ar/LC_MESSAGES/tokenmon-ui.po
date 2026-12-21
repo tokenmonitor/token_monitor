@@ -75,9 +75,6 @@ msgstr "تلقائي"
 msgid "Auto + Composer"
 msgstr "تلقائي + Composer"
 
-msgid "Available in {}"
-msgstr "متاح خلال {}"
-
 msgid "Back"
 msgstr "رجوع"
 
@@ -401,6 +398,9 @@ msgstr "آخر تحديث: {}"
 
 msgid "Launch at Login"
 msgstr "التشغيل عند تسجيل الدخول"
+
+msgid "Leaderboard"
+msgstr "لوحة الصدارة"
 
 msgid "Leaderboard unavailable"
 msgstr "لوحة الصدارة غير متاحة"
@@ -794,9 +794,6 @@ msgstr "عمليات إعادة ضبط حد الاستخدام المحفوظة"
 
 msgid "Select All"
 msgstr "تحديد الكل"
-
-msgid "Send leaderboard report"
-msgstr "إرسال تقرير لوحة المتصدرين"
 
 msgid "Send now"
 msgstr "أرسل الآن"

@@ -75,9 +75,6 @@ msgstr "ავტო"
 msgid "Auto + Composer"
 msgstr "ავტო + Composer"
 
-msgid "Available in {}"
-msgstr "ხელმისაწვდომი იქნება {}-ში"
-
 msgid "Back"
 msgstr "უკან"
 
@@ -401,6 +398,9 @@ msgstr "ბოლო განახლება: {}"
 
 msgid "Launch at Login"
 msgstr "გაშვება სისტემაში შესვლისას"
+
+msgid "Leaderboard"
+msgstr "რეიტინგი"
 
 msgid "Leaderboard unavailable"
 msgstr "რეიტინგი მიუწვდომელია"
@@ -794,9 +794,6 @@ msgstr "შენახული გამოყენების ლიმი�
 
 msgid "Select All"
 msgstr "ყველას არჩევა"
-
-msgid "Send leaderboard report"
-msgstr "ლიდერბორდის ანგარიშის გაგზავნა"
 
 msgid "Send now"
 msgstr "ახლა გაგზავნა"

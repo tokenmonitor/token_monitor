@@ -6,7 +6,6 @@ import { ProviderSwitcher } from "shell.slint";
 import { Theme, Typo, HoverOverlayHost } from "../components/kit.slint";
 import { TabRowData } from "types.slint";
 import { PanelPill } from "parts.slint";
-import { PanelChrome } from "../components/basics.slint";
 import { OverviewBody } from "overview.slint";
 import { GrokBody } from "grok.slint";
 import { GrokbotBody } from "grokbot.slint";
@@ -60,12 +59,6 @@ export component PanelWindow inherits Window {
     out property <bool> clamped: root.content-height > root.panel-max-height;
     // Undecorated: the panel is a popup, not a document window.
     no-frame: true;
-    // Counts the leaderboard button's cooldown down between host redraws.
-    Timer {
-        interval: 1s;
-        running: PanelChrome.board-wait > 0;
-        triggered => { PanelChrome.board-wait = max(0, PanelChrome.board-wait - 1); }
-    }
     default-font-family: Typo.family;
     icon: @image-url("../assets/logos/tokenmon-app-icon.png");
     width: 420px;

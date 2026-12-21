@@ -75,9 +75,6 @@ msgstr "Automatski"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
-msgid "Available in {}"
-msgstr "Dostupno za {}"
-
 msgid "Back"
 msgstr "Natrag"
 
@@ -401,6 +398,9 @@ msgstr "Zadnje osvježavanje: {}"
 
 msgid "Launch at Login"
 msgstr "Pokreni pri prijavi"
+
+msgid "Leaderboard"
+msgstr "Ljestvica"
 
 msgid "Leaderboard unavailable"
 msgstr "Ljestvica nije dostupna"
@@ -794,9 +794,6 @@ msgstr "Spremljena poništavanja ograničenja potrošnje"
 
 msgid "Select All"
 msgstr "Odaberi sve"
-
-msgid "Send leaderboard report"
-msgstr "Pošalji izvješće za ljestvicu"
 
 msgid "Send now"
 msgstr "Pošalji sada"

@@ -4,9 +4,9 @@ use std::time::{Duration, Instant};
 
 use tokenmon_app::leaderboard::cooldown::{Cooldown, REPORT_COOLDOWN};
 
-/// A fresh button is available and a press locks it for five minutes.
+/// Only the first press in a five-minute window can start a submission.
 #[test]
-fn press_locks_for_five_minutes() {
+fn submission_waits_five_minutes() {
     let (c, t) = (Cooldown::default(), Instant::now());
     assert_eq!(REPORT_COOLDOWN, Duration::from_secs(300));
     assert_eq!(c.remaining_secs(t), 0);
@@ -31,7 +31,7 @@ fn refused_press_keeps_the_original_deadline() {
     assert_eq!(c.remaining_secs(t + REPORT_COOLDOWN), 300);
 }
 
-/// Partial seconds round up, so the label never says 0 while locked.
+/// Partial seconds round up, until submissions are allowed again.
 #[test]
 fn partial_seconds_round_up() {
     let (c, t) = (Cooldown::default(), Instant::now());

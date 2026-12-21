@@ -75,9 +75,6 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
-msgid "Available in {}"
-msgstr "{} múlva elérhető"
-
 msgid "Back"
 msgstr "Vissza"
 
@@ -401,6 +398,9 @@ msgstr "Utolsó frissítés: {}"
 
 msgid "Launch at Login"
 msgstr "Indítás bejelentkezéskor"
+
+msgid "Leaderboard"
+msgstr "Ranglista"
 
 msgid "Leaderboard unavailable"
 msgstr "A ranglista nem érhető el"
@@ -794,9 +794,6 @@ msgstr "Mentett használati korlát-visszaállítások"
 
 msgid "Select All"
 msgstr "Összes kijelölése"
-
-msgid "Send leaderboard report"
-msgstr "Ranglista-jelentés küldése"
 
 msgid "Send now"
 msgstr "Küldés most"

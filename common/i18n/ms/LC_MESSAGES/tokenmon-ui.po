@@ -75,9 +75,6 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
-msgid "Available in {}"
-msgstr "Tersedia dalam {}"
-
 msgid "Back"
 msgstr "Kembali"
 
@@ -401,6 +398,9 @@ msgstr "Muat semula terakhir: {}"
 
 msgid "Launch at Login"
 msgstr "Lancar semasa Log Masuk"
+
+msgid "Leaderboard"
+msgstr "Papan kedudukan"
 
 msgid "Leaderboard unavailable"
 msgstr "Papan kedudukan tidak tersedia"
@@ -794,9 +794,6 @@ msgstr "Tetapan semula had penggunaan yang disimpan"
 
 msgid "Select All"
 msgstr "Pilih Semua"
-
-msgid "Send leaderboard report"
-msgstr "Hantar laporan papan pendahulu"
 
 msgid "Send now"
 msgstr "Hantar sekarang"

@@ -75,9 +75,6 @@ msgstr "Otomatis"
 msgid "Auto + Composer"
 msgstr "Otomatis + Composer"
 
-msgid "Available in {}"
-msgstr "Tersedia dalam {}"
-
 msgid "Back"
 msgstr "Kembali"
 
@@ -401,6 +398,9 @@ msgstr "Penyegaran terakhir: {}"
 
 msgid "Launch at Login"
 msgstr "Buka saat Masuk"
+
+msgid "Leaderboard"
+msgstr "Papan peringkat"
 
 msgid "Leaderboard unavailable"
 msgstr "Papan peringkat tidak tersedia"
@@ -794,9 +794,6 @@ msgstr "Reset batas penggunaan tersimpan"
 
 msgid "Select All"
 msgstr "Pilih Semua"
-
-msgid "Send leaderboard report"
-msgstr "Kirim laporan papan peringkat"
 
 msgid "Send now"
 msgstr "Kirim sekarang"

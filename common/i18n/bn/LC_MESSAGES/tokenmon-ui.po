@@ -75,9 +75,6 @@ msgstr "স্বয়ংক্রিয়"
 msgid "Auto + Composer"
 msgstr "স্বয়ংক্রিয় + Composer"
 
-msgid "Available in {}"
-msgstr "{} পরে উপলব্ধ"
-
 msgid "Back"
 msgstr "পেছনে"
 
@@ -401,6 +398,9 @@ msgstr "সর্বশেষ রিফ্রেশ: {}"
 
 msgid "Launch at Login"
 msgstr "লগইনের সময় চালু করুন"
+
+msgid "Leaderboard"
+msgstr "লিডারবোর্ড"
 
 msgid "Leaderboard unavailable"
 msgstr "লিডারবোর্ড পাওয়া যাচ্ছে না"
@@ -794,9 +794,6 @@ msgstr "সংরক্ষিত ব্যবহার-সীমা রিসে
 
 msgid "Select All"
 msgstr "সব নির্বাচন"
-
-msgid "Send leaderboard report"
-msgstr "লিডারবোর্ড রিপোর্ট পাঠান"
 
 msgid "Send now"
 msgstr "এখন পাঠান"

@@ -75,9 +75,6 @@ msgstr "خودکار"
 msgid "Auto + Composer"
 msgstr "خودکار + Composer"
 
-msgid "Available in {}"
-msgstr "در دسترس پس از {}"
-
 msgid "Back"
 msgstr "بازگشت"
 
@@ -401,6 +398,9 @@ msgstr "آخرین تازه‌سازی: {}"
 
 msgid "Launch at Login"
 msgstr "اجرا هنگام ورود"
+
+msgid "Leaderboard"
+msgstr "جدول رتبه‌بندی"
 
 msgid "Leaderboard unavailable"
 msgstr "جدول رتبه‌بندی در دسترس نیست"
@@ -794,9 +794,6 @@ msgstr "بازنشانی‌های ذخیره‌شدهٔ سقف مصرف"
 
 msgid "Select All"
 msgstr "انتخاب همه"
-
-msgid "Send leaderboard report"
-msgstr "ارسال گزارش جدول رده‌بندی"
 
 msgid "Send now"
 msgstr "ارسال اکنون"

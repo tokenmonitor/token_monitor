@@ -75,9 +75,6 @@ msgstr "Otomatik"
 msgid "Auto + Composer"
 msgstr "Otomatik + Composer"
 
-msgid "Available in {}"
-msgstr "{} sonra kullanılabilir"
-
 msgid "Back"
 msgstr "Geri"
 
@@ -401,6 +398,9 @@ msgstr "Son yenileme: {}"
 
 msgid "Launch at Login"
 msgstr "Oturum Açıldığında Başlat"
+
+msgid "Leaderboard"
+msgstr "Sıralama"
 
 msgid "Leaderboard unavailable"
 msgstr "Sıralama kullanılamıyor"
@@ -794,9 +794,6 @@ msgstr "Kaydedilen kullanım sınırı sıfırlamaları"
 
 msgid "Select All"
 msgstr "Tümünü Seç"
-
-msgid "Send leaderboard report"
-msgstr "Lider tablosu raporunu gönder"
 
 msgid "Send now"
 msgstr "Şimdi gönder"

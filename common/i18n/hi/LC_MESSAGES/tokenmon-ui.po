@@ -75,9 +75,6 @@ msgstr "ऑटो"
 msgid "Auto + Composer"
 msgstr "ऑटो + Composer"
 
-msgid "Available in {}"
-msgstr "{} में उपलब्ध"
-
 msgid "Back"
 msgstr "वापस"
 
@@ -401,6 +398,9 @@ msgstr "पिछला रीफ़्रेश: {}"
 
 msgid "Launch at Login"
 msgstr "लॉगिन पर शुरू करें"
+
+msgid "Leaderboard"
+msgstr "लीडरबोर्ड"
 
 msgid "Leaderboard unavailable"
 msgstr "लीडरबोर्ड उपलब्ध नहीं है"
@@ -794,9 +794,6 @@ msgstr "सहेजे गए उपयोग-सीमा रीसेट"
 
 msgid "Select All"
 msgstr "सभी चुनें"
-
-msgid "Send leaderboard report"
-msgstr "लीडरबोर्ड रिपोर्ट भेजें"
 
 msgid "Send now"
 msgstr "अभी भेजें"

@@ -75,9 +75,6 @@ msgstr "Automatik"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
-msgid "Available in {}"
-msgstr "E disponueshme pas {}"
-
 msgid "Back"
 msgstr "Prapa"
 
@@ -401,6 +398,9 @@ msgstr "Rifreskimi i fundit: {}"
 
 msgid "Launch at Login"
 msgstr "Nis me hyrjen"
+
+msgid "Leaderboard"
+msgstr "Renditja"
 
 msgid "Leaderboard unavailable"
 msgstr "Renditja nuk është e disponueshme"
@@ -794,9 +794,6 @@ msgstr "Rivendosjet e ruajtura të kufijve të përdorimit"
 
 msgid "Select All"
 msgstr "Zgjidh të gjitha"
-
-msgid "Send leaderboard report"
-msgstr "Dërgo raportin e renditjes"
 
 msgid "Send now"
 msgstr "Dërgo tani"

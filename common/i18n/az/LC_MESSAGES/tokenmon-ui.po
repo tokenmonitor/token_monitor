@@ -75,9 +75,6 @@ msgstr "Avto"
 msgid "Auto + Composer"
 msgstr "Avto + Composer"
 
-msgid "Available in {}"
-msgstr "{} sonra əlçatan olacaq"
-
 msgid "Back"
 msgstr "Geri"
 
@@ -401,6 +398,9 @@ msgstr "Son yenilənmə: {}"
 
 msgid "Launch at Login"
 msgstr "Girişdə başlat"
+
+msgid "Leaderboard"
+msgstr "Liderlər cədvəli"
 
 msgid "Leaderboard unavailable"
 msgstr "Reytinq əlçatan deyil"
@@ -794,9 +794,6 @@ msgstr "Saxlanmış istifadə limiti sıfırlamaları"
 
 msgid "Select All"
 msgstr "Hamısını seç"
-
-msgid "Send leaderboard report"
-msgstr "Liderlər cədvəli hesabatını göndər"
 
 msgid "Send now"
 msgstr "İndi göndər"

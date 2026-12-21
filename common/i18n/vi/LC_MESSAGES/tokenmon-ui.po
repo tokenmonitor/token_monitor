@@ -75,9 +75,6 @@ msgstr "Tự động"
 msgid "Auto + Composer"
 msgstr "Tự động + Composer"
 
-msgid "Available in {}"
-msgstr "Khả dụng sau {}"
-
 msgid "Back"
 msgstr "Quay lại"
 
@@ -401,6 +398,9 @@ msgstr "Làm mới lần cuối: {}"
 
 msgid "Launch at Login"
 msgstr "Khởi chạy khi đăng nhập"
+
+msgid "Leaderboard"
+msgstr "Bảng xếp hạng"
 
 msgid "Leaderboard unavailable"
 msgstr "Không có bảng xếp hạng"
@@ -794,9 +794,6 @@ msgstr "Các lần đặt lại hạn mức đã lưu"
 
 msgid "Select All"
 msgstr "Chọn tất cả"
-
-msgid "Send leaderboard report"
-msgstr "Gửi báo cáo bảng xếp hạng"
 
 msgid "Send now"
 msgstr "Gửi ngay"

@@ -303,13 +303,7 @@ export global PanelChrome {
     callback donate();
     /// The Daily Budget cards show the Forecast view, not the Usage view.
     in-out property <bool> forecast: false;
-    /// The leaderboard button beside the heart, shown while sharing is on.
-    in property <bool> board-visible: false;
-    /// Seconds until the leaderboard button can send again; 0 = available.
-    /// The host sets it on every redraw; the panel window counts it down.
-    in-out property <int> board-wait: 0;
-    /// The leaderboard button was pressed while available.
-    callback send-report();
+    callback open-leaderboard();
     callback quit();
 }
 
@@ -327,9 +321,6 @@ export component ProviderHeaderRow inherits Rectangle {
     callback open-settings();
     height: max(16px, root.logo-size);
     property <bool> board-hover: false;
-    property <int> board-minutes: floor(PanelChrome.board-wait / 60);
-    property <int> board-seconds: mod(PanelChrome.board-wait, 60);
-    property <string> board-left: root.board-minutes + ":" + (root.board-seconds < 10 ? "0" : "") + root.board-seconds;
     HorizontalLayout {
         spacing: 8px;
         HorizontalLayout {
@@ -353,12 +344,12 @@ export component ProviderHeaderRow inherits Rectangle {
         }
         Rectangle { min-width: 8px; horizontal-stretch: 1; }
         if give.has-hover: PanelMetaLabel { label: @tr("Donate"); vertical-alignment: center; }
-        if root.board-hover && PanelChrome.board-visible: PanelMetaLabel {
-            label: PanelChrome.board-wait > 0 ? @tr("Available in {}", root.board-left) : @tr("Send leaderboard report");
+        if root.board-hover: PanelMetaLabel {
+            label: @tr("Leaderboard");
             vertical-alignment: center;
         }
-        if !give.has-hover && !(root.board-hover && PanelChrome.board-visible) && root.trailing != "" && root.trailing-is-version: DigitText { text: root.trailing; color: Theme.tertiary; vertical-alignment: center; }
-        if !give.has-hover && !(root.board-hover && PanelChrome.board-visible) && root.trailing != "" && !root.trailing-is-version: PanelMetaLabel { label: root.trailing; vertical-alignment: center; }
+        if !give.has-hover && !root.board-hover && root.trailing != "" && root.trailing-is-version: DigitText { text: root.trailing; color: Theme.tertiary; vertical-alignment: center; }
+        if !give.has-hover && !root.board-hover && root.trailing != "" && !root.trailing-is-version: PanelMetaLabel { label: root.trailing; vertical-alignment: center; }
         Rectangle {
             width: 20px;
             accessible-role: button;
@@ -376,15 +367,13 @@ export component ProviderHeaderRow inherits Rectangle {
                 clicked => { PanelChrome.donate(); }
             }
         }
-        if PanelChrome.board-visible: Rectangle {
+        Rectangle {
             width: 18px;
             accessible-role: button;
-            accessible-label: PanelChrome.board-wait > 0 ? @tr("Available in {}", root.board-left) : @tr("Send leaderboard report");
-            accessible-enabled: PanelChrome.board-wait == 0;
-            opacity: PanelChrome.board-wait > 0 ? 0.4 : 1.0;
+            accessible-label: @tr("Leaderboard");
             Image {
                 source: @image-url("../assets/icons/leaderboard-podium.svg");
-                colorize: board.has-hover && PanelChrome.board-wait == 0 ? Theme.primary : Theme.secondary;
+                colorize: board.has-hover ? Theme.primary : Theme.secondary;
                 width: 16px;
                 height: 16px;
                 x: 1px;
@@ -399,13 +388,9 @@ export component ProviderHeaderRow inherits Rectangle {
                 y: (parent.height - 16px) / 2;
             }
             board := TouchArea {
-                mouse-cursor: PanelChrome.board-wait == 0 ? pointer : default;
+                mouse-cursor: pointer;
                 changed has-hover => { root.board-hover = self.has-hover; }
-                clicked => {
-                    if PanelChrome.board-wait == 0 {
-                        PanelChrome.send-report();
-                    }
-                }
+                clicked => { PanelChrome.open-leaderboard(); }
             }
         }
         Rectangle {

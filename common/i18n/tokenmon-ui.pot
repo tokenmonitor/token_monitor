@@ -43,7 +43,7 @@ msgstr ""
 msgid "Accounts"
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard.rs:628
+#: common/crates/tokenmon-app/src/leaderboard.rs:629
 msgid "Active days"
 msgstr ""
 
@@ -99,10 +99,6 @@ msgstr ""
 msgid "Auto + Composer"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/components/basics.slint:357 common/crates/tokenmon-ui/ui/components/basics.slint:382
-msgid "Available in {}"
-msgstr ""
-
 #: common/crates/tokenmon-platform/src/webauth/nav.rs:35 common/crates/tokenmon-platform/src/webauth/nav.rs:91 linux/crates/tokenmon-platform-linux/src/webauth/host.rs:82
 msgid "Back"
 msgstr ""
@@ -119,7 +115,7 @@ msgstr ""
 msgid "Bot to Bot"
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard.rs:627
+#: common/crates/tokenmon-app/src/leaderboard.rs:628
 msgid "Busiest day"
 msgstr ""
 
@@ -303,7 +299,7 @@ msgstr ""
 msgid "Daily"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/common.rs:1224 common/crates/tokenmon-ui/ui/components/charts.slint:531 common/crates/tokenmon-ui/ui/components/charts.slint:536
+#: common/crates/tokenmon-ui/src/panels/common.rs:1228 common/crates/tokenmon-ui/ui/components/charts.slint:531 common/crates/tokenmon-ui/ui/components/charts.slint:536
 msgid "Daily Budget"
 msgstr ""
 
@@ -327,7 +323,7 @@ msgstr ""
 msgid "Don't show this again"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/components/basics.slint:355 common/crates/tokenmon-ui/ui/components/basics.slint:365 common/crates/tokenmon-ui/ui/settings/settings.slint:563
+#: common/crates/tokenmon-ui/ui/components/basics.slint:346 common/crates/tokenmon-ui/ui/components/basics.slint:356 common/crates/tokenmon-ui/ui/settings/settings.slint:563
 msgid "Donate"
 msgstr ""
 
@@ -535,6 +531,10 @@ msgstr ""
 msgid "Launch at Login"
 msgstr ""
 
+#: common/crates/tokenmon-ui/ui/components/basics.slint:348 common/crates/tokenmon-ui/ui/components/basics.slint:373
+msgid "Leaderboard"
+msgstr ""
+
 #: common/crates/tokenmon-ui/src/settings/bind.rs:426 common/crates/tokenmon-ui/src/settings/bind.rs:488 common/crates/tokenmon-ui/ui/settings/settings.slint:1016
 msgid "Leaderboard unavailable"
 msgstr ""
@@ -715,7 +715,7 @@ msgstr ""
 msgid "No session cookies found. Finish signing in, then click Capture Session."
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard.rs:622 common/crates/tokenmon-ui/src/panels/common.rs:229 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:427 common/crates/tokenmon-ui/src/settings/bind.rs:424
+#: common/crates/tokenmon-app/src/leaderboard.rs:623 common/crates/tokenmon-ui/src/panels/common.rs:229 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:427 common/crates/tokenmon-ui/src/settings/bind.rs:424
 msgid "No usage data yet."
 msgstr ""
 
@@ -851,7 +851,7 @@ msgstr ""
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard.rs:646
+#: common/crates/tokenmon-app/src/leaderboard.rs:647
 msgid "Percentile"
 msgstr ""
 
@@ -875,7 +875,7 @@ msgstr ""
 msgid "Publish nickname?"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/tray_icon/menu.rs:118 common/crates/tokenmon-ui/ui/components/basics.slint:439 common/crates/tokenmon-ui/ui/settings/settings.slint:744
+#: common/crates/tokenmon-ui/src/tray_icon/menu.rs:118 common/crates/tokenmon-ui/ui/components/basics.slint:424 common/crates/tokenmon-ui/ui/settings/settings.slint:744
 msgid "Quit TokenMon"
 msgstr ""
 
@@ -915,7 +915,7 @@ msgstr ""
 msgid "Remove public nickname?"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/bridge.rs:539 common/crates/tokenmon-ui/src/settings/bind.rs:550 common/crates/tokenmon-ui/ui/settings/settings.slint:1061
+#: common/crates/tokenmon-ui/src/panels/bridge.rs:530 common/crates/tokenmon-ui/src/settings/bind.rs:550 common/crates/tokenmon-ui/ui/settings/settings.slint:1061
 msgid "Replace API Key…"
 msgstr ""
 
@@ -1059,10 +1059,6 @@ msgstr ""
 msgid "Select All"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/components/basics.slint:357 common/crates/tokenmon-ui/ui/components/basics.slint:382
-msgid "Send leaderboard report"
-msgstr ""
-
 #: common/crates/tokenmon-ui/ui/settings/settings.slint:984
 msgid "Send now"
 msgstr ""
@@ -1087,7 +1083,7 @@ msgstr ""
 msgid "Session expired. Sign in again."
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/components/basics.slint:422
+#: common/crates/tokenmon-ui/ui/components/basics.slint:407
 msgid "Settings"
 msgstr ""
 
@@ -1095,7 +1091,7 @@ msgstr ""
 msgid "Settings…"
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard.rs:510 common/crates/tokenmon-app/tests/test_leaderboard_flows.rs:310
+#: common/crates/tokenmon-app/src/leaderboard.rs:511 common/crates/tokenmon-app/tests/test_leaderboard_flows.rs:310
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr ""
 
@@ -1575,7 +1571,7 @@ msgstr ""
 msgid "Total spent"
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard.rs:626 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:193 common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:219 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:233
+#: common/crates/tokenmon-app/src/leaderboard.rs:627 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:193 common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:219 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:233
 msgid "Total tokens"
 msgstr ""
 
@@ -1903,7 +1899,7 @@ msgstr ""
 msgid "{}% Used"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/common.rs:1177
+#: common/crates/tokenmon-ui/src/panels/common.rs:1181
 msgid "{}% left until the reset at {}"
 msgstr ""
 

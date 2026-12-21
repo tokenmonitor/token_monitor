@@ -75,9 +75,6 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
-msgid "Available in {}"
-msgstr "Pieejams pēc {}"
-
 msgid "Back"
 msgstr "Atpakaļ"
 
@@ -401,6 +398,9 @@ msgstr "Pēdējais atjauninājums: {}"
 
 msgid "Launch at Login"
 msgstr "Palaist pēc pieteikšanās"
+
+msgid "Leaderboard"
+msgstr "Rangs"
 
 msgid "Leaderboard unavailable"
 msgstr "Rangs nav pieejams"
@@ -794,9 +794,6 @@ msgstr "Saglabātie lietojuma limita atiestatījumi"
 
 msgid "Select All"
 msgstr "Atlasīt visu"
-
-msgid "Send leaderboard report"
-msgstr "Sūtīt līderu saraksta atskaiti"
 
 msgid "Send now"
 msgstr "Sūtīt tagad"

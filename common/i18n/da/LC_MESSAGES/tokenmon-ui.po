@@ -75,9 +75,6 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
-msgid "Available in {}"
-msgstr "Tilgængelig om {}"
-
 msgid "Back"
 msgstr "Tilbage"
 
@@ -401,6 +398,9 @@ msgstr "Sidst opdateret: {}"
 
 msgid "Launch at Login"
 msgstr "Start ved login"
+
+msgid "Leaderboard"
+msgstr "Rangliste"
 
 msgid "Leaderboard unavailable"
 msgstr "Ranglisten er utilgængelig"
@@ -794,9 +794,6 @@ msgstr "Gemte nulstillinger af forbrugsgrænse"
 
 msgid "Select All"
 msgstr "Vælg alle"
-
-msgid "Send leaderboard report"
-msgstr "Send rapport til ranglisten"
 
 msgid "Send now"
 msgstr "Send nu"

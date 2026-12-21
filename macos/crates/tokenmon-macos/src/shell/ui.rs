@@ -844,9 +844,9 @@ impl Ui {
                     self.hide_panel();
                     self.updates.checker.open_download_page();
                 }
-                Action::SendLeaderboardReport => {
-                    self.app.send_leaderboard_report();
-                    self.render(false);
+                Action::OpenLeaderboard => {
+                    self.hide_panel();
+                    self.app.open_leaderboard(|url| self.updates.open_url(url));
                 }
             }
         }
@@ -1002,7 +1002,6 @@ impl Ui {
         window.apply(&view, &rows);
         let pill = UpdatePillVm::from_state(&self.updates.checker.state());
         window.set_update_pill(pill.as_ref());
-        window.set_board(self.app.report_wait());
         *self.rows.borrow_mut() = rows;
         if reveal || window.is_visible() {
             self.place(&window);

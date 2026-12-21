@@ -75,9 +75,6 @@ msgstr "自動"
 msgid "Auto + Composer"
 msgstr "自動 + Composer"
 
-msgid "Available in {}"
-msgstr "{} 後に利用可能"
-
 msgid "Back"
 msgstr "戻る"
 
@@ -401,6 +398,9 @@ msgstr "最終更新: {}"
 
 msgid "Launch at Login"
 msgstr "ログイン時に起動"
+
+msgid "Leaderboard"
+msgstr "ランキング"
 
 msgid "Leaderboard unavailable"
 msgstr "ランキングを取得できません"
@@ -794,9 +794,6 @@ msgstr "保存済みの使用上限リセット"
 
 msgid "Select All"
 msgstr "すべてを選択"
-
-msgid "Send leaderboard report"
-msgstr "リーダーボードにレポートを送信"
 
 msgid "Send now"
 msgstr "今すぐ送信"

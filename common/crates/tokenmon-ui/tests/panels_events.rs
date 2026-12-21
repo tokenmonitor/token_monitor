@@ -52,7 +52,7 @@ fn test_panel_callbacks_emit_events() {
     connect_chrome(&w, &handler);
     w.global::<ui::PanelChrome>().invoke_quit();
     w.global::<ui::PanelChrome>().invoke_donate();
-    w.global::<ui::PanelChrome>().invoke_send_report();
+    w.global::<ui::PanelChrome>().invoke_open_leaderboard();
 
     let bot = w.global::<ui::GrokbotVm>();
     connect_grokbot(&bot, &handler);
@@ -83,7 +83,7 @@ fn test_panel_callbacks_emit_events() {
             PanelEvent::SelectTab { row: 1, col: 2 },
             PanelEvent::Quit,
             PanelEvent::Donate,
-            PanelEvent::SendLeaderboardReport,
+            PanelEvent::OpenLeaderboard,
             // Grokbot signs in through Cursor.
             PanelEvent::SignIn(ProviderId::Cursor),
             PanelEvent::SubmitApiKey("sk-or-v1-x".into()),

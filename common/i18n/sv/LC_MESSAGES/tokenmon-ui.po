@@ -75,9 +75,6 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
-msgid "Available in {}"
-msgstr "Tillgänglig om {}"
-
 msgid "Back"
 msgstr "Tillbaka"
 
@@ -401,6 +398,9 @@ msgstr "Senast uppdaterad: {}"
 
 msgid "Launch at Login"
 msgstr "Starta vid inloggning"
+
+msgid "Leaderboard"
+msgstr "Topplista"
 
 msgid "Leaderboard unavailable"
 msgstr "Topplistan är inte tillgänglig"
@@ -794,9 +794,6 @@ msgstr "Sparade återställningar av användningsgräns"
 
 msgid "Select All"
 msgstr "Markera allt"
-
-msgid "Send leaderboard report"
-msgstr "Skicka rapport till topplistan"
 
 msgid "Send now"
 msgstr "Skicka nu"

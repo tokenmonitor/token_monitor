@@ -75,9 +75,6 @@ msgstr "Авто"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
-msgid "Available in {}"
-msgstr "Доступно через {}"
-
 msgid "Back"
 msgstr "Назад"
 
@@ -401,6 +398,9 @@ msgstr "Последнее обновление: {}"
 
 msgid "Launch at Login"
 msgstr "Запускать при входе"
+
+msgid "Leaderboard"
+msgstr "Рейтинг"
 
 msgid "Leaderboard unavailable"
 msgstr "Рейтинг недоступен"
@@ -794,9 +794,6 @@ msgstr "Сохранённые сбросы лимитов"
 
 msgid "Select All"
 msgstr "Выделить всё"
-
-msgid "Send leaderboard report"
-msgstr "Отправить отчёт в таблицу лидеров"
 
 msgid "Send now"
 msgstr "Отправить"

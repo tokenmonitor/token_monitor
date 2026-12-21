@@ -75,9 +75,6 @@ msgstr "Auto"
 msgid "Auto + Composer"
 msgstr "Auto + Composer"
 
-msgid "Available in {}"
-msgstr "Beschikbaar over {}"
-
 msgid "Back"
 msgstr "Terug"
 
@@ -401,6 +398,9 @@ msgstr "Laatst vernieuwd: {}"
 
 msgid "Launch at Login"
 msgstr "Openen bij aanmelden"
+
+msgid "Leaderboard"
+msgstr "Ranglijst"
 
 msgid "Leaderboard unavailable"
 msgstr "Ranglijst niet beschikbaar"
@@ -794,9 +794,6 @@ msgstr "Opgeslagen resets van gebruikslimieten"
 
 msgid "Select All"
 msgstr "Alles selecteren"
-
-msgid "Send leaderboard report"
-msgstr "Rapport naar het klassement sturen"
 
 msgid "Send now"
 msgstr "Nu verzenden"

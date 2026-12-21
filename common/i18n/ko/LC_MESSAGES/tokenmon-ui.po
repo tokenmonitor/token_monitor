@@ -75,9 +75,6 @@ msgstr "자동"
 msgid "Auto + Composer"
 msgstr "자동 + Composer"
 
-msgid "Available in {}"
-msgstr "{} 후 사용 가능"
-
 msgid "Back"
 msgstr "뒤로"
 
@@ -401,6 +398,9 @@ msgstr "마지막 새로 고침: {}"
 
 msgid "Launch at Login"
 msgstr "로그인 시 실행"
+
+msgid "Leaderboard"
+msgstr "순위표"
 
 msgid "Leaderboard unavailable"
 msgstr "순위표를 사용할 수 없음"
@@ -794,9 +794,6 @@ msgstr "저장된 사용 한도 초기화"
 
 msgid "Select All"
 msgstr "모두 선택"
-
-msgid "Send leaderboard report"
-msgstr "리더보드 보고서 보내기"
 
 msgid "Send now"
 msgstr "지금 전송"
