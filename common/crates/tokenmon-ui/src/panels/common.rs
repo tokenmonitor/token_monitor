@@ -849,6 +849,17 @@ pub enum ForecastTone {
     Empty,
 }
 
+/// Colour of the footer line.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FooterTone {
+    /// There is pool to spare.
+    Good,
+    /// Little or nothing to spare.
+    Warning,
+    /// Over pace, or over today's allowance when no pace is known.
+    Risk,
+}
+
 /// A day as the Forecast draws it: the overspend of earlier days poured into
 /// it, the last day of the period first and today last.
 #[derive(Debug, Clone, PartialEq)]
@@ -895,8 +906,8 @@ pub struct DayBarVm {
 pub struct DailyBudgetVm {
     /// The Forecast view is offered (the live page).
     pub can_forecast: bool,
-    /// Fraction of today's allowance used, or None for neutral text.
-    pub allowance_used: Option<f64>,
+    /// Colour of the footer line, or None for neutral text.
+    pub footer_tone: Option<FooterTone>,
     /// Section title.
     pub title: String,
     /// What the card is about when a panel has several (a Gemini quota
@@ -1162,19 +1173,29 @@ fn forecast_today(day: &DayInput, used_up: f64) -> ForecastBar {
     }
 }
 
+/// Pool left at or below this is shown as nothing to spare.
+const PACE_EPSILON: f64 = 0.05;
+
+/// Share of one day's allowance below which the spare pool is a warning.
+const WARNING_SHARE: f64 = 0.2;
+
+/// What is left of the pool on the last day of the period, and the reset it
+/// lasts until, while some is left and the reset is still ahead.
+fn left_until_reset(input: &DailyBudgetInput, ctx: &PanelContext) -> Option<(f64, DateTime<Utc>)> {
+    let pace = input.pace.as_ref()?;
+    let last_day =
+        input.later_days == 0 && input.days.last().is_some_and(|d| d.date == ctx.today());
+    let left = pace.earned - pace.period_consumed;
+    let reset = pace.resets_at.filter(|r| *r > ctx.now)?;
+    (last_day && left > PACE_EPSILON).then_some((left, reset))
+}
+
 /// The pace line of the live page. On the last day of the period, while
 /// some of the pool is left, it says how much is left before the reset;
 /// otherwise it is core's pace caption.
 fn pace_line(input: &DailyBudgetInput, ctx: &PanelContext) -> Option<String> {
-    const EPS: f64 = 0.05;
     let pace = input.pace.as_ref().filter(|_| input.show_live_footer)?;
-    let last_day =
-        input.later_days == 0 && input.days.last().is_some_and(|d| d.date == ctx.today());
-    let left = pace.earned - pace.period_consumed;
-    if let Some(reset) = pace
-        .resets_at
-        .filter(|r| last_day && left > EPS && *r > ctx.now)
-    {
+    if let Some((left, reset)) = left_until_reset(input, ctx) {
         return Some(tr!(
             "{}% left until the reset at {}",
             format!("{left:.1}"),
@@ -1184,18 +1205,37 @@ fn pace_line(input: &DailyBudgetInput, ctx: &PanelContext) -> Option<String> {
     DailyBudget::pace_caption(pace)
 }
 
-fn allowance_used(input: &DailyBudgetInput, today: NaiveDate) -> Option<f64> {
+/// Colour of the footer. With a pace it follows the same spare pool as the
+/// pace line: red over pace, amber with under a fifth of a day's allowance to
+/// spare, else green. A line saying what is left before the reset is never
+/// red. Without a pace it follows today's use of its allowance.
+fn footer_tone(input: &DailyBudgetInput, ctx: &PanelContext) -> Option<FooterTone> {
     if !input.show_live_footer {
         return None;
     }
+    if let Some(pace) = input.pace.as_ref() {
+        let spare = pace.headroom_today;
+        return Some(if spare < 0.0 && left_until_reset(input, ctx).is_none() {
+            FooterTone::Risk
+        } else if spare < (pace.daily_budget * WARNING_SHARE).max(PACE_EPSILON) {
+            FooterTone::Warning
+        } else {
+            FooterTone::Good
+        });
+    }
+    let today = ctx.today();
     let day = input
         .days
         .iter()
-        .find(|d| d.date == today && !d.is_prior_window)?;
-    if input.pace.is_some_and(|p| p.headroom_today <= 0.0) || day.is_over_budget {
-        return Some(1.0);
-    }
-    (day.budget > 0.0).then(|| day.spent / day.budget)
+        .find(|d| d.date == today && !d.is_prior_window && d.budget > 0.0)?;
+    let used = day.spent / day.budget;
+    Some(if used >= 1.0 {
+        FooterTone::Risk
+    } else if used >= 0.8 {
+        FooterTone::Warning
+    } else {
+        FooterTone::Good
+    })
 }
 
 /// Build the daily-budget card: every bar of the page, and for the live page
@@ -1221,7 +1261,7 @@ pub fn build_daily_budget(input: &DailyBudgetInput, ctx: &PanelContext) -> Optio
         .collect();
     Some(DailyBudgetVm {
         can_forecast: input.show_live_footer,
-        allowance_used: allowance_used(input, today),
+        footer_tone: footer_tone(input, ctx),
         title: tr!("Daily Budget"),
         subtitle: None,
         allowance_text: (budget > 0.0).then(|| format!("{budget:.1}%")),

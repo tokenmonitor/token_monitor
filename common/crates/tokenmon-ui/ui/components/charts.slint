@@ -396,7 +396,8 @@ component DailyChartBody inherits VerticalLayout {
     in property <[DayBar]> days;
     /// The Forecast view is offered (the live page); past pages show Usage only.
     in property <bool> can-forecast: false;
-    in property <float> allowance-used: -1;
+    /// Footer colour: -1 neutral, 0 good, 1 warning, 2 risk.
+    in property <int> footer-tone: -1;
     private property <bool> forecasting: root.can-forecast && PanelChrome.forecast;
     in property <color> accent;
     in property <string> footer;
@@ -483,9 +484,9 @@ component DailyChartBody inherits VerticalLayout {
         letter-spacing: Typo.tracking(self.font-size, self.font-weight);
         font-weight: Typo.regular;
         font-size: Typo.body-size;
-        color: root.allowance-used < 0 ? Theme.secondary
-            : root.allowance-used >= 1 ? Theme.budget-risk
-            : root.allowance-used >= 0.8 ? Theme.budget-warning : Theme.budget-good;
+        color: root.footer-tone < 0 ? Theme.secondary
+            : root.footer-tone == 2 ? Theme.budget-risk
+            : root.footer-tone == 1 ? Theme.budget-warning : Theme.budget-good;
         wrap: word-wrap;
     }
 }

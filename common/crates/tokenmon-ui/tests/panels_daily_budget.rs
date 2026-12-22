@@ -355,7 +355,7 @@ fn forecast_pours_overspend_into_the_last_day_first() {
         assert_eq!(bar.fill_height, 0.0);
         assert_eq!(bar.value_label, "0%");
     }
-    assert_eq!(vm.allowance_used, Some(1.0));
+    assert_eq!(vm.footer_tone, Some(FooterTone::Risk));
 }
 
 /// The Usage view of those same days stays empty, and Forecast hovers say what is left.
@@ -443,7 +443,7 @@ fn forecast_is_only_for_the_live_page_and_days_with_an_allowance() {
     let vm = build_daily_budget(&input, &c).unwrap();
     assert!(!vm.can_forecast);
     assert!(vm.bars.iter().all(|b| b.forecast.is_none()));
-    assert_eq!(vm.allowance_used, None);
+    assert_eq!(vm.footer_tone, None);
 }
 
 /// Behind pace before today yet with some of today's allowance left: the
@@ -543,4 +543,91 @@ fn today_has_no_forecast_until_the_days_ahead_are_used_up() {
     pace.period_consumed = pace.earned;
     let vm = build_daily_budget(&input, &c).unwrap();
     assert!(vm.bars[2].forecast.is_none());
+}
+
+/// The footer colour of a weekly page on the day of its last used entry.
+fn weekly_tone(used: &[f64]) -> Option<FooterTone> {
+    let share = 100.0 / 7.0;
+    let mut spent = [0.0; 7];
+    spent[..used.len()].copy_from_slice(used);
+    let mut c = ctx();
+    c.now = at(2026, 7, 8 + u32::try_from(used.len()).unwrap(), 12, 0);
+    let mut input = daily(week(spent));
+    let earned = share * used.len() as f64;
+    let consumed: f64 = used.iter().sum();
+    input.pace = Some(PaceHeadroom {
+        daily_budget: share,
+        earned,
+        period_consumed: consumed,
+        headroom_today: earned - consumed,
+        resets_at: Some(at(2026, 7, 16, 0, 0)),
+    });
+    build_daily_budget(&input, &c).unwrap().footer_tone
+}
+
+/// The footer colour follows the spare pool, whatever today alone used.
+#[test]
+fn footer_colour_follows_the_spare_pool() {
+    use FooterTone::{Good, Risk, Warning};
+    let cases: [(&[f64], FooterTone); 10] = [
+        (&[2.0, 15.0], Good),
+        (&[10.0, 8.0], Good),
+        (&[2.0, 2.0, 12.0], Good),
+        (&[13.0, 14.0], Warning),
+        (&[10.0, 17.0], Warning),
+        (&[20.0, 20.0, 2.0], Warning),
+        (&[14.0, 14.0], Warning),
+        (&[22.0, 22.0, 3.0], Risk),
+        (&[0.0], Good),
+        (&[16.0], Risk),
+    ];
+    for (used, tone) in cases {
+        assert_eq!(weekly_tone(used), Some(tone), "{used:?}");
+    }
+}
+
+/// On the last day, a pool with something left is amber below an even pace and
+/// green above it, however much today used.
+#[test]
+fn footer_colour_is_never_red_while_the_last_day_has_pool_left() {
+    let mut c = ctx();
+    c.now = at(2026, 7, 15, 12, 0);
+    let mut input = daily(week([10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 16.0]));
+    for (left, spare, tone) in [
+        (5.0, -2.0, FooterTone::Warning),
+        (30.0, 23.0, FooterTone::Good),
+    ] {
+        input.pace = Some(PaceHeadroom {
+            daily_budget: 100.0 / 7.0,
+            earned: 100.0,
+            period_consumed: 100.0 - left,
+            headroom_today: spare,
+            resets_at: Some(at(2026, 7, 16, 0, 0)),
+        });
+        assert_eq!(
+            build_daily_budget(&input, &c).unwrap().footer_tone,
+            Some(tone)
+        );
+    }
+}
+
+/// With no pace the footer colour follows today's use of its allowance.
+#[test]
+fn footer_colour_without_a_pace_follows_today() {
+    let mut c = ctx();
+    c.now = at(2026, 7, 9, 12, 0);
+    for (spent, tone) in [
+        (1.0, FooterTone::Good),
+        (12.0, FooterTone::Warning),
+        (15.0, FooterTone::Risk),
+    ] {
+        let mut used = [0.0; 7];
+        used[0] = spent;
+        let mut input = daily(week(used));
+        input.pace = None;
+        assert_eq!(
+            build_daily_budget(&input, &c).unwrap().footer_tone,
+            Some(tone)
+        );
+    }
 }
