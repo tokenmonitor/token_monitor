@@ -8,8 +8,8 @@ use tokenmon_core::{AppTheme, ProviderId, Srgb};
 
 use super::claude_chatgpt::{ChatGptUsage, ClaudePanelVm, ClaudeUsage};
 use super::common::{
-    DailyBudgetVm, DayBarVm, FooterVm, ForecastTone, HeaderVm, HoverCardVm, HoverTotalVm, HoverVm,
-    MetricGridVm, ModelsCardVm, PanelVm, TrackVm, UpdatePillVm, geometry,
+    DailyBudgetVm, DayBarVm, FooterTone, FooterVm, ForecastTone, HeaderVm, HoverCardVm,
+    HoverTotalVm, HoverVm, MetricGridVm, ModelsCardVm, PanelVm, TrackVm, UpdatePillVm, geometry,
 };
 use super::gemini::GeminiUsage;
 use super::grok::GrokUsage;
@@ -266,7 +266,7 @@ fn daily(d: Option<&DailyBudgetVm>) -> ui::DailyData {
             allowance: SharedString::new(),
             range: SharedString::new(),
             can_forecast: false,
-            allowance_used: -1.0,
+            footer_tone: -1,
             has_nav: false,
             can_previous: false,
             can_next: false,
@@ -282,7 +282,11 @@ fn daily(d: Option<&DailyBudgetVm>) -> ui::DailyData {
         allowance: opt(d.allowance_text.as_deref()),
         range: text(&d.range_label),
         can_forecast: d.can_forecast,
-        allowance_used: d.allowance_used.unwrap_or(-1.0) as f32,
+        footer_tone: d.footer_tone.map_or(-1, |tone| match tone {
+            FooterTone::Good => 0,
+            FooterTone::Warning => 1,
+            FooterTone::Risk => 2,
+        }),
         has_nav: d.arrows.is_some(),
         can_previous: d.arrows.is_some_and(|a| a.previous),
         can_next: d.arrows.is_some_and(|a| a.next),
