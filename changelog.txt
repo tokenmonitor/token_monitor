@@ -1,3 +1,8 @@
+TokenMon v1.16.7 2026-12-21
+ - change:the Daily Budget pace line is coloured from what is left of the week or month, so a busy day no longer turns it red while you are under pace
+ - change:the leaderboard button opens the standings on every click, and sends your report only if sharing is on
+ - change:the Forecast no longer dims finished days and has no colour key under the bars
+
 TokenMon v1.16.5 2026-12-18
  - new:a leaderboard button beside the heart in every panel header sends today's signed report; it rests for five minutes after each press and its hover says when it's available again
  - new:Settings → Data shows your leaderboard rankings, sends today's report on demand, reports on a timer you choose, and lets you pick and confirm your website nickname, signed on your computer
