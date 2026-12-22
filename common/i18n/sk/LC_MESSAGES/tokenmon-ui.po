@@ -282,9 +282,6 @@ msgstr "február"
 msgid "Finish Sign-In"
 msgstr "Dokončiť prihlásenie"
 
-msgid "Finished day"
-msgstr "Uplynulý deň"
-
 msgid "Finishing sign-in…"
 msgstr "Dokončuje sa prihlásenie…"
 
@@ -569,9 +566,6 @@ msgstr "Nepripojené"
 
 msgid "Not signed in"
 msgstr "Neprihlásené"
-
-msgid "Nothing left"
-msgstr "Nič nezostáva"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "Upozorniť, keď využitie prekročí prah"
@@ -984,9 +978,6 @@ msgstr "Systém"
 msgid "System default"
 msgstr "Predvolené systémové"
 
-msgid "Taken by earlier days"
-msgstr "Spotrebované predchádzajúcimi dňami"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Nevyzerá to ako kľúč OpenRouter (očakáva sa sk-or-…)."
 
@@ -1259,9 +1250,6 @@ msgstr "Dnes môžete využiť až o {} % viac, aby to vydržalo celý mesiac"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Dnes môžete využiť až o {} % viac, aby to vydržalo celý týždeň"
-
-msgid "Used"
-msgstr "Spotrebované"
 
 msgid "Version {}"
 msgstr "Verzia {}"

@@ -282,9 +282,6 @@ msgstr "กุมภาพันธ์"
 msgid "Finish Sign-In"
 msgstr "เสร็จสิ้นการลงชื่อเข้าใช้"
 
-msgid "Finished day"
-msgstr "วันที่ผ่านไปแล้ว"
-
 msgid "Finishing sign-in…"
 msgstr "กำลังเสร็จสิ้นการลงชื่อเข้าใช้…"
 
@@ -569,9 +566,6 @@ msgstr "ไม่ได้เชื่อมต่อ"
 
 msgid "Not signed in"
 msgstr "ยังไม่ได้ลงชื่อเข้าใช้"
-
-msgid "Nothing left"
-msgstr "ไม่เหลือเลย"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "แจ้งเตือนเมื่อการใช้งานเกินเกณฑ์"
@@ -984,9 +978,6 @@ msgstr "ระบบ"
 msgid "System default"
 msgstr "ค่าเริ่มต้นของระบบ"
 
-msgid "Taken by earlier days"
-msgstr "ใช้ไปในวันก่อนหน้า"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "ดูเหมือนไม่ใช่คีย์ OpenRouter (ต้องขึ้นต้นด้วย sk-or-…)"
 
@@ -1259,9 +1250,6 @@ msgstr "ใช้เพิ่มได้สูงสุด {}% วันนี�
 
 msgid "Use up to {}% more today to last all week"
 msgstr "ใช้เพิ่มได้สูงสุด {}% วันนี้ เพื่อให้พอใช้ทั้งสัปดาห์"
-
-msgid "Used"
-msgstr "ใช้ไปแล้ว"
 
 msgid "Version {}"
 msgstr "เวอร์ชัน {}"

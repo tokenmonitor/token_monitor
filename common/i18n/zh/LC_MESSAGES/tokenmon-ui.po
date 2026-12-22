@@ -282,9 +282,6 @@ msgstr "二月"
 msgid "Finish Sign-In"
 msgstr "完成登录"
 
-msgid "Finished day"
-msgstr "已结束的日子"
-
 msgid "Finishing sign-in…"
 msgstr "正在完成登录…"
 
@@ -569,9 +566,6 @@ msgstr "未连接"
 
 msgid "Not signed in"
 msgstr "未登录"
-
-msgid "Nothing left"
-msgstr "已无剩余"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "用量超过阈值时通知"
@@ -984,9 +978,6 @@ msgstr "系统"
 msgid "System default"
 msgstr "系统默认"
 
-msgid "Taken by earlier days"
-msgstr "此前几天已用"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "这看起来不是 OpenRouter 密钥(应以 sk-or-… 开头)。"
 
@@ -1259,9 +1250,6 @@ msgstr "为撑过本月,今天最多还可多用 {}%"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "为撑过本周,今天最多还可多用 {}%"
-
-msgid "Used"
-msgstr "已用"
 
 msgid "Version {}"
 msgstr "版本 {}"

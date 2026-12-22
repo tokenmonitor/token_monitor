@@ -282,9 +282,6 @@ msgstr "helmikuu"
 msgid "Finish Sign-In"
 msgstr "Viimeistele kirjautuminen"
 
-msgid "Finished day"
-msgstr "Päättynyt päivä"
-
 msgid "Finishing sign-in…"
 msgstr "Viimeistellään kirjautumista…"
 
@@ -569,9 +566,6 @@ msgstr "Ei yhdistetty"
 
 msgid "Not signed in"
 msgstr "Ei kirjautunut"
-
-msgid "Nothing left"
-msgstr "Mitään ei ole jäljellä"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "Ilmoita, kun käyttö ylittää kynnyksen"
@@ -984,9 +978,6 @@ msgstr "Järjestelmä"
 msgid "System default"
 msgstr "Järjestelmän oletus"
 
-msgid "Taken by earlier days"
-msgstr "Käytetty aiempina päivinä"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Tämä ei näytä OpenRouter-avaimelta (odotettiin muotoa sk-or-…)."
 
@@ -1259,9 +1250,6 @@ msgstr "Voit käyttää tänään enintään {} % lisää, jotta kiintiö riitt�
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Voit käyttää tänään enintään {} % lisää, jotta kiintiö riittää koko viikon"
-
-msgid "Used"
-msgstr "Käytetty"
 
 msgid "Version {}"
 msgstr "Versio {}"

@@ -282,9 +282,6 @@ msgstr "februar"
 msgid "Finish Sign-In"
 msgstr "Fullfør pålogging"
 
-msgid "Finished day"
-msgstr "Avsluttet dag"
-
 msgid "Finishing sign-in…"
 msgstr "Fullfører pålogging…"
 
@@ -569,9 +566,6 @@ msgstr "Ikke tilkoblet"
 
 msgid "Not signed in"
 msgstr "Ikke pålogget"
-
-msgid "Nothing left"
-msgstr "Ingenting igjen"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "Varsle når bruken overstiger terskelen"
@@ -984,9 +978,6 @@ msgstr "System"
 msgid "System default"
 msgstr "Systemstandard"
 
-msgid "Taken by earlier days"
-msgstr "Brukt av tidligere dager"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Dette ser ikke ut som en OpenRouter-nøkkel (forventet sk-or-…)."
 
@@ -1259,9 +1250,6 @@ msgstr "Bruk opptil {} % mer i dag for å rekke hele måneden"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Bruk opptil {} % mer i dag for å rekke hele uken"
-
-msgid "Used"
-msgstr "Brukt"
 
 msgid "Version {}"
 msgstr "Versjon {}"

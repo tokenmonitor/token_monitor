@@ -282,9 +282,6 @@ msgstr "Fevral"
 msgid "Finish Sign-In"
 msgstr "Kirishni yakunlash"
 
-msgid "Finished day"
-msgstr "Tugagan kun"
-
 msgid "Finishing sign-in…"
 msgstr "Kirish yakunlanmoqda…"
 
@@ -569,9 +566,6 @@ msgstr "Ulanmagan"
 
 msgid "Not signed in"
 msgstr "Kirilmagan"
-
-msgid "Nothing left"
-msgstr "Hech narsa qolmadi"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "Foydalanish chegaradan oshganda xabar berish"
@@ -984,9 +978,6 @@ msgstr "Tizim"
 msgid "System default"
 msgstr "Tizim standarti"
 
-msgid "Taken by earlier days"
-msgstr "Oldingi kunlarda ishlatilgan"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Bu OpenRouter kalitiga o‘xshamaydi (sk-or-… kutilgan edi)."
 
@@ -1259,9 +1250,6 @@ msgstr "Butun oyga yetishi uchun bugun yana {}% gacha ishlatishingiz mumkin"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Butun haftaga yetishi uchun bugun yana {}% gacha ishlatishingiz mumkin"
-
-msgid "Used"
-msgstr "Ishlatilgan"
 
 msgid "Version {}"
 msgstr "Versiya {}"

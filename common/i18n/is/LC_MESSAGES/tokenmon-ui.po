@@ -282,9 +282,6 @@ msgstr "febrúar"
 msgid "Finish Sign-In"
 msgstr "Ljúka innskráningu"
 
-msgid "Finished day"
-msgstr "Liðinn dagur"
-
 msgid "Finishing sign-in…"
 msgstr "Lýk innskráningu…"
 
@@ -569,9 +566,6 @@ msgstr "Ekki tengt"
 
 msgid "Not signed in"
 msgstr "Ekki skráð(ur) inn"
-
-msgid "Nothing left"
-msgstr "Ekkert eftir"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "Láta vita þegar notkun fer yfir þröskuld"
@@ -984,9 +978,6 @@ msgstr "Kerfi"
 msgid "System default"
 msgstr "Sjálfgefið kerfisins"
 
-msgid "Taken by earlier days"
-msgstr "Notað fyrri daga"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Þetta lítur ekki út eins og OpenRouter-lykill (búist var við sk-or-…)."
 
@@ -1259,9 +1250,6 @@ msgstr "Þú getur notað allt að {}% meira í dag til að endast út mánuðin
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Þú getur notað allt að {}% meira í dag til að endast út vikuna"
-
-msgid "Used"
-msgstr "Notað"
 
 msgid "Version {}"
 msgstr "Útgáfa {}"

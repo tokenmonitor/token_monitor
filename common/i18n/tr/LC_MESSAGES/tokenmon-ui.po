@@ -282,9 +282,6 @@ msgstr "Şubat"
 msgid "Finish Sign-In"
 msgstr "Oturum Açmayı Bitir"
 
-msgid "Finished day"
-msgstr "Biten gün"
-
 msgid "Finishing sign-in…"
 msgstr "Oturum açma tamamlanıyor…"
 
@@ -569,9 +566,6 @@ msgstr "Bağlı değil"
 
 msgid "Not signed in"
 msgstr "Oturum açılmadı"
-
-msgid "Nothing left"
-msgstr "Hiçbir şey kalmadı"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "Kullanım eşiği aştığında bildir"
@@ -984,9 +978,6 @@ msgstr "Sistem"
 msgid "System default"
 msgstr "Sistem varsayılanı"
 
-msgid "Taken by earlier days"
-msgstr "Önceki günlerde kullanılan"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Bu bir OpenRouter anahtarına benzemiyor (sk-or-… bekleniyordu)."
 
@@ -1259,9 +1250,6 @@ msgstr "Tüm ay yetmesi için bugün %{} daha fazla kullanabilirsiniz"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Tüm hafta yetmesi için bugün %{} daha fazla kullanabilirsiniz"
-
-msgid "Used"
-msgstr "Kullanılan"
 
 msgid "Version {}"
 msgstr "Sürüm {}"

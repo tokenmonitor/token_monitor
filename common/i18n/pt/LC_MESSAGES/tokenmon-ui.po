@@ -282,9 +282,6 @@ msgstr "fevereiro"
 msgid "Finish Sign-In"
 msgstr "Concluir login"
 
-msgid "Finished day"
-msgstr "Dia encerrado"
-
 msgid "Finishing sign-in…"
 msgstr "Concluindo o login…"
 
@@ -569,9 +566,6 @@ msgstr "Não conectado"
 
 msgid "Not signed in"
 msgstr "Sem login"
-
-msgid "Nothing left"
-msgstr "Nada restante"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "Notificar quando o uso exceder o limite"
@@ -984,9 +978,6 @@ msgstr "Sistema"
 msgid "System default"
 msgstr "Padrão do sistema"
 
-msgid "Taken by earlier days"
-msgstr "Usado em dias anteriores"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Isso não parece uma chave do OpenRouter (esperado sk-or-…)."
 
@@ -1259,9 +1250,6 @@ msgstr "Use até {}% a mais hoje para durar o mês todo"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Use até {}% a mais hoje para durar a semana toda"
-
-msgid "Used"
-msgstr "Usado"
 
 msgid "Version {}"
 msgstr "Versão {}"

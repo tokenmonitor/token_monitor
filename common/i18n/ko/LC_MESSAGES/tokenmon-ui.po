@@ -282,9 +282,6 @@ msgstr "2월"
 msgid "Finish Sign-In"
 msgstr "로그인 완료"
 
-msgid "Finished day"
-msgstr "지난 날"
-
 msgid "Finishing sign-in…"
 msgstr "로그인을 완료하는 중…"
 
@@ -569,9 +566,6 @@ msgstr "연결되지 않음"
 
 msgid "Not signed in"
 msgstr "로그인되지 않음"
-
-msgid "Nothing left"
-msgstr "남은 양 없음"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "사용량이 임계값을 초과하면 알림"
@@ -984,9 +978,6 @@ msgstr "시스템"
 msgid "System default"
 msgstr "시스템 기본값"
 
-msgid "Taken by earlier days"
-msgstr "이전 날짜에 사용"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "OpenRouter 키가 아닌 것 같습니다(sk-or-…로 시작해야 합니다)."
 
@@ -1259,9 +1250,6 @@ msgstr "이번 달을 버티려면 오늘 {}%까지 더 사용할 수 있습니�
 
 msgid "Use up to {}% more today to last all week"
 msgstr "이번 주를 버티려면 오늘 {}%까지 더 사용할 수 있습니다"
-
-msgid "Used"
-msgstr "사용함"
 
 msgid "Version {}"
 msgstr "버전 {}"

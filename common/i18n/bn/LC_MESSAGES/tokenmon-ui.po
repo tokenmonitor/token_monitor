@@ -282,9 +282,6 @@ msgstr "ফেব্রুয়ারি"
 msgid "Finish Sign-In"
 msgstr "সাইন-ইন শেষ করুন"
 
-msgid "Finished day"
-msgstr "শেষ হওয়া দিন"
-
 msgid "Finishing sign-in…"
 msgstr "সাইন-ইন শেষ করা হচ্ছে…"
 
@@ -569,9 +566,6 @@ msgstr "সংযুক্ত নয়"
 
 msgid "Not signed in"
 msgstr "সাইন ইন করা নেই"
-
-msgid "Nothing left"
-msgstr "কিছুই বাকি নেই"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "ব্যবহার সীমা ছাড়ালে জানান"
@@ -984,9 +978,6 @@ msgstr "সিস্টেম"
 msgid "System default"
 msgstr "সিস্টেমের ডিফল্ট"
 
-msgid "Taken by earlier days"
-msgstr "আগের দিনগুলোতে ব্যবহৃত"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "এটি OpenRouter কী বলে মনে হচ্ছে না (sk-or-… প্রত্যাশিত)।"
 
@@ -1259,9 +1250,6 @@ msgstr "পুরো মাস চালাতে আজ আরও {}% পর্
 
 msgid "Use up to {}% more today to last all week"
 msgstr "পুরো সপ্তাহ চালাতে আজ আরও {}% পর্যন্ত ব্যবহার করতে পারেন"
-
-msgid "Used"
-msgstr "ব্যবহৃত"
 
 msgid "Version {}"
 msgstr "সংস্করণ {}"

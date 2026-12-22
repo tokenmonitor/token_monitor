@@ -282,9 +282,6 @@ msgstr "თებერვალი"
 msgid "Finish Sign-In"
 msgstr "შესვლის დასრულება"
 
-msgid "Finished day"
-msgstr "დასრულებული დღე"
-
 msgid "Finishing sign-in…"
 msgstr "შესვლა სრულდება…"
 
@@ -569,9 +566,6 @@ msgstr "არ არის დაკავშირებული"
 
 msgid "Not signed in"
 msgstr "არ ხართ შესული"
-
-msgid "Nothing left"
-msgstr "აღარაფერი დარჩა"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "შეტყობინება, როცა გამოყენება ზღვარს გადააჭარბებს"
@@ -984,9 +978,6 @@ msgstr "სისტემა"
 msgid "System default"
 msgstr "სისტემის ნაგულისხმევი"
 
-msgid "Taken by earlier days"
-msgstr "გამოყენებულია წინა დღეებში"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "ეს OpenRouter-ის გასაღებს არ ჰგავს (მოსალოდნელია sk-or-…)."
 
@@ -1259,9 +1250,6 @@ msgstr "დღეს კიდევ {}%-მდე შეგიძლიათ �
 
 msgid "Use up to {}% more today to last all week"
 msgstr "დღეს კიდევ {}%-მდე შეგიძლიათ გამოიყენოთ, რომ მთელ კვირას გაგივიდეთ"
-
-msgid "Used"
-msgstr "გამოყენებული"
 
 msgid "Version {}"
 msgstr "ვერსია {}"
