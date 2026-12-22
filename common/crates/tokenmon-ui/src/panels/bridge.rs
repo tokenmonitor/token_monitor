@@ -205,7 +205,6 @@ fn day_bar(b: &DayBarVm) -> ui::DayBar {
         forecast_show_fill: forecast.is_some_and(|f| f.fill_height > 0.0),
         forecast_label: forecast.map_or_else(SharedString::new, |f| text(&f.value_label)),
         forecast_today: forecast.is_some_and(|f| f.today),
-        finished: b.finished,
         forecast_tone: forecast.map_or(-1, |f| match f.tone {
             ForecastTone::Free => 0,
             ForecastTone::Partial => 1,
