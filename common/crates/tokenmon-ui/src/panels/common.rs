@@ -876,8 +876,6 @@ pub struct DayBarVm {
     /// The day under the Forecast: days still to come of the live page, and
     /// today once earlier days have used part of its allowance.
     pub forecast: Option<ForecastBar>,
-    /// A day before today on the live page: the Forecast dims it.
-    pub finished: bool,
     /// Fill height in px (0 = no fill drawn).
     pub fill_height: f64,
     /// Fill opacity (0.45 prior window, else 1).
@@ -974,7 +972,6 @@ fn build_bar(day: &DayInput, input: &DailyBudgetInput, today: NaiveDate) -> DayB
     DayBarVm {
         future,
         forecast: None,
-        finished: input.show_live_footer && day.date < today,
         fill_height: if above_threshold && !future {
             (h * fraction).max(6.0).min(h)
         } else {

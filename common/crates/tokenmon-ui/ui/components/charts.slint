@@ -280,8 +280,6 @@ component DayColumn inherits VerticalLayout {
     in property <bool> hovered;
     /// The Forecast is on and this column has one.
     private property <bool> forecasting: PanelChrome.forecast && root.day.forecast-tone >= 0;
-    /// A finished day under the Forecast.
-    private property <bool> dimmed: PanelChrome.forecast && root.day.finished;
     /// The label shows the Forecast's share rather than the day's own use.
     private property <bool> forecast-label: root.forecasting && !root.day.forecast-today;
     // Equal columns whatever the labels say, so the bars stay put when the
@@ -298,7 +296,6 @@ component DayColumn inherits VerticalLayout {
             height: PanelMetrics.stem-height;
             background: Theme.usage-remaining-track;
             border-radius: PanelMetrics.stem-radius;
-            opacity: root.dimmed ? 0.35 : 1;
             // The Forecast fill goes first: on today it reaches above today's
             // own use, which is drawn over it.
             if root.forecasting && root.day.forecast-show-fill: Rectangle {
@@ -327,7 +324,7 @@ component DayColumn inherits VerticalLayout {
         height: 32px;
         spacing: 1px;
         alignment: center;
-        opacity: root.day.future ? (root.forecasting && root.day.forecast-tone != 0 ? 0.9 : 0.5) : root.dimmed ? 0.5 : 1;
+        opacity: root.day.future ? (root.forecasting && root.day.forecast-tone != 0 ? 0.9 : 0.5) : 1;
         Text {
             text: root.forecast-label ? root.day.forecast-label : root.day.label-percent;
             height: 13px;

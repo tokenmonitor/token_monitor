@@ -484,8 +484,7 @@ fn forecast_pours_earlier_overspend_while_today_has_room() {
 
 /// Claude's week of Dec 13 to 19 seen on its last day: earlier days used
 /// 2.3% of today's allowance. Today's bar shows its own use with that share
-/// behind it, finished days are flagged, and the pace line says what is left
-/// before the reset.
+/// behind it, and the pace line says what is left before the reset.
 fn last_day() -> (DailyBudgetInput, PanelContext<'static>) {
     let mut c = ctx();
     c.now = at(2026, 7, 15, 12, 0);
@@ -522,12 +521,7 @@ fn forecast_on_the_last_day_shows_todays_share_taken_by_earlier_days() {
             budget - 1.0 - taken
         )
     );
-    assert!(
-        vm.bars[..6]
-            .iter()
-            .all(|b| b.finished && b.forecast.is_none())
-    );
-    assert!(!vm.bars[6].finished);
+    assert!(vm.bars[..6].iter().all(|b| b.forecast.is_none()));
 }
 
 #[test]
