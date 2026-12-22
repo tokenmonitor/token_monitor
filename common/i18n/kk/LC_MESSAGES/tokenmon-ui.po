@@ -282,9 +282,6 @@ msgstr "Ақпан"
 msgid "Finish Sign-In"
 msgstr "Кіруді аяқтау"
 
-msgid "Finished day"
-msgstr "Аяқталған күн"
-
 msgid "Finishing sign-in…"
 msgstr "Кіру аяқталуда…"
 
@@ -569,9 +566,6 @@ msgstr "Қосылмаған"
 
 msgid "Not signed in"
 msgstr "Кірмеген"
-
-msgid "Nothing left"
-msgstr "Ештеңе қалмады"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "Пайдалану шектен асқанда хабарлау"
@@ -984,9 +978,6 @@ msgstr "Жүйе"
 msgid "System default"
 msgstr "Жүйенің әдепкісі"
 
-msgid "Taken by earlier days"
-msgstr "Алдыңғы күндері пайдаланылды"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Бұл OpenRouter кілтіне ұқсамайды (sk-or-… күтілген)."
 
@@ -1259,9 +1250,6 @@ msgstr "Бүкіл айға жетуі үшін бүгін тағы {}% дейі
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Бүкіл аптаға жетуі үшін бүгін тағы {}% дейін пайдалана аласыз"
-
-msgid "Used"
-msgstr "Пайдаланылды"
 
 msgid "Version {}"
 msgstr "Нұсқа {}"

@@ -282,9 +282,6 @@ msgstr "Februari"
 msgid "Finish Sign-In"
 msgstr "Selesaikan Proses Masuk"
 
-msgid "Finished day"
-msgstr "Hari yang selesai"
-
 msgid "Finishing sign-in…"
 msgstr "Menyelesaikan proses masuk…"
 
@@ -569,9 +566,6 @@ msgstr "Tidak terhubung"
 
 msgid "Not signed in"
 msgstr "Belum masuk"
-
-msgid "Nothing left"
-msgstr "Tidak ada yang tersisa"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "Beri tahu saat penggunaan melebihi ambang batas"
@@ -984,9 +978,6 @@ msgstr "Sistem"
 msgid "System default"
 msgstr "Default sistem"
 
-msgid "Taken by earlier days"
-msgstr "Terpakai oleh hari sebelumnya"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Ini tampaknya bukan kunci OpenRouter (seharusnya sk-or-…)."
 
@@ -1259,9 +1250,6 @@ msgstr "Gunakan hingga {}% lebih banyak hari ini agar cukup sampai akhir bulan"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Gunakan hingga {}% lebih banyak hari ini agar cukup sampai akhir minggu"
-
-msgid "Used"
-msgstr "Terpakai"
 
 msgid "Version {}"
 msgstr "Versi {}"

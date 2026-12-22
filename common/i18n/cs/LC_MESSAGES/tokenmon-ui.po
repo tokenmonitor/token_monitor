@@ -282,9 +282,6 @@ msgstr "únor"
 msgid "Finish Sign-In"
 msgstr "Dokončit přihlášení"
 
-msgid "Finished day"
-msgstr "Uplynulý den"
-
 msgid "Finishing sign-in…"
 msgstr "Dokončování přihlášení…"
 
@@ -569,9 +566,6 @@ msgstr "Nepřipojeno"
 
 msgid "Not signed in"
 msgstr "Nepřihlášeno"
-
-msgid "Nothing left"
-msgstr "Nic nezbývá"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "Upozornit, když využití překročí práh"
@@ -984,9 +978,6 @@ msgstr "Systém"
 msgid "System default"
 msgstr "Výchozí systémové"
 
-msgid "Taken by earlier days"
-msgstr "Spotřebováno dřívějšími dny"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Nevypadá to jako klíč OpenRouter (očekává se sk-or-…)."
 
@@ -1259,9 +1250,6 @@ msgstr "Dnes můžete využít až o {} % více, aby to vydrželo celý měsíc"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Dnes můžete využít až o {} % více, aby to vydrželo celý týden"
-
-msgid "Used"
-msgstr "Spotřebováno"
 
 msgid "Version {}"
 msgstr "Verze {}"

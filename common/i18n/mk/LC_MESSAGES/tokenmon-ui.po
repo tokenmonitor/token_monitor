@@ -282,9 +282,6 @@ msgstr "февруари"
 msgid "Finish Sign-In"
 msgstr "Заврши ја најавата"
 
-msgid "Finished day"
-msgstr "Завршен ден"
-
 msgid "Finishing sign-in…"
 msgstr "Најавата се завршува…"
 
@@ -569,9 +566,6 @@ msgstr "Не е поврзано"
 
 msgid "Not signed in"
 msgstr "Не сте најавени"
-
-msgid "Nothing left"
-msgstr "Ништо не останува"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "Извести кога користењето ќе го надмине прагот"
@@ -984,9 +978,6 @@ msgstr "Систем"
 msgid "System default"
 msgstr "Стандардно на системот"
 
-msgid "Taken by earlier days"
-msgstr "Искористено претходните денови"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Ова не изгледа како клуч на OpenRouter (се очекуваше sk-or-…)."
 
@@ -1259,9 +1250,6 @@ msgstr "Денес можете да користите до {}% повеќе з
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Денес можете да користите до {}% повеќе за да ви стигне до крајот на неделата"
-
-msgid "Used"
-msgstr "Искористено"
 
 msgid "Version {}"
 msgstr "Верзија {}"

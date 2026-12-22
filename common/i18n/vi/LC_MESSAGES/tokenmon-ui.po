@@ -282,9 +282,6 @@ msgstr "Tháng 2"
 msgid "Finish Sign-In"
 msgstr "Hoàn tất đăng nhập"
 
-msgid "Finished day"
-msgstr "Ngày đã qua"
-
 msgid "Finishing sign-in…"
 msgstr "Đang hoàn tất đăng nhập…"
 
@@ -569,9 +566,6 @@ msgstr "Chưa kết nối"
 
 msgid "Not signed in"
 msgstr "Chưa đăng nhập"
-
-msgid "Nothing left"
-msgstr "Không còn gì"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "Thông báo khi mức sử dụng vượt ngưỡng"
@@ -984,9 +978,6 @@ msgstr "Hệ thống"
 msgid "System default"
 msgstr "Mặc định hệ thống"
 
-msgid "Taken by earlier days"
-msgstr "Đã dùng ở các ngày trước"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Có vẻ đây không phải khóa OpenRouter (cần có dạng sk-or-…)."
 
@@ -1259,9 +1250,6 @@ msgstr "Có thể dùng thêm tối đa {}% hôm nay để đủ dùng cả thá
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Có thể dùng thêm tối đa {}% hôm nay để đủ dùng cả tuần"
-
-msgid "Used"
-msgstr "Đã dùng"
 
 msgid "Version {}"
 msgstr "Phiên bản {}"

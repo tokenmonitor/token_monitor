@@ -282,9 +282,6 @@ msgstr "فبراير"
 msgid "Finish Sign-In"
 msgstr "إنهاء تسجيل الدخول"
 
-msgid "Finished day"
-msgstr "يوم منتهٍ"
-
 msgid "Finishing sign-in…"
 msgstr "جارٍ إنهاء تسجيل الدخول…"
 
@@ -569,9 +566,6 @@ msgstr "غير متصل"
 
 msgid "Not signed in"
 msgstr "لم يتم تسجيل الدخول"
-
-msgid "Nothing left"
-msgstr "لم يتبقَّ شيء"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "الإشعار عند تجاوز الاستخدام الحد"
@@ -984,9 +978,6 @@ msgstr "النظام"
 msgid "System default"
 msgstr "افتراضي النظام"
 
-msgid "Taken by earlier days"
-msgstr "استُخدم في الأيام السابقة"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "لا يبدو هذا مفتاح OpenRouter (المتوقع sk-or-…)."
 
@@ -1259,9 +1250,6 @@ msgstr "يمكنك استخدام حتى {}% إضافية اليوم ليكفي 
 
 msgid "Use up to {}% more today to last all week"
 msgstr "يمكنك استخدام حتى {}% إضافية اليوم ليكفي طوال الأسبوع"
-
-msgid "Used"
-msgstr "مستخدم"
 
 msgid "Version {}"
 msgstr "الإصدار {}"

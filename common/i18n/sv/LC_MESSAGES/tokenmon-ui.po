@@ -282,9 +282,6 @@ msgstr "februari"
 msgid "Finish Sign-In"
 msgstr "Slutför inloggning"
 
-msgid "Finished day"
-msgstr "Avslutad dag"
-
 msgid "Finishing sign-in…"
 msgstr "Slutför inloggningen…"
 
@@ -569,9 +566,6 @@ msgstr "Inte ansluten"
 
 msgid "Not signed in"
 msgstr "Inte inloggad"
-
-msgid "Nothing left"
-msgstr "Inget kvar"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "Avisera när användningen överskrider tröskeln"
@@ -984,9 +978,6 @@ msgstr "System"
 msgid "System default"
 msgstr "Systemstandard"
 
-msgid "Taken by earlier days"
-msgstr "Använt av tidigare dagar"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Det där ser inte ut som en OpenRouter-nyckel (förväntade sk-or-…)."
 
@@ -1259,9 +1250,6 @@ msgstr "Använd upp till {} % mer idag för att räcka hela månaden"
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Använd upp till {} % mer idag för att räcka hela veckan"
-
-msgid "Used"
-msgstr "Använt"
 
 msgid "Version {}"
 msgstr "Version {}"

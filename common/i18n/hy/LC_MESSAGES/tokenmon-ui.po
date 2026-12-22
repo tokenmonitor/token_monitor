@@ -282,9 +282,6 @@ msgstr "Փետրվար"
 msgid "Finish Sign-In"
 msgstr "Ավարտել մուտքը"
 
-msgid "Finished day"
-msgstr "Ավարտված օր"
-
 msgid "Finishing sign-in…"
 msgstr "Մուտքն ավարտվում է…"
 
@@ -569,9 +566,6 @@ msgstr "Միացված չէ"
 
 msgid "Not signed in"
 msgstr "Մուտք գործած չեք"
-
-msgid "Nothing left"
-msgstr "Ոչինչ չի մնացել"
 
 msgid "Notify when usage exceeds threshold"
 msgstr "Ծանուցել, երբ օգտագործումը գերազանցի շեմը"
@@ -984,9 +978,6 @@ msgstr "Համակարգ"
 msgid "System default"
 msgstr "Համակարգի լռելյայն"
 
-msgid "Taken by earlier days"
-msgstr "Օգտագործվել է նախորդ օրերին"
-
 msgid "That doesn't look like an OpenRouter key (expected sk-or-…)."
 msgstr "Սա OpenRouter-ի բանալու չի նման (սպասվում է sk-or-…)։"
 
@@ -1259,9 +1250,6 @@ msgstr "Այսօր կարող եք օգտագործել մինչև {}%-ով ավ
 
 msgid "Use up to {}% more today to last all week"
 msgstr "Այսօր կարող եք օգտագործել մինչև {}%-ով ավելի, որպեսզի բավականացնի ամբողջ շաբաթվա համար"
-
-msgid "Used"
-msgstr "Օգտագործված"
 
 msgid "Version {}"
 msgstr "Տարբերակ {}"
