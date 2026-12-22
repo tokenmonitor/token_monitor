@@ -1,7 +1,7 @@
 [package]
 name = "tokenmon-signin"
 description = "TokenMon Linux web sign-in helper: a WebKitGTK 4.1 window in its own process, driven over stdio JSON lines"
-version = "1.16.6"
+version = "1.16.7"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/tokenmonitor/token_monitor"
