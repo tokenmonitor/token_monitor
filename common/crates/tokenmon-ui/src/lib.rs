@@ -6,6 +6,7 @@
 
 pub mod dialog;
 pub mod i18n;
+pub mod join;
 pub mod kit;
 pub mod panels;
 pub mod settings;

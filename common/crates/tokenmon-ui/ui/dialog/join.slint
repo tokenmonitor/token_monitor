@@ -1,0 +1,265 @@
+// The sheet that joins the leaderboard: a form, then a confirmation. Both steps
+// share one window size.
+import { LineEdit, Palette } from "std-widgets.slint";
+import { Identicon } from "../components/identicon.slint";
+
+global JoinPalette {
+    out property <bool> dark: Palette.color-scheme == ColorScheme.dark;
+    out property <color> surface: self.dark ? #18181c : #ffffff;
+    out property <color> ink: self.dark ? #f2f1ee : #1d1d22;
+    out property <color> muted: self.dark ? #a5a4ac : #66656f;
+    out property <color> line: self.dark ? #ffffff1f : #0000001a;
+    out property <color> accent: #298575;
+    out property <color> off: self.dark ? #4a4a52 : #cfccc4;
+    out property <color> error: self.dark ? #ff8a80 : #b3261e;
+}
+
+component PillButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> primary;
+    in property <bool> active: true;
+    callback clicked();
+    height: 44px;
+    border-radius: 22px;
+    background: root.primary ? JoinPalette.ink : transparent;
+    border-width: root.primary ? 0 : 1px;
+    border-color: JoinPalette.line;
+    opacity: !root.active ? 0.5 : touch.pressed ? 0.8 : 1;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-enabled: root.active;
+    accessible-action-default => { if root.active { root.clicked(); } }
+    forward-focus: scope;
+    Text {
+        text: root.text;
+        color: root.primary ? JoinPalette.surface : JoinPalette.ink;
+        font-weight: 600;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    scope := FocusScope {
+        enabled: root.active;
+        key-pressed(event) => {
+            if event.text == " " || event.text == Key.Return {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+    touch := TouchArea {
+        enabled: root.active;
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    if scope.has-focus: Rectangle {
+        x: -3px;
+        y: -3px;
+        width: parent.width + 6px;
+        height: parent.height + 6px;
+        border-radius: self.height / 2;
+        border-width: 2px;
+        border-color: JoinPalette.accent;
+    }
+}
+
+component Toggle inherits HorizontalLayout {
+    in property <string> text;
+    in-out property <bool> checked;
+    height: 28px;
+    spacing: 12px;
+    accessible-role: switch;
+    accessible-label: root.text;
+    accessible-checkable: true;
+    accessible-checked: root.checked;
+    accessible-action-default => { root.checked = !root.checked; }
+    forward-focus: scope;
+    Text {
+        text: root.text;
+        color: JoinPalette.ink;
+        vertical-alignment: center;
+        horizontal-stretch: 1;
+    }
+    Rectangle {
+        width: 44px;
+        height: 26px;
+        y: 1px;
+        border-radius: 13px;
+        background: root.checked ? JoinPalette.accent : JoinPalette.off;
+        border-width: scope.has-focus ? 2px : 0;
+        border-color: JoinPalette.ink;
+        Rectangle {
+            x: root.checked ? parent.width - self.width - 3px : 3px;
+            y: 3px;
+            width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            background: white;
+            animate x { duration: 120ms; }
+        }
+        scope := FocusScope {
+            key-pressed(event) => {
+                if event.text == " " || event.text == Key.Return {
+                    root.checked = !root.checked;
+                    return accept;
+                }
+                reject
+            }
+        }
+        TouchArea {
+            mouse-cursor: pointer;
+            clicked => { root.checked = !root.checked; }
+        }
+    }
+}
+
+component Chip inherits Rectangle {
+    in property <string> text;
+    height: 26px;
+    border-radius: 13px;
+    border-width: 1px;
+    border-color: JoinPalette.line;
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 10px;
+        Text {
+            text: root.text;
+            color: JoinPalette.ink;
+            font-size: 12px;
+            vertical-alignment: center;
+        }
+    }
+}
+
+export component JoinWindow inherits Window {
+    in property <[bool]> cells;
+    in property <color> tint;
+    in property <string> short-id;
+    /// Shows the confirmation step.
+    in property <bool> joined;
+    in property <bool> busy;
+    in property <string> problem;
+    in-out property <string> nickname;
+    in-out property <bool> include-today: true;
+    in-out property <bool> show-mix: false;
+    callback join();
+    callback back();
+    callback see-row();
+    callback done();
+
+    title: "TokenMon";
+    icon: @image-url("../assets/logos/tokenmon-app-icon.png");
+    default-font-size: 13px;
+    width: 340px;
+    height: 560px;
+    always-on-top: true;
+    background: JoinPalette.surface;
+
+    VerticalLayout {
+        padding: 24px;
+        spacing: 14px;
+        HorizontalLayout {
+            alignment: start;
+            spacing: 5px;
+            height: 7px;
+            for step in 3: Rectangle {
+                property <bool> current: step == (root.joined ? 2 : 1);
+                width: self.current ? 22px : 7px;
+                height: 7px;
+                border-radius: 3.5px;
+                background: self.current ? JoinPalette.accent : JoinPalette.line;
+            }
+        }
+        HorizontalLayout {
+            alignment: center;
+            Identicon {
+                width: root.joined ? 96px : 72px;
+                cells: root.cells;
+                tint: root.tint;
+                accessible-label: root.short-id;
+            }
+        }
+        if !root.joined: LineEdit {
+            text <=> root.nickname;
+            placeholder-text: @tr("Public nickname");
+            horizontal-alignment: center;
+            enabled: !root.busy;
+            accepted => { if !root.busy { root.join(); } }
+        }
+        if root.joined: Text {
+            text: @tr("You’re on the board");
+            color: JoinPalette.ink;
+            font-size: 20px;
+            font-weight: 700;
+            horizontal-alignment: center;
+            wrap: word-wrap;
+        }
+        if root.joined: Text {
+            text: root.nickname == "" ? root.short-id : root.nickname + " · " + root.short-id;
+            color: JoinPalette.muted;
+            horizontal-alignment: center;
+            overflow: elide;
+        }
+        if !root.joined: Rectangle {
+            border-radius: 14px;
+            border-width: 1px;
+            border-color: JoinPalette.line;
+            background: JoinPalette.surface;
+            drop-shadow-blur: 12px;
+            drop-shadow-color: #00000014;
+            drop-shadow-offset-y: 3px;
+            VerticalLayout {
+                padding: 14px;
+                spacing: 8px;
+                Text {
+                    text: @tr("Public");
+                    color: JoinPalette.muted;
+                    font-size: 12px;
+                    font-weight: 600;
+                }
+                HorizontalLayout {
+                    alignment: start;
+                    spacing: 6px;
+                    Chip { text: @tr("Nickname"); }
+                    Chip { text: "ID"; }
+                }
+                HorizontalLayout {
+                    alignment: start;
+                    Chip { text: @tr("Daily tokens by model"); }
+                }
+                Text {
+                    text: @tr("Never prompts or files.");
+                    color: JoinPalette.muted;
+                    font-size: 12px;
+                    wrap: word-wrap;
+                }
+            }
+        }
+        if !root.joined: Toggle {
+            text: @tr("Include today");
+            checked <=> root.include-today;
+        }
+        if !root.joined: Toggle {
+            text: @tr("Show my model mix");
+            checked <=> root.show-mix;
+        }
+        Rectangle { vertical-stretch: 1; }
+        if root.problem != "": Text {
+            text: root.problem;
+            color: JoinPalette.error;
+            font-size: 12px;
+            horizontal-alignment: center;
+            wrap: word-wrap;
+        }
+        PillButton {
+            primary: true;
+            active: !root.busy;
+            text: root.busy ? "…" : root.joined ? @tr("See my row") : @tr("Join");
+            clicked => { if root.joined { root.see-row(); } else { root.join(); } }
+        }
+        PillButton {
+            text: root.joined ? @tr("Done") : @tr("Back");
+            clicked => { if root.joined { root.done(); } else { root.back(); } }
+        }
+    }
+}
