@@ -145,6 +145,10 @@ pub struct RecordingHost {
     pub send_outcome: Mutex<Option<ReportOutcome>>,
     /// Whether `board_profile` prepares a request, and whether it is queued.
     pub profile: Mutex<(bool, bool)>,
+    /// Whether a model mix change is accepted; the accepted choice is kept.
+    pub mix_accepts: Mutex<bool>,
+    /// The accepted model mix choice.
+    pub mix: Mutex<bool>,
     /// Standings `board_refresh` reports.
     pub refresh_result: Mutex<Option<String>>,
     /// Whether `board_action` succeeds.
@@ -187,6 +191,28 @@ impl SettingsHost for RecordingHost {
         let outcome = self.send_outcome.lock().expect("send").take();
         done(outcome.unwrap_or(ReportOutcome::Unavailable));
     }
+    fn board_mix(&self) -> bool {
+        *self
+            .mix
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+    }
+
+    fn board_set_mix(&self, show: bool, done: Box<dyn FnOnce(bool) + Send>) -> bool {
+        let accepted = *self
+            .mix_accepts
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if accepted {
+            *self
+                .mix
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner) = show;
+        }
+        done(accepted);
+        true
+    }
+
     fn board_profile(&self, _nickname: &str, done: Box<dyn FnOnce(bool) + Send>) -> bool {
         let (prepared, queued) = *self.profile.lock().expect("profile");
         if prepared {

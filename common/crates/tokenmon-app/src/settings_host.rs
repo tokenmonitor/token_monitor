@@ -188,6 +188,10 @@ pub struct AppHost {
 impl AppHost {
     /// A host over `parts`.
     pub fn new(parts: HostParts) -> Self {
+        if let Some(board) = parts.model.leaderboard.get() {
+            let updates = std::sync::Arc::clone(&parts.updates);
+            board.set_opener(move |url| updates.open_url(url));
+        }
         Self { parts }
     }
 
@@ -294,6 +298,32 @@ impl SettingsHost for AppHost {
                     .await
                     .is_ok_and(|response| response.status() == reqwest::StatusCode::ACCEPTED),
             );
+        });
+        true
+    }
+    fn board_mix(&self) -> bool {
+        self.parts
+            .model
+            .leaderboard
+            .get()
+            .is_some_and(|b| b.shows_mix())
+    }
+    fn board_set_mix(&self, show: bool, done: Box<dyn FnOnce(bool) + Send>) -> bool {
+        let Some(board) = self.parts.model.leaderboard.get().cloned() else {
+            return false;
+        };
+        let Some(request) = board.mix_request(show) else {
+            return false;
+        };
+        self.parts.handle.spawn(async move {
+            let queued = request
+                .send()
+                .await
+                .is_ok_and(|response| response.status() == reqwest::StatusCode::ACCEPTED);
+            if queued {
+                board.record_mix(show);
+            }
+            done(queued);
         });
         true
     }

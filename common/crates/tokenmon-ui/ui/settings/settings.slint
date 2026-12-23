@@ -3,6 +3,7 @@
 // data come from the Rust view model (src/settings/screen.rs); only static
 // labels live here.
 import { Button, ComboBox, LineEdit, Palette, ScrollView, Slider, Switch } from "std-widgets.slint";
+import { Identicon } from "../components/identicon.slint";
 import { Logos } from "../components/logos.slint";
 import { Flags } from "../components/flags.slint";
 
@@ -190,7 +191,7 @@ component SwitchRow inherits Row {
         opacity: root.row-enabled ? 1 : 0.5;
     }
     Switch {
-        checked: root.checked;
+        checked <=> root.checked;
         enabled: root.row-enabled;
         toggled => {
             root.toggled(self.checked);
@@ -458,11 +459,17 @@ export component SettingsWindow inherits Window {
     in property <int> board-interval;
     in property <bool> board-enabled;
     in property <string> board-id;
+    in property <string> board-short-id;
     in-out property <bool> board-error;
     in-out property <string> board-confirm;
     in-out property <string> board-name;
     in property <string> board-result;
     in property <bool> board-busy;
+    in property <bool> board-mix;
+    in property <bool> board-mix-busy;
+    in property <[bool]> board-cells;
+    in property <color> board-tint;
+    in-out property <bool> board-advanced;
     in-out property <bool> profile-review;
     // 0 idle, 1 submitting, 2 queued, 3 failed
     in-out property <int> profile-state;
@@ -472,6 +479,7 @@ export component SettingsWindow inherits Window {
     callback board-send();
     callback board-refresh();
     callback board-action(string);
+    callback board-set-mix(bool);
     in property <bool> mcp-enabled;
     in property <bool> mcp-ready;
     in-out property <string> mcp-port;
@@ -980,8 +988,13 @@ export component SettingsWindow inherits Window {
                         Section {
                             title: "tokenmon.xyz/leaderboard";
                             footer: @tr("Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz.") + " " + @tr("Key backups are unencrypted.");
-                            SwitchRow {
+                            if root.board-id != "": Row {
                                 first: true;
+                                Identicon { width: 36px; cells: root.board-cells; tint: root.board-tint; }
+                                Text { text: root.board-short-id; vertical-alignment: center; horizontal-stretch: 1; }
+                            }
+                            SwitchRow {
+                                first: root.board-id == "";
                                 label: "🏆  tokenmon.xyz";
                                 checked: root.board-enabled;
                                 toggled(on) => { root.board-action(on ? "on" : "off"); }
@@ -1001,6 +1014,12 @@ export component SettingsWindow inherits Window {
                                 }
                             }
                             if root.send-status != "": Caption { text: root.send-status; }
+                            if root.board-enabled || root.board-mix: SwitchRow {
+                                label: @tr("Show my model mix");
+                                checked: root.board-mix;
+                                row-enabled: !root.board-mix-busy;
+                                toggled(on) => { root.board-set-mix(on); }
+                            }
                             Row {
                                 Text { text: @tr("Last 7 days") + " · UTC"; vertical-alignment: center; horizontal-stretch: 1; }
                                 if root.board-enabled: Button { text: root.board-busy ? "…" : @tr("Refresh"); enabled: !root.board-busy; clicked => { root.board-refresh(); } }
@@ -1029,16 +1048,23 @@ export component SettingsWindow inherits Window {
                             if root.profile-state == 2: Caption { text: @tr("Nickname change queued"); }
                             if root.profile-state == 3: Caption { text: @tr("Leaderboard unavailable"); color: SettingsStyle.error; }
                             if root.board-id != "": Caption { text: "A–Z · a–z · 0–9 · _ · -   (0–24)"; }
-                            if root.board-id != "": Row {
+                            Row {
+                                Button {
+                                    text: (root.board-advanced ? "▾ " : "▸ ") + @tr("Advanced");
+                                    clicked => { root.board-advanced = !root.board-advanced; }
+                                }
+                                Rectangle { horizontal-stretch: 1; }
+                            }
+                            if root.board-advanced && root.board-id != "": Row {
                                 Text { text: "Ed25519"; vertical-alignment: center; }
                                 LineEdit { horizontal-stretch: 1; read-only: true; text: root.board-id; }
                             }
-                            if root.board-confirm == "": Row {
+                            if root.board-advanced && root.board-confirm == "": Row {
                                 Button { text: @tr("Import key"); clicked => { if root.board-id != "" { root.board-confirm = "import"; } else { root.board-action("import"); } } }
                                 if root.board-id != "": Button { text: @tr("Save Key"); clicked => { root.board-action("export"); } }
                                 if root.board-id != "": Button { text: @tr("New key"); clicked => { root.board-confirm = "rotate"; } }
                             }
-                            if root.board-confirm != "": Row {
+                            if root.board-advanced && root.board-confirm != "": Row {
                                 Text { text: @tr("Replace key?"); vertical-alignment: center; }
                                 Button { text: @tr("Cancel"); clicked => { root.board-confirm = ""; } }
                                 Button { text: @tr("OK"); clicked => { root.board-action(root.board-confirm); } }

@@ -397,6 +397,11 @@ fn update_board(w: &SettingsWindow, vm: &SettingsViewModel) {
         _ => 0,
     });
     w.set_board_enabled(on);
+    w.set_board_mix(vm.host.board_mix());
+    let icon = crate::join::Identicon::of(&id);
+    w.set_board_cells(icon.model());
+    w.set_board_tint(icon.tint());
+    w.set_board_short_id(crate::join::short_id(&id).into());
     w.set_board_id(id.into());
 }
 
@@ -466,6 +471,33 @@ fn wire_board(w: &Rc<SettingsWindow>, vm: &Arc<SettingsViewModel>) {
             }),
         ) {
             w.set_profile_state(0);
+            w.set_board_error(true);
+        }
+    });
+    let weak = w.as_weak();
+    let model = vm.clone();
+    w.on_board_set_mix(move |show| {
+        let Some(w) = weak.upgrade() else {
+            return;
+        };
+        w.set_board_error(false);
+        w.set_board_mix_busy(true);
+        let (target, host) = (w.as_weak(), model.clone());
+        if !model.host.board_set_mix(
+            show,
+            Box::new(move |queued| {
+                let _ = target.upgrade_in_event_loop(move |w| {
+                    w.set_board_mix_busy(false);
+                    // The switch shows what the service accepted.
+                    w.set_board_mix(!show);
+                    w.set_board_mix(host.host.board_mix());
+                    w.set_profile_state(if queued { 0 } else { 3 });
+                });
+            }),
+        ) {
+            w.set_board_mix_busy(false);
+            w.set_board_mix(!show);
+            w.set_board_mix(model.host.board_mix());
             w.set_board_error(true);
         }
     });

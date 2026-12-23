@@ -117,6 +117,18 @@ fn test_board_callbacks_report_through_the_event_loop() {
     assert!(!w.get_sending());
     w.set_board_enabled(true);
 
+    // The model mix switch ends on what the host holds, whatever was asked.
+    for accepted in [false, true] {
+        *f.host.mix_accepts.lock().unwrap() = accepted;
+        w.set_board_mix(true);
+        w.invoke_board_set_mix(true);
+        assert!(w.get_board_mix_busy());
+        deliver();
+        assert!(!w.get_board_mix_busy());
+        assert_eq!(w.get_board_mix(), accepted);
+        assert_eq!(w.get_profile_state(), if accepted { 0 } else { 3 });
+    }
+
     // Profile request: queued and rejected requests move the state, a request
     // in flight is not repeated, and a stale answer changes nothing.
     *f.host.profile.lock().unwrap() = (true, true);

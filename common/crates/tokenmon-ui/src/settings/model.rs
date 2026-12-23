@@ -332,6 +332,15 @@ pub trait SettingsHost: Send + Sync {
     fn board_profile(&self, _nickname: &str, _done: Box<dyn FnOnce(bool) + Send>) -> bool {
         false
     }
+    /// Whether the model mix is public on the leaderboard.
+    fn board_mix(&self) -> bool {
+        false
+    }
+    /// Change whether the model mix is public, reporting queue acceptance
+    /// asynchronously. Return false if preparation failed.
+    fn board_set_mix(&self, _show: bool, _done: Box<dyn FnOnce(bool) + Send>) -> bool {
+        false
+    }
     /// Fetch the consenting installation's latest comparison on request.
     fn board_refresh(&self, done: Box<dyn FnOnce(Option<String>) + Send>) {
         done(None);
