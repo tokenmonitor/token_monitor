@@ -66,7 +66,7 @@ impl std::fmt::Debug for RawReply {
     }
 }
 
-/// Network seam (Swift `Transport`): the two requests, so tests inject fakes.
+/// Network seam: the two requests, so tests inject fakes.
 pub trait ChatGptTransport: Send + Sync {
     /// `GET /api/auth/session` with the cookie header.
     fn session(

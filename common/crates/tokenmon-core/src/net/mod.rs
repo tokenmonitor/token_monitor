@@ -11,7 +11,7 @@
 //! * `request`: header building and the status to [`UsageError`] mapping.
 //! * `http`: [`ProviderHttp`], the `reqwest` wrapper providers call.
 //!
-//! Cancellation: Swift throws `CancellationError`. Here [`with_cancellation`]
+//! Cancellation: [`with_cancellation`]
 //! drops the request future and returns [`ProviderError::Cancelled`], which
 //! pollers classify as skipped (`ProviderError::is_cancelled`).
 

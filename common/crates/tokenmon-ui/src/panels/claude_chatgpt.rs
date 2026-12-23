@@ -139,7 +139,7 @@ fn spend(t: &CodeTotalsInput) -> String {
     )
 }
 
-/// The floating label of a model row (Swift `ClaudeModelHoverLabel`): title,
+/// The floating label of a model row: title,
 /// token total with its API-rate value, the breakdown, then last month's
 /// totals and the change against it.
 pub fn model_hover(d: &ClaudeModelHoverDetail) -> HoverCardVm {

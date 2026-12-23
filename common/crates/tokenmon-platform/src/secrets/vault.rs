@@ -1,7 +1,7 @@
 //! The vault shared by every provider (`KeychainVault`, spec 1.6.3): one
 //! payload holding every secret, kept by a [`VaultStore`]. Windows keeps it in
-//! a DPAPI-encrypted file ([`EncryptedFileStore`]); macOS keeps it in the
-//! Keychain item the Swift app uses.
+//! a DPAPI-encrypted file ([`EncryptedFileStore`]); macOS keeps it in one
+//! Keychain item.
 
 use std::collections::BTreeSet;
 use std::fs;

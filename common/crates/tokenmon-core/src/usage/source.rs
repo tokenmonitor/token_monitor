@@ -52,8 +52,8 @@ impl UsageSource {
     pub const DEFAULT_COMPUTER_NAME: &'static str = "PC";
 
     /// Chooses what the labels call this computer ("Mac" in the macOS app,
-    /// like the Swift app's `computerName`). Call once at startup, before any
-    /// label is built; later calls are ignored.
+    /// "PC" elsewhere). Call once at startup, before any label is built;
+    /// later calls are ignored.
     pub fn set_computer_name(name: &'static str) {
         let _ = COMPUTER_NAME.set(name);
     }

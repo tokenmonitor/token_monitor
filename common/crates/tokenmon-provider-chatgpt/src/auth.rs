@@ -77,8 +77,8 @@ pub fn looks_like_auth_cookie(name: &str) -> bool {
 }
 
 /// `isAuthHost(host:path:)`: OpenAI/Google/Apple/Microsoft identity hosts
-/// (exact or dot-suffix host match, a deliberate fix of Swift's substring
-/// match) or an in-page login path on chatgpt.com.
+/// (exact or dot-suffix host match, never a substring match) or an in-page
+/// login path on chatgpt.com.
 ///
 /// # Examples
 ///

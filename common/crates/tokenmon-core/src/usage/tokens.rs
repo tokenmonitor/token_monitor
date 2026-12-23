@@ -135,8 +135,7 @@ impl DailyTokenUsage {
 }
 
 /// `≈ $12.40` for a hover label's value, with a trailing `+` when unpriced
-/// usage is left out; `None` when nothing was spent (Swift
-/// `DailyBudgetHoverLabel.valueText`).
+/// usage is left out; `None` when nothing was spent.
 ///
 /// # Examples
 ///

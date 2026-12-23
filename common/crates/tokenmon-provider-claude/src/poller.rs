@@ -547,7 +547,7 @@ impl ProviderUsagePoller for ClaudeUsagePoller {
             .and_then(ClaudeSnapshot::resets_at)
     }
 
-    /// Swift `claudeUsageCard`: the seven-day window, 0% when absent.
+    /// The seven-day window, 0% when absent.
     fn overview_used_percent(&self) -> Option<f64> {
         self.state()
             .snapshot

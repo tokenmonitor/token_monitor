@@ -5,9 +5,6 @@
 //! [`AccessTokenCache`]), which authorizes `/backend-api/wham/usage` (parsed by
 //! [`parse_usage`] into a [`ChatGptSnapshot`]). [`ChatGptPoller`] wraps the
 //! fetch with the session-guard rules shared by every provider.
-//!
-//! Parity: the Swift quirks are copied on purpose (see `windows/docs/PARITY.md`
-//! Quirks and Divergences), so both apps show identical numbers.
 
 pub mod auth;
 pub mod client;

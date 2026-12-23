@@ -1,11 +1,10 @@
-//! JSON number encoding that matches Swift's `JSONEncoder` for whole numbers.
+//! JSON number encoding that writes whole numbers without a fraction.
 
 use serde::{Deserialize, Serialize, Serializer};
 
 /// An `f64` that serializes whole values as JSON integers (`7`, not `7.0`).
 ///
-/// Swift's `JSONEncoder` writes `7` for `7.0`; keeping that makes the files
-/// textually close to the macOS app's and keeps `"2026-09-14":7` greppable.
+/// Usage files store `7` for `7.0`, which keeps `"2026-09-14":7` greppable.
 #[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
 #[serde(transparent)]
 pub struct Num(pub f64);

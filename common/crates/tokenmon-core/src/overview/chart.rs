@@ -157,7 +157,7 @@ pub fn segment_heights(acts: &[f64], total: f64, minimum: f64) -> Vec<f64> {
 /// Removes `lifted` from the slices in `shown`, never taking any below
 /// `minimum`.
 ///
-/// The tallest slice pays alone when it can (Swift's behaviour). When the
+/// The tallest slice pays alone when it can. When the
 /// lifts are larger than its headroom, every slice above `minimum` pays in
 /// proportion to its headroom instead. The headroom always covers `lifted`
 /// because the minimums fit in the total, so no slice goes negative.

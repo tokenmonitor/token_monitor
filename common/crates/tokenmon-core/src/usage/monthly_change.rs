@@ -1,5 +1,5 @@
 //! Month-over-month change of a model's spend or tokens, and its one-line
-//! wording (Swift `MonthlyUsageChange`).
+//! wording.
 
 use crate::util::Format;
 

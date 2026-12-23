@@ -5,9 +5,8 @@
 //! equal gaps; a wrapped last row keeps the minimum gap from the leading edge
 //! so a lone leftover chip is not pushed apart from the rest.
 //!
-//! SwiftUI measures each chip; Slint does not expose text measurement to a
-//! view model, so [`estimate_text_width`] approximates it (see the parity
-//! ledger's divergences).
+//! Slint does not expose text measurement to a view model, so
+//! [`estimate_text_width`] approximates each chip's width.
 
 /// Smallest gap between chips on a row, in px.
 pub const MIN_GAP: f64 = 14.0;

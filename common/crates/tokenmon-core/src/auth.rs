@@ -54,7 +54,7 @@ pub enum CredentialKind {
     Plain,
 }
 
-/// Typed key of a stored credential value (replaces the Swift string keys).
+/// Typed key of a stored credential value.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum CredentialKey {
     /// The `Cookie` header value for the provider. Secret.

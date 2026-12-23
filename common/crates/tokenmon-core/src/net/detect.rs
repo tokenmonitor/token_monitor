@@ -36,8 +36,7 @@ const LOGIN_MARKERS: [&str; 10] = [
 /// leading whitespace, start with `<`.
 ///
 /// A body whose first 512 bytes are not valid UTF-8 is not HTML. A multi-byte
-/// character merely cut by the 512-byte window does not count as invalid (the
-/// Swift original returns false there; this is a deliberate divergence).
+/// character merely cut by the 512-byte window does not count as invalid.
 ///
 /// # Examples
 ///

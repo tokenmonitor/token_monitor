@@ -69,15 +69,14 @@ impl Money {
         Some((self.used? / 100.0, self.limit? / 100.0))
     }
 
-    /// Plan percent: a missing `used` counts as 0 (Swift `planUsedCents`
-    /// defaults to 0).
+    /// Plan percent: a missing `used` counts as 0.
     fn plan_percent(self) -> Option<f64> {
         let limit = self.limit.filter(|l| *l > 0.0)?;
         Some(Percent::clamp(self.used.unwrap_or(0.0) / limit * 100.0))
     }
 
     /// Overall/pooled percent: needs both `used` and a positive `limit`, else
-    /// the precedence chain continues (Swift `CursorUsageClient`).
+    /// the precedence chain continues.
     fn strict_percent(self) -> Option<f64> {
         let limit = self.limit.filter(|l| *l > 0.0)?;
         Some(Percent::clamp(self.used? / limit * 100.0))

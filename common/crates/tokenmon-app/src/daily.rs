@@ -30,7 +30,7 @@ pub struct ChartContext<'a> {
     /// Weekly or monthly wording.
     pub noun: AllowanceNoun,
     /// Used percent of the pool, for the pace footer; `None` shows no pace
-    /// and the footer falls back to the bars' caption (Swift `nil`).
+    /// and the footer falls back to the bars' caption.
     pub period_used_percent: Option<f64>,
     /// Known start of the allowance period (Cursor's billing cycle start,
     /// OpenCode's budget period start), when the provider reports one.
@@ -168,7 +168,7 @@ pub fn grok_week_input(week: &DailyUsageWeek, ctx: &ChartContext<'_>) -> Option<
             previous: true,
             next: !current,
         }),
-        // Unused for `GrokWeek`: the chart applies Swift's > 0.05% rule itself.
+        // Unused for `GrokWeek`: the chart applies its own > 0.05% rule.
         fill_threshold: GENERIC_FILL_THRESHOLD,
     })
 }

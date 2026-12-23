@@ -145,7 +145,7 @@ component HoverRows inherits VerticalLayout {
 
 /// The floating card of every hover label: title, optional caption, token
 /// total with its value, breakdown rows, then a lower block (extra rows,
-/// note, verdict). Mirrors Swift's `HoverLabelCard` and its parts.
+/// note, verdict).
 export component HoverLabelCard inherits Rectangle {
     in property <HoverCardData> card;
     width: content.preferred-width;
@@ -459,7 +459,7 @@ component DailyChartBody inherits VerticalLayout {
         color: Theme.secondary;
     }
     if root.show-navigation: WeekChartNavigation {
-        // The row is 3 px taller than its buttons, as in the Swift panel.
+        // The row is 3 px taller than its buttons.
         height: 25px;
         range-label: root.range-label;
         can-previous: root.can-previous;

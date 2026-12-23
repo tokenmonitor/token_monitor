@@ -298,8 +298,7 @@ pub fn parse_usage_body_at(
 /// ```
 pub fn organization_id_from_cookie_header(header: &str) -> Option<String> {
     for pair in header.split(';') {
-        // Swift `split(maxSplits: 1)` drops empty pieces: `=x` and `name=`
-        // are one-part pairs and skipped.
+        // `=x` and `name=` have an empty side and are skipped.
         let Some((name, raw_value)) = pair.split_once('=') else {
             continue;
         };

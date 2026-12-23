@@ -160,7 +160,7 @@ pub fn base64_url_decode(value: &str) -> Option<Vec<u8>> {
 }
 
 fn claims(token: &str) -> Option<Claims> {
-    // Swift `split(separator:)` drops empty pieces, so `.a.b` has payload `b`.
+    // Empty pieces are dropped, so `.a.b` has payload `b`.
     let payload = token.split('.').filter(|p| !p.is_empty()).nth(1)?;
     let bytes = base64_url_decode(payload)?;
     serde_json::from_slice::<Claims>(&bytes).ok()

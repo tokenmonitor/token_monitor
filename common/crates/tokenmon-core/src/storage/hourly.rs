@@ -20,7 +20,7 @@ const HOURS: usize = 24;
 
 /// The persisted shape: `{"dayKey":..,"hourWeights":[24],"lastUsedPercent":..}`.
 ///
-/// Optionals are omitted when `None` (as Swift's `JSONEncoder` does). Old
+/// Optionals are omitted when `None`. Old
 /// payloads name the day by `dayStart` (reference seconds) instead of `dayKey`;
 /// it is read only when `dayKey` is absent and is never written.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

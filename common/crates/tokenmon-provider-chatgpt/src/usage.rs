@@ -17,7 +17,7 @@ pub struct UsageWindow {
     /// When the window resets.
     pub resets_at: Option<DateTime<Utc>>,
     /// Window length from `limit_window_seconds`, truncated; out-of-range
-    /// values saturate (Swift's `Int(Double)` would trap).
+    /// values saturate.
     pub window_seconds: Option<i64>,
 }
 
@@ -55,7 +55,7 @@ impl UsageWindow {
         let Some(seconds) = self.window_seconds.filter(|s| *s > 0) else {
             return fallback.to_owned();
         };
-        // Integer form of the Swift `hours` switch (exact for every i64).
+        // Integer comparison on seconds, exact for every i64.
         if seconds == ChatGptSnapshot::WEEK_SECONDS {
             tokenmon_core::tr!("Weekly")
         } else if seconds == 24 * 3600 {
@@ -98,8 +98,7 @@ fn saved_resets(raw: Option<&Value>) -> Option<SavedResets> {
     SavedResets::new(count as u32, None)
 }
 
-/// Swift `as? Bool` on a JSON value: booleans, and numbers equal to 0 or 1
-/// (NSNumber bridging).
+/// Reads a JSON value as a flag: booleans, and numbers equal to 0 or 1.
 fn bridged_bool(v: Option<&Value>) -> Option<bool> {
     match v? {
         Value::Bool(b) => Some(*b),
@@ -129,7 +128,7 @@ fn window(raw: Option<&Value>) -> Option<UsageWindow> {
 ///
 /// Parity quirk (spec 03 section 6 item 1): a present-but-`null`
 /// `primary_window` does **not** fall back to `five_hour` (same for
-/// `secondary_window` and `weekly`), exactly like Swift's `??` on `NSNull`.
+/// `secondary_window` and `weekly`).
 ///
 /// # Errors
 ///

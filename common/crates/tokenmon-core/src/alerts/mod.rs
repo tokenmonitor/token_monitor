@@ -277,8 +277,7 @@ impl ThresholdNotifier {
             threshold,
         });
         if !delivered {
-            // Swift records first and never retries; a failed toast here is
-            // forgotten so the next poll tries again.
+            // A failed toast is forgotten so the next poll tries again.
             match last {
                 Some(previous) => self.store.set_f64(&key, previous),
                 None => self.store.remove(&key),

@@ -3,10 +3,8 @@
 //!
 //! The body is untrusted bytes. Every read is bounded to the end of the
 //! message being walked, offsets use checked arithmetic, and the recursive
-//! product scan stops at [`MAX_PRODUCT_SCAN_DEPTH`]. These are the fixes the
-//! upstream Swift parser received in faulknerpearce/token_monitor#51 (see
-//! spec 02 section 4, divergences 1 and 2); none of the functions here can
-//! panic or overflow the stack.
+//! product scan stops at [`MAX_PRODUCT_SCAN_DEPTH`]. None of the functions
+//! here can panic or overflow the stack.
 
 use std::collections::HashMap;
 

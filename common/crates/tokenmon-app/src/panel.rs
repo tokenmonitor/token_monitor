@@ -324,7 +324,7 @@ pub fn card_inputs(
             Some(OverviewCardInput {
                 provider: p,
                 // An OpenRouter key without a credit limit has a snapshot but no
-                // percent (Swift shows its spend, not "No OpenRouter data yet").
+                // percent; its card shows the spend, not "No OpenRouter data yet".
                 has_snapshot: percent.is_some() || facts.is_some(),
                 percent,
                 reset_at: poller.overview_resets_at(),

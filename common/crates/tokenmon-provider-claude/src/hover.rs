@@ -1,6 +1,5 @@
-//! The text of the "Models This Month" hover label (Swift
-//! `ClaudeModelHoverDetail`): a model's month total and breakdown, and how it
-//! compares with last month.
+//! The text of the "Models This Month" hover label: a model's month total and
+//! breakdown, and how it compares with last month.
 //!
 //! Last month is compared only as far as the ledger covers it (see
 //! [`ClaudeMonthCoverage`]): a partly recorded month is named by the days it

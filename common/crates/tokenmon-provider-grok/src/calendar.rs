@@ -1,7 +1,7 @@
 //! Calendar-day arithmetic over an injected [`Clock`].
 //!
-//! The daily chart works on local calendar days, DST-safe, like Swift's
-//! `Calendar.current`. [`LocalCalendar`] derives the local offset from the
+//! The daily chart works on local calendar days, DST-safe.
+//! [`LocalCalendar`] derives the local offset from the
 //! clock, so tests pin it with `ManualClock::with_offset`.
 
 use chrono::{DateTime, Days, FixedOffset, NaiveDate, NaiveDateTime, TimeDelta, Utc};

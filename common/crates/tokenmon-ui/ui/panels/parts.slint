@@ -221,7 +221,7 @@ export component ModelsCard inherits PanelCard {
     }
     if root.data.rows.length > 0: rows-box := VerticalLayout {
     spacing: 8px;
-    // Swift: rows are 4 pt padded, 8 pt apart, with a 35 % divider between them.
+    // Rows are 8 px apart with a faint divider between them.
     for row[index] in root.data.rows: Rectangle {
         height: row-body.preferred-height + (index < root.data.rows.length - 1 ? 9px : 0px);
         if index < root.data.rows.length - 1: Rectangle {
@@ -229,7 +229,7 @@ export component ModelsCard inherits PanelCard {
             height: 1px;
             background: Theme.primary.transparentize(0.95);
         }
-        // Hover tint behind the row (Swift: primary at 6%, 6px outset).
+        // Hover tint behind the row, outset by 6px.
         Rectangle {
             x: -6px;
             width: parent.width + 12px;
@@ -249,7 +249,7 @@ export component ModelsCard inherits PanelCard {
         private property <length> pointer-x: touch.absolute-position.x + touch.mouse-x;
         private property <length> pointer-y: touch.absolute-position.y + touch.mouse-y;
         // The label is drawn by `HoverOverlayHost` at the window root; its
-        // bottom stays above the rows' bottom edge (Swift `staysAboveBottomEdge`).
+        // bottom stays above the rows' bottom edge.
         function publish() {
             HoverOverlay.show(self.shown, row.hover, self.pointer-x, self.pointer-y,
                 rows-box.absolute-position.x, rows-box.width,
@@ -265,8 +265,8 @@ export component ModelsCard inherits PanelCard {
         HorizontalLayout {
             spacing: 10px;
             if row.logo != "": Rectangle {
-                // Swift `ModelCompanyLogo`: 28 pt white circle, 4 pt inset
-                // dark mark, 8 % hairline.
+                // Company badge: a 28px white circle, an inset dark mark and a
+                // hairline.
                 width: 28px;
                 height: 28px;
                 border-radius: 14px;

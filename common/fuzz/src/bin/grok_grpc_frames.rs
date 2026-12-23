@@ -17,7 +17,7 @@ fuzz_target!(|data: &[u8]| {
 
     let fields = trailer_fields(data);
     if let Err(ProviderError::Unauthorized(_)) = validate_trailers(data) {
-        // Same integer grammar as `validate_status` (Swift `Int`): `+16` is 16.
+        // Same integer grammar as `validate_status`: `+16` is 16.
         let status = fields
             .get("grpc-status")
             .and_then(|s| s.trim_matches([' ', '\t']).parse::<i64>().ok());
