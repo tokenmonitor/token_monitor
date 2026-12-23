@@ -42,6 +42,9 @@ msgstr "เพิ่มคีย์"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "เพิ่มคีย์ API ของ OpenRouter เพื่อโหลดการใช้งาน"
 
+msgid "Advanced"
+msgstr "ขั้นสูง"
+
 msgid "Alert at {}%"
 msgstr "แจ้งเตือนที่ {}%"
 
@@ -50,6 +53,9 @@ msgstr "การแจ้งเตือน"
 
 msgid "All providers"
 msgstr "ผู้ให้บริการทั้งหมด"
+
+msgid "Allowance left"
+msgstr "ยังมีโควตาเหลือ"
 
 msgid "Apr"
 msgstr "เม.ย."
@@ -228,6 +234,9 @@ msgstr "รายวัน"
 msgid "Daily Budget"
 msgstr "งบรายวัน"
 
+msgid "Daily tokens by model"
+msgstr "โทเค็นรายวันแยกตามโมเดล"
+
 msgid "Dark"
 msgstr "มืด"
 
@@ -245,6 +254,9 @@ msgstr "ไม่ต้องแสดงอีก"
 
 msgid "Donate"
 msgstr "บริจาค"
+
+msgid "Done"
+msgstr "เสร็จสิ้น"
 
 msgid "Down {}, {}"
 msgstr "ลดลง {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "นำเข้าคีย์"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "ในคาดการณ์ เครื่องหมายถูกสีเขียวแสดงวันข้างหน้าที่ยังมีโควตาเหลือ และกากบาทสีแดงแสดงวันที่ไม่มีเหลือ"
+
+msgid "Include today"
+msgstr "รวมวันนี้"
+
 msgid "Input"
 msgstr "อินพุต"
 
@@ -359,6 +377,9 @@ msgstr "ม.ค."
 
 msgid "January"
 msgstr "มกราคม"
+
+msgid "Join"
+msgstr "เข้าร่วม"
 
 msgid "Jul"
 msgstr "ก.ค."
@@ -471,6 +492,9 @@ msgstr "โมเดลที่ใช้มากที่สุด"
 msgid "Network error: {}"
 msgstr "ข้อผิดพลาดเครือข่าย: {}"
 
+msgid "Never prompts or files."
+msgstr "ไม่ส่งพรอมต์หรือไฟล์เด็ดขาด"
+
 msgid "New key"
 msgstr "คีย์ใหม่"
 
@@ -485,6 +509,9 @@ msgstr "สัปดาห์หน้า"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "ต่อไป Mac จะขอรหัสผ่านของคุณ เรื่องนี้เป็นเรื่องปกติและปลอดภัย TokenMon ใช้พวงกุญแจ ซึ่งเป็นกล่องล็อกที่มีอยู่ใน Mac ของคุณ เพื่อเก็บข้อมูลเข้าสู่ระบบบัญชี AI ของคุณ และรหัสผ่านของคุณพิสูจน์ว่าเป็นตัวคุณจริง ๆ"
+
+msgid "Nickname"
+msgstr "ชื่อเล่น"
 
 msgid "Nickname change queued"
 msgstr "การเปลี่ยนชื่อเล่นอยู่ในคิว"
@@ -515,6 +542,9 @@ msgstr "บัญชีนี้ไม่มีเวิร์กสเปซ Op
 
 msgid "No activity recorded on this day."
 msgstr "ไม่มีกิจกรรมที่บันทึกไว้ในวันนี้"
+
+msgid "No allowance left"
+msgstr "ไม่มีโควตาเหลือ"
 
 msgid "No budget"
 msgstr "ไม่มีงบ"
@@ -644,6 +674,9 @@ msgstr "ผู้ให้บริการ"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "ผู้ให้บริการที่การแจ้งเตือนเฝ้าดูจะรีเฟรชต่อเนื่องในเบื้องหลัง"
+
+msgid "Public"
+msgstr "ข้อมูลสาธารณะ"
 
 msgid "Public nickname"
 msgstr "ชื่อเล่นสาธารณะ"
@@ -786,6 +819,9 @@ msgstr "บันทึกคีย์"
 msgid "Saved usage-limit resets"
 msgstr "การรีเซ็ตขีดจำกัดการใช้งานที่บันทึกไว้"
 
+msgid "See my row"
+msgstr "ดูแถวของฉัน"
+
 msgid "Select All"
 msgstr "เลือกทั้งหมด"
 
@@ -825,8 +861,14 @@ msgstr "แสดง TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "แสดง TokenMon ในเมนูคลิกขวาของเดสก์ท็อป"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "แสดงเครื่องหมายถูกและกากบาทในคาดการณ์"
+
 msgid "Show less"
 msgstr "แสดงน้อยลง"
+
+msgid "Show my model mix"
+msgstr "แสดงสัดส่วนโมเดลของฉัน"
 
 msgid "Show selected provider only"
 msgstr "แสดงเฉพาะผู้ให้บริการที่เลือก"
@@ -1308,6 +1350,9 @@ msgstr "ข้อมูลเข้าสู่ระบบของคุณจ
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "พวงกุญแจของระบบถูกล็อกอยู่ โปรดปลดล็อก (gnome-keyring หรือ KWallet จะถามรหัสผ่านของคุณ) แล้วลองอีกครั้ง"
 
+msgid "You’re on the board"
+msgstr "คุณอยู่บนกระดานแล้ว"
+
 msgid "about {}"
 msgstr "ประมาณ {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— รายสัปดาห์"
 
 msgid "← Back"
 msgstr "← กลับ"
-
-msgid "Allowance left"
-msgstr "ยังมีโควตาเหลือ"
-
-msgid "No allowance left"
-msgstr "ไม่มีโควตาเหลือ"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "แสดงเครื่องหมายถูกและกากบาทในคาดการณ์"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "ในคาดการณ์ เครื่องหมายถูกสีเขียวแสดงวันข้างหน้าที่ยังมีโควตาเหลือ และกากบาทสีแดงแสดงวันที่ไม่มีเหลือ"

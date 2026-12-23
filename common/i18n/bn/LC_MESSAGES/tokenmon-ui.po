@@ -42,6 +42,9 @@ msgstr "কী যোগ করুন"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "ব্যবহার লোড করতে একটি OpenRouter API কী যোগ করুন।"
 
+msgid "Advanced"
+msgstr "উন্নত"
+
 msgid "Alert at {}%"
 msgstr "{}% হলে সতর্কতা"
 
@@ -50,6 +53,9 @@ msgstr "সতর্কতা"
 
 msgid "All providers"
 msgstr "সব প্রদানকারী"
+
+msgid "Allowance left"
+msgstr "বরাদ্দ বাকি আছে"
 
 msgid "Apr"
 msgstr "এপ্রি"
@@ -228,6 +234,9 @@ msgstr "দৈনিক"
 msgid "Daily Budget"
 msgstr "দৈনিক বাজেট"
 
+msgid "Daily tokens by model"
+msgstr "মডেল অনুযায়ী দৈনিক টোকেন"
+
 msgid "Dark"
 msgstr "গাঢ়"
 
@@ -245,6 +254,9 @@ msgstr "আর দেখাবেন না"
 
 msgid "Donate"
 msgstr "অনুদান দিন"
+
+msgid "Done"
+msgstr "সম্পন্ন"
 
 msgid "Down {}, {}"
 msgstr "কমেছে {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "কী আমদানি"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "পূর্বাভাসে সবুজ টিক চিহ্ন সামনের প্রতিটি দিন দেখায় যেখানে এখনও বরাদ্দ বাকি আছে, আর লাল ক্রস দেখায় যেখানে কিছুই বাকি নেই।"
+
+msgid "Include today"
+msgstr "আজকেরটিও ধরুন"
+
 msgid "Input"
 msgstr "ইনপুট"
 
@@ -359,6 +377,9 @@ msgstr "জানু"
 
 msgid "January"
 msgstr "জানুয়ারি"
+
+msgid "Join"
+msgstr "যোগ দিন"
 
 msgid "Jul"
 msgstr "জুল"
@@ -471,6 +492,9 @@ msgstr "সবচেয়ে বেশি ব্যবহৃত মডেল"
 msgid "Network error: {}"
 msgstr "নেটওয়ার্ক ত্রুটি: {}"
 
+msgid "Never prompts or files."
+msgstr "প্রম্পট বা ফাইল কখনো নয়।"
+
 msgid "New key"
 msgstr "নতুন কী"
 
@@ -485,6 +509,9 @@ msgstr "পরের সপ্তাহ"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "এখন আপনার Mac আপনার পাসওয়ার্ড চাইবে। এটি স্বাভাবিক ও নিরাপদ। আপনার AI অ্যাকাউন্টের লগইন সংরক্ষণ করতে TokenMon কিচেইন ব্যবহার করে, যা আপনার Mac-এ তৈরি একটি তালাবদ্ধ বাক্স, আর আপনার পাসওয়ার্ড প্রমাণ করে যে এটি সত্যিই আপনি।"
+
+msgid "Nickname"
+msgstr "ডাকনাম"
 
 msgid "Nickname change queued"
 msgstr "ডাকনাম পরিবর্তনের অনুরোধ সারিতে আছে"
@@ -515,6 +542,9 @@ msgstr "এই অ্যাকাউন্টে কোনো OpenCode ওয়
 
 msgid "No activity recorded on this day."
 msgstr "এই দিনে কোনো কার্যকলাপ রেকর্ড হয়নি।"
+
+msgid "No allowance left"
+msgstr "কোনো বরাদ্দ বাকি নেই"
 
 msgid "No budget"
 msgstr "বাজেট নেই"
@@ -644,6 +674,9 @@ msgstr "প্রোভাইডার"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "সতর্কতা যেসব প্রোভাইডার দেখে, সেগুলি ব্যাকগ্রাউন্ডে রিফ্রেশ হতে থাকে।"
+
+msgid "Public"
+msgstr "সর্বজনীন"
 
 msgid "Public nickname"
 msgstr "প্রকাশ্য ডাকনাম"
@@ -786,6 +819,9 @@ msgstr "কী সংরক্ষণ করুন"
 msgid "Saved usage-limit resets"
 msgstr "সংরক্ষিত ব্যবহার-সীমা রিসেট"
 
+msgid "See my row"
+msgstr "আমার সারি দেখুন"
+
 msgid "Select All"
 msgstr "সব নির্বাচন"
 
@@ -825,8 +861,14 @@ msgstr "TokenMon দেখান"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "ডেস্কটপের রাইট-ক্লিক মেনুতে TokenMon দেখান"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "পূর্বাভাসে টিক ও ক্রস চিহ্ন দেখান"
+
 msgid "Show less"
 msgstr "কম দেখান"
+
+msgid "Show my model mix"
+msgstr "আমার মডেল মিশ্রণ দেখান"
 
 msgid "Show selected provider only"
 msgstr "শুধু নির্বাচিত প্রোভাইডার দেখান"
@@ -1308,6 +1350,9 @@ msgstr "আপনার লগইন এই Mac-এই থাকে। TokenMon 
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "আপনার সিস্টেম কীরিং লক করা আছে। এটি আনলক করুন (gnome-keyring বা KWallet আপনার পাসওয়ার্ড চাইবে), তারপর আবার চেষ্টা করুন।"
 
+msgid "You’re on the board"
+msgstr "আপনি এখন বোর্ডে আছেন"
+
 msgid "about {}"
 msgstr "প্রায় {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— সাপ্তাহিক"
 
 msgid "← Back"
 msgstr "← পেছনে"
-
-msgid "Allowance left"
-msgstr "বরাদ্দ বাকি আছে"
-
-msgid "No allowance left"
-msgstr "কোনো বরাদ্দ বাকি নেই"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "পূর্বাভাসে টিক ও ক্রস চিহ্ন দেখান"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "পূর্বাভাসে সবুজ টিক চিহ্ন সামনের প্রতিটি দিন দেখায় যেখানে এখনও বরাদ্দ বাকি আছে, আর লাল ক্রস দেখায় যেখানে কিছুই বাকি নেই।"

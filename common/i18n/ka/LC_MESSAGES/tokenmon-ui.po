@@ -42,6 +42,9 @@ msgstr "გასაღების დამატება"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "გამოყენების ჩასატვირთად დაამატეთ OpenRouter API გასაღები."
 
+msgid "Advanced"
+msgstr "დამატებითი"
+
 msgid "Alert at {}%"
 msgstr "გაფრთხილება {}%-ზე"
 
@@ -50,6 +53,9 @@ msgstr "გაფრთხილებები"
 
 msgid "All providers"
 msgstr "ყველა პროვაიდერი"
+
+msgid "Allowance left"
+msgstr "ლიმიტი დარჩენილია"
 
 msgid "Apr"
 msgstr "აპრ"
@@ -228,6 +234,9 @@ msgstr "დღიური"
 msgid "Daily Budget"
 msgstr "დღიური ბიუჯეტი"
 
+msgid "Daily tokens by model"
+msgstr "დღიური ტოკენები მოდელების მიხედვით"
+
 msgid "Dark"
 msgstr "მუქი"
 
@@ -245,6 +254,9 @@ msgstr "აღარ აჩვენო"
 
 msgid "Donate"
 msgstr "შეწირვა"
+
+msgid "Done"
+msgstr "მზადაა"
 
 msgid "Down {}, {}"
 msgstr "ქვემოთ {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "გასაღების იმპორტი"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "პროგნოზში მწვანე ნიშანი აღნიშნავს ყოველ მომავალ დღეს, რომელსაც ჯერ კიდევ აქვს ლიმიტი, ხოლო წითელი ჯვარი — ყოველ დღეს, რომელსაც აღარ აქვს."
+
+msgid "Include today"
+msgstr "დღევანდელის ჩათვლა"
+
 msgid "Input"
 msgstr "შეყვანა"
 
@@ -359,6 +377,9 @@ msgstr "იან"
 
 msgid "January"
 msgstr "იანვარი"
+
+msgid "Join"
+msgstr "შეერთება"
 
 msgid "Jul"
 msgstr "ივლ"
@@ -471,6 +492,9 @@ msgstr "ყველაზე ხშირად გამოყენებუ�
 msgid "Network error: {}"
 msgstr "ქსელის შეცდომა: {}"
 
+msgid "Never prompts or files."
+msgstr "არასოდეს მოთხოვნები ან ფაილები."
+
 msgid "New key"
 msgstr "ახალი გასაღები"
 
@@ -485,6 +509,9 @@ msgstr "შემდეგი კვირა"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "ახლა თქვენი Mac პაროლს მოგთხოვთ. ეს ნორმალური და უსაფრთხოა. TokenMon იყენებს გასაღებების ბრელოკს — თქვენს Mac-ში ჩაშენებულ დაკეტილ ყუთს — თქვენი AI ანგარიშების შესვლის მონაცემების შესანახად, პაროლი კი ადასტურებს, რომ ეს ნამდვილად თქვენ ხართ."
+
+msgid "Nickname"
+msgstr "მეტსახელი"
 
 msgid "Nickname change queued"
 msgstr "მეტსახელის ცვლილება რიგშია"
@@ -515,6 +542,9 @@ msgstr "ამ ანგარიშზე OpenCode-ის სამუშაო
 
 msgid "No activity recorded on this day."
 msgstr "ამ დღეს აქტივობა არ ფიქსირდება."
+
+msgid "No allowance left"
+msgstr "ლიმიტი აღარ დარჩა"
 
 msgid "No budget"
 msgstr "ბიუჯეტის გარეშე"
@@ -644,6 +674,9 @@ msgstr "პროვაიდერები"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "პროვაიდერები, რომლებსაც გაფრთხილება აკვირდება, ფონურ რეჟიმში განახლებას აგრძელებენ."
+
+msgid "Public"
+msgstr "საჯარო"
 
 msgid "Public nickname"
 msgstr "საჯარო მეტსახელი"
@@ -786,6 +819,9 @@ msgstr "გასაღების შენახვა"
 msgid "Saved usage-limit resets"
 msgstr "შენახული გამოყენების ლიმიტის განულებები"
 
+msgid "See my row"
+msgstr "ჩემი რიგის ნახვა"
+
 msgid "Select All"
 msgstr "ყველას არჩევა"
 
@@ -825,8 +861,14 @@ msgstr "TokenMon-ის ჩვენება"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "TokenMon-ის ჩვენება სამუშაო მაგიდის მარჯვენა ღილაკის მენიუში"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "პროგნოზში ნიშნებისა და ჯვრების ჩვენება"
+
 msgid "Show less"
 msgstr "ნაკლების ჩვენება"
+
+msgid "Show my model mix"
+msgstr "ჩემი მოდელების განაწილების ჩვენება"
 
 msgid "Show selected provider only"
 msgstr "მხოლოდ არჩეული პროვაიდერის ჩვენება"
@@ -1308,6 +1350,9 @@ msgstr "თქვენი შესვლის მონაცემები 
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "თქვენი სისტემური გასაღებების ბრელოკი დაბლოკილია. განბლოკეთ (gnome-keyring ან KWallet მოგთხოვთ პაროლს) და კვლავ სცადეთ."
 
+msgid "You’re on the board"
+msgstr "თქვენ დაფაზე ხართ"
+
 msgid "about {}"
 msgstr "დაახლოებით {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— კვირეული"
 
 msgid "← Back"
 msgstr "← უკან"
-
-msgid "Allowance left"
-msgstr "ლიმიტი დარჩენილია"
-
-msgid "No allowance left"
-msgstr "ლიმიტი აღარ დარჩა"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "პროგნოზში ნიშნებისა და ჯვრების ჩვენება"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "პროგნოზში მწვანე ნიშანი აღნიშნავს ყოველ მომავალ დღეს, რომელსაც ჯერ კიდევ აქვს ლიმიტი, ხოლო წითელი ჯვარი — ყოველ დღეს, რომელსაც აღარ აქვს."

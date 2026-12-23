@@ -42,6 +42,9 @@ msgstr "Pridėti raktą"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Pridėkite OpenRouter API raktą, kad įkeltumėte naudojimą."
 
+msgid "Advanced"
+msgstr "Išplėstiniai"
+
 msgid "Alert at {}%"
 msgstr "Įspėti ties {} %"
 
@@ -50,6 +53,9 @@ msgstr "Įspėjimai"
 
 msgid "All providers"
 msgstr "Visi teikėjai"
+
+msgid "Allowance left"
+msgstr "Liko limito"
 
 msgid "Apr"
 msgstr "bal"
@@ -228,6 +234,9 @@ msgstr "Kasdien"
 msgid "Daily Budget"
 msgstr "Dienos biudžetas"
 
+msgid "Daily tokens by model"
+msgstr "Dienos prieigos raktai pagal modelį"
+
 msgid "Dark"
 msgstr "Tamsi"
 
@@ -245,6 +254,9 @@ msgstr "Daugiau nerodyti"
 
 msgid "Donate"
 msgstr "Paremti"
+
+msgid "Done"
+msgstr "Atlikta"
 
 msgid "Down {}, {}"
 msgstr "Mažiau {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Importuoti raktą"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Prognozėje žalia varnelė žymi kiekvieną būsimą dieną, kuriai dar liko limito, o raudonas kryželis – kiekvieną dieną, kuriai jo neliko."
+
+msgid "Include today"
+msgstr "Įtraukti šiandieną"
+
 msgid "Input"
 msgstr "Įvestis"
 
@@ -359,6 +377,9 @@ msgstr "sau"
 
 msgid "January"
 msgstr "sausis"
+
+msgid "Join"
+msgstr "Prisijungti"
 
 msgid "Jul"
 msgstr "lie"
@@ -471,6 +492,9 @@ msgstr "Dažniausiai naudojami modeliai"
 msgid "Network error: {}"
 msgstr "Tinklo klaida: {}"
 
+msgid "Never prompts or files."
+msgstr "Niekada jokių užklausų ar failų."
+
 msgid "New key"
 msgstr "Naujas raktas"
 
@@ -485,6 +509,9 @@ msgstr "Kita savaitė"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Dabar „Mac“ paprašys jūsų slaptažodžio. Tai normalu ir saugu. „TokenMon“ naudoja Raktų pakabuką – užrakintą dėžutę, įmontuotą jūsų „Mac“ – DI paskyrų prisijungimo duomenims saugoti, o jūsų slaptažodis įrodo, kad tai tikrai jūs."
+
+msgid "Nickname"
+msgstr "Slapyvardis"
 
 msgid "Nickname change queued"
 msgstr "Slapyvardžio keitimas eilėje"
@@ -515,6 +542,9 @@ msgstr "Šioje paskyroje nėra OpenCode darbo srities."
 
 msgid "No activity recorded on this day."
 msgstr "Šią dieną veiklos neužregistruota."
+
+msgid "No allowance left"
+msgstr "Limito neliko"
 
 msgid "No budget"
 msgstr "Nėra biudžeto"
@@ -644,6 +674,9 @@ msgstr "Teikėjai"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Teikėjai, kuriuos stebi įspėjimas, toliau atnaujinami fone."
+
+msgid "Public"
+msgstr "Vieša"
 
 msgid "Public nickname"
 msgstr "Viešas slapyvardis"
@@ -786,6 +819,9 @@ msgstr "Išsaugoti raktą"
 msgid "Saved usage-limit resets"
 msgstr "Išsaugoti naudojimo ribų atstatymai"
 
+msgid "See my row"
+msgstr "Žiūrėti mano eilutę"
+
 msgid "Select All"
 msgstr "Pasirinkti viską"
 
@@ -825,8 +861,14 @@ msgstr "Rodyti TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Rodyti TokenMon darbalaukio dešiniojo pelės mygtuko meniu"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Rodyti prognozėje varneles ir kryželius"
+
 msgid "Show less"
 msgstr "Rodyti mažiau"
+
+msgid "Show my model mix"
+msgstr "Rodyti mano modelių pasiskirstymą"
 
 msgid "Show selected provider only"
 msgstr "Rodyti tik pasirinktą teikėją"
@@ -1308,6 +1350,9 @@ msgstr "Jūsų prisijungimo duomenys lieka šiame „Mac“. „TokenMon“ siun
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Sistemos raktinė užrakinta. Atrakinkite ją (gnome-keyring arba KWallet paprašys slaptažodžio) ir bandykite dar kartą."
 
+msgid "You’re on the board"
+msgstr "Esate lentelėje"
+
 msgid "about {}"
 msgstr "maždaug {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Savaitės"
 
 msgid "← Back"
 msgstr "← Atgal"
-
-msgid "Allowance left"
-msgstr "Liko limito"
-
-msgid "No allowance left"
-msgstr "Limito neliko"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Rodyti prognozėje varneles ir kryželius"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Prognozėje žalia varnelė žymi kiekvieną būsimą dieną, kuriai dar liko limito, o raudonas kryželis – kiekvieną dieną, kuriai jo neliko."

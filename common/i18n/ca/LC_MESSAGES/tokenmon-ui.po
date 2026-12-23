@@ -42,6 +42,9 @@ msgstr "Afegeix la clau"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Afegiu una clau d'API d'OpenRouter per carregar l'ús."
 
+msgid "Advanced"
+msgstr "Avançat"
+
 msgid "Alert at {}%"
 msgstr "Alerta al {}%"
 
@@ -50,6 +53,9 @@ msgstr "Alertes"
 
 msgid "All providers"
 msgstr "Tots els proveïdors"
+
+msgid "Allowance left"
+msgstr "Queda assignació"
 
 msgid "Apr"
 msgstr "abr."
@@ -228,6 +234,9 @@ msgstr "Diari"
 msgid "Daily Budget"
 msgstr "Pressupost diari"
 
+msgid "Daily tokens by model"
+msgstr "Testimonis diaris per model"
+
 msgid "Dark"
 msgstr "Fosc"
 
@@ -245,6 +254,9 @@ msgstr "No tornis a mostrar"
 
 msgid "Donate"
 msgstr "Fes un donatiu"
+
+msgid "Done"
+msgstr "Fet"
 
 msgid "Down {}, {}"
 msgstr "Baixa {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Importa la clau"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "A la previsió, una marca verda indica cada dia vinent que encara té assignació i una creu vermella cada dia que no en té."
+
+msgid "Include today"
+msgstr "Inclou el dia d’avui"
+
 msgid "Input"
 msgstr "Entrada"
 
@@ -359,6 +377,9 @@ msgstr "gen."
 
 msgid "January"
 msgstr "gener"
+
+msgid "Join"
+msgstr "Uneix-te"
 
 msgid "Jul"
 msgstr "jul."
@@ -471,6 +492,9 @@ msgstr "Models més utilitzats"
 msgid "Network error: {}"
 msgstr "Error de xarxa: {}"
 
+msgid "Never prompts or files."
+msgstr "Mai indicacions ni fitxers."
+
 msgid "New key"
 msgstr "Clau nova"
 
@@ -485,6 +509,9 @@ msgstr "Setmana vinent"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Ara el Mac et demanarà la contrasenya. És normal i segur. TokenMon fa servir el Clauer, una caixa tancada integrada al Mac, per desar els accessos dels teus comptes d'IA, i la teva contrasenya demostra que realment ets tu."
+
+msgid "Nickname"
+msgstr "Sobrenom"
 
 msgid "Nickname change queued"
 msgstr "Canvi d’àlies a la cua"
@@ -515,6 +542,9 @@ msgstr "Aquest compte no té cap espai de treball d'OpenCode."
 
 msgid "No activity recorded on this day."
 msgstr "No hi ha activitat registrada aquest dia."
+
+msgid "No allowance left"
+msgstr "No queda assignació"
 
 msgid "No budget"
 msgstr "Sense pressupost"
@@ -644,6 +674,9 @@ msgstr "Proveïdors"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Els proveïdors que vigila l'alerta continuen actualitzant-se en segon pla."
+
+msgid "Public"
+msgstr "Públic"
 
 msgid "Public nickname"
 msgstr "Àlies públic"
@@ -786,6 +819,9 @@ msgstr "Desa la clau"
 msgid "Saved usage-limit resets"
 msgstr "Restabliments de límit d'ús desats"
 
+msgid "See my row"
+msgstr "Mostra la meva fila"
+
 msgid "Select All"
 msgstr "Selecciona-ho tot"
 
@@ -825,8 +861,14 @@ msgstr "Mostra TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Mostra TokenMon al menú contextual de l'escriptori"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Mostra marques i creus a la previsió"
+
 msgid "Show less"
 msgstr "Mostra'n menys"
+
+msgid "Show my model mix"
+msgstr "Mostra la meva combinació de models"
 
 msgid "Show selected provider only"
 msgstr "Mostra només el proveïdor seleccionat"
@@ -1308,6 +1350,9 @@ msgstr "Els teus accessos es queden en aquest Mac. TokenMon només els envia al 
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "El clauer del sistema està bloquejat. Desbloqueja'l (gnome-keyring o KWallet et demanarà la contrasenya) i torna-ho a provar."
 
+msgid "You’re on the board"
+msgstr "Ja sou a la classificació"
+
 msgid "about {}"
 msgstr "uns {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Setmanal"
 
 msgid "← Back"
 msgstr "← Enrere"
-
-msgid "Allowance left"
-msgstr "Queda assignació"
-
-msgid "No allowance left"
-msgstr "No queda assignació"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Mostra marques i creus a la previsió"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "A la previsió, una marca verda indica cada dia vinent que encara té assignació i una creu vermella cada dia que no en té."

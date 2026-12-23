@@ -42,6 +42,9 @@ msgstr "Kulcs hozzáadása"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Adjon hozzá egy OpenRouter API-kulcsot a használat betöltéséhez."
 
+msgid "Advanced"
+msgstr "Speciális"
+
 msgid "Alert at {}%"
 msgstr "Riasztás {}%-nál"
 
@@ -50,6 +53,9 @@ msgstr "Riasztások"
 
 msgid "All providers"
 msgstr "Minden szolgáltató"
+
+msgid "Allowance left"
+msgstr "Van még keret"
 
 msgid "Apr"
 msgstr "Ápr"
@@ -228,6 +234,9 @@ msgstr "Napi"
 msgid "Daily Budget"
 msgstr "Napi keret"
 
+msgid "Daily tokens by model"
+msgstr "Napi tokenek modellenként"
+
 msgid "Dark"
 msgstr "Sötét"
 
@@ -245,6 +254,9 @@ msgstr "Ne jelenjen meg újra"
 
 msgid "Donate"
 msgstr "Támogatás"
+
+msgid "Done"
+msgstr "Kész"
 
 msgid "Down {}, {}"
 msgstr "Le {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Kulcs importálása"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Az előrejelzésben zöld pipa jelöl minden következő napot, amelyen még van keret, és piros kereszt minden napot, amelyen már nincs."
+
+msgid "Include today"
+msgstr "A mai nap is számítson"
+
 msgid "Input"
 msgstr "Bemenet"
 
@@ -359,6 +377,9 @@ msgstr "Jan"
 
 msgid "January"
 msgstr "január"
+
+msgid "Join"
+msgstr "Csatlakozás"
 
 msgid "Jul"
 msgstr "Júl"
@@ -471,6 +492,9 @@ msgstr "Leggyakrabban használt modellek"
 msgid "Network error: {}"
 msgstr "Hálózati hiba: {}"
 
+msgid "Never prompts or files."
+msgstr "Soha nem promptok vagy fájlok."
+
 msgid "New key"
 msgstr "Új kulcs"
 
@@ -485,6 +509,9 @@ msgstr "Jövő hét"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "A Mac mostantól a jelszavadat fogja kérni. Ez normális és biztonságos. A TokenMon a Kulcskarikát használja, amely egy lezárt doboz a Macedben, hogy elmentse az MI-fiókjaid bejelentkezési adatait, a jelszavad pedig bizonyítja, hogy tényleg te vagy az."
+
+msgid "Nickname"
+msgstr "Becenév"
 
 msgid "Nickname change queued"
 msgstr "A becenév módosítása sorban áll"
@@ -515,6 +542,9 @@ msgstr "Ehhez a fiókhoz nincs OpenCode-munkaterület."
 
 msgid "No activity recorded on this day."
 msgstr "Ezen a napon nincs rögzített tevékenység."
+
+msgid "No allowance left"
+msgstr "Nem maradt keret"
 
 msgid "No budget"
 msgstr "Nincs keret"
@@ -644,6 +674,9 @@ msgstr "Szolgáltatók"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "A riasztás által figyelt szolgáltatók a háttérben tovább frissülnek."
+
+msgid "Public"
+msgstr "Nyilvános"
 
 msgid "Public nickname"
 msgstr "Nyilvános becenév"
@@ -786,6 +819,9 @@ msgstr "Kulcs mentése"
 msgid "Saved usage-limit resets"
 msgstr "Mentett használati korlát-visszaállítások"
 
+msgid "See my row"
+msgstr "A sorom megtekintése"
+
 msgid "Select All"
 msgstr "Összes kijelölése"
 
@@ -825,8 +861,14 @@ msgstr "TokenMon megjelenítése"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "TokenMon megjelenítése az asztal jobb gombos menüjében"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Pipák és keresztek az előrejelzésben"
+
 msgid "Show less"
 msgstr "Kevesebb"
+
+msgid "Show my model mix"
+msgstr "Modellmegoszlásom megjelenítése"
 
 msgid "Show selected provider only"
 msgstr "Csak a kijelölt szolgáltató megjelenítése"
@@ -1308,6 +1350,9 @@ msgstr "A bejelentkezési adataid ezen a Macen maradnak. A TokenMon csak ahhoz a
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "A rendszer kulcstartója zárolva van. Oldja fel (a gnome-keyring vagy a KWallet kérni fogja a jelszavát), majd próbálja újra."
 
+msgid "You’re on the board"
+msgstr "Felkerült a ranglistára"
+
 msgid "about {}"
 msgstr "kb. {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Heti"
 
 msgid "← Back"
 msgstr "← Vissza"
-
-msgid "Allowance left"
-msgstr "Van még keret"
-
-msgid "No allowance left"
-msgstr "Nem maradt keret"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Pipák és keresztek az előrejelzésben"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Az előrejelzésben zöld pipa jelöl minden következő napot, amelyen még van keret, és piros kereszt minden napot, amelyen már nincs."

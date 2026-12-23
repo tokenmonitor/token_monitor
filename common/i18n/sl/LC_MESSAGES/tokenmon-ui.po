@@ -42,6 +42,9 @@ msgstr "Dodaj ključ"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Dodajte ključ API za OpenRouter, da naložite porabo."
 
+msgid "Advanced"
+msgstr "Napredno"
+
 msgid "Alert at {}%"
 msgstr "Opozorilo pri {} %"
 
@@ -50,6 +53,9 @@ msgstr "Opozorila"
 
 msgid "All providers"
 msgstr "Vsi ponudniki"
+
+msgid "Allowance left"
+msgstr "Omejitev še ostaja"
 
 msgid "Apr"
 msgstr "apr"
@@ -228,6 +234,9 @@ msgstr "Dnevno"
 msgid "Daily Budget"
 msgstr "Dnevni proračun"
 
+msgid "Daily tokens by model"
+msgstr "Dnevni žetoni po modelu"
+
 msgid "Dark"
 msgstr "Temna"
 
@@ -245,6 +254,9 @@ msgstr "Ne prikaži več"
 
 msgid "Donate"
 msgstr "Doniraj"
+
+msgid "Done"
+msgstr "Končano"
 
 msgid "Down {}, {}"
 msgstr "Dol {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Uvozi ključ"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "V napovedi zelena kljukica označi vsak prihodnji dan, ki mu še ostaja omejitve, rdeč križec pa vsak dan brez nje."
+
+msgid "Include today"
+msgstr "Vključi današnji dan"
+
 msgid "Input"
 msgstr "Vhod"
 
@@ -359,6 +377,9 @@ msgstr "jan"
 
 msgid "January"
 msgstr "januar"
+
+msgid "Join"
+msgstr "Pridruži se"
 
 msgid "Jul"
 msgstr "jul"
@@ -471,6 +492,9 @@ msgstr "Najpogosteje uporabljeni modeli"
 msgid "Network error: {}"
 msgstr "Omrežna napaka: {}"
 
+msgid "Never prompts or files."
+msgstr "Nikoli pozivi ali datoteke."
+
 msgid "New key"
 msgstr "Nov ključ"
 
@@ -485,6 +509,9 @@ msgstr "Naslednji teden"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Mac bo zdaj zahteval vaše geslo. To je običajno in varno. TokenMon uporablja Obesek ključev, zaklenjeno škatlo, vgrajeno v vaš Mac, za shranjevanje prijavnih podatkov za vaše račune UI, geslo pa dokazuje, da ste to res vi."
+
+msgid "Nickname"
+msgstr "Vzdevek"
 
 msgid "Nickname change queued"
 msgstr "Sprememba vzdevka je v čakalni vrsti"
@@ -515,6 +542,9 @@ msgstr "Ta račun nima delovnega prostora OpenCode."
 
 msgid "No activity recorded on this day."
 msgstr "Za ta dan ni zabeležene dejavnosti."
+
+msgid "No allowance left"
+msgstr "Omejitve ni več"
 
 msgid "No budget"
 msgstr "Brez proračuna"
@@ -644,6 +674,9 @@ msgstr "Ponudniki"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Ponudniki, ki jih opozorilo spremlja, se še naprej osvežujejo v ozadju."
+
+msgid "Public"
+msgstr "Javno"
 
 msgid "Public nickname"
 msgstr "Javni vzdevek"
@@ -786,6 +819,9 @@ msgstr "Shrani ključ"
 msgid "Saved usage-limit resets"
 msgstr "Shranjene ponastavitve omejitev porabe"
 
+msgid "See my row"
+msgstr "Poglej mojo vrstico"
+
 msgid "Select All"
 msgstr "Izberi vse"
 
@@ -825,8 +861,14 @@ msgstr "Pokaži TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Pokaži TokenMon v kontekstnem meniju namizja"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Pokaži kljukice in križce v napovedi"
+
 msgid "Show less"
 msgstr "Pokaži manj"
+
+msgid "Show my model mix"
+msgstr "Prikaži mojo razporeditev modelov"
 
 msgid "Show selected provider only"
 msgstr "Pokaži samo izbranega ponudnika"
@@ -1308,6 +1350,9 @@ msgstr "Vaši prijavni podatki ostanejo na tem Macu. TokenMon jih pošlje samo s
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Sistemska zbirka ključev je zaklenjena. Odklenite jo (gnome-keyring ali KWallet bo zahteval vaše geslo) in poskusite znova."
 
+msgid "You’re on the board"
+msgstr "Ste na lestvici"
+
 msgid "about {}"
 msgstr "približno {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Tedensko"
 
 msgid "← Back"
 msgstr "← Nazaj"
-
-msgid "Allowance left"
-msgstr "Omejitev še ostaja"
-
-msgid "No allowance left"
-msgstr "Omejitve ni več"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Pokaži kljukice in križce v napovedi"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "V napovedi zelena kljukica označi vsak prihodnji dan, ki mu še ostaja omejitve, rdeč križec pa vsak dan brez nje."

@@ -42,6 +42,9 @@ msgstr "Lisää avain"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Lisää OpenRouter API -avain käytön lataamiseksi."
 
+msgid "Advanced"
+msgstr "Lisäasetukset"
+
 msgid "Alert at {}%"
 msgstr "Hälytys: {} %"
 
@@ -50,6 +53,9 @@ msgstr "Hälytykset"
 
 msgid "All providers"
 msgstr "Kaikki palveluntarjoajat"
+
+msgid "Allowance left"
+msgstr "Kiintiötä jäljellä"
 
 msgid "Apr"
 msgstr "huhti"
@@ -228,6 +234,9 @@ msgstr "Päivittäin"
 msgid "Daily Budget"
 msgstr "Päiväbudjetti"
 
+msgid "Daily tokens by model"
+msgstr "Päivittäiset tokenit malleittain"
+
 msgid "Dark"
 msgstr "Tumma"
 
@@ -245,6 +254,9 @@ msgstr "Älä näytä uudelleen"
 
 msgid "Donate"
 msgstr "Lahjoita"
+
+msgid "Done"
+msgstr "Valmis"
 
 msgid "Down {}, {}"
 msgstr "Alas {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Tuo avain"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Ennusteessa vihreä valintamerkki osoittaa jokaisen tulevan päivän, jolla on vielä kiintiötä, ja punainen rasti jokaisen päivän, jolla sitä ei ole."
+
+msgid "Include today"
+msgstr "Sisällytä tämä päivä"
+
 msgid "Input"
 msgstr "Syöte"
 
@@ -359,6 +377,9 @@ msgstr "tammi"
 
 msgid "January"
 msgstr "tammikuu"
+
+msgid "Join"
+msgstr "Liity"
 
 msgid "Jul"
 msgstr "heinä"
@@ -471,6 +492,9 @@ msgstr "Käytetyimmät mallit"
 msgid "Network error: {}"
 msgstr "Verkkovirhe: {}"
 
+msgid "Never prompts or files."
+msgstr "Ei koskaan kehotteita tai tiedostoja."
+
 msgid "New key"
 msgstr "Uusi avain"
 
@@ -485,6 +509,9 @@ msgstr "Ensi viikko"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Seuraavaksi Mac kysyy salasanaasi. Se on normaalia ja turvallista. TokenMon käyttää Avainnippua, Macin sisäänrakennettua lukittua laatikkoa, tekoälytiliesi kirjautumistietojen tallentamiseen, ja salasanasi todistaa, että se olet todella sinä."
+
+msgid "Nickname"
+msgstr "Nimimerkki"
 
 msgid "Nickname change queued"
 msgstr "Nimimerkin muutos on jonossa"
@@ -515,6 +542,9 @@ msgstr "Tällä tilillä ei ole OpenCode-työtilaa."
 
 msgid "No activity recorded on this day."
 msgstr "Tälle päivälle ei ole kirjattu toimintaa."
+
+msgid "No allowance left"
+msgstr "Kiintiötä ei ole jäljellä"
 
 msgid "No budget"
 msgstr "Ei budjettia"
@@ -644,6 +674,9 @@ msgstr "Palveluntarjoajat"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Hälytyksen seuraamat palveluntarjoajat päivittyvät taustalla."
+
+msgid "Public"
+msgstr "Julkista"
 
 msgid "Public nickname"
 msgstr "Julkinen nimimerkki"
@@ -786,6 +819,9 @@ msgstr "Tallenna avain"
 msgid "Saved usage-limit resets"
 msgstr "Tallennetut käyttörajan nollaukset"
 
+msgid "See my row"
+msgstr "Näytä rivini"
+
 msgid "Select All"
 msgstr "Valitse kaikki"
 
@@ -825,8 +861,14 @@ msgstr "Näytä TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Näytä TokenMon työpöydän hiiren kakkospainikkeen valikossa"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Näytä ennusteessa valintamerkit ja rastit"
+
 msgid "Show less"
 msgstr "Näytä vähemmän"
+
+msgid "Show my model mix"
+msgstr "Näytä mallijakaumani"
 
 msgid "Show selected provider only"
 msgstr "Näytä vain valittu palveluntarjoaja"
@@ -1308,6 +1350,9 @@ msgstr "Kirjautumistietosi pysyvät tällä Macilla. TokenMon lähettää ne vai
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Järjestelmän avainnippu on lukittu. Avaa se (gnome-keyring tai KWallet kysyy salasanaasi) ja yritä sitten uudelleen."
 
+msgid "You’re on the board"
+msgstr "Olet tulostaululla"
+
 msgid "about {}"
 msgstr "noin {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Viikoittain"
 
 msgid "← Back"
 msgstr "← Takaisin"
-
-msgid "Allowance left"
-msgstr "Kiintiötä jäljellä"
-
-msgid "No allowance left"
-msgstr "Kiintiötä ei ole jäljellä"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Näytä ennusteessa valintamerkit ja rastit"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Ennusteessa vihreä valintamerkki osoittaa jokaisen tulevan päivän, jolla on vielä kiintiötä, ja punainen rasti jokaisen päivän, jolla sitä ei ole."

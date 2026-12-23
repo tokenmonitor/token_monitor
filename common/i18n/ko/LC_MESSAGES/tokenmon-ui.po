@@ -42,6 +42,9 @@ msgstr "키 추가"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "사용량을 불러오려면 OpenRouter API 키를 추가하세요."
 
+msgid "Advanced"
+msgstr "고급"
+
 msgid "Alert at {}%"
 msgstr "{}%에서 알림"
 
@@ -50,6 +53,9 @@ msgstr "알림"
 
 msgid "All providers"
 msgstr "모든 제공업체"
+
+msgid "Allowance left"
+msgstr "할당량 남음"
 
 msgid "Apr"
 msgstr "4월"
@@ -228,6 +234,9 @@ msgstr "일간"
 msgid "Daily Budget"
 msgstr "일일 예산"
 
+msgid "Daily tokens by model"
+msgstr "모델별 일일 토큰"
+
 msgid "Dark"
 msgstr "다크"
 
@@ -245,6 +254,9 @@ msgstr "다시 표시하지 않기"
 
 msgid "Donate"
 msgstr "기부하기"
+
+msgid "Done"
+msgstr "완료"
 
 msgid "Down {}, {}"
 msgstr "{}, {} 감소"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "키 가져오기"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "예상에서 녹색 체크는 할당량이 아직 남은 앞으로의 날을, 빨간 X는 남은 할당량이 없는 날을 표시합니다."
+
+msgid "Include today"
+msgstr "오늘 포함"
+
 msgid "Input"
 msgstr "입력"
 
@@ -359,6 +377,9 @@ msgstr "1월"
 
 msgid "January"
 msgstr "1월"
+
+msgid "Join"
+msgstr "참여"
 
 msgid "Jul"
 msgstr "7월"
@@ -471,6 +492,9 @@ msgstr "가장 많이 사용한 모델"
 msgid "Network error: {}"
 msgstr "네트워크 오류: {}"
 
+msgid "Never prompts or files."
+msgstr "프롬프트나 파일은 전송하지 않습니다."
+
 msgid "New key"
 msgstr "새 키"
 
@@ -485,6 +509,9 @@ msgstr "다음 주"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "이제 Mac이 암호를 물어봅니다. 이것은 정상이며 안전합니다. TokenMon은 AI 계정 로그인 정보를 저장하기 위해 Mac에 내장된 잠금 상자인 키체인을 사용하고, 암호는 본인임을 확인해 줍니다."
+
+msgid "Nickname"
+msgstr "닉네임"
 
 msgid "Nickname change queued"
 msgstr "닉네임 변경 처리 대기 중"
@@ -515,6 +542,9 @@ msgstr "이 계정에는 OpenCode 작업 공간이 없습니다."
 
 msgid "No activity recorded on this day."
 msgstr "이 날짜에 기록된 활동이 없습니다."
+
+msgid "No allowance left"
+msgstr "남은 할당량 없음"
 
 msgid "No budget"
 msgstr "예산 없음"
@@ -644,6 +674,9 @@ msgstr "제공업체"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "알림이 감시하는 제공업체는 백그라운드에서 계속 새로 고쳐집니다."
+
+msgid "Public"
+msgstr "공개 항목"
 
 msgid "Public nickname"
 msgstr "공개 닉네임"
@@ -786,6 +819,9 @@ msgstr "키 저장"
 msgid "Saved usage-limit resets"
 msgstr "저장된 사용 한도 초기화"
 
+msgid "See my row"
+msgstr "내 순위 보기"
+
 msgid "Select All"
 msgstr "모두 선택"
 
@@ -825,8 +861,14 @@ msgstr "TokenMon 보기"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "데스크탑 오른쪽 클릭 메뉴에 TokenMon 표시"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "예상에 체크와 X 표시 보기"
+
 msgid "Show less"
 msgstr "간단히 보기"
+
+msgid "Show my model mix"
+msgstr "내 모델 구성 표시"
 
 msgid "Show selected provider only"
 msgstr "선택한 제공업체만 표시"
@@ -1308,6 +1350,9 @@ msgstr "로그인 정보는 이 Mac에만 남습니다. TokenMon은 해당 서�
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "시스템 키링이 잠겨 있습니다. 잠금을 해제한 후(gnome-keyring 또는 KWallet이 비밀번호를 요청합니다) 다시 시도해 주세요."
 
+msgid "You’re on the board"
+msgstr "순위표에 올랐습니다"
+
 msgid "about {}"
 msgstr "약 {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— 주간"
 
 msgid "← Back"
 msgstr "← 뒤로"
-
-msgid "Allowance left"
-msgstr "할당량 남음"
-
-msgid "No allowance left"
-msgstr "남은 할당량 없음"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "예상에 체크와 X 표시 보기"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "예상에서 녹색 체크는 할당량이 아직 남은 앞으로의 날을, 빨간 X는 남은 할당량이 없는 날을 표시합니다."

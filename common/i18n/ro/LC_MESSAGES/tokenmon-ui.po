@@ -42,6 +42,9 @@ msgstr "Adaugă cheia"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Adăugați o cheie API OpenRouter pentru a încărca utilizarea."
 
+msgid "Advanced"
+msgstr "Avansat"
+
 msgid "Alert at {}%"
 msgstr "Alertă la {}%"
 
@@ -50,6 +53,9 @@ msgstr "Alerte"
 
 msgid "All providers"
 msgstr "Toți furnizorii"
+
+msgid "Allowance left"
+msgstr "A mai rămas cotă"
 
 msgid "Apr"
 msgstr "Apr"
@@ -228,6 +234,9 @@ msgstr "Zilnic"
 msgid "Daily Budget"
 msgstr "Buget zilnic"
 
+msgid "Daily tokens by model"
+msgstr "Tokenuri zilnice pe model"
+
 msgid "Dark"
 msgstr "Întunecat"
 
@@ -245,6 +254,9 @@ msgstr "Nu mai afișa"
 
 msgid "Donate"
 msgstr "Donează"
+
+msgid "Done"
+msgstr "Gata"
 
 msgid "Down {}, {}"
 msgstr "Scădere {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Importă cheia"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "În prognoză, o bifă verde marchează fiecare zi următoare care mai are cotă, iar o cruciuliță roșie fiecare zi fără."
+
+msgid "Include today"
+msgstr "Include ziua de azi"
+
 msgid "Input"
 msgstr "Intrare"
 
@@ -359,6 +377,9 @@ msgstr "Ian"
 
 msgid "January"
 msgstr "ianuarie"
+
+msgid "Join"
+msgstr "Alătură-te"
 
 msgid "Jul"
 msgstr "Iul"
@@ -471,6 +492,9 @@ msgstr "Cele mai utilizate modele"
 msgid "Network error: {}"
 msgstr "Eroare de rețea: {}"
 
+msgid "Never prompts or files."
+msgstr "Niciodată solicitări sau fișiere."
+
 msgid "New key"
 msgstr "Cheie nouă"
 
@@ -485,6 +509,9 @@ msgstr "Săptămâna viitoare"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "În continuare, Mac-ul îți va cere parola. Este normal și sigur. TokenMon folosește Breloul, o casetă încuiată integrată în Mac, ca să salveze datele de conectare ale conturilor tale AI, iar parola ta dovedește că ești chiar tu."
+
+msgid "Nickname"
+msgstr "Poreclă"
 
 msgid "Nickname change queued"
 msgstr "Schimbarea pseudonimului este în așteptare"
@@ -515,6 +542,9 @@ msgstr "Acest cont nu are spațiu de lucru OpenCode."
 
 msgid "No activity recorded on this day."
 msgstr "Nicio activitate înregistrată în această zi."
+
+msgid "No allowance left"
+msgstr "Nu a mai rămas cotă"
 
 msgid "No budget"
 msgstr "Fără buget"
@@ -644,6 +674,9 @@ msgstr "Furnizori"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Furnizorii urmăriți de alertă continuă să se actualizeze în fundal."
+
+msgid "Public"
+msgstr "Public"
 
 msgid "Public nickname"
 msgstr "Pseudonim public"
@@ -786,6 +819,9 @@ msgstr "Salvează cheia"
 msgid "Saved usage-limit resets"
 msgstr "Resetări salvate ale limitei de utilizare"
 
+msgid "See my row"
+msgstr "Vezi rândul meu"
+
 msgid "Select All"
 msgstr "Selectează tot"
 
@@ -825,8 +861,14 @@ msgstr "Afișează TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Afișează TokenMon în meniul contextual al desktopului"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Afișează bife și cruciulițe în prognoză"
+
 msgid "Show less"
 msgstr "Mai puțin"
+
+msgid "Show my model mix"
+msgstr "Afișează combinația mea de modele"
 
 msgid "Show selected provider only"
 msgstr "Afișează doar furnizorul selectat"
@@ -1308,6 +1350,9 @@ msgstr "Datele tale de conectare rămân pe acest Mac. TokenMon le trimite doar 
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Inelul de chei al sistemului este blocat. Deblochează-l (gnome-keyring sau KWallet îți va cere parola), apoi încearcă din nou."
 
+msgid "You’re on the board"
+msgstr "Ești în clasament"
+
 msgid "about {}"
 msgstr "aprox. {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Săptămânal"
 
 msgid "← Back"
 msgstr "← Înapoi"
-
-msgid "Allowance left"
-msgstr "A mai rămas cotă"
-
-msgid "No allowance left"
-msgstr "Nu a mai rămas cotă"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Afișează bife și cruciulițe în prognoză"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "În prognoză, o bifă verde marchează fiecare zi următoare care mai are cotă, iar o cruciuliță roșie fiecare zi fără."

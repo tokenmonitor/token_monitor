@@ -42,6 +42,9 @@ msgstr "افزودن کلید"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "برای بارگیری میزان استفاده، یک کلید API از OpenRouter اضافه کنید."
 
+msgid "Advanced"
+msgstr "پیشرفته"
+
 msgid "Alert at {}%"
 msgstr "هشدار در {}%"
 
@@ -50,6 +53,9 @@ msgstr "هشدارها"
 
 msgid "All providers"
 msgstr "همهٔ ارائه‌دهندگان"
+
+msgid "Allowance left"
+msgstr "سهمیه باقی مانده"
 
 msgid "Apr"
 msgstr "آور"
@@ -228,6 +234,9 @@ msgstr "روزانه"
 msgid "Daily Budget"
 msgstr "بودجهٔ روزانه"
 
+msgid "Daily tokens by model"
+msgstr "توکن‌های روزانه بر اساس مدل"
+
 msgid "Dark"
 msgstr "تیره"
 
@@ -245,6 +254,9 @@ msgstr "دیگر نشان نده"
 
 msgid "Donate"
 msgstr "کمک مالی"
+
+msgid "Done"
+msgstr "انجام شد"
 
 msgid "Down {}, {}"
 msgstr "کاهش {}، {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "وارد کردن کلید"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "در پیش‌بینی، تیک سبز هر روز پیش‌رو را که هنوز سهمیه دارد و ضربدر قرمز هر روزی را که سهمیه‌ای ندارد نشان می‌دهد."
+
+msgid "Include today"
+msgstr "امروز هم حساب شود"
+
 msgid "Input"
 msgstr "ورودی"
 
@@ -359,6 +377,9 @@ msgstr "ژان"
 
 msgid "January"
 msgstr "ژانویه"
+
+msgid "Join"
+msgstr "پیوستن"
 
 msgid "Jul"
 msgstr "ژوئی"
@@ -471,6 +492,9 @@ msgstr "پرکاربردترین مدل‌ها"
 msgid "Network error: {}"
 msgstr "خطای شبکه: {}"
 
+msgid "Never prompts or files."
+msgstr "هرگز درخواست‌ها یا پرونده‌ها نه."
+
 msgid "New key"
 msgstr "کلید جدید"
 
@@ -485,6 +509,9 @@ msgstr "هفتهٔ آینده"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "اکنون Mac گذرواژهٔ شما را می‌خواهد. این کاملاً عادی و امن است. TokenMon برای ذخیرهٔ اطلاعات ورود حساب‌های هوش مصنوعی شما از دسته‌کلید استفاده می‌کند، یک جعبهٔ قفل‌شده که در Mac شما ساخته شده است، و گذرواژهٔ شما ثابت می‌کند که واقعاً خودتان هستید."
+
+msgid "Nickname"
+msgstr "نام مستعار"
 
 msgid "Nickname change queued"
 msgstr "تغییر نام مستعار در صف است"
@@ -515,6 +542,9 @@ msgstr "هیچ فضای کاری OpenCode در این حساب وجود ندار
 
 msgid "No activity recorded on this day."
 msgstr "فعالیتی در این روز ثبت نشده است."
+
+msgid "No allowance left"
+msgstr "سهمیه‌ای باقی نمانده"
 
 msgid "No budget"
 msgstr "بدون بودجه"
@@ -644,6 +674,9 @@ msgstr "ارائه‌دهندگان"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "ارائه‌دهندگانی که هشدار زیر نظر دارد در پس‌زمینه به‌روز می‌شوند."
+
+msgid "Public"
+msgstr "عمومی"
 
 msgid "Public nickname"
 msgstr "نام مستعار عمومی"
@@ -786,6 +819,9 @@ msgstr "ذخیرهٔ کلید"
 msgid "Saved usage-limit resets"
 msgstr "بازنشانی‌های ذخیره‌شدهٔ سقف مصرف"
 
+msgid "See my row"
+msgstr "دیدن ردیف من"
+
 msgid "Select All"
 msgstr "انتخاب همه"
 
@@ -825,8 +861,14 @@ msgstr "نمایش TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "نمایش TokenMon در منوی کلیک راست دسکتاپ"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "نمایش تیک و ضربدر در پیش‌بینی"
+
 msgid "Show less"
 msgstr "نمایش کمتر"
+
+msgid "Show my model mix"
+msgstr "نمایش ترکیب مدل‌های من"
 
 msgid "Show selected provider only"
 msgstr "فقط نمایش ارائه‌دهندهٔ انتخاب‌شده"
@@ -1308,6 +1350,9 @@ msgstr "اطلاعات ورود شما روی همین Mac می‌ماند. Toke
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "دسته‌کلید سیستم شما قفل است. قفل آن را باز کنید (gnome-keyring یا KWallet رمز عبور شما را می‌پرسد) و دوباره تلاش کنید."
 
+msgid "You’re on the board"
+msgstr "اکنون در جدول هستید"
+
 msgid "about {}"
 msgstr "حدود {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— هفتگی"
 
 msgid "← Back"
 msgstr "← بازگشت"
-
-msgid "Allowance left"
-msgstr "سهمیه باقی مانده"
-
-msgid "No allowance left"
-msgstr "سهمیه‌ای باقی نمانده"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "نمایش تیک و ضربدر در پیش‌بینی"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "در پیش‌بینی، تیک سبز هر روز پیش‌رو را که هنوز سهمیه دارد و ضربدر قرمز هر روزی را که سهمیه‌ای ندارد نشان می‌دهد."

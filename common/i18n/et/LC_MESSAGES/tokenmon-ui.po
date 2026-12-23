@@ -42,6 +42,9 @@ msgstr "Lisa võti"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Kasutuse laadimiseks lisage OpenRouteri API võti."
 
+msgid "Advanced"
+msgstr "Täpsemad"
+
 msgid "Alert at {}%"
 msgstr "Teavita {}% juures"
 
@@ -50,6 +53,9 @@ msgstr "Teavitused"
 
 msgid "All providers"
 msgstr "Kõik pakkujad"
+
+msgid "Allowance left"
+msgstr "Limiiti on alles"
 
 msgid "Apr"
 msgstr "apr"
@@ -228,6 +234,9 @@ msgstr "Päevane"
 msgid "Daily Budget"
 msgstr "Päevaeelarve"
 
+msgid "Daily tokens by model"
+msgstr "Päevased tokenid mudeli kaupa"
+
 msgid "Dark"
 msgstr "Tume"
 
@@ -245,6 +254,9 @@ msgstr "Ära näita uuesti"
 
 msgid "Donate"
 msgstr "Anneta"
+
+msgid "Done"
+msgstr "Valmis"
 
 msgid "Down {}, {}"
 msgstr "Alla {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Impordi võti"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Prognoosis märgib roheline linnuke iga tulevast päeva, kus limiiti on veel alles, ja punane rist iga päeva, kus seda pole."
+
+msgid "Include today"
+msgstr "Kaasa tänane päev"
+
 msgid "Input"
 msgstr "Sisend"
 
@@ -359,6 +377,9 @@ msgstr "jaan"
 
 msgid "January"
 msgstr "jaanuar"
+
+msgid "Join"
+msgstr "Liitu"
 
 msgid "Jul"
 msgstr "juuli"
@@ -471,6 +492,9 @@ msgstr "Enim kasutatud mudelid"
 msgid "Network error: {}"
 msgstr "Võrguviga: {}"
 
+msgid "Never prompts or files."
+msgstr "Mitte kunagi viipasid ega faile."
+
 msgid "New key"
 msgstr "Uus võti"
 
@@ -485,6 +509,9 @@ msgstr "Järgmine nädal"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Nüüd küsib Mac sinu parooli. See on tavaline ja turvaline. TokenMon kasutab Võtmehoidjat, Maci sisseehitatud lukustatud kasti, et salvestada sinu tehisintellekti kontode sisselogimisandmeid, ja sinu parool tõendab, et see oled tõesti sina."
+
+msgid "Nickname"
+msgstr "Hüüdnimi"
 
 msgid "Nickname change queued"
 msgstr "Hüüdnime muutmine on järjekorras"
@@ -515,6 +542,9 @@ msgstr "Sellel kontol pole OpenCode'i tööruumi."
 
 msgid "No activity recorded on this day."
 msgstr "Sellel päeval pole tegevust registreeritud."
+
+msgid "No allowance left"
+msgstr "Limiiti pole alles"
 
 msgid "No budget"
 msgstr "Eelarvet pole"
@@ -644,6 +674,9 @@ msgstr "Teenusepakkujad"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Teavituse jälgitavad teenusepakkujad värskenduvad taustal edasi."
+
+msgid "Public"
+msgstr "Avalik"
 
 msgid "Public nickname"
 msgstr "Avalik hüüdnimi"
@@ -786,6 +819,9 @@ msgstr "Salvesta võti"
 msgid "Saved usage-limit resets"
 msgstr "Salvestatud kasutuslimiidi lähtestused"
 
+msgid "See my row"
+msgstr "Vaata minu rida"
+
 msgid "Select All"
 msgstr "Vali kõik"
 
@@ -825,8 +861,14 @@ msgstr "Kuva TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Kuva TokenMon töölaua paremklõpsumenüüs"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Näita prognoosis linnukesi ja riste"
+
 msgid "Show less"
 msgstr "Näita vähem"
+
+msgid "Show my model mix"
+msgstr "Näita minu mudelite jaotust"
 
 msgid "Show selected provider only"
 msgstr "Näita ainult valitud teenusepakkujat"
@@ -1308,6 +1350,9 @@ msgstr "Sinu sisselogimisandmed jäävad sellesse Maci. TokenMon saadab need ain
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Süsteemi võtmehoidja on lukus. Ava see (gnome-keyring või KWallet küsib sinu parooli) ja proovi uuesti."
 
+msgid "You’re on the board"
+msgstr "Oled edetabelis"
+
 msgid "about {}"
 msgstr "umbes {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Nädalane"
 
 msgid "← Back"
 msgstr "← Tagasi"
-
-msgid "Allowance left"
-msgstr "Limiiti on alles"
-
-msgid "No allowance left"
-msgstr "Limiiti pole alles"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Näita prognoosis linnukesi ja riste"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Prognoosis märgib roheline linnuke iga tulevast päeva, kus limiiti on veel alles, ja punane rist iga päeva, kus seda pole."

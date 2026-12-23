@@ -42,6 +42,9 @@ msgstr "Açar əlavə et"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "İstifadəni yükləmək üçün OpenRouter API açarı əlavə edin."
 
+msgid "Advanced"
+msgstr "Qabaqcıl"
+
 msgid "Alert at {}%"
 msgstr "{}% olduqda xəbərdar et"
 
@@ -50,6 +53,9 @@ msgstr "Xəbərdarlıqlar"
 
 msgid "All providers"
 msgstr "Bütün provayderlər"
+
+msgid "Allowance left"
+msgstr "Limit qalıb"
 
 msgid "Apr"
 msgstr "Apr"
@@ -228,6 +234,9 @@ msgstr "Gündəlik"
 msgid "Daily Budget"
 msgstr "Gündəlik büdcə"
 
+msgid "Daily tokens by model"
+msgstr "Modellər üzrə gündəlik tokenlər"
+
 msgid "Dark"
 msgstr "Tünd"
 
@@ -245,6 +254,9 @@ msgstr "Bir daha göstərmə"
 
 msgid "Donate"
 msgstr "İanə et"
+
+msgid "Done"
+msgstr "Hazırdır"
 
 msgid "Down {}, {}"
 msgstr "Aşağı {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Açarı idxal et"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Proqnozda yaşıl işarə limiti hələ qalan hər gələcək günü, qırmızı xaç isə limiti qalmayan hər günü göstərir."
+
+msgid "Include today"
+msgstr "Bu günü daxil et"
+
 msgid "Input"
 msgstr "Giriş"
 
@@ -359,6 +377,9 @@ msgstr "Yan"
 
 msgid "January"
 msgstr "Yanvar"
+
+msgid "Join"
+msgstr "Qoşul"
 
 msgid "Jul"
 msgstr "İyl"
@@ -471,6 +492,9 @@ msgstr "Ən çox istifadə olunan modellər"
 msgid "Network error: {}"
 msgstr "Şəbəkə xətası: {}"
 
+msgid "Never prompts or files."
+msgstr "Sorğular və fayllar heç vaxt göndərilmir."
+
 msgid "New key"
 msgstr "Yeni açar"
 
@@ -485,6 +509,9 @@ msgstr "Gələn həftə"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "İndi Mac sizdən parolunuzu istəyəcək. Bu normal və təhlükəsizdir. TokenMon süni intellekt hesablarınızın giriş məlumatlarını saxlamaq üçün Mac-inizə quraşdırılmış kilidli qutu olan Açar Zəncirindən istifadə edir, parolunuz isə həqiqətən sizin olduğunuzu sübut edir."
+
+msgid "Nickname"
+msgstr "Ləqəb"
 
 msgid "Nickname change queued"
 msgstr "Ləqəb dəyişikliyi növbəyə alındı"
@@ -515,6 +542,9 @@ msgstr "Bu hesabda OpenCode iş sahəsi yoxdur."
 
 msgid "No activity recorded on this day."
 msgstr "Bu gün üçün fəaliyyət qeydə alınmayıb."
+
+msgid "No allowance left"
+msgstr "Limit qalmayıb"
 
 msgid "No budget"
 msgstr "Büdcə yoxdur"
@@ -644,6 +674,9 @@ msgstr "Provayderlər"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Xəbərdarlığın izlədiyi provayderlər arxa planda yenilənməyə davam edir."
+
+msgid "Public"
+msgstr "Hamıya açıq"
 
 msgid "Public nickname"
 msgstr "Açıq ləqəb"
@@ -786,6 +819,9 @@ msgstr "Açarı saxla"
 msgid "Saved usage-limit resets"
 msgstr "Saxlanmış istifadə limiti sıfırlamaları"
 
+msgid "See my row"
+msgstr "Sətrimə bax"
+
 msgid "Select All"
 msgstr "Hamısını seç"
 
@@ -825,8 +861,14 @@ msgstr "TokenMon-u göstər"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "TokenMon-u masaüstünün sağ klik menyusunda göstər"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Proqnozda işarə və xaçları göstər"
+
 msgid "Show less"
 msgstr "Daha az göstər"
+
+msgid "Show my model mix"
+msgstr "Model bölgümü göstər"
 
 msgid "Show selected provider only"
 msgstr "Yalnız seçilmiş provayderi göstər"
@@ -1308,6 +1350,9 @@ msgstr "Giriş məlumatlarınız bu Mac-də qalır. TokenMon onları yalnız aid
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Sistem açar dəstiniz kilidlidir. Kilidi açın (gnome-keyring və ya KWallet parolunuzu soruşacaq), sonra yenidən cəhd edin."
 
+msgid "You’re on the board"
+msgstr "Siz lövhədəsiniz"
+
 msgid "about {}"
 msgstr "təxminən {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Həftəlik"
 
 msgid "← Back"
 msgstr "← Geri"
-
-msgid "Allowance left"
-msgstr "Limit qalıb"
-
-msgid "No allowance left"
-msgstr "Limit qalmayıb"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Proqnozda işarə və xaçları göstər"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Proqnozda yaşıl işarə limiti hələ qalan hər gələcək günü, qırmızı xaç isə limiti qalmayan hər günü göstərir."

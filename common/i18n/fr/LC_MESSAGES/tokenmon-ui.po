@@ -42,6 +42,9 @@ msgstr "Ajouter la clé"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Ajoutez une clé d’API OpenRouter pour charger l’utilisation."
 
+msgid "Advanced"
+msgstr "Avancé"
+
 msgid "Alert at {}%"
 msgstr "Alerte à {}%"
 
@@ -50,6 +53,9 @@ msgstr "Alertes"
 
 msgid "All providers"
 msgstr "Tous les fournisseurs"
+
+msgid "Allowance left"
+msgstr "Quota restant"
 
 msgid "Apr"
 msgstr "avr."
@@ -228,6 +234,9 @@ msgstr "Quotidien"
 msgid "Daily Budget"
 msgstr "Budget quotidien"
 
+msgid "Daily tokens by model"
+msgstr "Jetons quotidiens par modèle"
+
 msgid "Dark"
 msgstr "Sombre"
 
@@ -245,6 +254,9 @@ msgstr "Ne plus afficher"
 
 msgid "Donate"
 msgstr "Faire un don"
+
+msgid "Done"
+msgstr "Terminé"
 
 msgid "Down {}, {}"
 msgstr "En baisse de {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Importer la clé"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Dans la prévision, une coche verte marque chaque jour à venir qui dispose encore de quota et une croix rouge chaque jour qui n’en a plus."
+
+msgid "Include today"
+msgstr "Inclure aujourd’hui"
+
 msgid "Input"
 msgstr "Entrée"
 
@@ -359,6 +377,9 @@ msgstr "janv."
 
 msgid "January"
 msgstr "janvier"
+
+msgid "Join"
+msgstr "Rejoindre"
 
 msgid "Jul"
 msgstr "juil."
@@ -471,6 +492,9 @@ msgstr "Modèles les plus utilisés"
 msgid "Network error: {}"
 msgstr "Erreur réseau : {}"
 
+msgid "Never prompts or files."
+msgstr "Jamais de prompts ni de fichiers."
+
 msgid "New key"
 msgstr "Nouvelle clé"
 
@@ -485,6 +509,9 @@ msgstr "Semaine prochaine"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Votre Mac va maintenant vous demander votre mot de passe. C'est normal et sans danger. TokenMon utilise le trousseau, un coffre fermé intégré à votre Mac, pour enregistrer les identifiants de vos comptes d'IA, et votre mot de passe prouve que c'est bien vous."
+
+msgid "Nickname"
+msgstr "Pseudo"
 
 msgid "Nickname change queued"
 msgstr "Changement de pseudo en attente"
@@ -515,6 +542,9 @@ msgstr "Aucun espace de travail OpenCode sur ce compte."
 
 msgid "No activity recorded on this day."
 msgstr "Aucune activité enregistrée ce jour-là."
+
+msgid "No allowance left"
+msgstr "Plus de quota"
 
 msgid "No budget"
 msgstr "Aucun budget"
@@ -644,6 +674,9 @@ msgstr "Fournisseurs"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Les fournisseurs surveillés par l’alerte continuent de s’actualiser en arrière-plan."
+
+msgid "Public"
+msgstr "Public"
 
 msgid "Public nickname"
 msgstr "Pseudo public"
@@ -786,6 +819,9 @@ msgstr "Enregistrer la clé"
 msgid "Saved usage-limit resets"
 msgstr "Réinitialisations de limite d’utilisation enregistrées"
 
+msgid "See my row"
+msgstr "Voir ma ligne"
+
 msgid "Select All"
 msgstr "Tout sélectionner"
 
@@ -825,8 +861,14 @@ msgstr "Afficher TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Afficher TokenMon dans le menu contextuel du bureau"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Afficher des coches et des croix dans la prévision"
+
 msgid "Show less"
 msgstr "Afficher moins"
+
+msgid "Show my model mix"
+msgstr "Afficher ma répartition par modèle"
 
 msgid "Show selected provider only"
 msgstr "Afficher uniquement le fournisseur sélectionné"
@@ -1308,6 +1350,9 @@ msgstr "Vos identifiants restent sur ce Mac. TokenMon ne les envoie qu'au servic
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Votre trousseau de clés du système est verrouillé. Déverrouillez-le (gnome-keyring ou KWallet vous demandera votre mot de passe), puis réessayez."
 
+msgid "You’re on the board"
+msgstr "Vous êtes au classement"
+
 msgid "about {}"
 msgstr "environ {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Hebdomadaire"
 
 msgid "← Back"
 msgstr "← Retour"
-
-msgid "Allowance left"
-msgstr "Quota restant"
-
-msgid "No allowance left"
-msgstr "Plus de quota"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Afficher des coches et des croix dans la prévision"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Dans la prévision, une coche verte marque chaque jour à venir qui dispose encore de quota et une croix rouge chaque jour qui n’en a plus."

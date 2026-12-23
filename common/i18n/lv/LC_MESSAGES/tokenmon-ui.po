@@ -42,6 +42,9 @@ msgstr "Pievienot atslēgu"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Pievienojiet OpenRouter API atslēgu, lai ielādētu lietojumu."
 
+msgid "Advanced"
+msgstr "Papildu"
+
 msgid "Alert at {}%"
 msgstr "Brīdināt pie {}%"
 
@@ -50,6 +53,9 @@ msgstr "Brīdinājumi"
 
 msgid "All providers"
 msgstr "Visi pakalpojumu sniedzēji"
+
+msgid "Allowance left"
+msgstr "Limits vēl ir"
 
 msgid "Apr"
 msgstr "apr"
@@ -228,6 +234,9 @@ msgstr "Dienas"
 msgid "Daily Budget"
 msgstr "Dienas budžets"
 
+msgid "Daily tokens by model"
+msgstr "Dienas tokeni pa modeļiem"
+
 msgid "Dark"
 msgstr "Tumšs"
 
@@ -245,6 +254,9 @@ msgstr "Vairs nerādīt"
 
 msgid "Donate"
 msgstr "Ziedot"
+
+msgid "Done"
+msgstr "Gatavs"
 
 msgid "Down {}, {}"
 msgstr "Samazinājums {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Importēt atslēgu"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Prognozē zaļš ķeksītis atzīmē katru nākamo dienu, kurai vēl ir limits, un sarkans krustiņš katru dienu, kurai tā vairs nav."
+
+msgid "Include today"
+msgstr "Ieskaitīt šodienu"
+
 msgid "Input"
 msgstr "Ievade"
 
@@ -359,6 +377,9 @@ msgstr "jan"
 
 msgid "January"
 msgstr "janvāris"
+
+msgid "Join"
+msgstr "Pievienoties"
 
 msgid "Jul"
 msgstr "jūl"
@@ -471,6 +492,9 @@ msgstr "Visbiežāk izmantotie modeļi"
 msgid "Network error: {}"
 msgstr "Tīkla kļūda: {}"
 
+msgid "Never prompts or files."
+msgstr "Nekad uzvednes vai failus."
+
 msgid "New key"
 msgstr "Jauna atslēga"
 
@@ -485,6 +509,9 @@ msgstr "Nākamā nedēļa"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Tagad Mac pieprasīs jūsu paroli. Tas ir normāli un droši. TokenMon izmanto Atslēgu saišķi — slēgtu kasti, kas iebūvēta jūsu Mac —, lai saglabātu jūsu MI kontu pieteikšanās datus, un jūsu parole pierāda, ka tas tiešām esat jūs."
+
+msgid "Nickname"
+msgstr "Segvārds"
 
 msgid "Nickname change queued"
 msgstr "Segvārda maiņa ir rindā"
@@ -515,6 +542,9 @@ msgstr "Šim kontam nav OpenCode darbvietas."
 
 msgid "No activity recorded on this day."
 msgstr "Šajā dienā nav reģistrētas aktivitātes."
+
+msgid "No allowance left"
+msgstr "Limits vairs nav"
 
 msgid "No budget"
 msgstr "Nav budžeta"
@@ -644,6 +674,9 @@ msgstr "Pakalpojumu sniedzēji"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Pakalpojumu sniedzēji, kurus brīdinājums uzrauga, turpina atjaunoties fonā."
+
+msgid "Public"
+msgstr "Publiski"
 
 msgid "Public nickname"
 msgstr "Publisks segvārds"
@@ -786,6 +819,9 @@ msgstr "Saglabāt atslēgu"
 msgid "Saved usage-limit resets"
 msgstr "Saglabātie lietojuma limita atiestatījumi"
 
+msgid "See my row"
+msgstr "Skatīt manu rindu"
+
 msgid "Select All"
 msgstr "Atlasīt visu"
 
@@ -825,8 +861,14 @@ msgstr "Rādīt TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Rādīt TokenMon darbvirsmas labā klikšķa izvēlnē"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Rādīt prognozē ķeksīšus un krustiņus"
+
 msgid "Show less"
 msgstr "Rādīt mazāk"
+
+msgid "Show my model mix"
+msgstr "Rādīt manu modeļu sadalījumu"
 
 msgid "Show selected provider only"
 msgstr "Rādīt tikai atlasīto pakalpojumu sniedzēju"
@@ -1308,6 +1350,9 @@ msgstr "Jūsu pieteikšanās dati paliek šajā Mac. TokenMon tos sūta tikai ta
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Sistēmas atslēgu saišķis ir bloķēts. Atbloķējiet to (gnome-keyring vai KWallet pieprasīs jūsu paroli) un mēģiniet vēlreiz."
 
+msgid "You’re on the board"
+msgstr "Jūs esat tabulā"
+
 msgid "about {}"
 msgstr "apmēram {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Nedēļas"
 
 msgid "← Back"
 msgstr "← Atpakaļ"
-
-msgid "Allowance left"
-msgstr "Limits vēl ir"
-
-msgid "No allowance left"
-msgstr "Limits vairs nav"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Rādīt prognozē ķeksīšus un krustiņus"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Prognozē zaļš ķeksītis atzīmē katru nākamo dienu, kurai vēl ir limits, un sarkans krustiņš katru dienu, kurai tā vairs nav."

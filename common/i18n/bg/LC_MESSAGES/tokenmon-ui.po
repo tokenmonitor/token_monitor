@@ -42,6 +42,9 @@ msgstr "Добавяне на ключ"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Добавете API ключ на OpenRouter, за да се зареди използването."
 
+msgid "Advanced"
+msgstr "Разширени"
+
 msgid "Alert at {}%"
 msgstr "Известие при {}%"
 
@@ -50,6 +53,9 @@ msgstr "Известия"
 
 msgid "All providers"
 msgstr "Всички доставчици"
+
+msgid "Allowance left"
+msgstr "Остава лимит"
 
 msgid "Apr"
 msgstr "апр"
@@ -228,6 +234,9 @@ msgstr "Ден"
 msgid "Daily Budget"
 msgstr "Дневен бюджет"
 
+msgid "Daily tokens by model"
+msgstr "Дневни токени по модел"
+
 msgid "Dark"
 msgstr "Тъмна"
 
@@ -245,6 +254,9 @@ msgstr "Не показвай повече"
 
 msgid "Donate"
 msgstr "Дарете"
+
+msgid "Done"
+msgstr "Готово"
 
 msgid "Down {}, {}"
 msgstr "По-малко с {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Импорт на ключ"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "В прогнозата зелена отметка показва всеки предстоящ ден, в който още има лимит, а червено кръстче – всеки ден без такъв."
+
+msgid "Include today"
+msgstr "Включване на днес"
+
 msgid "Input"
 msgstr "Вход"
 
@@ -359,6 +377,9 @@ msgstr "яну"
 
 msgid "January"
 msgstr "януари"
+
+msgid "Join"
+msgstr "Присъединяване"
 
 msgid "Jul"
 msgstr "юли"
@@ -471,6 +492,9 @@ msgstr "Най-използвани модели"
 msgid "Network error: {}"
 msgstr "Мрежова грешка: {}"
 
+msgid "Never prompts or files."
+msgstr "Никога заявки или файлове."
+
 msgid "New key"
 msgstr "Нов ключ"
 
@@ -485,6 +509,9 @@ msgstr "Следващата седмица"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Сега Mac ще поиска паролата ви. Това е нормално и безопасно. TokenMon използва Ключодържателя, заключена кутия, вградена във вашия Mac, за да запази данните за вход в акаунтите ви с ИИ, а паролата ви доказва, че наистина сте вие."
+
+msgid "Nickname"
+msgstr "Прякор"
 
 msgid "Nickname change queued"
 msgstr "Промяната е на опашка"
@@ -515,6 +542,9 @@ msgstr "Този акаунт няма работно пространство �
 
 msgid "No activity recorded on this day."
 msgstr "Няма записана активност за този ден."
+
+msgid "No allowance left"
+msgstr "Не остава лимит"
 
 msgid "No budget"
 msgstr "Без бюджет"
@@ -644,6 +674,9 @@ msgstr "Доставчици"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Доставчиците, следени от известието, продължават да се обновяват на заден план."
+
+msgid "Public"
+msgstr "Публично"
 
 msgid "Public nickname"
 msgstr "Публичен псевдоним"
@@ -786,6 +819,9 @@ msgstr "Запази ключа"
 msgid "Saved usage-limit resets"
 msgstr "Запазени нулирания на лимитите"
 
+msgid "See my row"
+msgstr "Вижте моя ред"
+
 msgid "Select All"
 msgstr "Избор на всичко"
 
@@ -825,8 +861,14 @@ msgstr "Показване на TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Показване на TokenMon в контекстното меню на работния плот"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Показване на отметки и кръстчета в прогнозата"
+
 msgid "Show less"
 msgstr "Показване на по-малко"
+
+msgid "Show my model mix"
+msgstr "Показване на разпределението по модели"
 
 msgid "Show selected provider only"
 msgstr "Показване само на избрания доставчик"
@@ -1308,6 +1350,9 @@ msgstr "Данните ви за вход остават на този Mac. Toke
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Системният ключодържател е заключен. Отключете го (gnome-keyring или KWallet ще поиска паролата ви) и опитайте отново."
 
+msgid "You’re on the board"
+msgstr "Вече сте в класацията"
+
 msgid "about {}"
 msgstr "около {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Седмично"
 
 msgid "← Back"
 msgstr "← Назад"
-
-msgid "Allowance left"
-msgstr "Остава лимит"
-
-msgid "No allowance left"
-msgstr "Не остава лимит"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Показване на отметки и кръстчета в прогнозата"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "В прогнозата зелена отметка показва всеки предстоящ ден, в който още има лимит, а червено кръстче – всеки ден без такъв."

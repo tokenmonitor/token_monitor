@@ -42,6 +42,9 @@ msgstr "Bæta við lykli"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Bættu við OpenRouter API-lykli til að hlaða notkun."
 
+msgid "Advanced"
+msgstr "Ítarlegt"
+
 msgid "Alert at {}%"
 msgstr "Láta vita við {}%"
 
@@ -50,6 +53,9 @@ msgstr "Tilkynningar"
 
 msgid "All providers"
 msgstr "Allir veitendur"
+
+msgid "Allowance left"
+msgstr "Kvóti eftir"
 
 msgid "Apr"
 msgstr "apr"
@@ -228,6 +234,9 @@ msgstr "Daglega"
 msgid "Daily Budget"
 msgstr "Dagleg fjárhagsáætlun"
 
+msgid "Daily tokens by model"
+msgstr "Dagleg tókn eftir líkani"
+
 msgid "Dark"
 msgstr "Dökkt"
 
@@ -245,6 +254,9 @@ msgstr "Ekki sýna aftur"
 
 msgid "Donate"
 msgstr "Styrkja"
+
+msgid "Done"
+msgstr "Lokið"
 
 msgid "Down {}, {}"
 msgstr "Niður {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Flytja inn lykil"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Í spánni merkir grænt hak hvern komandi dag sem á enn kvóta eftir og rauður kross hvern dag sem á engan."
+
+msgid "Include today"
+msgstr "Telja daginn í dag með"
+
 msgid "Input"
 msgstr "Inntak"
 
@@ -359,6 +377,9 @@ msgstr "jan"
 
 msgid "January"
 msgstr "janúar"
+
+msgid "Join"
+msgstr "Taka þátt"
 
 msgid "Jul"
 msgstr "júl"
@@ -471,6 +492,9 @@ msgstr "Mest notuðu líkön"
 msgid "Network error: {}"
 msgstr "Netvilla: {}"
 
+msgid "Never prompts or files."
+msgstr "Aldrei kvaðningar eða skrár."
+
 msgid "New key"
 msgstr "Nýr lykill"
 
@@ -485,6 +509,9 @@ msgstr "Næsta vika"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Næst biður Mac-tölvan þig um lykilorðið þitt. Það er eðlilegt og öruggt. TokenMon notar Lyklakippuna, læstan kassa sem er innbyggður í Mac-tölvuna, til að vista innskráningar á gervigreindarreikningana þína, og lykilorðið sannar að það ert í raun þú."
+
+msgid "Nickname"
+msgstr "Gælunafn"
 
 msgid "Nickname change queued"
 msgstr "Breyting á gælunafni er í biðröð"
@@ -515,6 +542,9 @@ msgstr "Ekkert OpenCode-vinnusvæði á þessum reikningi."
 
 msgid "No activity recorded on this day."
 msgstr "Engin virkni skráð þennan dag."
+
+msgid "No allowance left"
+msgstr "Enginn kvóti eftir"
 
 msgid "No budget"
 msgstr "Engin fjárhagsáætlun"
@@ -644,6 +674,9 @@ msgstr "Þjónustuveitendur"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Þjónustuveitendur sem tilkynningin fylgist með halda áfram að uppfærast í bakgrunni."
+
+msgid "Public"
+msgstr "Opinbert"
 
 msgid "Public nickname"
 msgstr "Opinbert gælunafn"
@@ -786,6 +819,9 @@ msgstr "Vista lykil"
 msgid "Saved usage-limit resets"
 msgstr "Vistaðar endurstillingar notkunarmarka"
 
+msgid "See my row"
+msgstr "Sjá línuna mína"
+
 msgid "Select All"
 msgstr "Velja allt"
 
@@ -825,8 +861,14 @@ msgstr "Sýna TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Sýna TokenMon í hægrismellivalmynd skjáborðsins"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Sýna hök og krossa í spánni"
+
 msgid "Show less"
 msgstr "Sýna minna"
+
+msgid "Show my model mix"
+msgstr "Sýna líkanaskiptingu mína"
 
 msgid "Show selected provider only"
 msgstr "Sýna aðeins valinn þjónustuveitanda"
@@ -1308,6 +1350,9 @@ msgstr "Innskráningarnar þínar haldast á þessari Mac-tölvu. TokenMon sendi
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Lyklakippa kerfisins er læst. Aflæstu henni (gnome-keyring eða KWallet biður um lykilorðið þitt) og reyndu aftur."
 
+msgid "You’re on the board"
+msgstr "Þú ert komin(n) á töfluna"
+
 msgid "about {}"
 msgstr "um {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Vikulega"
 
 msgid "← Back"
 msgstr "← Til baka"
-
-msgid "Allowance left"
-msgstr "Kvóti eftir"
-
-msgid "No allowance left"
-msgstr "Enginn kvóti eftir"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Sýna hök og krossa í spánni"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Í spánni merkir grænt hak hvern komandi dag sem á enn kvóta eftir og rauður kross hvern dag sem á engan."

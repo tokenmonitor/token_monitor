@@ -42,6 +42,9 @@ msgstr "कुंजी जोड़ें"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "उपयोग लोड करने के लिए OpenRouter API कुंजी जोड़ें।"
 
+msgid "Advanced"
+msgstr "उन्नत"
+
 msgid "Alert at {}%"
 msgstr "{}% पर अलर्ट"
 
@@ -50,6 +53,9 @@ msgstr "अलर्ट"
 
 msgid "All providers"
 msgstr "सभी प्रदाता"
+
+msgid "Allowance left"
+msgstr "कोटा बाकी है"
 
 msgid "Apr"
 msgstr "अप्रै॰"
@@ -228,6 +234,9 @@ msgstr "दैनिक"
 msgid "Daily Budget"
 msgstr "दैनिक बजट"
 
+msgid "Daily tokens by model"
+msgstr "मॉडल के अनुसार दैनिक टोकन"
+
 msgid "Dark"
 msgstr "गहरा"
 
@@ -245,6 +254,9 @@ msgstr "दोबारा न दिखाएं"
 
 msgid "Donate"
 msgstr "दान करें"
+
+msgid "Done"
+msgstr "हो गया"
 
 msgid "Down {}, {}"
 msgstr "कमी {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "कुंजी आयात करें"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "पूर्वानुमान में हरा सही का निशान आने वाले हर उस दिन को दिखाता है जिसमें अभी कोटा बाकी है, और लाल क्रॉस उस हर दिन को जिसमें कुछ नहीं बचा।"
+
+msgid "Include today"
+msgstr "आज को शामिल करें"
+
 msgid "Input"
 msgstr "इनपुट"
 
@@ -359,6 +377,9 @@ msgstr "जन॰"
 
 msgid "January"
 msgstr "जनवरी"
+
+msgid "Join"
+msgstr "शामिल हों"
 
 msgid "Jul"
 msgstr "जुला॰"
@@ -471,6 +492,9 @@ msgstr "सबसे अधिक उपयोग किए गए मॉडल"
 msgid "Network error: {}"
 msgstr "नेटवर्क त्रुटि: {}"
 
+msgid "Never prompts or files."
+msgstr "प्रॉम्प्ट या फ़ाइलें कभी नहीं।"
+
 msgid "New key"
 msgstr "नई कुंजी"
 
@@ -485,6 +509,9 @@ msgstr "अगला सप्ताह"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "अब आपका Mac आपका पासवर्ड मांगेगा। यह सामान्य और सुरक्षित है। TokenMon आपके AI खातों के लॉगिन सहेजने के लिए कीचेन का उपयोग करता है, जो आपके Mac में बना एक बंद डिब्बा है, और आपका पासवर्ड साबित करता है कि वह वाकई आप हैं।"
+
+msgid "Nickname"
+msgstr "उपनाम"
 
 msgid "Nickname change queued"
 msgstr "उपनाम बदलने का अनुरोध कतार में है"
@@ -515,6 +542,9 @@ msgstr "इस खाते पर कोई OpenCode वर्कस्पे�
 
 msgid "No activity recorded on this day."
 msgstr "इस दिन कोई गतिविधि दर्ज नहीं हुई।"
+
+msgid "No allowance left"
+msgstr "कोई कोटा बाकी नहीं"
 
 msgid "No budget"
 msgstr "कोई बजट नहीं"
@@ -644,6 +674,9 @@ msgstr "प्रदाता"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "अलर्ट जिन प्रदाताओं पर नज़र रखता है, वे बैकग्राउंड में रीफ़्रेश होते रहते हैं।"
+
+msgid "Public"
+msgstr "सार्वजनिक"
 
 msgid "Public nickname"
 msgstr "सार्वजनिक उपनाम"
@@ -786,6 +819,9 @@ msgstr "कुंजी सहेजें"
 msgid "Saved usage-limit resets"
 msgstr "सहेजे गए उपयोग-सीमा रीसेट"
 
+msgid "See my row"
+msgstr "मेरी पंक्ति देखें"
+
 msgid "Select All"
 msgstr "सभी चुनें"
 
@@ -825,8 +861,14 @@ msgstr "TokenMon दिखाएँ"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "डेस्कटॉप के राइट-क्लिक मेन्यू में TokenMon दिखाएँ"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "पूर्वानुमान में सही और क्रॉस के निशान दिखाएँ"
+
 msgid "Show less"
 msgstr "कम दिखाएँ"
+
+msgid "Show my model mix"
+msgstr "मेरा मॉडल मिश्रण दिखाएँ"
 
 msgid "Show selected provider only"
 msgstr "केवल चुना हुआ प्रदाता दिखाएँ"
@@ -1308,6 +1350,9 @@ msgstr "आपके लॉगिन इसी Mac पर रहते हैं
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "आपकी सिस्टम कीरिंग लॉक है। उसे अनलॉक करें (gnome-keyring या KWallet आपका पासवर्ड माँगेगा), फिर दोबारा कोशिश करें।"
 
+msgid "You’re on the board"
+msgstr "आप बोर्ड पर हैं"
+
 msgid "about {}"
 msgstr "लगभग {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— साप्ताहिक"
 
 msgid "← Back"
 msgstr "← वापस"
-
-msgid "Allowance left"
-msgstr "कोटा बाकी है"
-
-msgid "No allowance left"
-msgstr "कोई कोटा बाकी नहीं"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "पूर्वानुमान में सही और क्रॉस के निशान दिखाएँ"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "पूर्वानुमान में हरा सही का निशान आने वाले हर उस दिन को दिखाता है जिसमें अभी कोटा बाकी है, और लाल क्रॉस उस हर दिन को जिसमें कुछ नहीं बचा।"

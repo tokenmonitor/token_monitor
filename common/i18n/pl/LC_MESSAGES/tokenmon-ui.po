@@ -42,6 +42,9 @@ msgstr "Dodaj klucz"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Dodaj klucz API OpenRouter, aby wczytać użycie."
 
+msgid "Advanced"
+msgstr "Zaawansowane"
+
 msgid "Alert at {}%"
 msgstr "Alert przy {}%"
 
@@ -50,6 +53,9 @@ msgstr "Alerty"
 
 msgid "All providers"
 msgstr "Wszyscy dostawcy"
+
+msgid "Allowance left"
+msgstr "Pozostał limit"
 
 msgid "Apr"
 msgstr "kwi"
@@ -228,6 +234,9 @@ msgstr "Dzień"
 msgid "Daily Budget"
 msgstr "Budżet dzienny"
 
+msgid "Daily tokens by model"
+msgstr "Dzienne tokeny według modelu"
+
 msgid "Dark"
 msgstr "Ciemny"
 
@@ -245,6 +254,9 @@ msgstr "Nie pokazuj ponownie"
 
 msgid "Donate"
 msgstr "Wesprzyj"
+
+msgid "Done"
+msgstr "Gotowe"
 
 msgid "Down {}, {}"
 msgstr "Mniej o {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Importuj klucz"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "W prognozie zielony znacznik oznacza każdy nadchodzący dzień, w którym zostało jeszcze limitu, a czerwony krzyżyk każdy dzień, w którym nic nie zostało."
+
+msgid "Include today"
+msgstr "Uwzględnij dzisiaj"
+
 msgid "Input"
 msgstr "Wejście"
 
@@ -359,6 +377,9 @@ msgstr "sty"
 
 msgid "January"
 msgstr "styczeń"
+
+msgid "Join"
+msgstr "Dołącz"
 
 msgid "Jul"
 msgstr "lip"
@@ -471,6 +492,9 @@ msgstr "Najczęściej używane modele"
 msgid "Network error: {}"
 msgstr "Błąd sieci: {}"
 
+msgid "Never prompts or files."
+msgstr "Nigdy polecenia ani pliki."
+
 msgid "New key"
 msgstr "Nowy klucz"
 
@@ -485,6 +509,9 @@ msgstr "Następny tydzień"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Za chwilę Mac poprosi o Twoje hasło. To normalne i bezpieczne. TokenMon używa pęku kluczy, zamkniętego sejfu wbudowanego w Maca, do zapisania danych logowania do Twoich kont AI, a hasło potwierdza, że to naprawdę Ty."
+
+msgid "Nickname"
+msgstr "Pseudonim"
 
 msgid "Nickname change queued"
 msgstr "Zmiana pseudonimu w kolejce"
@@ -515,6 +542,9 @@ msgstr "To konto nie ma obszaru roboczego OpenCode."
 
 msgid "No activity recorded on this day."
 msgstr "Brak aktywności w tym dniu."
+
+msgid "No allowance left"
+msgstr "Brak limitu"
 
 msgid "No budget"
 msgstr "Bez budżetu"
@@ -644,6 +674,9 @@ msgstr "Dostawcy"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Dostawcy obserwowani przez alert są nadal odświeżani w tle."
+
+msgid "Public"
+msgstr "Publiczne"
 
 msgid "Public nickname"
 msgstr "Publiczny pseudonim"
@@ -786,6 +819,9 @@ msgstr "Zapisz klucz"
 msgid "Saved usage-limit resets"
 msgstr "Zapisane resety limitów użycia"
 
+msgid "See my row"
+msgstr "Zobacz mój wiersz"
+
 msgid "Select All"
 msgstr "Zaznacz wszystko"
 
@@ -825,8 +861,14 @@ msgstr "Pokaż TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Pokaż TokenMon w menu kontekstowym pulpitu"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Pokaż w prognozie znaczniki i krzyżyki"
+
 msgid "Show less"
 msgstr "Pokaż mniej"
+
+msgid "Show my model mix"
+msgstr "Pokaż mój podział na modele"
 
 msgid "Show selected provider only"
 msgstr "Pokaż tylko wybranego dostawcę"
@@ -1308,6 +1350,9 @@ msgstr "Twoje dane logowania zostają na tym Macu. TokenMon wysyła je tylko do 
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Systemowy pęk kluczy jest zablokowany. Odblokuj go (gnome-keyring lub KWallet poprosi o hasło) i spróbuj ponownie."
 
+msgid "You’re on the board"
+msgstr "Jesteś w rankingu"
+
 msgid "about {}"
 msgstr "około {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Tygodniowo"
 
 msgid "← Back"
 msgstr "← Wstecz"
-
-msgid "Allowance left"
-msgstr "Pozostał limit"
-
-msgid "No allowance left"
-msgstr "Brak limitu"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Pokaż w prognozie znaczniki i krzyżyki"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "W prognozie zielony znacznik oznacza każdy nadchodzący dzień, w którym zostało jeszcze limitu, a czerwony krzyżyk każdy dzień, w którym nic nie zostało."

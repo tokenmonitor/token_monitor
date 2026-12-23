@@ -42,6 +42,9 @@ msgstr "Προσθήκη κλειδιού"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Προσθέστε ένα κλειδί API του OpenRouter για φόρτωση της χρήσης."
 
+msgid "Advanced"
+msgstr "Για προχωρημένους"
+
 msgid "Alert at {}%"
 msgstr "Ειδοποίηση στο {}%"
 
@@ -50,6 +53,9 @@ msgstr "Ειδοποιήσεις"
 
 msgid "All providers"
 msgstr "Όλοι οι πάροχοι"
+
+msgid "Allowance left"
+msgstr "Απομένει όριο"
 
 msgid "Apr"
 msgstr "Απρ"
@@ -228,6 +234,9 @@ msgstr "Ημερήσιο"
 msgid "Daily Budget"
 msgstr "Ημερήσιος προϋπολογισμός"
 
+msgid "Daily tokens by model"
+msgstr "Ημερήσια token ανά μοντέλο"
+
 msgid "Dark"
 msgstr "Σκούρο"
 
@@ -245,6 +254,9 @@ msgstr "Να μην εμφανιστεί ξανά"
 
 msgid "Donate"
 msgstr "Δωρεά"
+
+msgid "Done"
+msgstr "Τέλος"
 
 msgid "Down {}, {}"
 msgstr "Πτώση {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Εισαγωγή κλειδιού"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Στην Πρόβλεψη, ένα πράσινο τικ σημειώνει κάθε επόμενη ημέρα που έχει ακόμη όριο και ένα κόκκινο Χ κάθε ημέρα χωρίς."
+
+msgid "Include today"
+msgstr "Να περιληφθεί η σημερινή ημέρα"
+
 msgid "Input"
 msgstr "Είσοδος"
 
@@ -359,6 +377,9 @@ msgstr "Ιαν"
 
 msgid "January"
 msgstr "Ιανουάριος"
+
+msgid "Join"
+msgstr "Συμμετοχή"
 
 msgid "Jul"
 msgstr "Ιουλ"
@@ -471,6 +492,9 @@ msgstr "Μοντέλα με τη μεγαλύτερη χρήση"
 msgid "Network error: {}"
 msgstr "Σφάλμα δικτύου: {}"
 
+msgid "Never prompts or files."
+msgstr "Ποτέ προτροπές ή αρχεία."
+
 msgid "New key"
 msgstr "Νέο κλειδί"
 
@@ -485,6 +509,9 @@ msgstr "Επόμενη εβδομάδα"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Τώρα το Mac σας θα ζητήσει τον κωδικό πρόσβασής σας. Αυτό είναι φυσιολογικό και ασφαλές. Το TokenMon χρησιμοποιεί την Κλειδοθήκη, ένα κλειδωμένο κουτί ενσωματωμένο στο Mac σας, για να αποθηκεύσει τα στοιχεία σύνδεσης των λογαριασμών AI σας, και ο κωδικός σας αποδεικνύει ότι είστε πράγματι εσείς."
+
+msgid "Nickname"
+msgstr "Ψευδώνυμο"
 
 msgid "Nickname change queued"
 msgstr "Η αλλαγή ψευδωνύμου είναι σε αναμονή"
@@ -515,6 +542,9 @@ msgstr "Δεν υπάρχει χώρος εργασίας OpenCode σε αυτό
 
 msgid "No activity recorded on this day."
 msgstr "Δεν καταγράφηκε δραστηριότητα αυτήν την ημέρα."
+
+msgid "No allowance left"
+msgstr "Δεν απομένει όριο"
 
 msgid "No budget"
 msgstr "Χωρίς προϋπολογισμό"
@@ -644,6 +674,9 @@ msgstr "Πάροχοι"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Οι πάροχοι που παρακολουθεί η ειδοποίηση συνεχίζουν να ανανεώνονται στο παρασκήνιο."
+
+msgid "Public"
+msgstr "Δημόσια"
 
 msgid "Public nickname"
 msgstr "Δημόσιο ψευδώνυμο"
@@ -786,6 +819,9 @@ msgstr "Αποθήκευση κλειδιού"
 msgid "Saved usage-limit resets"
 msgstr "Αποθηκευμένες επαναφορές ορίου χρήσης"
 
+msgid "See my row"
+msgstr "Δείτε τη γραμμή μου"
+
 msgid "Select All"
 msgstr "Επιλογή όλων"
 
@@ -825,8 +861,14 @@ msgstr "Εμφάνιση του TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Εμφάνιση του TokenMon στο μενού δεξιού κλικ της επιφάνειας εργασίας"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Εμφάνιση τικ και Χ στην Πρόβλεψη"
+
 msgid "Show less"
 msgstr "Λιγότερα"
+
+msgid "Show my model mix"
+msgstr "Εμφάνιση της κατανομής των μοντέλων μου"
 
 msgid "Show selected provider only"
 msgstr "Εμφάνιση μόνο του επιλεγμένου παρόχου"
@@ -1308,6 +1350,9 @@ msgstr "Τα στοιχεία σύνδεσής σας μένουν σε αυτό
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Η κλειδοθήκη του συστήματος είναι κλειδωμένη. Ξεκλειδώστε την (το gnome-keyring ή το KWallet θα ζητήσει τον κωδικό σας) και δοκιμάστε ξανά."
 
+msgid "You’re on the board"
+msgstr "Είστε στον πίνακα"
+
 msgid "about {}"
 msgstr "περίπου {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Εβδομαδιαίο"
 
 msgid "← Back"
 msgstr "← Πίσω"
-
-msgid "Allowance left"
-msgstr "Απομένει όριο"
-
-msgid "No allowance left"
-msgstr "Δεν απομένει όριο"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Εμφάνιση τικ και Χ στην Πρόβλεψη"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Στην Πρόβλεψη, ένα πράσινο τικ σημειώνει κάθε επόμενη ημέρα που έχει ακόμη όριο και ένα κόκκινο Χ κάθε ημέρα χωρίς."

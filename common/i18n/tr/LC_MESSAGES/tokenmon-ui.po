@@ -42,6 +42,9 @@ msgstr "Anahtar Ekle"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Kullanımı yüklemek için bir OpenRouter API anahtarı ekleyin."
 
+msgid "Advanced"
+msgstr "Gelişmiş"
+
 msgid "Alert at {}%"
 msgstr "%{} olduğunda uyar"
 
@@ -50,6 +53,9 @@ msgstr "Uyarılar"
 
 msgid "All providers"
 msgstr "Tüm sağlayıcılar"
+
+msgid "Allowance left"
+msgstr "Kota kaldı"
 
 msgid "Apr"
 msgstr "Nis"
@@ -228,6 +234,9 @@ msgstr "Günlük"
 msgid "Daily Budget"
 msgstr "Günlük Bütçe"
 
+msgid "Daily tokens by model"
+msgstr "Modele göre günlük token"
+
 msgid "Dark"
 msgstr "Koyu"
 
@@ -245,6 +254,9 @@ msgstr "Bir daha gösterme"
 
 msgid "Donate"
 msgstr "Bağış yap"
+
+msgid "Done"
+msgstr "Bitti"
 
 msgid "Down {}, {}"
 msgstr "Aşağı {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Anahtarı içe aktar"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Tahminde yeşil onay işareti hâlâ kotası kalan her gelecek günü, kırmızı çarpı ise kotası kalmayan her günü gösterir."
+
+msgid "Include today"
+msgstr "Bugünü dahil et"
+
 msgid "Input"
 msgstr "Girdi"
 
@@ -359,6 +377,9 @@ msgstr "Oca"
 
 msgid "January"
 msgstr "Ocak"
+
+msgid "Join"
+msgstr "Katıl"
 
 msgid "Jul"
 msgstr "Tem"
@@ -471,6 +492,9 @@ msgstr "En çok kullanılan modeller"
 msgid "Network error: {}"
 msgstr "Ağ hatası: {}"
 
+msgid "Never prompts or files."
+msgstr "İstemler veya dosyalar asla gönderilmez."
+
 msgid "New key"
 msgstr "Yeni anahtar"
 
@@ -485,6 +509,9 @@ msgstr "Gelecek hafta"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Şimdi Mac'iniz parolanızı isteyecek. Bu normal ve güvenlidir. TokenMon, yapay zekâ hesaplarınızın giriş bilgilerini kaydetmek için Mac'inizin içindeki kilitli bir kasa olan Anahtar Zinciri'ni kullanır ve parolanız gerçekten siz olduğunuzu kanıtlar."
+
+msgid "Nickname"
+msgstr "Takma ad"
 
 msgid "Nickname change queued"
 msgstr "Takma ad değişikliği sıraya alındı"
@@ -515,6 +542,9 @@ msgstr "Bu hesapta OpenCode çalışma alanı yok."
 
 msgid "No activity recorded on this day."
 msgstr "Bu güne ait etkinlik kaydedilmedi."
+
+msgid "No allowance left"
+msgstr "Kota kalmadı"
 
 msgid "No budget"
 msgstr "Bütçe yok"
@@ -644,6 +674,9 @@ msgstr "Sağlayıcılar"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Uyarının izlediği sağlayıcılar arka planda yenilenmeye devam eder."
+
+msgid "Public"
+msgstr "Herkese açık"
 
 msgid "Public nickname"
 msgstr "Herkese açık takma ad"
@@ -786,6 +819,9 @@ msgstr "Anahtarı Kaydet"
 msgid "Saved usage-limit resets"
 msgstr "Kaydedilen kullanım sınırı sıfırlamaları"
 
+msgid "See my row"
+msgstr "Satırımı gör"
+
 msgid "Select All"
 msgstr "Tümünü Seç"
 
@@ -825,8 +861,14 @@ msgstr "TokenMon'u Göster"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "TokenMon'u masaüstü sağ tık menüsünde göster"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Tahminde onay ve çarpı işaretlerini göster"
+
 msgid "Show less"
 msgstr "Daha az göster"
+
+msgid "Show my model mix"
+msgstr "Model dağılımımı göster"
 
 msgid "Show selected provider only"
 msgstr "Yalnızca seçili sağlayıcıyı göster"
@@ -1308,6 +1350,9 @@ msgstr "Giriş bilgileriniz bu Mac'te kalır. TokenMon bunları yalnızca ait ol
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Sistem anahtarlığınız kilitli. Kilidini açın (gnome-keyring veya KWallet parolanızı isteyecektir), ardından tekrar deneyin."
 
+msgid "You’re on the board"
+msgstr "Listedesiniz"
+
 msgid "about {}"
 msgstr "yaklaşık {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Haftalık"
 
 msgid "← Back"
 msgstr "← Geri"
-
-msgid "Allowance left"
-msgstr "Kota kaldı"
-
-msgid "No allowance left"
-msgstr "Kota kalmadı"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Tahminde onay ve çarpı işaretlerini göster"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Tahminde yeşil onay işareti hâlâ kotası kalan her gelecek günü, kırmızı çarpı ise kotası kalmayan her günü gösterir."

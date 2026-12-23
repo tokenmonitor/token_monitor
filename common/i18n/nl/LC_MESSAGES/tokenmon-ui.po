@@ -42,6 +42,9 @@ msgstr "Sleutel toevoegen"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Voeg een OpenRouter-API-sleutel toe om het gebruik te laden."
 
+msgid "Advanced"
+msgstr "Geavanceerd"
+
 msgid "Alert at {}%"
 msgstr "Waarschuwing bij {}%"
 
@@ -50,6 +53,9 @@ msgstr "Waarschuwingen"
 
 msgid "All providers"
 msgstr "Alle aanbieders"
+
+msgid "Allowance left"
+msgstr "Tegoed over"
 
 msgid "Apr"
 msgstr "apr"
@@ -228,6 +234,9 @@ msgstr "Dagelijks"
 msgid "Daily Budget"
 msgstr "Dagbudget"
 
+msgid "Daily tokens by model"
+msgstr "Dagelijkse tokens per model"
+
 msgid "Dark"
 msgstr "Donker"
 
@@ -245,6 +254,9 @@ msgstr "Niet meer tonen"
 
 msgid "Donate"
 msgstr "Doneren"
+
+msgid "Done"
+msgstr "Klaar"
 
 msgid "Down {}, {}"
 msgstr "Omlaag {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Sleutel importeren"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "In de prognose markeert een groen vinkje elke komende dag met nog tegoed en een rood kruisje elke dag zonder."
+
+msgid "Include today"
+msgstr "Vandaag meetellen"
+
 msgid "Input"
 msgstr "Invoer"
 
@@ -359,6 +377,9 @@ msgstr "jan"
 
 msgid "January"
 msgstr "januari"
+
+msgid "Join"
+msgstr "Deelnemen"
 
 msgid "Jul"
 msgstr "jul"
@@ -471,6 +492,9 @@ msgstr "Meest gebruikte modellen"
 msgid "Network error: {}"
 msgstr "Netwerkfout: {}"
 
+msgid "Never prompts or files."
+msgstr "Nooit prompts of bestanden."
+
 msgid "New key"
 msgstr "Nieuwe sleutel"
 
@@ -485,6 +509,9 @@ msgstr "Volgende week"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Straks vraagt je Mac om je wachtwoord. Dat is normaal en veilig. TokenMon gebruikt de sleutelhanger, een afgesloten kluisje in je Mac, om de inloggegevens van je AI-accounts op te slaan, en je wachtwoord bewijst dat jij het bent."
+
+msgid "Nickname"
+msgstr "Bijnaam"
 
 msgid "Nickname change queued"
 msgstr "Wijziging van bijnaam staat in de wachtrij"
@@ -515,6 +542,9 @@ msgstr "Geen OpenCode-werkruimte voor dit account."
 
 msgid "No activity recorded on this day."
 msgstr "Geen activiteit vastgelegd op deze dag."
+
+msgid "No allowance left"
+msgstr "Geen tegoed over"
 
 msgid "No budget"
 msgstr "Geen budget"
@@ -644,6 +674,9 @@ msgstr "Providers"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Providers die door de waarschuwing worden bewaakt, blijven op de achtergrond vernieuwen."
+
+msgid "Public"
+msgstr "Openbaar"
 
 msgid "Public nickname"
 msgstr "Openbare bijnaam"
@@ -786,6 +819,9 @@ msgstr "Sleutel opslaan"
 msgid "Saved usage-limit resets"
 msgstr "Opgeslagen resets van gebruikslimieten"
 
+msgid "See my row"
+msgstr "Bekijk mijn rij"
+
 msgid "Select All"
 msgstr "Alles selecteren"
 
@@ -825,8 +861,14 @@ msgstr "TokenMon tonen"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "TokenMon tonen in het rechtermuisknopmenu van het bureaublad"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Vinkjes en kruisjes tonen in de prognose"
+
 msgid "Show less"
 msgstr "Minder tonen"
+
+msgid "Show my model mix"
+msgstr "Mijn modelmix tonen"
 
 msgid "Show selected provider only"
 msgstr "Alleen geselecteerde provider tonen"
@@ -1308,6 +1350,9 @@ msgstr "Je inloggegevens blijven op deze Mac. TokenMon stuurt ze alleen naar de 
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "De sleutelhanger van het systeem is vergrendeld. Ontgrendel deze (gnome-keyring of KWallet vraagt om je wachtwoord) en probeer het opnieuw."
 
+msgid "You’re on the board"
+msgstr "Je staat op de ranglijst"
+
 msgid "about {}"
 msgstr "ongeveer {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Wekelijks"
 
 msgid "← Back"
 msgstr "← Terug"
-
-msgid "Allowance left"
-msgstr "Tegoed over"
-
-msgid "No allowance left"
-msgstr "Geen tegoed over"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Vinkjes en kruisjes tonen in de prognose"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "In de prognose markeert een groen vinkje elke komende dag met nog tegoed en een rood kruisje elke dag zonder."
