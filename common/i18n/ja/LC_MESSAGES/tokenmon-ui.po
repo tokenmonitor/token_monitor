@@ -42,6 +42,9 @@ msgstr "キーを追加"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "使用状況を読み込むには、OpenRouter の API キーを追加してください。"
 
+msgid "Advanced"
+msgstr "詳細"
+
 msgid "Alert at {}%"
 msgstr "{}% でアラート"
 
@@ -50,6 +53,9 @@ msgstr "アラート"
 
 msgid "All providers"
 msgstr "すべてのプロバイダー"
+
+msgid "Allowance left"
+msgstr "割り当てが残っています"
 
 msgid "Apr"
 msgstr "4月"
@@ -228,6 +234,9 @@ msgstr "日次"
 msgid "Daily Budget"
 msgstr "1日の予算"
 
+msgid "Daily tokens by model"
+msgstr "モデル別の日次トークン"
+
 msgid "Dark"
 msgstr "ダーク"
 
@@ -245,6 +254,9 @@ msgstr "今後は表示しない"
 
 msgid "Donate"
 msgstr "寄付する"
+
+msgid "Done"
+msgstr "完了"
 
 msgid "Down {}, {}"
 msgstr "{}、{} 減"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "鍵をインポート"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "予測では、割り当てがまだ残っている今後の日に緑のチェック、残っていない日に赤のバツが付きます。"
+
+msgid "Include today"
+msgstr "今日の分を含める"
+
 msgid "Input"
 msgstr "入力"
 
@@ -359,6 +377,9 @@ msgstr "1月"
 
 msgid "January"
 msgstr "1月"
+
+msgid "Join"
+msgstr "参加する"
 
 msgid "Jul"
 msgstr "7月"
@@ -471,6 +492,9 @@ msgstr "最も使用されたモデル"
 msgid "Network error: {}"
 msgstr "ネットワークエラー: {}"
 
+msgid "Never prompts or files."
+msgstr "プロンプトやファイルは送信されません。"
+
 msgid "New key"
 msgstr "新しい鍵"
 
@@ -485,6 +509,9 @@ msgstr "来週"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "このあと、Mac がパスワードを求めます。これは正常で安全です。TokenMon は、AI アカウントのログイン情報を保存するために、Mac に内蔵された鍵付きの箱である「キーチェーン」を使います。パスワードは、あなた本人であることを確かめるためのものです。"
+
+msgid "Nickname"
+msgstr "ニックネーム"
 
 msgid "Nickname change queued"
 msgstr "ニックネームの変更は処理待ちです"
@@ -515,6 +542,9 @@ msgstr "このアカウントには OpenCode のワークスペースがあり�
 
 msgid "No activity recorded on this day."
 msgstr "この日のアクティビティは記録されていません。"
+
+msgid "No allowance left"
+msgstr "割り当ては残っていません"
 
 msgid "No budget"
 msgstr "予算なし"
@@ -644,6 +674,9 @@ msgstr "プロバイダ"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "アラートの対象プロバイダはバックグラウンドで更新され続けます。"
+
+msgid "Public"
+msgstr "公開される情報"
 
 msgid "Public nickname"
 msgstr "公開ニックネーム"
@@ -786,6 +819,9 @@ msgstr "キーを保存"
 msgid "Saved usage-limit resets"
 msgstr "保存済みの使用上限リセット"
 
+msgid "See my row"
+msgstr "自分の行を見る"
+
 msgid "Select All"
 msgstr "すべてを選択"
 
@@ -825,8 +861,14 @@ msgstr "TokenMon を表示"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "デスクトップの右クリックメニューに TokenMon を表示"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "予測にチェックとバツを表示"
+
 msgid "Show less"
 msgstr "表示を減らす"
+
+msgid "Show my model mix"
+msgstr "自分のモデル構成を表示"
 
 msgid "Show selected provider only"
 msgstr "選択したプロバイダのみ表示"
@@ -1308,6 +1350,9 @@ msgstr "ログイン情報はこの Mac の中にとどまります。TokenMon �
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "システムのキーリングがロックされています。ロックを解除して（gnome-keyring または KWallet がパスワードを求めます）、もう一度お試しください。"
 
+msgid "You’re on the board"
+msgstr "ランキングに参加しました"
+
 msgid "about {}"
 msgstr "約{}"
 
@@ -1475,15 +1520,3 @@ msgstr "— 週間"
 
 msgid "← Back"
 msgstr "← 戻る"
-
-msgid "Allowance left"
-msgstr "割り当てが残っています"
-
-msgid "No allowance left"
-msgstr "割り当ては残っていません"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "予測にチェックとバツを表示"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "予測では、割り当てがまだ残っている今後の日に緑のチェック、残っていない日に赤のバツが付きます。"

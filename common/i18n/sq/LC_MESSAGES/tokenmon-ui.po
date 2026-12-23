@@ -42,6 +42,9 @@ msgstr "Shto çelësin"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Shtoni një çelës API të OpenRouter për të ngarkuar përdorimin."
 
+msgid "Advanced"
+msgstr "Të përparuara"
+
 msgid "Alert at {}%"
 msgstr "Njofto në {}%"
 
@@ -50,6 +53,9 @@ msgstr "Njoftimet"
 
 msgid "All providers"
 msgstr "Të gjithë ofruesit"
+
+msgid "Allowance left"
+msgstr "Ka mbetur kuotë"
 
 msgid "Apr"
 msgstr "pri"
@@ -228,6 +234,9 @@ msgstr "Ditor"
 msgid "Daily Budget"
 msgstr "Buxheti ditor"
 
+msgid "Daily tokens by model"
+msgstr "Tokena ditorë sipas modelit"
+
 msgid "Dark"
 msgstr "E errët"
 
@@ -245,6 +254,9 @@ msgstr "Mos e shfaq më"
 
 msgid "Donate"
 msgstr "Dhuro"
+
+msgid "Done"
+msgstr "U krye"
 
 msgid "Down {}, {}"
 msgstr "Poshtë {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Importo çelësin"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Te parashikimi, një shenjë e gjelbër shënon çdo ditë të ardhshme që ka ende kuotë dhe një kryq i kuq çdo ditë pa të."
+
+msgid "Include today"
+msgstr "Përfshi sot"
+
 msgid "Input"
 msgstr "Hyrje"
 
@@ -359,6 +377,9 @@ msgstr "jan"
 
 msgid "January"
 msgstr "janar"
+
+msgid "Join"
+msgstr "Bashkohu"
 
 msgid "Jul"
 msgstr "kor"
@@ -471,6 +492,9 @@ msgstr "Modelet më të përdorura"
 msgid "Network error: {}"
 msgstr "Gabim rrjeti: {}"
 
+msgid "Never prompts or files."
+msgstr "Kurrë kërkesa apo skedarë."
+
 msgid "New key"
 msgstr "Çelës i ri"
 
@@ -485,6 +509,9 @@ msgstr "Java tjetër"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Tani Mac do të kërkojë fjalëkalimin tuaj. Kjo është normale dhe e sigurt. TokenMon përdor Vargun e çelësave, një kuti të mbyllur të ndërtuar në Mac-un tuaj, për të ruajtur hyrjet e llogarive tuaja të AI-së, dhe fjalëkalimi juaj provon se jeni vërtet ju."
+
+msgid "Nickname"
+msgstr "Nofka"
 
 msgid "Nickname change queued"
 msgstr "Ndryshimi i pseudonimit është në radhë"
@@ -515,6 +542,9 @@ msgstr "Kjo llogari nuk ka hapësirë pune OpenCode."
 
 msgid "No activity recorded on this day."
 msgstr "Nuk është regjistruar aktivitet këtë ditë."
+
+msgid "No allowance left"
+msgstr "Nuk ka mbetur kuotë"
 
 msgid "No budget"
 msgstr "Pa buxhet"
@@ -644,6 +674,9 @@ msgstr "Ofruesit"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Ofruesit që ndjek njoftimi vazhdojnë të rifreskohen në sfond."
+
+msgid "Public"
+msgstr "Publike"
 
 msgid "Public nickname"
 msgstr "Pseudonim publik"
@@ -786,6 +819,9 @@ msgstr "Ruaj çelësin"
 msgid "Saved usage-limit resets"
 msgstr "Rivendosjet e ruajtura të kufijve të përdorimit"
 
+msgid "See my row"
+msgstr "Shiko rreshtin tim"
+
 msgid "Select All"
 msgstr "Zgjidh të gjitha"
 
@@ -825,8 +861,14 @@ msgstr "Shfaq TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Shfaq TokenMon në menynë e klikimit të djathtë të desktopit"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Shfaq shenja dhe kryqe te parashikimi"
+
 msgid "Show less"
 msgstr "Shfaq më pak"
+
+msgid "Show my model mix"
+msgstr "Shfaq përzierjen time të modeleve"
 
 msgid "Show selected provider only"
 msgstr "Shfaq vetëm ofruesin e zgjedhur"
@@ -1308,6 +1350,9 @@ msgstr "Hyrjet tuaja qëndrojnë në këtë Mac. TokenMon i dërgon vetëm te sh
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Zinxhiri i çelësave i sistemit është i kyçur. Shkyçeni (gnome-keyring ose KWallet do të kërkojë fjalëkalimin tuaj), pastaj provoni përsëri."
 
+msgid "You’re on the board"
+msgstr "Jeni në tabelë"
+
 msgid "about {}"
 msgstr "rreth {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Javor"
 
 msgid "← Back"
 msgstr "← Prapa"
-
-msgid "Allowance left"
-msgstr "Ka mbetur kuotë"
-
-msgid "No allowance left"
-msgstr "Nuk ka mbetur kuotë"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Shfaq shenja dhe kryqe te parashikimi"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Te parashikimi, një shenjë e gjelbër shënon çdo ditë të ardhshme që ka ende kuotë dhe një kryq i kuq çdo ditë pa të."

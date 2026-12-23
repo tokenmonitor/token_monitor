@@ -42,6 +42,9 @@ msgstr "Přidat klíč"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Přidejte klíč API OpenRouter, aby se načetlo využití."
 
+msgid "Advanced"
+msgstr "Pokročilé"
+
 msgid "Alert at {}%"
 msgstr "Upozornit při {} %"
 
@@ -50,6 +53,9 @@ msgstr "Upozornění"
 
 msgid "All providers"
 msgstr "Všichni poskytovatelé"
+
+msgid "Allowance left"
+msgstr "Zbývá limit"
 
 msgid "Apr"
 msgstr "dub"
@@ -228,6 +234,9 @@ msgstr "Den"
 msgid "Daily Budget"
 msgstr "Denní rozpočet"
 
+msgid "Daily tokens by model"
+msgstr "Denní tokeny podle modelu"
+
 msgid "Dark"
 msgstr "Tmavý"
 
@@ -245,6 +254,9 @@ msgstr "Už nezobrazovat"
 
 msgid "Donate"
 msgstr "Přispět"
+
+msgid "Done"
+msgstr "Hotovo"
 
 msgid "Down {}, {}"
 msgstr "Méně o {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Importovat klíč"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "V předpovědi zelená fajfka označí každý nadcházející den, kterému ještě zbývá limit, a červený křížek každý den, kterému nezbývá nic."
+
+msgid "Include today"
+msgstr "Zahrnout dnešek"
+
 msgid "Input"
 msgstr "Vstup"
 
@@ -359,6 +377,9 @@ msgstr "led"
 
 msgid "January"
 msgstr "leden"
+
+msgid "Join"
+msgstr "Připojit se"
 
 msgid "Jul"
 msgstr "čvc"
@@ -471,6 +492,9 @@ msgstr "Nejpoužívanější modely"
 msgid "Network error: {}"
 msgstr "Chyba sítě: {}"
 
+msgid "Never prompts or files."
+msgstr "Nikdy dotazy ani soubory."
+
 msgid "New key"
 msgstr "Nový klíč"
 
@@ -485,6 +509,9 @@ msgstr "Příští týden"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Mac se vás teď zeptá na heslo. To je normální a bezpečné. TokenMon používá Klíčenku, zamčenou schránku zabudovanou v Macu, k uložení přihlašovacích údajů k vašim účtům s umělou inteligencí a vaše heslo dokazuje, že jste to opravdu vy."
+
+msgid "Nickname"
+msgstr "Přezdívka"
 
 msgid "Nickname change queued"
 msgstr "Změna přezdívky je ve frontě"
@@ -515,6 +542,9 @@ msgstr "Tento účet nemá pracovní prostor OpenCode."
 
 msgid "No activity recorded on this day."
 msgstr "V tento den nebyla zaznamenána žádná aktivita."
+
+msgid "No allowance left"
+msgstr "Nezbývá žádný limit"
 
 msgid "No budget"
 msgstr "Bez rozpočtu"
@@ -644,6 +674,9 @@ msgstr "Poskytovatelé"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Poskytovatelé sledovaní upozorněním se na pozadí dál obnovují."
+
+msgid "Public"
+msgstr "Veřejné"
 
 msgid "Public nickname"
 msgstr "Veřejná přezdívka"
@@ -786,6 +819,9 @@ msgstr "Uložit klíč"
 msgid "Saved usage-limit resets"
 msgstr "Uložené resety limitů využití"
 
+msgid "See my row"
+msgstr "Zobrazit můj řádek"
+
 msgid "Select All"
 msgstr "Vybrat vše"
 
@@ -825,8 +861,14 @@ msgstr "Zobrazit TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Zobrazit TokenMon v kontextové nabídce plochy"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Zobrazit v předpovědi fajfky a křížky"
+
 msgid "Show less"
 msgstr "Zobrazit méně"
+
+msgid "Show my model mix"
+msgstr "Zobrazit mé zastoupení modelů"
 
 msgid "Show selected provider only"
 msgstr "Zobrazit jen vybraného poskytovatele"
@@ -1308,6 +1350,9 @@ msgstr "Vaše přihlašovací údaje zůstávají na tomto Macu. TokenMon je ode
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Systémová klíčenka je zamčená. Odemkněte ji (gnome-keyring nebo KWallet požádá o heslo) a zkuste to znovu."
 
+msgid "You’re on the board"
+msgstr "Jste v žebříčku"
+
 msgid "about {}"
 msgstr "asi {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Týdně"
 
 msgid "← Back"
 msgstr "← Zpět"
-
-msgid "Allowance left"
-msgstr "Zbývá limit"
-
-msgid "No allowance left"
-msgstr "Nezbývá žádný limit"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Zobrazit v předpovědi fajfky a křížky"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "V předpovědi zelená fajfka označí každý nadcházející den, kterému ještě zbývá limit, a červený křížek každý den, kterému nezbývá nic."

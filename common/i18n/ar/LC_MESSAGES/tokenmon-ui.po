@@ -42,6 +42,9 @@ msgstr "إضافة مفتاح"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "أضف مفتاح OpenRouter API لتحميل الاستخدام."
 
+msgid "Advanced"
+msgstr "متقدم"
+
 msgid "Alert at {}%"
 msgstr "تنبيه عند {}%"
 
@@ -50,6 +53,9 @@ msgstr "التنبيهات"
 
 msgid "All providers"
 msgstr "كل المزوّدين"
+
+msgid "Allowance left"
+msgstr "يتبقى من الحصة"
 
 msgid "Apr"
 msgstr "أبر"
@@ -228,6 +234,9 @@ msgstr "يوميًا"
 msgid "Daily Budget"
 msgstr "الميزانية اليومية"
 
+msgid "Daily tokens by model"
+msgstr "الرموز اليومية حسب النموذج"
+
 msgid "Dark"
 msgstr "داكن"
 
@@ -245,6 +254,9 @@ msgstr "عدم الإظهار مرة أخرى"
 
 msgid "Donate"
 msgstr "تبرع"
+
+msgid "Done"
+msgstr "تم"
 
 msgid "Down {}, {}"
 msgstr "انخفاض {}، {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "استيراد مفتاح"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "في التوقعات، تُميّز علامة صح خضراء كل يوم قادم لا يزال فيه جزء من حصته، وعلامة خطأ حمراء كل يوم لم يتبقَّ فيه شيء."
+
+msgid "Include today"
+msgstr "تضمين اليوم"
+
 msgid "Input"
 msgstr "الإدخال"
 
@@ -359,6 +377,9 @@ msgstr "ينا"
 
 msgid "January"
 msgstr "يناير"
+
+msgid "Join"
+msgstr "انضمام"
 
 msgid "Jul"
 msgstr "يول"
@@ -471,6 +492,9 @@ msgstr "أكثر النماذج استخدامًا"
 msgid "Network error: {}"
 msgstr "خطأ في الشبكة: {}"
 
+msgid "Never prompts or files."
+msgstr "لا تُرسل المطالبات أو الملفات أبدًا."
+
 msgid "New key"
 msgstr "مفتاح جديد"
 
@@ -485,6 +509,9 @@ msgstr "الأسبوع القادم"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "سيطلب جهاز Mac الآن كلمة مرورك. هذا أمر طبيعي وآمن. يستخدم TokenMon سلسلة المفاتيح، وهي صندوق مقفل مدمج في جهاز Mac، لحفظ بيانات دخول حسابات الذكاء الاصطناعي لديك، وكلمة مرورك تثبت أنك أنت فعلًا."
+
+msgid "Nickname"
+msgstr "اللقب"
 
 msgid "Nickname change queued"
 msgstr "تغيير اللقب في قائمة الانتظار"
@@ -515,6 +542,9 @@ msgstr "لا توجد مساحة عمل OpenCode في هذا الحساب."
 
 msgid "No activity recorded on this day."
 msgstr "لا يوجد نشاط مسجّل في هذا اليوم."
+
+msgid "No allowance left"
+msgstr "لم يتبقَّ شيء من الحصة"
 
 msgid "No budget"
 msgstr "بلا ميزانية"
@@ -644,6 +674,9 @@ msgstr "المزوّدون"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "يستمر تحديث المزوّدين الذين يراقبهم التنبيه في الخلفية."
+
+msgid "Public"
+msgstr "علني"
 
 msgid "Public nickname"
 msgstr "لقب علني"
@@ -786,6 +819,9 @@ msgstr "حفظ المفتاح"
 msgid "Saved usage-limit resets"
 msgstr "عمليات إعادة ضبط حد الاستخدام المحفوظة"
 
+msgid "See my row"
+msgstr "عرض صفّي"
+
 msgid "Select All"
 msgstr "تحديد الكل"
 
@@ -825,8 +861,14 @@ msgstr "إظهار TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "إظهار TokenMon في قائمة النقر بالزر الأيمن على سطح المكتب"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "إظهار علامات الصح والخطأ في التوقعات"
+
 msgid "Show less"
 msgstr "عرض أقل"
+
+msgid "Show my model mix"
+msgstr "إظهار توزيع نماذجي"
 
 msgid "Show selected provider only"
 msgstr "عرض المزوّد المحدد فقط"
@@ -1308,6 +1350,9 @@ msgstr "تبقى بيانات دخولك على جهاز Mac هذا. لا يرس
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "سلسلة مفاتيح النظام مقفلة. افتح قفلها (سيطلب gnome-keyring أو KWallet كلمة المرور)، ثم حاول مرة أخرى."
 
+msgid "You’re on the board"
+msgstr "أنت الآن في اللوحة"
+
 msgid "about {}"
 msgstr "نحو {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— أسبوعيًا"
 
 msgid "← Back"
 msgstr "← رجوع"
-
-msgid "Allowance left"
-msgstr "يتبقى من الحصة"
-
-msgid "No allowance left"
-msgstr "لم يتبقَّ شيء من الحصة"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "إظهار علامات الصح والخطأ في التوقعات"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "في التوقعات، تُميّز علامة صح خضراء كل يوم قادم لا يزال فيه جزء من حصته، وعلامة خطأ حمراء كل يوم لم يتبقَّ فيه شيء."

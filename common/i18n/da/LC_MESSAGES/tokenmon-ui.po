@@ -42,6 +42,9 @@ msgstr "Tilføj nøgle"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Tilføj en OpenRouter API-nøgle for at indlæse forbrug."
 
+msgid "Advanced"
+msgstr "Avanceret"
+
 msgid "Alert at {}%"
 msgstr "Advar ved {} %"
 
@@ -50,6 +53,9 @@ msgstr "Advarsler"
 
 msgid "All providers"
 msgstr "Alle udbydere"
+
+msgid "Allowance left"
+msgstr "Der er kvote tilbage"
 
 msgid "Apr"
 msgstr "apr"
@@ -228,6 +234,9 @@ msgstr "Dagligt"
 msgid "Daily Budget"
 msgstr "Dagligt budget"
 
+msgid "Daily tokens by model"
+msgstr "Daglige tokens pr. model"
+
 msgid "Dark"
 msgstr "Mørk"
 
@@ -245,6 +254,9 @@ msgstr "Vis ikke igen"
 
 msgid "Donate"
 msgstr "Donér"
+
+msgid "Done"
+msgstr "Færdig"
 
 msgid "Down {}, {}"
 msgstr "Ned {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Importér nøgle"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "I prognosen markerer et grønt flueben hver kommende dag, der stadig har kvote tilbage, og et rødt kryds hver dag uden."
+
+msgid "Include today"
+msgstr "Medtag i dag"
+
 msgid "Input"
 msgstr "Input"
 
@@ -359,6 +377,9 @@ msgstr "jan"
 
 msgid "January"
 msgstr "januar"
+
+msgid "Join"
+msgstr "Deltag"
 
 msgid "Jul"
 msgstr "jul"
@@ -471,6 +492,9 @@ msgstr "Mest brugte modeller"
 msgid "Network error: {}"
 msgstr "Netværksfejl: {}"
 
+msgid "Never prompts or files."
+msgstr "Aldrig prompts eller filer."
+
 msgid "New key"
 msgstr "Ny nøgle"
 
@@ -485,6 +509,9 @@ msgstr "Næste uge"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Nu beder din Mac om din adgangskode. Det er normalt og sikkert. TokenMon bruger Nøglering, en aflåst boks indbygget i din Mac, til at gemme logins til dine AI-konti, og din adgangskode viser, at det virkelig er dig."
+
+msgid "Nickname"
+msgstr "Kaldenavn"
 
 msgid "Nickname change queued"
 msgstr "Ændring af kaldenavn er i kø"
@@ -515,6 +542,9 @@ msgstr "Intet OpenCode-arbejdsområde på denne konto."
 
 msgid "No activity recorded on this day."
 msgstr "Ingen aktivitet registreret denne dag."
+
+msgid "No allowance left"
+msgstr "Ingen kvote tilbage"
 
 msgid "No budget"
 msgstr "Intet budget"
@@ -644,6 +674,9 @@ msgstr "Udbydere"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Udbydere, som advarslen overvåger, bliver ved med at opdatere i baggrunden."
+
+msgid "Public"
+msgstr "Offentligt"
 
 msgid "Public nickname"
 msgstr "Offentligt kaldenavn"
@@ -786,6 +819,9 @@ msgstr "Gem nøgle"
 msgid "Saved usage-limit resets"
 msgstr "Gemte nulstillinger af forbrugsgrænse"
 
+msgid "See my row"
+msgstr "Se min række"
+
 msgid "Select All"
 msgstr "Vælg alle"
 
@@ -825,8 +861,14 @@ msgstr "Vis TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Vis TokenMon i skrivebordets højreklikmenu"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Vis flueben og krydser i prognosen"
+
 msgid "Show less"
 msgstr "Vis færre"
+
+msgid "Show my model mix"
+msgstr "Vis min modelfordeling"
 
 msgid "Show selected provider only"
 msgstr "Vis kun den valgte udbyder"
@@ -1308,6 +1350,9 @@ msgstr "Dine logins bliver på denne Mac. TokenMon sender dem kun til den tjenes
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Systemets nøglering er låst. Lås den op (gnome-keyring eller KWallet beder om din adgangskode), og prøv igen."
 
+msgid "You’re on the board"
+msgstr "Du er på listen"
+
 msgid "about {}"
 msgstr "omkring {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Ugentligt"
 
 msgid "← Back"
 msgstr "← Tilbage"
-
-msgid "Allowance left"
-msgstr "Der er kvote tilbage"
-
-msgid "No allowance left"
-msgstr "Ingen kvote tilbage"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Vis flueben og krydser i prognosen"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "I prognosen markerer et grønt flueben hver kommende dag, der stadig har kvote tilbage, og et rødt kryds hver dag uden."

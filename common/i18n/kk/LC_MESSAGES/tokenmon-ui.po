@@ -42,6 +42,9 @@ msgstr "Кілт қосу"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Пайдалануды жүктеу үшін OpenRouter API кілтін қосыңыз."
 
+msgid "Advanced"
+msgstr "Қосымша"
+
 msgid "Alert at {}%"
 msgstr "{}% болғанда ескерту"
 
@@ -50,6 +53,9 @@ msgstr "Ескертулер"
 
 msgid "All providers"
 msgstr "Барлық провайдерлер"
+
+msgid "Allowance left"
+msgstr "Лимит қалды"
 
 msgid "Apr"
 msgstr "Сәу"
@@ -228,6 +234,9 @@ msgstr "Күн сайын"
 msgid "Daily Budget"
 msgstr "Күндік бюджет"
 
+msgid "Daily tokens by model"
+msgstr "Модель бойынша күндік токендер"
+
 msgid "Dark"
 msgstr "Қараңғы"
 
@@ -245,6 +254,9 @@ msgstr "Қайта көрсетпеу"
 
 msgid "Donate"
 msgstr "Қолдау"
+
+msgid "Done"
+msgstr "Дайын"
 
 msgid "Down {}, {}"
 msgstr "Төмен {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Кілтті импорттау"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Болжамда жасыл белгі лимиті әлі қалған әр алдағы күнді, ал қызыл айқыш лимиті қалмаған әр күнді белгілейді."
+
+msgid "Include today"
+msgstr "Бүгінгі күнді қосу"
+
 msgid "Input"
 msgstr "Кіріс"
 
@@ -359,6 +377,9 @@ msgstr "Қаң"
 
 msgid "January"
 msgstr "Қаңтар"
+
+msgid "Join"
+msgstr "Қосылу"
 
 msgid "Jul"
 msgstr "Шіл"
@@ -471,6 +492,9 @@ msgstr "Ең көп қолданылатын модельдер"
 msgid "Network error: {}"
 msgstr "Желі қатесі: {}"
 
+msgid "Never prompts or files."
+msgstr "Сұраулар мен файлдар ешқашан жіберілмейді."
+
 msgid "New key"
 msgstr "Жаңа кілт"
 
@@ -485,6 +509,9 @@ msgstr "Келесі апта"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Енді Mac құпиясөзіңізді сұрайды. Бұл қалыпты және қауіпсіз. TokenMon жасанды интеллект аккаунттарыңыздың кіру деректерін сақтау үшін Mac-ке кіріктірілген құлыпталған жәшік — Кілттер шоғырын пайдаланады, ал құпиясөз сіз екеніңізді растайды."
+
+msgid "Nickname"
+msgstr "Лақап ат"
 
 msgid "Nickname change queued"
 msgstr "Лақап атты өзгерту кезекке қойылды"
@@ -515,6 +542,9 @@ msgstr "Бұл тіркелгіде OpenCode жұмыс кеңістігі жо�
 
 msgid "No activity recorded on this day."
 msgstr "Бұл күні белсенділік тіркелмеген."
+
+msgid "No allowance left"
+msgstr "Лимит қалмады"
 
 msgid "No budget"
 msgstr "Бюджетсіз"
@@ -644,6 +674,9 @@ msgstr "Провайдерлер"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Ескерту бақылайтын провайдерлер фонда жаңарта береді."
+
+msgid "Public"
+msgstr "Жалпыға ашық"
 
 msgid "Public nickname"
 msgstr "Жария лақап ат"
@@ -786,6 +819,9 @@ msgstr "Кілтті сақтау"
 msgid "Saved usage-limit resets"
 msgstr "Сақталған пайдалану лимитінің қалпына келтірулері"
 
+msgid "See my row"
+msgstr "Менің жолымды көру"
+
 msgid "Select All"
 msgstr "Барлығын таңдау"
 
@@ -825,8 +861,14 @@ msgstr "TokenMon көрсету"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "TokenMon қолданбасын жұмыс үстелінің тінтуірдің оң жақ түймесі мәзірінде көрсету"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Болжамда белгілер мен айқыштарды көрсету"
+
 msgid "Show less"
 msgstr "Азырақ көрсету"
+
+msgid "Show my model mix"
+msgstr "Модельдер үлесімді көрсету"
 
 msgid "Show selected provider only"
 msgstr "Тек таңдалған провайдерді көрсету"
@@ -1308,6 +1350,9 @@ msgstr "Кіру деректеріңіз осы Mac-те қалады. TokenMon
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Жүйелік кілттер буыны құлыпталған. Оның құлпын ашыңыз (gnome-keyring немесе KWallet құпиясөзді сұрайды) да, әрекетті қайталаңыз."
 
+msgid "You’re on the board"
+msgstr "Сіз кестедесіз"
+
 msgid "about {}"
 msgstr "шамамен {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Апталық"
 
 msgid "← Back"
 msgstr "← Артқа"
-
-msgid "Allowance left"
-msgstr "Лимит қалды"
-
-msgid "No allowance left"
-msgstr "Лимит қалмады"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Болжамда белгілер мен айқыштарды көрсету"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Болжамда жасыл белгі лимиті әлі қалған әр алдағы күнді, ал қызыл айқыш лимиті қалмаған әр күнді белгілейді."

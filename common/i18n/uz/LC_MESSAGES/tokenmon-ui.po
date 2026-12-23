@@ -42,6 +42,9 @@ msgstr "Kalit qo‘shish"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Foydalanishni yuklash uchun OpenRouter API kalitini qo‘shing."
 
+msgid "Advanced"
+msgstr "Qo‘shimcha"
+
 msgid "Alert at {}%"
 msgstr "{}% da ogohlantirish"
 
@@ -50,6 +53,9 @@ msgstr "Ogohlantirishlar"
 
 msgid "All providers"
 msgstr "Barcha provayderlar"
+
+msgid "Allowance left"
+msgstr "Limit qoldi"
 
 msgid "Apr"
 msgstr "Apr"
@@ -228,6 +234,9 @@ msgstr "Kunlik"
 msgid "Daily Budget"
 msgstr "Kunlik byudjet"
 
+msgid "Daily tokens by model"
+msgstr "Model bo‘yicha kunlik tokenlar"
+
 msgid "Dark"
 msgstr "Qorong‘i"
 
@@ -245,6 +254,9 @@ msgstr "Boshqa ko'rsatilmasin"
 
 msgid "Donate"
 msgstr "Xayriya"
+
+msgid "Done"
+msgstr "Tayyor"
 
 msgid "Down {}, {}"
 msgstr "Pastga {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Kalitni import qilish"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Prognozda yashil belgi limiti hali qolgan har bir kelgusi kunni, qizil xoch esa limiti qolmagan har bir kunni belgilaydi."
+
+msgid "Include today"
+msgstr "Bugunni qo‘shish"
+
 msgid "Input"
 msgstr "Kirish"
 
@@ -359,6 +377,9 @@ msgstr "Yan"
 
 msgid "January"
 msgstr "Yanvar"
+
+msgid "Join"
+msgstr "Qo‘shilish"
 
 msgid "Jul"
 msgstr "Iyl"
@@ -471,6 +492,9 @@ msgstr "Eng ko‘p ishlatilgan modellar"
 msgid "Network error: {}"
 msgstr "Tarmoq xatosi: {}"
 
+msgid "Never prompts or files."
+msgstr "So‘rovlar va fayllar hech qachon yuborilmaydi."
+
 msgid "New key"
 msgstr "Yangi kalit"
 
@@ -485,6 +509,9 @@ msgstr "Keyingi hafta"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Hozir Mac sizdan parolingizni so'raydi. Bu oddiy va xavfsiz. TokenMon sun'iy intellekt hisoblaringizning kirish ma'lumotlarini saqlash uchun Mac'ingizga o'rnatilgan qulflangan quti — Kalitlar to'plamidan foydalanadi, parolingiz esa aynan siz ekaningizni tasdiqlaydi."
+
+msgid "Nickname"
+msgstr "Taxallus"
 
 msgid "Nickname change queued"
 msgstr "Taxallusni o‘zgartirish navbatga qo‘yildi"
@@ -515,6 +542,9 @@ msgstr "Bu hisobda OpenCode ish maydoni yo‘q."
 
 msgid "No activity recorded on this day."
 msgstr "Bu kunda faollik qayd etilmagan."
+
+msgid "No allowance left"
+msgstr "Limit qolmadi"
 
 msgid "No budget"
 msgstr "Byudjetsiz"
@@ -644,6 +674,9 @@ msgstr "Provayderlar"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Ogohlantirish kuzatadigan provayderlar fonda yangilanishda davom etadi."
+
+msgid "Public"
+msgstr "Hammaga ochiq"
 
 msgid "Public nickname"
 msgstr "Ommaviy taxallus"
@@ -786,6 +819,9 @@ msgstr "Kalitni saqlash"
 msgid "Saved usage-limit resets"
 msgstr "Saqlangan foydalanish limiti nolga tushirishlari"
 
+msgid "See my row"
+msgstr "Qatorimni ko‘rish"
+
 msgid "Select All"
 msgstr "Hammasini tanlash"
 
@@ -825,8 +861,14 @@ msgstr "TokenMon ni ko‘rsatish"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "TokenMon ni ish stolining sichqonchaning o‘ng tugmasi menyusida ko‘rsatish"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Prognozda belgi va xochlarni ko‘rsatish"
+
 msgid "Show less"
 msgstr "Kamroq ko‘rsatish"
+
+msgid "Show my model mix"
+msgstr "Modellar ulushimni ko‘rsatish"
 
 msgid "Show selected provider only"
 msgstr "Faqat tanlangan provayderni ko‘rsatish"
@@ -1308,6 +1350,9 @@ msgstr "Kirish ma'lumotlaringiz shu Mac'da qoladi. TokenMon ularni faqat tegishl
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Tizim kalitlar to'plami qulflangan. Qulfini oching (gnome-keyring yoki KWallet parolingizni so'raydi), so'ng qayta urinib ko'ring."
 
+msgid "You’re on the board"
+msgstr "Siz jadvaldasiz"
+
 msgid "about {}"
 msgstr "taxminan {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Haftalik"
 
 msgid "← Back"
 msgstr "← Orqaga"
-
-msgid "Allowance left"
-msgstr "Limit qoldi"
-
-msgid "No allowance left"
-msgstr "Limit qolmadi"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Prognozda belgi va xochlarni ko‘rsatish"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Prognozda yashil belgi limiti hali qolgan har bir kelgusi kunni, qizil xoch esa limiti qolmagan har bir kunni belgilaydi."

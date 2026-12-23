@@ -42,6 +42,9 @@ msgstr "Thêm khóa"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Thêm khóa API OpenRouter để tải mức sử dụng."
 
+msgid "Advanced"
+msgstr "Nâng cao"
+
 msgid "Alert at {}%"
 msgstr "Cảnh báo ở mức {}%"
 
@@ -50,6 +53,9 @@ msgstr "Cảnh báo"
 
 msgid "All providers"
 msgstr "Tất cả nhà cung cấp"
+
+msgid "Allowance left"
+msgstr "Vẫn còn hạn mức"
 
 msgid "Apr"
 msgstr "Th4"
@@ -228,6 +234,9 @@ msgstr "Hằng ngày"
 msgid "Daily Budget"
 msgstr "Ngân sách hằng ngày"
 
+msgid "Daily tokens by model"
+msgstr "Token hằng ngày theo mô hình"
+
 msgid "Dark"
 msgstr "Tối"
 
@@ -245,6 +254,9 @@ msgstr "Không hiện lại"
 
 msgid "Donate"
 msgstr "Ủng hộ"
+
+msgid "Done"
+msgstr "Xong"
 
 msgid "Down {}, {}"
 msgstr "Giảm {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Nhập khóa"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Trong Dự báo, dấu tích xanh đánh dấu mỗi ngày sắp tới vẫn còn hạn mức và dấu X đỏ đánh dấu mỗi ngày không còn."
+
+msgid "Include today"
+msgstr "Tính cả hôm nay"
+
 msgid "Input"
 msgstr "Đầu vào"
 
@@ -359,6 +377,9 @@ msgstr "Th1"
 
 msgid "January"
 msgstr "Tháng 1"
+
+msgid "Join"
+msgstr "Tham gia"
 
 msgid "Jul"
 msgstr "Th7"
@@ -471,6 +492,9 @@ msgstr "Mô hình được sử dụng nhiều nhất"
 msgid "Network error: {}"
 msgstr "Lỗi mạng: {}"
 
+msgid "Never prompts or files."
+msgstr "Không bao giờ gửi câu lệnh hay tệp."
+
 msgid "New key"
 msgstr "Khóa mới"
 
@@ -485,6 +509,9 @@ msgstr "Tuần sau"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Tiếp theo, máy Mac sẽ hỏi mật khẩu của bạn. Điều này bình thường và an toàn. TokenMon dùng Chuỗi khóa, một chiếc hộp khóa có sẵn trong máy Mac, để lưu thông tin đăng nhập các tài khoản AI của bạn, và mật khẩu chứng minh đó đúng là bạn."
+
+msgid "Nickname"
+msgstr "Biệt danh"
 
 msgid "Nickname change queued"
 msgstr "Yêu cầu đổi biệt danh đang chờ xử lý"
@@ -515,6 +542,9 @@ msgstr "Tài khoản này không có không gian làm việc OpenCode."
 
 msgid "No activity recorded on this day."
 msgstr "Không có hoạt động nào được ghi lại trong ngày này."
+
+msgid "No allowance left"
+msgstr "Không còn hạn mức"
 
 msgid "No budget"
 msgstr "Không có ngân sách"
@@ -644,6 +674,9 @@ msgstr "Nhà cung cấp"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Các nhà cung cấp mà cảnh báo theo dõi vẫn tiếp tục làm mới trong nền."
+
+msgid "Public"
+msgstr "Công khai"
 
 msgid "Public nickname"
 msgstr "Biệt danh công khai"
@@ -786,6 +819,9 @@ msgstr "Lưu khóa"
 msgid "Saved usage-limit resets"
 msgstr "Các lần đặt lại hạn mức đã lưu"
 
+msgid "See my row"
+msgstr "Xem hàng của tôi"
+
 msgid "Select All"
 msgstr "Chọn tất cả"
 
@@ -825,8 +861,14 @@ msgstr "Hiện TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Hiện TokenMon trong menu chuột phải trên màn hình nền"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Hiện dấu tích và dấu X trong Dự báo"
+
 msgid "Show less"
 msgstr "Thu gọn bớt"
+
+msgid "Show my model mix"
+msgstr "Hiển thị tỷ lệ mô hình của tôi"
 
 msgid "Show selected provider only"
 msgstr "Chỉ hiện nhà cung cấp đã chọn"
@@ -1308,6 +1350,9 @@ msgstr "Thông tin đăng nhập của bạn nằm lại trên máy Mac này. To
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Chuỗi khóa của hệ thống đang bị khóa. Hãy mở khóa (gnome-keyring hoặc KWallet sẽ hỏi mật khẩu của bạn), rồi thử lại."
 
+msgid "You’re on the board"
+msgstr "Bạn đã có trên bảng"
+
 msgid "about {}"
 msgstr "khoảng {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Hằng tuần"
 
 msgid "← Back"
 msgstr "← Quay lại"
-
-msgid "Allowance left"
-msgstr "Vẫn còn hạn mức"
-
-msgid "No allowance left"
-msgstr "Không còn hạn mức"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Hiện dấu tích và dấu X trong Dự báo"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Trong Dự báo, dấu tích xanh đánh dấu mỗi ngày sắp tới vẫn còn hạn mức và dấu X đỏ đánh dấu mỗi ngày không còn."

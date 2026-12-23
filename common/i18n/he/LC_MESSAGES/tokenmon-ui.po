@@ -42,6 +42,9 @@ msgstr "הוספת מפתח"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "הוסיפו מפתח API של OpenRouter כדי לטעון את השימוש."
 
+msgid "Advanced"
+msgstr "מתקדם"
+
 msgid "Alert at {}%"
 msgstr "התראה ב-{}%"
 
@@ -50,6 +53,9 @@ msgstr "התראות"
 
 msgid "All providers"
 msgstr "כל הספקים"
+
+msgid "Allowance left"
+msgstr "נותרה מכסה"
 
 msgid "Apr"
 msgstr "אפר׳"
@@ -228,6 +234,9 @@ msgstr "יומי"
 msgid "Daily Budget"
 msgstr "תקציב יומי"
 
+msgid "Daily tokens by model"
+msgstr "אסימונים יומיים לפי מודל"
+
 msgid "Dark"
 msgstr "כהה"
 
@@ -245,6 +254,9 @@ msgstr "אל תציג שוב"
 
 msgid "Donate"
 msgstr "תרומה"
+
+msgid "Done"
+msgstr "סיום"
 
 msgid "Down {}, {}"
 msgstr "ירידה {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "ייבוא מפתח"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "בתחזית, וי ירוק מסמן כל יום קרוב שעדיין נותרה בו מכסה, ואיקס אדום כל יום שלא נותר בו דבר."
+
+msgid "Include today"
+msgstr "לכלול את היום"
+
 msgid "Input"
 msgstr "קלט"
 
@@ -359,6 +377,9 @@ msgstr "ינו׳"
 
 msgid "January"
 msgstr "ינואר"
+
+msgid "Join"
+msgstr "הצטרפות"
 
 msgid "Jul"
 msgstr "יולי"
@@ -471,6 +492,9 @@ msgstr "המודלים הנפוצים ביותר"
 msgid "Network error: {}"
 msgstr "שגיאת רשת: {}"
 
+msgid "Never prompts or files."
+msgstr "לעולם לא הנחיות או קבצים."
+
 msgid "New key"
 msgstr "מפתח חדש"
 
@@ -485,6 +509,9 @@ msgstr "שבוע הבא"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "עכשיו ה-Mac יבקש את הסיסמה שלך. זה רגיל ובטוח. TokenMon משתמשת בשרשרת המפתחות, קופסה נעולה שמובנית ב-Mac, כדי לשמור את פרטי הכניסה לחשבונות ה-AI שלך, והסיסמה שלך מוכיחה שזה באמת אתה."
+
+msgid "Nickname"
+msgstr "כינוי"
 
 msgid "Nickname change queued"
 msgstr "שינוי הכינוי בתור"
@@ -515,6 +542,9 @@ msgstr "אין סביבת עבודה של OpenCode בחשבון זה."
 
 msgid "No activity recorded on this day."
 msgstr "לא נרשמה פעילות ביום זה."
+
+msgid "No allowance left"
+msgstr "לא נותרה מכסה"
 
 msgid "No budget"
 msgstr "ללא תקציב"
@@ -644,6 +674,9 @@ msgstr "ספקים"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "ספקים שההתראה עוקבת אחריהם ממשיכים להתרענן ברקע."
+
+msgid "Public"
+msgstr "ציבורי"
 
 msgid "Public nickname"
 msgstr "כינוי ציבורי"
@@ -786,6 +819,9 @@ msgstr "שמירת מפתח"
 msgid "Saved usage-limit resets"
 msgstr "איפוסי מגבלת שימוש שמורים"
 
+msgid "See my row"
+msgstr "לשורה שלי"
+
 msgid "Select All"
 msgstr "בחירת הכול"
 
@@ -825,8 +861,14 @@ msgstr "הצגת TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "הצגת TokenMon בתפריט הלחצן הימני בשולחן העבודה"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "הצגת סימני וי ואיקס בתחזית"
+
 msgid "Show less"
 msgstr "הצגת פחות"
+
+msgid "Show my model mix"
+msgstr "הצגת תמהיל המודלים שלי"
 
 msgid "Show selected provider only"
 msgstr "הצגת הספק שנבחר בלבד"
@@ -1308,6 +1350,9 @@ msgstr "פרטי הכניסה שלך נשארים ב-Mac הזה. TokenMon שול
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "חבילת המפתחות של המערכת נעולה. בטלו את הנעילה (gnome-keyring או KWallet יבקשו את הסיסמה שלכם) ונסו שוב."
 
+msgid "You’re on the board"
+msgstr "אתם בטבלה"
+
 msgid "about {}"
 msgstr "כ-{}"
 
@@ -1475,15 +1520,3 @@ msgstr "— שבועי"
 
 msgid "← Back"
 msgstr "← חזרה"
-
-msgid "Allowance left"
-msgstr "נותרה מכסה"
-
-msgid "No allowance left"
-msgstr "לא נותרה מכסה"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "הצגת סימני וי ואיקס בתחזית"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "בתחזית, וי ירוק מסמן כל יום קרוב שעדיין נותרה בו מכסה, ואיקס אדום כל יום שלא נותר בו דבר."

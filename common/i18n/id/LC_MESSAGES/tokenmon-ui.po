@@ -42,6 +42,9 @@ msgstr "Tambah Kunci"
 msgid "Add an OpenRouter API key to load usage."
 msgstr "Tambahkan kunci API OpenRouter untuk memuat penggunaan."
 
+msgid "Advanced"
+msgstr "Lanjutan"
+
 msgid "Alert at {}%"
 msgstr "Peringatan di {}%"
 
@@ -50,6 +53,9 @@ msgstr "Peringatan"
 
 msgid "All providers"
 msgstr "Semua penyedia"
+
+msgid "Allowance left"
+msgstr "Masih ada kuota"
 
 msgid "Apr"
 msgstr "Apr"
@@ -228,6 +234,9 @@ msgstr "Harian"
 msgid "Daily Budget"
 msgstr "Anggaran Harian"
 
+msgid "Daily tokens by model"
+msgstr "Token harian per model"
+
 msgid "Dark"
 msgstr "Gelap"
 
@@ -245,6 +254,9 @@ msgstr "Jangan tampilkan lagi"
 
 msgid "Donate"
 msgstr "Donasi"
+
+msgid "Done"
+msgstr "Selesai"
 
 msgid "Down {}, {}"
 msgstr "Turun {}, {}"
@@ -342,6 +354,12 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Impor kunci"
 
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Di Perkiraan, centang hijau menandai setiap hari mendatang yang masih punya kuota dan silang merah setiap hari yang tidak punya lagi."
+
+msgid "Include today"
+msgstr "Sertakan hari ini"
+
 msgid "Input"
 msgstr "Input"
 
@@ -359,6 +377,9 @@ msgstr "Jan"
 
 msgid "January"
 msgstr "Januari"
+
+msgid "Join"
+msgstr "Gabung"
 
 msgid "Jul"
 msgstr "Jul"
@@ -471,6 +492,9 @@ msgstr "Model yang paling sering digunakan"
 msgid "Network error: {}"
 msgstr "Kesalahan jaringan: {}"
 
+msgid "Never prompts or files."
+msgstr "Prompt atau berkas tidak pernah dikirim."
+
 msgid "New key"
 msgstr "Kunci baru"
 
@@ -485,6 +509,9 @@ msgstr "Minggu depan"
 
 msgid "Next, your Mac will ask for your password. This is normal and safe. TokenMon uses the Keychain, a locked box built into your Mac, to save your AI account logins, and your password proves it is really you."
 msgstr "Sebentar lagi Mac Anda akan meminta kata sandi. Ini normal dan aman. TokenMon memakai Rantai Kunci, kotak terkunci bawaan Mac Anda, untuk menyimpan login akun AI Anda, dan kata sandi Anda membuktikan bahwa ini benar-benar Anda."
+
+msgid "Nickname"
+msgstr "Nama panggilan"
 
 msgid "Nickname change queued"
 msgstr "Perubahan nama panggilan dalam antrean"
@@ -515,6 +542,9 @@ msgstr "Tidak ada workspace OpenCode di akun ini."
 
 msgid "No activity recorded on this day."
 msgstr "Tidak ada aktivitas yang tercatat pada hari ini."
+
+msgid "No allowance left"
+msgstr "Kuota habis"
 
 msgid "No budget"
 msgstr "Tanpa anggaran"
@@ -644,6 +674,9 @@ msgstr "Penyedia"
 
 msgid "Providers the alert watches keep refreshing in the background."
 msgstr "Penyedia yang dipantau peringatan tetap disegarkan di latar belakang."
+
+msgid "Public"
+msgstr "Publik"
 
 msgid "Public nickname"
 msgstr "Nama panggilan publik"
@@ -786,6 +819,9 @@ msgstr "Simpan Kunci"
 msgid "Saved usage-limit resets"
 msgstr "Reset batas penggunaan tersimpan"
 
+msgid "See my row"
+msgstr "Lihat baris saya"
+
 msgid "Select All"
 msgstr "Pilih Semua"
 
@@ -825,8 +861,14 @@ msgstr "Tampilkan TokenMon"
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Tampilkan TokenMon di menu klik kanan desktop"
 
+msgid "Show checks and crosses in the Forecast"
+msgstr "Tampilkan centang dan silang di Perkiraan"
+
 msgid "Show less"
 msgstr "Tampilkan lebih sedikit"
+
+msgid "Show my model mix"
+msgstr "Tampilkan komposisi model saya"
 
 msgid "Show selected provider only"
 msgstr "Tampilkan penyedia terpilih saja"
@@ -1308,6 +1350,9 @@ msgstr "Login Anda tetap di Mac ini. TokenMon hanya mengirimnya ke layanan tempa
 msgid "Your system keyring is locked. Unlock it (gnome-keyring or KWallet will ask for your password), then try again."
 msgstr "Keyring sistem Anda terkunci. Buka kuncinya (gnome-keyring atau KWallet akan meminta kata sandi Anda), lalu coba lagi."
 
+msgid "You’re on the board"
+msgstr "Anda sudah masuk papan"
+
 msgid "about {}"
 msgstr "sekitar {}"
 
@@ -1475,15 +1520,3 @@ msgstr "— Mingguan"
 
 msgid "← Back"
 msgstr "← Kembali"
-
-msgid "Allowance left"
-msgstr "Masih ada kuota"
-
-msgid "No allowance left"
-msgstr "Kuota habis"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Tampilkan centang dan silang di Perkiraan"
-
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Di Perkiraan, centang hijau menandai setiap hari mendatang yang masih punya kuota dan silang merah setiap hari yang tidak punya lagi."
