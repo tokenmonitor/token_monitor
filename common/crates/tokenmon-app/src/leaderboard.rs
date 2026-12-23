@@ -2,7 +2,7 @@
 pub mod cooldown;
 pub mod handoff;
 use crate::sources::HistoryAccess;
-use chrono::{NaiveDate, Utc};
+use chrono::{Days, NaiveDate, Utc};
 use ring::{
     rand::{SecureRandom, SystemRandom},
     signature::{Ed25519KeyPair, KeyPair},
@@ -193,6 +193,24 @@ impl Board {
         profile_post(&key, nickname, show_mix)
     }
 
+    /// Publish or hide the model mix through `send`, which reports whether the
+    /// service accepted it, and remember an accepted choice. `None` when
+    /// nothing can be signed.
+    pub fn change_mix<F: Future<Output = bool>>(
+        self: Arc<Self>,
+        show: bool,
+        send: impl FnOnce(reqwest::RequestBuilder) -> F,
+    ) -> Option<impl Future<Output = bool>> {
+        let sent = send(self.mix_request(show)?);
+        Some(async move {
+            let accepted = sent.await;
+            if accepted {
+                self.record_mix(show);
+            }
+            accepted
+        })
+    }
+
     /// Whether the stats service accepted a choice to show the model mix.
     pub fn shows_mix(&self) -> bool {
         self.settings.get(MIX) == Some(Value::Bool(true))
@@ -216,20 +234,8 @@ impl Board {
         if self.sharing() {
             return true;
         }
-        let today = Utc::now().date_naive();
-        let first = if include_today {
-            Some(today)
-        } else {
-            today.succ_opt()
-        };
-        first.is_some() && self.save(seed, first)
-    }
-
-    /// Join the leaderboard with the stored or a new key. See
-    /// [`Board::sharing`] for the result.
-    pub fn join(&self, include_today: bool) -> bool {
-        self.candidate()
-            .is_some_and(|seed| self.join_with(&seed, include_today))
+        let first = Utc::now().date_naive() + Days::new(u64::from(!include_today));
+        self.save(seed, Some(first))
     }
 
     /// Set how web pages are opened. The first call wins.

@@ -311,3 +311,56 @@ async fn changed_totals_follow_interval_and_consent() {
     assert!(rx.try_recv().is_err());
     task.abort();
 }
+
+/// The model mix is published only with consent, hidden at any time, and
+/// remembered only once the service accepts it.
+#[tokio::test]
+async fn the_model_mix_choice_follows_consent_and_acceptance() {
+    let dir = tempfile::tempdir().expect("dir");
+    let vault = Arc::new(Vault::new(dir.path(), Arc::new(FakeEncryptor::default())));
+    let board = Arc::new(Board::open(
+        vault,
+        Arc::new(tokenmon_core::settings::SettingsFile::in_memory()),
+    ));
+    assert!(board.mix_request(false).is_none(), "no key yet");
+    assert!(board.enable(true));
+    let body = |request: reqwest::RequestBuilder| -> serde_json::Value {
+        let request = request.build().expect("request");
+        let body = request
+            .body()
+            .and_then(reqwest::Body::as_bytes)
+            .expect("body");
+        serde_json::from_slice(body).expect("json")
+    };
+    let shown = body(board.mix_request(true).expect("signed"));
+    assert_eq!(shown["show_mix"], true);
+    assert!(shown.get("nickname").is_none());
+    for (accepted, kept) in [(false, false), (true, true)] {
+        let sent = board
+            .clone()
+            .change_mix(true, |_| std::future::ready(accepted))
+            .expect("signed");
+        assert_eq!(sent.await, accepted);
+        assert_eq!(board.shows_mix(), kept);
+    }
+    let named = body(board.join_request("fern", false).expect("signed"));
+    assert_eq!(named["nickname"], "fern");
+    assert!(board.join_request("two words", false).is_none());
+    assert!(board.enable(false));
+    assert!(
+        board.mix_request(true).is_none(),
+        "publishing needs consent"
+    );
+    assert!(
+        board
+            .clone()
+            .change_mix(true, |_| std::future::ready(true))
+            .is_none()
+    );
+    let hidden = board
+        .clone()
+        .change_mix(false, |_| std::future::ready(true))
+        .expect("hiding stays possible");
+    assert!(hidden.await);
+    assert!(!board.shows_mix());
+}

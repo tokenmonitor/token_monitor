@@ -309,22 +309,17 @@ impl SettingsHost for AppHost {
             .is_some_and(|b| b.shows_mix())
     }
     fn board_set_mix(&self, show: bool, done: Box<dyn FnOnce(bool) + Send>) -> bool {
-        let Some(board) = self.parts.model.leaderboard.get().cloned() else {
+        let send = crate::leaderboard::handoff::send_profile;
+        let Some(sent) = self
+            .parts
+            .model
+            .leaderboard
+            .get()
+            .and_then(|board| Arc::clone(board).change_mix(show, send))
+        else {
             return false;
         };
-        let Some(request) = board.mix_request(show) else {
-            return false;
-        };
-        self.parts.handle.spawn(async move {
-            let queued = request
-                .send()
-                .await
-                .is_ok_and(|response| response.status() == reqwest::StatusCode::ACCEPTED);
-            if queued {
-                board.record_mix(show);
-            }
-            done(queued);
-        });
+        self.parts.handle.spawn(async move { done(sent.await) });
         true
     }
     fn board_refresh(&self, done: Box<dyn FnOnce(Option<String>) + Send>) {

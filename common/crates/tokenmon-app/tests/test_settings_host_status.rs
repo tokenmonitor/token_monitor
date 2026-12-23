@@ -296,3 +296,22 @@ async fn test_backend_re_enables_alerts_and_providers() {
     backend.apply(SettingsChange::ProviderEnabled(ProviderId::Cursor, true));
     assert!(enabled(&backend).contains(&ProviderId::Cursor));
 }
+
+/// Without a leaderboard the controls stay off and nothing is sent.
+#[tokio::test]
+async fn test_board_controls_stay_off_without_a_leaderboard() {
+    let r = rig();
+    let (tx, rx) = tokio::sync::oneshot::channel();
+    r.host
+        .board_send(Box::new(move |result| tx.send(result).expect("result")));
+    assert_eq!(
+        rx.await.expect("callback"),
+        tokenmon_ui::settings::model::ReportOutcome::Unavailable
+    );
+    assert!(!r.host.board_mix());
+    assert!(
+        !r.host
+            .board_set_mix(false, Box::new(|_| panic!("never queued")))
+    );
+    assert!(!r.host.board_action("open", None));
+}
