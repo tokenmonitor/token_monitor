@@ -59,6 +59,8 @@ fn test_default_host_leaves_the_leaderboard_and_mcp_off() {
     host.board_refresh(Box::new(move |text| *slot.lock().expect("slot") = text));
     assert_eq!(*refreshed.lock().expect("slot"), None);
     assert!(!host.board_action("rotate", None));
+    assert!(!host.board_mix());
+    assert!(!host.board_set_mix(true, Box::new(|_| panic!("never queued"))));
     assert_eq!(host.mcp_status(), (false, 47291, 0));
     assert!(!host.configure_mcp(true, 47291, false));
     assert_eq!(host.mcp_token(), None);

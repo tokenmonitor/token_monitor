@@ -431,6 +431,11 @@ async fn data_controls_round_trip() {
     assert_eq!(h.board_status(), id);
     assert!(h.board_action("off", None));
     assert!(!h.board_status().0);
+    assert!(!h.board_mix());
+    assert!(
+        !h.board_set_mix(true, Box::new(|_| panic!("unexpected request"))),
+        "publishing the mix needs consent"
+    );
     assert_eq!(h.mcp_status(), (false, 47291, 0));
     assert!(h.mcp_token().is_none());
     assert!(h.configure_mcp(true, 47321, false));

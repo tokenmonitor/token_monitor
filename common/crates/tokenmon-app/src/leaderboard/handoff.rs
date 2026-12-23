@@ -73,7 +73,8 @@ async fn listen(consent: Option<&Consent>, addr: &str, asks: &mpsc::UnboundedSen
     }
 }
 
-async fn send_profile(post: reqwest::RequestBuilder) -> bool {
+/// Send a prepared profile change and report whether the service queued it.
+pub async fn send_profile(post: reqwest::RequestBuilder) -> bool {
     post.send()
         .await
         .is_ok_and(|r| r.status() == StatusCode::ACCEPTED)
@@ -319,7 +320,8 @@ mod tests {
             &consent,
             "fern",
             async |message| {
-                assert!(message.contains(&id) && message.contains("fern"));
+                assert!(message.contains(&id), "{message}");
+                assert!(message.contains("fern"), "{message}");
                 false
             },
             async |_| panic!("cancelled proposal must not be sent"),
@@ -434,6 +436,191 @@ mod tests {
             assert!(board.rotate());
             assert!(!board.shows_mix(), "the choice belongs to the replaced key");
         }
+    }
+
+    fn board(dir: &std::path::Path) -> Board {
+        Board::open(
+            std::sync::Arc::new(tokenmon_platform::secrets::Vault::new(
+                dir,
+                std::sync::Arc::new(tokenmon_platform::secrets::FakeEncryptor::default()),
+            )),
+            std::sync::Arc::new(tokenmon_core::settings::SettingsFile::in_memory()),
+        )
+    }
+
+    /// Open, Join and See my row reach the board in order.
+    #[tokio::test]
+    async fn the_sheet_requests_are_carried_out() {
+        use std::sync::{Arc, Mutex};
+        let dir = tempfile::tempdir().expect("dir");
+        let board = board(dir.path());
+        let opened = Arc::new(Mutex::new(Vec::new()));
+        let seen = opened.clone();
+        board.set_opener(move |url| seen.lock().expect("lock").push(url.to_owned()));
+        let (asks, requests) = mpsc::unbounded_channel();
+        let (done, outcome) = tokio::sync::oneshot::channel();
+        let choice = JoinChoice {
+            nickname: "fern".into(),
+            include_today: true,
+            show_mix: false,
+        };
+        let reply: JoinReply = Box::new(move |result| {
+            let _ = done.send(result);
+        });
+        assert!(asks.send(Ask::Open).is_ok());
+        assert!(asks.send(Ask::Join(choice, reply)).is_ok());
+        assert!(asks.send(Ask::SeeRow).is_ok());
+        let answering = answer(&board, &asks, requests, |_| std::future::ready(true));
+        assert!(
+            timeout(Duration::from_millis(500), answering)
+                .await
+                .is_err(),
+            "the loop waits for more requests"
+        );
+        assert_eq!(outcome.await, Ok(JoinOutcome::Joined));
+        assert!(board.sharing());
+        let pages = opened.lock().expect("lock");
+        assert!(pages[0].starts_with("https://tokenmon.xyz/leaderboard#me="));
+    }
+
+    #[tokio::test]
+    async fn a_join_that_cannot_finish_says_why() {
+        let dir = tempfile::tempdir().expect("dir");
+        let board = board(dir.path());
+        let choice = JoinChoice {
+            nickname: "fern".into(),
+            include_today: false,
+            show_mix: false,
+        };
+        let send = |_| std::future::ready(false);
+        assert_eq!(
+            join(&board, None, &choice, &send).await,
+            JoinOutcome::KeyFailed
+        );
+        let seed = board.candidate().expect("seed");
+        assert_eq!(
+            join(&board, Some(&seed), &choice, &send).await,
+            JoinOutcome::ProfileFailed
+        );
+        assert!(
+            board.sharing(),
+            "sharing starts even if the profile is refused"
+        );
+        let stored = offer(&board, None).expect("seed");
+        assert_eq!(public_id(&stored), public_id(&seed));
+    }
+
+    /// Without a window to confirm in, a proposal is refused.
+    #[tokio::test]
+    async fn an_unconfirmed_nickname_proposal_is_refused() {
+        let consent = Consent {
+            first: chrono::Utc::now().date_naive(),
+            key: ring::signature::Ed25519KeyPair::from_seed_unchecked(&[8; 32]).expect("seed"),
+        };
+        let (asks, _requests) = mpsc::unbounded_channel();
+        let request = |value| {
+            Request::builder()
+                .method(Method::POST)
+                .uri("/nickname")
+                .header("origin", ORIGIN)
+                .header("host", HOST)
+                .header("x-tokenmon-nickname", value)
+                .body(())
+                .expect("request")
+        };
+        assert_eq!(
+            handle(&request("name=fern"), Some(&consent), &asks)
+                .await
+                .status(),
+            StatusCode::FORBIDDEN
+        );
+        assert_eq!(
+            handle(&request("name=two words"), Some(&consent), &asks)
+                .await
+                .status(),
+            StatusCode::BAD_REQUEST
+        );
+        let unreachable = reqwest::Client::new().post("http://127.0.0.1:1/");
+        assert!(!send_profile(unreachable).await);
+    }
+
+    #[tokio::test]
+    async fn a_preflight_opens_nothing_and_a_stopped_loop_says_so() {
+        let (asks, mut requests) = mpsc::unbounded_channel();
+        let request = |method| {
+            Request::builder()
+                .method(method)
+                .uri("/join")
+                .header("origin", ORIGIN)
+                .header("host", HOST)
+                .body(())
+                .expect("request")
+        };
+        assert_eq!(
+            handle(&request(Method::OPTIONS), None, &asks)
+                .await
+                .status(),
+            StatusCode::NO_CONTENT
+        );
+        assert_eq!(
+            handle(&request(Method::GET), None, &asks).await.status(),
+            StatusCode::BAD_REQUEST
+        );
+        assert!(requests.try_recv().is_err());
+        // The loop ends once nothing can ask it anything.
+        let dir = tempfile::tempdir().expect("dir");
+        let (unused, _) = mpsc::unbounded_channel();
+        let (closed, ended) = mpsc::unbounded_channel();
+        drop(closed);
+        answer(&board(dir.path()), &unused, ended, |_| {
+            std::future::ready(false)
+        })
+        .await;
+        drop(requests);
+        assert_eq!(
+            handle(&request(Method::POST), None, &asks).await.status(),
+            StatusCode::SERVICE_UNAVAILABLE
+        );
+    }
+
+    /// A vault that cannot be written shares nothing new.
+    #[tokio::test]
+    async fn a_failing_vault_stops_a_join() {
+        let dir = tempfile::tempdir().expect("dir");
+        let encryptor = std::sync::Arc::new(tokenmon_platform::secrets::FakeEncryptor::default());
+        let board = Board::open(
+            std::sync::Arc::new(tokenmon_platform::secrets::Vault::new(
+                dir.path(),
+                encryptor.clone(),
+            )),
+            std::sync::Arc::new(tokenmon_core::settings::SettingsFile::in_memory()),
+        );
+        board.open_standings();
+        let choice = JoinChoice {
+            nickname: String::new(),
+            include_today: true,
+            show_mix: false,
+        };
+        let never = |_| std::future::ready(false);
+        let seed = board.candidate().expect("seed");
+        encryptor.set_fail_protect(true);
+        assert_eq!(
+            join(&board, Some(&seed), &choice, &never).await,
+            JoinOutcome::KeyFailed
+        );
+        assert!(!board.sharing());
+        encryptor.set_fail_protect(false);
+        assert!(board.enable(true));
+        encryptor.set_fail_protect(true);
+        assert!(!board.rotate());
+        encryptor.set_fail_protect(false);
+        // A stored key that is not the consented one publishes nothing.
+        assert!(board.vault.set(
+            &format!("2026-12-01:{}", "cd".repeat(32)),
+            "tokenmon.leaderboard.v1"
+        ));
+        assert!(board.mix_request(true).is_none());
+        assert!(board.mix_request(false).is_some());
     }
 
     #[test]

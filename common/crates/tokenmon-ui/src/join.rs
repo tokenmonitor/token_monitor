@@ -6,7 +6,7 @@ use std::cell::RefCell;
 
 use slint::{ComponentHandle, ModelRc, VecModel};
 
-use crate::dialog::JoinWindow;
+pub use crate::dialog::JoinWindow;
 
 /// What the user chose on the sheet.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -130,10 +130,9 @@ pub fn open(
                 let _ = window.show();
                 return;
             }
-            let Ok(window) = build(&id, joined) else {
+            let Ok(window) = window(&id, joined, join, see_row) else {
                 return;
             };
-            wire(&window, join, see_row);
             if window.show().is_ok() {
                 *sheet = Some(window);
             }
@@ -142,17 +141,23 @@ pub fn open(
     .is_ok()
 }
 
-/// Creates the sheet for `id` without showing it.
+/// Creates the wired sheet for `id` without showing it.
 ///
 /// # Errors
 /// The windowing backend could not start.
-fn build(id: &str, joined: bool) -> Result<JoinWindow, slint::PlatformError> {
+pub fn window(
+    id: &str,
+    joined: bool,
+    join: impl Fn(JoinChoice, JoinReply) + 'static,
+    see_row: impl Fn() + 'static,
+) -> Result<JoinWindow, slint::PlatformError> {
     let window = JoinWindow::new()?;
     let icon = Identicon::of(id);
     window.set_cells(icon.model());
     window.set_tint(icon.tint());
     window.set_short_id(short_id(id).into());
     window.set_joined(joined);
+    wire(&window, join, see_row);
     Ok(window)
 }
 

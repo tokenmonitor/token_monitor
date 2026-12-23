@@ -9,7 +9,7 @@ use slint::ComponentHandle;
 
 /// The Slint dialog window component.
 pub use generated::DialogWindow;
-pub(crate) use generated::JoinWindow;
+pub use generated::JoinWindow;
 
 mod generated {
     #![allow(missing_docs, clippy::all, clippy::pedantic, clippy::restriction)]
