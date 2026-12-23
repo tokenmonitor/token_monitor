@@ -1,0 +1,20 @@
+// The leaderboard's pixel character for a public ID, as tokenmon.xyz draws it:
+// a mirrored 5 by 5 grid on a soft tile.
+export component Identicon inherits Rectangle {
+    /// Twenty-five cells, row by row; true is filled.
+    in property <[bool]> cells;
+    in property <color> tint;
+    width: 64px;
+    height: self.width;
+    border-radius: self.width * 0.3;
+    background: root.tint.with-alpha(12%);
+    accessible-role: image;
+    for filled[i] in root.cells: Rectangle {
+        property <length> cell: root.width / 7;
+        x: self.cell * (1 + Math.mod(i, 5));
+        y: self.cell * (1 + Math.floor(i / 5));
+        width: self.cell;
+        height: self.cell;
+        background: filled ? root.tint : transparent;
+    }
+}

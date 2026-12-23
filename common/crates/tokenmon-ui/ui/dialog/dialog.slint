@@ -2,6 +2,7 @@
 // Linux shell runs it in its own process (`tokenmon --dialog ...`) where a
 // native message box does not exist; every string arrives translated.
 import { Button, Palette } from "std-widgets.slint";
+export { JoinWindow } from "join.slint";
 
 export component DialogWindow inherits Window {
     in property <string> heading;
