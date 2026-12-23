@@ -184,8 +184,8 @@ fn status(response: &str) -> &str {
     response.lines().next().unwrap_or("")
 }
 
-/// The listener answers preflights and refuses everything else, only while
-/// sharing is on, and rebinds when sharing is switched back on.
+/// The listener takes join requests at any time, nickname proposals only while
+/// sharing is on, and refuses everything else.
 #[tokio::test]
 async fn handoff_listener_follows_consent_and_refuses_strangers() {
     let dir = tempfile::tempdir().expect("dir");
@@ -199,13 +199,19 @@ async fn handoff_listener_follows_consent_and_refuses_strangers() {
     let bound = addr.clone();
     let task = tokio::spawn(async move { watch_on(&watcher, &bound).await });
 
-    assert!(
-        TcpStream::connect(&addr).await.is_err(),
-        "no consent, no listener"
-    );
-    assert!(board.enable(true));
     let preflight =
         format!("OPTIONS /nickname HTTP/1.1\r\nHost: {HOST}\r\nOrigin: {ORIGIN}\r\n\r\n");
+    let join = format!(
+        "POST /join HTTP/1.1\r\nHost: {HOST}\r\nOrigin: {ORIGIN}\r\nContent-Length: 0\r\n\r\n"
+    );
+    tokio::time::sleep(Duration::from_millis(100)).await;
+    assert!(status(&exchange(&addr, &preflight).await).contains("403"));
+    assert!(status(&exchange(&addr, &join).await).contains("202"));
+    let strange_join = join.replace(ORIGIN, "https://evil.example");
+    assert!(status(&exchange(&addr, &strange_join).await).contains("403"));
+    assert!(!board.status().0, "asking to join is not consent");
+    assert!(board.enable(true));
+    tokio::time::sleep(Duration::from_millis(100)).await;
     let response = exchange(&addr, &preflight).await;
     assert!(status(&response).contains("204"), "{response}");
     assert!(
@@ -253,10 +259,11 @@ async fn handoff_listener_follows_consent_and_refuses_strangers() {
     assert!(board.enable(false));
     tokio::time::sleep(Duration::from_millis(100)).await;
     assert!(
-        TcpStream::connect(&addr).await.is_err(),
+        status(&exchange(&addr, &preflight).await).contains("403"),
         "consent withdrawn"
     );
     assert!(board.enable(true));
+    tokio::time::sleep(Duration::from_millis(100)).await;
     assert!(status(&exchange(&addr, &preflight).await).contains("204"));
     task.abort();
 }
