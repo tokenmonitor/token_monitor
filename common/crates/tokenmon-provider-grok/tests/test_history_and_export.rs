@@ -12,7 +12,7 @@ use common::{clock_at, utc};
 use std::fs;
 use tempfile::TempDir;
 use tokenmon_provider_grok::export::{
-    CSV_HEADER, ExportFormat, csv_escape, export, export_csv, swift_double_description,
+    CSV_HEADER, ExportFormat, csv_escape, export, export_csv, percent_text,
 };
 use tokenmon_provider_grok::history::{
     FileBacking, GrokHistoryStore, HISTORY_FILE_NAME, RECENT_CAP,
@@ -241,7 +241,7 @@ fn export_fixture() -> Vec<WeeklyUsageSnapshot> {
     ]
 }
 
-/// CSV has the header, no trailing newline, and Swift-style number text.
+/// CSV has the header, no trailing newline, and fixed number text.
 #[test]
 fn test_export_csv_contains_header_and_products() {
     let csv = export_csv(&export_fixture());
@@ -302,9 +302,9 @@ fn test_export_json_round_trip() {
     assert_eq!(ExportFormat::Csv.default_file_name(), "grok-usage.csv");
 }
 
-/// Swift `Double.description` conventions.
+/// The number text keeps one decimal and pads exponents.
 #[test]
-fn test_swift_double_description() {
+fn test_percent_text() {
     for (value, text) in [
         (25.0, "25.0"),
         (0.1, "0.1"),
@@ -314,7 +314,7 @@ fn test_swift_double_description() {
         (1e-5, "1e-05"),
         (1.5e-7, "1.5e-07"),
     ] {
-        assert_eq!(swift_double_description(value), text);
+        assert_eq!(percent_text(value), text);
     }
 }
 

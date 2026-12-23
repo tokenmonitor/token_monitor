@@ -58,18 +58,18 @@ fn iso(at: DateTime<Utc>) -> String {
     at.to_rfc3339_opts(SecondsFormat::Secs, true)
 }
 
-/// Swift's `Double.description`: shortest round-trip digits, at least one
+/// A number as the CSV writes it: shortest round-trip digits, at least one
 /// decimal for integral values, exponent form for tiny values.
 ///
 /// # Examples
 ///
 /// ```
-/// use tokenmon_provider_grok::export::swift_double_description;
-/// assert_eq!(swift_double_description(25.0), "25.0");
-/// assert_eq!(swift_double_description(0.1), "0.1");
-/// assert_eq!(swift_double_description(1e-5), "1e-05");
+/// use tokenmon_provider_grok::export::percent_text;
+/// assert_eq!(percent_text(25.0), "25.0");
+/// assert_eq!(percent_text(0.1), "0.1");
+/// assert_eq!(percent_text(1e-5), "1e-05");
 /// ```
-pub fn swift_double_description(value: f64) -> String {
+pub fn percent_text(value: f64) -> String {
     if value == 0.0 {
         return "0.0".to_owned();
     }
@@ -105,7 +105,7 @@ fn csv_line(snap: &WeeklyUsageSnapshot) -> String {
     let products = snap
         .products
         .iter()
-        .map(|p| format!("{}:{}", p.id, swift_double_description(p.percent_of_pool)))
+        .map(|p| format!("{}:{}", p.id, percent_text(p.percent_of_pool)))
         .collect::<Vec<_>>()
         .join("|");
     let resets = snap.resets_at.map(iso).unwrap_or_default();
