@@ -8,7 +8,7 @@ pub fn epoch_secs(at: DateTime<Utc>) -> f64 {
 }
 
 /// `Date(timeIntervalSince1970:)`: `None` for NaN, infinities and instants
-/// chrono cannot represent (Swift would carry them; no UI can show them).
+/// chrono cannot represent (no UI can show them).
 ///
 /// # Examples
 ///

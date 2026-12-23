@@ -521,12 +521,12 @@ impl ProviderUsagePoller for OpenCodeUsagePoller {
     }
 
     fn headline_resets_at(&self) -> Option<DateTime<Utc>> {
-        // Swift `headlineResetsAt` is `nil`: the Overview card takes the
-        // monthly window's own reset, never a weekly fallback.
+        // The Overview card takes the monthly window's own reset, never a
+        // weekly fallback.
         None
     }
 
-    /// Swift `openCodeUsageCard`: the monthly window's own reset, never a
+    /// The monthly window's own reset, never a
     /// weekly fallback (the percent falls back, the caption does not).
     fn overview_resets_at(&self) -> Option<DateTime<Utc>> {
         self.state()

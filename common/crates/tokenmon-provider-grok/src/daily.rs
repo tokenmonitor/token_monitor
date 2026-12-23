@@ -333,8 +333,8 @@ fn day_bar(day_start: DateTime<Utc>, samples: &WeekSamples<'_>, cal: &dyn DayCal
         return bar;
     }
     let day_cumulative = day_snapshot.used_percent;
-    // The day's own products, even when empty (Swift's optional chaining
-    // never falls through to the current snapshot once the day has a sample).
+    // The day's own products, even when empty: a day with a sample never
+    // falls through to the current snapshot.
     let products: &[ProductUsage] = &day_snapshot.products;
     let previous_products: &[ProductUsage] = prev_snapshot.map_or(&[], |s| &s.products);
 

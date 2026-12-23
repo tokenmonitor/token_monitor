@@ -286,7 +286,7 @@ pub struct DayHourlyUsage {
     /// current local day before recording: a stored value goes stale at
     /// local midnight until the next poll rebuilds it.
     pub day: NaiveDate,
-    /// Instant of local midnight starting [`Self::day`] (Swift `dayStart`).
+    /// Instant of local midnight starting [`Self::day`].
     pub day_start: DateTime<Utc>,
     /// Always 24 entries.
     pub hours: Vec<HourUsage>,

@@ -348,7 +348,7 @@ pub fn opencode_source(poller: &Arc<OpenCodeUsagePoller>) -> ViewSource {
             .windows
             .iter()
             .find(|w| w.kind == WindowKind::Monthly);
-        // Swift `monthlyUsedPercent`: monthly, else weekly, else 0.
+        // Monthly, else weekly, else 0.
         let used = monthly
             .or_else(|| {
                 snapshot

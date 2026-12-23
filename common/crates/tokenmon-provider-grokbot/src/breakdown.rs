@@ -62,7 +62,7 @@ impl GrokbotUsageSource {
         }
     }
 
-    /// The stable lowercase name (the Swift raw value).
+    /// The stable lowercase name.
     pub fn raw_value(self) -> &'static str {
         match self {
             Self::User => "user",

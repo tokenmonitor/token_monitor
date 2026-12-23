@@ -61,7 +61,7 @@ pub struct OverviewCardVm {
     pub fraction: f64,
     /// Fill color.
     pub color: Srgb,
-    /// Caption line, drawn in the tertiary colour like Swift's reset caption.
+    /// Caption line, drawn in the tertiary colour.
     pub caption: Option<String>,
     /// What to do to last the period, under the reset caption. Absent when
     /// the limit is already reached (the reset caption says it).

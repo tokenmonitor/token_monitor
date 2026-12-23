@@ -19,7 +19,7 @@ pub const HOURS: usize = 24;
 ///
 /// The raw strings are persisted in the history file and must never change.
 /// `Ord` follows the raw string so JSON maps keyed by series come out in the
-/// same sorted-key order Swift's `.sortedKeys` produced.
+/// same sorted-key order as the persisted files.
 ///
 /// # Examples
 ///

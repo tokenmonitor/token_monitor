@@ -59,7 +59,7 @@ const MAX_TALLIES: usize = 4;
 /// Directory depth cap for the transcript walk.
 const MAX_WALK_DEPTH: usize = 64;
 /// Bytes before the saved offset re-read to confirm the file was only
-/// appended to (a superset of the Swift one-byte newline check).
+/// appended to.
 const TAIL_CHECK_BYTES: usize = 64;
 /// Whole lines are parsed in batches of about this many bytes.
 pub const BATCH_BYTES: usize = 1 << 20;

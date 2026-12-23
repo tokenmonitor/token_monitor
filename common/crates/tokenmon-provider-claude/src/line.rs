@@ -66,7 +66,7 @@ struct TranscriptCacheCreation {
 const USAGE_MARKER: &[u8] = b"\"usage\"";
 
 /// A non-negative token count, 0 for missing/NaN/infinite/non-positive.
-/// Saturates at `i64::MAX` (Swift would trap there).
+/// Saturates at `i64::MAX`.
 fn count(v: Option<f64>) -> i64 {
     match v {
         Some(x) if x.is_finite() && x > 0.0 => x as i64,

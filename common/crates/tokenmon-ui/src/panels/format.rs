@@ -113,8 +113,7 @@ pub fn exhausted_reset_caption(at: Option<DateTime<Utc>>, now: DateTime<Utc>) ->
     caption
 }
 
-/// Relative reset wording matching SwiftUI's
-/// `date.formatted(.relative(presentation: .named))`, prefixed with `Resets `.
+/// Relative reset wording in the style of "in 3 days", prefixed with `Resets `.
 ///
 /// The value is rounded half-up to the nearest whole unit and the unit is the
 /// largest whose rounded value still fits: seconds below a minute, minutes

@@ -312,8 +312,7 @@ impl GrokUsagePoller {
     }
 }
 
-/// Clears displayed state on session events (Swift `GrokUsagePoller.init`
-/// sinks): sign-out drops the snapshot; a different account also drops the
+/// Clears displayed state on session events: sign-out drops the snapshot; a different account also drops the
 /// hourly activity so the old account's hours never merge into the new one's.
 struct SessionEvents {
     state: Arc<Mutex<State>>,

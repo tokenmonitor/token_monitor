@@ -300,7 +300,7 @@ impl ChatGptPoller {
         state.budget_reference_now = Some(fresh.fetched_at);
     }
 
-    /// One refresh (the body of Swift `performRefresh`): gating, the guarded
+    /// One refresh: gating, the guarded
     /// fetch and the publish step.
     ///
     /// Skips when the provider is disabled or a refresh is running. Without a

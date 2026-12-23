@@ -1,5 +1,5 @@
 //! Calendar months of the Claude Code ledger and how much of one the ledger
-//! covers (Swift `ClaudeUsageMonth`, `ClaudeMonthCoverage`).
+//! covers.
 
 use chrono::{DateTime, Datelike, FixedOffset, NaiveDate, Utc};
 use tokenmon_core::usage::DayKey;

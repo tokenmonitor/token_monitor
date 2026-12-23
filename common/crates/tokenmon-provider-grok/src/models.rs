@@ -133,8 +133,7 @@ impl ProductCatalog {
 
     /// Stable sort into display order, ties broken by id.
     ///
-    /// Swift's tie order for unknown ids is nondeterministic; the port is
-    /// deterministic (spec section 4, divergence 3).
+    /// The order is deterministic for unknown ids too.
     pub fn sort_for_display(products: &mut [ProductUsage]) {
         products.sort_by(|a, b| {
             Self::display_index(&a.id)
@@ -161,8 +160,7 @@ impl ProductCatalog {
     }
 
     /// `products` ordered most used first; ties keep the canonical display
-    /// order, then the id (Swift's tie order for unknown ids is
-    /// nondeterministic; the port is deterministic).
+    /// order, then the id.
     ///
     /// # Examples
     ///
@@ -312,7 +310,7 @@ impl ProductUsage {
 }
 
 /// Serde adapter for dates stored as seconds since 2001-01-01T00:00:00Z
-/// (Swift's default `JSONEncoder` `Date` strategy).
+/// (the Apple reference date, used by the persisted history).
 pub mod apple_date {
     use chrono::{DateTime, Utc};
     use serde::{Deserialize, Deserializer, Serializer};

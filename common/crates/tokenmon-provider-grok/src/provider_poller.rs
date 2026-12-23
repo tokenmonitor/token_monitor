@@ -61,8 +61,7 @@ impl GrokProviderPoller {
             async move {
                 match weak.upgrade() {
                     // Gate every refresh (timer, refresh_now, sign-in
-                    // completion) on the setting, like Swift's
-                    // `isProviderEnabled(.grok)` check.
+                    // completion) on the setting.
                     Some(_) if !enabled_source().is_provider_enabled(ProviderId::Grok) => {
                         PollOutcome::Skipped
                     }

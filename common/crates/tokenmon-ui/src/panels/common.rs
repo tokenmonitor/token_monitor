@@ -32,8 +32,7 @@ pub mod geometry {
 /// Wall-clock inputs for display: "now" and the local calendar.
 ///
 /// The calendar resolves the UTC offset per instant, so a reset caption on
-/// the far side of a DST change uses the offset in effect at the reset, as
-/// Swift's `TimeZone.current` does.
+/// the far side of a DST change uses the offset in effect at the reset.
 #[derive(Debug, Clone, Copy)]
 pub struct PanelContext<'a> {
     /// Current instant (from the injected clock).
@@ -534,15 +533,13 @@ pub struct ModelRowVm {
     /// Floating label shown while the row is hovered (Claude's models).
     pub hover: Option<HoverCardVm>,
     /// Logo key (`Logos.image`) of the company behind the model, drawn in a
-    /// round badge before the name like Swift's `ModelCompanyLogo`; `None`
+    /// round badge before the name; `None`
     /// draws no badge.
     pub logo: Option<&'static str>,
 }
 
-/// The logo key of the company behind a model name or id, port of Swift
-/// `ModelCompany.forModelID(_:)`. Companies without an asset (Muse, unknown)
-/// return `None`: Swift draws a lettered circle for them, which this port does
-/// not.
+/// The logo key of the company behind a model name or id. Companies without
+/// an asset (Muse, unknown) return `None` and get no badge.
 ///
 /// ```
 /// use tokenmon_ui::panels::common::company_logo_key;
@@ -600,7 +597,7 @@ impl HoverTotalVm {
 }
 
 /// A floating hover label's text: the daily bars and the Claude model rows
-/// both fill it, so every label looks the same (Swift `HoverLabelCard`).
+/// both fill it, so every label looks the same.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct HoverCardVm {
     /// First line naming what it describes.
@@ -1032,8 +1029,7 @@ fn footer(
 /// Smallest weekly-pool percent a Grok day must exceed to draw a bar.
 const GROK_MIN_DAY_PERCENT: f64 = 0.05;
 
-/// Grok's week range, abbreviated on both ends: `Nov 3 – Nov 9`
-/// (`GrokModels.swift` `rangeLabel`).
+/// Grok's week range, abbreviated on both ends: `Nov 3 – Nov 9`.
 ///
 /// ```
 /// use chrono::NaiveDate;

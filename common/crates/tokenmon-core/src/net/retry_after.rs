@@ -10,7 +10,7 @@ pub const MAX_RETRY_AFTER_SECS: f64 = 3600.0;
 ///
 /// 1. Surrounding whitespace is trimmed; empty gives `None`.
 /// 2. A value that parses as a float (including `inf`, `infinity`, exponents and
-///    a leading sign, like Swift's `Double(String)`) is clamped to the range;
+///    a leading sign) is clamped to the range;
 ///    NaN gives `None`.
 /// 3. Otherwise an HTTP date (`Wed, 21 Oct 2015 07:28:00 GMT`) gives
 ///    `date - now` clamped to the range; anything else gives `None`.
