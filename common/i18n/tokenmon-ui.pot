@@ -43,7 +43,7 @@ msgstr ""
 msgid "Accounts"
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard.rs:737
+#: common/crates/tokenmon-app/src/leaderboard.rs:743
 msgid "Active days"
 msgstr ""
 
@@ -123,7 +123,7 @@ msgstr ""
 msgid "Bot to Bot"
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard.rs:736
+#: common/crates/tokenmon-app/src/leaderboard.rs:742
 msgid "Busiest day"
 msgstr ""
 
@@ -259,7 +259,7 @@ msgstr ""
 msgid "Could not start the embedded browser: {}"
 msgstr ""
 
-#: common/crates/tokenmon-app/src/settings_host.rs:490 common/crates/tokenmon-ui/src/settings/view_model.rs:308
+#: common/crates/tokenmon-app/src/settings_host.rs:485 common/crates/tokenmon-ui/src/settings/view_model.rs:308
 msgid "Could not write the export: {}"
 msgstr ""
 
@@ -531,7 +531,7 @@ msgstr ""
 msgid "Key limit"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/join.rs:203 common/crates/tokenmon-ui/ui/settings/settings.slint:1072
+#: common/crates/tokenmon-ui/src/join.rs:208 common/crates/tokenmon-ui/ui/settings/settings.slint:1072
 msgid "Key operation failed"
 msgstr ""
 
@@ -559,7 +559,7 @@ msgstr ""
 msgid "Leaderboard"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/join.rs:200 common/crates/tokenmon-ui/src/settings/bind.rs:434 common/crates/tokenmon-ui/src/settings/bind.rs:523 common/crates/tokenmon-ui/ui/settings/settings.slint:1049
+#: common/crates/tokenmon-ui/src/join.rs:205 common/crates/tokenmon-ui/src/settings/bind.rs:434 common/crates/tokenmon-ui/src/settings/bind.rs:523 common/crates/tokenmon-ui/ui/settings/settings.slint:1049
 msgid "Leaderboard unavailable"
 msgstr ""
 
@@ -751,7 +751,7 @@ msgstr ""
 msgid "No session cookies found. Finish signing in, then click Capture Session."
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard.rs:731 common/crates/tokenmon-ui/src/panels/common.rs:229 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:427 common/crates/tokenmon-ui/src/settings/bind.rs:432
+#: common/crates/tokenmon-app/src/leaderboard.rs:737 common/crates/tokenmon-ui/src/panels/common.rs:229 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:427 common/crates/tokenmon-ui/src/settings/bind.rs:432
 msgid "No usage data yet."
 msgstr ""
 
@@ -883,7 +883,7 @@ msgstr ""
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard.rs:755
+#: common/crates/tokenmon-app/src/leaderboard.rs:761
 msgid "Percentile"
 msgstr ""
 
@@ -907,7 +907,7 @@ msgstr ""
 msgid "Public nickname"
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard/handoff.rs:248 common/crates/tokenmon-ui/ui/settings/settings.slint:1044
+#: common/crates/tokenmon-app/src/leaderboard/handoff.rs:249 common/crates/tokenmon-ui/ui/settings/settings.slint:1044
 msgid "Publish nickname?"
 msgstr ""
 
@@ -947,7 +947,7 @@ msgstr ""
 msgid "Remaining"
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard/handoff.rs:246 common/crates/tokenmon-ui/ui/settings/settings.slint:1044
+#: common/crates/tokenmon-app/src/leaderboard/handoff.rs:247 common/crates/tokenmon-ui/ui/settings/settings.slint:1044
 msgid "Remove public nickname?"
 msgstr ""
 
@@ -1131,7 +1131,7 @@ msgstr ""
 msgid "Settings…"
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard.rs:619 common/crates/tokenmon-app/tests/test_leaderboard_flows.rs:310
+#: common/crates/tokenmon-app/src/leaderboard.rs:625 common/crates/tokenmon-app/tests/test_leaderboard_flows.rs:310
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr ""
 
@@ -1615,7 +1615,7 @@ msgstr ""
 msgid "Total spent"
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard.rs:735 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:193 common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:219 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:233
+#: common/crates/tokenmon-app/src/leaderboard.rs:741 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:193 common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:219 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:233
 msgid "Total tokens"
 msgstr ""
 
