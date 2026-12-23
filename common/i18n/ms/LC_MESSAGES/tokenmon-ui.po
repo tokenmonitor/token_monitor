@@ -1475,3 +1475,15 @@ msgstr "— Mingguan"
 
 msgid "← Back"
 msgstr "← Kembali"
+
+msgid "Allowance left"
+msgstr "Masih ada kuota"
+
+msgid "No allowance left"
+msgstr "Tiada kuota lagi"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Tunjukkan tanda semak dan pangkah dalam Ramalan"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Dalam Ramalan, tanda semak hijau menandakan setiap hari akan datang yang masih ada kuota dan pangkah merah setiap hari yang tiada lagi."

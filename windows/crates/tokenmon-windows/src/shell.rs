@@ -335,10 +335,16 @@ impl Ui {
             provider,
         );
         let pill = UpdatePillVm::from_state(&self.updates.checker.state());
+        let checks = self.app.settings.snapshot().forecast_checks;
+        // A matching view means the window already exists, so asking for it
+        // here creates nothing.
         if !reveal
             && self.last_view.borrow().as_ref() == Some(&view)
             && *self.rows.borrow() == rows
             && *self.last_pill.borrow() == pill
+            && self
+                .panel_window()
+                .is_some_and(|w| w.forecast_checks() == checks)
         {
             return;
         }
@@ -348,6 +354,7 @@ impl Ui {
         if let PanelView::Overview(vm) = &view {
             self.cards.borrow_mut().clone_from(&vm.cards);
         }
+        window.set_forecast_checks(checks);
         window.apply(&view, &rows);
         window.set_update_pill(pill.as_ref());
         *self.last_pill.borrow_mut() = pill;

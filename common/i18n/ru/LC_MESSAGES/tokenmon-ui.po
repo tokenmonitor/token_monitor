@@ -1475,3 +1475,15 @@ msgstr "— Неделя"
 
 msgid "← Back"
 msgstr "← Назад"
+
+msgid "Allowance left"
+msgstr "Лимит остался"
+
+msgid "No allowance left"
+msgstr "Лимита не осталось"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Показывать галочки и крестики в прогнозе"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "В прогнозе зелёная галочка отмечает каждый предстоящий день, в котором ещё остался лимит, а красный крестик — каждый день, в котором его нет."

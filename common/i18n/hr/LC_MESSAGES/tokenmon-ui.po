@@ -1475,3 +1475,15 @@ msgstr "— Tjedno"
 
 msgid "← Back"
 msgstr "← Natrag"
+
+msgid "Allowance left"
+msgstr "Preostalo je limita"
+
+msgid "No allowance left"
+msgstr "Nema preostalog limita"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Prikaži kvačice i križiće u prognozi"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "U prognozi zelena kvačica označava svaki nadolazeći dan kojem je još preostalo limita, a crveni križić svaki dan bez njega."

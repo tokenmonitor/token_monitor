@@ -1475,3 +1475,15 @@ msgstr "— Viikoittain"
 
 msgid "← Back"
 msgstr "← Takaisin"
+
+msgid "Allowance left"
+msgstr "Kiintiötä jäljellä"
+
+msgid "No allowance left"
+msgstr "Kiintiötä ei ole jäljellä"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Näytä ennusteessa valintamerkit ja rastit"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Ennusteessa vihreä valintamerkki osoittaa jokaisen tulevan päivän, jolla on vielä kiintiötä, ja punainen rasti jokaisen päivän, jolla sitä ei ole."

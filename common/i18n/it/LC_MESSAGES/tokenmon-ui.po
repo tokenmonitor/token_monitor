@@ -1475,3 +1475,15 @@ msgstr "— Settimanale"
 
 msgid "← Back"
 msgstr "← Indietro"
+
+msgid "Allowance left"
+msgstr "Quota rimasta"
+
+msgid "No allowance left"
+msgstr "Nessuna quota rimasta"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Mostra spunte e croci nella previsione"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Nella previsione, una spunta verde segna ogni giorno a venire che ha ancora quota e una croce rossa ogni giorno che non ne ha più."

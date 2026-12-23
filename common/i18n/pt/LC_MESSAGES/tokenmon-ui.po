@@ -1475,3 +1475,15 @@ msgstr "— Semanal"
 
 msgid "← Back"
 msgstr "← Voltar"
+
+msgid "Allowance left"
+msgstr "Ainda há cota"
+
+msgid "No allowance left"
+msgstr "Sem cota restante"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Mostrar visto e X na previsão"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Na previsão, um visto verde marca cada dia seguinte que ainda tem cota e um X vermelho cada dia que não tem mais."

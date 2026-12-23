@@ -1475,3 +1475,15 @@ msgstr "— Haftalık"
 
 msgid "← Back"
 msgstr "← Geri"
+
+msgid "Allowance left"
+msgstr "Kota kaldı"
+
+msgid "No allowance left"
+msgstr "Kota kalmadı"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Tahminde onay ve çarpı işaretlerini göster"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Tahminde yeşil onay işareti hâlâ kotası kalan her gelecek günü, kırmızı çarpı ise kotası kalmayan her günü gösterir."

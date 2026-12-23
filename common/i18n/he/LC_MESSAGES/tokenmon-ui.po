@@ -1475,3 +1475,15 @@ msgstr "— שבועי"
 
 msgid "← Back"
 msgstr "← חזרה"
+
+msgid "Allowance left"
+msgstr "נותרה מכסה"
+
+msgid "No allowance left"
+msgstr "לא נותרה מכסה"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "הצגת סימני וי ואיקס בתחזית"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "בתחזית, וי ירוק מסמן כל יום קרוב שעדיין נותרה בו מכסה, ואיקס אדום כל יום שלא נותר בו דבר."

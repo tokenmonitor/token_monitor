@@ -142,6 +142,8 @@ pub struct SettingsSnapshot {
     pub theme_preference: ThemePreference,
     /// `appLanguage`: a language code, or empty to follow the system.
     pub language: String,
+    /// `forecastChecks`: checks and crosses on the Forecast's days ahead.
+    pub forecast_checks: bool,
 }
 
 impl Default for SettingsSnapshot {
@@ -163,6 +165,7 @@ impl Default for SettingsSnapshot {
             selected_provider: ProviderId::Grok,
             theme_preference: ThemePreference::System,
             language: String::new(),
+            forecast_checks: false,
         }
     }
 }
@@ -189,6 +192,8 @@ pub enum SettingsChange {
     ShowSelectedProviderOnly(bool),
     /// "Check automatically".
     ChecksForUpdates(bool),
+    /// "Show checks and crosses in the Forecast".
+    ForecastChecks(bool),
     /// "Appearance": System, Light or Dark.
     ThemePreference(ThemePreference),
     /// The language picked in Settings (empty: follow the system).

@@ -1475,3 +1475,15 @@ msgstr "— Тиждень"
 
 msgid "← Back"
 msgstr "← Назад"
+
+msgid "Allowance left"
+msgstr "Ліміт залишився"
+
+msgid "No allowance left"
+msgstr "Ліміту не залишилося"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Показувати галочки й хрестики в прогнозі"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "У прогнозі зелена галочка позначає кожен наступний день, у якому ще залишився ліміт, а червоний хрестик — кожен день, у якому його немає."

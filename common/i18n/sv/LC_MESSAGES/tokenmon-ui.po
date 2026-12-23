@@ -1475,3 +1475,15 @@ msgstr "— Veckovis"
 
 msgid "← Back"
 msgstr "← Tillbaka"
+
+msgid "Allowance left"
+msgstr "Kvot kvar"
+
+msgid "No allowance left"
+msgstr "Ingen kvot kvar"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Visa bockar och kryss i prognosen"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "I prognosen markerar en grön bock varje kommande dag som fortfarande har kvot kvar och ett rött kryss varje dag utan."

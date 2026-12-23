@@ -1475,3 +1475,15 @@ msgstr "— Vikulega"
 
 msgid "← Back"
 msgstr "← Til baka"
+
+msgid "Allowance left"
+msgstr "Kvóti eftir"
+
+msgid "No allowance left"
+msgstr "Enginn kvóti eftir"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Sýna hök og krossa í spánni"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Í spánni merkir grænt hak hvern komandi dag sem á enn kvóta eftir og rauður kross hvern dag sem á engan."

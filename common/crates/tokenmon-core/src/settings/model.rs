@@ -191,11 +191,13 @@ pub enum SettingsKey {
     AppThemePreference,
     /// `appLanguage`.
     AppLanguage,
+    /// `forecastChecks`.
+    ForecastChecks,
 }
 
 impl SettingsKey {
     /// All keys.
-    pub const ALL: [Self; 16] = [
+    pub const ALL: [Self; 17] = [
         Self::ShowCategoriesInMenuBar,
         Self::MenuBarGraphProviders,
         Self::ShowSelectedProviderInMenuBar,
@@ -212,6 +214,7 @@ impl SettingsKey {
         Self::CollapsedPanelSections,
         Self::AppThemePreference,
         Self::AppLanguage,
+        Self::ForecastChecks,
     ];
 
     /// The JSON key.
@@ -233,6 +236,7 @@ impl SettingsKey {
             Self::CollapsedPanelSections => "collapsedPanelSections",
             Self::AppThemePreference => "appThemePreference",
             Self::AppLanguage => "appLanguage",
+            Self::ForecastChecks => "forecastChecks",
         }
     }
 
@@ -262,6 +266,7 @@ impl SettingsKey {
             }
             Self::AppThemePreference => s.theme_preference.as_str().into(),
             Self::AppLanguage => s.language.as_str().into(),
+            Self::ForecastChecks => s.forecast_checks.into(),
         }
     }
 }
@@ -332,6 +337,9 @@ pub struct Settings {
     /// Language code from [`crate::i18n::LOCALES`], or empty to follow the
     /// system language.
     pub language: String,
+    /// The Daily Budget Forecast marks each day ahead with a check while some
+    /// of its allowance is left and a cross once none is. Opt-in.
+    pub forecast_checks: bool,
 }
 
 fn usage_set() -> BTreeSet<ProviderId> {
@@ -369,6 +377,7 @@ impl Default for Settings {
             collapsed_panel_sections: BTreeSet::new(),
             theme_preference: ThemePreference::System,
             language: String::new(),
+            forecast_checks: false,
         }
     }
 }
@@ -503,6 +512,7 @@ impl Settings {
                 .and_then(crate::i18n::locale::code_for_tag)
                 .map(str::to_owned)
                 .unwrap_or_default(),
+            forecast_checks: read_bool(map, SettingsKey::ForecastChecks, false),
         }
     }
 

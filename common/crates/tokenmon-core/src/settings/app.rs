@@ -114,6 +114,14 @@ impl AppSettings {
         });
     }
 
+    /// Sets `forecastChecks`.
+    pub fn set_forecast_checks(&self, on: bool) {
+        self.mutate(|s| Settings {
+            forecast_checks: on,
+            ..s.clone()
+        });
+    }
+
     /// Sets `checksForUpdates`.
     pub fn set_checks_for_updates(&self, on: bool) {
         self.mutate(|s| Settings {

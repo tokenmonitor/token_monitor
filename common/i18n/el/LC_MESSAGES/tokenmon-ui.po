@@ -1475,3 +1475,15 @@ msgstr "— Εβδομαδιαίο"
 
 msgid "← Back"
 msgstr "← Πίσω"
+
+msgid "Allowance left"
+msgstr "Απομένει όριο"
+
+msgid "No allowance left"
+msgstr "Δεν απομένει όριο"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Εμφάνιση τικ και Χ στην Πρόβλεψη"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Στην Πρόβλεψη, ένα πράσινο τικ σημειώνει κάθε επόμενη ημέρα που έχει ακόμη όριο και ένα κόκκινο Χ κάθε ημέρα χωρίς."

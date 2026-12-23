@@ -1475,3 +1475,15 @@ msgstr "— 週間"
 
 msgid "← Back"
 msgstr "← 戻る"
+
+msgid "Allowance left"
+msgstr "割り当てが残っています"
+
+msgid "No allowance left"
+msgstr "割り当ては残っていません"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "予測にチェックとバツを表示"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "予測では、割り当てがまだ残っている今後の日に緑のチェック、残っていない日に赤のバツが付きます。"

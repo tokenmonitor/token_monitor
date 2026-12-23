@@ -1475,3 +1475,15 @@ msgstr "— კვირეული"
 
 msgid "← Back"
 msgstr "← უკან"
+
+msgid "Allowance left"
+msgstr "ლიმიტი დარჩენილია"
+
+msgid "No allowance left"
+msgstr "ლიმიტი აღარ დარჩა"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "პროგნოზში ნიშნებისა და ჯვრების ჩვენება"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "პროგნოზში მწვანე ნიშანი აღნიშნავს ყოველ მომავალ დღეს, რომელსაც ჯერ კიდევ აქვს ლიმიტი, ხოლო წითელი ჯვარი — ყოველ დღეს, რომელსაც აღარ აქვს."

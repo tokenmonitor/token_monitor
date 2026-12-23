@@ -1475,3 +1475,15 @@ msgstr "— Wekelijks"
 
 msgid "← Back"
 msgstr "← Terug"
+
+msgid "Allowance left"
+msgstr "Tegoed over"
+
+msgid "No allowance left"
+msgstr "Geen tegoed over"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Vinkjes en kruisjes tonen in de prognose"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "In de prognose markeert een groen vinkje elke komende dag met nog tegoed en een rood kruisje elke dag zonder."

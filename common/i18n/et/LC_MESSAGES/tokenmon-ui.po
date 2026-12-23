@@ -1475,3 +1475,15 @@ msgstr "— Nädalane"
 
 msgid "← Back"
 msgstr "← Tagasi"
+
+msgid "Allowance left"
+msgstr "Limiiti on alles"
+
+msgid "No allowance left"
+msgstr "Limiiti pole alles"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Näita prognoosis linnukesi ja riste"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Prognoosis märgib roheline linnuke iga tulevast päeva, kus limiiti on veel alles, ja punane rist iga päeva, kus seda pole."

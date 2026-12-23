@@ -1475,3 +1475,15 @@ msgstr "— Tygodniowo"
 
 msgid "← Back"
 msgstr "← Wstecz"
+
+msgid "Allowance left"
+msgstr "Pozostał limit"
+
+msgid "No allowance left"
+msgstr "Brak limitu"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Pokaż w prognozie znaczniki i krzyżyki"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "W prognozie zielony znacznik oznacza każdy nadchodzący dzień, w którym zostało jeszcze limitu, a czerwony krzyżyk każdy dzień, w którym nic nie zostało."

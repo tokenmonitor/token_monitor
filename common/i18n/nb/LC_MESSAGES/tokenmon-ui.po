@@ -1475,3 +1475,15 @@ msgstr "— Ukentlig"
 
 msgid "← Back"
 msgstr "← Tilbake"
+
+msgid "Allowance left"
+msgstr "Kvote igjen"
+
+msgid "No allowance left"
+msgstr "Ingen kvote igjen"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Vis haker og kryss i prognosen"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "I prognosen markerer en grønn hake hver kommende dag som fortsatt har kvote igjen, og et rødt kryss hver dag uten."

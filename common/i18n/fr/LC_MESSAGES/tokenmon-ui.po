@@ -1475,3 +1475,15 @@ msgstr "— Hebdomadaire"
 
 msgid "← Back"
 msgstr "← Retour"
+
+msgid "Allowance left"
+msgstr "Quota restant"
+
+msgid "No allowance left"
+msgstr "Plus de quota"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Afficher des coches et des croix dans la prévision"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Dans la prévision, une coche verte marque chaque jour à venir qui dispose encore de quota et une croix rouge chaque jour qui n’en a plus."

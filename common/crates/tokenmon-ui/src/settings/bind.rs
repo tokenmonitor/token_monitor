@@ -79,6 +79,7 @@ pub fn apply_screen(w: &SettingsWindow, s: &SettingsScreen) {
     w.set_launch_at_login(g.launch_at_login);
     w.set_desktop_menu(g.desktop_menu);
     w.set_checks_for_updates(g.checks_for_updates);
+    w.set_forecast_checks(g.forecast_checks);
     w.set_theme_index(g.theme_index);
     w.set_language_index(g.language_index);
     w.set_language_names(slint::ModelRc::new(slint::VecModel::from(
@@ -203,6 +204,8 @@ fn wire(w: &Rc<SettingsWindow>, vm: &Arc<SettingsViewModel>) {
         .set_desktop_menu(v));
     route!(w, vm, on_checks_for_updates_changed, |vm, v| vm
         .set_checks_for_updates(v));
+    route!(w, vm, on_forecast_checks_changed, |vm, v| vm
+        .set_forecast_checks(v));
     route!(w, vm, on_theme_changed, |vm, i| vm.set_theme_index(i));
     route!(w, vm, on_language_changed, |vm, i| vm.set_language_index(i));
     route!(w, vm, on_donate, |vm| vm.donate());

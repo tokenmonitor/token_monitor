@@ -1475,3 +1475,15 @@ msgstr "— Tedensko"
 
 msgid "← Back"
 msgstr "← Nazaj"
+
+msgid "Allowance left"
+msgstr "Omejitev še ostaja"
+
+msgid "No allowance left"
+msgstr "Omejitve ni več"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Pokaži kljukice in križce v napovedi"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "V napovedi zelena kljukica označi vsak prihodnji dan, ki mu še ostaja omejitve, rdeč križec pa vsak dan brez nje."

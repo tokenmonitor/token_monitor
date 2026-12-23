@@ -1475,3 +1475,15 @@ msgstr "— Седмично"
 
 msgid "← Back"
 msgstr "← Назад"
+
+msgid "Allowance left"
+msgstr "Остава лимит"
+
+msgid "No allowance left"
+msgstr "Не остава лимит"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Показване на отметки и кръстчета в прогнозата"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "В прогнозата зелена отметка показва всеки предстоящ ден, в който още има лимит, а червено кръстче – всеки ден без такъв."

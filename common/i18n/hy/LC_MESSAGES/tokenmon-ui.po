@@ -1475,3 +1475,15 @@ msgstr "— Շաբաթական"
 
 msgid "← Back"
 msgstr "← Հետ"
+
+msgid "Allowance left"
+msgstr "Սահմանաչափը դեռ մնացել է"
+
+msgid "No allowance left"
+msgstr "Սահմանաչափ չի մնացել"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Ցույց տալ նշումներ և խաչեր կանխատեսումում"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Կանխատեսումում կանաչ նշումը ցույց է տալիս առաջիկա յուրաքանչյուր օր, որում դեռ սահմանաչափ է մնացել, իսկ կարմիր խաչը՝ այն օրերը, որոնցում ոչինչ չի մնացել։"

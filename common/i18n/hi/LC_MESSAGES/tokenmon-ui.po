@@ -1475,3 +1475,15 @@ msgstr "— साप्ताहिक"
 
 msgid "← Back"
 msgstr "← वापस"
+
+msgid "Allowance left"
+msgstr "कोटा बाकी है"
+
+msgid "No allowance left"
+msgstr "कोई कोटा बाकी नहीं"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "पूर्वानुमान में सही और क्रॉस के निशान दिखाएँ"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "पूर्वानुमान में हरा सही का निशान आने वाले हर उस दिन को दिखाता है जिसमें अभी कोटा बाकी है, और लाल क्रॉस उस हर दिन को जिसमें कुछ नहीं बचा।"

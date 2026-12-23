@@ -1475,3 +1475,15 @@ msgstr "— أسبوعيًا"
 
 msgid "← Back"
 msgstr "← رجوع"
+
+msgid "Allowance left"
+msgstr "يتبقى من الحصة"
+
+msgid "No allowance left"
+msgstr "لم يتبقَّ شيء من الحصة"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "إظهار علامات الصح والخطأ في التوقعات"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "في التوقعات، تُميّز علامة صح خضراء كل يوم قادم لا يزال فيه جزء من حصته، وعلامة خطأ حمراء كل يوم لم يتبقَّ فيه شيء."

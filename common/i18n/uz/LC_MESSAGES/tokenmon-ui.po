@@ -1475,3 +1475,15 @@ msgstr "— Haftalik"
 
 msgid "← Back"
 msgstr "← Orqaga"
+
+msgid "Allowance left"
+msgstr "Limit qoldi"
+
+msgid "No allowance left"
+msgstr "Limit qolmadi"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Prognozda belgi va xochlarni ko‘rsatish"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Prognozda yashil belgi limiti hali qolgan har bir kelgusi kunni, qizil xoch esa limiti qolmagan har bir kunni belgilaydi."

@@ -1475,3 +1475,15 @@ msgstr "— 每周"
 
 msgid "← Back"
 msgstr "← 返回"
+
+msgid "Allowance left"
+msgstr "仍有额度"
+
+msgid "No allowance left"
+msgstr "额度已用完"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "在预测中显示勾和叉"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "在预测中，绿色的勾标出仍有额度的未来日期，红色的叉标出额度已用完的日期。"

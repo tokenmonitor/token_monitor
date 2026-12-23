@@ -1475,3 +1475,15 @@ msgstr "— Wöchentlich"
 
 msgid "← Back"
 msgstr "← Zurück"
+
+msgid "Allowance left"
+msgstr "Kontingent übrig"
+
+msgid "No allowance left"
+msgstr "Kein Kontingent übrig"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Häkchen und Kreuze in der Prognose anzeigen"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "In der Prognose markiert ein grünes Häkchen jeden kommenden Tag, der noch Kontingent hat, und ein rotes Kreuz jeden Tag ohne."

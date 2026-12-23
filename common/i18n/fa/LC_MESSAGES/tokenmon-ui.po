@@ -1475,3 +1475,15 @@ msgstr "— هفتگی"
 
 msgid "← Back"
 msgstr "← بازگشت"
+
+msgid "Allowance left"
+msgstr "سهمیه باقی مانده"
+
+msgid "No allowance left"
+msgstr "سهمیه‌ای باقی نمانده"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "نمایش تیک و ضربدر در پیش‌بینی"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "در پیش‌بینی، تیک سبز هر روز پیش‌رو را که هنوز سهمیه دارد و ضربدر قرمز هر روزی را که سهمیه‌ای ندارد نشان می‌دهد."

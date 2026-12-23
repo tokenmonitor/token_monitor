@@ -89,6 +89,16 @@ impl PanelWindow {
         let _ = self.window.hide();
     }
 
+    /// Checks and crosses on the Forecast's days ahead (the `forecastChecks` setting).
+    pub fn set_forecast_checks(&self, on: bool) {
+        bridge::apply_forecast_checks(&self.window, on);
+    }
+
+    /// Whether the Forecast's checks and crosses are drawn.
+    pub fn forecast_checks(&self) -> bool {
+        bridge::forecast_checks(&self.window)
+    }
+
     /// Shows or hides the footer's update pill.
     pub fn set_update_pill(&self, pill: Option<&tokenmon_ui::panels::common::UpdatePillVm>) {
         bridge::apply_update_pill(&self.window, pill);

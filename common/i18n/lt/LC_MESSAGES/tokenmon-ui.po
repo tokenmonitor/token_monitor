@@ -1475,3 +1475,15 @@ msgstr "— Savaitės"
 
 msgid "← Back"
 msgstr "← Atgal"
+
+msgid "Allowance left"
+msgstr "Liko limito"
+
+msgid "No allowance left"
+msgstr "Limito neliko"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Rodyti prognozėje varneles ir kryželius"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Prognozėje žalia varnelė žymi kiekvieną būsimą dieną, kuriai dar liko limito, o raudonas kryželis – kiekvieną dieną, kuriai jo neliko."

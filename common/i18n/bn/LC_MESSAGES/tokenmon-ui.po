@@ -1475,3 +1475,15 @@ msgstr "— সাপ্তাহিক"
 
 msgid "← Back"
 msgstr "← পেছনে"
+
+msgid "Allowance left"
+msgstr "বরাদ্দ বাকি আছে"
+
+msgid "No allowance left"
+msgstr "কোনো বরাদ্দ বাকি নেই"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "পূর্বাভাসে টিক ও ক্রস চিহ্ন দেখান"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "পূর্বাভাসে সবুজ টিক চিহ্ন সামনের প্রতিটি দিন দেখায় যেখানে এখনও বরাদ্দ বাকি আছে, আর লাল ক্রস দেখায় যেখানে কিছুই বাকি নেই।"

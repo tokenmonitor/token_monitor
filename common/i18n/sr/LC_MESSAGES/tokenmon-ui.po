@@ -1475,3 +1475,15 @@ msgstr "— Недељно"
 
 msgid "← Back"
 msgstr "← Назад"
+
+msgid "Allowance left"
+msgstr "Има преосталог лимита"
+
+msgid "No allowance left"
+msgstr "Нема преосталог лимита"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Прикажи штиклирања и крстиће у прогнози"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "У прогнози зелено штиклирање означава сваки наредни дан коме је још остало лимита, а црвени крстић сваки дан без њега."

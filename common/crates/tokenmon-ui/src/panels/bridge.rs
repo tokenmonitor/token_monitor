@@ -328,6 +328,19 @@ fn frame_text<U>(p: &PanelVm<U>) -> (SharedString, SharedString) {
     )
 }
 
+/// Draws, or stops drawing, the Forecast's checks and crosses (the
+/// `forecastChecks` setting).
+pub fn apply_forecast_checks(w: &ui::PanelWindow, on: bool) {
+    use slint::ComponentHandle;
+    w.global::<ui::PanelChrome>().set_forecast_checks(on);
+}
+
+/// Whether the panel draws the Forecast's checks and crosses.
+pub fn forecast_checks(w: &ui::PanelWindow) -> bool {
+    use slint::ComponentHandle;
+    w.global::<ui::PanelChrome>().get_forecast_checks()
+}
+
 /// Renders the panel with the light or dark palette (`Theme.dark`).
 pub fn apply_theme(w: &ui::PanelWindow, theme: AppTheme) {
     use slint::ComponentHandle;

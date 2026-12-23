@@ -1475,3 +1475,15 @@ msgstr "— Săptămânal"
 
 msgid "← Back"
 msgstr "← Înapoi"
+
+msgid "Allowance left"
+msgstr "A mai rămas cotă"
+
+msgid "No allowance left"
+msgstr "Nu a mai rămas cotă"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Afișează bife și cruciulițe în prognoză"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "În prognoză, o bifă verde marchează fiecare zi următoare care mai are cotă, iar o cruciuliță roșie fiecare zi fără."

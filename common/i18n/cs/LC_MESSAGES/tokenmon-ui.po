@@ -1475,3 +1475,15 @@ msgstr "— Týdně"
 
 msgid "← Back"
 msgstr "← Zpět"
+
+msgid "Allowance left"
+msgstr "Zbývá limit"
+
+msgid "No allowance left"
+msgstr "Nezbývá žádný limit"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Zobrazit v předpovědi fajfky a křížky"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "V předpovědi zelená fajfka označí každý nadcházející den, kterému ještě zbývá limit, a červený křížek každý den, kterému nezbývá nic."

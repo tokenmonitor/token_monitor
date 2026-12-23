@@ -1475,3 +1475,15 @@ msgstr "— Hằng tuần"
 
 msgid "← Back"
 msgstr "← Quay lại"
+
+msgid "Allowance left"
+msgstr "Vẫn còn hạn mức"
+
+msgid "No allowance left"
+msgstr "Không còn hạn mức"
+
+msgid "Show checks and crosses in the Forecast"
+msgstr "Hiện dấu tích và dấu X trong Dự báo"
+
+msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
+msgstr "Trong Dự báo, dấu tích xanh đánh dấu mỗi ngày sắp tới vẫn còn hạn mức và dấu X đỏ đánh dấu mỗi ngày không còn."
