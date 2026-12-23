@@ -12,7 +12,7 @@ use std::{
     collections::BTreeMap,
     io::{Read, Write},
     path::Path,
-    sync::Arc,
+    sync::{Arc, OnceLock},
     time::Duration,
 };
 use tokenmon_core::settings::SettingsFile;
@@ -24,12 +24,15 @@ use zeroize::Zeroizing;
 
 const MINUTES: &str = "leaderboardReportMinutes";
 const ENABLED: &str = "leaderboardEnabled";
+const MIX: &str = "leaderboardShowMix";
 const ACCOUNT: &str = "tokenmon.leaderboard.v1";
 const BACKUP: &str = "tokenmon-ed25519-v1:";
 const DOMAIN: &[u8] = b"tokenmon.xyz/v1/stats\0";
 pub(crate) const STANDINGS_URL: &str = "https://tokenmon.xyz/leaderboard";
 const URL: &str = "https://tokenmon.xyz/api/v1/stats";
 type Seed = Zeroizing<[u8; 32]>;
+/// Opens a web address in the user's browser.
+type Opener = Box<dyn Fn(&str) + Send + Sync>;
 /// The active consent: the first UTC date that may be reported and the
 /// signing key. Created by [`Board`]; tests build one with [`Consent::new`].
 pub struct Consent {
@@ -53,6 +56,13 @@ pub struct Board {
     settings: Arc<SettingsFile>,
     interval: watch::Sender<u64>,
     changes: watch::Sender<Option<Arc<Consent>>>,
+    opener: OnceLock<Opener>,
+}
+
+/// The public ID of the key of `seed`, in full.
+fn public_id(seed: &Seed) -> Option<String> {
+    let key = Ed25519KeyPair::from_seed_unchecked(seed.as_ref()).ok()?;
+    Some(hex::encode(key.public_key()))
 }
 
 fn valid_name(name: &str) -> bool {
@@ -94,6 +104,7 @@ impl Board {
             vault,
             settings,
             changes: watch::channel(None).0,
+            opener: OnceLock::new(),
         };
         if this.settings.get(ENABLED) == Some(Value::Bool(true))
             && let Some((seed, first)) = this.record()
@@ -129,8 +140,7 @@ impl Board {
     pub fn status(&self) -> (bool, String) {
         let id = self
             .record()
-            .and_then(|(seed, _)| Ed25519KeyPair::from_seed_unchecked(seed.as_ref()).ok())
-            .map(|key| hex::encode(key.public_key()))
+            .and_then(|(seed, _)| public_id(&seed))
             .unwrap_or_default();
         (self.changes.borrow().is_some(), id)
     }
@@ -146,26 +156,97 @@ impl Board {
 
     /// Prepare a signed POST directly to the profile endpoint. Removal remains possible after opting out.
     pub fn profile_request(&self, nickname: &str) -> Option<reqwest::RequestBuilder> {
-        if !valid_name(nickname) {
+        self.signed_profile(Some(nickname), None)
+    }
+
+    /// Prepare a signed change of whether the model mix is public. Hiding it
+    /// remains possible after opting out. The nickname is left as it is.
+    pub fn mix_request(&self, show: bool) -> Option<reqwest::RequestBuilder> {
+        self.signed_profile(None, Some(show))
+    }
+
+    /// Prepare the profile sent on joining. An empty nickname leaves any
+    /// published name as it is.
+    pub fn join_request(&self, nickname: &str, show_mix: bool) -> Option<reqwest::RequestBuilder> {
+        self.signed_profile(Some(nickname).filter(|n| !n.is_empty()), Some(show_mix))
+    }
+
+    /// Sign a profile change with the stored key. Publishing a name or the
+    /// model mix needs active consent for that key; removing either does not.
+    fn signed_profile(
+        &self,
+        nickname: Option<&str>,
+        show_mix: Option<bool>,
+    ) -> Option<reqwest::RequestBuilder> {
+        if nickname.is_some_and(|name| !valid_name(name)) {
             return None;
         }
         let (seed, _) = self.record()?;
         let key = Ed25519KeyPair::from_seed_unchecked(seed.as_ref()).ok()?;
-        if !nickname.is_empty()
+        let publishes = nickname.is_some_and(|name| !name.is_empty()) || show_mix == Some(true);
+        if publishes
             && self.changes.borrow().as_ref()?.key.public_key().as_ref()
                 != key.public_key().as_ref()
         {
             return None;
         }
-        profile_post(&key, nickname)
+        profile_post(&key, nickname, show_mix)
     }
 
-    fn save(&self, seed: &Seed, enabled: bool) -> bool {
-        let first = if enabled {
-            (Utc::now().date_naive() + chrono::Days::new(1)).to_string()
+    /// Whether the stats service accepted a choice to show the model mix.
+    pub fn shows_mix(&self) -> bool {
+        self.settings.get(MIX) == Some(Value::Bool(true))
+    }
+
+    /// Remember the model mix choice once the stats service has accepted it.
+    pub fn record_mix(&self, show: bool) {
+        self.settings.set(MIX, Value::Bool(show));
+    }
+
+    /// The key to join with: the stored one, else a new one that is kept only
+    /// if the user joins.
+    fn candidate(&self) -> Option<Seed> {
+        self.record().map(|v| v.0).or_else(generate)
+    }
+
+    /// Start sharing under the key of `seed`, from today (UTC) if
+    /// `include_today`, else from tomorrow. While already sharing, nothing
+    /// changes.
+    fn join_with(&self, seed: &Seed, include_today: bool) -> bool {
+        if self.sharing() {
+            return true;
+        }
+        let today = Utc::now().date_naive();
+        let first = if include_today {
+            Some(today)
         } else {
-            String::new()
+            today.succ_opt()
         };
+        first.is_some() && self.save(seed, first)
+    }
+
+    /// Join the leaderboard with the stored or a new key. See
+    /// [`Board::sharing`] for the result.
+    pub fn join(&self, include_today: bool) -> bool {
+        self.candidate()
+            .is_some_and(|seed| self.join_with(&seed, include_today))
+    }
+
+    /// Set how web pages are opened. The first call wins.
+    pub fn set_opener(&self, open: impl Fn(&str) + Send + Sync + 'static) {
+        let _ = self.opener.set(Box::new(open));
+    }
+
+    fn open_standings(&self) {
+        if let Some(open) = self.opener.get() {
+            open(&self.standings_url());
+        }
+    }
+
+    /// Store the key with the first date it may report, `None` for not sharing.
+    fn save(&self, seed: &Seed, first: Option<NaiveDate>) -> bool {
+        let enabled = first.is_some();
+        let first = first.map(|date| date.to_string()).unwrap_or_default();
         let raw = Zeroizing::new(format!(
             "{first}:{}",
             Zeroizing::new(hex::encode(seed.as_ref())).as_str()
@@ -177,6 +258,22 @@ impl Board {
         self.changes.send_replace(consent(seed, &first));
         true
     }
+
+    /// The first date of consent given in Settings: the next full UTC day.
+    fn next_day(enabled: bool) -> Option<NaiveDate> {
+        Utc::now().date_naive().succ_opt().filter(|_| enabled)
+    }
+
+    /// Replace the key, keeping the switch. The model mix choice belongs to the
+    /// old key and is forgotten.
+    fn replace_key(&self, seed: &Seed) -> bool {
+        let saved = self.save(seed, Self::next_day(self.status().0));
+        if saved {
+            self.settings.remove(MIX);
+        }
+        saved
+    }
+
     /// Change consent without backfilling days before the switch was enabled.
     pub fn enable(&self, on: bool) -> bool {
         if on == self.changes.borrow().is_some() {
@@ -187,12 +284,12 @@ impl Board {
             self.stop();
             self.settings.remove(ENABLED);
         }
-        let seed = self.record().map(|v| v.0).or_else(generate);
-        seed.is_some_and(|s| self.save(&s, on))
+        self.candidate()
+            .is_some_and(|s| self.save(&s, Self::next_day(on)))
     }
     /// Start a different identity, preserving the switch.
     pub fn rotate(&self) -> bool {
-        generate().is_some_and(|s| self.save(&s, self.status().0))
+        generate().is_some_and(|s| self.replace_key(&s))
     }
     /// Export only the key into a new private file. Consent never travels.
     pub fn export(&self, path: &Path) -> bool {
@@ -220,7 +317,7 @@ impl Board {
                 .trim()
                 .strip_prefix(BACKUP)
                 .and_then(decode)
-                .is_some_and(|seed| self.save(&seed, self.status().0))
+                .is_some_and(|seed| self.replace_key(&seed))
     }
     pub(crate) fn stop(&self) {
         self.changes.send_replace(None);
@@ -265,8 +362,8 @@ impl Board {
         }
     }
 
-    /// Report with the real transport, and answer nickname proposals from the
-    /// website, until the board is dropped.
+    /// Report with the real transport, and answer the website's join requests
+    /// and nickname proposals, until the board is dropped.
     pub async fn run(&self, history: Arc<dyn HistoryAccess>) {
         tokio::join!(self.run_with(history, deliver), handoff::watch(self));
     }
@@ -340,8 +437,19 @@ fn batches(rows: &[TokenRow], first: NaiveDate, today: NaiveDate) -> Vec<(NaiveD
     out
 }
 
-fn profile_post(key: &Ed25519KeyPair, nickname: &str) -> Option<reqwest::RequestBuilder> {
-    let body = json!({"changed_ms":Utc::now().timestamp_millis(),"nickname":nickname}).to_string();
+fn profile_post(
+    key: &Ed25519KeyPair,
+    nickname: Option<&str>,
+    show_mix: Option<bool>,
+) -> Option<reqwest::RequestBuilder> {
+    let mut body = json!({"changed_ms":Utc::now().timestamp_millis()});
+    if let Some(nickname) = nickname {
+        body["nickname"] = json!(nickname);
+    }
+    if let Some(show) = show_mix {
+        body["show_mix"] = json!(show);
+    }
+    let body = body.to_string();
     Some(signed_post(
         &http_client().ok()?,
         key,
