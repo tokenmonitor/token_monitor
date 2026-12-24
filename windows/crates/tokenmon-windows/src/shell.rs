@@ -32,7 +32,7 @@ use tokenmon_platform_windows::notify::{AumidRegistration, windows::WinRtToastBa
 use tokenmon_platform_windows::power::windows::WindowsEventSource;
 use tokenmon_platform_windows::secrets::{DpapiEncryptor, register_owner_only_permissions};
 use tokenmon_platform_windows::shell::windows::{
-    MutexInstanceLock, PipeClient, PipeServer, WinRegistry, current_user_pipe_name,
+    MutexInstanceLock, PipeClient, PipeServer, WinRegistry, current_user_pipe_name, open_url,
 };
 use tokenmon_platform_windows::webauth::WindowsWebAuthHost;
 use tokenmon_provider_opencode::db::DataDirEnv;
@@ -146,15 +146,14 @@ fn now_and_clock() -> (DateTime<Utc>, &'static SystemClock) {
     (Utc::now(), &LOCAL_CLOCK)
 }
 
-/// Opens release pages in the default browser through Explorer.
-struct ExplorerOpener;
+/// Opens web pages in the default browser.
+struct BrowserOpener;
 
-impl UrlOpener for ExplorerOpener {
+impl UrlOpener for BrowserOpener {
     fn open(&self, url: &str) {
-        // Only https URLs from the release feed reach here; Explorer takes the
-        // URL as one argument, so nothing is interpreted by a shell.
-        if url.starts_with("https://") {
-            let _ = std::process::Command::new("explorer").arg(url).spawn();
+        // The URL can carry the leaderboard identity, so it is not logged.
+        if let Err(e) = open_url(url) {
+            tracing::warn!(error = %e, "could not open the page in the browser");
         }
     }
 }
@@ -736,7 +735,7 @@ fn run_primary(pipe: &str, show_panel: bool, version: &str) -> ExitCode {
     let mut tasks = app.launch();
     let parts = WindowsUpdateInstaller::production_parts(exe_path(), version);
     let updates = match parts.and_then(|(source, installer)| {
-        let opener = Arc::new(ExplorerOpener);
+        let opener = Arc::new(BrowserOpener);
         UpdateService::with_http_feed(source, &app.settings, version, opener, installer)
     }) {
         Ok(u) => Arc::new(u),

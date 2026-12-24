@@ -1,3 +1,6 @@
+TokenMon unreleased
+ - fix:on Windows, opening your leaderboard standings shows the page in your browser instead of a folder
+
 TokenMon v1.16.7 2026-12-21
  - change:the Daily Budget pace line is coloured from what is left of the week or month, so a busy day no longer turns it red while you are under pace
  - change:the leaderboard button opens the standings on every click, and sends your report only if sharing is on

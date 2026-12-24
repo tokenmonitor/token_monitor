@@ -1,6 +1,6 @@
 //! Win32 implementations: named mutex and named-pipe IPC, plus the HKCU
-//! registry in [`registry`] (a separate file so coverage can exclude it; see
-//! `.config/coverage-excludes.txt`).
+//! registry in [`registry`] and the browser hand-off in [`browser`] (separate
+//! files so coverage can exclude them; see `.config/coverage-excludes.txt`).
 //!
 //! Compiled only on Windows (`cfg(windows)` on the module declaration). All
 //! `unsafe` is confined to thin FFI calls with a `// SAFETY:` note.
@@ -43,8 +43,10 @@ use tokenmon_platform::shell::ipc::{
     DeadlineRead, IpcClient, IpcMessage, READ_DEADLINE, session_pipe_name,
 };
 
+mod browser;
 mod registry;
 
+pub use browser::open_url;
 pub use registry::WinRegistry;
 
 fn wide(s: &str) -> Vec<u16> {
