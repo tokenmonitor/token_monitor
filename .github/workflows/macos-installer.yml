@@ -4,21 +4,19 @@ name: macOS installer
 # workflow artifact:
 #
 #   TokenMon-<version>.pkg   installer package (Developer ID Installer signed when available)
-#   TokenMon-<version>.zip   the app, installed by the in-app updater of both
-#                            the Rust app and the Swift app
+#   TokenMon-<version>.zip   the app, installed by the in-app updater
 #   SHA256SUMS-rust.txt
 #
 # The app is signed with the Developer ID Application identity (hardened
-# runtime) and notarized when the Apple secrets exist (see the header of
-# macos-installers.yml); without them it is ad-hoc signed and the pkg unsigned.
+# runtime) and notarized when the Apple secrets below exist; without them it is
+# ad-hoc signed and the pkg unsigned.
 #
-# Used two ways, like macos-installers.yml (the Swift app's counterpart):
+# Used two ways:
 #   * release.yml calls it (workflow_call) after the CI gates and publishes
 #     the artifact to the GitHub Release;
 #   * a dry run on every push to master that touches this pipeline or the
-#     Rust macOS client, and on manual dispatch.
-# <version> is [workspace.package] version in the root Cargo.toml, which
-# check_versions.py keeps equal to the Swift MARKETING_VERSION.
+#     macOS app, and on manual dispatch.
+# <version> is [workspace.package] version in the root Cargo.toml.
 
 on:
   workflow_call:
