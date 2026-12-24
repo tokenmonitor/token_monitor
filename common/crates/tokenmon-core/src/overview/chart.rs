@@ -20,14 +20,10 @@ pub const CORNER_RADIUS: f64 = 5.0;
 pub const AXIS_HEIGHT: f64 = 19.0;
 /// Height of the capsule drawn for an hour without activity.
 pub const EMPTY_CAPSULE_HEIGHT: f64 = 2.0;
-/// Primary-color opacity of the empty-hour capsule.
-pub const EMPTY_CAPSULE_OPACITY: f64 = 0.12;
 /// Smallest bar height for an hour with activity.
 pub const MIN_BAR_HEIGHT: f64 = 3.0;
 /// Smallest visible slice height.
 pub const MIN_SLICE_HEIGHT: f64 = 1.0;
-/// Legend swatch size `(width, height)`.
-pub const LEGEND_SWATCH: (f64, f64) = (8.0, 10.0);
 /// Zen's opacity (Go uses the shared panel accent alpha).
 pub const ZEN_ALPHA: f64 = 0.78;
 

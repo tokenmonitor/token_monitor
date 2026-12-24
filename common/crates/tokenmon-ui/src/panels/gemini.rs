@@ -17,8 +17,6 @@ pub const SETUP_TEXT: &str =
 /// carries an auth error); the wording of the Gemini `Unauthorized` error.
 pub const SIGNED_OUT_TEXT: &str =
     tr_noop!("The Antigravity CLI is signed out. Run agy and sign in.");
-/// The setup button.
-pub const SETUP_BUTTON: &str = tr_noop!("Get the Antigravity CLI…");
 /// Where the setup button goes.
 pub const ANTIGRAVITY_URL: &str = "https://antigravity.google/";
 

@@ -75,8 +75,3 @@ pub fn find_helpers_in_environment() -> Vec<PathBuf> {
         std::env::var_os("PATH").as_deref(),
     )
 }
-
-/// [`find_helper`] with the real environment and executable path.
-pub fn find_helper_in_environment() -> Option<PathBuf> {
-    find_helpers_in_environment().into_iter().next()
-}

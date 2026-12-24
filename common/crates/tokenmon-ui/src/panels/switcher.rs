@@ -4,10 +4,6 @@ use tokenmon_core::ProviderId;
 
 /// Maximum tabs per row.
 pub const MAX_PER_ROW: usize = 4;
-/// Row height in px.
-pub const ROW_HEIGHT: f64 = 28.0;
-/// Grid width (420 - 2*12).
-pub const GRID_WIDTH: f64 = 396.0;
 
 /// A real tab.
 #[derive(Debug, Clone, PartialEq, Eq)]
