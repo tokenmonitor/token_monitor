@@ -46,7 +46,7 @@ fn test_prefs_reject_garbage_and_accept_empty_object() {
     );
 }
 
-/// Applying the import sets the beta's own settings (written to its JSON file).
+/// Applying the import sets the app's own settings (written to its JSON file).
 #[test]
 fn test_prefs_apply_to_the_betas_own_settings_file() {
     let dir = tempfile::tempdir().expect("tempdir");

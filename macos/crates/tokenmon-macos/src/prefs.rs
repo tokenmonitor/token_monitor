@@ -1,5 +1,5 @@
 //! One-time, read-only import of the Swift app's non-secret preferences
-//! (enabled providers, selected tab, menu-bar graphs) so the beta opens with the
+//! (enabled providers, selected tab, menu-bar graphs) so the app opens with the
 //! same tabs. The input is the Swift app's `UserDefaults` domain exported as
 //! JSON; nothing is written back to it.
 
@@ -9,7 +9,7 @@ use serde::Deserialize;
 use tokenmon_core::ProviderId;
 use tokenmon_core::settings::AppSettings;
 
-/// The preferences the beta understands. Unknown or invalid values are skipped.
+/// The preferences the app understands. Unknown or invalid values are skipped.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct SwiftPrefs {
     /// `enabledProviderIDs`.
@@ -67,14 +67,14 @@ impl SwiftPrefs {
         })
     }
 
-    /// Applies the tab order to the beta's own settings.
+    /// Applies the tab order to the app's own settings.
     pub fn apply_order(&self, settings: &AppSettings) {
         if !self.order.is_empty() {
             settings.set_provider_order(&self.order);
         }
     }
 
-    /// Applies the preferences to the beta's own settings (its JSON file).
+    /// Applies the preferences to the app's own settings (its JSON file).
     pub fn apply(&self, settings: &AppSettings) {
         self.apply_order(settings);
         if !self.enabled.is_empty() {

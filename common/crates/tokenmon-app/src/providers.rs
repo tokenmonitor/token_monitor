@@ -45,7 +45,7 @@ use tokenmon_provider_openrouter::{
 };
 
 /// Environment variable that points the OpenRouter client at a local test
-/// server (the macOS beta's mock for the end-to-end polling check).
+/// server (the macOS app's `--mock-openrouter` server).
 pub const OPENROUTER_BASE_URL_ENV: &str = "TOKENMON_OPENROUTER_BASE_URL";
 
 fn is_loopback_http(raw: &str) -> bool {

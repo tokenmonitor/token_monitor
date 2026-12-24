@@ -3,10 +3,10 @@
 //! The Daily Budget bars are percent-of-weekly-pool deltas that each poll
 //! records into a per-provider store, and the Claude "Total tokens/spend"
 //! ledger keeps days whose transcripts Claude Code has already deleted. Neither
-//! can be recomputed, so a beta with a fresh data directory starts with empty
+//! can be recomputed, so a fresh data directory starts with empty
 //! bars (0 %) and a smaller total. This module copies the Swift app's
 //! history files (usage numbers only: no credentials, labels or caches) into the
-//! beta's own directory once. The source directory is only ever read.
+//! app's own directory once. The source directory is only ever read.
 
 use std::fs;
 use std::io;
@@ -22,7 +22,7 @@ const SAME_NAME: [&str; 3] = [
     "activity_overview_hourly_history.dat",
 ];
 
-/// The name the beta's stores use for a Swift history file, `None` when the
+/// The name this app's stores use for a Swift history file, `None` when the
 /// file is not history (credentials, labels, SQLite files and anything with a
 /// path separator are refused).
 ///
@@ -56,7 +56,7 @@ pub struct ImportReport {
 }
 
 /// Copies every history file of `source_dir` into `dest_dir` (replacing the
-/// beta's own, which are at most a few days old on first run).
+/// app's own, which are at most a few days old on first run).
 ///
 /// # Errors
 /// `source_dir` cannot be listed.

@@ -1,4 +1,4 @@
-//! The spike's application: wires the shared `tokenmon_app::App` (providers,
+//! The application: wires the shared `tokenmon_app::App` (providers,
 //! polling, view models) to a status item and the Slint panel.
 //!
 //! Threads: a tokio runtime runs polling and IO; the Slint/winit event loop
@@ -475,7 +475,7 @@ fn swift_prefs_json() -> Option<String> {
 }
 
 /// First run only: adopt the Swift app's enabled providers, selected tab and
-/// menu-bar graphs so the beta opens with the same tabs.
+/// menu-bar graphs so the app opens with the same tabs.
 fn import_swift_prefs_once(dir: &std::path::Path, app: &App) {
     import_swift_order_once(dir, app);
     let marker = dir.join("swift-prefs-imported");
@@ -490,7 +490,7 @@ fn import_swift_prefs_once(dir: &std::path::Path, app: &App) {
 }
 
 /// Adopts the Swift app's tab order once. Kept apart from the first import so
-/// a beta that already imported the other preferences still picks it up.
+/// an install that already imported the other preferences still picks it up.
 fn import_swift_order_once(dir: &std::path::Path, app: &App) {
     let marker = dir.join("swift-provider-order-imported");
     if marker.exists() {

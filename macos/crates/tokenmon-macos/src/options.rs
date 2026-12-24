@@ -1,5 +1,4 @@
-//! Command-line options of the spike binary (developer and benchmark knobs;
-//! the shipped beta will have none of them).
+//! Command-line options: developer and screenshot knobs.
 
 use std::path::PathBuf;
 

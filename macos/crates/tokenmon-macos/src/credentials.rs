@@ -1,6 +1,6 @@
-//! Credentials the M0 spike takes by hand (no sign-in UI yet).
+//! The OpenRouter key taken by hand, for developer runs.
 //!
-//! The beta reads its own, namespaced variables so a developer's real
+//! The app reads its own, namespaced variables so a developer's real
 //! `OPENROUTER_API_KEY` (or any other provider variable) is never picked up by
 //! accident. Nothing here logs or formats a secret: errors name the variable
 //! or the file, never the value.
