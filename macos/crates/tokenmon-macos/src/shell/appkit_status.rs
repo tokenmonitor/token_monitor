@@ -1,35 +1,29 @@
-//! The AppKit / Core Text status-image renderer (candidate B of the M0 text
-//! decision): same layout as [`crate::skia_status`], but text is drawn with
-//! `NSString` and the system font (SF, monospaced digits, medium), the track
-//! and fill with `NSBezierPath`, into an `NSBitmapImageRep`.
-//! The provider logo is the shared tiny-skia glyph in both renderers, so the
-//! comparison isolates text, anti-aliasing and bar rendering.
+//! The status-image renderer: [`crate::status_layout`] drawn with AppKit, the
+//! text with `NSString` and the system font (SF, monospaced digits, medium),
+//! the track and fill with `NSBezierPath`, into an `NSBitmapImageRep`.
 #![allow(unsafe_code)]
 
 use objc2::AnyThread;
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
 use objc2_app_kit::{
-    NSBezierPath, NSBitmapImageRep, NSColor, NSCompositingOperation, NSFont, NSFontAttributeName,
-    NSFontWeightMedium, NSForegroundColorAttributeName, NSGraphicsContext, NSImage,
-    NSRectFillUsingOperation, NSStringDrawing,
+    NSBezierPath, NSColor, NSCompositingOperation, NSFont, NSFontAttributeName, NSFontWeightMedium,
+    NSForegroundColorAttributeName, NSGraphicsContext, NSImage, NSRectFillUsingOperation,
+    NSStringDrawing,
 };
 use objc2_foundation::{NSData, NSDictionary, NSPoint, NSRect, NSSize, NSString};
 use tokenmon_ui::tray_icon::BarSegment;
 
 use super::bitmap::{blank_rep, image_from_rep, rect};
-use crate::skia_status::Chrome;
 use crate::status_layout::{
-    BAR_HEIGHT, BAR_WIDTH, FONT_SIZE, HEIGHT, ICON, Region, SLOT_SAMPLE, StatusMode, TRACK_ALPHA,
-    bar_rgb, fill_width, hit_regions, percent_text, segment_layouts, text_left,
+    BAR_HEIGHT, BAR_WIDTH, Chrome, FONT_SIZE, HEIGHT, ICON, Region, SLOT_SAMPLE, StatusMode,
+    TRACK_ALPHA, bar_rgb, fill_width, hit_regions, percent_text, segment_layouts, text_left,
 };
 
-/// A rendered AppKit status image and its backing rep (for PNG export).
+/// A rendered status image.
 pub struct AppKitStatus {
     /// The image to hand to the status item button.
     pub image: Retained<NSImage>,
-    /// The bitmap it was drawn into.
-    pub rep: Retained<NSBitmapImageRep>,
     /// Each provider's clickable span, in points from the image's left edge.
     pub regions: Vec<Region>,
 }
@@ -156,11 +150,7 @@ pub fn render(
     NSGraphicsContext::restoreGraphicsState_class();
     let image = image_from_rep(&rep, size);
     let regions = hit_regions(mode, segments, &layouts, width_pt);
-    Some(AppKitStatus {
-        image,
-        rep,
-        regions,
-    })
+    Some(AppKitStatus { image, regions })
 }
 
 fn draw_bar(

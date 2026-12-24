@@ -4,8 +4,8 @@ use std::io::{Read, Write};
 use std::net::TcpStream;
 
 use tokenmon_macos::mock::{KEY_BODY, MockOpenRouter};
-use tokenmon_macos::options::{Options, OptionsError, StatusRenderer};
-use tokenmon_macos::skia_status::Chrome;
+use tokenmon_macos::options::{Options, OptionsError};
+use tokenmon_macos::status_layout::Chrome;
 
 fn parse(args: &[&str]) -> Result<Options, OptionsError> {
     let mut all = vec!["tokenmon-macos".to_owned()];
@@ -17,7 +17,6 @@ fn parse(args: &[&str]) -> Result<Options, OptionsError> {
 #[test]
 fn test_defaults() {
     assert_eq!(parse(&[]).expect("ok"), Options::default());
-    assert_eq!(Options::default().renderer, StatusRenderer::AppKit);
 }
 
 /// Every flag is understood.
@@ -27,33 +26,23 @@ fn test_every_flag_parses() {
         "--print-info-plist",
         "--mock-openrouter",
         "--keep-open",
-        "--render-status",
-        "/tmp/x",
         "--open-panel-after",
         "1.5",
         "--quit-after",
         "9",
         "--chrome",
         "dark",
-        "--renderer",
-        "appkit",
         "--panel-tab",
         "claude",
     ])
     .expect("ok");
     assert!(o.print_info_plist && o.mock_openrouter && o.keep_open);
-    assert_eq!(o.render_status, Some("/tmp/x".into()));
     assert_eq!((o.open_panel_after, o.quit_after), (Some(1.5), Some(9.0)));
     assert_eq!(o.force_chrome, Some(Chrome::Dark));
-    assert_eq!(o.renderer, StatusRenderer::AppKit);
     assert_eq!(o.panel_tab.as_deref(), Some("claude"));
     assert_eq!(
         parse(&["--chrome", "light"]).expect("ok").force_chrome,
         Some(Chrome::Light)
-    );
-    assert_eq!(
-        parse(&["--renderer", "skia"]).expect("ok").renderer,
-        StatusRenderer::Skia
     );
 }
 
@@ -64,7 +53,6 @@ fn test_bad_input_is_rejected_with_the_flag_named() {
         (&["--bogus"][..], "unknown option --bogus"),
         (&["--chrome"][..], "--chrome needs a value"),
         (&["--chrome", "sepia"][..], "--chrome: unknown value sepia"),
-        (&["--renderer", "gl"][..], "--renderer: unknown value gl"),
         (
             &["--quit-after", "soon"][..],
             "--quit-after: expected seconds",
