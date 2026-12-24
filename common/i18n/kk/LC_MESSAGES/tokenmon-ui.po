@@ -54,9 +54,6 @@ msgstr "Ескертулер"
 msgid "All providers"
 msgstr "Барлық провайдерлер"
 
-msgid "Allowance left"
-msgstr "Лимит қалды"
-
 msgid "Apr"
 msgstr "Сәу"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Кілтті импорттау"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Болжамда жасыл белгі лимиті әлі қалған әр алдағы күнді, ал қызыл айқыш лимиті қалмаған әр күнді белгілейді."
-
 msgid "Include today"
 msgstr "Бүгінгі күнді қосу"
 
@@ -542,9 +536,6 @@ msgstr "Бұл тіркелгіде OpenCode жұмыс кеңістігі жо�
 
 msgid "No activity recorded on this day."
 msgstr "Бұл күні белсенділік тіркелмеген."
-
-msgid "No allowance left"
-msgstr "Лимит қалмады"
 
 msgid "No budget"
 msgstr "Бюджетсіз"
@@ -860,9 +851,6 @@ msgstr "TokenMon көрсету"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "TokenMon қолданбасын жұмыс үстелінің тінтуірдің оң жақ түймесі мәзірінде көрсету"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Болжамда белгілер мен айқыштарды көрсету"
 
 msgid "Show less"
 msgstr "Азырақ көрсету"

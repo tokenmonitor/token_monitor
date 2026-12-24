@@ -80,7 +80,6 @@ fn test_settings_callbacks_route_to_view_model() {
 
     // Settings-backed callbacks persist and the stepper direction is honoured.
     w.invoke_checks_for_updates_changed(false);
-    w.invoke_forecast_checks_changed(true);
     w.invoke_threshold_enabled_changed(true);
     w.invoke_threshold_changed(90.0);
     w.invoke_active_step(-1);
@@ -88,8 +87,6 @@ fn test_settings_callbacks_route_to_view_model() {
     w.invoke_show_selected_only_changed(true);
     let snap = settings.snapshot();
     assert!(!snap.checks_for_updates);
-    assert!(snap.forecast_checks);
-    assert!(w.get_forecast_checks());
     assert!(snap.threshold_enabled);
     assert_eq!(snap.threshold_percent, 90.0);
     assert_eq!(snap.active_poll_seconds, 45);

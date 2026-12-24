@@ -988,7 +988,6 @@ impl Ui {
             self.cards.borrow_mut().clone_from(&vm.cards);
         }
         window.set_theme(self.app_theme());
-        window.set_forecast_checks(self.app.settings.snapshot().forecast_checks);
         window.apply(&view, &rows);
         let pill = UpdatePillVm::from_state(&self.updates.checker.state());
         window.set_update_pill(pill.as_ref());

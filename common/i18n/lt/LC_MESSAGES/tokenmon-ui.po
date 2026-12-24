@@ -54,9 +54,6 @@ msgstr "Įspėjimai"
 msgid "All providers"
 msgstr "Visi teikėjai"
 
-msgid "Allowance left"
-msgstr "Liko limito"
-
 msgid "Apr"
 msgstr "bal"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Importuoti raktą"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Prognozėje žalia varnelė žymi kiekvieną būsimą dieną, kuriai dar liko limito, o raudonas kryželis – kiekvieną dieną, kuriai jo neliko."
-
 msgid "Include today"
 msgstr "Įtraukti šiandieną"
 
@@ -542,9 +536,6 @@ msgstr "Šioje paskyroje nėra OpenCode darbo srities."
 
 msgid "No activity recorded on this day."
 msgstr "Šią dieną veiklos neužregistruota."
-
-msgid "No allowance left"
-msgstr "Limito neliko"
 
 msgid "No budget"
 msgstr "Nėra biudžeto"
@@ -860,9 +851,6 @@ msgstr "Rodyti TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Rodyti TokenMon darbalaukio dešiniojo pelės mygtuko meniu"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Rodyti prognozėje varneles ir kryželius"
 
 msgid "Show less"
 msgstr "Rodyti mažiau"

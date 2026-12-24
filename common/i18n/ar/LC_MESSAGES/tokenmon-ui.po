@@ -54,9 +54,6 @@ msgstr "التنبيهات"
 msgid "All providers"
 msgstr "كل المزوّدين"
 
-msgid "Allowance left"
-msgstr "يتبقى من الحصة"
-
 msgid "Apr"
 msgstr "أبر"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "استيراد مفتاح"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "في التوقعات، تُميّز علامة صح خضراء كل يوم قادم لا يزال فيه جزء من حصته، وعلامة خطأ حمراء كل يوم لم يتبقَّ فيه شيء."
-
 msgid "Include today"
 msgstr "تضمين اليوم"
 
@@ -542,9 +536,6 @@ msgstr "لا توجد مساحة عمل OpenCode في هذا الحساب."
 
 msgid "No activity recorded on this day."
 msgstr "لا يوجد نشاط مسجّل في هذا اليوم."
-
-msgid "No allowance left"
-msgstr "لم يتبقَّ شيء من الحصة"
 
 msgid "No budget"
 msgstr "بلا ميزانية"
@@ -860,9 +851,6 @@ msgstr "إظهار TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "إظهار TokenMon في قائمة النقر بالزر الأيمن على سطح المكتب"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "إظهار علامات الصح والخطأ في التوقعات"
 
 msgid "Show less"
 msgstr "عرض أقل"

@@ -533,15 +533,6 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
         check_and_save(name, &buf, h);
         count += 1;
     }
-    // Opted in, the days ahead carry a green check while some allowance is
-    // left and a red cross once none is; off, they carry neither.
-    let (plain, _) = render(&window, last, |w| w.get_content_height());
-    apply_forecast_checks(&window, true);
-    assert!(forecast_checks(&window));
-    let (marked, h) = render(&window, last, |w| w.get_content_height());
-    assert_ne!(plain, marked, "the checks and crosses change the Forecast");
-    check_and_save("budget_forecast_checks", &marked, h);
-    apply_forecast_checks(&window, false);
     let clsnap_tall = clsnap.clone();
     let claude_cases = [
         (

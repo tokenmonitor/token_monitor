@@ -50,8 +50,6 @@ fn test_defaults() {
     let s = Settings::default();
     assert!(s.show_categories_in_menu_bar && s.checks_for_updates);
     assert!(!s.show_selected_provider_in_menu_bar && !s.threshold_enabled);
-    // The Forecast's checks and crosses are opt-in.
-    assert!(!s.forecast_checks);
     assert_eq!((s.active_poll_seconds, s.idle_poll_seconds), (60, 300));
     assert!((s.threshold_percent - 80.0).abs() < f64::EPSILON);
     assert_eq!(s.menu_bar_graph_providers, set_of(&[Grok]));
@@ -75,9 +73,7 @@ fn test_values_persist_across_instances() {
     s.set_show_selected_provider_in_menu_bar(true);
     s.set_threshold_enabled(true);
     s.set_checks_for_updates(false);
-    s.set_forecast_checks(true);
     let loaded = reopen(&dir).snapshot();
-    assert!(loaded.forecast_checks);
     assert_eq!(loaded.active_poll_seconds, 30);
     assert_eq!(loaded.menu_bar_graph_providers, set_of(&[Grok, Claude]));
     assert!(loaded.show_selected_provider_in_menu_bar && loaded.threshold_enabled);

@@ -54,9 +54,6 @@ msgstr "Alerte"
 msgid "All providers"
 msgstr "Toți furnizorii"
 
-msgid "Allowance left"
-msgstr "A mai rămas cotă"
-
 msgid "Apr"
 msgstr "Apr"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Importă cheia"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "În prognoză, o bifă verde marchează fiecare zi următoare care mai are cotă, iar o cruciuliță roșie fiecare zi fără."
-
 msgid "Include today"
 msgstr "Include ziua de azi"
 
@@ -542,9 +536,6 @@ msgstr "Acest cont nu are spațiu de lucru OpenCode."
 
 msgid "No activity recorded on this day."
 msgstr "Nicio activitate înregistrată în această zi."
-
-msgid "No allowance left"
-msgstr "Nu a mai rămas cotă"
 
 msgid "No budget"
 msgstr "Fără buget"
@@ -860,9 +851,6 @@ msgstr "Afișează TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Afișează TokenMon în meniul contextual al desktopului"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Afișează bife și cruciulițe în prognoză"
 
 msgid "Show less"
 msgstr "Mai puțin"

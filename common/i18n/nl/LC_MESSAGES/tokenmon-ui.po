@@ -54,9 +54,6 @@ msgstr "Waarschuwingen"
 msgid "All providers"
 msgstr "Alle aanbieders"
 
-msgid "Allowance left"
-msgstr "Tegoed over"
-
 msgid "Apr"
 msgstr "apr"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Sleutel importeren"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "In de prognose markeert een groen vinkje elke komende dag met nog tegoed en een rood kruisje elke dag zonder."
-
 msgid "Include today"
 msgstr "Vandaag meetellen"
 
@@ -542,9 +536,6 @@ msgstr "Geen OpenCode-werkruimte voor dit account."
 
 msgid "No activity recorded on this day."
 msgstr "Geen activiteit vastgelegd op deze dag."
-
-msgid "No allowance left"
-msgstr "Geen tegoed over"
 
 msgid "No budget"
 msgstr "Geen budget"
@@ -860,9 +851,6 @@ msgstr "TokenMon tonen"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "TokenMon tonen in het rechtermuisknopmenu van het bureaublad"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Vinkjes en kruisjes tonen in de prognose"
 
 msgid "Show less"
 msgstr "Minder tonen"

@@ -54,9 +54,6 @@ msgstr "Tilkynningar"
 msgid "All providers"
 msgstr "Allir veitendur"
 
-msgid "Allowance left"
-msgstr "Kvóti eftir"
-
 msgid "Apr"
 msgstr "apr"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Flytja inn lykil"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Í spánni merkir grænt hak hvern komandi dag sem á enn kvóta eftir og rauður kross hvern dag sem á engan."
-
 msgid "Include today"
 msgstr "Telja daginn í dag með"
 
@@ -542,9 +536,6 @@ msgstr "Ekkert OpenCode-vinnusvæði á þessum reikningi."
 
 msgid "No activity recorded on this day."
 msgstr "Engin virkni skráð þennan dag."
-
-msgid "No allowance left"
-msgstr "Enginn kvóti eftir"
 
 msgid "No budget"
 msgstr "Engin fjárhagsáætlun"
@@ -860,9 +851,6 @@ msgstr "Sýna TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Sýna TokenMon í hægrismellivalmynd skjáborðsins"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Sýna hök og krossa í spánni"
 
 msgid "Show less"
 msgstr "Sýna minna"

@@ -54,9 +54,6 @@ msgstr "সতর্কতা"
 msgid "All providers"
 msgstr "সব প্রদানকারী"
 
-msgid "Allowance left"
-msgstr "বরাদ্দ বাকি আছে"
-
 msgid "Apr"
 msgstr "এপ্রি"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "কী আমদানি"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "পূর্বাভাসে সবুজ টিক চিহ্ন সামনের প্রতিটি দিন দেখায় যেখানে এখনও বরাদ্দ বাকি আছে, আর লাল ক্রস দেখায় যেখানে কিছুই বাকি নেই।"
-
 msgid "Include today"
 msgstr "আজকেরটিও ধরুন"
 
@@ -542,9 +536,6 @@ msgstr "এই অ্যাকাউন্টে কোনো OpenCode ওয়
 
 msgid "No activity recorded on this day."
 msgstr "এই দিনে কোনো কার্যকলাপ রেকর্ড হয়নি।"
-
-msgid "No allowance left"
-msgstr "কোনো বরাদ্দ বাকি নেই"
 
 msgid "No budget"
 msgstr "বাজেট নেই"
@@ -860,9 +851,6 @@ msgstr "TokenMon দেখান"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "ডেস্কটপের রাইট-ক্লিক মেনুতে TokenMon দেখান"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "পূর্বাভাসে টিক ও ক্রস চিহ্ন দেখান"
 
 msgid "Show less"
 msgstr "কম দেখান"

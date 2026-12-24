@@ -54,9 +54,6 @@ msgstr "Brīdinājumi"
 msgid "All providers"
 msgstr "Visi pakalpojumu sniedzēji"
 
-msgid "Allowance left"
-msgstr "Limits vēl ir"
-
 msgid "Apr"
 msgstr "apr"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Importēt atslēgu"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Prognozē zaļš ķeksītis atzīmē katru nākamo dienu, kurai vēl ir limits, un sarkans krustiņš katru dienu, kurai tā vairs nav."
-
 msgid "Include today"
 msgstr "Ieskaitīt šodienu"
 
@@ -542,9 +536,6 @@ msgstr "Šim kontam nav OpenCode darbvietas."
 
 msgid "No activity recorded on this day."
 msgstr "Šajā dienā nav reģistrētas aktivitātes."
-
-msgid "No allowance left"
-msgstr "Limits vairs nav"
 
 msgid "No budget"
 msgstr "Nav budžeta"
@@ -860,9 +851,6 @@ msgstr "Rādīt TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Rādīt TokenMon darbvirsmas labā klikšķa izvēlnē"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Rādīt prognozē ķeksīšus un krustiņus"
 
 msgid "Show less"
 msgstr "Rādīt mazāk"

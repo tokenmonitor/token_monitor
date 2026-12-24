@@ -414,7 +414,6 @@ export component SettingsWindow inherits Window {
     in-out property <bool> launch-at-login;
     in-out property <bool> desktop-menu;
     in-out property <bool> checks-for-updates;
-    in-out property <bool> forecast-checks;
     in-out property <int> theme-index;
     in-out property <int> language-index;
     in property <[string]> language-names;
@@ -512,7 +511,6 @@ export component SettingsWindow inherits Window {
     callback launch-at-login-changed(bool);
     callback desktop-menu-changed(bool);
     callback checks-for-updates-changed(bool);
-    callback forecast-checks-changed(bool);
     callback theme-changed(int);
     callback language-changed(int);
     callback update-action();
@@ -632,18 +630,6 @@ export component SettingsWindow inherits Window {
                             selected(i) => {
                                 root.language-changed(i);
                             }
-                        }
-                    }
-                }
-                Section {
-                    title: @tr("Daily Budget");
-                    footer: @tr("In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none.");
-                    SwitchRow {
-                        first: true;
-                        label: @tr("Show checks and crosses in the Forecast");
-                        checked: root.forecast-checks;
-                        toggled(v) => {
-                            root.forecast-checks-changed(v);
                         }
                     }
                 }

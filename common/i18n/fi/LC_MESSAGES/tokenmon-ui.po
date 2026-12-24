@@ -54,9 +54,6 @@ msgstr "Hälytykset"
 msgid "All providers"
 msgstr "Kaikki palveluntarjoajat"
 
-msgid "Allowance left"
-msgstr "Kiintiötä jäljellä"
-
 msgid "Apr"
 msgstr "huhti"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Tuo avain"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Ennusteessa vihreä valintamerkki osoittaa jokaisen tulevan päivän, jolla on vielä kiintiötä, ja punainen rasti jokaisen päivän, jolla sitä ei ole."
-
 msgid "Include today"
 msgstr "Sisällytä tämä päivä"
 
@@ -542,9 +536,6 @@ msgstr "Tällä tilillä ei ole OpenCode-työtilaa."
 
 msgid "No activity recorded on this day."
 msgstr "Tälle päivälle ei ole kirjattu toimintaa."
-
-msgid "No allowance left"
-msgstr "Kiintiötä ei ole jäljellä"
 
 msgid "No budget"
 msgstr "Ei budjettia"
@@ -860,9 +851,6 @@ msgstr "Näytä TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Näytä TokenMon työpöydän hiiren kakkospainikkeen valikossa"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Näytä ennusteessa valintamerkit ja rastit"
 
 msgid "Show less"
 msgstr "Näytä vähemmän"

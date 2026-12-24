@@ -54,9 +54,6 @@ msgstr "Njoftimet"
 msgid "All providers"
 msgstr "Të gjithë ofruesit"
 
-msgid "Allowance left"
-msgstr "Ka mbetur kuotë"
-
 msgid "Apr"
 msgstr "pri"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Importo çelësin"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Te parashikimi, një shenjë e gjelbër shënon çdo ditë të ardhshme që ka ende kuotë dhe një kryq i kuq çdo ditë pa të."
-
 msgid "Include today"
 msgstr "Përfshi sot"
 
@@ -542,9 +536,6 @@ msgstr "Kjo llogari nuk ka hapësirë pune OpenCode."
 
 msgid "No activity recorded on this day."
 msgstr "Nuk është regjistruar aktivitet këtë ditë."
-
-msgid "No allowance left"
-msgstr "Nuk ka mbetur kuotë"
 
 msgid "No budget"
 msgstr "Pa buxhet"
@@ -860,9 +851,6 @@ msgstr "Shfaq TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Shfaq TokenMon në menynë e klikimit të djathtë të desktopit"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Shfaq shenja dhe kryqe te parashikimi"
 
 msgid "Show less"
 msgstr "Shfaq më pak"

@@ -54,9 +54,6 @@ msgstr "התראות"
 msgid "All providers"
 msgstr "כל הספקים"
 
-msgid "Allowance left"
-msgstr "נותרה מכסה"
-
 msgid "Apr"
 msgstr "אפר׳"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "ייבוא מפתח"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "בתחזית, וי ירוק מסמן כל יום קרוב שעדיין נותרה בו מכסה, ואיקס אדום כל יום שלא נותר בו דבר."
-
 msgid "Include today"
 msgstr "לכלול את היום"
 
@@ -542,9 +536,6 @@ msgstr "אין סביבת עבודה של OpenCode בחשבון זה."
 
 msgid "No activity recorded on this day."
 msgstr "לא נרשמה פעילות ביום זה."
-
-msgid "No allowance left"
-msgstr "לא נותרה מכסה"
 
 msgid "No budget"
 msgstr "ללא תקציב"
@@ -860,9 +851,6 @@ msgstr "הצגת TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "הצגת TokenMon בתפריט הלחצן הימני בשולחן העבודה"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "הצגת סימני וי ואיקס בתחזית"
 
 msgid "Show less"
 msgstr "הצגת פחות"

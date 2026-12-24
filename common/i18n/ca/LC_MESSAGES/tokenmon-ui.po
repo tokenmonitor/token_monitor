@@ -54,9 +54,6 @@ msgstr "Alertes"
 msgid "All providers"
 msgstr "Tots els proveïdors"
 
-msgid "Allowance left"
-msgstr "Queda assignació"
-
 msgid "Apr"
 msgstr "abr."
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Importa la clau"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "A la previsió, una marca verda indica cada dia vinent que encara té assignació i una creu vermella cada dia que no en té."
-
 msgid "Include today"
 msgstr "Inclou el dia d’avui"
 
@@ -542,9 +536,6 @@ msgstr "Aquest compte no té cap espai de treball d'OpenCode."
 
 msgid "No activity recorded on this day."
 msgstr "No hi ha activitat registrada aquest dia."
-
-msgid "No allowance left"
-msgstr "No queda assignació"
 
 msgid "No budget"
 msgstr "Sense pressupost"
@@ -860,9 +851,6 @@ msgstr "Mostra TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Mostra TokenMon al menú contextual de l'escriptori"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Mostra marques i creus a la previsió"
 
 msgid "Show less"
 msgstr "Mostra'n menys"

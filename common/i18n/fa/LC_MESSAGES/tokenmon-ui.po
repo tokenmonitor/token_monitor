@@ -54,9 +54,6 @@ msgstr "هشدارها"
 msgid "All providers"
 msgstr "همهٔ ارائه‌دهندگان"
 
-msgid "Allowance left"
-msgstr "سهمیه باقی مانده"
-
 msgid "Apr"
 msgstr "آور"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "وارد کردن کلید"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "در پیش‌بینی، تیک سبز هر روز پیش‌رو را که هنوز سهمیه دارد و ضربدر قرمز هر روزی را که سهمیه‌ای ندارد نشان می‌دهد."
-
 msgid "Include today"
 msgstr "امروز هم حساب شود"
 
@@ -542,9 +536,6 @@ msgstr "هیچ فضای کاری OpenCode در این حساب وجود ندار
 
 msgid "No activity recorded on this day."
 msgstr "فعالیتی در این روز ثبت نشده است."
-
-msgid "No allowance left"
-msgstr "سهمیه‌ای باقی نمانده"
 
 msgid "No budget"
 msgstr "بدون بودجه"
@@ -860,9 +851,6 @@ msgstr "نمایش TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "نمایش TokenMon در منوی کلیک راست دسکتاپ"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "نمایش تیک و ضربدر در پیش‌بینی"
 
 msgid "Show less"
 msgstr "نمایش کمتر"
