@@ -1,4 +1,7 @@
-TokenMon unreleased
+TokenMon v1.16.8 2026-12-23
+ - new:join the leaderboard from tokenmon.xyz/leaderboard: its Join button opens a sheet in TokenMon where you can pick a nickname, include today's usage and choose whether to show your model mix
+ - new:Settings → Data has Show my model mix, off by default, which publishes how your tokens split across models beside your name on the leaderboard
+ - new:Settings → General → Daily Budget can show checks and crosses in the Forecast, off by default
  - fix:on Windows, opening your leaderboard standings shows the page in your browser instead of a folder
 
 TokenMon v1.16.7 2026-12-21
