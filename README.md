@@ -158,8 +158,8 @@ Then register the provider in `tokenmon-app` (name, accent colour, whether it ha
 | [docs/AUTH_AND_ENDPOINTS.md](docs/AUTH_AND_ENDPOINTS.md) | Auth model, endpoints, usage-window limitations |
 | [macos/docs/NOTARIZATION.md](macos/docs/NOTARIZATION.md) | Developer ID signing, notarization and in-app updates |
 | [windows/README.md](windows/README.md) | Windows app: build, run, installer |
-| [macos/docs/RUST_M0_REPORT.md](macos/docs/RUST_M0_REPORT.md) | Rust macOS client spike report |
 | [linux/README.md](linux/README.md) | Linux app: install, update, uninstall, desktops and distros, troubleshooting |
+| [macos/docs/RUST_M0_REPORT.md](macos/docs/RUST_M0_REPORT.md) | Rust macOS client spike report |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to develop and open PRs |
 | [SECURITY.md](SECURITY.md) | How to report vulnerabilities |
 
