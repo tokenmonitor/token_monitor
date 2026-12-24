@@ -66,6 +66,9 @@ msgstr "Kas soovite kindlasti TokenMonist väljuda?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Kas soovite kindlasti teenusest {} välja logida?"
 
+msgid "At risk"
+msgstr "Ohus"
+
 msgid "Aug"
 msgstr "aug"
 
@@ -608,6 +611,9 @@ msgstr "oktoober"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Graafikus: täna pole midagi lisaks kasutada"
+
+msgid "On track"
+msgstr "Plaanipärane"
 
 msgid "Open"
 msgstr "Ava"

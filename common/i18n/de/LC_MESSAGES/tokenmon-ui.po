@@ -66,6 +66,9 @@ msgstr "Möchten Sie TokenMon wirklich beenden?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Möchten Sie sich wirklich von {} abmelden?"
 
+msgid "At risk"
+msgstr "Gefährdet"
+
 msgid "Aug"
 msgstr "Aug."
 
@@ -608,6 +611,9 @@ msgstr "Oktober"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Im Plan: heute ist nichts zusätzlich nutzbar"
+
+msgid "On track"
+msgstr "Im Plan"
 
 msgid "Open"
 msgstr "Öffnen"

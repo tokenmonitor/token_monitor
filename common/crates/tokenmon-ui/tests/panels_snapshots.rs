@@ -527,12 +527,15 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
         ProviderId::Claude,
     )));
     apply_claude(&window.global::<ui::ClaudeVm>(), &build_claude(&sample, &c));
+    let mut drawn = Vec::new();
     for (forecast, name) in [(false, "budget_usage"), (true, "budget_forecast")] {
         window.global::<ui::PanelChrome>().set_forecast(forecast);
         let (buf, h) = render(&window, last, |w| w.get_content_height());
         check_and_save(name, &buf, h);
+        drawn.push(buf);
         count += 1;
     }
+    assert_ne!(drawn[0], drawn[1], "the two views differ");
     let clsnap_tall = clsnap.clone();
     let claude_cases = [
         (

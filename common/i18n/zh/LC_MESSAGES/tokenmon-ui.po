@@ -66,6 +66,9 @@ msgstr "确定要退出 TokenMon 吗?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "确定要退出 {} 的登录吗?"
 
+msgid "At risk"
+msgstr "可能不足"
+
 msgid "Aug"
 msgstr "8月"
 
@@ -608,6 +611,9 @@ msgstr "十月"
 
 msgid "On pace: nothing extra to use today"
 msgstr "进度正常:今天无需额外使用"
+
+msgid "On track"
+msgstr "进度正常"
 
 msgid "Open"
 msgstr "打开"

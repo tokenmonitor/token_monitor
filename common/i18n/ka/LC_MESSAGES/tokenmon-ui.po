@@ -66,6 +66,9 @@ msgstr "დარწმუნებული ხართ, რომ გსუ�
 msgid "Are you sure you want to sign out of {}?"
 msgstr "დარწმუნებული ხართ, რომ გსურთ {}-დან გასვლა?"
 
+msgid "At risk"
+msgstr "რისკის ქვეშ"
+
 msgid "Aug"
 msgstr "აგვ"
 
@@ -608,6 +611,9 @@ msgstr "ოქტომბერი"
 
 msgid "On pace: nothing extra to use today"
 msgstr "ტემპის შესაბამისად: დღეს დამატებით გამოსაყენებელი არაფერია"
+
+msgid "On track"
+msgstr "გეგმის მიხედვით"
 
 msgid "Open"
 msgstr "გახსნა"

@@ -66,6 +66,9 @@ msgstr "Вийти з TokenMon?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Вийти з {}?"
 
+msgid "At risk"
+msgstr "Під загрозою"
+
 msgid "Aug"
 msgstr "сер"
 
@@ -608,6 +611,9 @@ msgstr "жовтень"
 
 msgid "On pace: nothing extra to use today"
 msgstr "За графіком: сьогодні понад план нічого"
+
+msgid "On track"
+msgstr "За планом"
 
 msgid "Open"
 msgstr "Відкрити"

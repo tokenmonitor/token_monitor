@@ -66,6 +66,9 @@ msgstr "Да ли сте сигурни да желите да затворит�
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Да ли сте сигурни да желите да се одјавите са {}?"
 
+msgid "At risk"
+msgstr "У ризику"
+
 msgid "Aug"
 msgstr "авг"
 
@@ -608,6 +611,9 @@ msgstr "октобар"
 
 msgid "On pace: nothing extra to use today"
 msgstr "У ритму: данас нема шта додатно да се потроши"
+
+msgid "On track"
+msgstr "По плану"
 
 msgid "Open"
 msgstr "Отвори"

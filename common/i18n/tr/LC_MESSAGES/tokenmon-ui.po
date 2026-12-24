@@ -66,6 +66,9 @@ msgstr "TokenMon'dan çıkmak istediğinizden emin misiniz?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "{} oturumunu kapatmak istediğinizden emin misiniz?"
 
+msgid "At risk"
+msgstr "Risk altında"
+
 msgid "Aug"
 msgstr "Ağu"
 
@@ -608,6 +611,9 @@ msgstr "Ekim"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Hedefte: bugün ek kullanım yok"
+
+msgid "On track"
+msgstr "Yolunda"
 
 msgid "Open"
 msgstr "Aç"

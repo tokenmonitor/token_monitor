@@ -66,6 +66,9 @@ msgstr "Vai tiešām vēlaties iziet no TokenMon?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Vai tiešām vēlaties izrakstīties no {}?"
 
+msgid "At risk"
+msgstr "Apdraudēts"
+
 msgid "Aug"
 msgstr "aug"
 
@@ -608,6 +611,9 @@ msgstr "oktobris"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Pēc plāna: šodien nekā papildu izmantot nevar"
+
+msgid "On track"
+msgstr "Pēc plāna"
 
 msgid "Open"
 msgstr "Atvērt"

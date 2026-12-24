@@ -66,6 +66,9 @@ msgstr "Opravdu chcete ukončit TokenMon?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Opravdu se chcete odhlásit z {}?"
 
+msgid "At risk"
+msgstr "V ohrožení"
+
 msgid "Aug"
 msgstr "srp"
 
@@ -608,6 +611,9 @@ msgstr "říjen"
 
 msgid "On pace: nothing extra to use today"
 msgstr "V normě: dnes není nic navíc k využití"
+
+msgid "On track"
+msgstr "Podle plánu"
 
 msgid "Open"
 msgstr "Otevřít"

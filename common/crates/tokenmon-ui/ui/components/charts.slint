@@ -271,17 +271,21 @@ export component HoverOverlayHost inherits Rectangle {
     }
 }
 
-/// One day column: 12x68 stem (track + bottom-up fill) over two labels. Under
-/// the Forecast a day still to come shows how much of it earlier days already
-/// used up, and what is left.
+/// One day column: 12x68 stem (track + bottom-up fill) over two labels. On the
+/// live page the Usage view shows how much of each day still to come earlier
+/// days already used up; the Forecast shows whether the current pace covers
+/// it: a green bar with a check under it, or a red one with a cross.
 component DayColumn inherits VerticalLayout {
     in property <DayBar> day;
     in property <color> accent;
     in property <bool> hovered;
-    /// The Forecast is on and this column has one.
-    private property <bool> forecasting: PanelChrome.forecast && root.day.forecast-tone >= 0;
-    /// The label shows the Forecast's share rather than the day's own use.
-    private property <bool> forecast-label: root.forecasting && !root.day.forecast-today;
+    /// The Usage view has a poured share for this column.
+    private property <bool> pouring: !PanelChrome.forecast && root.day.poured-tone >= 0;
+    /// The label shows the poured share rather than the day's own use.
+    private property <bool> poured-label: root.pouring && !root.day.poured-today;
+    /// The Forecast is on and this day is still to come.
+    private property <bool> projecting: PanelChrome.forecast && root.day.ahead >= 0;
+    private property <bool> projected: root.projecting && root.day.ahead > 0;
     // Equal columns whatever the labels say, so the bars stay put when the
     // labels change between Usage and Forecast.
     horizontal-stretch: 1;
@@ -296,13 +300,17 @@ component DayColumn inherits VerticalLayout {
             height: PanelMetrics.stem-height;
             background: Theme.usage-remaining-track;
             border-radius: PanelMetrics.stem-radius;
-            // The Forecast fill goes first: on today it reaches above today's
+            // The poured share goes first: on today it reaches above today's
             // own use, which is drawn over it.
-            if root.forecasting && root.day.forecast-show-fill: Rectangle {
+            if root.pouring && root.day.poured-show-fill: Rectangle {
                 width: parent.width;
-                height: min(PanelMetrics.stem-height, max(6px, PanelMetrics.stem-height * root.day.forecast-fill-percent / 100));
+                height: min(PanelMetrics.stem-height, max(6px, PanelMetrics.stem-height * root.day.poured-fill-percent / 100));
                 y: parent.height - self.height;
-                background: (root.day.forecast-tone == 2 ? Theme.budget-risk : Theme.budget-warning).transparentize(0.73);
+                background: (root.day.poured-tone == 2 ? Theme.budget-risk : Theme.budget-warning).transparentize(0.73);
+                border-radius: PanelMetrics.stem-radius;
+            }
+            if root.projected: Rectangle {
+                background: (root.day.ahead == 2 ? Theme.budget-risk : Theme.budget-good).transparentize(0.73);
                 border-radius: PanelMetrics.stem-radius;
             }
             if root.day.show-fill: Rectangle {
@@ -324,18 +332,33 @@ component DayColumn inherits VerticalLayout {
         height: 32px;
         spacing: 1px;
         alignment: center;
-        opacity: root.day.future ? (root.forecasting && root.day.forecast-tone != 0 ? 0.9 : 0.5) : 1;
-        Text {
-            text: root.forecast-label ? root.day.forecast-label : root.day.label-percent;
+        opacity: root.day.future ? (root.projecting || (root.pouring && root.day.poured-tone != 0) ? 0.9 : 0.5) : 1;
+        // A day the Forecast projects carries its mark where the label goes.
+        if root.projected: HorizontalLayout {
+            height: 13px;
+            alignment: center;
+            Image {
+                source: root.day.ahead == 2 ? @image-url("../assets/icons/forecast-cross.svg") : @image-url("../assets/icons/forecast-check.svg");
+                colorize: root.day.ahead == 2 ? Theme.budget-risk : Theme.budget-good;
+                width: 10px;
+                height: 10px;
+                y: (parent.height - self.height) / 2;
+                accessible-role: image;
+                accessible-label: root.day.ahead == 2 ? @tr("At risk") : @tr("On track");
+            }
+        }
+        if !root.projected: Text {
+            text: root.projecting ? "—" : root.poured-label ? root.day.poured-label : root.day.label-percent;
             height: 13px;
             vertical-alignment: center;
             font-family: Typo.family;
             letter-spacing: Typo.tracking(self.font-size, self.font-weight);
             font-size: Typo.micro-size;
             font-weight: Typo.semibold;
-            color: !root.forecast-label ? Theme.primary
-                : root.day.forecast-tone == 0 ? Theme.secondary
-                : root.day.forecast-tone == 1 ? Theme.budget-warning : Theme.budget-risk;
+            color: root.projecting ? Theme.secondary
+                : !root.poured-label ? Theme.primary
+                : root.day.poured-tone == 0 ? Theme.secondary
+                : root.day.poured-tone == 1 ? Theme.budget-warning : Theme.budget-risk;
             horizontal-alignment: center;
             overflow: elide;
         }
@@ -470,7 +493,7 @@ component DailyChartBody inherits VerticalLayout {
         function publish() {
             HoverOverlay.show(
                 self.hovered >= 0 && self.hovered < root.days.length,
-                (root.forecasting && root.days[max(0, self.hovered)].forecast-tone >= 0 ? root.days[max(0, self.hovered)].forecast-hover : root.days[max(0, self.hovered)].hover),
+                (root.forecasting && root.days[max(0, self.hovered)].ahead >= 0 ? root.days[max(0, self.hovered)].ahead-hover : !root.forecasting && root.days[max(0, self.hovered)].poured-tone >= 0 ? root.days[max(0, self.hovered)].poured-hover : root.days[max(0, self.hovered)].hover),
                 self.pointer-x, self.pointer-y,
                 self.absolute-position.x, self.width, HoverMath.no-limit);
         }
