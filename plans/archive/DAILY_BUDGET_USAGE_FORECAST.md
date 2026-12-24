@@ -1,6 +1,6 @@
 # Daily Budget: Usage and Forecast views
 
-Status: design agreed with Austin on 2026-12-17 and implemented on `feat/budget-actual-forecast`, awaiting review. It replaces the "Last 7 days / Full week" switch from 1.16.1 and 1.16.4, so Angel (@gubatron) needs to agree. Applies to the shared UI in `common/`, so macOS, Windows and Linux change together.
+Status: design agreed with Austin on 2026-12-17 and implemented (1094c0ab). It replaces the "Last 7 days / Full week" switch from 1.16.1 and 1.16.4, so Angel (@gubatron) needs to agree. Applies to the shared UI in `common/`, so macOS, Windows and Linux change together.
 
 ## Goals
 
