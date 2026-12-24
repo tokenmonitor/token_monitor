@@ -1,3 +1,8 @@
+TokenMon unreleased
+ - change:Daily Budget's Usage view shows how much of each day ahead is already used up, with a clear day's 0% in green
+ - change:Daily Budget's Forecast view shows whether your current pace covers each day ahead, with a check or a cross under a green or red bar
+ - change:Settings no longer has the option for checks and crosses in the Forecast
+
 TokenMon v1.16.8 2026-12-23
  - new:join the leaderboard from tokenmon.xyz/leaderboard: its Join button opens a sheet in TokenMon where you can pick a nickname, include today's usage and choose whether to show your model mix
  - new:Settings → Data has Show my model mix, off by default, which publishes how your tokens split across models beside your name on the leaderboard
