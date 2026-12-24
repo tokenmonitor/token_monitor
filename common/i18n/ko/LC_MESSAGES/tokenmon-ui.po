@@ -54,9 +54,6 @@ msgstr "알림"
 msgid "All providers"
 msgstr "모든 제공업체"
 
-msgid "Allowance left"
-msgstr "할당량 남음"
-
 msgid "Apr"
 msgstr "4월"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "키 가져오기"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "예상에서 녹색 체크는 할당량이 아직 남은 앞으로의 날을, 빨간 X는 남은 할당량이 없는 날을 표시합니다."
-
 msgid "Include today"
 msgstr "오늘 포함"
 
@@ -542,9 +536,6 @@ msgstr "이 계정에는 OpenCode 작업 공간이 없습니다."
 
 msgid "No activity recorded on this day."
 msgstr "이 날짜에 기록된 활동이 없습니다."
-
-msgid "No allowance left"
-msgstr "남은 할당량 없음"
 
 msgid "No budget"
 msgstr "예산 없음"
@@ -860,9 +851,6 @@ msgstr "TokenMon 보기"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "데스크탑 오른쪽 클릭 메뉴에 TokenMon 표시"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "예상에 체크와 X 표시 보기"
 
 msgid "Show less"
 msgstr "간단히 보기"

@@ -54,9 +54,6 @@ msgstr "Peringatan"
 msgid "All providers"
 msgstr "Semua penyedia"
 
-msgid "Allowance left"
-msgstr "Masih ada kuota"
-
 msgid "Apr"
 msgstr "Apr"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Impor kunci"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Di Perkiraan, centang hijau menandai setiap hari mendatang yang masih punya kuota dan silang merah setiap hari yang tidak punya lagi."
-
 msgid "Include today"
 msgstr "Sertakan hari ini"
 
@@ -542,9 +536,6 @@ msgstr "Tidak ada workspace OpenCode di akun ini."
 
 msgid "No activity recorded on this day."
 msgstr "Tidak ada aktivitas yang tercatat pada hari ini."
-
-msgid "No allowance left"
-msgstr "Kuota habis"
 
 msgid "No budget"
 msgstr "Tanpa anggaran"
@@ -860,9 +851,6 @@ msgstr "Tampilkan TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Tampilkan TokenMon di menu klik kanan desktop"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Tampilkan centang dan silang di Perkiraan"
 
 msgid "Show less"
 msgstr "Tampilkan lebih sedikit"

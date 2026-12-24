@@ -54,9 +54,6 @@ msgstr "Предупредувања"
 msgid "All providers"
 msgstr "Сите даватели"
 
-msgid "Allowance left"
-msgstr "Има преостанат лимит"
-
 msgid "Apr"
 msgstr "апр"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Увези клуч"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Во прогнозата, зелено штиклирање го означува секој нареден ден кој сè уште има лимит, а црвено крстче секој ден без него."
-
 msgid "Include today"
 msgstr "Вклучи го денешниот ден"
 
@@ -542,9 +536,6 @@ msgstr "Оваа сметка нема работен простор на OpenCo
 
 msgid "No activity recorded on this day."
 msgstr "Нема забележана активност на овој ден."
-
-msgid "No allowance left"
-msgstr "Нема преостанат лимит"
 
 msgid "No budget"
 msgstr "Нема буџет"
@@ -860,9 +851,6 @@ msgstr "Прикажи го TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Прикажи го TokenMon во менито на десен клик на работната површина"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Прикажи штиклирања и крстчиња во прогнозата"
 
 msgid "Show less"
 msgstr "Прикажи помалку"

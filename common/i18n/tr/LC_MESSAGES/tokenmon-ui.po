@@ -54,9 +54,6 @@ msgstr "Uyarılar"
 msgid "All providers"
 msgstr "Tüm sağlayıcılar"
 
-msgid "Allowance left"
-msgstr "Kota kaldı"
-
 msgid "Apr"
 msgstr "Nis"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Anahtarı içe aktar"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Tahminde yeşil onay işareti hâlâ kotası kalan her gelecek günü, kırmızı çarpı ise kotası kalmayan her günü gösterir."
-
 msgid "Include today"
 msgstr "Bugünü dahil et"
 
@@ -542,9 +536,6 @@ msgstr "Bu hesapta OpenCode çalışma alanı yok."
 
 msgid "No activity recorded on this day."
 msgstr "Bu güne ait etkinlik kaydedilmedi."
-
-msgid "No allowance left"
-msgstr "Kota kalmadı"
 
 msgid "No budget"
 msgstr "Bütçe yok"
@@ -860,9 +851,6 @@ msgstr "TokenMon'u Göster"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "TokenMon'u masaüstü sağ tık menüsünde göster"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Tahminde onay ve çarpı işaretlerini göster"
 
 msgid "Show less"
 msgstr "Daha az göster"

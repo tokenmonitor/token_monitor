@@ -54,9 +54,6 @@ msgstr "Alerty"
 msgid "All providers"
 msgstr "Wszyscy dostawcy"
 
-msgid "Allowance left"
-msgstr "Pozostał limit"
-
 msgid "Apr"
 msgstr "kwi"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Importuj klucz"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "W prognozie zielony znacznik oznacza każdy nadchodzący dzień, w którym zostało jeszcze limitu, a czerwony krzyżyk każdy dzień, w którym nic nie zostało."
-
 msgid "Include today"
 msgstr "Uwzględnij dzisiaj"
 
@@ -542,9 +536,6 @@ msgstr "To konto nie ma obszaru roboczego OpenCode."
 
 msgid "No activity recorded on this day."
 msgstr "Brak aktywności w tym dniu."
-
-msgid "No allowance left"
-msgstr "Brak limitu"
 
 msgid "No budget"
 msgstr "Bez budżetu"
@@ -860,9 +851,6 @@ msgstr "Pokaż TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Pokaż TokenMon w menu kontekstowym pulpitu"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Pokaż w prognozie znaczniki i krzyżyki"
 
 msgid "Show less"
 msgstr "Pokaż mniej"

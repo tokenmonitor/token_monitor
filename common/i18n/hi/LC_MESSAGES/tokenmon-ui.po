@@ -54,9 +54,6 @@ msgstr "अलर्ट"
 msgid "All providers"
 msgstr "सभी प्रदाता"
 
-msgid "Allowance left"
-msgstr "कोटा बाकी है"
-
 msgid "Apr"
 msgstr "अप्रै॰"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "कुंजी आयात करें"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "पूर्वानुमान में हरा सही का निशान आने वाले हर उस दिन को दिखाता है जिसमें अभी कोटा बाकी है, और लाल क्रॉस उस हर दिन को जिसमें कुछ नहीं बचा।"
-
 msgid "Include today"
 msgstr "आज को शामिल करें"
 
@@ -542,9 +536,6 @@ msgstr "इस खाते पर कोई OpenCode वर्कस्पे�
 
 msgid "No activity recorded on this day."
 msgstr "इस दिन कोई गतिविधि दर्ज नहीं हुई।"
-
-msgid "No allowance left"
-msgstr "कोई कोटा बाकी नहीं"
 
 msgid "No budget"
 msgstr "कोई बजट नहीं"
@@ -860,9 +851,6 @@ msgstr "TokenMon दिखाएँ"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "डेस्कटॉप के राइट-क्लिक मेन्यू में TokenMon दिखाएँ"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "पूर्वानुमान में सही और क्रॉस के निशान दिखाएँ"
 
 msgid "Show less"
 msgstr "कम दिखाएँ"

@@ -90,11 +90,6 @@ impl SettingsViewModel {
         self.backend.apply(SettingsChange::ChecksForUpdates(on));
     }
 
-    /// "Show checks and crosses in the Forecast".
-    pub fn set_forecast_checks(&self, on: bool) {
-        self.backend.apply(SettingsChange::ForecastChecks(on));
-    }
-
     /// "Appearance": the combo-box index (0 System, 1 Light, 2 Dark).
     pub fn set_theme_index(&self, index: i32) {
         let all = tokenmon_core::settings::ThemePreference::ALL;

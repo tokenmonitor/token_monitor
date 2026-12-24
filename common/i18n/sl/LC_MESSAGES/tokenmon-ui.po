@@ -54,9 +54,6 @@ msgstr "Opozorila"
 msgid "All providers"
 msgstr "Vsi ponudniki"
 
-msgid "Allowance left"
-msgstr "Omejitev še ostaja"
-
 msgid "Apr"
 msgstr "apr"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Uvozi ključ"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "V napovedi zelena kljukica označi vsak prihodnji dan, ki mu še ostaja omejitve, rdeč križec pa vsak dan brez nje."
-
 msgid "Include today"
 msgstr "Vključi današnji dan"
 
@@ -542,9 +536,6 @@ msgstr "Ta račun nima delovnega prostora OpenCode."
 
 msgid "No activity recorded on this day."
 msgstr "Za ta dan ni zabeležene dejavnosti."
-
-msgid "No allowance left"
-msgstr "Omejitve ni več"
 
 msgid "No budget"
 msgstr "Brez proračuna"
@@ -860,9 +851,6 @@ msgstr "Pokaži TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Pokaži TokenMon v kontekstnem meniju namizja"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Pokaži kljukice in križce v napovedi"
 
 msgid "Show less"
 msgstr "Pokaži manj"

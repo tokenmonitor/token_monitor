@@ -54,9 +54,6 @@ msgstr "Ogohlantirishlar"
 msgid "All providers"
 msgstr "Barcha provayderlar"
 
-msgid "Allowance left"
-msgstr "Limit qoldi"
-
 msgid "Apr"
 msgstr "Apr"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Kalitni import qilish"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Prognozda yashil belgi limiti hali qolgan har bir kelgusi kunni, qizil xoch esa limiti qolmagan har bir kunni belgilaydi."
-
 msgid "Include today"
 msgstr "Bugunni qo‘shish"
 
@@ -542,9 +536,6 @@ msgstr "Bu hisobda OpenCode ish maydoni yo‘q."
 
 msgid "No activity recorded on this day."
 msgstr "Bu kunda faollik qayd etilmagan."
-
-msgid "No allowance left"
-msgstr "Limit qolmadi"
 
 msgid "No budget"
 msgstr "Byudjetsiz"
@@ -860,9 +851,6 @@ msgstr "TokenMon ni ko‘rsatish"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "TokenMon ni ish stolining sichqonchaning o‘ng tugmasi menyusida ko‘rsatish"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Prognozda belgi va xochlarni ko‘rsatish"
 
 msgid "Show less"
 msgstr "Kamroq ko‘rsatish"

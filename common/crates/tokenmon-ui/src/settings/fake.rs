@@ -49,7 +49,6 @@ impl SettingsBackend for InMemorySettings {
             }
             SettingsChange::ShowSelectedProviderOnly(v) => s.show_selected_provider_only = v,
             SettingsChange::ChecksForUpdates(v) => s.checks_for_updates = v,
-            SettingsChange::ForecastChecks(v) => s.forecast_checks = v,
             SettingsChange::ThemePreference(v) => s.theme_preference = v,
             SettingsChange::Language(v) => s.language = v,
             SettingsChange::ActivePollSeconds(v) => {

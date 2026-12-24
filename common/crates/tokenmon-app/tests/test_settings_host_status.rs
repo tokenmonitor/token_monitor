@@ -180,7 +180,6 @@ async fn test_backend_applies_every_kind_of_change() {
         !before.show_selected_provider_only,
     ));
     backend.apply(SettingsChange::ChecksForUpdates(!before.checks_for_updates));
-    backend.apply(SettingsChange::ForecastChecks(!before.forecast_checks));
     backend.apply(SettingsChange::ThemePreference(ThemePreference::Dark));
     backend.apply(SettingsChange::IdlePollSeconds(900));
     let after = backend.snapshot();
@@ -193,7 +192,6 @@ async fn test_backend_applies_every_kind_of_change() {
         before.show_selected_provider_only
     );
     assert_ne!(after.checks_for_updates, before.checks_for_updates);
-    assert_ne!(after.forecast_checks, before.forecast_checks);
     assert_eq!(after.theme_preference, ThemePreference::Dark);
     assert_eq!(after.idle_poll_seconds, 900);
 }

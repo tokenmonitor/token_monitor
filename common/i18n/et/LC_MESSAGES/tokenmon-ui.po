@@ -54,9 +54,6 @@ msgstr "Teavitused"
 msgid "All providers"
 msgstr "Kõik pakkujad"
 
-msgid "Allowance left"
-msgstr "Limiiti on alles"
-
 msgid "Apr"
 msgstr "apr"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Impordi võti"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Prognoosis märgib roheline linnuke iga tulevast päeva, kus limiiti on veel alles, ja punane rist iga päeva, kus seda pole."
-
 msgid "Include today"
 msgstr "Kaasa tänane päev"
 
@@ -542,9 +536,6 @@ msgstr "Sellel kontol pole OpenCode'i tööruumi."
 
 msgid "No activity recorded on this day."
 msgstr "Sellel päeval pole tegevust registreeritud."
-
-msgid "No allowance left"
-msgstr "Limiiti pole alles"
 
 msgid "No budget"
 msgstr "Eelarvet pole"
@@ -860,9 +851,6 @@ msgstr "Kuva TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Kuva TokenMon töölaua paremklõpsumenüüs"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Näita prognoosis linnukesi ja riste"
 
 msgid "Show less"
 msgstr "Näita vähem"

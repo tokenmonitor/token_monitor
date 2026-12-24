@@ -54,9 +54,6 @@ msgstr "Сповіщення"
 msgid "All providers"
 msgstr "Усі постачальники"
 
-msgid "Allowance left"
-msgstr "Ліміт залишився"
-
 msgid "Apr"
 msgstr "кві"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Імпорт ключа"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "У прогнозі зелена галочка позначає кожен наступний день, у якому ще залишився ліміт, а червоний хрестик — кожен день, у якому його немає."
-
 msgid "Include today"
 msgstr "Врахувати сьогодні"
 
@@ -542,9 +536,6 @@ msgstr "У цьому обліковому записі немає робочо�
 
 msgid "No activity recorded on this day."
 msgstr "Цього дня активності не було."
-
-msgid "No allowance left"
-msgstr "Ліміту не залишилося"
 
 msgid "No budget"
 msgstr "Без бюджету"
@@ -860,9 +851,6 @@ msgstr "Показати TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Показувати TokenMon у контекстному меню робочого столу"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Показувати галочки й хрестики в прогнозі"
 
 msgid "Show less"
 msgstr "Згорнути"

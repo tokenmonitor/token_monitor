@@ -54,9 +54,6 @@ msgstr "Advarsler"
 msgid "All providers"
 msgstr "Alle udbydere"
 
-msgid "Allowance left"
-msgstr "Der er kvote tilbage"
-
 msgid "Apr"
 msgstr "apr"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Importér nøgle"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "I prognosen markerer et grønt flueben hver kommende dag, der stadig har kvote tilbage, og et rødt kryds hver dag uden."
-
 msgid "Include today"
 msgstr "Medtag i dag"
 
@@ -542,9 +536,6 @@ msgstr "Intet OpenCode-arbejdsområde på denne konto."
 
 msgid "No activity recorded on this day."
 msgstr "Ingen aktivitet registreret denne dag."
-
-msgid "No allowance left"
-msgstr "Ingen kvote tilbage"
 
 msgid "No budget"
 msgstr "Intet budget"
@@ -860,9 +851,6 @@ msgstr "Vis TokenMon"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Vis TokenMon i skrivebordets højreklikmenu"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Vis flueben og krydser i prognosen"
 
 msgid "Show less"
 msgstr "Vis færre"

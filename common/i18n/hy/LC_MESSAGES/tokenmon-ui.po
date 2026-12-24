@@ -54,9 +54,6 @@ msgstr "Զգուշացումներ"
 msgid "All providers"
 msgstr "Բոլոր մատակարարները"
 
-msgid "Allowance left"
-msgstr "Սահմանաչափը դեռ մնացել է"
-
 msgid "Apr"
 msgstr "Ապր"
 
@@ -354,9 +351,6 @@ msgstr "Imagine"
 msgid "Import key"
 msgstr "Ներմուծել բանալի"
 
-msgid "In the Forecast, a green check marks each day ahead that still has allowance left and a red cross each day with none."
-msgstr "Կանխատեսումում կանաչ նշումը ցույց է տալիս առաջիկա յուրաքանչյուր օր, որում դեռ սահմանաչափ է մնացել, իսկ կարմիր խաչը՝ այն օրերը, որոնցում ոչինչ չի մնացել։"
-
 msgid "Include today"
 msgstr "Ներառել այսօրը"
 
@@ -542,9 +536,6 @@ msgstr "Այս հաշվում OpenCode-ի աշխատանքային տարածք 
 
 msgid "No activity recorded on this day."
 msgstr "Այս օրը ակտիվություն չի գրանցվել։"
-
-msgid "No allowance left"
-msgstr "Սահմանաչափ չի մնացել"
 
 msgid "No budget"
 msgstr "Առանց բյուջեի"
@@ -860,9 +851,6 @@ msgstr "Ցույց տալ TokenMon-ը"
 
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Ցույց տալ TokenMon-ը աշխատասեղանի աջ սեղմման մենյուում"
-
-msgid "Show checks and crosses in the Forecast"
-msgstr "Ցույց տալ նշումներ և խաչեր կանխատեսումում"
 
 msgid "Show less"
 msgstr "Ցույց տալ ավելի քիչ"

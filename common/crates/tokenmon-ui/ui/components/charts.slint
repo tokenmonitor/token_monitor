@@ -273,8 +273,7 @@ export component HoverOverlayHost inherits Rectangle {
 
 /// One day column: 12x68 stem (track + bottom-up fill) over two labels. Under
 /// the Forecast a day still to come shows how much of it earlier days already
-/// used up, and what is left; with the Settings option on, a check while some
-/// is left and a cross once none is.
+/// used up, and what is left.
 component DayColumn inherits VerticalLayout {
     in property <DayBar> day;
     in property <color> accent;
@@ -313,20 +312,6 @@ component DayColumn inherits VerticalLayout {
                 background: root.accent;
                 opacity: root.day.prior-window ? 0.45 : 1;
                 border-radius: PanelMetrics.stem-radius;
-            }
-            // A day ahead under the Forecast, when Settings opted in: a faint
-            // green check while some of its allowance is left, a red cross
-            // once nothing is.
-            if root.forecast-label && PanelChrome.forecast-checks: Image {
-                source: root.day.forecast-tone == 2 ? @image-url("../assets/icons/forecast-cross.svg") : @image-url("../assets/icons/forecast-check.svg");
-                colorize: root.day.forecast-tone == 2 ? Theme.budget-risk : Theme.budget-good;
-                opacity: root.day.forecast-tone == 2 ? 0.9 : 0.7;
-                width: 10px;
-                height: 10px;
-                x: (parent.width - self.width) / 2;
-                y: 3px;
-                accessible-role: image;
-                accessible-label: root.day.forecast-tone == 2 ? @tr("No allowance left") : @tr("Allowance left");
             }
             Rectangle {
                 border-radius: PanelMetrics.stem-radius;
