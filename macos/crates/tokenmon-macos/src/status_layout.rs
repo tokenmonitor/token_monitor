@@ -1,7 +1,7 @@
 //! Geometry and text of the menu bar status image, shared by both renderers.
 //!
-//! The numbers mirror the Swift `MenuBarStatusRenderer`: a 22 pt tall image
-//! made of one segment per provider, each segment an icon (16 pt), a fixed
+//! The image is 22 pt tall, made of one segment per provider, each segment
+//! an icon (16 pt), a fixed
 //! `100%`-wide text slot and a 48 x 8 pt bar, separated by 7 pt gaps and 10 pt
 //! between segments. Keeping the text slot fixed keeps the status item from
 //! resizing (and dragging the panel along) whenever a percentage changes.
@@ -18,7 +18,7 @@ pub const BAR_WIDTH: f32 = 48.0;
 pub const BAR_HEIGHT: f32 = 8.0;
 /// Gap between two segments.
 pub const SEGMENT_GAP: f32 = 10.0;
-/// Text size in points (SF monospaced digits, medium, in the Swift app).
+/// Text size in points (SF monospaced digits, medium).
 pub const FONT_SIZE: f32 = 12.5;
 /// Smallest visible fill in points, so a 0 % bar still shows its brand color.
 pub const MIN_FILL: f32 = 2.0;
@@ -96,8 +96,8 @@ pub fn segment_layouts(count: usize, slot_width: f32) -> (Vec<SegmentLayout>, f3
     (layouts, (end + 2.0).ceil().max(20.0))
 }
 
-/// How the status image is composed, as in Swift's `MenuBarStatusRenderer`:
-/// one provider drawn alone (`renderSelectedProvider`, used when "show selected
+/// How the status image is composed:
+/// one provider drawn alone (used when "show selected
 /// provider in the menu bar" is on, the Overview included) or several providers
 /// side by side (`_render`, the composite).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -108,9 +108,9 @@ pub enum StatusMode {
     Composite,
 }
 
-/// Left edge of the percent text for a segment. Swift left-aligns it after the
+/// Left edge of the percent text for a segment. It is left-aligned after the
 /// icon in [`StatusMode::Selected`] (the "A\ 2%" look) and centers it in the
-/// fixed slot in [`StatusMode::Composite`]; both are mirrored exactly.
+/// fixed slot in [`StatusMode::Composite`].
 ///
 /// ```
 /// use tokenmon_macos::status_layout::{StatusMode, text_left};
@@ -125,7 +125,7 @@ pub fn text_left(mode: StatusMode, text_x: f32, slot: f32, text_width: f32) -> f
 }
 
 /// Fill color of a bar: the provider's accent, except the Overview, whose bar
-/// uses the menu bar's ink (Swift `providerAccent`).
+/// uses the menu bar's ink.
 pub fn bar_rgb(provider: tokenmon_core::ProviderId, ink: [u8; 3]) -> [u8; 3] {
     if provider == tokenmon_core::ProviderId::Overview {
         ink
@@ -137,7 +137,7 @@ pub fn bar_rgb(provider: tokenmon_core::ProviderId, ink: [u8; 3]) -> [u8; 3] {
 
 /// What the status item shows and how it is composed.
 ///
-/// Mirrors Swift: with "show selected provider" on, only the selected tab is
+/// With "show selected provider" on, only the selected tab is
 /// drawn, and the Overview (All tab) is the TokenMon mark with an em dash and an
 /// empty bar (the Overview has no percentage). Otherwise the composite is drawn.
 pub fn compose(
@@ -172,7 +172,7 @@ pub fn compose(
 }
 
 /// A provider's clickable span in the image, in points from its left edge
-/// (Swift `Region`): a bar click opens that provider's panel.
+/// A bar click opens that provider's panel.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Region {
     /// The provider.
@@ -210,11 +210,11 @@ pub fn hit_regions(
 }
 
 /// How far outside every region a click may land and still pick the nearest
-/// provider, in points (Swift `providerSnapped` tolerance).
+/// provider, in points.
 pub const CLICK_TOLERANCE: f32 = 8.0;
 
 /// The provider under a click at `x`, tolerating the gaps between segments
-/// and the button's padding (Swift `providerSnapped`): an exact hit wins,
+/// and the button's padding: an exact hit wins,
 /// otherwise the nearest region within `tolerance`, otherwise `None`.
 ///
 /// ```
@@ -250,7 +250,7 @@ pub fn provider_snapped(
         .map(|(_, provider)| provider)
 }
 
-/// What a left click on the status item does (Swift `ClickResponse`).
+/// What a left click on the status item does.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ClickResponse {
     /// Show this provider's tab in the open panel.

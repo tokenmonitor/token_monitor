@@ -189,8 +189,7 @@ impl StatusItem {
     }
 
     /// Whether the menu bar is currently drawn with a dark appearance. The
-    /// status bar window's appearance is the menu bar's (the Swift renderer
-    /// walks to this same window); it follows the wallpaper tint, not only the
+    /// status bar window's appearance is the menu bar's; it follows the wallpaper tint, not only the
     /// system light/dark switch.
     pub fn is_dark(&self, mtm: MainThreadMarker) -> bool {
         use objc2_app_kit::NSAppearanceCustomization;

@@ -1,6 +1,6 @@
 //! In-app updates: download the release zip, verify it, swap the app bundle.
 //!
-//! The steps match the Swift app's `AppInstaller`: the zip must match the
+//! The zip must match the
 //! SHA-256 GitHub reports, the app inside must be `TokenMon.app` at the top
 //! level, carry a valid signature for this bundle identifier (and this Team
 //! ID when the running copy has one), and be the announced, newer version. The
@@ -493,8 +493,7 @@ impl AppVerifier for CodesignVerifier {
     }
 }
 
-/// Waits for this process to exit, then `open`s the app (the Swift app's
-/// relaunch helper).
+/// Waits for this process to exit, then `open`s the app.
 pub struct OpenRelauncher;
 
 impl Relauncher for OpenRelauncher {

@@ -1,5 +1,5 @@
-//! Usage alerts as macOS notifications (`UNUserNotificationCenter`), as the
-//! Swift app's `ThresholdNotifier` posts them: the shared title, body and
+//! Usage alerts as macOS notifications (`UNUserNotificationCenter`): the
+//! shared title, body and
 //! request identifier, the default sound, no trigger.
 
 use block2::RcBlock;

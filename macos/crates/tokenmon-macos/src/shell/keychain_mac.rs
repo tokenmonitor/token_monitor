@@ -2,8 +2,7 @@
 //!
 //! The item is the one the Swift app keeps (service [`VAULT_SERVICE`], account
 //! [`VAULT_ACCOUNT`]): a generic password whose data is the vault JSON. Both
-//! apps read and write the same item, so an upgrade keeps every sign-in. The
-//! calls and attributes are those of the Swift app's `SecItemKeychainBackend`.
+//! apps read and write the same item, so an upgrade keeps every sign-in.
 #![allow(unsafe_code)]
 
 use core_foundation::base::{CFType, TCFType};

@@ -1,5 +1,4 @@
-//! The Dock icon while a window is open, as the Swift app's `AppDelegate`
-//! does it: Settings and sign-in windows switch the app to a regular app
+//! The Dock icon while a window is open: Settings and sign-in windows switch the app to a regular app
 //! (Dock icon, Command-Tab), and once none is left on screen it returns to a
 //! menu bar agent after a short grace period.
 

@@ -1,4 +1,4 @@
-//! Status item composition and metrics, mirroring Swift's `MenuBarStatusRenderer`:
+//! Status item composition and metrics:
 //! which glyph and content each selection shows, where the text sits, and the
 //! hit regions.
 
@@ -61,9 +61,9 @@ fn test_empty_content_falls_back_to_the_mark() {
     );
 }
 
-/// Swift's constants: 22 pt tall, 16 pt icon, 7 pt gaps, 48 x 8 pt bar.
+/// The metrics: 22 pt tall, 16 pt icon, 7 pt gaps, 48 x 8 pt bar.
 #[test]
-fn test_metrics_are_swifts() {
+fn test_status_metrics() {
     assert_eq!(
         (HEIGHT, ICON, GAP, BAR_WIDTH, BAR_HEIGHT),
         (22.0, 16.0, 7.0, 48.0, 8.0)

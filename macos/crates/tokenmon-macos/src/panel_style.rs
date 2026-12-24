@@ -1,9 +1,9 @@
-//! How the shared Slint panel is dressed on macOS so it matches the Swift
-//! panel: the system font and the dark system colours.
+//! How the shared Slint panel is dressed on macOS: the system font and the
+//! dark system colours.
 //!
 //! The shared UI crate defaults to the Windows look (Segoe UI, a lighter dark
-//! window). The values here are the Swift panel's measured ones: SF text from
-//! the system font family and `windowBackgroundColor` / `separatorColor` in
+//! window). The values here are SF text from the
+//! system font family and `windowBackgroundColor` / `separatorColor` in
 //! the dark appearance.
 
 use slint::Color;

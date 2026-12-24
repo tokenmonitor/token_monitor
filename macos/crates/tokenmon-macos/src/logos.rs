@@ -1,7 +1,6 @@
 //! The provider logomarks the status item draws: the same SVG marks the Slint
-//! panels use, which are the marks of the Swift app's asset catalog (Anthropic
-//! "A\", OpenAI, Grok, Cursor, ...). AppKit rasterizes and tints them as
-//! templates, exactly like the Swift `drawProviderIcon`.
+//! panels use (Anthropic "A\", OpenAI, Grok, Cursor, ...). AppKit rasterizes
+//! and tints them as templates.
 
 use tokenmon_core::ProviderId;
 

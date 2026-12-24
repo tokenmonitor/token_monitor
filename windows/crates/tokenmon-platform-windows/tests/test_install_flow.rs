@@ -273,7 +273,7 @@ async fn test_same_version_and_downgrade_are_refused() {
     assert_eq!(r.downloader.calls.load(Ordering::SeqCst), 0);
 }
 
-/// Swift `testDowngradeIsRefused`: the check is on the downloaded app's own
+/// A downgrade is refused: the check is on the downloaded app's own
 /// version, not the release tag. The tag says 1.6.0 but the exe inside is
 /// 1.4.0 (the stand-in version resource is `version=1.4.0` after the PE
 /// header; the fix for #77 decides how the real resource is read). The

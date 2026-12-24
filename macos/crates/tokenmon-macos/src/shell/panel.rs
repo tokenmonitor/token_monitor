@@ -26,7 +26,7 @@ const STATUS_WINDOW_LEVEL: isize = 25;
 /// Panel width in logical pixels (`PanelWindow` in the UI crate).
 pub const PANEL_WIDTH: f32 = 420.0;
 
-/// Corner radius of the Swift panel (`MenuBarPanelView`: continuous, 12 pt).
+/// Corner radius of the panel, in points.
 pub const PANEL_CORNER_RADIUS: f64 = 12.0;
 
 /// The one panel window.
@@ -251,7 +251,7 @@ impl PanelWindow {
     }
 }
 
-/// Rounds the window like the Swift panel: a clear, shadowed window whose
+/// Rounds the window: a clear, shadowed window whose
 /// content view layer clips to `radius` and carries a hairline border.
 fn round_corners(window: &NSWindow, radius: f64, dark: bool) {
     use objc2_app_kit::NSColor;

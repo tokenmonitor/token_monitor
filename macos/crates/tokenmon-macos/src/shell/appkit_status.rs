@@ -1,7 +1,7 @@
 //! The AppKit / Core Text status-image renderer (candidate B of the M0 text
 //! decision): same layout as [`crate::skia_status`], but text is drawn with
 //! `NSString` and the system font (SF, monospaced digits, medium), the track
-//! and fill with `NSBezierPath`, into an `NSBitmapImageRep` like the Swift app.
+//! and fill with `NSBezierPath`, into an `NSBitmapImageRep`.
 //! The provider logo is the shared tiny-skia glyph in both renderers, so the
 //! comparison isolates text, anti-aliasing and bar rendering.
 #![allow(unsafe_code)]
@@ -34,8 +34,8 @@ pub struct AppKitStatus {
     pub regions: Vec<Region>,
 }
 
-/// Opacity of the menu bar's label colour (`NSColor.labelColor`), which the
-/// Swift renderer draws the text, marks and the Overview bar with.
+/// Opacity of the menu bar's label colour (`NSColor.labelColor`), used for
+/// the text, marks and the Overview bar.
 const LABEL_ALPHA: f64 = 0.85;
 
 fn color(chrome_rgb: [u8; 3], alpha: f64) -> Retained<NSColor> {
@@ -56,7 +56,7 @@ fn attributes(font: &NSFont, ink: &NSColor) -> Retained<NSDictionary<NSString, A
 }
 
 /// Draws `provider`'s SVG mark in `target`, tinted with `ink` (template
-/// rendering, as the Swift `drawProviderIcon` does).
+/// rendering).
 fn draw_logo_mark(provider: tokenmon_core::ProviderId, target: NSRect, ink: &NSColor) {
     let data = NSData::with_bytes(crate::logos::logo_svg(provider));
     let Some(image) = NSImage::initWithData(NSImage::alloc(), &data) else {
