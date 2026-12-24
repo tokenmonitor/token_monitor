@@ -1,6 +1,5 @@
 .DS_Store
 build/
-.build/
 dist/
 *.app
 *.zip
@@ -11,15 +10,10 @@ auth_*.dat
 *.pem
 *.p8
 *.p12
-*.mobileprovision
 *.cer
 .env
 .env.*
 auth.json
-
-# Code signing
-*.provisionprofile
-/ExportOptions.plist
 
 # Local-only plan
 PLAN.md
@@ -30,6 +24,6 @@ PLAN.md
 # Rust workspace (Cargo.toml at the repo root)
 target/
 *.profraw
-fuzz/target/
-fuzz/artifacts/
+common/fuzz/artifacts/
+common/fuzz/coverage/
 __pycache__/
