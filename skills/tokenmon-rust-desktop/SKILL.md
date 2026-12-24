@@ -4,8 +4,7 @@ description: >
   Project skill for TokenMon's Rust desktop ports: the Windows tray app in
   windows/ (Rust + Slint) and the Linux app in linux/, sharing a common/ backend.
   Covers the gate (make clippy), where logic may live, test layout, the
-  four-dimension coverage method, Windows-only traps, the workspace layout, and how agents commit and
-  hand off. Load together with rust-engineer (house Rust standards) and, as
+  four-dimension coverage method, Windows-only traps, the workspace layout, and how agents commit. Load together with rust-engineer (house Rust standards) and, as
   needed, rust-fuzzing, rust-concurrency-patterns and rust-performance-reviewer.
 triggers:
   - windows port
@@ -157,19 +156,15 @@ Honesty rules:
 
 ## Working as an agent here
 
-- Commit straight to `master` in small logical commits and push each as soon
-  as its gate passes: `git fetch origin && git rebase origin/master && git
-  push origin HEAD:master`. Retry the rebase on rejection. Never force-push.
+- Work on a feature branch in small logical commits. Push only after the gate
+  passes, open a pull request, and merge when its checks pass. Never push
+  straight to `master` and never force-push.
 - Conventional subjects (`test(windows/grok): ...`, `fix(windows/app): ...`);
   the body says why. A bug a test finds gets its own `fix` commit with the
   regression test.
 - Commit messages end with the trailer lines the session asks for (currently
   `Co-Authored-By: ...` then `Model: <provider/model-id>`).
-- Write a MentisDB checkpoint (chain `token_monitor`, Summary/Checkpoint)
-  after each push: SHA, numbers, what is left, bugs. Long tasks end with a
-  Handoff note.
-- Parallel agents own disjoint crates or files. CI cancels the coverage,
-  release and fuzz jobs of older runs on each push, so only the newest run on
-  master completes them; read results from that one.
+- Parallel agents own disjoint crates or files. A new push to a pull
+  request cancels its older CI run; read results from the newest.
 - Verify a sub-agent's claims on the tip yourself (gate, ledger, numbers)
   before reporting them as done.
