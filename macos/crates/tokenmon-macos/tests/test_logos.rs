@@ -1,4 +1,4 @@
-//! The status item uses the same logomarks as the panels (and the Swift app).
+//! The status item uses the same logomarks as the panels.
 
 use tokenmon_core::ProviderId;
 use tokenmon_macos::logos::logo_svg;

@@ -1,6 +1,5 @@
 //! Status item clicks: which provider's bar was hit and what the click does
-//! (ports of Swift `MenuBarStatusRenderer.providerSnapped` and
-//! `MenuBarController.clickResponse`).
+//! (with snapping to the nearest provider).
 
 use tokenmon_core::ProviderId::{self, Claude, Grok, Grokbot};
 use tokenmon_macos::status_layout::{
@@ -57,7 +56,7 @@ fn test_gap_clicks_snap_and_far_misses_do_not() {
 /// With the panel open, another bar switches tabs and the active bar or a
 /// miss closes it; with it closed, a click opens it on the clicked bar.
 #[test]
-fn test_click_responses_match_swift() {
+fn test_click_responses() {
     assert_eq!(
         click_response(Some(Claude), Grok, true),
         ClickResponse::SwitchTab(Claude)

@@ -1,6 +1,5 @@
 //! Renders the Grok, Grokbot and Claude panels with the macOS style and data
-//! that mirrors the Swift app's screenshots, at 2x like a Retina display, so
-//! the Slint panel can be compared with the Swift one. PNGs land in
+//! at 2x like a Retina display. PNGs land in
 //! `$PARITY_OUT` (default `target/tmp/panel-parity/`).
 #![allow(
     missing_docs,

@@ -10,7 +10,7 @@ use crate::skia_status::Chrome;
 pub enum StatusRenderer {
     /// The shared tiny-skia renderer (blocky fallback logos, Inter text).
     Skia,
-    /// AppKit / Core Text through objc2: the Swift app's SVG marks and system font.
+    /// AppKit / Core Text through objc2: the SVG marks and the system font.
     #[default]
     AppKit,
 }

@@ -81,7 +81,7 @@ fn test_prefs_without_enabled_providers_keep_defaults() {
 /// `SMAppService` statuses map to the shared login-item states; "not found"
 /// and unknown values offer to register.
 #[test]
-fn login_item_statuses_map_like_the_swift_app() {
+fn login_item_statuses_map_to_the_setting() {
     assert_eq!(
         status_from_raw(raw::NOT_REGISTERED),
         LoginItemStatus::NotRegistered

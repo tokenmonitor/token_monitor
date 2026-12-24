@@ -1,6 +1,6 @@
 //! Sleep, wake and network reachability for the shared `SystemWakeGate`:
 //! `NSWorkspace` sleep and wake notifications, and a Network framework path
-//! monitor, as the Swift app's `SystemWakeGate` observes them.
+//! monitor.
 #![allow(unsafe_code)]
 
 use std::cell::RefCell;

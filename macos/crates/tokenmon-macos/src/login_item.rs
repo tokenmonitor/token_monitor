@@ -1,4 +1,4 @@
-//! Launch at login through `SMAppService.mainApp`, as in the Swift app.
+//! Launch at login through `SMAppService.mainApp`.
 //!
 //! The status mapping is pure and tested on every host; the AppKit call is in
 //! `shell::login_item_mac`.

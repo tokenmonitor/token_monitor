@@ -1,8 +1,7 @@
 //! The shared tiny-skia status-image renderer (candidate A of the M0 text
 //! decision).
 //!
-//! It draws the same layout as the Swift renderer (see [`crate::status_layout`])
-//! into a premultiplied RGBA bitmap: provider logo from `tokenmon-ui`, percent
+//! It draws the layout of [`crate::status_layout`] into a premultiplied RGBA bitmap: provider logo from `tokenmon-ui`, percent
 //! text rasterized from a bundled Inter font with `ab_glyph` (tiny-skia has no
 //! text support of its own), and the track and fill bars with a rounded clip.
 
@@ -21,7 +20,7 @@ static FONT_BYTES: &[u8] = include_bytes!("../assets/Inter-SemiBold.ttf");
 
 /// The menu bar chrome the image is drawn against: black ink on a light bar,
 /// white on a dark one (the status image is not a template, so a light/dark
-/// change needs a re-render, as in the Swift app).
+/// change needs a re-render).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Chrome {
     /// Light menu bar.
@@ -142,7 +141,7 @@ fn draw_text(pm: &mut Pixmap, text: &str, x: f32, baseline: f32, px: f32, rgb: [
 }
 
 /// Draws one bar: the translucent track, then the fill clipped to the track's
-/// rounded shape (like the Swift clip path).
+/// rounded shape.
 fn draw_bar(
     pm: &mut Pixmap,
     x: f32,

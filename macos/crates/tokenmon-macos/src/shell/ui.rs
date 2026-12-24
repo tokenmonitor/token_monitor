@@ -115,7 +115,7 @@ fn read_file(path: &std::path::Path) -> Result<String, std::io::Error> {
 /// Runs the app; returns when the event loop ends.
 pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
     init_tracing();
-    // The Swift app says "This Mac" / "on this Mac" for local figures.
+    // Local figures read "This Mac" / "on this Mac".
     tokenmon_core::usage::UsageSource::set_computer_name("Mac");
     let Some(home) = std::env::var_os("HOME").map(std::path::PathBuf::from) else {
         eprintln!("HOME is not set");
@@ -208,8 +208,8 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
             notifier: notifier.clone(),
             clock: Arc::new(SystemClock),
             version: version.clone(),
-            // Real mode reads local usage logs (Claude/Codex/OpenCode) like the
-            // Swift app; the mock run stays isolated from the developer's data.
+            // Real mode reads local usage logs (Claude/Codex/OpenCode);
+            // the mock run stays isolated from the developer's data.
             home: real.then(|| home.clone()),
             claude_config_dir: real
                 .then(|| std::env::var("CLAUDE_CONFIG_DIR").ok())
@@ -909,8 +909,7 @@ impl Ui {
         self.panel.borrow().as_ref().is_some_and(|p| p.is_visible())
     }
 
-    /// A left click on the status item at `x` (image points), as in the
-    /// Swift app: with the panel open, another provider's bar switches tabs
+    /// A left click on the status item at `x` (image points): with the panel open, another provider's bar switches tabs
     /// in place and the active one (or a gap) closes it; with it closed, the
     /// click opens it on the clicked provider.
     fn on_status_click(&self, x: Option<f64>) {
