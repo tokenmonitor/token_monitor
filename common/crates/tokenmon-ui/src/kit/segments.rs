@@ -1,6 +1,5 @@
 //! Segment geometry for `SegmentedUsageBar` (spec 04 section 3.4).
 
-use slint::Color;
 use tokenmon_core::Srgb;
 
 use crate::kit::palette::to_color;
@@ -115,9 +114,4 @@ pub fn to_bar_segments(specs: &[SegmentSpec]) -> slint::ModelRc<BarSegment> {
         })
         .collect();
     slint::ModelRc::new(slint::VecModel::from(items))
-}
-
-/// Opaque color helper for tests and callers building shares from Slint colors.
-pub fn color_of(rgb: (u8, u8, u8)) -> Color {
-    Color::from_rgb_u8(rgb.0, rgb.1, rgb.2)
 }

@@ -17,12 +17,6 @@ use super::series::OverviewDaySeries;
 /// Days kept, counting today.
 pub const RETENTION_DAYS: u64 = 30;
 
-/// File name of the history file.
-pub const FILE_NAME: &str = "activity_overview_hourly_history.dat";
-
-/// Storage key of the history payload.
-pub const STORAGE_KEY: &str = "overview_hourly_history";
-
 /// Largest file [`OverviewHistory::decode`] will parse. Real files are a few
 /// tens of KiB; anything bigger is treated as corrupt.
 pub const MAX_DECODE_BYTES: usize = 4 * 1024 * 1024;

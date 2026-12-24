@@ -149,14 +149,6 @@ impl ReleaseSource {
         )
     }
 
-    /// The `releases/latest` endpoint (accepted by [`newer_release`] too).
-    pub fn latest_url(&self) -> String {
-        format!(
-            "https://api.github.com/repos/{}/{}/releases/latest",
-            self.owner, self.repository
-        )
-    }
-
     /// The page a user is sent to for a manual download: the download page
     /// when one is configured, else the GitHub releases page.
     pub fn releases_page_url(&self) -> String {

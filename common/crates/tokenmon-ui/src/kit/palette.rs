@@ -70,6 +70,3 @@ impl ProductColor {
         }
     }
 }
-
-/// `ModelPalette.purple` (OpenCode Zen / OpenCode monthly bar in Overview).
-pub const MODEL_PURPLE: Srgb = Srgb::rgb(0.58, 0.44, 0.86);

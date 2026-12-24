@@ -49,9 +49,6 @@ pub struct FileBackedStringStore {
 }
 
 impl FileBackedStringStore {
-    /// The default filename prefix used by the Grok credential store.
-    pub const DEFAULT_PREFIX: &'static str = "auth_";
-
     /// A store in `directory` with `prefix` and platform owner-only permissions.
     pub fn new(directory: impl Into<PathBuf>, prefix: impl Into<String>) -> Self {
         Self {

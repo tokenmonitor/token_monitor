@@ -41,9 +41,6 @@ pub mod captions {
     /// Local database could not be read.
     pub const LOCAL_UNREADABLE: &str =
         tokenmon_core::tr_noop!("Could not read local OpenCode usage.");
-    /// Panel caption under the bars when estimated.
-    pub const ESTIMATED_BAR: &str =
-        tokenmon_core::tr_noop!("Estimated from local sessions — sign in for console accuracy.");
     /// Data source label for console data.
     pub const SOURCE_CONSOLE: &str = tokenmon_core::tr_noop!("OpenCode console");
     /// Data source label for local data.
