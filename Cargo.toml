@@ -1,11 +1,11 @@
 # One Cargo workspace for every desktop port: shared code in common/crates,
-# Windows-only code in windows/crates (and Linux-only code in linux/crates once
-# it exists). One Cargo.lock, one [workspace.dependencies] table, one target/.
+# Windows-only code in windows/crates and Linux-only code in linux/crates. One
+# Cargo.lock, one [workspace.dependencies] table, one target/.
 [workspace]
 resolver = "3"
-# The sign-in probe has its own workspace: wry/tao pull gtk 0.19 on Linux, which
-# cannot share a lockfile with tray-icon 0.26 (gtk 0.18) (finding of the M0 report).
-exclude = ["common/fuzz", "macos/crates/tokenmon-signin-probe", "linux/crates/tokenmon-signin"]
+# The Linux sign-in helper has its own workspace: wry/tao pull gtk 0.19, which
+# cannot share a lockfile with tray-icon 0.26 (gtk 0.18).
+exclude = ["common/fuzz", "linux/crates/tokenmon-signin"]
 members = [
     "common/crates/tokenmon-core",
     "common/crates/tokenmon-provider-grok",
