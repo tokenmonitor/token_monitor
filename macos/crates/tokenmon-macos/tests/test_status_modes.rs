@@ -4,7 +4,6 @@
 
 use tokenmon_core::ProviderId;
 use tokenmon_macos::logos::logo_svg;
-use tokenmon_macos::skia_status::{Chrome, render};
 use tokenmon_macos::status_layout::{
     BAR_HEIGHT, BAR_WIDTH, GAP, HEIGHT, ICON, StatusMode, bar_rgb, compose, hit_regions,
     provider_at, segment_layouts, text_left,
@@ -117,14 +116,4 @@ fn test_hit_regions() {
     assert_eq!(selected.len(), 1);
     assert_eq!(provider_at(&selected, width - 0.5), Some(ProviderId::Grok));
     assert_eq!(hit_regions(StatusMode::Selected, &[], &[], width).len(), 0);
-}
-
-/// Moving the text changes the bitmap between the two modes, same size.
-#[test]
-fn test_modes_render_differently_with_the_same_size() {
-    let segments = [seg(ProviderId::Claude, Some(2.0))];
-    let a = render(&segments, StatusMode::Selected, Chrome::Dark, 2);
-    let b = render(&segments, StatusMode::Composite, Chrome::Dark, 2);
-    assert_eq!(a.width_px, b.width_px);
-    assert_ne!(a.rgba, b.rgba);
 }

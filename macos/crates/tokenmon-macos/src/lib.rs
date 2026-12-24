@@ -4,13 +4,12 @@
 //! this library so it is tested on every host: the bundle identity
 //! ([`bundle`]), credentials entered by hand ([`credentials`]), the vault's
 //! Keychain item ([`keychain`]), the per-process key of isolated runs
-//! ([`secrets`]), the status-item layout and the tiny-skia status
-//! renderer ([`status_layout`], [`skia_status`]) and the panel placement math
+//! ([`secrets`]), the status-item layout
+//! ([`status_layout`]) and the panel placement math
 //! ([`placement`]). The AppKit, Slint and WebKit glue is in `shell`, compiled
 //! on macOS only.
 
 pub mod bundle;
-pub mod compare;
 pub mod credentials;
 pub mod history_import;
 pub mod keychain;
@@ -24,7 +23,6 @@ pub mod placement;
 pub mod prefs;
 pub mod secrets;
 pub mod services;
-pub mod skia_status;
 pub mod status_layout;
 pub mod update;
 

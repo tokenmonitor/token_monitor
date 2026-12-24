@@ -38,11 +38,6 @@ unwrap_used = "warn"
 dbg_macro = "deny"
 todo = "warn"
 
-[features]
-# Alternative Slint renderers for the M0 benchmark (software is the default).
-femtovg = ["slint/renderer-femtovg"]
-skia = ["slint/renderer-skia"]
-
 [dependencies]
 tokenmon-app = { workspace = true }
 tokenmon-core = { workspace = true }
@@ -55,9 +50,7 @@ tracing-subscriber = { workspace = true }
 tokio = { workspace = true, features = ["rt", "rt-multi-thread", "time", "sync"] }
 chrono = { workspace = true }
 sha2 = { workspace = true }
-tiny-skia = { workspace = true }
 zeroize = "1.8"
-ab_glyph = "0.2"
 serde = { workspace = true }
 serde_json = { workspace = true }
 slint = { workspace = true, features = ["std", "compat-1-18", "backend-winit", "renderer-software", "software-renderer-systemfonts", "unstable-winit-030"] }
@@ -81,4 +74,5 @@ objc2-foundation = { version = "0.3", features = ["std", "NSString", "NSGeometry
 security-framework = "3"
 
 [dev-dependencies]
+tiny-skia = { workspace = true }
 zip = { workspace = true }

@@ -1,10 +1,32 @@
-//! Geometry and text of the menu bar status image, shared by both renderers.
+//! Geometry and text of the menu bar status image, drawn by the AppKit
+//! renderer.
 //!
 //! The image is 22 pt tall, made of one segment per provider, each segment
 //! an icon (16 pt), a fixed
 //! `100%`-wide text slot and a 48 x 8 pt bar, separated by 7 pt gaps and 10 pt
 //! between segments. Keeping the text slot fixed keeps the status item from
 //! resizing (and dragging the panel along) whenever a percentage changes.
+
+/// The menu bar chrome the image is drawn against: black ink on a light bar,
+/// white on a dark one (the status image is not a template, so a light/dark
+/// change needs a re-render).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Chrome {
+    /// Light menu bar.
+    Light,
+    /// Dark menu bar.
+    Dark,
+}
+
+impl Chrome {
+    /// Ink color.
+    pub const fn rgb(self) -> [u8; 3] {
+        match self {
+            Self::Light => [0, 0, 0],
+            Self::Dark => [255, 255, 255],
+        }
+    }
+}
 
 /// Image height in points.
 pub const HEIGHT: f32 = 22.0;

@@ -40,6 +40,7 @@ use tokenmon_ui::settings::{NativeSaveDialog, SettingsViewModel};
 use tokenmon_ui::tray_icon::MenuEntry;
 use tokenmon_ui::tray_icon::{BarSegment, TrayContent, TrayInputs};
 
+use super::appkit_status;
 use super::keychain_mac::KeychainVaultStore;
 use super::login_item_mac::MainAppLoginItem;
 use super::notify_mac::MacNotifier;
@@ -47,17 +48,15 @@ use super::panel::PanelWindow;
 use super::power_mac::MacEventSource;
 use super::status_item::{MenuRow, StatusItem};
 use super::webauth_mac::MacWebAuthHost;
-use super::{appkit_status, bitmap};
 use crate::bundle;
 use crate::credentials::{self, LoadedKey};
 use crate::mock::MockOpenRouter;
-use crate::options::{Options, StatusRenderer};
+use crate::options::Options;
 use crate::placement::place_under;
 use crate::prefs::SwiftPrefs;
 use crate::secrets::EphemeralEncryptor;
 use crate::services::{BetaDesktopVerb, HttpsOpener};
-use crate::skia_status::{self, Chrome};
-use crate::status_layout::StatusMode;
+use crate::status_layout::{Chrome, StatusMode};
 use crate::update::MacUpdateInstaller;
 use tokenmon_platform::secrets::PrimedStore;
 
@@ -761,23 +760,14 @@ impl Ui {
     fn refresh_status(&self) {
         let (mode, segments) = self.segments();
         let chrome = self.chrome();
-        let key = format!(
-            "{segments:?}-{mode:?}-{chrome:?}-{:?}",
-            self.options.renderer
-        );
+        let key = format!("{segments:?}-{mode:?}-{chrome:?}");
         if *self.last_status_key.borrow() == key {
             return;
         }
-        let image = match self.options.renderer {
-            StatusRenderer::Skia => {
-                self.status_regions.borrow_mut().clear();
-                bitmap::status_image(&skia_status::render(&segments, mode, chrome, 2))
-            }
-            StatusRenderer::AppKit => appkit_status::render(&segments, mode, chrome, 2).map(|r| {
-                *self.status_regions.borrow_mut() = r.regions;
-                r.image
-            }),
-        };
+        let image = appkit_status::render(&segments, mode, chrome, 2).map(|r| {
+            *self.status_regions.borrow_mut() = r.regions;
+            r.image
+        });
         if let (Some(image), Some(item)) = (image, self.status.borrow().as_ref()) {
             item.set_image(self.mtm, &image);
             *self.last_status_key.borrow_mut() = key;

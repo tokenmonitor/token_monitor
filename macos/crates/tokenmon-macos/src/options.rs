@@ -1,18 +1,6 @@
 //! Command-line options: developer and screenshot knobs.
 
-use std::path::PathBuf;
-
-use crate::skia_status::Chrome;
-
-/// Which renderer draws the status-item image.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub enum StatusRenderer {
-    /// The shared tiny-skia renderer (blocky fallback logos, Inter text).
-    Skia,
-    /// AppKit / Core Text through objc2: the SVG marks and the system font.
-    #[default]
-    AppKit,
-}
+use crate::status_layout::Chrome;
 
 /// Parsed command line.
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -21,8 +9,6 @@ pub struct Options {
     pub send_leaderboard_history: bool,
     /// Print the `Info.plist` for the bundling script and exit.
     pub print_info_plist: bool,
-    /// Render both status renderers into this directory and exit.
-    pub render_status: Option<PathBuf>,
     /// Serve a loopback OpenRouter mock and use it with a dummy key.
     pub mock_openrouter: bool,
     /// Open the panel this many seconds after start.
@@ -33,8 +19,6 @@ pub struct Options {
     pub quit_after: Option<f64>,
     /// Draw the status image for this chrome instead of following the system.
     pub force_chrome: Option<Chrome>,
-    /// The status-item renderer.
-    pub renderer: StatusRenderer,
     /// Do not read the Swift app's Keychain vault (no Keychain prompt).
     pub no_keychain: bool,
     /// Keep the panel open when it loses focus (for screenshots).
@@ -59,12 +43,11 @@ impl Options {
     /// Parses `args` (the first element is the program name).
     ///
     /// ```
-    /// use tokenmon_macos::options::{Options, StatusRenderer};
-    /// let args: Vec<String> = ["x", "--mock-openrouter", "--renderer", "appkit"]
+    /// use tokenmon_macos::options::Options;
+    /// let args: Vec<String> = ["x", "--mock-openrouter"]
     ///     .iter().map(ToString::to_string).collect();
     /// let o = Options::parse(&args).unwrap();
     /// assert!(o.mock_openrouter);
-    /// assert_eq!(o.renderer, StatusRenderer::AppKit);
     /// assert!(!o.send_leaderboard_history);
     /// assert!(Options::parse(&["app".into(),"--send-leaderboard-history".into()]).unwrap().send_leaderboard_history);
     /// ```
@@ -83,9 +66,6 @@ impl Options {
                 "--mock-openrouter" => options.mock_openrouter = true,
                 "--keep-open" => options.keep_open = true,
                 "--no-keychain" => options.no_keychain = true,
-                "--render-status" => {
-                    options.render_status = Some(PathBuf::from(value("--render-status")?));
-                }
                 "--open-panel-after" => {
                     options.open_panel_after = Some(seconds(
                         "--open-panel-after",
@@ -109,15 +89,6 @@ impl Options {
                             return Err(OptionsError(format!("--chrome: unknown value {other}")));
                         }
                     });
-                }
-                "--renderer" => {
-                    options.renderer = match value("--renderer")?.as_str() {
-                        "skia" => StatusRenderer::Skia,
-                        "appkit" => StatusRenderer::AppKit,
-                        other => {
-                            return Err(OptionsError(format!("--renderer: unknown value {other}")));
-                        }
-                    };
                 }
                 "--panel-tab" => options.panel_tab = Some(value("--panel-tab")?),
                 other => return Err(OptionsError(format!("unknown option {other}"))),
