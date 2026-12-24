@@ -1,4 +1,4 @@
-TokenMon unreleased
+TokenMon v1.16.9 2026-12-24
  - change:Daily Budget's Usage view shows how much of each day ahead is already used up, with a clear day's 0% in green
  - change:Daily Budget's Forecast view shows whether your current pace covers each day ahead, with a check or a cross under a green or red bar
  - change:Settings no longer has the option for checks and crosses in the Forecast
