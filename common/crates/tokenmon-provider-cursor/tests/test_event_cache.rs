@@ -1,4 +1,4 @@
-//! Port of `CursorEventCacheTests.swift` (wiremock, injected clock).
+//! The Cursor event cache (wiremock, injected clock).
 
 mod common;
 

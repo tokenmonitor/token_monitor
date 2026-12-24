@@ -1,4 +1,4 @@
-//! Port of OpenRouterModelsTests.swift (spec 03 section 7.8).
+//! OpenRouter models (spec 03 section 7.8).
 #![allow(clippy::unwrap_used)]
 
 use chrono::{TimeZone, Utc};

@@ -1,4 +1,4 @@
-//! Port of the `parseSummary` tests of `CursorUsageClientTests.swift`.
+//! Parsing of the Cursor usage summary.
 
 mod common;
 

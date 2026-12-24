@@ -46,7 +46,7 @@ fn started() -> (
     (source, gate, scheduler, log)
 }
 
-/// Swift `testWakeWaitsForASatisfiedPath`.
+/// A wake waits for a satisfied network path.
 #[tokio::test(flavor = "current_thread")]
 async fn test_wake_waits_for_a_satisfied_path() {
     let (source, _gate, scheduler, log) = started();
@@ -65,7 +65,7 @@ async fn test_wake_waits_for_a_satisfied_path() {
     );
 }
 
-/// Swift `testPathThatCameBackDuringWakeResumesImmediately`.
+/// A path that returned during the wake resumes at once.
 #[tokio::test(flavor = "current_thread")]
 async fn test_path_that_came_back_during_wake_resumes_immediately() {
     let (source, _gate, _scheduler, log) = started();
@@ -75,7 +75,7 @@ async fn test_path_that_came_back_during_wake_resumes_immediately() {
     assert_eq!(events(&log), ["sleep", "ready"]);
 }
 
-/// Swift `testFallbackResumesWhenThePathNeverChanges`.
+/// The fallback resumes when the path never changes.
 #[tokio::test(flavor = "current_thread")]
 async fn test_fallback_resumes_when_the_path_never_changes() {
     let (source, _gate, scheduler, log) = started();
@@ -87,7 +87,7 @@ async fn test_fallback_resumes_when_the_path_never_changes() {
     assert_eq!(events(&log), ["sleep", "ready"]);
 }
 
-/// Swift `testPathChangesOutsideAWakeDoNothing`.
+/// Path changes outside a wake do nothing.
 #[tokio::test(flavor = "current_thread")]
 async fn test_path_changes_outside_a_wake_do_nothing() {
     let (source, _gate, _scheduler, log) = started();

@@ -66,9 +66,9 @@ fn an_empty_store_is_an_empty_vault() {
     assert!(!v.is_unavailable());
 }
 
-/// A payload written by the Swift app (its `Payload` JSON) is read as is.
+/// A payload in the Keychain item's `Payload` JSON is read as is.
 #[test]
-fn a_swift_payload_is_read() {
+fn a_keychain_payload_is_read() {
     let dir = TempDir::new().unwrap();
     let store = Arc::new(MemoryStore::holding(
         br#"{"entries":{"claude_auth_session":"s1","grok_auth_session":"s2"}}"#,
@@ -78,9 +78,9 @@ fn a_swift_payload_is_read() {
     assert_eq!(v.value("grok_auth_session").as_deref(), Some("s2"));
 }
 
-/// A write keeps the Swift app's format, so the Swift app can still read it.
+/// A write keeps the Keychain item's format.
 #[test]
-fn a_write_keeps_the_swift_format() {
+fn a_write_keeps_the_payload_format() {
     let dir = TempDir::new().unwrap();
     let store = Arc::new(MemoryStore::holding(br#"{"entries":{"a":"1"}}"#));
     let v = vault(&dir, &store);

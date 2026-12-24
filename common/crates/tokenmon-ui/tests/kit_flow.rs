@@ -1,4 +1,4 @@
-//! Ports of `FlowLayoutTests.swift`: row breaking and spreading for the
+//! Row breaking and spreading for the
 //! wrapping legend layout, plus the chip placement built on them.
 #![allow(missing_docs, clippy::assert_is_empty)]
 
@@ -79,7 +79,7 @@ fn test_place_spreads_full_rows_and_leaves_the_last_row_packed() {
     assert_eq!(height, 2.0 * 14.0 + ROW_GAP);
 }
 
-/// A single row spreads too (the Swift rule: `rows.count == 1`).
+/// A single row spreads too (the single-row rule).
 #[test]
 fn test_place_spreads_a_single_row() {
     let (placed, _) = place(&[60.0, 80.0, 100.0], 14.0, 300.0);

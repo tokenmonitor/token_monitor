@@ -1,4 +1,4 @@
-//! Port of Swift `SavedResetsTests`: the saved-reset inventory shared by the
+//! The saved-reset inventory shared by the
 //! ChatGPT, Claude and SuperGrok panels.
 
 #![allow(clippy::unwrap_used)]

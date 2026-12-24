@@ -1,4 +1,4 @@
-//! Port of Swift `DayKeyTests` plus injected-calendar and DST behaviour.
+//! Day keys, injected calendars and DST behaviour.
 
 #![allow(
     clippy::unwrap_used,
@@ -16,7 +16,7 @@ fn off(secs: i32) -> FixedOffset {
     FixedOffset::east_opt(secs).unwrap()
 }
 
-/// 2026-09-15T06:00:00Z, Denver local midnight (Swift reference 811_144_800).
+/// 2026-09-15T06:00:00Z, Denver local midnight (Apple reference time 811_144_800).
 fn denver_midnight() -> DateTime<Utc> {
     Utc.with_ymd_and_hms(2026, 9, 15, 6, 0, 0).unwrap()
 }

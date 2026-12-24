@@ -54,7 +54,7 @@ pub fn varint(mut value: u64) -> Vec<u8> {
     }
 }
 
-/// Builds a gRPC-web frame the way the Swift test helper does.
+/// Builds a gRPC-web frame.
 /// `products` is `(enum, optional percent)`.
 pub fn synthetic_frame(used: f32, products: &[(u64, Option<f32>)], reset_at: u64) -> Vec<u8> {
     let mut inner = vec![0x0D];

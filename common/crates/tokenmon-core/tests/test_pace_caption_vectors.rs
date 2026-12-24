@@ -1,10 +1,9 @@
-//! The pace caption against the vectors shared with the Swift app.
+//! The pace caption against the shared vectors.
 
 use tokenmon_core::usage::{DailyBudget, PaceHeadroom};
 
 /// Every case in `common/testdata/pace_captions.json` renders exactly the
-/// expected caption. The Swift tests load the same file, so the wording of the
-/// two apps cannot drift apart.
+/// expected caption.
 #[test]
 fn test_pace_caption_matches_the_shared_vectors() {
     let path = concat!(

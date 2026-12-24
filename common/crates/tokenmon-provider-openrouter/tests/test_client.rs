@@ -1,4 +1,4 @@
-//! Port of OpenRouterUsageClientTests.swift plus transport status mapping.
+//! The OpenRouter usage client and transport status mapping.
 #![allow(clippy::unwrap_used, clippy::assert_is_empty)]
 
 use std::sync::{Arc, Mutex};

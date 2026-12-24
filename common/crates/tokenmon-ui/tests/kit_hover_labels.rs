@@ -1,6 +1,6 @@
-//! Placement of the floating hover labels and nearest-row picking (Swift
-//! `HoverLabelTests`, "Placement"), the shared value text of a day's label
-//! and the token block (Swift "Daily label value").
+//! Placement of the floating hover labels and nearest-row picking,
+//! the shared value text of a day's label
+//! and the token block.
 #![allow(missing_docs, clippy::unwrap_used)]
 
 use tokenmon_core::usage::UsageSource;

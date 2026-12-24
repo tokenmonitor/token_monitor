@@ -1,4 +1,4 @@
-//! Ports of `UsageBreakdownCardTests.swift` plus the card layout: legend
+//! The usage breakdown card and its layout: legend
 //! percents, bar slices and chip placement.
 #![allow(missing_docs, clippy::assert_is_empty)]
 

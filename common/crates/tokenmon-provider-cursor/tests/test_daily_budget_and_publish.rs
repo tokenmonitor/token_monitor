@@ -1,5 +1,5 @@
 //! Daily-budget blending, publish carry-over and the `UsageFetcher` binding
-//! (`CursorUsagePollerTests.swift`, `PollerSessionGuardTests.swift`).
+//! of the Cursor poller.
 
 #![allow(clippy::unwrap_used)] // helpers and fakes outside `#[test]` fns
 

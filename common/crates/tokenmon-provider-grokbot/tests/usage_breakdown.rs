@@ -1,4 +1,4 @@
-//! Ports of `GrokbotUsageBreakdownTests.swift`: parsing of
+//! Parsing of
 //! `GetGrokBotUsageBreakdown`, the session access token, and the client call
 //! against a mock RPC host. Hermetic: wiremock only.
 

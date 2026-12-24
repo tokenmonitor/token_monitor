@@ -1,4 +1,4 @@
-//! Port of `OpenRouterDailyBudgetTests.swift`.
+//! The OpenRouter daily budget.
 #![allow(clippy::unwrap_used)]
 
 use chrono::{DateTime, Datelike, TimeZone, Utc};

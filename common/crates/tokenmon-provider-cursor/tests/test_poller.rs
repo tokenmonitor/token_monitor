@@ -1,5 +1,4 @@
-//! `CursorUsagePoller` on core polling (ports of `CursorUsagePollerTests.swift`
-//! and the Cursor half of `PollerSessionGuardTests.swift`).
+//! `CursorUsagePoller` on core polling, with its session guard.
 
 #![allow(clippy::unwrap_used)] // helpers and fakes outside `#[test]` fns
 

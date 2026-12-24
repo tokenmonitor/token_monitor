@@ -1,4 +1,4 @@
-//! Port of Swift `ThisMacLabelTests`: which panel sections carry the "This PC"
+//! Which panel sections carry the "This PC"
 //! label (issue #85). Figures read from this computer's logs must say so;
 //! account-wide figures must not.
 //!
@@ -152,7 +152,7 @@ fn test_claude_code_stats_are_labelled() {
     );
 }
 
-/// Claude Code's model rows carry the Anthropic badge (Swift `ModelCompanyLogo`).
+/// Claude Code's model rows carry the Anthropic badge.
 #[test]
 fn test_claude_model_rows_carry_the_anthropic_logo() {
     let models = build_code_section(&claude_code()).models.unwrap();

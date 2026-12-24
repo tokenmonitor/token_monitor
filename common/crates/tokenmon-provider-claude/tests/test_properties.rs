@@ -66,7 +66,7 @@ proptest! {
     }
 }
 
-/// Regression: a token count of 1e30 once risked an `Int64` trap in Swift; it saturates here.
+/// Regression: a token count of 1e30 saturates.
 #[test]
 fn test_regression_huge_token_count_saturates() {
     let line = br#"{"type":"assistant","timestamp":"2026-10-10T10:00:00Z","message":{"usage":{"input_tokens":1e300}}}"#;
@@ -87,7 +87,7 @@ fn test_regression_summing_saturated_counts_does_not_overflow() {
     assert_eq!(t.total_tokens(), i64::MAX);
 }
 
-/// Regression: `=x` and `name=` pairs are skipped like Swift's `split` does.
+/// Regression: `=x` and `name=` pairs are skipped.
 #[test]
 fn test_regression_org_cookie_edge_pairs() {
     assert_eq!(

@@ -287,7 +287,7 @@ fn test_hover_labels_on_the_real_panel() {
         "the top of the window is untouched"
     );
 
-    // The gap between two rows keeps the label up (Swift `nearestRowIndex`).
+    // The gap between two rows keeps the label up.
     hover(&win, 100.0, 695.0);
     assert!(overlay.get_active(), "label dropped in the row gap");
     assert_eq!(overlay.get_card().title, "Opus 5.5 · July");

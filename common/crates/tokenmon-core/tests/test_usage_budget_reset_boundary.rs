@@ -1,4 +1,4 @@
-//! Port of Swift `DailyBudgetResetBoundaryTests` (UTC calendar): weekly bars
+//! Reset boundaries (UTC calendar): weekly bars
 //! around a reset instant that an early reset left in place (upstream #55).
 
 #![allow(clippy::unwrap_used, clippy::float_cmp)]

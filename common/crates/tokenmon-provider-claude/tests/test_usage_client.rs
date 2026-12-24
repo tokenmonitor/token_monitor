@@ -1,4 +1,4 @@
-//! Ports of `ClaudeUsageClientTests.swift` plus poller helper tests
+//! The Claude usage client and poller helpers
 //! (spec 03 sections 7.2 and 7.4).
 #![allow(clippy::unwrap_used, clippy::assert_is_empty)]
 

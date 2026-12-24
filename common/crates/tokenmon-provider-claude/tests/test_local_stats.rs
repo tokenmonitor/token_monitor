@@ -1,4 +1,4 @@
-//! Ports of `ClaudeCodeLocalStatsTests.swift` (spec 03 section 7.3) plus
+//! Claude Code local stats (spec 03 section 7.3):
 //! CRLF, partial-line and discovery-environment tests.
 #![allow(clippy::unwrap_used, clippy::assert_is_empty)]
 
@@ -121,7 +121,7 @@ fn test_one_hour_cache_writes_never_exceed_the_total() {
     assert_eq!((e.cache_write_5m_tokens, e.cache_write_1h_tokens), (0, 10));
 }
 
-/// A type mismatch on a declared field drops the whole line (Swift decoder parity).
+/// A type mismatch on a declared field drops the whole line.
 #[test]
 fn test_type_mismatch_on_declared_field_drops_the_line() {
     for bad in [

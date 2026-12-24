@@ -1,4 +1,4 @@
-//! `ObservationLoop` semantics (the Swift `ObservationLoopTests` rows).
+//! `ObservationLoop` semantics.
 
 use std::sync::{Arc, Mutex};
 use std::time::Duration;

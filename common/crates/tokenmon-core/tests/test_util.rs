@@ -1,4 +1,4 @@
-//! Port of Swift `FormatTests` and `JSONTests`, plus ISO-8601, Apple epoch and AppLog.
+//! Formatting, JSON, ISO-8601, Apple epoch and AppLog.
 
 #![allow(
     clippy::unwrap_used,

@@ -822,7 +822,7 @@ async fn test_overview_values_use_the_seven_day_window() {
     assert_eq!(rig.poller.overview_resets_at(), Some(weekly_reset));
 }
 
-/// Without a seven-day window the card shows 0% and no reset (Swift `?? 0`).
+/// Without a seven-day window the card shows 0% and no reset.
 #[tokio::test]
 async fn test_overview_values_without_seven_day_window() {
     let rig = RigBuilder::scripted(vec![Ok((response(Some(80.0), None), t0()))]).build();

@@ -1,4 +1,4 @@
-//! Port of OpenRouterAuthSessionTests.swift plus the three-strike rule.
+//! The OpenRouter auth session and the three-strike rule.
 #![allow(clippy::unwrap_used)]
 
 use std::sync::Arc;

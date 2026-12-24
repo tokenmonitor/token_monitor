@@ -1,4 +1,4 @@
-//! Port of the ChatGPT cases of `PollerSessionGuardTests.swift`.
+//! The ChatGPT poller's session guard.
 #![allow(
     clippy::unwrap_used,
     clippy::unused_async,

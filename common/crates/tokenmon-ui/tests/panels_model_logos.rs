@@ -1,13 +1,13 @@
-//! Model rows carry the company badge Swift draws (`ModelCompanyLogo`): the
+//! Model rows carry the company badge: the
 //! mapping from a model name to a logo key, and which panels use it.
 #![allow(missing_docs, clippy::unwrap_used)]
 
 use tokenmon_ui::panels::common::company_logo_key;
 
-/// Port of Swift `ModelCompany.forModelID`: every company with an asset maps to
+/// Every company with an asset maps to
 /// its logo key, Muse Spark is Meta, and Muse alone or unknown names have none.
 #[test]
-fn test_company_logo_keys_follow_the_swift_mapping() {
+fn test_company_logo_keys_follow_the_model_name() {
     for (model, key) in [
         ("claude-opus-5-5", Some("anthropic")),
         ("Anthropic Sonnet", Some("anthropic")),

@@ -155,7 +155,7 @@ fn test_regression_subsecond_timestamps_are_valid_events() {
 }
 
 /// Fuzz regression (issue #86, `cursor_events_page`): a positive timestamp
-/// below one nanosecond (`"770E-77"`) is accepted like Swift's `Date` and
+/// below one nanosecond (`"770E-77"`) is accepted and
 /// truncates to exactly the epoch, so the invariant is "not before the epoch".
 /// The same input has a `-5` timestamp (skipped) and `inputTokens` of 1e30,
 /// which must saturate instead of overflowing.
