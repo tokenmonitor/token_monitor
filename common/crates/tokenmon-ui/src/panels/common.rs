@@ -835,9 +835,9 @@ pub struct HoverTokensVm {
     pub models: Vec<(String, String)>,
 }
 
-/// How much of a day still to come the Forecast has already used up.
+/// How much of a day still to come earlier days have already used up.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum ForecastTone {
+pub enum PourTone {
     /// The whole daily allowance is free.
     Free,
     /// Part of the day is used up by earlier days.
@@ -857,10 +857,10 @@ pub enum FooterTone {
     Risk,
 }
 
-/// A day as the Forecast draws it: the overspend of earlier days poured into
+/// A day as the Usage view draws it on the live page: the overspend of earlier days poured into
 /// it, the last day of the period first and today last.
 #[derive(Debug, Clone, PartialEq)]
-pub struct ForecastBar {
+pub struct PouredBar {
     /// Fill height in px (0 = no fill). For a day still to come, the part
     /// already used up; for today, its own use plus that part, drawn behind
     /// today's usage fill.
@@ -871,19 +871,31 @@ pub struct ForecastBar {
     /// The column is today: its label is its own use, in the usage colour.
     pub today: bool,
     /// How much of the day is used up.
-    pub tone: ForecastTone,
-    /// Hover label of the day under the Forecast.
+    pub tone: PourTone,
+    /// Hover label of the day.
+    pub hover: HoverVm,
+}
+
+/// A day still to come as the Forecast draws it: whether the current pace
+/// covers it.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AheadVm {
+    /// `None` without a pace to project from, and on or after the reset.
+    pub covered: Option<bool>,
+    /// Hover label of the day.
     pub hover: HoverVm,
 }
 
 /// One rendered column.
 #[derive(Debug, Clone, PartialEq)]
 pub struct DayBarVm {
-    /// A date after today: the Usage view shows it empty.
+    /// A date after today.
     pub future: bool,
-    /// The day under the Forecast: days still to come of the live page, and
+    /// The day in the Usage view of the live page: days still to come, and
     /// today once earlier days have used part of its allowance.
-    pub forecast: Option<ForecastBar>,
+    pub poured: Option<PouredBar>,
+    /// The day in the Forecast: days still to come of the live page.
+    pub ahead: Option<AheadVm>,
     /// Fill height in px (0 = no fill drawn).
     pub fill_height: f64,
     /// Fill opacity (0.45 prior window, else 1).
@@ -979,7 +991,8 @@ fn build_bar(day: &DayInput, input: &DailyBudgetInput, today: NaiveDate) -> DayB
     let h = geometry::STEM_HEIGHT;
     DayBarVm {
         future,
-        forecast: None,
+        poured: None,
+        ahead: None,
         fill_height: if above_threshold && !future {
             (h * fraction).max(6.0).min(h)
         } else {
@@ -1050,15 +1063,15 @@ pub fn grok_range_label(first: NaiveDate, last: NaiveDate) -> String {
 
 /// Part of a day's allowance below which it counts as untouched, and above
 /// which a day with nothing left still counts as having some left.
-const FORECAST_EPSILON: f64 = 0.05;
+const POUR_EPSILON: f64 = 0.05;
 
-/// The Forecast of the days still to come and of today: the overspend so far
+/// The days still to come and today as the Usage view draws them: the overspend so far
 /// pours into the days ahead, the last day of the period first, and into
 /// today last. The overspend assumes today uses at least its full allowance:
 /// it is the pool used before today beyond the allowance earned before today,
 /// plus whatever today uses beyond its own allowance. A monthly page's later
 /// days take it before any bar does. Nothing pours while the pool is on pace.
-fn forecast_bars(input: &DailyBudgetInput, today: NaiveDate) -> Vec<Option<ForecastBar>> {
+fn poured_bars(input: &DailyBudgetInput, today: NaiveDate) -> Vec<Option<PouredBar>> {
     let mut bars = vec![None; input.days.len()];
     if !input.show_live_footer {
         return bars;
@@ -1083,14 +1096,14 @@ fn forecast_bars(input: &DailyBudgetInput, today: NaiveDate) -> Vec<Option<Forec
                 break;
             }
             let used_up = left.min((day.budget - day.spent).max(0.0));
-            if used_up > FORECAST_EPSILON {
-                *slot = Some(forecast_today(day, used_up));
+            if used_up > POUR_EPSILON {
+                *slot = Some(poured_today(day, used_up));
             }
             break;
         }
         let used_up = left.min(day.budget);
         left -= used_up;
-        *slot = Some(forecast_bar(day, used_up));
+        *slot = Some(poured_bar(day, used_up));
     }
     bars
 }
@@ -1105,30 +1118,30 @@ fn today_unspent(input: &DailyBudgetInput, today: NaiveDate) -> f64 {
         .map_or(0.0, |d| (d.budget - d.spent).max(0.0))
 }
 
-fn forecast_tone(free: f64, used_up: f64) -> ForecastTone {
-    if free <= FORECAST_EPSILON {
-        ForecastTone::Empty
-    } else if used_up > FORECAST_EPSILON {
-        ForecastTone::Partial
+fn pour_tone(free: f64, used_up: f64) -> PourTone {
+    if free <= POUR_EPSILON {
+        PourTone::Empty
+    } else if used_up > POUR_EPSILON {
+        PourTone::Partial
     } else {
-        ForecastTone::Free
+        PourTone::Free
     }
 }
 
-fn forecast_bar(day: &DayInput, used_up: f64) -> ForecastBar {
+fn poured_bar(day: &DayInput, used_up: f64) -> PouredBar {
     let free = (day.budget - used_up).max(0.0);
-    let tone = forecast_tone(free, used_up);
+    let tone = pour_tone(free, used_up);
     let h = geometry::STEM_HEIGHT;
     let usage_line = match tone {
-        ForecastTone::Free => tr!("Full {}% allowance free", format!("{:.1}", day.budget)),
-        ForecastTone::Partial | ForecastTone::Empty => tr!(
+        PourTone::Free => tr!("Full {}% allowance free", format!("{:.1}", day.budget)),
+        PourTone::Partial | PourTone::Empty => tr!(
             "{}% used by earlier days · {}% left",
             format!("{used_up:.1}"),
             format!("{free:.1}")
         ),
     };
-    ForecastBar {
-        fill_height: if used_up > FORECAST_EPSILON {
+    PouredBar {
+        fill_height: if used_up > POUR_EPSILON {
             (h * used_up / day.budget).max(6.0).min(h)
         } else {
             0.0
@@ -1144,18 +1157,18 @@ fn forecast_bar(day: &DayInput, used_up: f64) -> ForecastBar {
     }
 }
 
-/// Today under the Forecast once earlier days have used `used_up` of its
+/// Today in the Usage view once earlier days have used `used_up` of its
 /// allowance: the fill reaches its own use plus that share, and the label
 /// stays its own use.
-fn forecast_today(day: &DayInput, used_up: f64) -> ForecastBar {
+fn poured_today(day: &DayInput, used_up: f64) -> PouredBar {
     let spent = day.spent.max(0.0);
     let free = (day.budget - spent - used_up).max(0.0);
     let h = geometry::STEM_HEIGHT;
-    ForecastBar {
+    PouredBar {
         fill_height: (h * (spent + used_up) / day.budget).max(6.0).min(h),
         value_label: format::percent_label(spent),
         today: true,
-        tone: forecast_tone(free, used_up),
+        tone: pour_tone(free, used_up),
         hover: HoverVm {
             title: day.date.format("%A, %b %-d").to_string(),
             usage_line: Some(tr!(
@@ -1167,6 +1180,50 @@ fn forecast_today(day: &DayInput, used_up: f64) -> ForecastBar {
             tokens: day.tokens.as_ref().and_then(hover_tokens),
         },
     }
+}
+
+/// Whether the pool lasts through the day `ahead` days from today at the
+/// average daily use of the period so far, and that average. `None` before
+/// there is a pace to project from.
+fn projection(pace: PaceHeadroom, ahead: i64) -> Option<(bool, f64)> {
+    if pace.daily_budget <= 0.0 || pace.earned <= 0.0 {
+        return None;
+    }
+    // A part of a day counts as a whole one, as in the pace headroom.
+    let elapsed = (pace.earned / pace.daily_budget).round().max(1.0);
+    let rate = pace.period_consumed / elapsed;
+    let projected = pace.period_consumed + rate * ahead as f64;
+    Some((projected <= 100.0 + 1e-9, rate))
+}
+
+/// The Forecast of `day`, for a day still to come of the live page.
+fn ahead_day(day: &DayInput, input: &DailyBudgetInput, ctx: &PanelContext) -> Option<AheadVm> {
+    let today = ctx.today();
+    if !input.show_live_footer || day.date <= today {
+        return None;
+    }
+    let estimate = input
+        .pace
+        .filter(|pace| {
+            pace.resets_at
+                .is_none_or(|reset| day.date < ctx.calendar.date_of(reset))
+        })
+        .and_then(|pace| projection(pace, (day.date - today).num_days()));
+    Some(AheadVm {
+        covered: estimate.map(|(covered, _)| covered),
+        hover: HoverVm {
+            title: day.date.format("%A, %b %-d").to_string(),
+            usage_line: estimate.map(|(covered, rate)| {
+                let label = if covered {
+                    tr!("On track")
+                } else {
+                    tr!("At risk")
+                };
+                format!("{label} \u{b7} \u{2248}{rate:.1}% / 24h")
+            }),
+            tokens: None,
+        },
+    })
 }
 
 /// Pool left at or below this is shown as nothing to spare.
@@ -1235,7 +1292,7 @@ fn footer_tone(input: &DailyBudgetInput, ctx: &PanelContext) -> Option<FooterTon
 }
 
 /// Build the daily-budget card: every bar of the page, and for the live page
-/// the Forecast of the days still to come.
+/// the overspend poured into the days still to come and their Forecast.
 pub fn build_daily_budget(input: &DailyBudgetInput, ctx: &PanelContext) -> Option<DailyBudgetVm> {
     let today = ctx.today();
     let first = input.days.first()?.date;
@@ -1249,9 +1306,10 @@ pub fn build_daily_budget(input: &DailyBudgetInput, ctx: &PanelContext) -> Optio
     let bars = input
         .days
         .iter()
-        .zip(forecast_bars(input, today))
-        .map(|(day, forecast)| DayBarVm {
-            forecast,
+        .zip(poured_bars(input, today))
+        .map(|(day, poured)| DayBarVm {
+            poured,
+            ahead: ahead_day(day, input, ctx),
             ..build_bar(day, input, today)
         })
         .collect();

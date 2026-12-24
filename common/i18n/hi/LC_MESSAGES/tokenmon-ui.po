@@ -66,6 +66,9 @@ msgstr "क्या आप वाकई TokenMon बंद करना चा�
 msgid "Are you sure you want to sign out of {}?"
 msgstr "क्या आप वाकई {} से साइन आउट करना चाहते हैं?"
 
+msgid "At risk"
+msgstr "जोखिम में"
+
 msgid "Aug"
 msgstr "अग॰"
 
@@ -608,6 +611,9 @@ msgstr "अक्टूबर"
 
 msgid "On pace: nothing extra to use today"
 msgstr "गति के अनुसार: आज और उपयोग करने की ज़रूरत नहीं"
+
+msgid "On track"
+msgstr "सही गति"
 
 msgid "Open"
 msgstr "खोलें"

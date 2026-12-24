@@ -66,6 +66,9 @@ msgstr "A jeni të sigurt që doni të dilni nga TokenMon?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "A jeni të sigurt që doni të dilni nga {}?"
 
+msgid "At risk"
+msgstr "Në rrezik"
+
 msgid "Aug"
 msgstr "gus"
 
@@ -608,6 +611,9 @@ msgstr "tetor"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Në ritëm: sot nuk ka asgjë shtesë për të përdorur"
+
+msgid "On track"
+msgstr "Sipas planit"
 
 msgid "Open"
 msgstr "Hap"

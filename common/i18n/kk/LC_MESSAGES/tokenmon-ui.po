@@ -66,6 +66,9 @@ msgstr "TokenMon қолданбасынан шыққыңыз келетінін�
 msgid "Are you sure you want to sign out of {}?"
 msgstr "{} тіркелгісінен шыққыңыз келетініне сенімдісіз бе?"
 
+msgid "At risk"
+msgstr "Қауіп бар"
+
 msgid "Aug"
 msgstr "Там"
 
@@ -608,6 +611,9 @@ msgstr "Қазан"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Қарқын бойынша: бүгін қосымша пайдаланатын ештеңе жоқ"
+
+msgid "On track"
+msgstr "Жоспар бойынша"
 
 msgid "Open"
 msgstr "Ашу"

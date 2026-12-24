@@ -66,6 +66,9 @@ msgstr "Sigur doriți să închideți TokenMon?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Sigur doriți să vă deconectați de la {}?"
 
+msgid "At risk"
+msgstr "În pericol"
+
 msgid "Aug"
 msgstr "Aug"
 
@@ -608,6 +611,9 @@ msgstr "octombrie"
 
 msgid "On pace: nothing extra to use today"
 msgstr "La ritm: nimic în plus de folosit astăzi"
+
+msgid "On track"
+msgstr "În grafic"
 
 msgid "Open"
 msgstr "Deschide"

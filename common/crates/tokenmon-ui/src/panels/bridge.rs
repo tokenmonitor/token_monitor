@@ -8,8 +8,8 @@ use tokenmon_core::{AppTheme, ProviderId, Srgb};
 
 use super::claude_chatgpt::{ChatGptUsage, ClaudePanelVm, ClaudeUsage};
 use super::common::{
-    DailyBudgetVm, DayBarVm, FooterTone, FooterVm, ForecastTone, HeaderVm, HoverCardVm,
-    HoverTotalVm, HoverVm, MetricGridVm, ModelsCardVm, PanelVm, TrackVm, UpdatePillVm, geometry,
+    DailyBudgetVm, DayBarVm, FooterTone, FooterVm, HeaderVm, HoverCardVm, HoverTotalVm, HoverVm,
+    MetricGridVm, ModelsCardVm, PanelVm, PourTone, TrackVm, UpdatePillVm, geometry,
 };
 use super::gemini::GeminiUsage;
 use super::grok::GrokUsage;
@@ -195,23 +195,32 @@ fn day_hover(h: &HoverVm) -> HoverCardVm {
 /// fill height (`min(68, max(6, 68 * pct / 100))` is its own inverse).
 fn day_bar(b: &DayBarVm) -> ui::DayBar {
     let percent = |height: f64| (height / geometry::STEM_HEIGHT * 100.0) as f32;
-    let forecast = b.forecast.as_ref();
+    let poured = b.poured.as_ref();
+    let ahead = b.ahead.as_ref();
     ui::DayBar {
         fill_percent: percent(b.fill_height),
         show_fill: b.fill_height > 0.0,
         prior_window: b.fill_opacity < 1.0,
         future: b.future,
-        forecast_fill_percent: forecast.map_or(0.0, |f| percent(f.fill_height)),
-        forecast_show_fill: forecast.is_some_and(|f| f.fill_height > 0.0),
-        forecast_label: forecast.map_or_else(SharedString::new, |f| text(&f.value_label)),
-        forecast_today: forecast.is_some_and(|f| f.today),
-        forecast_tone: forecast.map_or(-1, |f| match f.tone {
-            ForecastTone::Free => 0,
-            ForecastTone::Partial => 1,
-            ForecastTone::Empty => 2,
+        poured_fill_percent: poured.map_or(0.0, |p| percent(p.fill_height)),
+        poured_show_fill: poured.is_some_and(|p| p.fill_height > 0.0),
+        poured_label: poured.map_or_else(SharedString::new, |p| text(&p.value_label)),
+        poured_today: poured.is_some_and(|p| p.today),
+        poured_tone: poured.map_or(-1, |p| match p.tone {
+            PourTone::Free => 0,
+            PourTone::Partial => 1,
+            PourTone::Empty => 2,
         }),
-        forecast_hover: forecast.map_or_else(ui::HoverCardData::default, |f| {
-            hover_card(&day_hover(&f.hover))
+        poured_hover: poured.map_or_else(ui::HoverCardData::default, |p| {
+            hover_card(&day_hover(&p.hover))
+        }),
+        ahead: ahead.map_or(-1, |a| match a.covered {
+            None => 0,
+            Some(true) => 1,
+            Some(false) => 2,
+        }),
+        ahead_hover: ahead.map_or_else(ui::HoverCardData::default, |a| {
+            hover_card(&day_hover(&a.hover))
         }),
         label_percent: text(&b.value_label),
         label_weekday: text(&b.weekday),

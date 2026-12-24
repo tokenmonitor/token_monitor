@@ -66,6 +66,9 @@ msgstr "Bạn có chắc muốn thoát TokenMon không?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Bạn có chắc muốn đăng xuất khỏi {} không?"
 
+msgid "At risk"
+msgstr "Có rủi ro"
+
 msgid "Aug"
 msgstr "Th8"
 
@@ -608,6 +611,9 @@ msgstr "Tháng 10"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Đúng tiến độ: không có gì để dùng thêm hôm nay"
+
+msgid "On track"
+msgstr "Đúng tiến độ"
 
 msgid "Open"
 msgstr "Mở"

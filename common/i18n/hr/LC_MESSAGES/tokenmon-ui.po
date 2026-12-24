@@ -66,6 +66,9 @@ msgstr "Jeste li sigurni da želite zatvoriti TokenMon?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Jeste li sigurni da se želite odjaviti s usluge {}?"
 
+msgid "At risk"
+msgstr "U opasnosti"
+
 msgid "Aug"
 msgstr "kol"
 
@@ -608,6 +611,9 @@ msgstr "listopad"
 
 msgid "On pace: nothing extra to use today"
 msgstr "U ritmu: danas nema ništa dodatno za potrošiti"
+
+msgid "On track"
+msgstr "Po planu"
 
 msgid "Open"
 msgstr "Otvori"

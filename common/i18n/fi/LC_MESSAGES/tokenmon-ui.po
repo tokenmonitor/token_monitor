@@ -66,6 +66,9 @@ msgstr "Haluatko varmasti lopettaa TokenMonin?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Haluatko varmasti kirjautua ulos palvelusta {}?"
 
+msgid "At risk"
+msgstr "Vaarassa"
+
 msgid "Aug"
 msgstr "elo"
 
@@ -608,6 +611,9 @@ msgstr "lokakuu"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Tahdissa: ei lisäkäyttöä tänään"
+
+msgid "On track"
+msgstr "Aikataulussa"
 
 msgid "Open"
 msgstr "Avaa"

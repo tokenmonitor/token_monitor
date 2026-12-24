@@ -87,6 +87,10 @@ msgstr ""
 msgid "Are you sure you want to sign out of {}?"
 msgstr ""
 
+#: common/crates/tokenmon-ui/src/panels/common.rs:1220 common/crates/tokenmon-ui/ui/components/charts.slint:347
+msgid "At risk"
+msgstr ""
+
 #: common/crates/tokenmon-core/src/util/format.rs:28
 msgid "Aug"
 msgstr ""
@@ -111,7 +115,7 @@ msgstr ""
 msgid "Back to the sign-in page"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/common.rs:1014
+#: common/crates/tokenmon-ui/src/panels/common.rs:1027
 msgid "Bars update between polls · week totals above"
 msgstr ""
 
@@ -123,11 +127,11 @@ msgstr ""
 msgid "Busiest day"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/usage/tokens.rs:200 common/crates/tokenmon-ui/src/kit/daily.rs:105 common/crates/tokenmon-ui/src/panels/common.rs:953
+#: common/crates/tokenmon-core/src/usage/tokens.rs:200 common/crates/tokenmon-ui/src/kit/daily.rs:107 common/crates/tokenmon-ui/src/panels/common.rs:965
 msgid "Cache read"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/usage/tokens.rs:201 common/crates/tokenmon-ui/src/kit/daily.rs:106 common/crates/tokenmon-ui/src/panels/common.rs:954
+#: common/crates/tokenmon-core/src/usage/tokens.rs:201 common/crates/tokenmon-ui/src/kit/daily.rs:108 common/crates/tokenmon-ui/src/panels/common.rs:966
 msgid "Cache write"
 msgstr ""
 
@@ -303,7 +307,7 @@ msgstr ""
 msgid "Daily"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/common.rs:1261 common/crates/tokenmon-ui/ui/components/charts.slint:497 common/crates/tokenmon-ui/ui/components/charts.slint:502
+#: common/crates/tokenmon-ui/src/panels/common.rs:1319 common/crates/tokenmon-ui/ui/components/charts.slint:520 common/crates/tokenmon-ui/ui/components/charts.slint:525
 msgid "Daily Budget"
 msgstr ""
 
@@ -395,7 +399,7 @@ msgstr ""
 msgid "Finishing…"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/components/charts.slint:430
+#: common/crates/tokenmon-ui/ui/components/charts.slint:453
 msgid "Forecast"
 msgstr ""
 
@@ -415,7 +419,7 @@ msgstr ""
 msgid "Friday"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/common.rs:1123
+#: common/crates/tokenmon-ui/src/panels/common.rs:1136
 msgid "Full {}% allowance free"
 msgstr ""
 
@@ -471,7 +475,7 @@ msgstr ""
 msgid "Include today"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/usage/tokens.rs:198 common/crates/tokenmon-ui/src/kit/daily.rs:103 common/crates/tokenmon-ui/src/panels/common.rs:951
+#: common/crates/tokenmon-core/src/usage/tokens.rs:198 common/crates/tokenmon-ui/src/kit/daily.rs:105 common/crates/tokenmon-ui/src/panels/common.rs:963
 msgid "Input"
 msgstr ""
 
@@ -755,7 +759,7 @@ msgstr ""
 msgid "No usage yet · {}% today"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/kit/daily.rs:185 common/crates/tokenmon-ui/src/panels/common.rs:1019
+#: common/crates/tokenmon-ui/src/kit/daily.rs:187 common/crates/tokenmon-ui/src/panels/common.rs:1032
 msgid "No usage yet · {}%/day"
 msgstr ""
 
@@ -811,6 +815,10 @@ msgstr ""
 msgid "On pace: nothing extra to use today"
 msgstr ""
 
+#: common/crates/tokenmon-ui/src/panels/common.rs:1218 common/crates/tokenmon-ui/ui/components/charts.slint:347
+msgid "On track"
+msgstr ""
+
 #: common/crates/tokenmon-ui/ui/settings/settings.slint:1012 linux/crates/tokenmon-platform-linux/src/notify/plan.rs:102
 msgid "Open"
 msgstr ""
@@ -839,7 +847,7 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/usage/tokens.rs:199 common/crates/tokenmon-ui/src/kit/daily.rs:104 common/crates/tokenmon-ui/src/panels/common.rs:952
+#: common/crates/tokenmon-core/src/usage/tokens.rs:199 common/crates/tokenmon-ui/src/kit/daily.rs:106 common/crates/tokenmon-ui/src/panels/common.rs:964
 msgid "Output"
 msgstr ""
 
@@ -855,7 +863,7 @@ msgstr ""
 msgid "Over by {}%: ease off to last all week"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/kit/daily.rs:188 common/crates/tokenmon-ui/src/panels/common.rs:1021
+#: common/crates/tokenmon-ui/src/kit/daily.rs:190 common/crates/tokenmon-ui/src/panels/common.rs:1034
 msgid "Over today's allowance"
 msgstr ""
 
@@ -939,7 +947,7 @@ msgstr ""
 msgid "Remove public nickname?"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/bridge.rs:533 common/crates/tokenmon-ui/src/settings/bind.rs:582 common/crates/tokenmon-ui/ui/settings/settings.slint:1087
+#: common/crates/tokenmon-ui/src/panels/bridge.rs:542 common/crates/tokenmon-ui/src/settings/bind.rs:582 common/crates/tokenmon-ui/ui/settings/settings.slint:1087
 msgid "Replace API Key…"
 msgstr ""
 
@@ -1659,7 +1667,7 @@ msgstr ""
 msgid "Updates"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/components/charts.slint:425
+#: common/crates/tokenmon-ui/ui/components/charts.slint:448
 msgid "Usage"
 msgstr ""
 
@@ -1927,7 +1935,7 @@ msgstr ""
 msgid "{}% Used"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/common.rs:1195
+#: common/crates/tokenmon-ui/src/panels/common.rs:1252
 msgid "{}% left until the reset at {}"
 msgstr ""
 
@@ -1947,11 +1955,11 @@ msgstr ""
 msgid "{}% of weekly · {}% of daily allowance"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/common.rs:1124
+#: common/crates/tokenmon-ui/src/panels/common.rs:1137
 msgid "{}% used by earlier days · {}% left"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/common.rs:1161
+#: common/crates/tokenmon-ui/src/panels/common.rs:1174
 msgid "{}% used by earlier days · {}% used today · {}% left"
 msgstr ""
 

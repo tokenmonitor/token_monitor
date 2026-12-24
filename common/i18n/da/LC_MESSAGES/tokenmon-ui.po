@@ -66,6 +66,9 @@ msgstr "Er du sikker på, at du vil afslutte TokenMon?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Er du sikker på, at du vil logge ud af {}?"
 
+msgid "At risk"
+msgstr "I fare"
+
 msgid "Aug"
 msgstr "aug"
 
@@ -608,6 +611,9 @@ msgstr "oktober"
 
 msgid "On pace: nothing extra to use today"
 msgstr "På skinner: intet ekstra at bruge i dag"
+
+msgid "On track"
+msgstr "På rette spor"
 
 msgid "Open"
 msgstr "Åbn"

@@ -66,6 +66,9 @@ msgstr "ต้องการออกจาก TokenMon ใช่หรือ�
 msgid "Are you sure you want to sign out of {}?"
 msgstr "ต้องการออกจากระบบ {} ใช่หรือไม่"
 
+msgid "At risk"
+msgstr "มีความเสี่ยง"
+
 msgid "Aug"
 msgstr "ส.ค."
 
@@ -608,6 +611,9 @@ msgstr "ตุลาคม"
 
 msgid "On pace: nothing extra to use today"
 msgstr "เป็นไปตามเป้า: วันนี้ไม่มีส่วนเพิ่มให้ใช้"
+
+msgid "On track"
+msgstr "ตามแผน"
 
 msgid "Open"
 msgstr "เปิด"

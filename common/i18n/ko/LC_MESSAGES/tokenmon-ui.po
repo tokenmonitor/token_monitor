@@ -66,6 +66,9 @@ msgstr "TokenMon을 종료하시겠습니까?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "{}에서 로그아웃하시겠습니까?"
 
+msgid "At risk"
+msgstr "부족 위험"
+
 msgid "Aug"
 msgstr "8월"
 
@@ -608,6 +611,9 @@ msgstr "10월"
 
 msgid "On pace: nothing extra to use today"
 msgstr "페이스 양호: 오늘 추가로 사용할 양 없음"
+
+msgid "On track"
+msgstr "순조로움"
 
 msgid "Open"
 msgstr "열기"

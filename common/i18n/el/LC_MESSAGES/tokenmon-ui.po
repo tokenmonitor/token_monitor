@@ -66,6 +66,9 @@ msgstr "Θέλετε σίγουρα να κλείσετε το TokenMon;"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Θέλετε σίγουρα να αποσυνδεθείτε από το {};"
 
+msgid "At risk"
+msgstr "Σε κίνδυνο"
+
 msgid "Aug"
 msgstr "Αύγ"
 
@@ -608,6 +611,9 @@ msgstr "Οκτώβριος"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Στον ρυθμό: τίποτα επιπλέον για σήμερα"
+
+msgid "On track"
+msgstr "Εντός στόχου"
 
 msgid "Open"
 msgstr "Άνοιγμα"

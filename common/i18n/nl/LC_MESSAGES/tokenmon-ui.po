@@ -66,6 +66,9 @@ msgstr "Weet u zeker dat u TokenMon wilt afsluiten?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Weet u zeker dat u zich wilt afmelden bij {}?"
 
+msgid "At risk"
+msgstr "In gevaar"
+
 msgid "Aug"
 msgstr "aug"
 
@@ -608,6 +611,9 @@ msgstr "oktober"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Op schema: vandaag niets extra te gebruiken"
+
+msgid "On track"
+msgstr "Op schema"
 
 msgid "Open"
 msgstr "Openen"

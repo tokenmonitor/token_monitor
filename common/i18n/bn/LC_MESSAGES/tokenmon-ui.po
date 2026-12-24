@@ -66,6 +66,9 @@ msgstr "আপনি কি নিশ্চিতভাবে TokenMon বন্
 msgid "Are you sure you want to sign out of {}?"
 msgstr "আপনি কি নিশ্চিতভাবে {} থেকে সাইন আউট করতে চান?"
 
+msgid "At risk"
+msgstr "ঝুঁকিতে"
+
 msgid "Aug"
 msgstr "আগ"
 
@@ -608,6 +611,9 @@ msgstr "অক্টোবর"
 
 msgid "On pace: nothing extra to use today"
 msgstr "গতি ঠিক আছে: আজ বাড়তি ব্যবহারের কিছু নেই"
+
+msgid "On track"
+msgstr "ঠিক পথে"
 
 msgid "Open"
 msgstr "খুলুন"

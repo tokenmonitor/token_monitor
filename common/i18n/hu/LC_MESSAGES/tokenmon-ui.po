@@ -66,6 +66,9 @@ msgstr "Biztosan kilép a TokenMonból?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Biztosan kijelentkezik innen: {}?"
 
+msgid "At risk"
+msgstr "Veszélyben"
+
 msgid "Aug"
 msgstr "Aug"
 
@@ -608,6 +611,9 @@ msgstr "október"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Tempóban: ma nincs több felhasználható"
+
+msgid "On track"
+msgstr "Terv szerint"
 
 msgid "Open"
 msgstr "Megnyitás"

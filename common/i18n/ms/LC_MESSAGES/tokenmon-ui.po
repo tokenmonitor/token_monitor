@@ -66,6 +66,9 @@ msgstr "Adakah anda pasti mahu keluar daripada TokenMon?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Adakah anda pasti mahu log keluar daripada {}?"
 
+msgid "At risk"
+msgstr "Berisiko"
+
 msgid "Aug"
 msgstr "Ogo"
 
@@ -608,6 +611,9 @@ msgstr "Oktober"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Mengikut kadar: tiada tambahan untuk digunakan hari ini"
+
+msgid "On track"
+msgstr "Mengikut rancangan"
 
 msgid "Open"
 msgstr "Buka"

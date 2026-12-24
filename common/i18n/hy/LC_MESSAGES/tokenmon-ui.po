@@ -66,6 +66,9 @@ msgstr "Համոզվա՞ծ եք, որ ցանկանում եք փակել TokenMo
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Համոզվա՞ծ եք, որ ցանկանում եք դուրս գալ {}-ից։"
 
+msgid "At risk"
+msgstr "Վտանգի տակ"
+
 msgid "Aug"
 msgstr "Օգս"
 
@@ -608,6 +611,9 @@ msgstr "Հոկտեմբեր"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Տեմպին համապատասխան՝ այսօր լրացուցիչ օգտագործելու բան չկա"
+
+msgid "On track"
+msgstr "Ըստ պլանի"
 
 msgid "Open"
 msgstr "Բացել"

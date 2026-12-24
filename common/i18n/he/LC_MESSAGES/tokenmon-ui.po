@@ -66,6 +66,9 @@ msgstr "האם לצאת מ-TokenMon?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "האם להתנתק מ-{}?"
 
+msgid "At risk"
+msgstr "בסיכון"
+
 msgid "Aug"
 msgstr "אוג׳"
 
@@ -608,6 +611,9 @@ msgstr "אוקטובר"
 
 msgid "On pace: nothing extra to use today"
 msgstr "בקצב: אין צורך בשימוש נוסף היום"
+
+msgid "On track"
+msgstr "בקצב הנכון"
 
 msgid "Open"
 msgstr "פתיחה"

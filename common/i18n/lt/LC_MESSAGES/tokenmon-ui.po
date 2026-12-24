@@ -66,6 +66,9 @@ msgstr "Ar tikrai norite išjungti TokenMon?"
 msgid "Are you sure you want to sign out of {}?"
 msgstr "Ar tikrai norite atsijungti nuo {}?"
 
+msgid "At risk"
+msgstr "Kyla rizika"
+
 msgid "Aug"
 msgstr "rgp"
 
@@ -608,6 +611,9 @@ msgstr "spalis"
 
 msgid "On pace: nothing extra to use today"
 msgstr "Laikomasi tempo: šiandien papildomai naudoti nėra ko"
+
+msgid "On track"
+msgstr "Pagal planą"
 
 msgid "Open"
 msgstr "Atidaryti"
