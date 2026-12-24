@@ -6627,7 +6627,6 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
  "tokenmon-core",
  "tokio",
  "tracing",
@@ -6656,7 +6655,6 @@ dependencies = [
  "tempfile",
  "tokenmon-core",
  "tokio",
- "tracing",
 ]
 
 [[package]]
@@ -6715,7 +6713,6 @@ dependencies = [
  "serde_json",
  "tokenmon-core",
  "tokio",
- "tracing",
  "url",
  "wiremock",
 ]
