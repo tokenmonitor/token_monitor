@@ -18,6 +18,6 @@ Written for this repository and edited here, unlike the shared copies above.
 
 | Skill | Use |
 |---|---|
-| [`tokenmon-rust-desktop`](tokenmon-rust-desktop/SKILL.md) | The Windows port and the planned Linux port (Rust + Slint): the `make clippy` gate, where logic may live, test layout, 90% coverage on lines/regions/functions/branches, Windows traps, the `common/` extraction plan, how agents commit and hand off. Load with `rust-engineer`. |
+| [`tokenmon-rust-desktop`](tokenmon-rust-desktop/SKILL.md) | The Windows and Linux apps (Rust + Slint): the `make clippy` gate, where logic may live, test layout, 90% coverage on lines/regions/functions/branches, Windows traps, the workspace layout, how agents commit and hand off. Load with `rust-engineer`. |
 
 Project-specific guidance lives next to the code: [`macos/docs/`](../macos/docs/) for the macOS app and [`windows/docs/`](../windows/docs/) for the Windows port.

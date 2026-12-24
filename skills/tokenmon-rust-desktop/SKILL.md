@@ -2,9 +2,9 @@
 name: tokenmon-rust-desktop
 description: >
   Project skill for TokenMon's Rust desktop ports: the Windows tray app in
-  windows/ (Rust + Slint) and the planned Linux app sharing a common/ backend.
+  windows/ (Rust + Slint) and the Linux app in linux/, sharing a common/ backend.
   Covers the gate (make clippy), where logic may live, test layout, the
-  four-dimension coverage method, Windows-only traps, the Linux extraction plan, and how agents commit and
+  four-dimension coverage method, Windows-only traps, the workspace layout, and how agents commit and
   hand off. Load together with rust-engineer (house Rust standards) and, as
   needed, rust-fuzzing, rust-concurrency-patterns and rust-performance-reviewer.
 triggers:
@@ -19,9 +19,8 @@ triggers:
 
 # TokenMon Rust desktop ports
 
-The macOS app (`macos/`) and the Windows app (`windows/`) are Rust + Slint
-and share the crates in `common/`; the Linux port will build on `common/` too
-(issue #71).
+The macOS app (`macos/`), the Windows app (`windows/`) and the Linux app
+(`linux/`) are Rust + Slint and share the crates in `common/`.
 This skill is the project layer on top of `rust-engineer`; where they
 disagree, this one wins for this repo.
 
@@ -132,7 +131,7 @@ Honesty rules:
   VC++ runtime. Never set `RUSTFLAGS` for release builds.
 - Update trust is SHA-256 from the release until code signing exists.
 
-## Linux port (plan: issue #71)
+## Workspace layout
 
 - One Cargo workspace at the repo root. Shared code in `common/crates` (core,
   the seven providers, `tokenmon-ui`, `tokenmon-platform` = traits, fakes and
@@ -140,12 +139,12 @@ Honesty rules:
   as a library), `common/fuzz`, `common/scripts`. Windows-only code in
   `windows/crates`: `tokenmon-platform-windows` (Win32/WinRT adapters, PE and
   MSI update logic, the only crate allowed `unsafe`) and `tokenmon-windows`
-  (the `TokenMon.exe` bin: shell, tray wiring, build.rs). `linux/crates` gets
-  the same pair later.
-- Phase 0 (extracting `common/`) is done: update tag/asset names are data
-  (`ReleaseSource::new`), `AppPaths::from_env_for(HostOs, ..)` is OS-aware, and
-  the Windows adapters sit behind the `tokenmon-platform` traits. Windows
-  behavior, tests, coverage and CI are unchanged. Windows code that the
+  (the `TokenMon.exe` bin: shell, tray wiring, build.rs). `linux/crates` holds
+  `tokenmon-platform-linux`, `tokenmon-linux` and the sign-in helper with its
+  protocol crate.
+- Update tag and asset names are data (`ReleaseSource::new`),
+  `AppPaths::from_env_for(HostOs, ..)` is OS-aware, and the OS adapters sit
+  behind the `tokenmon-platform` traits. Windows code that the
   portable crates need goes through a hook registered by the app at startup
   (see `register_owner_only_file_creator`), never a dependency from common
   to a per-OS crate.
