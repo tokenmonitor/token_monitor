@@ -1751,7 +1751,6 @@ dependencies = [
  "chrono",
  "serde",
  "serde_json",
- "thiserror",
  "tokenmon-core",
  "tokio",
  "tracing",
@@ -1776,7 +1775,6 @@ dependencies = [
  "serde_json",
  "tokenmon-core",
  "tokio",
- "tracing",
 ]
 
 [[package]]
@@ -1827,7 +1825,6 @@ dependencies = [
  "serde",
  "serde_json",
  "tokenmon-core",
- "tracing",
  "url",
 ]
 
