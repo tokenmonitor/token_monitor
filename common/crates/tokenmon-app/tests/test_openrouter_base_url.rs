@@ -10,7 +10,7 @@ fn test_base_url_defaults_to_production() {
     assert_eq!(openrouter_base_url(None), PRODUCTION);
 }
 
-/// Loopback HTTP overrides (the macOS beta's mock server) are honoured.
+/// Loopback HTTP overrides (the macOS mock server) are honoured.
 #[test]
 fn test_base_url_accepts_loopback_http() {
     assert_eq!(

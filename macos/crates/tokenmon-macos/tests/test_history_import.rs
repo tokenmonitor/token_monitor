@@ -43,7 +43,7 @@ fn test_destination_names() {
     }
 }
 
-/// Files are copied under their beta names, the source is untouched, and
+/// Files are copied under the app's names, the source is untouched, and
 /// non-history files stay behind.
 #[test]
 fn test_import_copies_history_only_and_leaves_the_source_alone() {
@@ -92,7 +92,7 @@ fn test_oversized_and_missing_sources() {
 }
 
 /// Regression for the empty Daily Budget bars: a Swift-format daily file, copied
-/// under the beta's name, is read by the shared store as per-day percentages.
+/// under the app's name, is read by the shared store as per-day percentages.
 #[test]
 fn test_imported_swift_daily_file_fills_the_shared_store() {
     let (src, dst) = (

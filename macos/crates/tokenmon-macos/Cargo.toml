@@ -1,6 +1,6 @@
 [package]
 name = "tokenmon-macos"
-description = "TokenMon (Rust beta) for macOS: menu bar status item + Slint panel (M0 spike of issue #89)"
+description = "TokenMon for macOS: menu bar status item and Slint panel"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
