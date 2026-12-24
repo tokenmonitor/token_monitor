@@ -267,10 +267,10 @@ async fn test_console_success_publishes_merged_snapshot() {
     );
 }
 
-/// Regression for #61 item 5: Swift `headlineResetsAt` is `nil`, so the
+/// Regression for #61 item 5: the
 /// headline shows no reset even when the snapshot has monthly and weekly ones.
 #[tokio::test]
-async fn test_headline_resets_at_is_none_like_swift() {
+async fn test_headline_resets_at_is_none() {
     let auth = FakeSession::signed_in("auth=1");
     let mut snapshot = console_snapshot(30.0);
     snapshot.windows.push(WindowUsage {
@@ -293,7 +293,7 @@ async fn test_headline_resets_at_is_none_like_swift() {
 }
 
 /// #55 audit: the Overview card's reset caption is the monthly window's own
-/// reset (Swift `openCodeUsageCard`), while the headline stays `nil`; with no
+/// reset, while the headline stays `nil`; with no
 /// monthly window there is no caption even if a weekly reset exists.
 #[tokio::test]
 async fn test_overview_reset_is_the_monthly_windows() {

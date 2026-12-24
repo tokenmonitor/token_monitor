@@ -124,7 +124,7 @@ fn test_relative_and_age_text() {
 /// Boundaries measured against `Date.formatted(.relative(presentation: .named))`
 /// on macOS (issue #58): the Mac rounds to the nearest unit, it never truncates.
 #[test]
-fn test_reset_caption_relative_matches_swift_relative_style() {
+fn test_reset_caption_relative_style() {
     let now = Utc.with_ymd_and_hms(2026, 7, 16, 10, 0, 0).unwrap();
     let table: [(i64, &str); 19] = [
         (0, "Resets now"),

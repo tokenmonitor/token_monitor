@@ -1,5 +1,4 @@
-//! Ports of the weekly-window and daily-bar cases of
-//! `ChatGPTUsagePollerTests.swift`.
+//! The weekly window and daily bars of the ChatGPT poller.
 #![allow(clippy::unwrap_used, clippy::unused_async)]
 
 mod common;

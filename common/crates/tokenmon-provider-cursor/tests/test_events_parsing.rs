@@ -1,4 +1,4 @@
-//! Events parsing and aggregation tests (`CursorUsageClientTests.swift`).
+//! Events parsing and aggregation tests.
 
 mod common;
 

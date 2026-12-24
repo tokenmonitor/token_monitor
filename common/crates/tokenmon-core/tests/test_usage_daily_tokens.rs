@@ -1,4 +1,4 @@
-//! Port of Swift `DailyTokenUsageTests` (core parts) and `UsagePool` basics.
+//! Daily token usage and `UsagePool` basics.
 
 #![allow(
     clippy::unwrap_used,

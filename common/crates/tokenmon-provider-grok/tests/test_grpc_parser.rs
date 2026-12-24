@@ -161,7 +161,7 @@ fn test_duplicate_products_sum_and_clamp() {
 }
 
 /// Unknown enum values map to `product-N` and sort after known products,
-/// ties by id (deterministic, unlike Swift).
+/// ties by id.
 #[test]
 fn test_unknown_products_sort_deterministically() {
     let frame = synthetic_frame(
@@ -478,7 +478,7 @@ fn test_scan_protobuf_field_count_is_capped() {
 }
 
 /// Fuzz regression (run 42312736605): a signed status `+16` parses as 16, so it
-/// is unauthorized, matching Swift `Int("+16")`; the harness had compared text.
+/// is unauthorized, as `i64` parsing does; the harness had compared text.
 #[test]
 fn test_fuzz_signed_status_is_still_unauthenticated() {
     for raw in ["+16", " 16\t", "16"] {

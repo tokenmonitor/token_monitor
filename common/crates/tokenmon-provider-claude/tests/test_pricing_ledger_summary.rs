@@ -1,4 +1,4 @@
-//! Ports of `ClaudeCodeUsageLedgerTests.swift` (spec 03 section 7.1).
+//! The Claude Code usage ledger (spec 03 section 7.1).
 #![allow(clippy::unwrap_used, clippy::assert_is_empty)]
 
 use std::collections::BTreeMap;

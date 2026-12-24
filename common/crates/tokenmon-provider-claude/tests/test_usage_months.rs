@@ -1,7 +1,7 @@
 //! This month's and last month's per-model Claude Code totals from the UTC
-//! ledger, how much of last month the ledger covers (Swift
-//! `ClaudeUsageMonthTests`), and the hover label's strings with the row's
-//! screen-reader label (Swift `ClaudeModelHoverDetailTests`).
+//! ledger, how much of last month the ledger covers,
+//! and the hover label's strings with the row's
+//! screen-reader label.
 
 #![allow(clippy::unwrap_used)]
 

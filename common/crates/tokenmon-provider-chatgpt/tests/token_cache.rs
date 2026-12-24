@@ -1,4 +1,4 @@
-//! Port of `ChatGPTAccessTokenCacheTests.swift` (now = 1_790_000_000).
+//! The access token cache (now = 1_790_000_000).
 #![allow(
     clippy::unwrap_used,
     clippy::unused_async,

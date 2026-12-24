@@ -1,6 +1,5 @@
 //! Month-over-month change of a model's spend or tokens, and its wording
-//! (Swift `MonthlyUsageChangeTests`), plus the hover label's shared value and
-//! breakdown helpers (Swift `HoverLabelTests`, "Rows" and "Daily label value").
+//! plus the hover label's shared value and breakdown helpers.
 
 #![allow(clippy::unwrap_used)]
 

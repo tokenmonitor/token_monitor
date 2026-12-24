@@ -1,5 +1,4 @@
-//! Ports of the Swift UI-kit tests (SegmentedUsageBarTests,
-//! DailyBudgetHoverTests, ColorPaletteTests, DailyBudgetWeekOffsetTests) plus
+//! The segmented usage bar, daily budget hover, colour palette, week offsets and
 //! view-model behavior of the daily charts.
 #![allow(missing_docs)]
 

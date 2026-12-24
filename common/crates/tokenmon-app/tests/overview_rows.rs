@@ -1,4 +1,4 @@
-//! Overview rows of the Swift `OpenCodeStatsTests` that exercise the shared
+//! Overview rows of the OpenCode stats that exercise the shared
 //! hourly model and the chart's bar maths (they live in the app crate because
 //! they cross core and UI).
 

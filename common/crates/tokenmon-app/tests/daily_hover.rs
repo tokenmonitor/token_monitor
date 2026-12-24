@@ -219,7 +219,7 @@ fn test_unpriced_only_day_shows_no_dollars() {
 }
 
 /// The label under a bar is the day's percent of the pool rounded, uncapped
-/// (Swift `DailyBudgetBarsView`: `max(0, Int(spentUSD.rounded()))%`), and the
+/// (`max(0, spent rounded)%`), and the
 /// hover's first percent is the same number at one decimal.
 #[test]
 fn test_bar_label_is_rounded_pool_percent_uncapped() {

@@ -1,4 +1,4 @@
-//! Port of Swift `DailyBudgetTests` and `DailyBudgetWeekOffsetTests` (UTC calendar).
+//! Daily budget bars and week offsets (UTC calendar).
 
 #![allow(
     clippy::unwrap_used,

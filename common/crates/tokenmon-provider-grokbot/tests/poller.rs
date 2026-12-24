@@ -1,5 +1,5 @@
-//! Ports of `GrokbotUsagePollerTests.swift` (spec 02 section 5.10) and the
-//! history-retention test of `AuthInvalidationTests`.
+//! The Grok Bot poller (spec 02 section 5.10), including history retention
+//! when auth is invalidated.
 
 #![allow(clippy::unwrap_used, clippy::assert_is_empty)]
 
@@ -136,7 +136,7 @@ fn test_days_in_period_uses_calendar_days_not_truncated_hours() {
 /// Same-day start and reset falls back to a week.
 #[test]
 fn test_same_day_start_and_reset_falls_back_to_a_week() {
-    // Swift's inputs: start 01:00 and reset 13:00 on Sep 2, now 14:00 (after the reset).
+    // Inputs: start 01:00 and reset 13:00 on Sep 2, now 14:00 (after the reset).
     let now = utc(2026, 9, 2, 14);
     let start = Some(utc(2026, 9, 2, 1));
     let reset = Some(utc(2026, 9, 2, 13));

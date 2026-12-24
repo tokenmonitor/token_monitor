@@ -164,8 +164,7 @@ fn test_threshold_alert_keeps_alert_providers_polling() {
     assert_eq!(polling(&s), vec![Claude]);
 }
 
-/// Swift `testAlertProvidersLimitAlertPolling`, step for step on persisted
-/// settings: leaving a provider out of the alert stops polling for it,
+/// On persisted settings: leaving a provider out of the alert stops polling for it,
 /// `alertWatches` follows, and the choice survives a reopen.
 #[test]
 fn test_alert_providers_limit_alert_polling_and_persist() {

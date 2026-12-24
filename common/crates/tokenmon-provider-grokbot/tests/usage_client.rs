@@ -1,4 +1,4 @@
-//! Ports of `GrokbotUsageClientTests.swift` (spec 02 section 5.9) plus the
+//! The Grok Bot usage client (spec 02 section 5.9) and the
 //! HTTP status mapping of section 2.2. Hermetic: wiremock only.
 
 #![allow(clippy::unwrap_used, clippy::assert_is_empty)]

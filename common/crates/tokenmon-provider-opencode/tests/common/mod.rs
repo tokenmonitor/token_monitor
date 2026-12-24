@@ -99,7 +99,7 @@ impl Fixture {
         self.message_json(m.session, m.secs, &data);
     }
 
-    /// Like the Swift `insert`: a session row plus a mirrored assistant
+    /// Inserts a session row plus a mirrored assistant
     /// message unless archived.
     pub fn insert(&mut self, id: &str, m: Msg<'_>, archived: bool) {
         self.session(id, m.secs, m.provider, m.model, archived);

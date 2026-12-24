@@ -1,5 +1,4 @@
-//! Ports of the ChatGPT cases of `ProviderCookieAllowlistTests.swift` and
-//! `SignInBrowserNavigationTests.swift`.
+//! ChatGPT cookie allowlist and sign-in browser navigation.
 //!
 //! The cookie capture pipeline (`WebKitCookieCapture.select`, spec 01 1.6.5) is
 //! owned by ws-webauth; `select` below is a faithful test-local model of it so

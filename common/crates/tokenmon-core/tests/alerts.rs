@@ -186,7 +186,7 @@ fn test_evaluate_rearms_for_new_billing_period() {
 }
 
 /// A record without a period adopts the first reset time it sees and stays
-/// quiet inside it; the next +7-day period fires again (Swift's third step).
+/// quiet inside it; the next +7-day period fires again.
 #[test]
 fn test_period_is_adopted_when_missing() {
     let r = rig(80.0);

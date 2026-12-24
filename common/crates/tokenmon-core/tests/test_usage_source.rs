@@ -1,4 +1,4 @@
-//! Port of Swift `UsageSourceTests`: the "This PC" wording, which every
+//! The "This PC" wording, which every
 //! local-figure label takes from `UsageSource` (issue #85).
 
 #![allow(clippy::unwrap_used)]

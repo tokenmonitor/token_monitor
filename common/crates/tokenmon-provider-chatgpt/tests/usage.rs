@@ -1,5 +1,4 @@
-//! Port of `ChatGPTUsageClientTests.swift` (parse, session token, JWT claims) and
-//! the window-label test from `ChatGPTAccessTokenCacheTests.swift`.
+//! Usage parsing, session token, JWT claims and window labels.
 #![allow(
     clippy::unwrap_used,
     clippy::unused_async,
@@ -85,7 +84,7 @@ fn test_parse_invalid_payload_is_bad_response() {
 }
 
 /// Spec 03 section 6 item 1 (Q1): a present `null` primary blocks the
-/// `five_hour` fallback, exactly like Swift; an absent key still falls back.
+/// `five_hour` fallback; an absent key still falls back.
 #[test]
 fn test_quirk_null_primary_window_blocks_five_hour_fallback() {
     let blocked = parse_usage(
@@ -98,7 +97,7 @@ fn test_quirk_null_primary_window_blocks_five_hour_fallback() {
 }
 
 /// Without a `rate_limit` object the root is used; `allowed` accepts 0/1
-/// numbers like Swift's `as? Bool`; non-bool defaults apply.
+/// numbers; non-bool defaults apply.
 #[test]
 fn test_parse_root_fallback_and_bool_bridging() {
     let r = parse_usage(
@@ -169,7 +168,7 @@ fn test_account_id_from_access_token() {
     assert_eq!(account_id("garbage"), None);
 }
 
-/// Divergence D5: the fallback scan follows document order (Swift: unspecified).
+/// Divergence D5: the fallback scan follows document order.
 #[test]
 fn test_account_id_fallback_uses_document_order() {
     let t = jwt(
@@ -181,7 +180,7 @@ fn test_account_id_fallback_uses_document_order() {
     assert_eq!(account_id(&non_string_first).as_deref(), Some("second"));
 }
 
-/// Payload edge cases: empty segments are dropped like Swift `split`, a
+/// Payload edge cases: empty segments are dropped, a
 /// non-object auth claim yields nil, `exp` accepts numeric strings.
 #[test]
 fn test_jwt_edge_cases() {
