@@ -49,6 +49,13 @@ impl PanelWindow {
         });
         let close = Rc::clone(on_close);
         window.on_close_panel(move || close());
+        // Alt+F4 closes it like its close button (minimized to the taskbar
+        // while "Show TokenMon in the taskbar" is on).
+        let close = Rc::clone(on_close);
+        window.window().on_close_requested(move || {
+            close();
+            slint::CloseRequestResponse::KeepWindowShown
+        });
         Ok(Self { window })
     }
 
@@ -72,7 +79,7 @@ impl PanelWindow {
     pub fn is_minimized(&self) -> bool {
         use slint::winit_030::WinitWindowAccessor;
         self.window()
-            .with_winit_window(|native| native.is_minimized())
+            .with_winit_window(slint::winit_030::winit::window::Window::is_minimized)
             .flatten()
             .unwrap_or(false)
     }
@@ -139,5 +146,23 @@ impl PanelWindow {
             }
         }
         w.set_selected(bridge::provider_tab(view.provider()));
+    }
+}
+
+impl tokenmon_app::panel_host::ParkWindow for PanelWindow {
+    fn shown(&self) -> bool {
+        self.is_visible()
+    }
+    fn minimized(&self) -> bool {
+        self.is_minimized()
+    }
+    fn set_minimized(&self, on: bool) {
+        Self::set_minimized(self, on);
+    }
+    fn show(&self) {
+        Self::show(self);
+    }
+    fn hide(&self) {
+        Self::hide(self);
     }
 }

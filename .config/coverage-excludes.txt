@@ -35,7 +35,7 @@
 # no `#`, no `/` inside [...], and POSIX ERE syntax only (llvm-cov's regex
 # engine): no (?:...), \d, \w or \s.
 
-windows/crates/tokenmon-windows/src/shell\.rs  max-lines=900  # app composition on Windows: tray icon, panel windows, Slint event loop, toast and pipe wiring; decisions live in panel, tray, overview, settings_host, startup
+windows/crates/tokenmon-windows/src/shell\.rs  max-lines=980  # app composition on Windows: tray icon, panel windows, Slint event loop, toast and pipe wiring; decisions live in panel, tray, overview, settings_host, startup, placement and panel_host (taskbar parking)
 windows/crates/tokenmon-windows/src/shell/display\.rs  # MonitorFromPoint/GetDpiForMonitor wrappers; placement math is crate::placement
 windows/crates/tokenmon-windows/src/shell/panels\.rs  # creates and shows the one Slint panel window; view building is crate::panel, binding is tokenmon-ui's bridge
 windows/crates/tokenmon-windows/src/shell/tray_wiring\.rs  # tray icon creation, tray click and menu events, the 2 s tick; decisions are crate::tray, crate::placement, crate::panel
@@ -52,7 +52,7 @@ windows/crates/tokenmon-platform-windows/src/appearance/windows\.rs  # RegGetVal
 # Linux glue (the crates are Unix-only; the files below only talk to D-Bus, the
 # Secret Service, GTK-free winit windows or spawn processes). Decisions live in
 # portable modules with tests.
-linux/crates/tokenmon-linux/src/shell\.rs  max-lines=1050  # app composition on Linux: tray, panel window, Slint event loop, notification and socket wiring; decisions live in tokenmon_app panel, tray, overview, settings_host and this crate's anchor, tray_model, updater
+linux/crates/tokenmon-linux/src/shell\.rs  max-lines=1090  # app composition on Linux: tray, panel window, Slint event loop, notification and socket wiring; decisions live in tokenmon_app panel, panel_host (taskbar parking), placement, tray, overview, settings_host and this crate's anchor, tray_model, updater
 linux/crates/tokenmon-linux/src/shell/panels\.rs  # creates and shows the one Slint panel window; view building is tokenmon_app::panel, binding is tokenmon-ui's bridge
 linux/crates/tokenmon-linux/src/shell/tray\.rs  # ksni StatusNotifierItem service; icon and menu data are tray_model
 linux/crates/tokenmon-platform-linux/src/dbus\.rs  # opens the session and system bus connections

@@ -7,6 +7,7 @@
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use std::time::{Duration, Instant};
 
 use tokenmon_core::ProviderId;
 
@@ -142,5 +143,111 @@ pub fn taskbar_step(
         (false, true, true) => TaskbarStep::Unpark,
         (want, true, false) if applied.is_some() => TaskbarStep::Restyle(want),
         _ => TaskbarStep::Nothing,
+    }
+}
+
+/// The panel window operations that parking it in the taskbar needs.
+pub trait ParkWindow {
+    /// Whether the window is shown (minimized or not).
+    fn shown(&self) -> bool;
+    /// Whether the system reports it minimized (false when it cannot tell).
+    fn minimized(&self) -> bool;
+    /// Minimizes (`true`) or restores it.
+    fn set_minimized(&self, on: bool);
+    /// Shows it.
+    fn show(&self);
+    /// Hides it.
+    fn hide(&self);
+}
+
+/// Focus changes this soon after parking the panel come from parking it.
+pub const PARK_SETTLE: Duration = Duration::from_millis(400);
+
+/// "Show TokenMon in the taskbar" for the one panel window on Windows and
+/// Linux: whether it is minimized to the taskbar in place of hidden
+/// ("parked"), since when, and the setting last applied.
+#[derive(Debug, Default)]
+pub struct TaskbarPark {
+    parked: Cell<bool>,
+    parked_at: Cell<Option<Instant>>,
+    applied: Cell<Option<bool>>,
+}
+
+impl TaskbarPark {
+    /// Whether the panel sits minimized in the taskbar.
+    pub fn is_parked(&self) -> bool {
+        self.parked.get()
+    }
+
+    /// Closes the panel as [`hide_step`] decides: minimized to the taskbar
+    /// with the setting on, hidden with it off.
+    pub fn close(&self, in_taskbar: bool, window: &dyn ParkWindow) -> HideStep {
+        let step = hide_step(in_taskbar, window.shown(), self.parked.get());
+        match step {
+            HideStep::Minimize => {
+                self.mark_parked(Instant::now());
+                window.set_minimized(true);
+            }
+            HideStep::Hide => {
+                self.parked.set(false);
+                window.hide();
+            }
+            HideStep::Nothing => {}
+        }
+        step
+    }
+
+    /// Before the panel is revealed: restores it from the taskbar if it was
+    /// parked. Returns whether it was.
+    pub fn unpark(&self, window: &dyn ParkWindow) -> bool {
+        let was = self.parked.replace(false);
+        if was {
+            window.set_minimized(false);
+        }
+        was
+    }
+
+    /// Shows the panel minimized at `now`, so TokenMon has a taskbar button
+    /// while the panel is closed.
+    pub fn park(&self, window: &dyn ParkWindow, now: Instant) {
+        window.show();
+        self.mark_parked(now);
+        window.set_minimized(true);
+    }
+
+    /// Whether a focus gain at `now` is the user bringing the parked panel
+    /// back from the taskbar: it is no longer minimized, and it is not the
+    /// focus change of parking it a moment ago. Marks it unparked if so.
+    pub fn take_restore(&self, window: &dyn ParkWindow, now: Instant) -> bool {
+        let settled = self
+            .parked_at
+            .get()
+            .is_none_or(|t| now.saturating_duration_since(t) > PARK_SETTLE);
+        let restored = self.parked.get() && settled && !window.minimized();
+        if restored {
+            self.parked.set(false);
+        }
+        restored
+    }
+
+    /// Applies the setting at start and whenever it may have changed. Hides a
+    /// parked panel itself when the setting is turned off; returns the step,
+    /// so the shell parks ([`TaskbarStep::Park`]) or restyles the window.
+    pub fn sync(&self, in_taskbar: bool, window: Option<&dyn ParkWindow>) -> TaskbarStep {
+        let shown = window.is_some_and(ParkWindow::shown);
+        let step = taskbar_step(in_taskbar, self.applied.get(), shown, self.parked.get());
+        self.applied.set(Some(in_taskbar));
+        if step == TaskbarStep::Unpark {
+            self.parked.set(false);
+            if let Some(w) = window {
+                w.hide();
+            }
+        }
+        step
+    }
+
+    fn mark_parked(&self, now: Instant) {
+        self.parked.set(true);
+        self.parked_at.set(Some(now));
     }
 }

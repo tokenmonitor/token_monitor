@@ -64,3 +64,98 @@ fn test_taskbar_step_when_the_setting_changes() {
         TaskbarStep::Nothing
     );
 }
+
+mod park {
+    use std::cell::{Cell, RefCell};
+    use std::time::{Duration, Instant};
+
+    use tokenmon_app::panel_host::{HideStep, PARK_SETTLE, ParkWindow, TaskbarPark, TaskbarStep};
+
+    /// A window that records what was done to it.
+    #[derive(Default)]
+    struct FakeWindow {
+        shown: Cell<bool>,
+        minimized: Cell<bool>,
+        calls: RefCell<Vec<&'static str>>,
+    }
+
+    impl ParkWindow for FakeWindow {
+        fn shown(&self) -> bool {
+            self.shown.get()
+        }
+        fn minimized(&self) -> bool {
+            self.minimized.get()
+        }
+        fn set_minimized(&self, on: bool) {
+            self.minimized.set(on);
+            self.calls
+                .borrow_mut()
+                .push(if on { "minimize" } else { "restore" });
+        }
+        fn show(&self) {
+            self.shown.set(true);
+            self.calls.borrow_mut().push("show");
+        }
+        fn hide(&self) {
+            self.shown.set(false);
+            self.calls.borrow_mut().push("hide");
+        }
+    }
+
+    /// Closing with the setting on minimizes the panel and parks it; closing
+    /// with it off hides it.
+    #[test]
+    fn test_close_minimizes_or_hides() {
+        let park = TaskbarPark::default();
+        let w = FakeWindow::default();
+        w.show();
+        assert_eq!(park.close(true, &w), HideStep::Minimize);
+        assert!(park.is_parked() && w.minimized());
+        let off = TaskbarPark::default();
+        let w2 = FakeWindow::default();
+        w2.show();
+        assert_eq!(off.close(false, &w2), HideStep::Hide);
+        assert!(!off.is_parked() && !w2.shown());
+    }
+
+    /// Parking shows then minimizes; revealing restores it once.
+    #[test]
+    fn test_park_then_unpark() {
+        let park = TaskbarPark::default();
+        let w = FakeWindow::default();
+        park.park(&w, Instant::now());
+        assert_eq!(*w.calls.borrow(), ["show", "minimize"]);
+        assert!(park.unpark(&w));
+        assert!(!park.unpark(&w));
+        assert!(!w.minimized() && !park.is_parked());
+    }
+
+    /// The focus change of parking itself is ignored; a later focus gain on
+    /// a restored window unparks it; a focus gain while still minimized does not.
+    #[test]
+    fn test_take_restore_waits_for_a_real_restore() {
+        let park = TaskbarPark::default();
+        let w = FakeWindow::default();
+        let t0 = Instant::now();
+        park.park(&w, t0);
+        let later = t0 + PARK_SETTLE + Duration::from_millis(1);
+        assert!(!park.take_restore(&w, later), "still minimized");
+        w.minimized.set(false);
+        assert!(!park.take_restore(&w, t0), "the focus change of parking");
+        assert!(park.take_restore(&w, later));
+        assert!(!park.is_parked());
+    }
+
+    /// At start the setting parks a closed panel; turning it off hides a
+    /// parked panel; the same value again does nothing.
+    #[test]
+    fn test_sync_parks_and_unparks() {
+        let park = TaskbarPark::default();
+        assert_eq!(park.sync(true, None), TaskbarStep::Park);
+        let w = FakeWindow::default();
+        park.park(&w, Instant::now());
+        assert_eq!(park.sync(true, Some(&w)), TaskbarStep::Nothing);
+        assert_eq!(park.sync(false, Some(&w)), TaskbarStep::Unpark);
+        assert!(!park.is_parked() && !w.shown());
+    }
+}
