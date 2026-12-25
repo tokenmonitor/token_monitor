@@ -150,6 +150,19 @@ pub fn refresh_time(at: DateTime<Utc>, tz: FixedOffset) -> String {
 /// tests are hermetic; DST aware in production).
 pub type TzSource = Arc<dyn Fn(DateTime<Utc>) -> FixedOffset + Send + Sync>;
 
+/// Turns the desktop right-click menu entry on the first time TokenMon runs
+/// with this setting, so it is on by default; after that it follows the
+/// user's choice in Settings. A failed install is retried at the next start.
+pub fn default_desktop_menu(settings: &AppSettings, verb: &dyn ShellVerbService) {
+    if settings.snapshot().desktop_menu_defaulted {
+        return;
+    }
+    match verb.install() {
+        Ok(()) => settings.set_desktop_menu_defaulted(),
+        Err(e) => tracing::warn!(error = %e, "could not add the desktop menu entry"),
+    }
+}
+
 /// Everything [`AppHost`] is built from.
 pub struct HostParts {
     /// The settings store.

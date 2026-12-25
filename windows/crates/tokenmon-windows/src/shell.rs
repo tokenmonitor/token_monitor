@@ -56,7 +56,7 @@ use tokenmon_app::placement::{
     PlacementInput, fallback_icon, keep_moved_panel, max_panel_height_dip, place_panel,
     resolve_anchor, scale_px,
 };
-use tokenmon_app::settings_host::{AppHost, AppSettingsBackend, HostParts};
+use tokenmon_app::settings_host::{AppHost, AppSettingsBackend, HostParts, default_desktop_menu};
 use tokenmon_app::startup::{PendingShow, StartupFailure, retry};
 use tokenmon_app::tray::{
     ClickAction, MenuCommand, Rect, TrayBackend, TrayController, TrayData, click_action,
@@ -876,6 +876,9 @@ fn settings_view_model(
     if login.is_stale().unwrap_or(false) {
         let _ = login.register();
     }
+    // The desktop right-click menu entry is on by default (added once).
+    let verb = Arc::new(DesktopVerb::new(Arc::new(WinRegistry), exe));
+    default_desktop_menu(&app.settings, verb.as_ref());
     let host = AppHost::new(HostParts {
         settings: Arc::clone(&app.settings),
         model: Arc::clone(&app.model),
@@ -883,7 +886,7 @@ fn settings_view_model(
         signin: Arc::clone(&app.signin),
         updates: Arc::clone(updates),
         login_item: login as Arc<dyn LoginItemService>,
-        desktop_verb: Arc::new(DesktopVerb::new(Arc::new(WinRegistry), exe)),
+        desktop_verb: verb,
         history: app.model.registry().history(),
         version: version.to_owned(),
         tz: Arc::new(|at| SystemClock.local_offset_at(at)),

@@ -114,6 +114,14 @@ impl AppSettings {
         });
     }
 
+    /// Records that the desktop menu entry was turned on by default.
+    pub fn set_desktop_menu_defaulted(&self) {
+        self.mutate(|s| Settings {
+            desktop_menu_defaulted: true,
+            ..s.clone()
+        });
+    }
+
     /// Sets `showInDock`.
     pub fn set_show_in_dock(&self, on: bool) {
         self.mutate(|s| Settings {
