@@ -382,6 +382,8 @@ export component SettingsWindow inherits Window {
     in property <string> font-family;
     /// Whether the desktop right-click menu option exists on this platform.
     in property <bool> has-desktop-menu: true;
+    /// Whether this platform has a Dock to keep TokenMon in (macOS).
+    in property <bool> has-dock: false;
     /// Platform-specific privacy note; empty uses the view model's.
     in property <string> platform-privacy-note;
     preferred-width: 1024px;
@@ -414,6 +416,7 @@ export component SettingsWindow inherits Window {
     in-out property <bool> launch-at-login;
     in-out property <bool> desktop-menu;
     in-out property <bool> checks-for-updates;
+    in-out property <bool> show-in-dock;
     in-out property <int> theme-index;
     in-out property <int> language-index;
     in property <[string]> language-names;
@@ -511,6 +514,7 @@ export component SettingsWindow inherits Window {
     callback launch-at-login-changed(bool);
     callback desktop-menu-changed(bool);
     callback checks-for-updates-changed(bool);
+    callback show-in-dock-changed(bool);
     callback theme-changed(int);
     callback language-changed(int);
     callback update-action();
@@ -592,6 +596,13 @@ export component SettingsWindow inherits Window {
                         checked: root.launch-at-login;
                         toggled(v) => {
                             root.launch-at-login-changed(v);
+                        }
+                    }
+                    if root.has-dock: SwitchRow {
+                        label: @tr("Show TokenMon in the Dock");
+                        checked: root.show-in-dock;
+                        toggled(v) => {
+                            root.show-in-dock-changed(v);
                         }
                     }
                     if root.has-desktop-menu: SwitchRow {

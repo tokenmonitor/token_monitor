@@ -1514,3 +1514,6 @@ msgstr "— Vikulega"
 
 msgid "← Back"
 msgstr "← Til baka"
+
+msgid "Show TokenMon in the Dock"
+msgstr "Sýna TokenMon í Dock"

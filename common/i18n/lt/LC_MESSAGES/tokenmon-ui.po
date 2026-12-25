@@ -1514,3 +1514,6 @@ msgstr "— Savaitės"
 
 msgid "← Back"
 msgstr "← Atgal"
+
+msgid "Show TokenMon in the Dock"
+msgstr "Rodyti TokenMon Dock juostoje"

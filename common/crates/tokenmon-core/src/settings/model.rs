@@ -191,11 +191,13 @@ pub enum SettingsKey {
     AppThemePreference,
     /// `appLanguage`.
     AppLanguage,
+    /// `showInDock` (macOS-only).
+    ShowInDock,
 }
 
 impl SettingsKey {
     /// All keys.
-    pub const ALL: [Self; 16] = [
+    pub const ALL: [Self; 17] = [
         Self::ShowCategoriesInMenuBar,
         Self::MenuBarGraphProviders,
         Self::ShowSelectedProviderInMenuBar,
@@ -212,6 +214,7 @@ impl SettingsKey {
         Self::CollapsedPanelSections,
         Self::AppThemePreference,
         Self::AppLanguage,
+        Self::ShowInDock,
     ];
 
     /// The JSON key.
@@ -233,6 +236,7 @@ impl SettingsKey {
             Self::CollapsedPanelSections => "collapsedPanelSections",
             Self::AppThemePreference => "appThemePreference",
             Self::AppLanguage => "appLanguage",
+            Self::ShowInDock => "showInDock",
         }
     }
 
@@ -262,6 +266,7 @@ impl SettingsKey {
             }
             Self::AppThemePreference => s.theme_preference.as_str().into(),
             Self::AppLanguage => s.language.as_str().into(),
+            Self::ShowInDock => s.show_in_dock.into(),
         }
     }
 }
@@ -332,6 +337,9 @@ pub struct Settings {
     /// Language code from [`crate::i18n::LOCALES`], or empty to follow the
     /// system language.
     pub language: String,
+    /// Keep TokenMon's icon in the Dock and Command-Tab while it runs, so it
+    /// can be pinned there (macOS-only). Opt-in: off, it is a menu bar app.
+    pub show_in_dock: bool,
 }
 
 fn usage_set() -> BTreeSet<ProviderId> {
@@ -369,6 +377,7 @@ impl Default for Settings {
             collapsed_panel_sections: BTreeSet::new(),
             theme_preference: ThemePreference::System,
             language: String::new(),
+            show_in_dock: false,
         }
     }
 }
@@ -503,6 +512,7 @@ impl Settings {
                 .and_then(crate::i18n::locale::code_for_tag)
                 .map(str::to_owned)
                 .unwrap_or_default(),
+            show_in_dock: read_bool(map, SettingsKey::ShowInDock, false),
         }
     }
 

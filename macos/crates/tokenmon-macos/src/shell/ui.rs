@@ -552,6 +552,7 @@ impl Ui {
     fn start(self: &Rc<Self>) {
         NSApplication::sharedApplication(self.mtm)
             .setActivationPolicy(NSApplicationActivationPolicy::Accessory);
+        super::dock::set_keep(self.mtm, self.app.settings.snapshot().show_in_dock);
         let weak = self.weak();
         let item = StatusItem::new(
             self.mtm,
@@ -618,6 +619,7 @@ impl Ui {
             None => match create_settings_window(Arc::clone(&self.settings_vm)) {
                 Ok(w) => {
                     crate::panel_style::apply_settings(&w);
+                    w.set_has_dock(true);
                     *self.settings_window.borrow_mut() = Some(Rc::clone(&w));
                     w
                 }
@@ -705,6 +707,8 @@ impl Ui {
     }
 
     fn on_tick(&self) {
+        // "Show TokenMon in the Dock" may have changed in Settings.
+        super::dock::set_keep(self.mtm, self.app.settings.snapshot().show_in_dock);
         self.refresh_status();
         if self.is_panel_visible() {
             self.render(false);

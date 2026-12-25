@@ -1514,3 +1514,6 @@ msgstr "— 주간"
 
 msgid "← Back"
 msgstr "← 뒤로"
+
+msgid "Show TokenMon in the Dock"
+msgstr "Dock에 TokenMon 표시"

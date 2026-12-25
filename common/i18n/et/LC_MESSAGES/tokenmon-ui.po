@@ -1514,3 +1514,6 @@ msgstr "— Nädalane"
 
 msgid "← Back"
 msgstr "← Tagasi"
+
+msgid "Show TokenMon in the Dock"
+msgstr "Kuva TokenMon Dockis"

@@ -161,6 +161,8 @@ pub struct GeneralScreen {
     pub desktop_menu: bool,
     /// "Check automatically".
     pub checks_for_updates: bool,
+    /// "Show TokenMon in the Dock" (macOS).
+    pub show_in_dock: bool,
     /// "Appearance" combo-box index (0 System, 1 Light, 2 Dark).
     pub theme_index: i32,
     /// "Language" combo-box index: 0 follows the system, then one per
@@ -312,6 +314,7 @@ fn general(s: &SettingsSnapshot, h: &HostStatus, local: &LocalState) -> GeneralS
         launch_at_login: h.launch_at_login,
         desktop_menu: h.desktop_menu_enabled,
         checks_for_updates: s.checks_for_updates,
+        show_in_dock: s.show_in_dock,
         theme_index: tokenmon_core::settings::ThemePreference::ALL
             .iter()
             .position(|p| *p == s.theme_preference)

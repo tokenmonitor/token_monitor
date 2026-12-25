@@ -1514,3 +1514,6 @@ msgstr "— Settimanale"
 
 msgid "← Back"
 msgstr "← Indietro"
+
+msgid "Show TokenMon in the Dock"
+msgstr "Mostra TokenMon nel Dock"

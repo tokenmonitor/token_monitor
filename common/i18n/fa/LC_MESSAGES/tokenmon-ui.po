@@ -1514,3 +1514,6 @@ msgstr "— هفتگی"
 
 msgid "← Back"
 msgstr "← بازگشت"
+
+msgid "Show TokenMon in the Dock"
+msgstr "نمایش TokenMon در Dock"

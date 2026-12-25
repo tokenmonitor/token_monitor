@@ -120,6 +120,8 @@ pub struct SettingsSnapshot {
     pub show_selected_provider_only: bool,
     /// `checksForUpdates`.
     pub checks_for_updates: bool,
+    /// `showInDock`: the macOS Dock icon while TokenMon runs.
+    pub show_in_dock: bool,
     /// `activePollSeconds`.
     pub active_poll_seconds: u32,
     /// `idlePollSeconds`.
@@ -152,6 +154,7 @@ impl Default for SettingsSnapshot {
             menu_bar_graph_providers: vec![ProviderId::Grok],
             show_selected_provider_only: false,
             checks_for_updates: true,
+            show_in_dock: false,
             active_poll_seconds: 60,
             idle_poll_seconds: 300,
             threshold_enabled: false,
@@ -189,6 +192,8 @@ pub enum SettingsChange {
     ShowSelectedProviderOnly(bool),
     /// "Check automatically".
     ChecksForUpdates(bool),
+    /// "Show TokenMon in the Dock" (macOS).
+    ShowInDock(bool),
     /// "Appearance": System, Light or Dark.
     ThemePreference(ThemePreference),
     /// The language picked in Settings (empty: follow the system).

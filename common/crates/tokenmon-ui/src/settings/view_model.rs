@@ -85,6 +85,11 @@ impl SettingsViewModel {
         self.local().shell_error = result.err();
     }
 
+    /// "Show TokenMon in the Dock" (macOS).
+    pub fn set_show_in_dock(&self, on: bool) {
+        self.backend.apply(SettingsChange::ShowInDock(on));
+    }
+
     /// "Check automatically".
     pub fn set_checks_for_updates(&self, on: bool) {
         self.backend.apply(SettingsChange::ChecksForUpdates(on));

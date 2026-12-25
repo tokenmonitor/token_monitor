@@ -11,7 +11,7 @@ msgstr ""
 msgid "1 day"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/format.rs:182 common/crates/tokenmon-ui/ui/settings/settings.slint:992
+#: common/crates/tokenmon-ui/src/panels/format.rs:182 common/crates/tokenmon-ui/ui/settings/settings.slint:1003
 msgid "1 hour"
 msgstr ""
 
@@ -39,7 +39,7 @@ msgstr ""
 msgid "Account credits"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:559 common/crates/tokenmon-ui/ui/settings/settings.slint:869
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:563 common/crates/tokenmon-ui/ui/settings/settings.slint:880
 msgid "Accounts"
 msgstr ""
 
@@ -55,19 +55,19 @@ msgstr ""
 msgid "Add an OpenRouter API key to load usage."
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1039
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1050
 msgid "Advanced"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/settings/screen.rs:275
+#: common/crates/tokenmon-ui/src/settings/screen.rs:277
 msgid "Alert at {}%"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:702
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:713
 msgid "Alerts"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1099 common/crates/tokenmon-ui/ui/settings/settings.slint:1104
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1110 common/crates/tokenmon-ui/ui/settings/settings.slint:1115
 msgid "All providers"
 msgstr ""
 
@@ -79,11 +79,11 @@ msgstr ""
 msgid "April"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/confirm.rs:9 common/crates/tokenmon-core/tests/i18n.rs:86 common/crates/tokenmon-ui/ui/settings/settings.slint:754
+#: common/crates/tokenmon-core/src/confirm.rs:9 common/crates/tokenmon-core/tests/i18n.rs:86 common/crates/tokenmon-ui/ui/settings/settings.slint:765
 msgid "Are you sure you want to quit TokenMon?"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/confirm.rs:14 common/crates/tokenmon-ui/ui/panels/overview.slint:33 common/crates/tokenmon-ui/ui/settings/settings.slint:899 common/crates/tokenmon-ui/ui/settings/settings.slint:932
+#: common/crates/tokenmon-core/src/confirm.rs:14 common/crates/tokenmon-ui/ui/panels/overview.slint:33 common/crates/tokenmon-ui/ui/settings/settings.slint:910 common/crates/tokenmon-ui/ui/settings/settings.slint:943
 msgid "Are you sure you want to sign out of {}?"
 msgstr ""
 
@@ -147,7 +147,7 @@ msgstr ""
 msgid "Chat"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:641
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:652
 msgid "Check automatically"
 msgstr ""
 
@@ -179,7 +179,7 @@ msgstr ""
 msgid "Clearing history does not reset your SuperGrok weekly pool."
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1024 common/crates/tokenmon-ui/ui/settings/settings.slint:1212
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1035 common/crates/tokenmon-ui/ui/settings/settings.slint:1223
 msgid "Clear…"
 msgstr ""
 
@@ -199,7 +199,7 @@ msgstr ""
 msgid "Complete sign-in in the popup above."
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:923
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:934
 msgid "Connected with an API key"
 msgstr ""
 
@@ -215,7 +215,7 @@ msgstr ""
 msgid "Continue"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1084 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:847
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1095 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:847
 msgid "Copy"
 msgstr ""
 
@@ -259,7 +259,7 @@ msgstr ""
 msgid "Could not start the embedded browser: {}"
 msgstr ""
 
-#: common/crates/tokenmon-app/src/settings_host.rs:483 common/crates/tokenmon-ui/src/settings/view_model.rs:303
+#: common/crates/tokenmon-app/src/settings_host.rs:485 common/crates/tokenmon-ui/src/settings/view_model.rs:308
 msgid "Could not write the export: {}"
 msgstr ""
 
@@ -303,7 +303,7 @@ msgstr ""
 msgid "Cut"
 msgstr ""
 
-#: common/crates/tokenmon-provider-chatgpt/src/usage.rs:62 common/crates/tokenmon-ui/ui/settings/settings.slint:1114
+#: common/crates/tokenmon-provider-chatgpt/src/usage.rs:62 common/crates/tokenmon-ui/ui/settings/settings.slint:1125
 msgid "Daily"
 msgstr ""
 
@@ -315,11 +315,11 @@ msgstr ""
 msgid "Daily tokens by model"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:612
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:623
 msgid "Dark"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:565
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:569
 msgid "Data"
 msgstr ""
 
@@ -335,7 +335,7 @@ msgstr ""
 msgid "Don't show this again"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/components/basics.slint:346 common/crates/tokenmon-ui/ui/components/basics.slint:356 common/crates/tokenmon-ui/ui/settings/settings.slint:571
+#: common/crates/tokenmon-ui/ui/components/basics.slint:346 common/crates/tokenmon-ui/ui/components/basics.slint:356 common/crates/tokenmon-ui/ui/settings/settings.slint:575
 msgid "Donate"
 msgstr ""
 
@@ -375,7 +375,7 @@ msgstr ""
 msgid "Expected events JSON object"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1099 common/crates/tokenmon-ui/ui/settings/settings.slint:1146 common/crates/tokenmon-ui/ui/settings/settings.slint:1177
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1110 common/crates/tokenmon-ui/ui/settings/settings.slint:1157 common/crates/tokenmon-ui/ui/settings/settings.slint:1188
 msgid "Export history"
 msgstr ""
 
@@ -431,7 +431,7 @@ msgstr ""
 msgid "Gemini usage comes from the Antigravity CLI. Install it, run agy once and sign in."
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:547
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:551
 msgid "General"
 msgstr ""
 
@@ -443,7 +443,7 @@ msgstr ""
 msgid "Grok Bot is not available on this Cursor account."
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/settings/screen.rs:425
+#: common/crates/tokenmon-ui/src/settings/screen.rs:428
 msgid "Grok categories"
 msgstr ""
 
@@ -455,7 +455,7 @@ msgstr ""
 msgid "Group chats"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/settings/screen.rs:43 common/crates/tokenmon-ui/ui/settings/settings.slint:1150
+#: common/crates/tokenmon-ui/src/settings/screen.rs:43 common/crates/tokenmon-ui/ui/settings/settings.slint:1161
 msgid "History storage is unavailable — usage is kept for this session only and will not survive a relaunch."
 msgstr ""
 
@@ -467,7 +467,7 @@ msgstr ""
 msgid "Imagine"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1049
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1060
 msgid "Import key"
 msgstr ""
 
@@ -519,7 +519,7 @@ msgstr ""
 msgid "June"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:976
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:987
 msgid "Key backups are unencrypted."
 msgstr ""
 
@@ -527,7 +527,7 @@ msgstr ""
 msgid "Key limit"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/join.rs:208 common/crates/tokenmon-ui/ui/settings/settings.slint:1058
+#: common/crates/tokenmon-ui/src/join.rs:208 common/crates/tokenmon-ui/ui/settings/settings.slint:1069
 msgid "Key operation failed"
 msgstr ""
 
@@ -535,19 +535,19 @@ msgstr ""
 msgid "Key spending limit"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:423
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:426
 msgid "Language"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1010
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1021
 msgid "Last 7 days"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/settings/screen.rs:304
+#: common/crates/tokenmon-ui/src/settings/screen.rs:306
 msgid "Last refresh: {}"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:591
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:595
 msgid "Launch at Login"
 msgstr ""
 
@@ -555,11 +555,11 @@ msgstr ""
 msgid "Leaderboard"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/join.rs:205 common/crates/tokenmon-ui/src/settings/bind.rs:431 common/crates/tokenmon-ui/src/settings/bind.rs:520 common/crates/tokenmon-ui/ui/settings/settings.slint:1035
+#: common/crates/tokenmon-ui/src/join.rs:205 common/crates/tokenmon-ui/src/settings/bind.rs:434 common/crates/tokenmon-ui/src/settings/bind.rs:523 common/crates/tokenmon-ui/ui/settings/settings.slint:1046
 msgid "Leaderboard unavailable"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:612
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:623
 msgid "Light"
 msgstr ""
 
@@ -587,7 +587,7 @@ msgstr ""
 msgid "Local estimate"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1200
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1211
 msgid "Local history"
 msgstr ""
 
@@ -611,7 +611,7 @@ msgstr ""
 msgid "May"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:825
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:836
 msgid "Menu Bar"
 msgstr ""
 
@@ -635,7 +635,7 @@ msgstr ""
 msgid "Monday"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/usage/pool.rs:47 common/crates/tokenmon-provider-opencode/src/snapshot.rs:42 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:40 common/crates/tokenmon-ui/ui/settings/settings.slint:1114
+#: common/crates/tokenmon-core/src/usage/pool.rs:47 common/crates/tokenmon-provider-opencode/src/snapshot.rs:42 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:40 common/crates/tokenmon-ui/ui/settings/settings.slint:1125
 msgid "Monthly"
 msgstr ""
 
@@ -643,7 +643,7 @@ msgstr ""
 msgid "Monthly spend"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1142
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1153
 msgid "Most used models"
 msgstr ""
 
@@ -655,7 +655,7 @@ msgstr ""
 msgid "Never prompts or files."
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1051
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1062
 msgid "New key"
 msgstr ""
 
@@ -679,7 +679,7 @@ msgstr ""
 msgid "Nickname"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1034
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1045
 msgid "Nickname change queued"
 msgstr ""
 
@@ -743,7 +743,7 @@ msgstr ""
 msgid "No session cookies found. Finish signing in, then click Capture Session."
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard.rs:737 common/crates/tokenmon-ui/src/panels/common.rs:228 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:427 common/crates/tokenmon-ui/src/settings/bind.rs:429
+#: common/crates/tokenmon-app/src/leaderboard.rs:737 common/crates/tokenmon-ui/src/panels/common.rs:228 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:427 common/crates/tokenmon-ui/src/settings/bind.rs:432
 msgid "No usage data yet."
 msgstr ""
 
@@ -779,15 +779,15 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1073 common/crates/tokenmon-ui/ui/settings/settings.slint:1089 common/crates/tokenmon-ui/ui/settings/settings.slint:923
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1084 common/crates/tokenmon-ui/ui/settings/settings.slint:1100 common/crates/tokenmon-ui/ui/settings/settings.slint:934
 msgid "Not connected"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/settings/screen.rs:283
+#: common/crates/tokenmon-ui/src/settings/screen.rs:285
 msgid "Not signed in"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:706
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:717
 msgid "Notify when usage exceeds threshold"
 msgstr ""
 
@@ -799,7 +799,7 @@ msgstr ""
 msgid "November"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1032 common/crates/tokenmon-ui/ui/settings/settings.slint:1056 linux/crates/tokenmon-linux/src/dialog.rs:132 linux/crates/tokenmon-linux/src/dialog.rs:161
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1043 common/crates/tokenmon-ui/ui/settings/settings.slint:1067 linux/crates/tokenmon-linux/src/dialog.rs:132 linux/crates/tokenmon-linux/src/dialog.rs:161
 msgid "OK"
 msgstr ""
 
@@ -819,7 +819,7 @@ msgstr ""
 msgid "On track"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1012 linux/crates/tokenmon-platform-linux/src/notify/plan.rs:102
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1023 linux/crates/tokenmon-platform-linux/src/notify/plan.rs:102
 msgid "Open"
 msgstr ""
 
@@ -871,7 +871,7 @@ msgstr ""
 msgid "Paste"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:943
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:954
 msgid "Paste an API key (sk-or-v1-…)"
 msgstr ""
 
@@ -887,7 +887,7 @@ msgstr ""
 msgid "Previous week"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:553 common/crates/tokenmon-ui/ui/settings/settings.slint:767
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:557 common/crates/tokenmon-ui/ui/settings/settings.slint:778
 msgid "Providers"
 msgstr ""
 
@@ -899,15 +899,15 @@ msgstr ""
 msgid "Public"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/dialog/join.slint:184 common/crates/tokenmon-ui/ui/settings/settings.slint:1020
+#: common/crates/tokenmon-ui/ui/dialog/join.slint:184 common/crates/tokenmon-ui/ui/settings/settings.slint:1031
 msgid "Public nickname"
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard/handoff.rs:249 common/crates/tokenmon-ui/ui/settings/settings.slint:1030
+#: common/crates/tokenmon-app/src/leaderboard/handoff.rs:249 common/crates/tokenmon-ui/ui/settings/settings.slint:1041
 msgid "Publish nickname?"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/tray_icon/menu.rs:118 common/crates/tokenmon-ui/ui/components/basics.slint:424 common/crates/tokenmon-ui/ui/settings/settings.slint:752
+#: common/crates/tokenmon-ui/src/tray_icon/menu.rs:118 common/crates/tokenmon-ui/ui/components/basics.slint:424 common/crates/tokenmon-ui/ui/settings/settings.slint:763
 msgid "Quit TokenMon"
 msgstr ""
 
@@ -915,11 +915,11 @@ msgstr ""
 msgid "Rate limited. Retrying later."
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:891
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:902
 msgid "Re-authenticate…"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1011 common/crates/tokenmon-ui/ui/settings/settings.slint:1074 common/crates/tokenmon-ui/ui/settings/settings.slint:668
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1022 common/crates/tokenmon-ui/ui/settings/settings.slint:1085 common/crates/tokenmon-ui/ui/settings/settings.slint:679
 msgid "Refresh"
 msgstr ""
 
@@ -943,23 +943,23 @@ msgstr ""
 msgid "Remaining"
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard/handoff.rs:247 common/crates/tokenmon-ui/ui/settings/settings.slint:1030
+#: common/crates/tokenmon-app/src/leaderboard/handoff.rs:247 common/crates/tokenmon-ui/ui/settings/settings.slint:1041
 msgid "Remove public nickname?"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/bridge.rs:542 common/crates/tokenmon-ui/src/settings/bind.rs:582 common/crates/tokenmon-ui/ui/settings/settings.slint:1087
+#: common/crates/tokenmon-ui/src/panels/bridge.rs:542 common/crates/tokenmon-ui/src/settings/bind.rs:585 common/crates/tokenmon-ui/ui/settings/settings.slint:1098
 msgid "Replace API Key…"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1054
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1065
 msgid "Replace key?"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/settings/bind.rs:428
+#: common/crates/tokenmon-ui/src/settings/bind.rs:431
 msgid "Report queued"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:989
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1000
 msgid "Report usage every"
 msgstr ""
 
@@ -1055,7 +1055,7 @@ msgstr ""
 msgid "Response too large"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1024
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1035
 msgid "Review"
 msgstr ""
 
@@ -1075,11 +1075,11 @@ msgstr ""
 msgid "Saturday"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1072 common/crates/tokenmon-ui/ui/settings/settings.slint:948
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1083 common/crates/tokenmon-ui/ui/settings/settings.slint:959
 msgid "Save"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:409 common/crates/tokenmon-ui/ui/settings/settings.slint:1050
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:409 common/crates/tokenmon-ui/ui/settings/settings.slint:1061
 msgid "Save Key"
 msgstr ""
 
@@ -1095,7 +1095,7 @@ msgstr ""
 msgid "Select All"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:997
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1008
 msgid "Send now"
 msgstr ""
 
@@ -1131,7 +1131,7 @@ msgstr ""
 msgid "Share all of today’s UTC usage, including before you opted in?"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:976
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:987
 msgid "Share daily token counts by provider and model, app version, platform and public ID with tokenmon.xyz."
 msgstr ""
 
@@ -1139,7 +1139,11 @@ msgstr ""
 msgid "Show TokenMon"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:598
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:602
+msgid "Show TokenMon in the Dock"
+msgstr ""
+
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:609
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr ""
 
@@ -1147,11 +1151,11 @@ msgstr ""
 msgid "Show less"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/dialog/join.slint:243 common/crates/tokenmon-ui/ui/settings/settings.slint:1004
+#: common/crates/tokenmon-ui/ui/dialog/join.slint:243 common/crates/tokenmon-ui/ui/settings/settings.slint:1015
 msgid "Show my model mix"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:829
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:840
 msgid "Show selected provider only"
 msgstr ""
 
@@ -1171,11 +1175,11 @@ msgstr ""
 msgid "Sign In to {}…"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/grok.rs:93 common/crates/tokenmon-ui/ui/settings/settings.slint:903
+#: common/crates/tokenmon-ui/src/panels/grok.rs:93 common/crates/tokenmon-ui/ui/settings/settings.slint:914
 msgid "Sign In…"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:897 common/crates/tokenmon-ui/ui/settings/settings.slint:930
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:908 common/crates/tokenmon-ui/ui/settings/settings.slint:941
 msgid "Sign Out"
 msgstr ""
 
@@ -1291,7 +1295,7 @@ msgstr ""
 msgid "Signed In"
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/machine.rs:276 common/crates/tokenmon-ui/src/settings/screen.rs:282
+#: common/crates/tokenmon-platform/src/webauth/machine.rs:276 common/crates/tokenmon-ui/src/settings/screen.rs:284
 msgid "Signed in"
 msgstr ""
 
@@ -1315,7 +1319,7 @@ msgstr ""
 msgid "Spent today"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:588
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:592
 msgid "Startup and Appearance"
 msgstr ""
 
@@ -1335,19 +1339,19 @@ msgstr ""
 msgid "Sunday"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1156
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1167
 msgid "SuperGrok Categories"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1169
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1180
 msgid "SuperGrok History"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:612
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:623
 msgid "System"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/settings/screen.rs:324
+#: common/crates/tokenmon-ui/src/settings/screen.rs:327
 msgid "System default"
 msgstr ""
 
@@ -1499,7 +1503,7 @@ msgstr ""
 msgid "The update failed verification: {}"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:606
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:617
 msgid "Theme"
 msgstr ""
 
@@ -1663,7 +1667,7 @@ msgstr ""
 msgid "Update to {}…"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:637
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:648
 msgid "Updates"
 msgstr ""
 
@@ -1671,7 +1675,7 @@ msgstr ""
 msgid "Usage"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/panels/parts.slint:151 common/crates/tokenmon-ui/ui/settings/settings.slint:1098
+#: common/crates/tokenmon-ui/ui/panels/parts.slint:151 common/crates/tokenmon-ui/ui/settings/settings.slint:1109
 msgid "Usage Breakdown"
 msgstr ""
 
@@ -1695,7 +1699,7 @@ msgstr ""
 msgid "Usage Yesterday"
 msgstr ""
 
-#: common/crates/tokenmon-provider-grok/src/grpc.rs:93 common/crates/tokenmon-ui/src/settings/bind.rs:434
+#: common/crates/tokenmon-provider-grok/src/grpc.rs:93 common/crates/tokenmon-ui/src/settings/bind.rs:437
 msgid "Usage request failed (HTTP {})."
 msgstr ""
 
@@ -1715,7 +1719,7 @@ msgstr ""
 msgid "Use up to {}% more today to last all week"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/settings/screen.rs:338
+#: common/crates/tokenmon-ui/src/settings/screen.rs:341
 msgid "Version {}"
 msgstr ""
 
@@ -1755,11 +1759,11 @@ msgstr ""
 msgid "Weekly · {}"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:680
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:691
 msgid "While idle"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:671
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:682
 msgid "While menu is open"
 msgstr ""
 
@@ -1823,7 +1827,7 @@ msgstr ""
 msgid "{} ({})"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/settings/screen.rs:417
+#: common/crates/tokenmon-ui/src/settings/screen.rs:420
 msgid "{} bar graph"
 msgstr ""
 
@@ -1851,7 +1855,7 @@ msgstr ""
 msgid "{} min"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/format.rs:185 common/crates/tokenmon-ui/ui/settings/settings.slint:992
+#: common/crates/tokenmon-ui/src/panels/format.rs:185 common/crates/tokenmon-ui/ui/settings/settings.slint:1003
 msgid "{} minutes"
 msgstr ""
 
@@ -1983,11 +1987,11 @@ msgstr ""
 msgid "{}: {} tokens"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/settings/bind.rs:313
+#: common/crates/tokenmon-ui/src/settings/bind.rs:316
 msgid "{}B"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/settings/bind.rs:315
+#: common/crates/tokenmon-ui/src/settings/bind.rs:318
 msgid "{}M"
 msgstr ""
 

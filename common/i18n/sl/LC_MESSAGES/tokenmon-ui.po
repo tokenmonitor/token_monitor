@@ -1514,3 +1514,6 @@ msgstr "— Tedensko"
 
 msgid "← Back"
 msgstr "← Nazaj"
+
+msgid "Show TokenMon in the Dock"
+msgstr "Prikaži TokenMon v Docku"

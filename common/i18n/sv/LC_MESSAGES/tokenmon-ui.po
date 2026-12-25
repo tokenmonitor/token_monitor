@@ -1514,3 +1514,6 @@ msgstr "— Veckovis"
 
 msgid "← Back"
 msgstr "← Tillbaka"
+
+msgid "Show TokenMon in the Dock"
+msgstr "Visa TokenMon i Dock"

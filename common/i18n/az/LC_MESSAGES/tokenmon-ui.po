@@ -1514,3 +1514,6 @@ msgstr "— Həftəlik"
 
 msgid "← Back"
 msgstr "← Geri"
+
+msgid "Show TokenMon in the Dock"
+msgstr "TokenMon-u Dock-da göstər"

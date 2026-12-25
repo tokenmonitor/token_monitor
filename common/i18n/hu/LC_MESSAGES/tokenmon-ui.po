@@ -1514,3 +1514,6 @@ msgstr "— Heti"
 
 msgid "← Back"
 msgstr "← Vissza"
+
+msgid "Show TokenMon in the Dock"
+msgstr "TokenMon megjelenítése a Dockban"

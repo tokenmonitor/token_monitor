@@ -1514,3 +1514,6 @@ msgstr "— Sedmično"
 
 msgid "← Back"
 msgstr "← Nazad"
+
+msgid "Show TokenMon in the Dock"
+msgstr "Prikaži TokenMon u Docku"

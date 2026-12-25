@@ -1514,3 +1514,6 @@ msgstr "— კვირეული"
 
 msgid "← Back"
 msgstr "← უკან"
+
+msgid "Show TokenMon in the Dock"
+msgstr "TokenMon-ის ჩვენება Dock-ში"

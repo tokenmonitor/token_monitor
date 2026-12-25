@@ -1514,3 +1514,6 @@ msgstr "— Շաբաթական"
 
 msgid "← Back"
 msgstr "← Հետ"
+
+msgid "Show TokenMon in the Dock"
+msgstr "Ցույց տալ TokenMon-ը Dock-ում"

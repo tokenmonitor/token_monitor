@@ -114,6 +114,14 @@ impl AppSettings {
         });
     }
 
+    /// Sets `showInDock`.
+    pub fn set_show_in_dock(&self, on: bool) {
+        self.mutate(|s| Settings {
+            show_in_dock: on,
+            ..s.clone()
+        });
+    }
+
     /// Sets `checksForUpdates`.
     pub fn set_checks_for_updates(&self, on: bool) {
         self.mutate(|s| Settings {

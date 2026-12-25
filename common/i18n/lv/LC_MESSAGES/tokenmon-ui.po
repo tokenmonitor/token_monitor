@@ -1514,3 +1514,6 @@ msgstr "— Nedēļas"
 
 msgid "← Back"
 msgstr "← Atpakaļ"
+
+msgid "Show TokenMon in the Dock"
+msgstr "Rādīt TokenMon Dock joslā"

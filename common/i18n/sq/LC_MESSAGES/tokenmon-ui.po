@@ -1514,3 +1514,6 @@ msgstr "— Javor"
 
 msgid "← Back"
 msgstr "← Prapa"
+
+msgid "Show TokenMon in the Dock"
+msgstr "Shfaq TokenMon në Dock"

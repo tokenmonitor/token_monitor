@@ -1514,3 +1514,6 @@ msgstr "— 每周"
 
 msgid "← Back"
 msgstr "← 返回"
+
+msgid "Show TokenMon in the Dock"
+msgstr "在程序坞中显示 TokenMon"

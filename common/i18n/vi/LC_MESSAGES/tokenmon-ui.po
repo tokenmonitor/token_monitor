@@ -1514,3 +1514,6 @@ msgstr "— Hằng tuần"
 
 msgid "← Back"
 msgstr "← Quay lại"
+
+msgid "Show TokenMon in the Dock"
+msgstr "Hiển thị TokenMon trên Dock"

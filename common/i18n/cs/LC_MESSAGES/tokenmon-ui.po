@@ -1514,3 +1514,6 @@ msgstr "— Týdně"
 
 msgid "← Back"
 msgstr "← Zpět"
+
+msgid "Show TokenMon in the Dock"
+msgstr "Zobrazit TokenMon v Docku"

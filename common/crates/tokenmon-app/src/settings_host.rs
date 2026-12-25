@@ -77,6 +77,7 @@ fn snapshot_of(s: &Settings) -> SettingsSnapshot {
         menu_bar_graph_providers: s.menu_bar_graph_providers.iter().copied().collect(),
         show_selected_provider_only: s.show_selected_provider_in_menu_bar,
         checks_for_updates: s.checks_for_updates,
+        show_in_dock: s.show_in_dock,
         theme_preference: s.theme_preference,
         language: s.language.clone(),
         active_poll_seconds: s.active_poll_seconds,
@@ -111,6 +112,7 @@ impl SettingsBackend for AppSettingsBackend {
                 s.set_show_selected_provider_in_menu_bar(v);
             }
             SettingsChange::ChecksForUpdates(v) => s.set_checks_for_updates(v),
+            SettingsChange::ShowInDock(v) => s.set_show_in_dock(v),
             SettingsChange::ThemePreference(v) => s.set_theme_preference(v),
             SettingsChange::Language(v) => {
                 s.set_language(&v);
