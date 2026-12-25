@@ -154,7 +154,7 @@ impl Default for SettingsSnapshot {
             menu_bar_graph_providers: vec![ProviderId::Grok],
             show_selected_provider_only: false,
             checks_for_updates: true,
-            show_in_dock: false,
+            show_in_dock: true,
             active_poll_seconds: 60,
             idle_poll_seconds: 300,
             threshold_enabled: false,

@@ -50,8 +50,8 @@ fn test_defaults() {
     let s = Settings::default();
     assert!(s.show_categories_in_menu_bar && s.checks_for_updates);
     assert!(!s.show_selected_provider_in_menu_bar && !s.threshold_enabled);
-    // The macOS Dock icon is opt-in.
-    assert!(!s.show_in_dock);
+    // The macOS Dock icon is on unless turned off.
+    assert!(s.show_in_dock);
     assert_eq!((s.active_poll_seconds, s.idle_poll_seconds), (60, 300));
     assert!((s.threshold_percent - 80.0).abs() < f64::EPSILON);
     assert_eq!(s.menu_bar_graph_providers, set_of(&[Grok]));
@@ -75,13 +75,13 @@ fn test_values_persist_across_instances() {
     s.set_show_selected_provider_in_menu_bar(true);
     s.set_threshold_enabled(true);
     s.set_checks_for_updates(false);
-    s.set_show_in_dock(true);
+    s.set_show_in_dock(false);
     let loaded = reopen(&dir).snapshot();
     assert_eq!(loaded.active_poll_seconds, 30);
     assert_eq!(loaded.menu_bar_graph_providers, set_of(&[Grok, Claude]));
     assert!(loaded.show_selected_provider_in_menu_bar && loaded.threshold_enabled);
     assert!(!loaded.checks_for_updates);
-    assert!(loaded.show_in_dock);
+    assert!(!loaded.show_in_dock);
 }
 
 /// Panel sections default open, persist, and ignore unknown stored values.

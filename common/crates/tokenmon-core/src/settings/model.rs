@@ -338,7 +338,8 @@ pub struct Settings {
     /// system language.
     pub language: String,
     /// Keep TokenMon's icon in the Dock and Command-Tab while it runs, so it
-    /// can be pinned there (macOS-only). Opt-in: off, it is a menu bar app.
+    /// can be pinned there (macOS-only). On by default; off, it is a menu bar
+    /// app.
     pub show_in_dock: bool,
 }
 
@@ -377,7 +378,7 @@ impl Default for Settings {
             collapsed_panel_sections: BTreeSet::new(),
             theme_preference: ThemePreference::System,
             language: String::new(),
-            show_in_dock: false,
+            show_in_dock: true,
         }
     }
 }
@@ -512,7 +513,7 @@ impl Settings {
                 .and_then(crate::i18n::locale::code_for_tag)
                 .map(str::to_owned)
                 .unwrap_or_default(),
-            show_in_dock: read_bool(map, SettingsKey::ShowInDock, false),
+            show_in_dock: read_bool(map, SettingsKey::ShowInDock, true),
         }
     }
 
