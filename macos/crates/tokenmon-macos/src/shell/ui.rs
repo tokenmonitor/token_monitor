@@ -567,18 +567,24 @@ impl Ui {
             }),
         );
         *self.status.borrow_mut() = item;
+        // AppKit installs its own reopen handler while it finishes launching,
+        // which can come after this runs: install ours once that is done.
         let weak = self.weak();
-        *self.reopen.borrow_mut() = super::reopen::install(
-            self.mtm,
-            Rc::new(move || {
-                if let Some(ui) = weak.upgrade()
-                    && !ui.is_panel_visible()
-                {
-                    tracing::info!("reopened: showing the panel");
-                    ui.show_panel();
-                }
-            }),
-        );
+        slint::Timer::single_shot(Duration::from_millis(500), move || {
+            let Some(ui) = weak.upgrade() else { return };
+            let again = ui.weak();
+            *ui.reopen.borrow_mut() = super::reopen::install(
+                ui.mtm,
+                Rc::new(move || {
+                    if let Some(ui) = again.upgrade()
+                        && !ui.is_panel_visible()
+                    {
+                        tracing::info!("reopened: showing the panel");
+                        ui.show_panel();
+                    }
+                }),
+            );
+        });
         self.refresh_status();
         // The M0 benchmark times process start to this line (CoreGraphics does
         // not list status-item windows on recent macOS).
