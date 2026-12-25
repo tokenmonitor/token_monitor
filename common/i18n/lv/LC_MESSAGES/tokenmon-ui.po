@@ -1517,3 +1517,6 @@ msgstr "← Atpakaļ"
 
 msgid "Show TokenMon in the Dock"
 msgstr "Rādīt TokenMon Dock joslā"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Rādīt TokenMon uzdevumjoslā"

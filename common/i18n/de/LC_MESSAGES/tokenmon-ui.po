@@ -1517,3 +1517,6 @@ msgstr "← Zurück"
 
 msgid "Show TokenMon in the Dock"
 msgstr "TokenMon im Dock anzeigen"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "TokenMon in der Taskleiste anzeigen"

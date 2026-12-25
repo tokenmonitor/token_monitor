@@ -1517,3 +1517,6 @@ msgstr "← 戻る"
 
 msgid "Show TokenMon in the Dock"
 msgstr "TokenMon を Dock に表示"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "TokenMon をタスクバーに表示"

@@ -1517,3 +1517,6 @@ msgstr "← Артқа"
 
 msgid "Show TokenMon in the Dock"
 msgstr "TokenMon-ды Dock-та көрсету"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "TokenMon-ды тапсырмалар тақтасында көрсету"

@@ -1517,3 +1517,6 @@ msgstr "← Atgal"
 
 msgid "Show TokenMon in the Dock"
 msgstr "Rodyti TokenMon Dock juostoje"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Rodyti TokenMon užduočių juostoje"

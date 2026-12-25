@@ -197,6 +197,7 @@ pub(super) fn wire_tray(ui: &Rc<Ui>, show_panel: bool) -> Result<(), StartupFail
 /// provider set changed, keeps an open panel live, rolls the Overview over at
 /// local midnight and records the Overview history.
 fn on_tick(ui: &Rc<Ui>, tick: &mut TickState) {
+    ui.sync_taskbar();
     let (now, clock) = now_and_clock();
     let settings = ui.app.settings.snapshot();
     let used: Vec<_> = ui

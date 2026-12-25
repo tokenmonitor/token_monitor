@@ -135,6 +135,14 @@ pub fn hwnd_of(window: &slint::Window) -> Option<isize> {
 /// Makes the window a tool window: no taskbar button and no Alt+Tab entry.
 /// Deliberately not topmost, so other windows can cover the panel (#81).
 pub fn make_tool_window(hwnd: isize) {
+    set_taskbar_button(hwnd, false);
+}
+
+/// Gives the window a taskbar button and an Alt+Tab entry (`on`), or makes it
+/// a tool window without either. The taskbar only notices the change when the
+/// window is next shown, so callers change it while the window is hidden or
+/// hide and show it around the call.
+pub fn set_taskbar_button(hwnd: isize, on: bool) {
     let hwnd = hwnd as HWND;
     // SAFETY: `hwnd` is the live HWND of a window owned by this thread; the
     // calls only read and update its extended style.
@@ -142,7 +150,11 @@ pub fn make_tool_window(hwnd: isize) {
         let ex = GetWindowLongPtrW(hwnd, GWL_EXSTYLE);
         let tool = isize::try_from(WS_EX_TOOLWINDOW).unwrap_or(0);
         let app = isize::try_from(WS_EX_APPWINDOW).unwrap_or(0);
-        let wanted = (ex | tool) & !app;
+        let wanted = if on {
+            (ex | app) & !tool
+        } else {
+            (ex | tool) & !app
+        };
         if wanted != ex {
             SetWindowLongPtrW(hwnd, GWL_EXSTYLE, wanted);
             SetWindowPos(

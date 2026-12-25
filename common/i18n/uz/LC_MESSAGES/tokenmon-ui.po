@@ -1517,3 +1517,6 @@ msgstr "← Orqaga"
 
 msgid "Show TokenMon in the Dock"
 msgstr "TokenMon'ni Dock'da ko'rsatish"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "TokenMon'ni vazifalar panelida ko'rsatish"

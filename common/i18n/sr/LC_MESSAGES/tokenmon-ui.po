@@ -1517,3 +1517,6 @@ msgstr "← Назад"
 
 msgid "Show TokenMon in the Dock"
 msgstr "Прикажи TokenMon у Dock-у"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Прикажи TokenMon на траци задатака"

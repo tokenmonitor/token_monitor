@@ -1517,3 +1517,6 @@ msgstr "← পেছনে"
 
 msgid "Show TokenMon in the Dock"
 msgstr "Dock-এ TokenMon দেখান"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "টাস্কবারে TokenMon দেখান"

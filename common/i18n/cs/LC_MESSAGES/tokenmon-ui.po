@@ -1517,3 +1517,6 @@ msgstr "← Zpět"
 
 msgid "Show TokenMon in the Dock"
 msgstr "Zobrazit TokenMon v Docku"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Zobrazit TokenMon na hlavním panelu"

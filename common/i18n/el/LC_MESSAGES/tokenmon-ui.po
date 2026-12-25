@@ -1517,3 +1517,6 @@ msgstr "← Πίσω"
 
 msgid "Show TokenMon in the Dock"
 msgstr "Εμφάνιση του TokenMon στο Dock"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Εμφάνιση του TokenMon στη γραμμή εργασιών"

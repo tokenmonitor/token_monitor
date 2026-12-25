@@ -19,7 +19,9 @@ use slint::ComponentHandle;
 use tokenmon_app::app::{App, AppInputs};
 use tokenmon_app::overview::{OverviewStore, next_midnight, record_live};
 use tokenmon_app::panel::{Action, PanelState, PanelView, ViewEnv, build_view, commit_api_key};
-use tokenmon_app::panel_host::{SinglePanel, select_tab};
+use tokenmon_app::panel_host::{
+    HideStep, SinglePanel, TaskbarStep, hide_step, select_tab, taskbar_step,
+};
 use tokenmon_app::placement::{
     PlacementInput, keep_moved_panel, max_panel_height_dip, place_panel,
 };
@@ -86,6 +88,9 @@ const RUNTIME_SHUTDOWN: Duration = Duration::from_secs(2);
 /// A "show the panel" request from the socket that may precede the UI.
 static SHOW_REQUEST: PendingShow = PendingShow::new();
 
+/// Focus changes this soon after parking the panel come from parking it.
+const PARK_SETTLE: Duration = Duration::from_millis(400);
+
 /// What the UI thread owns. `Rc` state is not `Send`, so background callbacks
 /// never capture it: they post a closure that reaches it through [`with_ui`].
 struct Ui {
@@ -100,6 +105,12 @@ struct Ui {
     /// Where the tray was last clicked; the panel opens next to it.
     anchor: Cell<Option<Rect>>,
     moved: Rc<Cell<bool>>,
+    /// Whether the panel is minimized to the taskbar in place of hidden
+    /// ("Show TokenMon in the taskbar"), since when, and the setting last
+    /// applied.
+    parked: Cell<bool>,
+    parked_at: Cell<Option<Instant>>,
+    taskbar_applied: Cell<Option<bool>>,
     /// Whether the panel has keyboard focus, and when it last lost it (to tell
     /// "was in front" at a tray click; see [`was_foreground`]).
     focused: Cell<bool>,
@@ -185,7 +196,13 @@ impl Ui {
                 return EventResult::Propagate;
             };
             match event {
-                WindowEvent::Focused(focused) => ui.note_focus(*focused),
+                WindowEvent::Focused(focused) => {
+                    ui.note_focus(*focused);
+                    // A click on the taskbar button restored the parked panel.
+                    if *focused && ui.restored_from_taskbar() {
+                        ui.unparked_by_user();
+                    }
+                }
                 WindowEvent::ThemeChanged(_) => ui.sync_theme(),
                 // The window took its real size (first show, new content, a
                 // scale change): place it again. Deferred so placement never
@@ -348,11 +365,14 @@ impl Ui {
         *self.last_pill.borrow_mut() = pill;
         *self.rows.borrow_mut() = rows;
         *self.last_view.borrow_mut() = Some(view);
-        if !reveal && window.is_visible() {
+        if !reveal && window.is_visible() && !self.parked.get() {
             // New content can change the panel's height: fit it again.
             self.place(&window);
         }
         if reveal {
+            if self.parked.replace(false) {
+                window.set_minimized(false);
+            }
             self.place(&window);
             window.show();
             // On the first show the native window only now exists, and the
@@ -370,7 +390,11 @@ impl Ui {
             let Some(ui) = weak.upgrade() else {
                 return;
             };
-            if let Some(window) = ui.panel.existing().filter(|w| w.is_visible()) {
+            if let Some(window) = ui
+                .panel
+                .existing()
+                .filter(|w| w.is_visible() && !ui.parked.get())
+            {
                 ui.place(&window);
             }
         });
@@ -409,6 +433,11 @@ impl Ui {
     /// as far as needed to stay whole on its monitor. Wayland compositors place
     /// windows themselves, so no position is requested there.
     fn place(&self, window: &PanelWindow) {
+        // A minimized window reports an off-screen position; it is placed
+        // again once it is restored.
+        if window.is_minimized() {
+            return;
+        }
         let (monitor, scale) = Self::monitor(window);
         let dpi = (96.0 * scale).round() as u32;
         if self.moved.get() {
@@ -444,18 +473,97 @@ impl Ui {
         }
     }
 
+    /// Whether the panel is open on screen (not hidden, not minimized to the
+    /// taskbar).
     fn is_panel_visible(&self) -> bool {
-        self.panel.existing().is_some_and(|w| w.is_visible())
+        self.panel.existing().is_some_and(|w| w.is_visible()) && !self.parked.get()
     }
 
+    /// "Show TokenMon in the taskbar".
+    fn in_taskbar(&self) -> bool {
+        self.app.settings.snapshot().show_in_dock
+    }
+
+    /// Closes the panel: minimized to the taskbar while the setting is on,
+    /// hidden otherwise.
     fn hide_all(&self) {
-        if let Some(w) = self.panel.existing().filter(|w| w.is_visible()) {
-            w.hide();
+        if let Some(w) = self.panel.existing() {
+            match hide_step(self.in_taskbar(), w.is_visible(), self.parked.get()) {
+                HideStep::Minimize => {
+                    self.set_parked();
+                    w.set_minimized(true);
+                }
+                HideStep::Hide => {
+                    self.parked.set(false);
+                    w.hide();
+                }
+                HideStep::Nothing => {}
+            }
         }
         self.focused.set(false);
         // Also when nothing is visible: a window closed another way must not
         // leave the pollers on the active cadence.
         self.app.model.sync_menu_open(false);
+    }
+
+    fn set_parked(&self) {
+        self.parked.set(true);
+        self.parked_at.set(Some(Instant::now()));
+    }
+
+    /// Whether a focus gain means the user brought the parked panel back from
+    /// the taskbar: it is no longer minimized (as far as the desktop says),
+    /// and it is not the focus change of parking it a moment ago.
+    fn restored_from_taskbar(&self) -> bool {
+        self.parked.get()
+            && self
+                .parked_at
+                .get()
+                .is_none_or(|t| t.elapsed() > PARK_SETTLE)
+            && self.panel.existing().is_some_and(|w| !w.is_minimized())
+    }
+
+    /// The parked panel came back from the taskbar by the user's click.
+    fn unparked_by_user(&self) {
+        self.parked.set(false);
+        self.app.model.set_menu_open(true);
+        self.render(false);
+        self.replace_soon();
+    }
+
+    /// Shows the panel minimized, so TokenMon has a taskbar button while the
+    /// panel is closed.
+    fn park(&self) {
+        self.render(false);
+        let Some(window) = self.panel_window() else {
+            return;
+        };
+        self.place(&window);
+        window.show();
+        self.set_parked();
+        window.set_minimized(true);
+        self.app.model.sync_menu_open(false);
+    }
+
+    /// Brings the panel in line with "Show TokenMon in the taskbar": at start
+    /// and whenever the setting changes (checked on every tick). The Linux
+    /// panel always has a taskbar button while it is shown, so only parking
+    /// changes.
+    fn sync_taskbar(&self) {
+        let want = self.in_taskbar();
+        let shown = self.panel.existing().is_some_and(|w| w.is_visible());
+        let step = taskbar_step(want, self.taskbar_applied.get(), shown, self.parked.get());
+        self.taskbar_applied.set(Some(want));
+        match step {
+            TaskbarStep::Park => self.park(),
+            TaskbarStep::Unpark => {
+                self.parked.set(false);
+                if let Some(w) = self.panel.existing() {
+                    w.hide();
+                }
+            }
+            TaskbarStep::Nothing | TaskbarStep::Restyle(_) => {}
+        }
     }
 
     /// Acts on a "show" request that arrived over the socket.
@@ -523,6 +631,7 @@ impl Ui {
                 Ok(w) => {
                     // No desktop right-click verb exists on Linux.
                     w.set_has_desktop_menu(false);
+                    w.set_has_taskbar(true);
                     *self.settings_window.borrow_mut() = Some(Rc::clone(&w));
                     w
                 }
@@ -575,6 +684,7 @@ impl Ui {
     /// midnight, records the Overview history and decides what to do when the
     /// desktop shows no tray.
     fn on_tick(&self, controller: &mut TrayController<TrayHandleBackend>, state: &mut TickState) {
+        self.sync_taskbar();
         let (now, clock) = now_and_clock();
         let settings = self.app.settings.snapshot();
         let used: Vec<_> = self
@@ -672,6 +782,15 @@ fn panel_factory(
         let window = PanelWindow::create(&ui.handler(), &on_close, ui.moved.clone())
             .map_err(|e| e.to_string())?;
         ui.wire_window_events(&window);
+        // Alt+F4 closes it the same way as its close button: minimized to the
+        // taskbar while "Show TokenMon in the taskbar" is on.
+        let closer = weak.clone();
+        window.window().on_close_requested(move || {
+            if let Some(ui) = closer.upgrade() {
+                ui.hide_all();
+            }
+            slint::CloseRequestResponse::KeepWindowShown
+        });
         window.set_theme(ui.current_theme());
         Ok(Rc::new(window))
     })
@@ -883,6 +1002,9 @@ fn run_primary(paths: &LinuxPaths, show_panel: bool, version: &str) -> ExitCode 
         last_pill: RefCell::new(None),
         anchor: Cell::new(None),
         moved: Rc::default(),
+        parked: Cell::new(false),
+        parked_at: Cell::new(None),
+        taskbar_applied: Cell::new(None),
         focused: Cell::new(false),
         focus_lost_at: Cell::new(None),
         desktop: detect_from_process(),
@@ -987,6 +1109,7 @@ fn wire_tray(
     if show_panel {
         ui.show_selected();
     }
+    ui.sync_taskbar();
     Ok(())
 }
 

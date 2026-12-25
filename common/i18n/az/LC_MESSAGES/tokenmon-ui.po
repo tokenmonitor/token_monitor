@@ -1517,3 +1517,6 @@ msgstr "← Geri"
 
 msgid "Show TokenMon in the Dock"
 msgstr "TokenMon-u Dock-da göstər"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "TokenMon-u tapşırıq panelində göstər"

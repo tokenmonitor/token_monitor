@@ -191,7 +191,7 @@ pub enum SettingsKey {
     AppThemePreference,
     /// `appLanguage`.
     AppLanguage,
-    /// `showInDock` (macOS-only).
+    /// `showInDock`: the Dock (macOS) or taskbar (Windows, Linux) icon.
     ShowInDock,
     /// `desktopMenuDefaulted` (Windows-only).
     DesktopMenuDefaulted,
@@ -342,9 +342,10 @@ pub struct Settings {
     /// Language code from [`crate::i18n::LOCALES`], or empty to follow the
     /// system language.
     pub language: String,
-    /// Keep TokenMon's icon in the Dock and Command-Tab while it runs, so it
-    /// can be pinned there (macOS-only). On by default; off, it is a menu bar
-    /// app.
+    /// Keep TokenMon's icon in the Dock and Command-Tab (macOS) or a TokenMon
+    /// button in the taskbar (Windows, Linux) while it runs, so it can be
+    /// pinned there and clicked to open the panel. On by default; off, only
+    /// the menu bar or tray icon remains.
     pub show_in_dock: bool,
     /// Whether the desktop right-click menu entry has been turned on once by
     /// default (Windows-only). After that it follows the user's choice.

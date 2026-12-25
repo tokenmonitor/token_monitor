@@ -1517,3 +1517,6 @@ msgstr "← Tagasi"
 
 msgid "Show TokenMon in the Dock"
 msgstr "Kuva TokenMon Dockis"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Kuva TokenMon tegumiribal"

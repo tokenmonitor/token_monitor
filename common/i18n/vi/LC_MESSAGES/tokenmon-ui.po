@@ -1517,3 +1517,6 @@ msgstr "← Quay lại"
 
 msgid "Show TokenMon in the Dock"
 msgstr "Hiển thị TokenMon trên Dock"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Hiển thị TokenMon trên thanh tác vụ"

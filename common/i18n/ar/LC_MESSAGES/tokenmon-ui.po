@@ -1517,3 +1517,6 @@ msgstr "← رجوع"
 
 msgid "Show TokenMon in the Dock"
 msgstr "إظهار TokenMon في Dock"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "إظهار TokenMon في شريط المهام"

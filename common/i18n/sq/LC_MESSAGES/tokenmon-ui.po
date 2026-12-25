@@ -1517,3 +1517,6 @@ msgstr "← Prapa"
 
 msgid "Show TokenMon in the Dock"
 msgstr "Shfaq TokenMon në Dock"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Shfaq TokenMon në shiritin e detyrave"

@@ -384,6 +384,8 @@ export component SettingsWindow inherits Window {
     in property <bool> has-desktop-menu: true;
     /// Whether this platform has a Dock to keep TokenMon in (macOS).
     in property <bool> has-dock: false;
+    /// Whether TokenMon can keep a taskbar button (Windows, Linux).
+    in property <bool> has-taskbar: false;
     /// Platform-specific privacy note; empty uses the view model's.
     in property <string> platform-privacy-note;
     preferred-width: 1024px;
@@ -600,6 +602,13 @@ export component SettingsWindow inherits Window {
                     }
                     if root.has-dock: SwitchRow {
                         label: @tr("Show TokenMon in the Dock");
+                        checked: root.show-in-dock;
+                        toggled(v) => {
+                            root.show-in-dock-changed(v);
+                        }
+                    }
+                    if root.has-taskbar: SwitchRow {
+                        label: @tr("Show TokenMon in the taskbar");
                         checked: root.show-in-dock;
                         toggled(v) => {
                             root.show-in-dock-changed(v);

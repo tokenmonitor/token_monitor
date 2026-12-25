@@ -67,6 +67,23 @@ impl PanelWindow {
         let _ = self.window.show();
     }
 
+    /// Whether the system reports it minimized (false when it cannot tell, as
+    /// on Wayland).
+    pub fn is_minimized(&self) -> bool {
+        use slint::winit_030::WinitWindowAccessor;
+        self.window()
+            .with_winit_window(|native| native.is_minimized())
+            .flatten()
+            .unwrap_or(false)
+    }
+
+    /// Minimizes it to the taskbar (`true`) or restores it.
+    pub fn set_minimized(&self, on: bool) {
+        use slint::winit_030::WinitWindowAccessor;
+        self.window()
+            .with_winit_window(|native| native.set_minimized(on));
+    }
+
     /// The size the layout wants, in logical pixels. Read from the component,
     /// not from the window: before the first show the window's own size is not
     /// meaningful (it may be zero or at the wrong scale), which put the panel

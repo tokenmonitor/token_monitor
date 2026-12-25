@@ -1517,3 +1517,6 @@ msgstr "← Vissza"
 
 msgid "Show TokenMon in the Dock"
 msgstr "TokenMon megjelenítése a Dockban"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "TokenMon megjelenítése a tálcán"

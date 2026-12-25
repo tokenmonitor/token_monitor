@@ -1517,3 +1517,6 @@ msgstr "← 返回"
 
 msgid "Show TokenMon in the Dock"
 msgstr "在程序坞中显示 TokenMon"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "在任务栏中显示 TokenMon"
