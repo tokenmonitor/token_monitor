@@ -11,6 +11,7 @@ pub mod login_item_mac;
 pub mod notify_mac;
 pub mod panel;
 pub mod power_mac;
+pub mod reopen;
 pub mod status_item;
 mod ui;
 pub mod webauth_mac;

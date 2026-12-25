@@ -74,6 +74,9 @@ struct Ui {
     store: Arc<OverviewStore>,
     version: String,
     status: RefCell<Option<StatusItem>>,
+    /// Opens the panel when TokenMon is launched again while it runs (Dock
+    /// icon, Finder, Spotlight); kept alive here for the app's lifetime.
+    reopen: RefCell<Option<objc2::rc::Retained<super::reopen::ReopenHandler>>>,
     panel: RefCell<Option<Rc<PanelWindow>>>,
     state: RefCell<PanelState>,
     rows: RefCell<Vec<RowVm>>,
@@ -286,6 +289,7 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
         app,
         version,
         status: RefCell::new(None),
+        reopen: RefCell::new(None),
         panel: RefCell::new(None),
         state: RefCell::new(PanelState::new(selected)),
         rows: RefCell::new(Vec::new()),
@@ -562,6 +566,18 @@ impl Ui {
             }),
         );
         *self.status.borrow_mut() = item;
+        let weak = self.weak();
+        *self.reopen.borrow_mut() = super::reopen::install(
+            self.mtm,
+            Rc::new(move || {
+                if let Some(ui) = weak.upgrade()
+                    && !ui.is_panel_visible()
+                {
+                    tracing::info!("reopened: showing the panel");
+                    ui.show_panel();
+                }
+            }),
+        );
         self.refresh_status();
         // The M0 benchmark times process start to this line (CoreGraphics does
         // not list status-item windows on recent macOS).
