@@ -1,6 +1,8 @@
 TokenMon v1.16.10 2026-12-25
  - new:on macOS, TokenMon shows its icon in the Dock so you can keep it there; clicking it opens the panel. Settings → General → Show TokenMon in the Dock turns it off
  - new:on macOS, opening TokenMon again while it runs (Dock, Finder, Launchpad or Spotlight) opens the panel
+ - new:on Windows and Linux, TokenMon keeps a button in the taskbar so you can pin it there; closing the panel minimizes it to that button and a click brings it back. Settings → General → Show TokenMon in the taskbar turns it off
+ - change:on Windows, "Show TokenMon" in the desktop right-click menu is on by default
  - new:on Windows, drag the TokenMon handle at the top of the panel to move it; it stays where you leave it until you quit
  - change:on Linux, a moved panel stays where you left it when you click the tray icon again
 
