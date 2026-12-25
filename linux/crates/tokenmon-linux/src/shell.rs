@@ -20,7 +20,9 @@ use tokenmon_app::app::{App, AppInputs};
 use tokenmon_app::overview::{OverviewStore, next_midnight, record_live};
 use tokenmon_app::panel::{Action, PanelState, PanelView, ViewEnv, build_view, commit_api_key};
 use tokenmon_app::panel_host::{SinglePanel, select_tab};
-use tokenmon_app::placement::{PlacementInput, max_panel_height_dip, place_panel};
+use tokenmon_app::placement::{
+    PlacementInput, keep_moved_panel, max_panel_height_dip, place_panel,
+};
 use tokenmon_app::settings_host::{AppHost, AppSettingsBackend, HostParts};
 use tokenmon_app::startup::{PendingShow, StartupFailure};
 use tokenmon_app::tray::{
@@ -264,8 +266,9 @@ impl Ui {
 
     /// A left click on the tray icon: opens, raises or closes the panel.
     fn tray_clicked(&self, x: i32, y: i32) {
+        // A panel the user moved stays where it was left: the click only
+        // updates the anchor used while it has not been moved.
         if let Some(anchor) = anchor_from_click(x, y) {
-            self.moved.set(false);
             self.anchor.set(Some(anchor));
         }
         match click_action(self.is_panel_visible(), self.panel_was_foreground()) {
@@ -401,12 +404,26 @@ impl Ui {
             .unwrap_or((fallback, window.window().scale_factor()))
     }
 
-    /// Anchors the window near the tray click inside the monitor. Wayland
-    /// compositors place windows themselves; the position request is made
-    /// anyway and simply ignored there.
+    /// Anchors the window near the tray click inside the monitor. A panel the
+    /// user moved keeps its place for as long as the app runs, pulled back only
+    /// as far as needed to stay whole on its monitor. Wayland compositors place
+    /// windows themselves, so no position is requested there.
     fn place(&self, window: &PanelWindow) {
         let (monitor, scale) = Self::monitor(window);
         let dpi = (96.0 * scale).round() as u32;
+        if self.moved.get() {
+            window.set_panel_max_height(max_panel_height_dip(monitor.height, dpi));
+            if self.desktop.session != SessionType::Wayland {
+                let pos = window.window().position();
+                let origin = keep_moved_panel((pos.x, pos.y), window.logical_size(), monitor, dpi);
+                if origin != (pos.x, pos.y) {
+                    window
+                        .window()
+                        .set_position(slint::PhysicalPosition::new(origin.0, origin.1));
+                }
+            }
+            return;
+        }
         let anchor = self
             .anchor
             .get()
@@ -419,7 +436,7 @@ impl Ui {
             dpi,
             logical_size: window.logical_size(),
         });
-        if !self.moved.get() && self.desktop.session != SessionType::Wayland {
+        if self.desktop.session != SessionType::Wayland {
             window.window().set_position(slint::PhysicalPosition::new(
                 placement.origin.0,
                 placement.origin.1,
