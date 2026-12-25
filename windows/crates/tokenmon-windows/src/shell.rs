@@ -403,7 +403,7 @@ impl Ui {
     /// inside the work area of the monitor it is on.
     fn place(&self, window: &PanelWindow) {
         if self.moved.get() {
-            self.keep_moved(window);
+            Self::keep_moved(window);
             return;
         }
         let anchor = self.anchor.get().unwrap_or_else(default_anchor);
@@ -459,7 +459,7 @@ impl Ui {
 
     /// Keeps a moved panel where the user left it, inside the work area of the
     /// monitor under its top centre.
-    fn keep_moved(&self, window: &PanelWindow) {
+    fn keep_moved(window: &PanelWindow) {
         let pos = window.window().position();
         let probe_x = pos.x + scale_px(PANEL_WIDTH_DIP, 96) / 2;
         let facts = display::monitor_at(probe_x, pos.y);
