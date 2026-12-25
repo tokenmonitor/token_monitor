@@ -1,3 +1,9 @@
+TokenMon v1.16.10 2026-12-25
+ - new:on macOS, TokenMon shows its icon in the Dock so you can keep it there; clicking it opens the panel. Settings → General → Show TokenMon in the Dock turns it off
+ - new:on macOS, opening TokenMon again while it runs (Dock, Finder, Launchpad or Spotlight) opens the panel
+ - new:on Windows, drag the TokenMon handle at the top of the panel to move it; it stays where you leave it until you quit
+ - change:on Linux, a moved panel stays where you left it when you click the tray icon again
+
 TokenMon v1.16.9 2026-12-24
  - change:Daily Budget's Usage view shows how much of each day ahead is already used up, with a clear day's 0% in green
  - change:Daily Budget's Forecast view shows whether your current pace covers each day ahead, with a check or a cross under a green or red bar
