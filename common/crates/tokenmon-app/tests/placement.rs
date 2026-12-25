@@ -3,8 +3,8 @@
 //! work area.
 
 use tokenmon_app::placement::{
-    AnchorSource, PlacementInput, TaskbarEdge, fallback_icon, max_panel_height_dip, place_panel,
-    resolve_anchor, scale_px, taskbar_edge,
+    AnchorSource, PlacementInput, TaskbarEdge, fallback_icon, keep_moved_panel,
+    max_panel_height_dip, place_panel, resolve_anchor, scale_px, taskbar_edge,
 };
 use tokenmon_app::tray::Rect;
 
@@ -374,4 +374,47 @@ fn overflow_boundary_excludes_outside_icons() {
             (icon, AnchorSource::Icon)
         );
     }
+}
+
+/// A panel the user dragged stays where it was left as long as it fits the
+/// work area, at every scale and on monitors at any offset.
+#[test]
+fn test_moved_panel_stays_put_when_it_fits() {
+    for (dpi, _) in SCALES {
+        for (ox, oy) in [(0, 0), (-1920, 0), (1920, -200)] {
+            let work = rect(ox, oy, 2560, 1400);
+            let origin = (ox + 100, oy + 80);
+            assert_eq!(
+                keep_moved_panel(origin, (420.0, 400.0), work, dpi),
+                origin,
+                "dpi {dpi}"
+            );
+        }
+    }
+}
+
+/// A moved panel that grew, or sits partly off the work area (a monitor was
+/// unplugged or the taskbar moved), is pulled back just far enough to be
+/// whole again, and a panel taller than the work area is capped and pinned
+/// to its top.
+#[test]
+fn test_moved_panel_is_pulled_back_inside_the_work_area() {
+    let work = rect(0, 0, 1920, 1040);
+    assert_eq!(
+        keep_moved_panel((1700, 900), (420.0, 600.0), work, 96),
+        (1500, 440)
+    );
+    assert_eq!(
+        keep_moved_panel((-300, -50), (420.0, 600.0), work, 96),
+        (0, 0)
+    );
+    let (x, y) = keep_moved_panel((10, 500), (420.0, 5000.0), work, 96);
+    let max = scale_px(max_panel_height_dip(work.height, 96), 96);
+    assert_eq!(x, 10);
+    assert!(y >= 0 && y + max <= work.height, "y {y}, max {max}");
+    // At 150% the physical size is scaled before clamping.
+    assert_eq!(
+        keep_moved_panel((1700, 0), (420.0, 400.0), work, 144),
+        (1920 - 630, 0)
+    );
 }

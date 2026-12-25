@@ -240,6 +240,37 @@ pub fn place_panel(input: &PlacementInput) -> Placement {
     }
 }
 
+/// Where a panel the user dragged away from the tray goes when it is shown
+/// again or its height changes: the same top-left corner, moved only as far
+/// as needed to keep the whole panel (height capped like [`place_panel`])
+/// inside `work`, the work area of the monitor it is on.
+///
+/// ```
+/// use tokenmon_app::placement::keep_moved_panel;
+/// use tokenmon_app::tray::Rect;
+/// let work = Rect { x: 0, y: 0, width: 1920, height: 1040 };
+/// // Fits where it is: unchanged.
+/// assert_eq!(keep_moved_panel((300, 200), (420.0, 600.0), work, 96), (300, 200));
+/// // Grew past the taskbar: pulled up so its bottom meets the work area.
+/// assert_eq!(keep_moved_panel((300, 700), (420.0, 600.0), work, 96), (300, 440));
+/// ```
+pub fn keep_moved_panel(
+    origin: (i32, i32),
+    logical_size: (f32, f32),
+    work: Rect,
+    dpi: u32,
+) -> (i32, i32) {
+    let max_height = scale_px(max_panel_height_dip(work.height, dpi), dpi).min(work.height);
+    let size = (
+        scale_px(logical_size.0, dpi),
+        scale_px(logical_size.1, dpi).min(max_height),
+    );
+    (
+        clamp_axis(origin.0, size.0, work.x, work.width),
+        clamp_axis(origin.1, size.1, work.y, work.height),
+    )
+}
+
 /// Where the anchor rectangle came from (logged with `--debug-panel`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AnchorSource {
