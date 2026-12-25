@@ -53,7 +53,8 @@ use tokenmon_app::overview::{OverviewStore, next_midnight, record_live};
 use tokenmon_app::panel::{Action, PanelState, PanelView, ViewEnv, build_view, commit_api_key};
 use tokenmon_app::panel_host::{SinglePanel, select_tab};
 use tokenmon_app::placement::{
-    PlacementInput, fallback_icon, max_panel_height_dip, place_panel, resolve_anchor,
+    PlacementInput, fallback_icon, keep_moved_panel, max_panel_height_dip, place_panel,
+    resolve_anchor, scale_px,
 };
 use tokenmon_app::settings_host::{AppHost, AppSettingsBackend, HostParts};
 use tokenmon_app::startup::{PendingShow, StartupFailure, retry};
@@ -69,7 +70,7 @@ mod system;
 mod theme;
 mod tray_wiring;
 
-use panels::PanelWindow;
+use panels::{PANEL_WIDTH_DIP, PanelWindow};
 use tray_wiring::wire_tray;
 
 /// How often the UI tick runs (tray state, live panel, rollover).
@@ -107,6 +108,9 @@ struct Ui {
     /// The "Update available" pill last applied to the panel window.
     last_pill: RefCell<Option<UpdatePillVm>>,
     anchor: Cell<Option<Rect>>,
+    /// Whether the user dragged the panel away from the tray icon: it then
+    /// stays where it was left for as long as the app runs.
+    moved: Rc<Cell<bool>>,
     /// Whether the selected panel has keyboard focus, and when it last lost it
     /// (to tell "was in front" at a tray press; see [`was_foreground`]).
     focused: Cell<bool>,
@@ -394,8 +398,14 @@ impl Ui {
     }
 
     /// Anchors the window to the tray icon on the side away from the taskbar,
-    /// inside the monitor's work area, at that monitor's DPI.
+    /// inside the monitor's work area, at that monitor's DPI. A panel the user
+    /// moved keeps its place, pulled back only as far as needed to stay whole
+    /// inside the work area of the monitor it is on.
     fn place(&self, window: &PanelWindow) {
+        if self.moved.get() {
+            self.keep_moved(window);
+            return;
+        }
         let anchor = self.anchor.get().unwrap_or_else(default_anchor);
         let facts = display::monitor_at(center(anchor).0, center(anchor).1);
         // Cap the window first so a tall panel scrolls instead of running off
@@ -445,6 +455,24 @@ impl Ui {
             panel_windows_created = self.panel.creations(),
             "panel: shown (one panel window)"
         );
+    }
+
+    /// Keeps a moved panel where the user left it, inside the work area of the
+    /// monitor under its top centre.
+    fn keep_moved(&self, window: &PanelWindow) {
+        let pos = window.window().position();
+        let probe_x = pos.x + scale_px(PANEL_WIDTH_DIP, 96) / 2;
+        let facts = display::monitor_at(probe_x, pos.y);
+        window.set_panel_max_height(max_panel_height_dip(facts.work.height, facts.dpi));
+        let origin = keep_moved_panel((pos.x, pos.y), window.logical_size(), facts.work, facts.dpi);
+        if origin != (pos.x, pos.y) {
+            window
+                .window()
+                .set_position(slint::PhysicalPosition::new(origin.0, origin.1));
+        }
+        if debug_panel() {
+            tracing::info!(from = ?(pos.x, pos.y), to = ?origin, work = ?facts.work, "panel: keep moved");
+        }
     }
 
     fn is_panel_visible(&self) -> bool {
@@ -589,7 +617,8 @@ fn panel_factory(
                 ui.hide_all();
             }
         });
-        let window = PanelWindow::create(&ui.handler(), &on_close).map_err(|e| e.to_string())?;
+        let window = PanelWindow::create(&ui.handler(), &on_close, Rc::clone(&ui.moved))
+            .map_err(|e| e.to_string())?;
         ui.wire_window_events(&window);
         window.set_theme(ui.current_theme());
         Ok(Rc::new(window))
@@ -784,6 +813,7 @@ fn run_primary(pipe: &str, show_panel: bool, version: &str) -> ExitCode {
         last_view: RefCell::new(None),
         last_pill: RefCell::new(None),
         anchor: Cell::new(None),
+        moved: Rc::default(),
         focused: Cell::new(false),
         focus_lost_at: Cell::new(None),
         pending_click: Cell::new(None),
