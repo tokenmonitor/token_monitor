@@ -1,4 +1,5 @@
-TokenMon v1.16.10 2026-12-25
+TokenMon v1.16.10 2026-12-26
+ - fix:Claude Opus 5.6 and Sonnet 5.6 showed "No price"; they are now priced like Opus 5.5 and Sonnet 5.5
  - new:on macOS, TokenMon shows its icon in the Dock so you can keep it there; clicking it opens the panel. Settings → General → Show TokenMon in the Dock turns it off
  - new:on macOS, opening TokenMon again while it runs (Dock, Finder, Launchpad or Spotlight) opens the panel
  - new:on Windows and Linux, TokenMon keeps a button in the taskbar so you can pin it there; closing the panel minimizes it to that button and a click brings it back. Settings → General → Show TokenMon in the taskbar turns it off
