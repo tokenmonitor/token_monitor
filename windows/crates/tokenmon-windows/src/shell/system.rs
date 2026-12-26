@@ -132,14 +132,9 @@ pub fn hwnd_of(window: &slint::Window) -> Option<isize> {
         .flatten()
 }
 
-/// Makes the window a tool window: no taskbar button and no Alt+Tab entry.
-/// Deliberately not topmost, so other windows can cover the panel (#81).
-pub fn make_tool_window(hwnd: isize) {
-    set_taskbar_button(hwnd, false);
-}
-
 /// Gives the window a taskbar button and an Alt+Tab entry (`on`), or makes it
-/// a tool window without either. The taskbar only notices the change when the
+/// a tool window without either. Either way it is deliberately not topmost, so
+/// other windows can cover the panel (#81). The taskbar only notices the change when the
 /// window is next shown, so callers change it while the window is hidden or
 /// hide and show it around the call.
 pub fn set_taskbar_button(hwnd: isize, on: bool) {
