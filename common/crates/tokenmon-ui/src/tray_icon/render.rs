@@ -2,7 +2,7 @@
 #![allow(clippy::chunks_exact_to_as_chunks)] // as_chunks needs a newer MSRV than rust-version guarantees
 
 use tiny_skia::{Color, Paint, Pixmap};
-use tokenmon_core::ProviderId;
+use tokenmon_core::{ProviderId, Srgb};
 
 use super::content::{BarSegment, TrayContent};
 use super::glyphs::{digits_height, digits_width, draw_digits, draw_logo, fill_rect, fill_rrect};
@@ -137,8 +137,8 @@ fn paint_rgba(rgb: [u8; 3], alpha: f32) -> Paint<'static> {
     p
 }
 
-fn accent_rgb(p: ProviderId) -> [u8; 3] {
-    let (r, g, b) = p.accent().to_rgb8();
+fn accent_rgb(accent: Srgb) -> [u8; 3] {
+    let (r, g, b) = accent.to_rgb8();
     [r, g, b]
 }
 
@@ -177,8 +177,17 @@ pub fn render_tray_icon(req: &TrayIconRequest) -> TrayBitmap {
             s as f32,
             &paint_rgba(chrome, 1.0),
         ),
-        TrayContent::Selected { provider, used } => {
-            draw_selected(&mut pm, s, *provider, *used, chrome);
+        TrayContent::Selected {
+            provider,
+            used,
+            shared_pool,
+        } => {
+            let bar = BarSegment {
+                provider: *provider,
+                used: *used,
+                shared_pool: *shared_pool,
+            };
+            draw_selected(&mut pm, s, bar, chrome);
         }
         TrayContent::Bars(bars) => draw_bars(&mut pm, s, bars, chrome),
     }
@@ -202,13 +211,8 @@ fn draw_empty(pm: &mut Pixmap, s: u32, chrome: [u8; 3]) {
     fill_rrect(pm, (s - w) / 2.0, (s - t) / 2.0, w, t, t / 2.0, &paint);
 }
 
-fn draw_selected(
-    pm: &mut Pixmap,
-    s: u32,
-    provider: ProviderId,
-    used: Option<f64>,
-    chrome: [u8; 3],
-) {
+fn draw_selected(pm: &mut Pixmap, s: u32, bar: BarSegment, chrome: [u8; 3]) {
+    let BarSegment { provider, used, .. } = bar;
     let margin = (s / 16).max(1);
     let bar_h = (s / 8).max(2);
     let bar_w = (s - 2 * margin) as f32;
@@ -231,7 +235,7 @@ fn draw_selected(
         fill,
         bh,
         bh / 2.0,
-        &paint_rgba(accent_rgb(provider), 1.0),
+        &paint_rgba(accent_rgb(bar.color()), 1.0),
     );
 
     let region_top = margin;
@@ -297,7 +301,7 @@ fn draw_bars(pm: &mut Pixmap, s: u32, bars: &[BarSegment], chrome: [u8; 3]) {
         let x = (x0 + i as u32 * (bar_w + gap)) as f32;
         fill_rect(pm, x, margin as f32, bar_w as f32, h, &track);
         let fh = fill_len(h, b.used);
-        let accent = paint_rgba(accent_rgb(b.provider), 1.0);
+        let accent = paint_rgba(accent_rgb(b.color()), 1.0);
         fill_rect(pm, x, margin as f32 + h - fh, bar_w as f32, fh, &accent);
     }
 }

@@ -1,6 +1,7 @@
 //! What the tray icon shows, derived from the app state.
 
-use tokenmon_core::ProviderId;
+use tokenmon_core::settings::{pool_provider_accent, pool_provider_name, pool_tab_order};
+use tokenmon_core::{ProviderId, Srgb};
 
 /// Maximum number of mini-bars in the composite / Overview icon.
 pub const MAX_BARS: usize = 4;
@@ -13,6 +14,20 @@ pub struct BarSegment {
     /// Used percent (0..=100); `None` when there is no data (draws the
     /// 2 px sliver only).
     pub used: Option<f64>,
+    /// The account shares one Grok pool, which decides the colour and name.
+    pub shared_pool: bool,
+}
+
+impl BarSegment {
+    /// The bar's fill: the colour of the provider's own section.
+    pub fn color(&self) -> Srgb {
+        pool_provider_accent(self.provider, self.shared_pool)
+    }
+
+    /// The provider's name in tooltips.
+    pub fn name(&self) -> &'static str {
+        pool_provider_name(self.provider, self.shared_pool)
+    }
 }
 
 /// The semantic content of the icon, before size and theme are applied.
@@ -26,6 +41,8 @@ pub enum TrayContent {
         provider: ProviderId,
         /// Used percent, or `None` for no data (or Grok signed out).
         used: Option<f64>,
+        /// The account shares one Grok pool.
+        shared_pool: bool,
     },
     /// Up to [`MAX_BARS`] vertical bars in provider accents.
     Bars(Vec<BarSegment>),
@@ -52,6 +69,9 @@ pub struct TrayInputs<'a> {
     pub enabled: &'a [ProviderId],
     /// Grok is signed in; when false Grok has no value.
     pub grok_signed_in: bool,
+    /// The account shares one Grok pool: its tabs have their own graph
+    /// switches, and their values come from the pool rather than from Grok.
+    pub shared_pool: bool,
 }
 
 impl TrayContent {
@@ -60,7 +80,8 @@ impl TrayContent {
     /// Mode A (`show_selected` with a real provider) draws that provider.
     /// Otherwise (composite, or Overview selected) the bars are the enabled
     /// providers with a graph, in normalized order, first [`MAX_BARS`] only.
-    /// Grok is always part of the composite when enabled, as on macOS.
+    /// Grok is always part of the composite when enabled, as on macOS; with a
+    /// shared pool every graph follows its switch.
     ///
     /// ```
     /// use tokenmon_core::ProviderId::*;
@@ -68,12 +89,16 @@ impl TrayContent {
     /// let c = TrayContent::from_inputs(&TrayInputs {
     ///     selected: Claude, show_selected: true, used_percent: &[(Claude, 63.0)],
     ///     provider_order: &[], menu_bar_graphs: &[], enabled: &[Claude], grok_signed_in: true,
+    ///     shared_pool: false,
     /// });
-    /// assert_eq!(c, TrayContent::Selected { provider: Claude, used: Some(63.0) });
+    /// assert_eq!(
+    ///     c,
+    ///     TrayContent::Selected { provider: Claude, used: Some(63.0), shared_pool: false }
+    /// );
     /// ```
     pub fn from_inputs(i: &TrayInputs<'_>) -> Self {
         let used = |p: ProviderId| {
-            if p == ProviderId::Grok && !i.grok_signed_in {
+            if p == ProviderId::Grok && !i.grok_signed_in && !i.shared_pool {
                 return None;
             }
             i.used_percent
@@ -85,19 +110,22 @@ impl TrayContent {
             return Self::Selected {
                 provider: i.selected,
                 used: used(i.selected),
+                shared_pool: i.shared_pool,
             };
         }
-        let bars: Vec<BarSegment> = ProviderId::normalized_order(i.provider_order)
+        let order = ProviderId::normalized_order(i.provider_order);
+        let bars: Vec<BarSegment> = pool_tab_order(&order, i.shared_pool)
             .into_iter()
             .filter(|p| i.enabled.contains(p))
             .filter(|p| {
-                *p == ProviderId::Grok
+                (*p == ProviderId::Grok && !i.shared_pool)
                     || (p.supports_menu_bar_graph() && i.menu_bar_graphs.contains(p))
             })
             .take(MAX_BARS)
             .map(|provider| BarSegment {
                 provider,
                 used: used(provider),
+                shared_pool: i.shared_pool,
             })
             .collect();
         if bars.is_empty() {
@@ -113,7 +141,11 @@ impl TrayContent {
         match self {
             Self::Empty => "empty".to_owned(),
             Self::Mark => "mark".to_owned(),
-            Self::Selected { provider, used } => format!("sel-{provider}-{}", pct(*used)),
+            Self::Selected {
+                provider,
+                used,
+                shared_pool,
+            } => format!("sel-{provider}-{}-{shared_pool}", pct(*used)),
             Self::Bars(b) => {
                 let parts: Vec<String> = b
                     .iter()

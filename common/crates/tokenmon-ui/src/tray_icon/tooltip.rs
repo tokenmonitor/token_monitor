@@ -1,6 +1,7 @@
 //! Tooltip text (`NOTIFYICONDATA.szTip`).
 
 use tokenmon_core::ProviderId;
+use tokenmon_core::settings::pool_provider_name;
 
 use super::content::TrayContent;
 
@@ -16,6 +17,8 @@ pub struct TooltipEntry {
     pub used: Option<f64>,
     /// Signed out: shows just the provider name (Grok on macOS).
     pub signed_out: bool,
+    /// The account shares one Grok pool.
+    pub shared_pool: bool,
 }
 
 fn utf16_len(s: &str) -> usize {
@@ -23,7 +26,7 @@ fn utf16_len(s: &str) -> usize {
 }
 
 fn entry_text(e: &TooltipEntry) -> String {
-    let name = e.provider.display_name();
+    let name = pool_provider_name(e.provider, e.shared_pool);
     if e.signed_out {
         return name.to_owned();
     }
@@ -41,7 +44,7 @@ fn entry_text(e: &TooltipEntry) -> String {
 /// ```
 /// use tokenmon_core::ProviderId::*;
 /// use tokenmon_ui::tray_icon::{build_tooltip, TooltipEntry};
-/// let e = |provider, used| TooltipEntry { provider, used, signed_out: false };
+/// let e = |provider, used| TooltipEntry { provider, used, signed_out: false, shared_pool: false };
 /// assert_eq!(build_tooltip(&[e(Grok, Some(41.2)), e(Cursor, None)]), "Grok 41% · Grok Build —");
 /// ```
 pub fn build_tooltip(entries: &[TooltipEntry]) -> String {
@@ -71,7 +74,7 @@ pub const TOOLTIP_TITLE: &str = "TokenMon";
 /// ```
 /// use tokenmon_core::ProviderId::*;
 /// use tokenmon_ui::tray_icon::{TooltipEntry, tooltip_with_title};
-/// let e = |provider, used| TooltipEntry { provider, used, signed_out: false };
+/// let e = |provider, used| TooltipEntry { provider, used, signed_out: false, shared_pool: false };
 /// assert_eq!(
 ///     tooltip_with_title(&[e(Grok, Some(41.2)), e(Cursor, None), e(Claude, Some(63.0))]),
 ///     "TokenMon \u{2014} Grok 41% \u{b7} Claude 63%"
@@ -106,19 +109,27 @@ pub fn tooltip_with_title(entries: &[TooltipEntry]) -> String {
 /// ```
 /// use tokenmon_core::ProviderId::*;
 /// use tokenmon_ui::tray_icon::{TrayContent, tooltip_for_content};
-/// let c = TrayContent::Selected { provider: OpenCode, used: Some(12.0) };
+/// let c = TrayContent::Selected { provider: OpenCode, used: Some(12.0), shared_pool: false };
 /// assert_eq!(tooltip_for_content(&c, true), "TokenMon \u{2014} OpenCode 12%");
 /// ```
 pub fn tooltip_for_content(content: &TrayContent, grok_signed_in: bool) -> String {
-    let entry = |provider: ProviderId, used: Option<f64>| TooltipEntry {
+    let entry = |provider: ProviderId, used: Option<f64>, shared_pool: bool| TooltipEntry {
         provider,
         used,
-        signed_out: provider == ProviderId::Grok && !grok_signed_in,
+        signed_out: provider == ProviderId::Grok && !grok_signed_in && !shared_pool,
+        shared_pool,
     };
     let entries: Vec<TooltipEntry> = match content {
         TrayContent::Empty | TrayContent::Mark => return TOOLTIP_TITLE.to_owned(),
-        TrayContent::Selected { provider, used } => vec![entry(*provider, *used)],
-        TrayContent::Bars(bars) => bars.iter().map(|b| entry(b.provider, b.used)).collect(),
+        TrayContent::Selected {
+            provider,
+            used,
+            shared_pool,
+        } => vec![entry(*provider, *used, *shared_pool)],
+        TrayContent::Bars(bars) => bars
+            .iter()
+            .map(|b| entry(b.provider, b.used, b.shared_pool))
+            .collect(),
     };
     tooltip_with_title(&entries)
 }
