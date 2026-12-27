@@ -33,7 +33,7 @@ use tokenmon_provider_opencode::db::DataDirEnv;
 use tokenmon_ui::panels::common::UpdatePillVm;
 use tokenmon_ui::panels::events::{PanelEvent, PanelHandler};
 use tokenmon_ui::panels::overview::OverviewCardVm;
-use tokenmon_ui::panels::switcher::{RowVm, build_switcher};
+use tokenmon_ui::panels::switcher::{RowVm, build_switcher, name_pool_tabs};
 use tokenmon_ui::settings::bind::{
     SettingsWindow, apply_theme, create_settings_window, refresh, select_opening_tab,
 };
@@ -991,9 +991,10 @@ impl Ui {
                 provider,
             )
         };
-        let rows = build_switcher(
-            &self.app.settings.snapshot().visible_usage_providers(),
-            provider,
+        let settings = self.app.settings.snapshot();
+        let rows = name_pool_tabs(
+            build_switcher(&settings.visible_usage_providers(), provider),
+            settings.shared_pool,
         );
         let Some(window) = self.panel_window() else {
             return;
