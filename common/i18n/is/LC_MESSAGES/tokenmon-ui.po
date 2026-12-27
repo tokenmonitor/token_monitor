@@ -528,8 +528,8 @@ msgstr "Enginn Go-áskrift á þessum reikningi (eða annar meðlimur er með Go
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Engin Grok Bot-heimild á þessum reikningi. Grokbot krefst Cursor- eða SuperGrok-áskriftar sem inniheldur hana."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Engin virkni hjá Grok, Grokbot, OpenCode, Cursor eða Claude í dag enn."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Engin virkni hjá Grok, Grokbot, OpenCode, Grok Build eða Claude í dag enn."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "Engin lotukaka OpenCode-stjórnborðs fannst. Haltu áfram að skrá þig inn þar til þú sérð stjórnborðið og smelltu síðan á Ljúka innskráningu."

@@ -528,8 +528,8 @@ msgstr "Šioje paskyroje nėra Go prenumeratos (arba Go vietą užima kitas nary
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Šioje paskyroje nėra Grok Bot kvotos. Grokbot reikia Cursor arba SuperGrok plano, kuris ją apima."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Šiandien dar nėra Grok, Grokbot, OpenCode, Cursor ar Claude veiklos."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Šiandien dar nėra Grok, Grokbot, OpenCode, Grok Build ar Claude veiklos."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "Nerastas OpenCode konsolės sesijos slapukas. Tęskite prisijungimą, kol pamatysite konsolę, tada spustelėkite Baigti prisijungimą."

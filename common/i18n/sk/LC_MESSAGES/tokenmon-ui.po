@@ -528,8 +528,8 @@ msgstr "Tento účet nemá predplatné Go (alebo miesto Go drží iný člen)."
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Tento účet nemá nárok Grok Bot. Grokbot vyžaduje tarifu Cursor alebo SuperGrok, ktorá ho zahŕňa."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Dnes zatiaľ žiadna aktivita v Grok, Grokbot, OpenCode, Cursor ani Claude."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Dnes zatiaľ žiadna aktivita v Grok, Grokbot, OpenCode, Grok Build ani Claude."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "Cookie relácie konzoly OpenCode sa nenašla. Prihlasujte sa, kým neuvidíte konzolu, a kliknite na „Dokončiť prihlásenie“."

@@ -528,8 +528,8 @@ msgstr "Δεν υπάρχει συνδρομή Go σε αυτόν τον λογ�
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Δεν υπάρχει όριο Grok Bot σε αυτόν τον λογαριασμό. Το Grokbot απαιτεί πρόγραμμα Cursor ή SuperGrok που το περιλαμβάνει."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Δεν υπάρχει ακόμη δραστηριότητα Grok, Grokbot, OpenCode, Cursor ή Claude σήμερα."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Δεν υπάρχει ακόμη δραστηριότητα Grok, Grokbot, OpenCode, Grok Build ή Claude σήμερα."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "Δεν βρέθηκε cookie συνεδρίας της κονσόλας OpenCode. Συνεχίστε τη σύνδεση μέχρι να δείτε την κονσόλα και πατήστε Ολοκλήρωση σύνδεσης."

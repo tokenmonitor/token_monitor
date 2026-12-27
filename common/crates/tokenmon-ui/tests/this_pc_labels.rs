@@ -287,6 +287,6 @@ fn test_overview_tooltip_labels_only_local_tokens() {
     );
     assert_eq!(
         segment_help(&segment(HourSeries::Cursor)),
-        "Cursor 1.20% of weekly share · 3.4M"
+        "Grok Build 1.20% of weekly share · 3.4M"
     );
 }

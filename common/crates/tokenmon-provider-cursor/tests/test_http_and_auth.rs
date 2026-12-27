@@ -105,7 +105,7 @@ async fn test_status_mapping_for_cursor() {
     let rate = get_x(CTX, limited).await.unwrap_err();
     assert_eq!(
         rate.to_string(),
-        "Cursor is rate limiting requests. Retrying later."
+        "Grok Build is rate limiting requests. Retrying later."
     );
     assert_eq!(rate.usage_error().retry_after().unwrap().as_secs(), 30);
 }

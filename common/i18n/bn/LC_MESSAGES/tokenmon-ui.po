@@ -528,8 +528,8 @@ msgstr "এই অ্যাকাউন্টে Go সাবস্ক্রি�
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "এই অ্যাকাউন্টে Grok Bot-এর সীমা নেই। Grokbot-এর জন্য এটি অন্তর্ভুক্ত এমন Cursor বা SuperGrok প্ল্যান দরকার।"
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "আজ এখনও Grok, Grokbot, OpenCode, Cursor বা Claude-এর কোনো কার্যকলাপ নেই।"
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "আজ এখনও Grok, Grokbot, OpenCode, Grok Build বা Claude-এর কোনো কার্যকলাপ নেই।"
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "OpenCode কনসোল সেশন কুকি পাওয়া যায়নি। কনসোল না দেখা পর্যন্ত সাইন-ইন শেষ করে সাইন-ইন শেষ করুন-এ ক্লিক করুন।"

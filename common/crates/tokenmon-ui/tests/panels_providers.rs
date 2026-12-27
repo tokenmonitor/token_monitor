@@ -215,7 +215,7 @@ fn test_grokbot_usage() {
     assert!(u.daily.is_some() && u.no_allowance_text.is_none());
     assert_eq!(
         u.footer.sign_out.unwrap().confirm_text,
-        "Are you sure you want to sign out of Cursor?"
+        "Are you sure you want to sign out of Grok Build?"
     );
 
     let u = build_grokbot(
@@ -255,7 +255,7 @@ fn test_grokbot_waiting() {
 
 fn cursor_snap() -> CursorSnapshotInput {
     CursorSnapshotInput {
-        plan_name: "Cursor Ultra".into(),
+        plan_name: "Grok Build Ultra".into(),
         pools: vec![
             CursorPoolInput {
                 label: "Total".into(),
@@ -293,7 +293,7 @@ fn test_cursor_signed_out() {
         p.message.as_deref(),
         Some("Sign in to cursor.com to load Total, Auto, and API usage.")
     );
-    assert_eq!(p.sign_in.unwrap().label, "Sign In to Cursor…");
+    assert_eq!(p.sign_in.unwrap().label, "Sign In to Grok Build…");
 }
 
 /// Cursor pool tracks, meta label and metric grid.
@@ -306,7 +306,7 @@ fn test_cursor_usage() {
         },
         &ctx(),
     );
-    assert_eq!(p.header.meta.as_deref(), Some("Cursor Ultra"));
+    assert_eq!(p.header.meta.as_deref(), Some("Grok Build Ultra"));
     let u = p.usage.unwrap();
     assert_eq!(u.pool_title, "Usage Pool Monthly");
     assert_eq!(u.tracks[0].used_text, "55% Used");

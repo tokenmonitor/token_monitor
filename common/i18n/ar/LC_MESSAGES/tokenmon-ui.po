@@ -528,8 +528,8 @@ msgstr "لا يوجد اشتراك Go في هذا الحساب (أو أن عضو
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "لا توجد حصة Grok Bot في هذا الحساب. يحتاج Grokbot إلى خطة Cursor أو SuperGrok تتضمنه."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "لا يوجد نشاط لـ Grok أو Grokbot أو OpenCode أو Cursor أو Claude اليوم بعد."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "لا يوجد نشاط لـ Grok أو Grokbot أو OpenCode أو Grok Build أو Claude اليوم بعد."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "لم يُعثر على ملف تعريف ارتباط جلسة وحدة تحكم OpenCode. أكمل تسجيل الدخول حتى ترى وحدة التحكم ثم انقر على إنهاء تسجيل الدخول."

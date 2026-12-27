@@ -528,8 +528,8 @@ msgstr "Ovaj račun nema Go pretplatu (ili Go mjesto drži drugi član)."
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Ovaj račun nema Grok Bot kvotu. Grokbot zahtijeva Cursor ili SuperGrok plan koji ga uključuje."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Danas još nema aktivnosti u Groku, Grokbotu, OpenCodeu, Cursoru ili Claudeu."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Danas još nema aktivnosti u Groku, Grokbotu, OpenCodeu, Grok Buildu ili Claudeu."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "Nije pronađen kolačić sesije OpenCode konzole. Dovršite prijavu dok ne vidite konzolu pa kliknite Dovrši prijavu."

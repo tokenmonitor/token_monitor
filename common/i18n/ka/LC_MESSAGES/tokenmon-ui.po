@@ -528,8 +528,8 @@ msgstr "ამ ანგარიშზე Go გამოწერა არ �
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "ამ ანგარიშზე Grok Bot-ის ლიმიტი არ არის. Grokbot-ისთვის საჭიროა Cursor-ის ან SuperGrok-ის გეგმა, რომელიც მას მოიცავს."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "დღეს Grok-ის, Grokbot-ის, OpenCode-ის, Cursor-ის ან Claude-ის აქტივობა ჯერ არ არის."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "დღეს Grok-ის, Grokbot-ის, OpenCode-ის, Grok Build-ის ან Claude-ის აქტივობა ჯერ არ არის."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "OpenCode-ის კონსოლის სესიის ქუქი ვერ მოიძებნა. შედით, სანამ კონსოლს არ ნახავთ, შემდეგ დააჭირეთ „შესვლის დასრულება“."

@@ -528,8 +528,8 @@ msgstr "Bu hesapta Go aboneliği yok (veya Go koltuğu başka bir üyede)."
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Bu hesapta Grok Bot payı yok. Grokbot için bunu içeren bir Cursor veya SuperGrok planı gerekir."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Bugün henüz Grok, Grokbot, OpenCode, Cursor veya Claude etkinliği yok."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Bugün henüz Grok, Grokbot, OpenCode, Grok Build veya Claude etkinliği yok."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "OpenCode konsol oturum çerezi bulunamadı. Konsolu görene kadar oturum açmayı tamamlayın, ardından Oturum Açmayı Bitir'e tıklayın."

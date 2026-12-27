@@ -528,8 +528,8 @@ msgstr "Sellel kontol pole Go tellimust (või hoiab Go kohta mõni muu liige)."
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Sellel kontol pole Grok Boti limiiti. Grokbot vajab Cursori või SuperGroki plaani, mis seda sisaldab."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Grokki, Grokboti, OpenCode'i, Cursori ega Claude'i tegevust täna veel pole."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Grokki, Grokboti, OpenCode'i, Grok Buildi ega Claude'i tegevust täna veel pole."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "OpenCode'i konsooli seansiküpsist ei leitud. Logige sisse, kuni näete konsooli, ja klõpsake siis nuppu Lõpeta sisselogimine."

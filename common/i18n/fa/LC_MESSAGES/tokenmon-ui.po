@@ -528,8 +528,8 @@ msgstr "اشتراک Go در این حساب وجود ندارد (یا عضو د
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "سهمیهٔ Grok Bot در این حساب وجود ندارد. Grokbot به طرح Cursor یا SuperGrok نیاز دارد که آن را شامل شود."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "هنوز امروز فعالیتی از Grok، Grokbot، OpenCode، Cursor یا Claude ثبت نشده است."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "هنوز امروز فعالیتی از Grok، Grokbot، OpenCode، Grok Build یا Claude ثبت نشده است."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "کوکی نشست کنسول OpenCode پیدا نشد. تا دیدن کنسول ورود را ادامه دهید و سپس روی «پایان ورود» بزنید."

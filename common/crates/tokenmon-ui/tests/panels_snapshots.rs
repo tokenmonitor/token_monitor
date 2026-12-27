@@ -403,7 +403,7 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
 
     // Cursor
     let csnap = CursorSnapshotInput {
-        plan_name: "Cursor Ultra".into(),
+        plan_name: "Grok Build Ultra".into(),
         pools: vec![
             CursorPoolInput {
                 label: "Total".into(),

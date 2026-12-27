@@ -528,8 +528,8 @@ msgstr "บัญชีนี้ไม่มีการสมัครใช้
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "บัญชีนี้ไม่มีโควตา Grok Bot Grokbot ต้องใช้แพ็กเกจ Cursor หรือ SuperGrok ที่รวมโควตานี้"
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "วันนี้ยังไม่มีกิจกรรมของ Grok, Grokbot, OpenCode, Cursor หรือ Claude"
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "วันนี้ยังไม่มีกิจกรรมของ Grok, Grokbot, OpenCode, Grok Build หรือ Claude"
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "ไม่พบคุกกี้เซสชันคอนโซล OpenCode โปรดลงชื่อเข้าใช้จนเห็นคอนโซล แล้วคลิก เสร็จสิ้นการลงชื่อเข้าใช้"

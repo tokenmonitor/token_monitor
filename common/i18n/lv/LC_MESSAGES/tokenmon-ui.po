@@ -528,8 +528,8 @@ msgstr "Šim kontam nav Go abonementa (vai Go vietu aizņem cits dalībnieks)."
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Šim kontam nav Grok Bot limita. Grokbot nepieciešams Cursor vai SuperGrok plāns, kas to ietver."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Šodien vēl nav Grok, Grokbot, OpenCode, Cursor vai Claude aktivitātes."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Šodien vēl nav Grok, Grokbot, OpenCode, Grok Build vai Claude aktivitātes."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "OpenCode konsoles sesijas sīkfails nav atrasts. Piesakieties, līdz redzat konsoli, un noklikšķiniet uz Pabeigt pieteikšanos."

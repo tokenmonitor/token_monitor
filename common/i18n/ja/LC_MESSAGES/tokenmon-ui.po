@@ -528,8 +528,8 @@ msgstr "このアカウントには Go サブスクリプションがありま�
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "このアカウントには Grok Bot の許容量がありません。Grokbot には、それを含む Cursor または SuperGrok プランが必要です。"
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "今日はまだ Grok、Grokbot、OpenCode、Cursor、Claude のアクティビティはありません。"
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "今日はまだ Grok、Grokbot、OpenCode、Grok Build、Claude のアクティビティはありません。"
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "OpenCode コンソールのセッション Cookie が見つかりません。コンソールが表示されるまでサインインしてから、「サインインを完了」をクリックしてください。"

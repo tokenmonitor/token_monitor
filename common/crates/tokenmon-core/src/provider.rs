@@ -175,7 +175,7 @@ impl ProviderId {
         match self {
             Self::Overview => "Overview",
             Self::Grok => "Grok",
-            Self::Cursor => "Cursor",
+            Self::Cursor => "Grok Build",
             Self::OpenCode => "OpenCode",
             Self::Claude => "Claude",
             Self::ChatGpt => "ChatGPT",

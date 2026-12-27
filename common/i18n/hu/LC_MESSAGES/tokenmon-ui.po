@@ -528,8 +528,8 @@ msgstr "Ehhez a fiókhoz nincs Go-előfizetés (vagy a Go-helyet másik tag birt
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Ehhez a fiókhoz nincs Grok Bot keret. A Grokbothoz olyan Cursor- vagy SuperGrok-csomag kell, amely tartalmazza."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Ma még nincs Grok-, Grokbot-, OpenCode-, Cursor- vagy Claude-tevékenység."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Ma még nincs Grok-, Grokbot-, OpenCode-, Grok Build- vagy Claude-tevékenység."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "Nem található OpenCode-konzol munkamenetsüti. Jelentkezzen be, amíg meg nem jelenik a konzol, majd kattintson a Bejelentkezés befejezése gombra."

@@ -120,28 +120,30 @@ impl CursorSnapshot {
     }
 }
 
-/// `displayPlanName`.
+/// The plan name shown beside the provider: `Grok Build` and the membership,
+/// without the membership's own `cursor` prefix.
 ///
 /// # Examples
 ///
 /// ```
 /// use tokenmon_provider_cursor::display_plan_name;
-/// assert_eq!(display_plan_name(None), "Cursor");
-/// assert_eq!(display_plan_name(Some("ultra")), "Cursor Ultra");
-/// assert_eq!(display_plan_name(Some("PRO")), "Cursor Pro");
-/// assert_eq!(display_plan_name(Some("cursor pro")), "Cursor pro");
+/// assert_eq!(display_plan_name(None), "Grok Build");
+/// assert_eq!(display_plan_name(Some("ultra")), "Grok Build Ultra");
+/// assert_eq!(display_plan_name(Some("PRO")), "Grok Build Pro");
+/// assert_eq!(display_plan_name(Some("cursor pro")), "Grok Build Pro");
 /// ```
 pub fn display_plan_name(membership: Option<&str>) -> String {
-    let trimmed = membership.map(str::trim).unwrap_or_default();
-    if trimmed.is_empty() {
-        return "Cursor".to_owned();
+    let mut tier = membership.map(str::trim).unwrap_or_default();
+    if tier
+        .get(..6)
+        .is_some_and(|prefix| prefix.eq_ignore_ascii_case("cursor"))
+    {
+        tier = tier[6..].trim_start_matches([' ', '_', '-']);
     }
-    let capitalized = capitalize_first(trimmed);
-    if trimmed.to_lowercase().starts_with("cursor") {
-        capitalized
-    } else {
-        format!("Cursor {capitalized}")
+    if tier.is_empty() {
+        return "Grok Build".to_owned();
     }
+    format!("Grok Build {}", capitalize_first(tier))
 }
 
 fn capitalize_first(text: &str) -> String {

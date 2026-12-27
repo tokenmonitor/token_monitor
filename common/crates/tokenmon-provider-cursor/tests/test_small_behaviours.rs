@@ -59,10 +59,10 @@ fn test_pool_kind_short_labels() {
 /// Plan names: blank is plain Cursor, a Cursor-prefixed name is not doubled.
 #[test]
 fn test_display_plan_name_edge_cases() {
-    assert_eq!(display_plan_name(None), "Cursor");
-    assert_eq!(display_plan_name(Some("   ")), "Cursor");
-    assert_eq!(display_plan_name(Some("pro")), "Cursor Pro");
-    assert_eq!(display_plan_name(Some("cursor pro")), "Cursor pro");
+    assert_eq!(display_plan_name(None), "Grok Build");
+    assert_eq!(display_plan_name(Some("   ")), "Grok Build");
+    assert_eq!(display_plan_name(Some("pro")), "Grok Build Pro");
+    assert_eq!(display_plan_name(Some("cursor pro")), "Grok Build Pro");
 }
 
 /// The production constructors build without touching the network and report

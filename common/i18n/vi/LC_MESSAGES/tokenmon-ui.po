@@ -528,8 +528,8 @@ msgstr "Tài khoản này không có gói đăng ký Go (hoặc thành viên kh�
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Tài khoản này không có hạn mức Grok Bot. Grokbot cần gói Cursor hoặc SuperGrok có bao gồm nó."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Hôm nay chưa có hoạt động nào của Grok, Grokbot, OpenCode, Cursor hoặc Claude."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Hôm nay chưa có hoạt động nào của Grok, Grokbot, OpenCode, Grok Build hoặc Claude."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "Không tìm thấy cookie phiên bảng điều khiển OpenCode. Hãy đăng nhập cho đến khi thấy bảng điều khiển, rồi nhấp Hoàn tất đăng nhập."

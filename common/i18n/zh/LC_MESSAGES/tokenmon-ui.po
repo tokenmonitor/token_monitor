@@ -528,8 +528,8 @@ msgstr "此账户没有 Go 订阅(或其他成员占用了 Go 席位)。"
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "此账户没有 Grok Bot 额度。Grokbot 需要包含它的 Cursor 或 SuperGrok 方案。"
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "今天还没有 Grok、Grokbot、OpenCode、Cursor 或 Claude 的活动。"
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "今天还没有 Grok、Grokbot、OpenCode、Grok Build 或 Claude 的活动。"
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "未找到 OpenCode 控制台会话 Cookie。请登录直到看到控制台,然后点击“完成登录”。"

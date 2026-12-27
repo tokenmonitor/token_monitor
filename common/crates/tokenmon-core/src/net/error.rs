@@ -96,7 +96,7 @@ impl ProviderErrorContext {
         match self {
             Self::Claude => "Claude",
             Self::ChatGpt => "ChatGPT",
-            Self::Cursor => "Cursor",
+            Self::Cursor => "Grok Build",
             Self::Grok => "Grok",
             Self::Grokbot => "Grokbot",
             Self::OpenCode => "OpenCode console",
@@ -126,10 +126,10 @@ impl ProviderErrorContext {
     /// Message for [`ProviderError::Unauthorized`].
     pub fn unauthorized_message(self) -> String {
         match self {
-            Self::Claude | Self::ChatGpt | Self::OpenCode => {
+            Self::Claude | Self::ChatGpt | Self::Cursor | Self::OpenCode => {
                 crate::tr!("{} session expired. Sign in again.", self.display_name())
             }
-            Self::Cursor | Self::Grokbot => {
+            Self::Grokbot => {
                 crate::tr!("{} session expired. Sign in again.", "Cursor")
             }
             Self::Grok => crate::tr!("Session expired. Please sign in again."),
@@ -219,7 +219,7 @@ impl ProviderError {
     ///     UsageError::RateLimited { retry_after: Some(30.0) },
     ///     ProviderErrorContext::Cursor,
     /// );
-    /// assert_eq!(e.to_string(), "Cursor is rate limiting requests. Retrying later.");
+    /// assert_eq!(e.to_string(), "Grok Build is rate limiting requests. Retrying later.");
     /// assert_eq!(e.usage_error().retry_after().unwrap().as_secs(), 30);
     /// ```
     pub fn from_usage(usage: UsageError, context: ProviderErrorContext) -> Self {

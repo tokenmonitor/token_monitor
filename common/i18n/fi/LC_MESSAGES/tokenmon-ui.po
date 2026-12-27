@@ -528,8 +528,8 @@ msgstr "Tällä tilillä ei ole Go-tilausta (tai toinen jäsen käyttää Go-pai
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Tällä tilillä ei ole Grok Bot -kiintiötä. Grokbot vaatii Cursor- tai SuperGrok-tilauksen, joka sisältää sen."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Ei vielä Grok-, Grokbot-, OpenCode-, Cursor- tai Claude-toimintaa tänään."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Ei vielä Grok-, Grokbot-, OpenCode-, Grok Build- tai Claude-toimintaa tänään."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "OpenCoden konsolin istuntoevästettä ei löytynyt. Kirjaudu sisään, kunnes näet konsolin, ja valitse sitten Viimeistele kirjautuminen."

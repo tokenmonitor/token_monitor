@@ -33,7 +33,7 @@ fn entry_text(e: &TooltipEntry) -> String {
     }
 }
 
-/// Builds `Grok 41% · Cursor 12% · OpenCode — · Claude 63%`.
+/// Builds `Grok 41% · Grok Build 12% · OpenCode — · Claude 63%`.
 ///
 /// If it exceeds [`TOOLTIP_MAX_UTF16`] UTF-16 units, whole trailing entries
 /// are dropped and `" …"` is appended, so no entry is cut mid-way.
@@ -42,7 +42,7 @@ fn entry_text(e: &TooltipEntry) -> String {
 /// use tokenmon_core::ProviderId::*;
 /// use tokenmon_ui::tray_icon::{build_tooltip, TooltipEntry};
 /// let e = |provider, used| TooltipEntry { provider, used, signed_out: false };
-/// assert_eq!(build_tooltip(&[e(Grok, Some(41.2)), e(Cursor, None)]), "Grok 41% · Cursor —");
+/// assert_eq!(build_tooltip(&[e(Grok, Some(41.2)), e(Cursor, None)]), "Grok 41% · Grok Build —");
 /// ```
 pub fn build_tooltip(entries: &[TooltipEntry]) -> String {
     let parts: Vec<String> = entries.iter().map(entry_text).collect();

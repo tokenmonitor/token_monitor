@@ -528,8 +528,8 @@ msgstr "Aquest compte no té cap subscripció a Go (o un altre membre ocupa el l
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Aquest compte no té assignació de Grok Bot. Grokbot necessita un pla de Cursor o SuperGrok que l'inclogui."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Encara no hi ha activitat de Grok, Grokbot, OpenCode, Cursor ni Claude avui."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Encara no hi ha activitat de Grok, Grokbot, OpenCode, Grok Build ni Claude avui."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "No s'ha trobat cap galeta de sessió de la consola d'OpenCode. Seguiu iniciant la sessió fins que vegeu la consola i feu clic a Acaba l'inici de sessió."

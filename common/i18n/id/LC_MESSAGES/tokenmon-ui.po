@@ -528,8 +528,8 @@ msgstr "Tidak ada langganan Go di akun ini (atau anggota lain memegang kursi Go)
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Tidak ada kuota Grok Bot di akun ini. Grokbot memerlukan paket Cursor atau SuperGrok yang menyertakannya."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Belum ada aktivitas Grok, Grokbot, OpenCode, Cursor, atau Claude hari ini."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Belum ada aktivitas Grok, Grokbot, OpenCode, Grok Build, atau Claude hari ini."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "Cookie sesi konsol OpenCode tidak ditemukan. Masuk sampai konsol terlihat, lalu klik Selesaikan Proses Masuk."

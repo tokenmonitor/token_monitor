@@ -528,8 +528,8 @@ msgstr "Acest cont nu are abonament Go (sau locul Go este deținut de alt membru
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Acest cont nu are alocație Grok Bot. Grokbot necesită un plan Cursor sau SuperGrok care o include."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Încă nu există activitate Grok, Grokbot, OpenCode, Cursor sau Claude astăzi."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Încă nu există activitate Grok, Grokbot, OpenCode, Grok Build sau Claude astăzi."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "Nu s-a găsit cookie-ul de sesiune al consolei OpenCode. Continuați conectarea până vedeți consola, apoi faceți clic pe Finalizează conectarea."

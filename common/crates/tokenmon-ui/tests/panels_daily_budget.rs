@@ -215,7 +215,7 @@ fn test_sign_in_and_out_strings() {
     );
     assert_eq!(
         SignOutVm::new(ProviderId::Cursor).confirm_text,
-        "Are you sure you want to sign out of Cursor?"
+        "Are you sure you want to sign out of Grok Build?"
     );
     assert_eq!(SignOutVm::TOOLTIP, "Sign out");
     assert_eq!(SignOutVm::CONFIRM_TOOLTIP, "Yes");

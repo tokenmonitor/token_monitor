@@ -528,8 +528,8 @@ msgstr "Այս հաշվում Go բաժանորդագրություն չկա (կ
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Այս հաշվում Grok Bot-ի սահմանաչափ չկա։ Grokbot-ի համար պետք է Cursor-ի կամ SuperGrok-ի պլան, որը ներառում է այն։"
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Այսօր Grok-ի, Grokbot-ի, OpenCode-ի, Cursor-ի կամ Claude-ի ակտիվություն դեռ չկա։"
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Այսօր Grok-ի, Grokbot-ի, OpenCode-ի, Grok Build-ի կամ Claude-ի ակտիվություն դեռ չկա։"
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "OpenCode-ի կոնսոլի սեանսի cookie չի գտնվել։ Շարունակեք մուտքը, մինչև տեսնեք կոնսոլը, ապա սեղմեք «Ավարտել մուտքը»։"
