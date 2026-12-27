@@ -200,14 +200,7 @@ fn on_tick(ui: &Rc<Ui>, tick: &mut TickState) {
     ui.sync_taskbar();
     let (now, clock) = now_and_clock();
     let settings = ui.app.settings.snapshot();
-    let used: Vec<_> = ui
-        .app
-        .model
-        .registry()
-        .entries()
-        .iter()
-        .filter_map(|e| e.poller.headline_used_percent().map(|v| (e.provider, v)))
-        .collect();
+    let used = tokenmon_app::tray::headline_percents(ui.app.model.registry(), &settings);
     let sessions = Arc::clone(&ui.app.sessions);
     let signed_in = move |p: ProviderId| sessions.signed_in(p);
     let anchor = ui.anchor.get().unwrap_or_else(default_anchor);

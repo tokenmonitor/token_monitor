@@ -27,14 +27,22 @@ fn req(content: TrayContent, size: TrayIconSize, theme: TaskbarTheme) -> TrayIco
 }
 
 fn selected(p: ProviderId, used: Option<f64>) -> TrayContent {
-    TrayContent::Selected { provider: p, used }
+    TrayContent::Selected {
+        provider: p,
+        used,
+        shared_pool: false,
+    }
 }
 
 fn bars(items: &[(ProviderId, Option<f64>)]) -> TrayContent {
     TrayContent::Bars(
         items
             .iter()
-            .map(|&(provider, used)| BarSegment { provider, used })
+            .map(|&(provider, used)| BarSegment {
+                provider,
+                used,
+                shared_pool: false,
+            })
             .collect(),
     )
 }
@@ -429,6 +437,7 @@ fn inputs<'a>(
         menu_bar_graphs: graphs,
         enabled,
         grok_signed_in: true,
+        shared_pool: false,
     }
 }
 
@@ -464,6 +473,7 @@ fn entry(provider: ProviderId, used: Option<f64>) -> TooltipEntry {
         provider,
         used,
         signed_out: false,
+        shared_pool: false,
     }
 }
 
@@ -484,6 +494,7 @@ fn test_tooltip_matches_spec_example() {
         provider: Grok,
         used: Some(5.0),
         signed_out: true,
+        shared_pool: false,
     };
     assert_eq!(build_tooltip(&[signed_out]), "Grok");
 }
@@ -516,6 +527,7 @@ fn test_menu_structure_and_order() {
     let m = build_menu(&MenuInputs {
         provider_order: &[Claude, Grok],
         enabled: &[Grok, Claude, Cursor],
+        shared_pool: false,
     });
     let labels: Vec<String> = m
         .iter()
@@ -550,6 +562,7 @@ fn test_menu_action_ids_roundtrip() {
         MenuAction::Quit,
     ];
     actions.extend(ProviderId::USAGE_PROVIDERS.map(MenuAction::OpenProvider));
+    actions.push(MenuAction::OpenProvider(ProviderId::GrokAll));
     let mut ids: Vec<u32> = actions.iter().map(|a| a.id()).collect();
     for (a, id) in actions.iter().zip(&ids) {
         assert_eq!(MenuAction::from_id(*id), Some(*a));
@@ -558,7 +571,7 @@ fn test_menu_action_ids_roundtrip() {
     ids.dedup();
     assert_eq!(ids.len(), actions.len());
     assert_eq!(MenuAction::from_id(0), None);
-    let past_the_end = 100 + ProviderId::USAGE_PROVIDERS.len() as u32;
+    let past_the_end = 101 + ProviderId::USAGE_PROVIDERS.len() as u32;
     assert_eq!(MenuAction::from_id(past_the_end), None);
     assert_eq!(MenuAction::from_id(5), None);
     assert_eq!(MenuAction::from_id(99), None);
@@ -580,14 +593,17 @@ fn test_tooltip_for_content_follows_the_icon_segments() {
         BarSegment {
             provider: Grok,
             used: None,
+            shared_pool: false,
         },
         BarSegment {
             provider: OpenCode,
             used: Some(12.4),
+            shared_pool: false,
         },
         BarSegment {
             provider: Cursor,
             used: None,
+            shared_pool: false,
         },
     ]);
     // Only providers with a value follow the title.
@@ -597,6 +613,7 @@ fn test_tooltip_for_content_follows_the_icon_segments() {
     let selected = TrayContent::Selected {
         provider: OpenCode,
         used: Some(12.0),
+        shared_pool: false,
     };
     assert_eq!(tooltip_for_content(&selected, false), expected);
     assert_eq!(tooltip_for_content(&TrayContent::Empty, true), "TokenMon");
@@ -611,6 +628,7 @@ fn test_tooltip_with_title_rules() {
         provider,
         used,
         signed_out,
+        shared_pool: false,
     };
     assert_eq!(tooltip_with_title(&[]), "TokenMon");
     assert_eq!(tooltip_with_title(&[e(Grok, Some(41.0), true)]), "TokenMon");

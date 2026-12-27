@@ -38,6 +38,14 @@ pub fn pool_provider_name(p: ProviderId, shared_pool: bool) -> &'static str {
     }
 }
 
+/// The colour of `p`'s own tab and menu-bar graph.
+pub fn pool_provider_accent(p: ProviderId, shared_pool: bool) -> Srgb {
+    match (shared_pool, p) {
+        (true, ProviderId::Cursor) => Srgb::POOL_BUILD,
+        _ => p.accent(),
+    }
+}
+
 impl Settings {
     /// Whether any member of the pool is in `set`.
     fn any_member_in(set: &BTreeSet<ProviderId>) -> bool {
@@ -147,10 +155,7 @@ impl Settings {
 
     /// The colour of `p`'s own tab and menu-bar graph.
     pub fn provider_accent(&self, p: ProviderId) -> Srgb {
-        match (self.shared_pool, p) {
-            (true, ProviderId::Cursor) => Srgb::POOL_BUILD,
-            _ => p.accent(),
-        }
+        pool_provider_accent(p, self.shared_pool)
     }
 
     /// Whether the user has the alert switched on for `p`, whether or not alerts

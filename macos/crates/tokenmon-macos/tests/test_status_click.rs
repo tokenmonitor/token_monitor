@@ -14,6 +14,7 @@ fn regions(providers: &[ProviderId]) -> Vec<Region> {
         .map(|&provider| BarSegment {
             provider,
             used: Some(40.0),
+            shared_pool: false,
         })
         .collect();
     let (layouts, width) = segment_layouts(segments.len(), 30.0);

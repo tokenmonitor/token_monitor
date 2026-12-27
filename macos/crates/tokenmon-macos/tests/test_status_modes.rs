@@ -11,7 +11,11 @@ use tokenmon_macos::status_layout::{
 use tokenmon_ui::tray_icon::BarSegment;
 
 fn seg(provider: ProviderId, used: Option<f64>) -> BarSegment {
-    BarSegment { provider, used }
+    BarSegment {
+        provider,
+        used,
+        shared_pool: false,
+    }
 }
 
 /// The All tab with "show selected provider" on is the TokenMon mark alone: an
@@ -84,11 +88,11 @@ fn test_text_alignment_per_mode() {
 #[test]
 fn test_overview_bar_uses_the_ink() {
     assert_eq!(
-        bar_rgb(ProviderId::Overview, [255, 255, 255]),
+        bar_rgb(seg(ProviderId::Overview, None), [255, 255, 255]),
         [255, 255, 255]
     );
     let (r, g, b) = ProviderId::Claude.accent().to_rgb8();
-    assert_eq!(bar_rgb(ProviderId::Claude, [0, 0, 0]), [r, g, b]);
+    assert_eq!(bar_rgb(seg(ProviderId::Claude, None), [0, 0, 0]), [r, g, b]);
 }
 
 /// Selected mode is one region over the whole image; composite is one per

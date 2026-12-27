@@ -630,14 +630,7 @@ impl Ui {
         self.sync_taskbar();
         let (now, clock) = now_and_clock();
         let settings = self.app.settings.snapshot();
-        let used: Vec<_> = self
-            .app
-            .model
-            .registry()
-            .entries()
-            .iter()
-            .filter_map(|e| e.poller.headline_used_percent().map(|v| (e.provider, v)))
-            .collect();
+        let used = tokenmon_app::tray::headline_percents(self.app.model.registry(), &settings);
         let sessions = Arc::clone(&self.app.sessions);
         let signed_in = move |p: ProviderId| sessions.signed_in(p);
         controller.refresh(

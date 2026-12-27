@@ -129,7 +129,7 @@ pub fn render(
                 Some(&attrs),
             );
         }
-        let accent_rgb = bar_rgb(segment.provider, ink);
+        let accent_rgb = bar_rgb(*segment, ink);
         draw_bar(
             rect(
                 f64::from(at.bar_x),

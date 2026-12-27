@@ -1,6 +1,7 @@
 //! Right-click context menu model.
 
 use tokenmon_core::ProviderId;
+use tokenmon_core::settings::{pool_provider_name, pool_tab_order};
 
 /// What a menu item does when chosen.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -27,10 +28,7 @@ impl MenuAction {
             Self::CheckForUpdates => 3,
             Self::Quit => 4,
             Self::OpenProvider(p) => {
-                100 + ProviderId::USAGE_PROVIDERS
-                    .iter()
-                    .position(|q| *q == p)
-                    .unwrap_or(0) as u32
+                100 + menu_providers().position(|q| q == p).unwrap_or(0) as u32
             }
         }
     }
@@ -44,13 +42,19 @@ impl MenuAction {
             4 => Some(Self::Quit),
             // Every usage provider, however many there are: a hardcoded
             // range once left the newest provider (Gemini) unreachable.
-            100.. => ProviderId::USAGE_PROVIDERS
-                .get((id - 100) as usize)
-                .copied()
+            100.. => menu_providers()
+                .nth((id - 100) as usize)
                 .map(Self::OpenProvider),
             _ => None,
         }
     }
+}
+
+/// The providers a menu item can open, in id order.
+fn menu_providers() -> impl Iterator<Item = ProviderId> {
+    ProviderId::USAGE_PROVIDERS
+        .into_iter()
+        .chain([ProviderId::GrokAll])
 }
 
 /// One row of the menu.
@@ -74,6 +78,8 @@ pub struct MenuInputs<'a> {
     pub provider_order: &'a [ProviderId],
     /// Enabled providers; disabled ones get no "Open" item.
     pub enabled: &'a [ProviderId],
+    /// The account shares one Grok pool.
+    pub shared_pool: bool,
 }
 
 fn item(label: impl Into<String>, action: MenuAction) -> MenuEntry {
@@ -90,16 +96,17 @@ fn item(label: impl Into<String>, action: MenuAction) -> MenuEntry {
 /// ```
 /// use tokenmon_core::ProviderId::*;
 /// use tokenmon_ui::tray_icon::{build_menu, MenuInputs};
-/// let m = build_menu(&MenuInputs { provider_order: &[], enabled: &[Grok] });
+/// let m = build_menu(&MenuInputs { provider_order: &[], enabled: &[Grok], shared_pool: false });
 /// assert_eq!(m.len(), 7);
 /// ```
 pub fn build_menu(inputs: &MenuInputs<'_>) -> Vec<MenuEntry> {
-    ProviderId::normalized_order(inputs.provider_order)
+    let order = ProviderId::normalized_order(inputs.provider_order);
+    pool_tab_order(&order, inputs.shared_pool)
         .into_iter()
         .filter(|p| inputs.enabled.contains(p))
         .map(|p| {
             item(
-                tokenmon_core::tr!("Open {}", p.display_name()),
+                tokenmon_core::tr!("Open {}", pool_provider_name(p, inputs.shared_pool)),
                 MenuAction::OpenProvider(p),
             )
         })

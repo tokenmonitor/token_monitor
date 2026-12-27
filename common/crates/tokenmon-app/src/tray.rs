@@ -14,6 +14,8 @@ use tokenmon_ui::tray_icon::{
     TrayIconRequest, TrayIconSize, TrayInputs, build_menu, tooltip_for_content,
 };
 
+use crate::registry::ProviderRegistry;
+
 /// What the controller drives: the OS tray icon.
 pub trait TrayBackend {
     /// Replaces the icon bitmap and the tooltip together. Returns whether the
@@ -30,6 +32,45 @@ pub struct TrayData<'a> {
     pub used_percent: &'a [(ProviderId, f64)],
     /// Whether the provider has a usable session.
     pub signed_in: &'a dyn Fn(ProviderId) -> bool,
+}
+
+/// Each provider's weekly figure, as the top of its own section shows it. A
+/// shared pool's tabs all carry the pool's figure.
+pub fn headline_percents(
+    registry: &ProviderRegistry,
+    settings: &Settings,
+) -> Vec<(ProviderId, f64)> {
+    ProviderId::USAGE_PROVIDERS
+        .into_iter()
+        .chain([ProviderId::GrokAll])
+        .filter_map(|p| {
+            let source = registry.entry(settings.headline_source(p))?;
+            source.poller.headline_used_percent().map(|used| (p, used))
+        })
+        .collect()
+}
+
+/// What the menu bar or tray draws for `settings`.
+pub fn menu_bar_content(
+    settings: &Settings,
+    used_percent: &[(ProviderId, f64)],
+    grok_signed_in: bool,
+) -> TrayContent {
+    let graphs: Vec<_> = settings
+        .tab_order()
+        .into_iter()
+        .filter(|p| settings.shows_menu_bar_graph(*p))
+        .collect();
+    TrayContent::from_inputs(&TrayInputs {
+        selected: settings.selected_provider,
+        show_selected: settings.show_selected_provider_in_menu_bar,
+        used_percent,
+        provider_order: &settings.ordered_usage_providers(),
+        menu_bar_graphs: &graphs,
+        enabled: &settings.visible_usage_providers(),
+        grok_signed_in,
+        shared_pool: settings.shared_pool,
+    })
 }
 
 /// Renders and caches tray icons and pushes changes to a backend.
@@ -74,22 +115,11 @@ impl<B: TrayBackend> TrayController<B> {
         size: TrayIconSize,
         theme: TaskbarTheme,
     ) -> bool {
-        let settings = data.settings;
-        let order = settings.ordered_usage_providers();
-        let enabled: Vec<_> = ProviderId::USAGE_PROVIDERS
-            .into_iter()
-            .filter(|p| settings.is_provider_enabled(*p))
-            .collect();
-        let graphs: Vec<_> = settings.menu_bar_graph_providers.iter().copied().collect();
-        let content = TrayContent::from_inputs(&TrayInputs {
-            selected: settings.selected_provider,
-            show_selected: settings.show_selected_provider_in_menu_bar,
-            used_percent: data.used_percent,
-            provider_order: &order,
-            menu_bar_graphs: &graphs,
-            enabled: &enabled,
-            grok_signed_in: (data.signed_in)(ProviderId::Grok),
-        });
+        let content = menu_bar_content(
+            data.settings,
+            data.used_percent,
+            (data.signed_in)(ProviderId::Grok),
+        );
         // One entry per composite segment, as the icon draws them (#61): a
         // percent shown in the icon is never replaced by a bare name.
         let tooltip = tooltip_for_content(&content, (data.signed_in)(ProviderId::Grok));
@@ -118,14 +148,10 @@ impl<B: TrayBackend> TrayController<B> {
 
 /// The right-click menu for `settings`.
 pub fn context_menu(settings: &Settings) -> Vec<MenuEntry> {
-    let order = settings.ordered_usage_providers();
-    let enabled: Vec<_> = ProviderId::USAGE_PROVIDERS
-        .into_iter()
-        .filter(|p| settings.is_provider_enabled(*p))
-        .collect();
     build_menu(&MenuInputs {
-        provider_order: &order,
-        enabled: &enabled,
+        provider_order: &settings.ordered_usage_providers(),
+        enabled: &settings.visible_usage_providers(),
+        shared_pool: settings.shared_pool,
     })
 }
 

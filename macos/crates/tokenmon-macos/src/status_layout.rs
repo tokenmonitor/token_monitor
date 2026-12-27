@@ -148,11 +148,11 @@ pub fn text_left(mode: StatusMode, text_x: f32, slot: f32, text_width: f32) -> f
 
 /// Fill color of a bar: the provider's accent, except the Overview, whose bar
 /// uses the menu bar's ink.
-pub fn bar_rgb(provider: tokenmon_core::ProviderId, ink: [u8; 3]) -> [u8; 3] {
-    if provider == tokenmon_core::ProviderId::Overview {
+pub fn bar_rgb(bar: tokenmon_ui::tray_icon::BarSegment, ink: [u8; 3]) -> [u8; 3] {
+    if bar.provider == tokenmon_core::ProviderId::Overview {
         ink
     } else {
-        let (r, g, b) = provider.accent().to_rgb8();
+        let (r, g, b) = bar.color().to_rgb8();
         [r, g, b]
     }
 }
@@ -175,6 +175,7 @@ pub fn compose(
             vec![BarSegment {
                 provider: ProviderId::Overview,
                 used: None,
+                shared_pool: false,
             }],
         );
     }
@@ -187,6 +188,7 @@ pub fn compose(
             vec![BarSegment {
                 provider: ProviderId::Overview,
                 used: None,
+                shared_pool: false,
             }],
         );
     }

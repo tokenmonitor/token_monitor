@@ -21,6 +21,7 @@ use tokenmon_app::overview::{OverviewStore, record_live};
 use tokenmon_app::panel::{Action, PanelState, PanelView, ViewEnv, build_view, commit_api_key};
 use tokenmon_app::settings_host::{AppHost, AppSettingsBackend, HostParts};
 use tokenmon_app::tray::{MenuCommand, context_menu, menu_command};
+use tokenmon_app::tray::{headline_percents, menu_bar_content};
 use tokenmon_app::updates::UpdateService;
 use tokenmon_core::polling::TokioSleeper;
 use tokenmon_core::storage::AppPaths;
@@ -38,7 +39,7 @@ use tokenmon_ui::settings::bind::{
 };
 use tokenmon_ui::settings::{NativeSaveDialog, SettingsViewModel};
 use tokenmon_ui::tray_icon::MenuEntry;
-use tokenmon_ui::tray_icon::{BarSegment, TrayContent, TrayInputs};
+use tokenmon_ui::tray_icon::{BarSegment, TrayContent};
 
 use super::appkit_status;
 use super::keychain_mac::KeychainVaultStore;
@@ -746,32 +747,19 @@ impl Ui {
 
     fn segments(&self) -> (StatusMode, Vec<BarSegment>) {
         let settings = self.app.settings.snapshot();
-        let used: Vec<(ProviderId, f64)> = self
-            .app
-            .model
-            .registry()
-            .entries()
-            .iter()
-            .filter_map(|e| e.poller.headline_used_percent().map(|v| (e.provider, v)))
-            .collect();
-        let order = settings.ordered_usage_providers();
-        let enabled: Vec<ProviderId> = ProviderId::USAGE_PROVIDERS
-            .into_iter()
-            .filter(|p| settings.is_provider_enabled(*p))
-            .collect();
-        let graphs: Vec<ProviderId> = settings.menu_bar_graph_providers.iter().copied().collect();
+        let used = headline_percents(self.app.model.registry(), &settings);
         let sessions = Arc::clone(&self.app.sessions);
-        let content = TrayContent::from_inputs(&TrayInputs {
-            selected: settings.selected_provider,
-            show_selected: settings.show_selected_provider_in_menu_bar,
-            used_percent: &used,
-            provider_order: &order,
-            menu_bar_graphs: &graphs,
-            enabled: &enabled,
-            grok_signed_in: sessions.signed_in(ProviderId::Grok),
-        });
+        let content = menu_bar_content(&settings, &used, sessions.signed_in(ProviderId::Grok));
         let bars = match content {
-            TrayContent::Selected { provider, used } => vec![BarSegment { provider, used }],
+            TrayContent::Selected {
+                provider,
+                used,
+                shared_pool,
+            } => vec![BarSegment {
+                provider,
+                used,
+                shared_pool,
+            }],
             TrayContent::Bars(bars) => bars,
             TrayContent::Empty | TrayContent::Mark => Vec::new(),
         };
