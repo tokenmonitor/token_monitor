@@ -1538,3 +1538,18 @@ msgstr "בעוד {} שע׳ {} דק׳"
 
 msgid "in {}m"
 msgstr "בעוד {} דק׳"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot ו-Build בלשונית אחת"
+
+msgid "Grok (all)"
+msgstr "Grok (הכול)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (הכול) משלב את Grok Chat, Grok Bot ו-Grok Build. לכל אחד יכולה להיות גם לשונית משלו."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "בשורת התפריטים מוצגים עד ארבעה תרשימי עמודות."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot משתמש בחשבון Cursor שלכם."

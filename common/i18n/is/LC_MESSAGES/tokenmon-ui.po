@@ -1538,3 +1538,18 @@ msgstr "eftir {}klst. {}mín."
 
 msgid "in {}m"
 msgstr "eftir {}mín."
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot og Build í einum flipa"
+
+msgid "Grok (all)"
+msgstr "Grok (allt)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (allt) sameinar Grok Chat, Grok Bot og Grok Build. Hvert þeirra getur líka haft sinn eigin flipa."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Í valmyndastikunni birtast mest fjögur súlurit."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot notar Cursor-reikninginn þinn."

@@ -11,6 +11,33 @@ use std::collections::BTreeSet;
 use super::model::{InvalidEnabledProviders, Settings};
 use crate::provider::{ProviderId, Srgb};
 
+/// The tab order for `order`. A shared pool keeps its tabs together at Grok's
+/// place: the combined one, then Grok, Grok Bot and Grok Build.
+pub fn pool_tab_order(order: &[ProviderId; 8], shared_pool: bool) -> Vec<ProviderId> {
+    if !shared_pool {
+        return order.to_vec();
+    }
+    order
+        .iter()
+        .filter(|p| **p == ProviderId::Grok || !p.is_in_shared_pool())
+        .flat_map(|p| match p {
+            ProviderId::Grok => std::iter::once(ProviderId::GrokAll)
+                .chain(ProviderId::SHARED_POOL_MEMBERS)
+                .collect(),
+            other => vec![*other],
+        })
+        .collect()
+}
+
+/// The name of `p` on tabs, cards and settings rows.
+pub fn pool_provider_name(p: ProviderId, shared_pool: bool) -> &'static str {
+    match (shared_pool, p) {
+        (true, ProviderId::Grok) => "Grok Chat",
+        (true, ProviderId::Grokbot) => "Grok Bot",
+        _ => p.display_name(),
+    }
+}
+
 impl Settings {
     /// Whether any member of the pool is in `set`.
     fn any_member_in(set: &BTreeSet<ProviderId>) -> bool {
@@ -47,7 +74,7 @@ impl Settings {
         self.pool_graphs().contains(&p)
     }
 
-    pub(super) fn pool_alert_on(&self) -> bool {
+    fn pool_alert_on(&self) -> bool {
         self.shared_pool_alert
             .unwrap_or_else(|| Self::any_member_in(&self.alert_providers))
     }
@@ -65,17 +92,9 @@ impl Settings {
         }
     }
 
-    /// The stored order, with the combined Grok tab ahead of Grok while the
-    /// pool is shared.
+    /// Every tab in order, on or off; see [`pool_tab_order`].
     pub fn tab_order(&self) -> Vec<ProviderId> {
-        let shared = self.shared_pool;
-        self.ordered_usage_providers()
-            .into_iter()
-            .flat_map(|p| {
-                let combined = (shared && p == ProviderId::Grok).then_some(ProviderId::GrokAll);
-                combined.into_iter().chain([p])
-            })
-            .collect()
+        pool_tab_order(&self.ordered_usage_providers(), self.shared_pool)
     }
 
     /// Whether `p`'s data belongs on screen: its own tab is on, or the combined
@@ -123,11 +142,7 @@ impl Settings {
     /// assert_eq!(Settings::default().provider_name(ProviderId::Grok), "Grok");
     /// ```
     pub fn provider_name(&self, p: ProviderId) -> &'static str {
-        match (self.shared_pool, p) {
-            (true, ProviderId::Grok) => "Grok Chat",
-            (true, ProviderId::Grokbot) => "Grok Bot",
-            _ => p.display_name(),
-        }
+        pool_provider_name(p, self.shared_pool)
     }
 
     /// The colour of `p`'s own tab and menu-bar graph.
@@ -135,6 +150,16 @@ impl Settings {
         match (self.shared_pool, p) {
             (true, ProviderId::Cursor) => Srgb::POOL_BUILD,
             _ => p.accent(),
+        }
+    }
+
+    /// Whether the user has the alert switched on for `p`, whether or not alerts
+    /// are enabled at all.
+    pub fn alert_chosen(&self, p: ProviderId) -> bool {
+        match (self.shared_pool, p.is_in_shared_pool()) {
+            // One pool, one alert: the combined tab carries it.
+            (true, true) => p == ProviderId::GrokAll && self.pool_alert_on(),
+            _ => self.alert_providers.contains(&p),
         }
     }
 

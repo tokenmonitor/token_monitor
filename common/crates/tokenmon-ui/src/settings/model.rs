@@ -5,7 +5,7 @@
 use std::path::{Path, PathBuf};
 
 use tokenmon_core::ProviderId;
-use tokenmon_core::settings::ThemePreference;
+use tokenmon_core::settings::{ThemePreference, pool_provider_name, pool_tab_order};
 
 /// Poll-interval bounds for "While menu is open" (seconds, step 15).
 pub const ACTIVE_POLL_RANGE: (u32, u32, u32) = (15, 300, 15);
@@ -138,6 +138,9 @@ pub struct SettingsSnapshot {
     pub provider_order: [ProviderId; 8],
     /// `visibleProductIDs`.
     pub visible_products: Vec<ProductCategory>,
+    /// The account draws Grok, Grok Bot and Grok Build from one weekly pool;
+    /// the lists above then hold what applies to it.
+    pub shared_pool: bool,
     /// `selectedProvider` (Overview switches the refresh status to per-provider lines).
     pub selected_provider: ProviderId,
     /// `appThemePreference` (Windows-only).
@@ -163,6 +166,7 @@ impl Default for SettingsSnapshot {
             enabled_providers: ProviderId::USAGE_PROVIDERS.to_vec(),
             provider_order: ProviderId::USAGE_PROVIDERS,
             visible_products: ProductCategory::ALL.to_vec(),
+            shared_pool: false,
             selected_provider: ProviderId::Grok,
             theme_preference: ThemePreference::System,
             language: String::new(),
@@ -171,12 +175,42 @@ impl Default for SettingsSnapshot {
 }
 
 impl SettingsSnapshot {
+    /// Every tab in order, on or off.
+    pub fn tab_order(&self) -> Vec<ProviderId> {
+        pool_tab_order(&self.provider_order, self.shared_pool)
+    }
+
     /// `visibleUsageProviders`: ordered providers that are enabled.
     pub fn visible_usage_providers(&self) -> Vec<ProviderId> {
-        self.provider_order
-            .iter()
-            .copied()
+        self.tab_order()
+            .into_iter()
             .filter(|p| self.enabled_providers.contains(p))
+            .collect()
+    }
+
+    /// The name of `p` on a settings row.
+    pub fn provider_name(&self, p: ProviderId) -> String {
+        if p == ProviderId::GrokAll {
+            tokenmon_core::tr!("Grok (all)")
+        } else {
+            pool_provider_name(p, self.shared_pool).to_owned()
+        }
+    }
+
+    /// The rows the usage alert lists. A shared pool has one Grok row for
+    /// its three products.
+    pub fn alert_choices(&self) -> Vec<ProviderId> {
+        let visible = self.visible_usage_providers();
+        if !self.shared_pool {
+            return visible;
+        }
+        let has_pool = visible.iter().any(|p| p.is_in_shared_pool());
+        self.tab_order()
+            .into_iter()
+            .filter(|p| match p {
+                ProviderId::GrokAll => has_pool,
+                p => !p.is_in_shared_pool() && visible.contains(p),
+            })
             .collect()
     }
 }

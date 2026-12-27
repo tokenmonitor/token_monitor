@@ -1538,3 +1538,18 @@ msgstr "over {}u {}m"
 
 msgid "in {}m"
 msgstr "over {}m"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot en Build in één tabblad"
+
+msgid "Grok (all)"
+msgstr "Grok (alles)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (alles) combineert Grok Chat, Grok Bot en Grok Build. Elk kan ook een eigen tabblad hebben."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "De menubalk toont hoogstens vier staafdiagrammen."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot gebruikt uw Cursor-account."

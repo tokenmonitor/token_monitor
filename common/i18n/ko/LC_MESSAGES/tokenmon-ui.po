@@ -1538,3 +1538,18 @@ msgstr "{}시간 {}분 후"
 
 msgid "in {}m"
 msgstr "{}분 후"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot, Build를 한 탭에 표시"
+
+msgid "Grok (all)"
+msgstr "Grok (전체)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (전체)은 Grok Chat, Grok Bot, Grok Build를 합쳐 보여 줍니다. 각각 별도의 탭을 둘 수도 있습니다."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "메뉴 막대에는 막대 그래프가 최대 네 개 표시됩니다."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot은 Cursor 계정을 사용합니다."

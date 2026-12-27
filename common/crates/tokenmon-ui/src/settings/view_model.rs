@@ -191,7 +191,7 @@ impl SettingsViewModel {
         let Ok(moving) = id.parse::<ProviderId>() else {
             return;
         };
-        let order = self.backend.snapshot().provider_order;
+        let order = self.backend.snapshot().tab_order();
         let Some(idx) = usize::try_from(target_position)
             .ok()
             .filter(|i| *i < order.len())

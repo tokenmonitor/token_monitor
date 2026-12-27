@@ -73,6 +73,16 @@ impl SettingsBackend for InMemorySettings {
                 }
             }
             SettingsChange::MoveProvider { moving, target } => {
+                // A shared pool's tabs move as one, at Grok's place.
+                let shared = s.shared_pool;
+                let stored = |p: ProviderId| {
+                    if shared && p.is_in_shared_pool() {
+                        ProviderId::Grok
+                    } else {
+                        p
+                    }
+                };
+                let (moving, target) = (stored(moving), stored(target));
                 let mut order = s.provider_order.to_vec();
                 let from = order.iter().position(|p| *p == moving);
                 let to = order.iter().position(|p| *p == target);

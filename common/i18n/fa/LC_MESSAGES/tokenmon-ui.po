@@ -1538,3 +1538,18 @@ msgstr "تا {} ساعت و {} دقیقه"
 
 msgid "in {}m"
 msgstr "تا {} دقیقه"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat، Bot و Build در یک زبانه"
+
+msgid "Grok (all)"
+msgstr "Grok (همه)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (همه) شامل Grok Chat، Grok Bot و Grok Build است. هر کدام می‌تواند زبانهٔ جداگانه هم داشته باشد."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "حداکثر چهار نمودار میله‌ای در نوار منو نمایش داده می‌شود."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot از حساب Cursor شما استفاده می‌کند."

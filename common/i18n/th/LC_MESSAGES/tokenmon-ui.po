@@ -1538,3 +1538,18 @@ msgstr "ใน {}ชม. {}น."
 
 msgid "in {}m"
 msgstr "ใน {}น."
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot และ Build ในแท็บเดียว"
+
+msgid "Grok (all)"
+msgstr "Grok (ทั้งหมด)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (ทั้งหมด) รวม Grok Chat, Grok Bot และ Grok Build ไว้ด้วยกัน แต่ละรายการมีแท็บของตัวเองได้ด้วย"
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "แถบเมนูแสดงกราฟแท่งได้สูงสุดสี่กราฟ"
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot ใช้บัญชี Cursor ของคุณ"

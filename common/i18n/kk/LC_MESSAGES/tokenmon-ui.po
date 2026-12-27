@@ -1538,3 +1538,18 @@ msgstr "{} сағ {} мин кейін"
 
 msgid "in {}m"
 msgstr "{} мин кейін"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot және Build бір қойындыда"
+
+msgid "Grok (all)"
+msgstr "Grok (барлығы)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (барлығы) Grok Chat, Grok Bot және Grok Build қызметтерін біріктіреді. Әрқайсысының жеке қойындысы да бола алады."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Мәзір жолағында ең көбі төрт бағанды диаграмма көрсетіледі."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot сіздің Cursor тіркелгіңізді пайдаланады."

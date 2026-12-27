@@ -1538,3 +1538,18 @@ msgstr "σε {}ώ {}λ"
 
 msgid "in {}m"
 msgstr "σε {}λ"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot και Build σε μία καρτέλα"
+
+msgid "Grok (all)"
+msgstr "Grok (όλα)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Το Grok (όλα) συνδυάζει τα Grok Chat, Grok Bot και Grok Build. Το καθένα μπορεί να έχει και δική του καρτέλα."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Στη γραμμή μενού εμφανίζονται έως τέσσερα ραβδογράμματα."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Το Grok Bot χρησιμοποιεί τον λογαριασμό σας Cursor."

@@ -1538,3 +1538,18 @@ msgstr "o {}h {}min"
 
 msgid "in {}m"
 msgstr "o {}min"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot a Build na jednej karte"
+
+msgid "Grok (all)"
+msgstr "Grok (všetko)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (všetko) spája Grok Chat, Grok Bot a Grok Build. Každý z nich môže mať aj vlastnú kartu."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Na lište ponúk sa zobrazia najviac štyri stĺpcové grafy."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot používa váš účet Cursor."

@@ -1538,3 +1538,18 @@ msgstr "{}სთ {}წთ-ში"
 
 msgid "in {}m"
 msgstr "{}წთ-ში"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot და Build ერთ ჩანართში"
+
+msgid "Grok (all)"
+msgstr "Grok (ყველა)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (ყველა) აერთიანებს Grok Chat-ს, Grok Bot-ს და Grok Build-ს. თითოეულს შეიძლება ჰქონდეს საკუთარი ჩანართიც."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "მენიუს ზოლში ჩანს არაუმეტეს ოთხი სვეტოვანი დიაგრამა."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot იყენებს თქვენს Cursor ანგარიშს."

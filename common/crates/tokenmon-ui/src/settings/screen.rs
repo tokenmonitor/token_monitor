@@ -2,6 +2,7 @@
 //! state) to exactly the strings and flags each tab shows (spec 01 §2.1).
 
 use tokenmon_core::ProviderId;
+use tokenmon_core::settings::pool_provider_name;
 
 use super::model::{AccountStatus, HostStatus, ProductCategory, RefreshStatus, SettingsSnapshot};
 
@@ -16,6 +17,15 @@ pub const ALERTS_FOOTER: &str =
 pub const PROVIDERS_FOOTER: &str = tokenmon_core::tr_noop!(
     "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
 );
+/// Added under the Providers section of a shared pool.
+pub const SHARED_POOL_PROVIDERS_FOOTER: &str = tokenmon_core::tr_noop!(
+    "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+);
+/// Added under the Menu Bar section of a shared pool.
+pub const SHARED_POOL_MENU_BAR_FOOTER: &str =
+    tokenmon_core::tr_noop!("Up to four bar graphs show in the menu bar.");
+/// The line under the combined Grok row.
+pub const COMBINED_ROW_DETAIL: &str = tokenmon_core::tr_noop!("Chat, Bot and Build in one tab");
 /// Menu bar footer when "Show selected provider only" is on.
 pub const MENU_BAR_FOOTER_ON: &str = tokenmon_core::tr_noop!(
     "The menu bar shows only the active provider's icon, percentage, and usage bar."
@@ -25,6 +35,9 @@ pub const MENU_BAR_FOOTER_OFF: &str =
     tokenmon_core::tr_noop!("Choose which graphs stay pinned in the menu bar.");
 /// Footer of the Accounts section.
 pub const ACCOUNTS_FOOTER: &str = tokenmon_core::tr_noop!("Grokbot uses your Cursor account.");
+/// The same footer under a shared pool, which names the product Grok Bot.
+pub const SHARED_POOL_ACCOUNTS_FOOTER: &str =
+    tokenmon_core::tr_noop!("Grok Bot uses your Cursor account.");
 /// Privacy note shown above the Accounts list (issue #82, decision #38).
 pub const ACCOUNTS_PRIVACY_NOTE: &str = tokenmon_core::tr_noop!(
     "TokenMon has no servers and never reads or stores your passwords. When you sign in, the provider's own page handles your login; TokenMon keeps only the session it needs, always encrypted with your Windows account (Windows Data Protection) on this PC in %LOCALAPPDATA%\\TokenMon. It is sent only to the provider it belongs to, and signing out deletes it."
@@ -133,6 +146,8 @@ pub struct ProviderRow {
     pub position: i32,
     /// Logo asset key (`ProviderId::logo_asset_key`).
     pub logo: String,
+    /// A line under the name; empty for none.
+    pub detail: String,
 }
 
 /// One Accounts row.
@@ -215,6 +230,8 @@ pub struct ProvidersScreen {
     pub show_selected_only: bool,
     /// Bar-graph switches (empty when [`Self::show_selected_only`]).
     pub graph_rows: Vec<ToggleRow>,
+    /// Footer under the Providers section.
+    pub footer: String,
     /// Footer under the Menu Bar section.
     pub menu_bar_footer: String,
 }
@@ -230,6 +247,8 @@ pub struct AccountsScreen {
     pub openrouter_error: String,
     /// Privacy note above the list ([`ACCOUNTS_PRIVACY_NOTE`]).
     pub privacy_note: String,
+    /// Footer under the list.
+    pub footer: String,
 }
 
 /// Data tab.
@@ -357,11 +376,12 @@ fn general(s: &SettingsSnapshot, h: &HostStatus, local: &LocalState) -> GeneralS
         threshold_text: threshold_text(s.threshold_percent),
         threshold_percent: s.threshold_percent,
         alert_rows: s
-            .visible_usage_providers()
+            .alert_choices()
             .into_iter()
             .map(|p| ToggleRow {
                 id: p.as_str().to_owned(),
-                label: p.display_name().to_owned(),
+                // The pool's one alert is named for Grok, not for a tab.
+                label: pool_provider_name(p, false).to_owned(),
                 on: s.alert_providers.contains(&p),
                 enabled: true,
                 logo: logo(p),
@@ -372,22 +392,30 @@ fn general(s: &SettingsSnapshot, h: &HostStatus, local: &LocalState) -> GeneralS
 
 fn providers(s: &SettingsSnapshot) -> ProvidersScreen {
     let only_one = s.enabled_providers.len() <= 1;
-    let rows = ProviderId::USAGE_PROVIDERS
-        .iter()
-        .map(|&p| {
+    let order = s.tab_order();
+    // Rows keep one identity order; `position` places them.
+    let combined = s.shared_pool.then_some(ProviderId::GrokAll);
+    let rows = combined
+        .into_iter()
+        .chain(ProviderId::USAGE_PROVIDERS)
+        .map(|p| {
             let enabled = s.enabled_providers.contains(&p);
             ProviderRow {
                 id: p.as_str().to_owned(),
-                name: p.display_name().to_owned(),
+                name: s.provider_name(p),
                 enabled,
                 toggle_enabled: !(enabled && only_one),
-                position: s
-                    .provider_order
+                position: order
                     .iter()
                     .position(|&o| o == p)
                     .and_then(|i| i32::try_from(i).ok())
                     .unwrap_or(0),
                 logo: logo(p),
+                detail: if p == ProviderId::GrokAll {
+                    tokenmon_core::i18n::tr(COMBINED_ROW_DETAIL).into_owned()
+                } else {
+                    String::new()
+                },
             }
         })
         .collect();
@@ -396,16 +424,27 @@ fn providers(s: &SettingsSnapshot) -> ProvidersScreen {
     } else {
         graph_rows(s)
     };
+    let menu_bar = if s.show_selected_provider_only {
+        MENU_BAR_FOOTER_ON
+    } else {
+        MENU_BAR_FOOTER_OFF
+    };
     ProvidersScreen {
         rows,
         show_selected_only: s.show_selected_provider_only,
         graph_rows,
-        menu_bar_footer: tokenmon_core::i18n::tr(if s.show_selected_provider_only {
-            MENU_BAR_FOOTER_ON
-        } else {
-            MENU_BAR_FOOTER_OFF
-        })
-        .into_owned(),
+        footer: footer(PROVIDERS_FOOTER, s, SHARED_POOL_PROVIDERS_FOOTER),
+        menu_bar_footer: footer(menu_bar, s, SHARED_POOL_MENU_BAR_FOOTER),
+    }
+}
+
+/// `base`, followed under a shared pool by the sentences `shared` adds.
+fn footer(base: &str, s: &SettingsSnapshot, shared: &str) -> String {
+    let base = tokenmon_core::i18n::tr(base).into_owned();
+    if s.shared_pool {
+        format!("{base} {}", tokenmon_core::i18n::tr(shared))
+    } else {
+        base
     }
 }
 
@@ -413,16 +452,29 @@ fn providers(s: &SettingsSnapshot) -> ProvidersScreen {
 pub const GROK_CATEGORIES_ID: &str = "grok-categories";
 
 fn graph_rows(s: &SettingsSnapshot) -> Vec<ToggleRow> {
-    let mut rows = Vec::with_capacity(6);
-    for p in ProviderId::MENU_BAR_GRAPH_PROVIDERS {
+    // A shared pool lists its four graphs first, and draws no categories.
+    let pool = s
+        .shared_pool
+        .then(|| {
+            [ProviderId::GrokAll]
+                .into_iter()
+                .chain(ProviderId::SHARED_POOL_MEMBERS)
+        })
+        .into_iter()
+        .flatten();
+    let others = ProviderId::MENU_BAR_GRAPH_PROVIDERS
+        .into_iter()
+        .filter(|p| !(s.shared_pool && p.is_in_shared_pool()));
+    let mut rows = Vec::with_capacity(9);
+    for p in pool.chain(others) {
         rows.push(ToggleRow {
             id: p.as_str().to_owned(),
-            label: tokenmon_core::tr!("{} bar graph", p.display_name()),
+            label: tokenmon_core::tr!("{} bar graph", s.provider_name(p)),
             on: s.menu_bar_graph_providers.contains(&p),
             enabled: true,
             logo: logo(p),
         });
-        if p == ProviderId::Grok {
+        if p == ProviderId::Grok && !s.shared_pool {
             rows.push(ToggleRow {
                 id: GROK_CATEGORIES_ID.to_owned(),
                 label: tokenmon_core::tr!("Grok categories"),
@@ -435,7 +487,7 @@ fn graph_rows(s: &SettingsSnapshot) -> Vec<ToggleRow> {
     rows
 }
 
-fn accounts(h: &HostStatus, local: &LocalState) -> AccountsScreen {
+fn accounts(h: &HostStatus, local: &LocalState, shared_pool: bool) -> AccountsScreen {
     let rows = ACCOUNT_PROVIDERS
         .iter()
         .map(|&p| {
@@ -468,6 +520,12 @@ fn accounts(h: &HostStatus, local: &LocalState) -> AccountsScreen {
         })
         .into_owned(),
         rows,
+        footer: tokenmon_core::i18n::tr(if shared_pool {
+            SHARED_POOL_ACCOUNTS_FOOTER
+        } else {
+            ACCOUNTS_FOOTER
+        })
+        .into_owned(),
         openrouter_connected: h.openrouter.connected,
         openrouter_error: local
             .openrouter_error
@@ -503,7 +561,7 @@ pub fn build_screen(s: &SettingsSnapshot, h: &HostStatus, local: &LocalState) ->
     SettingsScreen {
         general: general(s, h, local),
         providers: providers(s),
-        accounts: accounts(h, local),
+        accounts: accounts(h, local, s.shared_pool),
         data: data(s, h, local),
     }
 }

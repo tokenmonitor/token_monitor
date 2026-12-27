@@ -1538,3 +1538,18 @@ msgstr "за {}ч {}мин"
 
 msgid "in {}m"
 msgstr "за {}мин"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot и Build на једној картици"
+
+msgid "Grok (all)"
+msgstr "Grok (све)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (све) обједињује Grok Chat, Grok Bot и Grok Build. Сваки може имати и своју картицу."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "На траци менија приказују се највише четири тракаста графикона."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot користи ваш Cursor налог."

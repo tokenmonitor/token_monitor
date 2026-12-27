@@ -74,7 +74,11 @@ impl AppSettingsBackend {
 fn snapshot_of(s: &Settings) -> SettingsSnapshot {
     SettingsSnapshot {
         show_categories_in_menu_bar: s.show_categories_in_menu_bar,
-        menu_bar_graph_providers: s.menu_bar_graph_providers.iter().copied().collect(),
+        menu_bar_graph_providers: s
+            .tab_order()
+            .into_iter()
+            .filter(|p| s.shows_menu_bar_graph(*p))
+            .collect(),
         show_selected_provider_only: s.show_selected_provider_in_menu_bar,
         checks_for_updates: s.checks_for_updates,
         show_in_dock: s.show_in_dock,
@@ -84,8 +88,13 @@ fn snapshot_of(s: &Settings) -> SettingsSnapshot {
         idle_poll_seconds: s.idle_poll_seconds,
         threshold_enabled: s.threshold_enabled,
         threshold_percent: s.threshold_percent,
-        alert_providers: s.alert_providers.iter().copied().collect(),
-        enabled_providers: s.enabled_provider_ids.iter().copied().collect(),
+        alert_providers: s
+            .tab_order()
+            .into_iter()
+            .filter(|p| s.alert_chosen(*p))
+            .collect(),
+        enabled_providers: s.visible_usage_providers(),
+        shared_pool: s.shared_pool,
         provider_order: s.provider_order,
         visible_products: s
             .visible_product_ids
@@ -124,12 +133,10 @@ impl SettingsBackend for AppSettingsBackend {
             SettingsChange::IdlePollSeconds(v) => s.set_idle_poll_seconds(v),
             SettingsChange::ThresholdEnabled(v) => s.set_threshold_enabled(v),
             SettingsChange::ThresholdPercent(v) => s.set_threshold_percent(v),
-            SettingsChange::AlertProvider(p, on) => {
-                s.set_alert_providers(&with_member(&current.alert_providers, p, on));
-            }
+            SettingsChange::AlertProvider(p, on) => s.set_provider_alert(p, on),
             SettingsChange::ProviderEnabled(p, on) => {
                 // The last provider cannot be disabled; the store keeps its value.
-                let _ = s.set_enabled_providers(&with_member(&current.enabled_provider_ids, p, on));
+                let _ = s.set_provider_enabled(p, on);
             }
             SettingsChange::MoveProvider { moving, target } => s.move_provider(moving, target),
             SettingsChange::ProductVisible(c, on) => {
@@ -236,7 +243,12 @@ impl AppHost {
     fn refresh(&self, settings: &Settings) -> RefreshStatus {
         let tz = &self.parts.tz;
         let registry = self.parts.model.registry();
-        let at = |p: ProviderId| registry.entry(p).and_then(|e| e.poller.last_refreshed_at());
+        // A shared pool's tabs are read from one provider.
+        let at = |p: ProviderId| {
+            registry
+                .entry(settings.headline_source(p))
+                .and_then(|e| e.poller.last_refreshed_at())
+        };
         if settings.selected_provider == ProviderId::Overview {
             let lines: Vec<_> = settings
                 .visible_usage_providers()
