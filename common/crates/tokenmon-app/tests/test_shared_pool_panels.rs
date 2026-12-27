@@ -1,7 +1,7 @@
 //! The panels of an account on one shared pool, and of one that is not.
 //! Every figure is made up.
 
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 use chrono::{DateTime, TimeZone, Utc};
 use tokenmon_app::app::{App, AppInputs};
@@ -20,6 +20,7 @@ use tokenmon_platform::webauth::FakeWebAuthHost;
 use tokenmon_provider_grok::shared_pool::{PoolProduct, PoolShare};
 use tokenmon_provider_opencode::db::DataDirEnv;
 use tokenmon_ui::panels::common::PanelKind;
+use tokenmon_ui::panels::events::PanelEvent;
 use tokenmon_ui::panels::grokbot_cursor::{
     CursorCostInput, CursorSnapshotInput, GrokbotSnapshotInput,
 };
@@ -269,6 +270,55 @@ async fn test_separate_limits_keep_their_own_panels_and_cards() {
 fn test_pool_without_a_reset_or_shares_invents_neither() {
     let pool = pool_values(None, None, None);
     assert_eq!(pool, tokenmon_app::insights::ProviderInsight::default());
+}
+
+/// The week arrows of the combined tab and of Grok Chat move the week both
+/// tabs show.
+#[tokio::test]
+async fn test_week_arrows_page_the_week_of_both_grok_tabs() {
+    let Some(dir) = tempfile::tempdir().ok() else {
+        panic!("temp dir");
+    };
+    let Some(app) = build(dir.path()) else {
+        panic!("app builds");
+    };
+    app.settings.set_shared_pool(true);
+    let offsets: Arc<Mutex<Vec<i32>>> = Arc::default();
+    let log = Arc::clone(&offsets);
+    let bot: ViewSource = Arc::new(move |q| {
+        if let Ok(mut log) = log.lock() {
+            log.push(q.week_offset);
+        }
+        SnapshotView::Grokbot(None)
+    });
+    let model = AppModel::new(
+        ProviderRegistry::new(Vec::new()).with_view(ProviderId::Grokbot, bot),
+        Arc::clone(&app.settings),
+        tokio::runtime::Handle::current(),
+    );
+    let store = OverviewStore::open(dir.path());
+    let clock = ManualClock::new(now());
+    let env = ViewEnv {
+        model: &model,
+        sessions: &app.sessions,
+        overview: &store,
+        version: "1",
+        now: now(),
+        clock: &clock,
+    };
+    let mut state = PanelState::new(ProviderId::Grok);
+    let asked = |state: &PanelState, tab| {
+        if let Ok(mut log) = offsets.lock() {
+            log.clear();
+        }
+        build_view(&env, state, tab);
+        offsets.lock().ok().and_then(|log| log.first().copied())
+    };
+    state.handle(&PanelEvent::PreviousPeriod(ProviderId::GrokAll), &[], &[]);
+    assert_eq!(asked(&state, ProviderId::Grok), Some(-1));
+    assert_eq!(asked(&state, ProviderId::GrokAll), Some(-1));
+    state.handle(&PanelEvent::NextPeriod(ProviderId::GrokAll), &[], &[]);
+    assert_eq!(asked(&state, ProviderId::Grok), Some(0));
 }
 
 /// Signed out of the pool's session, the combined tab asks for Cursor's.

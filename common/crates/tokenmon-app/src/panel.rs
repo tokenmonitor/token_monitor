@@ -329,7 +329,12 @@ fn pool_reading(
     tab: ProviderId,
 ) -> (Option<PoolInput>, Vec<BreakdownItem>) {
     let source = settings.headline_source(tab);
-    match source_view(env, state, settings, source, state.offset(tab)) {
+    // Both Grok tabs page with the same arrows, which carry the combined tab.
+    let pager = match tab {
+        ProviderId::Grok => ProviderId::GrokAll,
+        other => other,
+    };
+    match source_view(env, state, settings, source, state.offset(pager)) {
         Some(SnapshotView::Grokbot(Some(s))) => (
             Some(PoolInput {
                 used_percent: s.used_percent,
