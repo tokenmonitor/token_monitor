@@ -16,7 +16,7 @@ use tokenmon_core::storage::AppPaths;
 use tokenmon_core::usage::Calendar;
 use tokenmon_core::{BoxFuture, Clock, ProviderError, ProviderId, ProviderUsagePoller};
 use tokenmon_provider_grok::history::GrokHistoryStore;
-use tokenmon_provider_grok::models::WeeklyUsageSnapshot;
+use tokenmon_provider_grok::models::{ProductUsage, WeeklyUsageSnapshot};
 use tokenmon_provider_grok::poller::{GrokFetch, GrokUsagePoller};
 use tokenmon_provider_grok::provider_poller::GrokProviderPoller;
 
@@ -36,13 +36,36 @@ impl GrokFetch for Fixed {
     }
 }
 
+struct WithProducts;
+
+impl GrokFetch for WithProducts {
+    fn fetch(
+        &self,
+        _cookie: String,
+        _email: Option<String>,
+    ) -> BoxFuture<'_, Result<WeeklyUsageSnapshot, ProviderError>> {
+        Box::pin(async {
+            let mut s = WeeklyUsageSnapshot::new(t0(), 42.0);
+            s.products = vec![
+                ProductUsage::new("chat", "Chat", 30.0),
+                ProductUsage::new("build", "Build", 12.0),
+            ];
+            Ok(s)
+        })
+    }
+}
+
 fn poller(env: &Env) -> Arc<GrokProviderPoller> {
+    poller_of(env, Arc::new(Fixed))
+}
+
+fn poller_of(env: &Env, fetch: Arc<dyn GrokFetch>) -> Arc<GrokProviderPoller> {
     let clock = env.dyn_clock();
     let inner = Arc::new(GrokUsagePoller::new(
         env.auth(ProviderId::Grok),
         GrokHistoryStore::in_memory(clock.clone()),
         clock,
-        Arc::new(Fixed),
+        fetch,
         None,
     ));
     let settings = Arc::clone(&env.settings);
@@ -149,4 +172,25 @@ async fn test_production_registry_exposes_hourly_sources_and_history() {
     }
     assert!(registry.hourly(ProviderId::Overview).is_none());
     assert_eq!(registry.history().snapshots().len(), 0);
+}
+
+/// On a shared pool Grok Build has its own tab, so Grok Chat's breakdown
+/// leaves it out.
+#[tokio::test]
+async fn test_shared_pool_leaves_build_out_of_the_grok_breakdown() {
+    let e = env();
+    e.sign_in(ProviderId::Grok);
+    let p = poller_of(&e, Arc::new(WithProducts));
+    p.refresh_now().await;
+    let source = grok_source(&p);
+    let clock = e.dyn_clock();
+    let products = |settings| match source(&query(clock.as_ref(), 0, settings)) {
+        SnapshotView::Grok(Some(input)) => Some(input.breakdown_products.len()),
+        _ => None,
+    };
+    assert_eq!(products(Settings::default()), Some(2));
+    assert_eq!(
+        products(Settings::default().with_shared_pool(true)),
+        Some(1)
+    );
 }
