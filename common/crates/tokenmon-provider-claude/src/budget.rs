@@ -96,3 +96,38 @@ pub fn attach_tokens(
         local_daily_tokens.get(key).map(daily_token_usage)
     })
 }
+
+/// How the current weekly window's local usage divides by model family
+/// (`Opus`, `Sonnet`, ...). The weights are API-rate dollars, or tokens when
+/// any model in the window has no price.
+///
+/// Empty without a reset instant, or when `days` do not reach back to the
+/// window's first day, since the split would then cover only part of it.
+pub fn weekly_model_weights(
+    days: &DailyTokens,
+    resets_at: Option<DateTime<Utc>>,
+    calendar: &Calendar<'_>,
+) -> Vec<(String, f64)> {
+    let Some(resets_at) = resets_at else {
+        return Vec::new();
+    };
+    let start = DayKey::for_instant(resets_at - chrono::Duration::days(DAYS_IN_PERIOD), calendar);
+    if days.keys().next().is_none_or(|first| *first > start) {
+        return Vec::new();
+    }
+    let in_window: Vec<(&String, &ModelTokens)> =
+        days.range(start..).flat_map(|(_, models)| models).collect();
+    let priced = in_window.iter().all(|(id, t)| cost(t, id).is_some());
+    let mut weights: BTreeMap<String, f64> = BTreeMap::new();
+    for (id, t) in in_window {
+        let weight = if priced {
+            cost(t, id).unwrap_or(0.0)
+        } else {
+            t.total_tokens() as f64
+        };
+        let name = display_name(id);
+        let family = name.split([' ', '-']).next().unwrap_or(&name).to_owned();
+        *weights.entry(family).or_default() += weight;
+    }
+    weights.into_iter().filter(|(_, w)| *w > 0.0).collect()
+}
