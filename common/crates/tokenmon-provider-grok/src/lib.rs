@@ -23,3 +23,4 @@ pub mod history;
 pub mod models;
 pub mod poller;
 pub mod provider_poller;
+pub mod shared_pool;
