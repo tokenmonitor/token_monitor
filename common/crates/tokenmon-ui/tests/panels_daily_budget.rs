@@ -514,7 +514,7 @@ fn pour_on_the_last_day_shows_todays_share_taken_by_earlier_days() {
 fn pace_line_on_the_last_day_says_what_is_left_before_the_reset() {
     let (input, c) = last_day();
     let vm = build_daily_budget(&input, &c).unwrap();
-    let line = vm.pace.expect("a pace line");
+    let line = vm.footer.expect("a pace line");
     assert!(line.starts_with("11.0% left until the reset at "), "{line}");
 }
 
