@@ -61,8 +61,8 @@ impl GrokProviderPoller {
             async move {
                 match weak.upgrade() {
                     // Gate every refresh (timer, refresh_now, sign-in
-                    // completion) on the setting.
-                    Some(_) if !enabled_source().is_provider_enabled(ProviderId::Grok) => {
+                    // completion) on whether any tab reads Grok.
+                    Some(_) if !enabled_source().may_fetch(ProviderId::Grok) => {
                         PollOutcome::Skipped
                     }
                     Some(poller) => {
