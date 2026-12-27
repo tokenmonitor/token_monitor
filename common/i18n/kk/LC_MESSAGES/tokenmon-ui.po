@@ -528,8 +528,8 @@ msgstr "Бұл тіркелгіде Go жазылымы жоқ (немесе Go 
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Бұл тіркелгіде Grok Bot лимиті жоқ. Grokbot үшін оны қамтитын Cursor немесе SuperGrok жоспары қажет."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Бүгін әлі Grok, Grokbot, OpenCode, Cursor немесе Claude белсенділігі жоқ."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Бүгін әлі Grok, Grokbot, OpenCode, Grok Build немесе Claude белсенділігі жоқ."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "OpenCode консолінің сеанс cookie файлы табылмады. Консоль көрінгенше кіруді жалғастырып, «Кіруді аяқтау» түймесін басыңыз."

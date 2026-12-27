@@ -64,9 +64,9 @@ fn test_provider_context_strings() {
         ),
         (
             Ctx::Cursor,
-            "Cursor",
-            "Sign in to Cursor to load usage.",
-            "Cursor session expired. Sign in again.",
+            "Grok Build",
+            "Sign in to Grok Build to load usage.",
+            "Grok Build session expired. Sign in again.",
         ),
         (
             Ctx::Grok,
@@ -111,7 +111,7 @@ fn test_provider_context_strings() {
 #[test]
 fn test_provider_error_display_and_usage_error() {
     let net = ProviderError::Network(Ctx::Cursor, "boom".into());
-    assert_eq!(net.to_string(), "Cursor network error: boom");
+    assert_eq!(net.to_string(), "Grok Build network error: boom");
     assert_eq!(net.usage_error(), UsageError::Network("boom".into()));
     let bad = ProviderError::BadResponse(Ctx::OpenCode, "bad".into());
     assert_eq!(bad.to_string(), "OpenCode console response error: bad");

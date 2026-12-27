@@ -528,8 +528,8 @@ msgstr "אין מנוי Go בחשבון זה (או שחבר אחר מחזיק ב
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "אין מכסת Grok Bot בחשבון זה. Grokbot דורש תוכנית Cursor או SuperGrok הכוללת אותו."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "עדיין אין פעילות של Grok, Grokbot, OpenCode, Cursor או Claude היום."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "עדיין אין פעילות של Grok, Grokbot, OpenCode, Grok Build או Claude היום."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "לא נמצא עוגיית הפעלה של מסוף OpenCode. המשיכו בכניסה עד שתראו את המסוף ולחצו על סיום כניסה."

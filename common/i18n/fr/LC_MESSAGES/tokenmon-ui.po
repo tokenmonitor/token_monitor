@@ -528,8 +528,8 @@ msgstr "Aucun abonnement Go sur ce compte (ou un autre membre détient la place 
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Aucun quota Grok Bot sur ce compte. Grokbot nécessite une offre Cursor ou SuperGrok qui l’inclut."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Aucune activité Grok, Grokbot, OpenCode, Cursor ou Claude aujourd’hui."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Aucune activité Grok, Grokbot, OpenCode, Grok Build ou Claude aujourd’hui."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "Cookie de session de la console OpenCode introuvable. Connectez-vous jusqu’à voir la console, puis cliquez sur Terminer la connexion."

@@ -107,7 +107,7 @@ fn test_day_titles() {
     assert_eq!(day_title(-1, day), "Usage Yesterday");
     assert_eq!(day_title(-3, day), "Usage Mon, Oct 19");
     assert_eq!(day_title(-3, d(2026, 10, 5)), "Usage Mon, Oct 5");
-    assert!(empty_message(0).starts_with("No Grok, Grokbot, OpenCode, Cursor, or Claude"));
+    assert!(empty_message(0).starts_with("No Grok, Grokbot, OpenCode, Grok Build, or Claude"));
     assert_eq!(empty_message(-2), "No activity recorded on this day.");
 }
 
@@ -172,7 +172,7 @@ fn test_tooltip_text() {
     assert_eq!(
         tooltip_text(&u.hours[14]),
         "2p: Grok 0.50% of weekly · Grokbot 0.25% of weekly · \
-         Cursor 2.00% of weekly share · 1.2M · Claude 1.00% of 5-hour window · \
+         Grok Build 2.00% of weekly share · 1.2M · Claude 1.00% of 5-hour window · \
          OpenCode Go 3.00% of weekly share"
     );
 }
@@ -216,7 +216,7 @@ fn test_chart_legend_is_ordered_and_uses_short_opencode_titles() {
         .with_weights(Cursor, at(&[(8, 1.0)]));
     let chart = ChartModel::build(&usage(&s));
     let titles: Vec<_> = chart.legend.iter().map(|l| l.title).collect();
-    assert_eq!(titles, ["Grokbot", "Cursor", "Go"]);
+    assert_eq!(titles, ["Grokbot", "Grok Build", "Go"]);
 }
 
 /// Series colors: accents at 0.85, Go orange 0.85, Zen purple 0.78.
@@ -293,7 +293,7 @@ fn test_tooltip_labels_only_local_tokens() {
         .with_tokens(OpenCodeGo, vec![3_400_000; 24]);
     assert_eq!(
         tooltip_text(&usage(&s).hours[14]),
-        "2p: Cursor 2.00% of weekly share · 3.4M · \
+        "2p: Grok Build 2.00% of weekly share · 3.4M · \
          OpenCode Go 3.00% of weekly share · 3.4M tokens on this PC"
     );
 }

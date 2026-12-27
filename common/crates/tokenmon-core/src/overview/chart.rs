@@ -32,7 +32,7 @@ pub const fn series_title(series: OverviewSeries) -> &'static str {
     match series {
         OverviewSeries::Grok => "Grok",
         OverviewSeries::Grokbot => "Grokbot",
-        OverviewSeries::Cursor => "Cursor",
+        OverviewSeries::Cursor => "Grok Build",
         OverviewSeries::Claude => "Claude",
         OverviewSeries::OpenCodeGo => "OpenCode Go",
         OverviewSeries::OpenCodeZen => "OpenCode Zen",
@@ -421,7 +421,7 @@ pub fn day_title(offset: i32, day: NaiveDate) -> String {
 /// Message shown when the day has no activity.
 pub fn empty_message(offset: i32) -> String {
     if offset == 0 {
-        crate::tr!("No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today.")
+        crate::tr!("No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today.")
     } else {
         crate::tr!("No activity recorded on this day.")
     }

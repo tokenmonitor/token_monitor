@@ -231,7 +231,7 @@ fn test_menu_bar_section_rows_and_footers() {
             "Grok categories",
             "Grokbot bar graph",
             "Claude bar graph",
-            "Cursor bar graph",
+            "Grok Build bar graph",
             "OpenCode bar graph",
             "ChatGPT bar graph",
             "OpenRouter bar graph",

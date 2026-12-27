@@ -528,8 +528,8 @@ msgstr "У цьому обліковому записі немає підпис�
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "У цьому обліковому записі немає квоти Grok Bot. Для Grokbot потрібен тариф Cursor або SuperGrok, що її включає."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Сьогодні ще немає активності в Grok, Grokbot, OpenCode, Cursor і Claude."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Сьогодні ще немає активності в Grok, Grokbot, OpenCode, Grok Build і Claude."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "Файл cookie сеансу консолі OpenCode не знайдено. Входьте, доки не з’явиться консоль, потім натисніть «Завершити вхід»."

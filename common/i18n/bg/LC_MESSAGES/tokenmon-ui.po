@@ -528,8 +528,8 @@ msgstr "Този акаунт няма абонамент за Go (или мяс
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Този акаунт няма квота за Grok Bot. Grokbot изисква план на Cursor или SuperGrok, който я включва."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Днес все още няма активност в Grok, Grokbot, OpenCode, Cursor или Claude."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Днес все още няма активност в Grok, Grokbot, OpenCode, Grok Build или Claude."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "Не е намерена бисквитка на сесията на конзолата на OpenCode. Влизайте, докато видите конзолата, след което щракнете върху „Завършване на входа“."

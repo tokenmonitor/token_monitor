@@ -708,7 +708,7 @@ msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGro
 msgstr ""
 
 #: common/crates/tokenmon-core/src/overview/chart.rs:424 common/crates/tokenmon-ui/src/panels/overview.rs:492
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
 msgstr ""
 
 #: common/crates/tokenmon-provider-opencode/src/auth.rs:37

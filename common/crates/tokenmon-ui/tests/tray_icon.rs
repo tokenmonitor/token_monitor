@@ -467,7 +467,7 @@ fn entry(provider: ProviderId, used: Option<f64>) -> TooltipEntry {
     }
 }
 
-/// Spec example: `Grok 41% · Cursor 12% · OpenCode — · Claude 63%`.
+/// Spec example: `Grok 41% · Grok Build 12% · OpenCode — · Claude 63%`.
 #[test]
 fn test_tooltip_matches_spec_example() {
     let t = build_tooltip(&[
@@ -478,7 +478,7 @@ fn test_tooltip_matches_spec_example() {
     ]);
     assert_eq!(
         t,
-        "Grok 41% \u{b7} Cursor 12% \u{b7} OpenCode \u{2014} \u{b7} Claude 63%"
+        "Grok 41% \u{b7} Grok Build 12% \u{b7} OpenCode \u{2014} \u{b7} Claude 63%"
     );
     let signed_out = TooltipEntry {
         provider: Grok,
@@ -529,7 +529,7 @@ fn test_menu_structure_and_order() {
         [
             "Open Claude",
             "Open Grok",
-            "Open Cursor",
+            "Open Grok Build",
             "Open Overview",
             "---",
             "Settings\u{2026}",

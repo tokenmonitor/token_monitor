@@ -528,8 +528,8 @@ msgstr "Intet Go-abonnement på denne konto (eller også har et andet medlem Go-
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Ingen Grok Bot-kvote på denne konto. Grokbot kræver en Cursor- eller SuperGrok-plan, der inkluderer den."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Endnu ingen Grok-, Grokbot-, OpenCode-, Cursor- eller Claude-aktivitet i dag."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Endnu ingen Grok-, Grokbot-, OpenCode-, Grok Build- eller Claude-aktivitet i dag."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "Der blev ikke fundet en sessionscookie til OpenCode-konsollen. Fortsæt login, til du ser konsollen, og klik derefter på Fuldfør login."

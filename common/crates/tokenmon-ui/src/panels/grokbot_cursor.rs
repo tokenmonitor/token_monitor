@@ -182,7 +182,7 @@ pub struct CursorUsage {
 
 /// Builds the Cursor panel.
 pub fn build_cursor(input: &CursorInput, ctx: &PanelContext) -> PanelVm<CursorUsage> {
-    let header = HeaderVm::new(ProviderId::Cursor, "Cursor");
+    let header = HeaderVm::new(ProviderId::Cursor, ProviderId::Cursor.display_name());
     let s = &input.status;
     let header = match standard_frame(
         header,

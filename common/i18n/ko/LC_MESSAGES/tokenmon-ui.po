@@ -528,8 +528,8 @@ msgstr "이 계정에는 Go 구독이 없습니다(또는 다른 구성원이 Go
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "이 계정에는 Grok Bot 허용량이 없습니다. Grokbot을 사용하려면 이를 포함하는 Cursor 또는 SuperGrok 플랜이 필요합니다."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "오늘은 아직 Grok, Grokbot, OpenCode, Cursor, Claude 활동이 없습니다."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "오늘은 아직 Grok, Grokbot, OpenCode, Grok Build, Claude 활동이 없습니다."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "OpenCode 콘솔 세션 쿠키를 찾을 수 없습니다. 콘솔이 표시될 때까지 로그인한 후 '로그인 완료'를 클릭하세요."

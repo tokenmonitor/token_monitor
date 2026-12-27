@@ -1121,7 +1121,7 @@ export component SettingsWindow inherits Window {
                                 first: true;
                                 ComboBox {
                                     horizontal-stretch: 1;
-                                    model: [@tr("All providers"), "Claude Code", "Cursor", "OpenCode", "OpenRouter"];
+                                    model: [@tr("All providers"), "Claude Code", "Grok Build", "OpenCode", "OpenRouter"];
                                     current-index: root.report-provider;
                                     selected(_) => {
                                         root.report-provider = self.current-index;

@@ -528,8 +528,8 @@ msgstr "Ta račun nima naročnine Go (ali pa mesto Go zaseda drug član)."
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Ta račun nima kvote Grok Bot. Grokbot zahteva paket Cursor ali SuperGrok, ki ga vključuje."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Danes še ni dejavnosti v Groku, Grokbotu, OpenCode, Cursorju ali Claudu."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Danes še ni dejavnosti v Groku, Grokbotu, OpenCode, Grok Buildju ali Claudu."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "Piškotek seje konzole OpenCode ni bil najden. Dokončajte prijavo, dokler ne vidite konzole, nato kliknite Dokončaj prijavo."

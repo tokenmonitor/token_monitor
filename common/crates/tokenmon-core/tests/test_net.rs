@@ -140,7 +140,7 @@ fn test_rate_limited_provider_error_keeps_retry_after() {
     );
     assert_eq!(
         e.to_string(),
-        "Cursor is rate limiting requests. Retrying later."
+        "Grok Build is rate limiting requests. Retrying later."
     );
     assert_eq!(e.usage_error().retry_after().unwrap().as_secs(), 30);
 }
@@ -476,7 +476,7 @@ async fn test_status_errors_over_the_wire() {
     let e = c.get(&server.uri(), "limited", o).await.unwrap_err();
     assert_eq!(
         e.to_string(),
-        "Cursor is rate limiting requests. Retrying later."
+        "Grok Build is rate limiting requests. Retrying later."
     );
     assert_eq!(e.usage_error().retry_after().unwrap().as_secs(), 30);
     let e = c.get(&server.uri(), "boom", o).await.unwrap_err();

@@ -174,7 +174,7 @@ fn test_overview_grokbot_uses_cursor_sign_in() {
     c.needs_sign_in = true;
     let v = build_card(&c, &ctx());
     let (label, action) = v.sign_in.unwrap();
-    assert_eq!(label, "Sign In to Cursor…");
+    assert_eq!(label, "Sign In to Grok Build…");
     assert_eq!(action, CardAction::OpenSignIn(ProviderId::Cursor));
     c.needs_sign_in = false;
     assert!(build_card(&c, &ctx()).sign_out.is_none());
@@ -296,7 +296,7 @@ fn test_hourly_chart_empty_messages() {
     let empty = vec![Vec::new(); 24];
     assert_eq!(
         build_hourly_chart(&empty, true).empty_message,
-        Some("No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today.")
+        Some("No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today.")
     );
     assert_eq!(
         build_hourly_chart(&empty, false).empty_message,

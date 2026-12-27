@@ -528,8 +528,8 @@ msgstr "Bu hisobda Go obunasi yo‘q (yoki Go o‘rnini boshqa a’zo egallagan)
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr "Bu hisobda Grok Bot limiti yo‘q. Grokbot uchun uni o‘z ichiga olgan Cursor yoki SuperGrok tarifi kerak."
 
-msgid "No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today."
-msgstr "Bugun hali Grok, Grokbot, OpenCode, Cursor yoki Claude faolligi yo‘q."
+msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
+msgstr "Bugun hali Grok, Grokbot, OpenCode, Grok Build yoki Claude faolligi yo‘q."
 
 msgid "No OpenCode console session cookie found. Finish signing in until you see the console, then click Finish Sign-In."
 msgstr "OpenCode konsol sessiya cookie fayli topilmadi. Konsol ko‘rinmaguncha kirishni davom ettiring, so‘ng “Kirishni yakunlash” tugmasini bosing."

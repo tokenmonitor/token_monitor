@@ -131,7 +131,7 @@ pub fn build_card(c: &OverviewCardInput, ctx: &PanelContext) -> OverviewCardVm {
         ProviderId::Grokbot => (
             (c.needs_sign_in && !c.has_snapshot).then(|| {
                 (
-                    tr!("Sign In to {}…", "Cursor"),
+                    tr!("Sign In to {}…", ProviderId::Cursor.display_name()),
                     CardAction::OpenSignIn(ProviderId::Cursor),
                 )
             }),
@@ -269,7 +269,7 @@ impl HourSeries {
         match self {
             Self::Grok => "Grok",
             Self::Grokbot => "Grokbot",
-            Self::Cursor => "Cursor",
+            Self::Cursor => "Grok Build",
             Self::Claude => "Claude",
             Self::OpenCodeGo => "Go",
             Self::OpenCodeZen => "Zen",
@@ -489,7 +489,7 @@ pub fn build_hourly_chart(hours: &[Vec<HourActivityInput>], is_today: bool) -> H
             columns: Vec::new(),
             legend: Vec::new(),
             empty_message: Some(if is_today {
-                tr_noop!("No Grok, Grokbot, OpenCode, Cursor, or Claude activity yet today.")
+                tr_noop!("No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today.")
             } else {
                 tr_noop!("No activity recorded on this day.")
             }),

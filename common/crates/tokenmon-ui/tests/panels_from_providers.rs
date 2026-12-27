@@ -60,7 +60,7 @@ fn test_cursor_snapshot_maps_plan_and_pools() {
         daily_tokens: std::collections::BTreeMap::default(),
     };
     let input = CursorSnapshotInput::from(&snap);
-    assert_eq!(input.plan_name, "Cursor Ultra");
+    assert_eq!(input.plan_name, "Grok Build Ultra");
     assert_eq!(input.pools[0].label, "Total");
     assert_eq!(input.resets_at, Some(now()));
     assert!(input.cost.is_none());

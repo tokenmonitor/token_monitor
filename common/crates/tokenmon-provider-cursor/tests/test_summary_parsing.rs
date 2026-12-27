@@ -31,7 +31,7 @@ fn test_parse_summary_uses_total_auto_api_percents() {
     assert_eq!(snap.pools[1].kind, PoolKind::Auto);
     assert_eq!(snap.plan_used_usd, Some(76.0));
     assert_eq!(snap.plan_limit_usd, Some(400.0));
-    assert_eq!(snap.display_plan_name(), "Cursor Ultra");
+    assert_eq!(snap.display_plan_name(), "Grok Build Ultra");
     assert_eq!(snap.billing_cycle_start, Some(at(2026, 7, 13, 0, 0)));
     assert_eq!(snap.billing_cycle_end, Some(at(2026, 8, 14, 12, 0)));
     assert_eq!(snap.resets_at(), snap.billing_cycle_end);
