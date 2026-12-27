@@ -569,6 +569,8 @@ pub fn apply_overview(w: &ui::OverviewVm<'_>, v: &OverviewPanelVm) {
                 caption: opt(c.caption.as_deref()),
                 sign_in: opt(c.sign_in.as_ref().map(|s| s.0.as_str())),
                 has_sign_out: c.sign_out.is_some(),
+                split: breakdown(c.split.as_ref()),
+                groups: model(c.groups.iter().map(track).collect()),
             })
             .collect(),
     ));

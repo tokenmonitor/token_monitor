@@ -72,6 +72,7 @@ pub fn openrouter_base_url(override_url: Option<&str>) -> String {
         .map_or_else(|| OPENROUTER_BASE_URL.to_owned(), str::to_owned)
 }
 
+use crate::insights;
 use crate::poller::SharedPoller;
 use crate::registry::{ProviderEntry, ProviderRegistry};
 use crate::sessions::Sessions;
@@ -492,6 +493,13 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
         )
         .with_view(ProviderId::Grokbot, sources::grokbot_source(&grokbot))
         .with_view(ProviderId::Gemini, sources::gemini_source(&gemini))
+        .with_insight(ProviderId::Claude, insights::claude_insight(&claude))
+        .with_insight(ProviderId::Gemini, insights::gemini_insight(&gemini))
+        .with_insight(ProviderId::OpenCode, insights::opencode_insight(&opencode))
+        .with_insight(
+            ProviderId::OpenRouter,
+            insights::openrouter_insight(&openrouter),
+        )
         .with_history(sources::app_history(&grok, tokens))
         .with_hourly(ProviderId::Grok, sources::grok_hourly(&grok_hourly))
         .with_hourly(ProviderId::Cursor, sources::cursor_hourly(&cursor))

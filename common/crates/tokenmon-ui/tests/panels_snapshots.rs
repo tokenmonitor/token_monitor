@@ -843,6 +843,7 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
             key_usage_usd: None,
             has_budget_source: false,
             remaining_usd: None,
+            detail: tokenmon_ui::panels::overview::CardDetail::Single,
         })
         .collect();
     cards[0].has_snapshot = true;
@@ -877,6 +878,67 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
         }
         count += 1;
     }
+    // The All tab with split cards and group rows.
+    {
+        use tokenmon_ui::panels::insights::{SplitInput, SplitPart};
+        use tokenmon_ui::panels::overview::{CardDetail, CardGroup};
+        let split = |parts: &[(&str, f64)]| {
+            CardDetail::Split(SplitInput {
+                parts: parts
+                    .iter()
+                    .map(|(label, weight)| SplitPart {
+                        label: (*label).to_owned(),
+                        weight: *weight,
+                        color: None,
+                    })
+                    .collect(),
+                estimated: true,
+            })
+        };
+        let group = |title: &str, used: f64| CardGroup {
+            title: title.to_owned(),
+            used_percent: used,
+            resets_at: Some(at(2026, 7, 18, 9, 0)),
+        };
+        let mut compared = cards.clone();
+        for card in &mut compared {
+            card.needs_sign_in = false;
+            card.has_snapshot = true;
+            card.percent = Some(42.0);
+            card.reset_at = Some(at(2026, 7, 16, 20, 25));
+            card.detail = match card.provider {
+                ProviderId::Claude => split(&[("Opus", 6.0), ("Sonnet", 3.0), ("Haiku", 1.0)]),
+                ProviderId::OpenCode => split(&[
+                    ("GLM", 5.0),
+                    ("Kimi", 3.0),
+                    ("Qwen", 2.0),
+                    ("DeepSeek", 1.0),
+                ]),
+                ProviderId::Gemini => CardDetail::Groups(vec![
+                    group("Gemini Models", 22.0),
+                    group("Claude and GPT models", 61.0),
+                ]),
+                _ => CardDetail::Single,
+            };
+        }
+        let input = OverviewInput {
+            version: Some("1.10.1".into()),
+            cards: compared,
+            daily: OverviewDailyInput {
+                day_offset: 0,
+                hours: vec![Vec::new(); 24],
+                earliest_day: None,
+            },
+        };
+        let w = ui::PanelWindow::new().unwrap();
+        w.set_selected(ui::ProviderTab::Overview);
+        font!(w);
+        w.set_tabs(overview_tabs.clone());
+        apply_overview(&w.global::<ui::OverviewVm>(), &build_overview(&input, &c));
+        let (buf, h) = render(&w, last, |w| w.get_content_height());
+        check_and_save("overview_comparisons", &buf, h);
+        count += 1;
+    }
     win(&ui::PanelWindow::new().unwrap(), "unused");
-    assert!(count == 31, "expected the full scenario table, ran {count}");
+    assert!(count == 32, "expected the full scenario table, ran {count}");
 }

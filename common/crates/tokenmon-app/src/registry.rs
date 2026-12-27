@@ -6,6 +6,7 @@ use std::sync::Arc;
 
 use tokenmon_core::ProviderId;
 
+use crate::insights::InsightSource;
 use crate::poller::SharedPoller;
 use crate::sources::{HistoryAccess, HourlySource, NoHistory, ViewSource};
 
@@ -39,6 +40,7 @@ pub struct ProviderRegistry {
     entries: Vec<ProviderEntry>,
     views: BTreeMap<ProviderId, ViewSource>,
     hourly: BTreeMap<ProviderId, HourlySource>,
+    insights: BTreeMap<ProviderId, InsightSource>,
     history: Option<Arc<dyn HistoryAccess>>,
 }
 
@@ -51,6 +53,7 @@ impl ProviderRegistry {
             entries,
             views: BTreeMap::new(),
             hourly: BTreeMap::new(),
+            insights: BTreeMap::new(),
             history: None,
         }
     }
@@ -79,6 +82,18 @@ impl ProviderRegistry {
     pub fn with_hourly(mut self, provider: ProviderId, source: HourlySource) -> Self {
         self.hourly.insert(provider, source);
         self
+    }
+
+    /// Registers what `provider` contributes to the All tab's comparisons.
+    #[must_use]
+    pub fn with_insight(mut self, provider: ProviderId, source: InsightSource) -> Self {
+        self.insights.insert(provider, source);
+        self
+    }
+
+    /// The All tab comparisons source of `provider`, when registered.
+    pub fn insight(&self, provider: ProviderId) -> Option<&InsightSource> {
+        self.insights.get(&provider)
     }
 
     /// The panel source of `provider`, when registered.

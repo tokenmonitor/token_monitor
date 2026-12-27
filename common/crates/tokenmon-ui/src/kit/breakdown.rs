@@ -167,8 +167,6 @@ fn chip_width(label: &str, value: &str) -> f64 {
 /// ```
 pub fn build_card(items: &[BreakdownItem], width: f64) -> BreakdownCardVm {
     let amounts: Vec<f64> = items.iter().map(|i| i.amount).collect();
-    let all_percent = items.iter().all(|i| i.value_text.is_none());
-    let pool = all_percent.then(|| pool_percents(&amounts));
     let shares: Vec<ProductShare> = items
         .iter()
         .zip(segment_percents(&amounts))
@@ -179,6 +177,29 @@ pub fn build_card(items: &[BreakdownItem], width: f64) -> BreakdownCardVm {
         })
         .collect();
     let segments = layout_segments(&shares, width, Srgb::rgb(0.5, 0.5, 0.5));
+    with_legend(items, segments, width)
+}
+
+/// A bar filled only as far as the items' percents add up, with the rest of
+/// the track empty. Each `amount` is a percent of the track.
+pub fn build_split(items: &[BreakdownItem], width: f64) -> BreakdownCardVm {
+    let shares: Vec<ProductShare> = items
+        .iter()
+        .map(|item| ProductShare {
+            name: item.label.clone(),
+            percent_of_pool: item.amount,
+            color: item.color,
+        })
+        .collect();
+    let segments = layout_segments(&shares, width, Srgb::rgb(0.5, 0.5, 0.5));
+    with_legend(items, segments, width)
+}
+
+/// Adds the placed legend of `items` to a laid-out bar.
+fn with_legend(items: &[BreakdownItem], segments: Vec<SegmentSpec>, width: f64) -> BreakdownCardVm {
+    let amounts: Vec<f64> = items.iter().map(|i| i.amount).collect();
+    let all_percent = items.iter().all(|i| i.value_text.is_none());
+    let pool = all_percent.then(|| pool_percents(&amounts));
     let texts: Vec<String> = items
         .iter()
         .enumerate()
