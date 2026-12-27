@@ -414,6 +414,10 @@ jobs:
       # rust-toolchain.toml for this job only (the other jobs keep it).
       COVERAGE_TOOLCHAIN: nightly-2026-11-03
       RUSTUP_TOOLCHAIN: nightly-2026-11-03
+      # Coverage reads LLVM coverage maps, not debuginfo, and test binaries
+      # with debuginfo do not fit on the runner's disk.
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
     defaults:
       run:
         # A job-level `defaults.run` replaces the workflow-level one, so the
@@ -451,6 +455,9 @@ jobs:
         run: |
           "$PYTHON" -I common/scripts/ci/prune_stale_test_binaries.py target/llvm-cov-target
 
+      - name: Disk space before the tests
+        run: df -h /
+
       # Coverage is measured whatever the outcome so the summary always has
       # numbers; the last step fails the job when a test failed.
       - name: Run tests with coverage instrumentation
@@ -481,6 +488,10 @@ jobs:
           fi
           cargo llvm-cov report --branch --ignore-filename-regex "$ignore" \
             --lcov --output-path "$RUNNER_TEMP/lcov.info"
+
+      - name: Disk space after the tests
+        if: always()
+        run: df -h /
 
       - name: Fetch the master baseline
         id: baseline
