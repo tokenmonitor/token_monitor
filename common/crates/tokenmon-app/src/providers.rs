@@ -493,7 +493,7 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
         .with_view(ProviderId::Grokbot, sources::grokbot_source(&grokbot))
         .with_shared_pool({
             let grokbot = Arc::clone(&grokbot);
-            Arc::new(move || grokbot.snapshot().map(|s| s.is_unified))
+            Arc::new(move || grokbot.shared_pool())
         })
         .with_view(ProviderId::Gemini, sources::gemini_source(&gemini))
         .with_insight(
