@@ -1,6 +1,7 @@
 //! Provider switcher grid (`ProviderSwitcherView`, spec 04 section 1.5).
 
 use tokenmon_core::ProviderId;
+use tokenmon_core::settings::pool_provider_name;
 
 /// Maximum tabs per row.
 pub const MAX_PER_ROW: usize = 4;
@@ -73,6 +74,25 @@ pub fn tab_provider(rows: &[RowVm], row: usize, col: usize) -> Option<ProviderId
         .tab
         .as_ref()
         .map(|t| t.provider)
+}
+
+/// Gives the Grok tabs of a shared pool their own names.
+///
+/// ```
+/// use tokenmon_core::ProviderId;
+/// use tokenmon_ui::panels::switcher::{build_switcher, name_pool_tabs};
+/// let rows = build_switcher(&[ProviderId::Grok], ProviderId::Overview);
+/// let label = |rows: Vec<_>| name_pool_tabs(rows, true)[0].cells[1].tab.as_ref().map(|t| t.label);
+/// assert_eq!(label(rows), Some("Grok Chat"));
+/// ```
+pub fn name_pool_tabs(mut rows: Vec<RowVm>, shared_pool: bool) -> Vec<RowVm> {
+    let cells = rows.iter_mut().flat_map(|row| row.cells.iter_mut());
+    for tab in cells.filter_map(|cell| cell.tab.as_mut()) {
+        if shared_pool && tab.provider != ProviderId::Overview {
+            tab.label = pool_provider_name(tab.provider, shared_pool);
+        }
+    }
+    rows
 }
 
 /// Builds the grid for `[overview] + visible` with `selected` highlighted.

@@ -1553,3 +1553,6 @@ msgstr "A menüsorban legfeljebb négy oszlopdiagram jelenik meg."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "A Grok Bot az Ön Cursor-fiókját használja."
+
+msgid "{} this month"
+msgstr "{} ebben a hónapban"

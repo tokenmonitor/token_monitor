@@ -20,7 +20,8 @@ pub struct SplitPart {
     pub label: String,
     /// The part's size relative to the other parts, in any unit.
     pub weight: f64,
-    /// Its colour; `None` takes a shade of the card's colour.
+    /// Its colour; `None` takes a shade of the card's colour. Parts that all
+    /// name their colour keep the order given; otherwise the biggest is first.
     pub color: Option<Srgb>,
 }
 
@@ -39,7 +40,9 @@ pub struct SplitInput {
 pub fn split_bar(input: &SplitInput, used_percent: f64, base: Srgb) -> Option<BreakdownCardVm> {
     let used = format::clamp_percent(used_percent);
     let mut parts: Vec<&SplitPart> = input.parts.iter().filter(|p| p.weight > 0.0).collect();
-    parts.sort_by(|a, b| b.weight.total_cmp(&a.weight));
+    if parts.iter().any(|p| p.color.is_none()) {
+        parts.sort_by(|a, b| b.weight.total_cmp(&a.weight));
+    }
     let total: f64 = parts.iter().map(|p| p.weight).sum();
     if used <= 0.0 || total <= 0.0 || !total.is_finite() {
         return None;

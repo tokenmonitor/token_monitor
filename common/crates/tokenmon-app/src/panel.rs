@@ -12,6 +12,7 @@ use chrono::{DateTime, Utc};
 use tokenmon_core::settings::{PanelSection, Settings};
 use tokenmon_core::usage::Calendar;
 use tokenmon_core::{Clock, ProviderId};
+use tokenmon_ui::kit::breakdown::BreakdownItem;
 use tokenmon_ui::panels::claude_chatgpt::{
     ChatGptInput, ClaudeInput, ClaudePanelVm, build_chatgpt, build_claude,
 };
@@ -31,6 +32,9 @@ use tokenmon_ui::panels::opencode_openrouter::{
 use tokenmon_ui::panels::overview::{
     CardAction, CardDetail, OverviewCardInput, OverviewCardVm, OverviewInput, OverviewPanelVm,
     build_overview,
+};
+use tokenmon_ui::panels::shared_pool::{
+    PoolBuildInput, PoolInput, PoolTabInput, build_pool_build, build_pool_tab,
 };
 use tokenmon_ui::panels::switcher::{RowVm, tab_provider};
 
@@ -295,14 +299,107 @@ fn snapshot_view(
     settings: &Settings,
     provider: ProviderId,
 ) -> Option<SnapshotView> {
+    source_view(env, state, settings, provider, state.offset(provider))
+}
+
+/// `provider`'s data with its chart on `week_offset`.
+fn source_view(
+    env: &ViewEnv<'_>,
+    state: &PanelState,
+    settings: &Settings,
+    provider: ProviderId,
+    week_offset: i32,
+) -> Option<SnapshotView> {
     let source = env.model.registry().view(provider)?;
     Some(source(&ViewQuery {
         now: env.now,
         clock: env.clock,
-        week_offset: state.offset(provider),
+        week_offset,
         show_all_models: state.shows_all(provider),
         settings: settings.clone(),
     }))
+}
+
+/// The shared pool's figures, read from Grok Bot, with the chart on the week
+/// `tab` is browsing, and Grok Bot's breakdown.
+fn pool_reading(
+    env: &ViewEnv<'_>,
+    state: &PanelState,
+    settings: &Settings,
+    tab: ProviderId,
+) -> (Option<PoolInput>, Vec<BreakdownItem>) {
+    let source = settings.headline_source(tab);
+    match source_view(env, state, settings, source, state.offset(tab)) {
+        Some(SnapshotView::Grokbot(Some(s))) => (
+            Some(PoolInput {
+                used_percent: s.used_percent,
+                resets_at: s.resets_at,
+                daily: s.daily,
+            }),
+            s.breakdown.unwrap_or_default(),
+        ),
+        _ => (None, Vec::new()),
+    }
+}
+
+/// The combined Grok tab or Grok Chat of a shared pool.
+fn pool_tab(
+    env: &ViewEnv<'_>,
+    state: &PanelState,
+    settings: &Settings,
+    tab: ProviderId,
+    ctx: &PanelContext,
+) -> PanelVm<GrokUsage> {
+    let (pool, bot_items) = pool_reading(env, state, settings, tab);
+    let grok = match snapshot_view(env, state, settings, ProviderId::Grok) {
+        Some(SnapshotView::Grok(s)) => s,
+        _ => None,
+    };
+    let cursor = match snapshot_view(env, state, settings, ProviderId::Cursor) {
+        Some(SnapshotView::Cursor(s)) => s,
+        _ => None,
+    };
+    let (chat_products, saved_resets, shares) = grok
+        .map(|s| (s.breakdown_products, s.saved_resets, s.pool_shares))
+        .unwrap_or_default();
+    build_pool_tab(
+        &PoolTabInput {
+            tab,
+            name: settings.provider_name(tab),
+            status: status(env, settings.headline_source(tab)),
+            pool,
+            chat_products,
+            saved_resets,
+            shares,
+            bot_items,
+            build_cost: cursor.as_ref().and_then(|c| c.cost.clone()),
+            total_cost: cursor.and_then(|c| c.pool_cost),
+        },
+        ctx,
+    )
+}
+
+/// The Grok Build tab of a shared pool.
+fn pool_build(
+    env: &ViewEnv<'_>,
+    state: &PanelState,
+    settings: &Settings,
+    ctx: &PanelContext,
+) -> PanelVm<CursorUsage> {
+    let tab = ProviderId::Cursor;
+    let cursor = match snapshot_view(env, state, settings, tab) {
+        Some(SnapshotView::Cursor(s)) => s,
+        _ => None,
+    };
+    build_pool_build(
+        &PoolBuildInput {
+            name: settings.provider_name(tab),
+            status: status(env, tab),
+            pool: pool_reading(env, state, settings, tab).0,
+            cost: cursor.and_then(|c| c.cost),
+        },
+        ctx,
+    )
 }
 
 /// One Overview card input per visible provider, in the user's order.
@@ -312,13 +409,17 @@ pub fn card_inputs(
     openrouter: Option<(Option<f64>, bool, Option<f64>)>,
 ) -> Vec<OverviewCardInput> {
     let settings = model.settings().snapshot();
+    // One pool, one card: the combined Grok tab's stands for the others.
+    let combined = settings.shared_pool && settings.is_provider_enabled(ProviderId::GrokAll);
     settings
         .visible_usage_providers()
         .into_iter()
+        .filter(|p| !combined || *p == ProviderId::GrokAll || !p.is_in_shared_pool())
         .filter_map(|p| {
-            let poller = &model.registry().entry(p)?.poller;
+            let source = settings.headline_source(p);
+            let poller = &model.registry().entry(source)?.poller;
             let percent = poller.overview_used_percent();
-            let state = sessions.signed_in(p);
+            let state = sessions.signed_in(source);
             let facts = openrouter.filter(|_| p == ProviderId::OpenRouter);
             let (key_usage_usd, has_budget_source, remaining_usd) =
                 facts.unwrap_or((None, false, None));
@@ -335,6 +436,7 @@ pub fn card_inputs(
                 has_budget_source,
                 remaining_usd,
                 detail: CardDetail::Single,
+                shared_pool: settings.shared_pool,
             })
         })
         .collect()
@@ -377,11 +479,28 @@ pub fn overview(env: &ViewEnv<'_>, state: &PanelState) -> OverviewPanelVm {
     );
     let mut spend = Vec::new();
     let mut resets = Vec::new();
-    for card in &mut cards {
-        let Some(source) = env.model.registry().insight(card.provider) else {
+    let insight_of = |p| {
+        let source = env.model.registry().insight(p)?;
+        Some(source(env.now, env.clock))
+    };
+    let pooled = |p: ProviderId| settings.shared_pool && p.is_in_shared_pool();
+    // A shared pool resets once and is reported once, whichever of its cards
+    // are on.
+    if cards.iter().any(|c| pooled(c.provider))
+        && let Some(pool) = insight_of(ProviderId::GrokAll)
+    {
+        resets.extend(pool.resets);
+        if let Some(card) = cards.iter_mut().find(|c| c.provider == ProviderId::GrokAll) {
+            card.detail = pool.detail;
+            spend.extend(pool.spend);
+        } else if cards.iter().any(|c| c.provider == ProviderId::Cursor) {
+            spend.extend(insight_of(ProviderId::Cursor).and_then(|i| i.spend));
+        }
+    }
+    for card in cards.iter_mut().filter(|c| !pooled(c.provider)) {
+        let Some(insight) = insight_of(card.provider) else {
             continue;
         };
-        let insight = source(env.now, env.clock);
         card.detail = insight.detail;
         spend.extend(insight.spend);
         resets.extend(insight.resets);
@@ -408,6 +527,17 @@ pub fn build_view(env: &ViewEnv<'_>, state: &PanelState, provider: ProviderId) -
         now: env.now,
         calendar: Calendar::local(env.clock),
     };
+    if settings.shared_pool {
+        match provider {
+            ProviderId::GrokAll | ProviderId::Grok => {
+                return PanelView::Grok(pool_tab(env, state, &settings, provider, &ctx));
+            }
+            ProviderId::Cursor => {
+                return PanelView::Cursor(pool_build(env, state, &settings, &ctx));
+            }
+            _ => {}
+        }
+    }
     let status = status(env, provider);
     let view = snapshot_view(env, state, &settings, provider);
     match (provider, view) {
@@ -423,16 +553,24 @@ pub fn build_view(env: &ViewEnv<'_>, state: &PanelState, provider: ProviderId) -
             },
             &ctx,
         )),
-        (ProviderId::Grokbot, v) => PanelView::Grokbot(build_grokbot(
-            &GrokbotInput {
-                status,
-                snapshot: v.and_then(|v| match v {
-                    SnapshotView::Grokbot(s) => s,
-                    _ => None,
-                }),
-            },
-            &ctx,
-        )),
+        (ProviderId::Grokbot, v) => {
+            let mut panel = build_grokbot(
+                &GrokbotInput {
+                    status,
+                    snapshot: v.and_then(|v| match v {
+                        SnapshotView::Grokbot(s) => s,
+                        _ => None,
+                    }),
+                },
+                &ctx,
+            );
+            if settings.shared_pool {
+                settings
+                    .provider_name(provider)
+                    .clone_into(&mut panel.header.title);
+            }
+            PanelView::Grokbot(panel)
+        }
         (ProviderId::Cursor, v) => PanelView::Cursor(build_cursor(
             &CursorInput {
                 status,

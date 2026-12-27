@@ -496,6 +496,10 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
             Arc::new(move || grokbot.snapshot().map(|s| s.is_unified))
         })
         .with_view(ProviderId::Gemini, sources::gemini_source(&gemini))
+        .with_insight(
+            ProviderId::GrokAll,
+            insights::pool_insight(&grok, &grokbot, &cursor),
+        )
         .with_insight(ProviderId::Grok, insights::grok_insight(&grok))
         .with_insight(ProviderId::Grokbot, insights::grokbot_insight(&grokbot))
         .with_insight(ProviderId::Cursor, insights::cursor_insight(&cursor))

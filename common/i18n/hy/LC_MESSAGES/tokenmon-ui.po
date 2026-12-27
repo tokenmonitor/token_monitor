@@ -1553,3 +1553,6 @@ msgstr "Ընտրացանկի գոտում ցուցադրվում է առավել
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot-ն օգտագործում է ձեր Cursor հաշիվը։"
+
+msgid "{} this month"
+msgstr "{} այս ամիս"

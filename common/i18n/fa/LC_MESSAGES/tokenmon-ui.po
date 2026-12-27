@@ -1553,3 +1553,6 @@ msgstr "حداکثر چهار نمودار میله‌ای در نوار منو 
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot از حساب Cursor شما استفاده می‌کند."
+
+msgid "{} this month"
+msgstr "{} در این ماه"

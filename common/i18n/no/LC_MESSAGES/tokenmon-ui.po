@@ -1553,3 +1553,6 @@ msgstr "Menylinjen viser høyst fire stolpediagrammer."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot bruker Cursor-kontoen din."
+
+msgid "{} this month"
+msgstr "{} denne måneden"

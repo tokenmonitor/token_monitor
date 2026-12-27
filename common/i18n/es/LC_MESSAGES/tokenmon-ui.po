@@ -1553,3 +1553,6 @@ msgstr "En la barra de menús se muestran como máximo cuatro gráficos de barra
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot usa su cuenta de Cursor."
+
+msgid "{} this month"
+msgstr "{} este mes"

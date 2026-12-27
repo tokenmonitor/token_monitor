@@ -1553,3 +1553,6 @@ msgstr "Na lište ponúk sa zobrazia najviac štyri stĺpcové grafy."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot používa váš účet Cursor."
+
+msgid "{} this month"
+msgstr "{} tento mesiac"

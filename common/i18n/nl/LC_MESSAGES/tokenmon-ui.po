@@ -1553,3 +1553,6 @@ msgstr "De menubalk toont hoogstens vier staafdiagrammen."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot gebruikt uw Cursor-account."
+
+msgid "{} this month"
+msgstr "{} deze maand"

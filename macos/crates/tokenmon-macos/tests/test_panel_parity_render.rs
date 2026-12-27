@@ -161,6 +161,7 @@ fn a_provider_panel_renders_at_2x_for_parity_review() {
     let visible = [ProviderId::Grok, ProviderId::Grokbot, ProviderId::Claude];
 
     let grok_snapshot = GrokSnapshotInput {
+        pool_shares: None,
         saved_resets: None,
         used_percent: 22.0,
         resets_at: Some(at(2026, 12, 3, 11, 57)),
@@ -274,6 +275,7 @@ fn a_provider_panel_renders_at_2x_for_parity_review() {
     }
 
     let card = |provider: ProviderId, percent: f64, resets: DateTime<Utc>| OverviewCardInput {
+        shared_pool: false,
         provider,
         has_snapshot: true,
         percent: Some(percent),

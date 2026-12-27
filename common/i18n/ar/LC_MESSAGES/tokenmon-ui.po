@@ -1553,3 +1553,6 @@ msgstr "تظهر في شريط القوائم أربعة مخططات شريطي
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "يستخدم Grok Bot حساب Cursor الخاص بك."
+
+msgid "{} this month"
+msgstr "{} هذا الشهر"

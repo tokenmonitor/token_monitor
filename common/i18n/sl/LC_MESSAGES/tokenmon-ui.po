@@ -1553,3 +1553,6 @@ msgstr "V menijski vrstici so prikazani največ štirje stolpčni grafikoni."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot uporablja vaš račun Cursor."
+
+msgid "{} this month"
+msgstr "{} ta mesec"

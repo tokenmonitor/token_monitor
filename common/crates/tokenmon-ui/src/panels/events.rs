@@ -149,6 +149,18 @@ pub fn connect_grok(w: &ui::GrokVm<'_>, handler: &PanelHandler) {
     common!(w, handler);
     auth!(w, handler, ProviderId::Grok, ProviderId::Grok);
     weeks!(w, handler, ProviderId::Grok);
+    // A shared pool is read through Cursor's session, and its chart pages as
+    // the combined tab's.
+    let h = handler.clone();
+    w.on_pool_sign_in(move || h(PanelEvent::SignIn(ProviderId::Cursor)));
+    let h = handler.clone();
+    w.on_pool_sign_in_again(move || h(PanelEvent::SignInAgain(ProviderId::Cursor)));
+    let h = handler.clone();
+    w.on_pool_sign_out(move || h(PanelEvent::SignOut(ProviderId::Cursor)));
+    let h = handler.clone();
+    w.on_pool_previous_week(move || h(PanelEvent::PreviousPeriod(ProviderId::GrokAll)));
+    let h = handler.clone();
+    w.on_pool_next_week(move || h(PanelEvent::NextPeriod(ProviderId::GrokAll)));
     let h = handler.clone();
     w.on_manage_resets(move || h(PanelEvent::ManageResets(ProviderId::Grok)));
 }

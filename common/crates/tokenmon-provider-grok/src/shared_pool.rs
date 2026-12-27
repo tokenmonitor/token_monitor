@@ -32,15 +32,14 @@ impl PoolProduct {
 
     /// Colour in the combined split and chart.
     pub fn color(self) -> Srgb {
-        let product = |color: ProductColor| {
-            let (r, g, b) = color.srgb();
-            Srgb::rgb(r, g, b)
-        };
         match self {
-            Self::Chat => product(ProductColor::Chat),
-            Self::Bot => Srgb::rgb(0.40, 0.55, 0.82),
-            Self::Build => product(ProductColor::Build),
-            Self::Other => product(ProductColor::Other),
+            Self::Chat => Srgb::POOL_GROK,
+            Self::Bot => Srgb::POOL_BOT,
+            Self::Build => Srgb::POOL_BUILD,
+            Self::Other => {
+                let (r, g, b) = ProductColor::Other.srgb();
+                Srgb::rgb(r, g, b)
+            }
         }
     }
 }

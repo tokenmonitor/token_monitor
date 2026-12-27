@@ -127,6 +127,7 @@ fn claude_windows_map_with_fallback_reset() {
 #[test]
 fn grok_and_grokbot_are_weekly() {
     let grok = SnapshotView::Grok(Some(GrokSnapshotInput {
+        pool_shares: None,
         used_percent: 12.0,
         resets_at: Some(at(20)),
         breakdown_products: vec![],
@@ -164,6 +165,7 @@ fn cursor_pools_are_named_when_several() {
     };
     let input = |pools| {
         SnapshotView::Cursor(Some(CursorSnapshotInput {
+            pool_cost: None,
             plan_name: "Pro".to_owned(),
             pools,
             resets_at: Some(at(22)),
@@ -648,6 +650,7 @@ fn view_days_reads_every_providers_chart() {
     let b = || Some(daily(vec![day(14, 1.0, None)]));
     let views = [
         SnapshotView::Grok(Some(GrokSnapshotInput {
+            pool_shares: None,
             used_percent: 1.0,
             resets_at: None,
             breakdown_products: vec![],
@@ -663,6 +666,7 @@ fn view_days_reads_every_providers_chart() {
             daily: b(),
         })),
         SnapshotView::Cursor(Some(CursorSnapshotInput {
+            pool_cost: None,
             plan_name: String::new(),
             pools: vec![],
             resets_at: None,

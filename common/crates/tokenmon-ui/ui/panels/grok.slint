@@ -1,5 +1,6 @@
-import { PanelHeader, PoolCard, DailyCard, BreakdownCard, FooterBlock, MessageBlock } from "parts.slint";
-import { TrackData, DailyData, FooterData, HeaderData, BreakdownData } from "types.slint";
+import { PanelHeader, PoolCard, PoolSplitCard, DailyCard, BreakdownCard, FooterBlock, MessageBlock } from "parts.slint";
+import { MetricStatGrid } from "../components/kit.slint";
+import { TrackData, DailyData, FooterData, HeaderData, BreakdownData, PoolSplitData, MetricItem } from "types.slint";
 
 /// State and actions of the Grok panel body; the host sets and connects these once.
 export global GrokVm {
@@ -8,6 +9,17 @@ export global GrokVm {
     callback sign-in-again();
     callback sign-out();
     callback manage-resets();
+    // The account shares one pool: sign-in, sign-out and the week arrows act
+    // on the pool through the callbacks below.
+    in property <bool> pooled;
+    callback pool-sign-in();
+    callback pool-sign-in-again();
+    callback pool-sign-out();
+    callback pool-previous-week();
+    callback pool-next-week();
+    in property <PoolSplitData> split;
+    in property <bool> has-metrics;
+    in property <[MetricItem]> metrics;
     in property <HeaderData> header;
     in property <bool> has-usage;
     in property <string> message;
@@ -30,23 +42,29 @@ export component GrokBody inherits VerticalLayout {
     if !GrokVm.has-usage: MessageBlock {
         text: GrokVm.message;
         button: GrokVm.button;
-        clicked => { GrokVm.sign-in(); }
+        clicked => { if GrokVm.pooled { GrokVm.pool-sign-in(); } else { GrokVm.sign-in(); } }
     }
     if GrokVm.has-usage: PoolCard {
         title: GrokVm.pool-title;
         trailing: GrokVm.pool-used;
         tracks: GrokVm.tracks;
     }
+    if GrokVm.has-usage && GrokVm.split.present: PoolSplitCard { data: GrokVm.split; }
     if GrokVm.has-usage && GrokVm.breakdown.present: BreakdownCard { data: GrokVm.breakdown; }
     if GrokVm.has-usage && GrokVm.daily.present: DailyCard {
         data: GrokVm.daily;
-        previous-week => { GrokVm.previous-week(); }
-        next-week => { GrokVm.next-week(); }
+        previous-week => {
+            if GrokVm.pooled { GrokVm.pool-previous-week(); } else { GrokVm.previous-week(); }
+        }
+        next-week => { if GrokVm.pooled { GrokVm.pool-next-week(); } else { GrokVm.next-week(); } }
     }
+    if GrokVm.has-usage && GrokVm.has-metrics: MetricStatGrid { items: GrokVm.metrics; }
     if GrokVm.has-usage: FooterBlock {
         data: GrokVm.footer;
-        sign-in-again => { GrokVm.sign-in-again(); }
-        sign-out => { GrokVm.sign-out(); }
+        sign-in-again => {
+            if GrokVm.pooled { GrokVm.pool-sign-in-again(); } else { GrokVm.sign-in-again(); }
+        }
+        sign-out => { if GrokVm.pooled { GrokVm.pool-sign-out(); } else { GrokVm.sign-out(); } }
         manage-resets => { GrokVm.manage-resets(); }
     }
 }

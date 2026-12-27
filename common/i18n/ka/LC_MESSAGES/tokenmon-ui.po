@@ -1553,3 +1553,6 @@ msgstr "მენიუს ზოლში ჩანს არაუმეტე
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot იყენებს თქვენს Cursor ანგარიშს."
+
+msgid "{} this month"
+msgstr "{} ამ თვეში"

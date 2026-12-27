@@ -1553,3 +1553,6 @@ msgstr "Menyu satrida ko‘pi bilan to‘rtta ustunli diagramma ko‘rsatiladi."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot Cursor hisobingizdan foydalanadi."
+
+msgid "{} this month"
+msgstr "bu oy {}"

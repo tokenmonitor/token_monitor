@@ -154,6 +154,8 @@ pub struct CursorSnapshotInput {
     pub daily: Option<DailyBudgetInput>,
     /// Cost stats.
     pub cost: Option<CursorCostInput>,
+    /// The same figures with Grok Bot's events: the whole shared pool.
+    pub pool_cost: Option<CursorCostInput>,
 }
 
 /// Cursor panel input.
@@ -178,6 +180,19 @@ pub struct CursorUsage {
     pub metrics: Option<MetricGridVm>,
     /// Footer.
     pub footer: FooterVm,
+}
+
+/// The month's spend and token grid of account figures.
+pub(super) fn cost_metrics(c: &CursorCostInput) -> MetricGridVm {
+    MetricGridVm::new(
+        UsageSource::Account,
+        vec![
+            MetricVm::new(&tr!("Monthly spend"), format::usd(c.metered_cycle_usd)),
+            MetricVm::new(&tr!("Total tokens"), format::tokens(c.cycle_tokens)),
+            MetricVm::new(&tr!("Input tokens"), format::tokens(c.cycle_input_tokens)),
+            MetricVm::new(&tr!("Output tokens"), format::tokens(c.cycle_output_tokens)),
+        ],
+    )
 }
 
 /// Builds the Cursor panel.
@@ -211,17 +226,7 @@ pub fn build_cursor(input: &CursorInput, ctx: &PanelContext) -> PanelVm<CursorUs
         })
         .collect();
     // Cursor's cycle figures come from its servers: account-wide, no tag.
-    let metrics = snap.cost.as_ref().map(|c| {
-        MetricGridVm::new(
-            UsageSource::Account,
-            vec![
-                MetricVm::new(&tr!("Monthly spend"), format::usd(c.metered_cycle_usd)),
-                MetricVm::new(&tr!("Total tokens"), format::tokens(c.cycle_tokens)),
-                MetricVm::new(&tr!("Input tokens"), format::tokens(c.cycle_input_tokens)),
-                MetricVm::new(&tr!("Output tokens"), format::tokens(c.cycle_output_tokens)),
-            ],
-        )
-    });
+    let metrics = snap.cost.as_ref().map(cost_metrics);
     PanelVm::with_usage(
         header.with_meta(Some(snap.plan_name.clone())),
         CursorUsage {

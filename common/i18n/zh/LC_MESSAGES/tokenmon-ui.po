@@ -1553,3 +1553,6 @@ msgstr "菜单栏最多显示四个柱状图。"
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot 使用您的 Cursor 账户。"
+
+msgid "{} this month"
+msgstr "本月 {}"

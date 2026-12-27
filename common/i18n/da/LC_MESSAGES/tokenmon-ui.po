@@ -1553,3 +1553,6 @@ msgstr "Menulinjen viser højst fire søjlediagrammer."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot bruger din Cursor-konto."
+
+msgid "{} this month"
+msgstr "{} denne måned"

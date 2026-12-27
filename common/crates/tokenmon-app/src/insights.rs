@@ -13,6 +13,7 @@ use tokenmon_provider_claude::budget::weekly_model_weights;
 use tokenmon_provider_cursor::{CursorSnapshot, CursorUsagePoller};
 use tokenmon_provider_gemini::{GeminiSnapshot, GeminiUsagePoller, WindowKind as GeminiWindow};
 use tokenmon_provider_grok::provider_poller::GrokProviderPoller;
+use tokenmon_provider_grok::shared_pool::{PoolShare, pool_shares};
 use tokenmon_provider_grokbot::GrokbotUsagePoller;
 use tokenmon_provider_opencode::model_name::display_name;
 use tokenmon_provider_opencode::poller::OpenCodeUsagePoller;
@@ -97,6 +98,61 @@ pub fn grok_insight(poller: &Arc<GrokProviderPoller>) -> InsightSource {
         .collect(),
         ..ProviderInsight::default()
     })
+}
+
+/// The shared pool: its split between the products where they are reported,
+/// one weekly reset, and the month's spend of every product.
+pub fn pool_insight(
+    grok: &Arc<GrokProviderPoller>,
+    grokbot: &Arc<GrokbotUsagePoller>,
+    cursor: &Arc<CursorUsagePoller>,
+) -> InsightSource {
+    let (grok, grokbot, cursor) = (Arc::clone(grok), Arc::clone(grokbot), Arc::clone(cursor));
+    Arc::new(move |_, _| {
+        pool_values(
+            grok.usage().snapshot().and_then(|s| pool_shares(&s)),
+            grokbot.snapshot().and_then(|s| s.resets_at),
+            cursor.snapshot().as_ref(),
+        )
+    })
+}
+
+/// [`pool_insight`] of these readings.
+pub fn pool_values(
+    shares: Option<Vec<PoolShare>>,
+    resets_at: Option<DateTime<Utc>>,
+    cursor: Option<&CursorSnapshot>,
+) -> ProviderInsight {
+    let parts: Vec<SplitPart> = shares
+        .unwrap_or_default()
+        .into_iter()
+        .filter(|s| s.percent > 0.0)
+        .map(|s| SplitPart {
+            label: s.product.label().to_owned(),
+            weight: s.percent,
+            color: Some(s.product.color()),
+        })
+        .collect();
+    ProviderInsight {
+        detail: if parts.is_empty() {
+            CardDetail::Single
+        } else {
+            CardDetail::Split(SplitInput {
+                parts,
+                estimated: false,
+            })
+        },
+        spend: cursor
+            .and_then(CursorSnapshot::all_cost_stats)
+            .map(|c| SpendInput {
+                provider: ProviderId::GrokAll,
+                usd: c.metered_cycle_usd,
+                estimated: false,
+            }),
+        resets: reset(ProviderId::GrokAll, ResetWindow::Weekly, resets_at)
+            .into_iter()
+            .collect(),
+    }
 }
 
 /// Grok Bot's weekly reset.

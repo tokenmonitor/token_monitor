@@ -1553,3 +1553,6 @@ msgstr "Menyraden visar högst fyra stapeldiagram."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot använder ditt Cursor-konto."
+
+msgid "{} this month"
+msgstr "{} denna månad"

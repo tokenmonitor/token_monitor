@@ -22,6 +22,7 @@ fn card(p: ProviderId) -> OverviewCardInput {
         has_budget_source: false,
         remaining_usd: None,
         detail: tokenmon_ui::panels::overview::CardDetail::Single,
+        shared_pool: false,
     }
 }
 

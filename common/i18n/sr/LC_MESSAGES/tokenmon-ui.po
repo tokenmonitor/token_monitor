@@ -1553,3 +1553,6 @@ msgstr "На траци менија приказују се највише че
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot користи ваш Cursor налог."
+
+msgid "{} this month"
+msgstr "{} овог месеца"

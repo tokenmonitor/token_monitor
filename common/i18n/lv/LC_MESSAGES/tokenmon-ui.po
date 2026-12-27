@@ -1553,3 +1553,6 @@ msgstr "Izvēļņu joslā tiek rādītas ne vairāk kā četras joslu diagrammas
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot izmanto jūsu Cursor kontu."
+
+msgid "{} this month"
+msgstr "{} šomēnes"

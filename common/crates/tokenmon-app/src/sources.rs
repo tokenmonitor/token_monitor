@@ -177,7 +177,11 @@ pub fn grok_source(poller: &Arc<GrokProviderPoller>) -> ViewSource {
             .iter()
             .map(|p| p.as_str().to_owned())
             .collect();
-        let visible = ProductCatalog::normalize_visible_ids(&ids);
+        let mut visible = ProductCatalog::normalize_visible_ids(&ids);
+        // With a shared pool, Grok Build has its own tab.
+        if q.settings.shared_pool {
+            visible.remove("build");
+        }
         let mut input = GrokSnapshotInput::from_snapshot(&snapshot, &visible, week);
         input.saved_resets = usage.saved_resets();
         SnapshotView::Grok(Some(input))

@@ -1553,3 +1553,6 @@ msgstr "In der Menüleiste erscheinen höchstens vier Balkendiagramme."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot verwendet Ihr Cursor-Konto."
+
+msgid "{} this month"
+msgstr "{} diesen Monat"
