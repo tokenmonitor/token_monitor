@@ -24,6 +24,7 @@ const START_KEYS: [&str; 2] = ["currentPeriodStart", "current_period_start"];
 const RESET_KEYS: [&str; 2] = ["nextResetTimestampUtc", "next_reset_timestamp_utc"];
 const LIMIT_ZERO_KEYS: [&str; 2] = ["includedLimitZero", "included_limit_zero"];
 const NON_ZERO_KEYS: [&str; 2] = ["hasNonZeroIncludedLimit", "has_non_zero_included_limit"];
+const UNIFIED_KEYS: [&str; 2] = ["isUnified", "is_unified"];
 const PLAN_KEYS: [&str; 2] = [
     "includedUsageSuperGrokPlan",
     "included_usage_super_grok_plan",
@@ -128,13 +129,15 @@ pub fn parse_usage_status(
     let percent = percent_of(&root)?;
     let has_included_allowance =
         !first_bool(&root, &LIMIT_ZERO_KEYS, false) && first_bool(&root, &NON_ZERO_KEYS, true);
+    let resets_at = first_date(&root, &RESET_KEYS);
     Ok(GrokbotSnapshot {
         fetched_at,
         used_percent: Percent::clamp(percent),
         period_start: first_date(&root, &START_KEYS),
-        resets_at: first_date(&root, &RESET_KEYS),
+        resets_at,
         entitlement: entitlement(&root),
         account_email: account_email.map(str::to_owned),
         has_included_allowance,
+        is_unified: resets_at.is_some() && first_bool(&root, &UNIFIED_KEYS, false),
     })
 }

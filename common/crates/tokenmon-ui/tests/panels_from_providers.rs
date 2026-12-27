@@ -77,6 +77,7 @@ fn test_grokbot_snapshot_maps_pool() {
         entitlement: GrokbotEntitlement::Cursor,
         account_email: None,
         has_included_allowance: true,
+        is_unified: false,
     };
     let input = GrokbotSnapshotInput::from_snapshot(&snap, &Calendar::utc(), None);
     assert_eq!(input.pool_name, "Weekly");
