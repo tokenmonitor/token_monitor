@@ -1553,3 +1553,6 @@ msgstr "Valikkorivillä näkyy enintään neljä pylväskaaviota."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot käyttää Cursor-tiliäsi."
+
+msgid "{} this month"
+msgstr "{} tässä kuussa"

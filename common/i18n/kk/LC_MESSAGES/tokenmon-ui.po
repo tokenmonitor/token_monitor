@@ -1553,3 +1553,6 @@ msgstr "Мәзір жолағында ең көбі төрт бағанды ди
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot сіздің Cursor тіркелгіңізді пайдаланады."
+
+msgid "{} this month"
+msgstr "осы айда {}"

@@ -1553,3 +1553,6 @@ msgstr "Në shiritin e menysë shfaqen më së shumti katër grafikë me shtylla
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot përdor llogarinë tuaj Cursor."
+
+msgid "{} this month"
+msgstr "{} këtë muaj"

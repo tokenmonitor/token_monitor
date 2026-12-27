@@ -1553,3 +1553,6 @@ msgstr "Στη γραμμή μενού εμφανίζονται έως τέσσ�
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Το Grok Bot χρησιμοποιεί τον λογαριασμό σας Cursor."
+
+msgid "{} this month"
+msgstr "{} αυτόν τον μήνα"

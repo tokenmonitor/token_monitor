@@ -1553,3 +1553,6 @@ msgstr "แถบเมนูแสดงกราฟแท่งได้สู
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot ใช้บัญชี Cursor ของคุณ"
+
+msgid "{} this month"
+msgstr "เดือนนี้ {}"

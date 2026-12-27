@@ -1553,3 +1553,6 @@ msgstr "Meniu juostoje rodomos daugiausia keturios stulpelinės diagramos."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot naudoja jūsų Cursor paskyrą."
+
+msgid "{} this month"
+msgstr "{} šį mėnesį"

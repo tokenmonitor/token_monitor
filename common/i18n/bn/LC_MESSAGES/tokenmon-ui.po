@@ -1553,3 +1553,6 @@ msgstr "মেনু বারে সর্বোচ্চ চারটি ব�
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot আপনার Cursor অ্যাকাউন্ট ব্যবহার করে।"
+
+msgid "{} this month"
+msgstr "এই মাসে {}"

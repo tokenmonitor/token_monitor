@@ -39,6 +39,7 @@ fn card(provider: ProviderId, detail: CardDetail) -> OverviewCardInput {
         has_budget_source: false,
         remaining_usd: None,
         detail,
+        shared_pool: false,
     }
 }
 

@@ -2,6 +2,7 @@
 //! sections 4.4-4.5): provider cards and the hourly "Usage Today" chart.
 
 use chrono::{DateTime, Duration, FixedOffset, NaiveDate, Timelike, Utc};
+use tokenmon_core::settings::pool_provider_name;
 use tokenmon_core::usage::UsageSource;
 use tokenmon_core::{ProviderId, Srgb, tr, tr_noop};
 
@@ -72,6 +73,8 @@ pub struct OverviewCardInput {
     pub remaining_usd: Option<f64>,
     /// How the card draws its usage.
     pub detail: CardDetail,
+    /// The account draws Grok, Grok Bot and Grok Build from one pool.
+    pub shared_pool: bool,
 }
 
 /// A rendered Overview provider card.
@@ -122,7 +125,18 @@ fn meta(p: ProviderId) -> &'static str {
 pub fn build_card(c: &OverviewCardInput, ctx: &PanelContext) -> OverviewCardVm {
     let p = c.provider;
     let percent = c.percent.unwrap_or(0.0);
+    let pooled = c.shared_pool && p.is_in_shared_pool();
     let (sign_in, sign_out) = match p {
+        // Every card of a shared pool reads it through Cursor's session.
+        _ if pooled => (
+            (c.needs_sign_in && !c.has_snapshot).then(|| {
+                (
+                    tr!("Sign In to {}…", ProviderId::Cursor.display_name()),
+                    CardAction::OpenSignIn(ProviderId::Cursor),
+                )
+            }),
+            (!c.needs_sign_in).then_some(ProviderId::Cursor),
+        ),
         ProviderId::Grok => (
             (!c.signed_in || c.needs_sign_in).then(|| {
                 (
@@ -167,7 +181,8 @@ pub fn build_card(c: &OverviewCardInput, ctx: &PanelContext) -> OverviewCardVm {
             (!c.needs_sign_in).then_some(p),
         ),
     };
-    let no_data = tr!("No {} data yet", p.display_name());
+    let name = pool_provider_name(p, c.shared_pool);
+    let no_data = tr!("No {} data yet", name);
     let caption = if percent >= 100.0 {
         ctx.limit_reset_caption(c.reset_at, percent)
     } else if p == ProviderId::OpenRouter {
@@ -197,6 +212,8 @@ pub fn build_card(c: &OverviewCardInput, ctx: &PanelContext) -> OverviewCardVm {
     };
     let color = if p == ProviderId::OpenCode {
         PURPLE
+    } else if pooled && p == ProviderId::Cursor {
+        Srgb::POOL_BUILD.with_alpha(Srgb::PANEL_ACCENT_ALPHA)
     } else {
         p.panel_accent()
     };
@@ -225,8 +242,12 @@ pub fn build_card(c: &OverviewCardInput, ctx: &PanelContext) -> OverviewCardVm {
     };
     OverviewCardVm {
         provider: p,
-        title: p.display_name().to_owned(),
-        meta: meta(p),
+        title: name.to_owned(),
+        meta: if pooled {
+            tr_noop!("— Weekly")
+        } else {
+            meta(p)
+        },
         used_text,
         fraction: format::clamp_percent(percent) / 100.0,
         color,
@@ -292,6 +313,17 @@ impl HourSeries {
         }
     }
 
+    /// Title and colour on the chart of a shared pool, whose products have
+    /// their own names and colours.
+    fn pooled(self) -> (&'static str, Srgb) {
+        let product = |color: Srgb| color.with_alpha(Srgb::PANEL_ACCENT_ALPHA);
+        match self {
+            Self::Grokbot => ("Grok Bot", product(Srgb::POOL_BOT)),
+            Self::Cursor => (self.title(), product(Srgb::POOL_BUILD)),
+            other => (other.title(), other.color()),
+        }
+    }
+
     /// Where this series' tokens were counted: OpenCode's from `opencode.db`
     /// and Claude's from the transcripts, both on this PC; Grok's, Grokbot's
     /// and Cursor's are the account's.
@@ -323,7 +355,12 @@ pub struct HourActivityInput {
 /// `Go 1.20% of weekly share · 3.4M tokens on this PC` when the tokens were
 /// counted on this computer.
 pub fn segment_help(a: &HourActivityInput) -> String {
-    let (title, percent) = (a.series.title(), format!("{:.2}", a.quota_percent));
+    help(a, a.series.title())
+}
+
+/// [`segment_help`] under the series name `title`.
+fn help(a: &HourActivityInput, title: &str) -> String {
+    let percent = format!("{:.2}", a.quota_percent);
     let quota = match a.series {
         HourSeries::Grok | HourSeries::Grokbot => tr!("{} {}% of weekly", title, percent),
         HourSeries::Claude => tr!("{} {}% of 5-hour window", title, percent),
@@ -476,6 +513,21 @@ pub fn hour_label(hour: u32) -> String {
 
 /// Builds the hourly chart from 24 hours of per-series activity.
 pub fn build_hourly_chart(hours: &[Vec<HourActivityInput>], is_today: bool) -> HourlyChartVm {
+    hourly_chart(hours, is_today, false)
+}
+
+fn hourly_chart(
+    hours: &[Vec<HourActivityInput>],
+    is_today: bool,
+    shared_pool: bool,
+) -> HourlyChartVm {
+    let look = |series: HourSeries| {
+        if shared_pool {
+            series.pooled()
+        } else {
+            (series.title(), series.color())
+        }
+    };
     let total = |h: &[HourActivityInput]| h.iter().map(|a| a.quota_percent.max(0.0)).sum::<f64>();
     let active: Vec<u32> = hours
         .iter()
@@ -516,7 +568,7 @@ pub fn build_hourly_chart(hours: &[Vec<HourActivityInput>], is_today: bool) -> H
             );
             let tooltip = ordered
                 .iter()
-                .map(|a| segment_help(a))
+                .map(|a| help(a, look(a.series).0))
                 .collect::<Vec<_>>()
                 .join(" · ");
             HourColumnVm {
@@ -527,7 +579,7 @@ pub fn build_hourly_chart(hours: &[Vec<HourActivityInput>], is_today: bool) -> H
                     .zip(heights)
                     .map(|(a, height)| HourSegmentVm {
                         height,
-                        color: a.series.color(),
+                        color: look(a.series).1,
                     })
                     .collect(),
                 tooltip: format!("{}: {tooltip}", hour_label(hour)),
@@ -545,8 +597,8 @@ pub fn build_hourly_chart(hours: &[Vec<HourActivityInput>], is_today: bool) -> H
             })
         })
         .map(|s| LegendVm {
-            title: s.title(),
-            color: s.color(),
+            title: look(*s).0,
+            color: look(*s).1,
         })
         .collect();
     HourlyChartVm {
@@ -645,6 +697,16 @@ pub fn build_overview(input: &OverviewInput, ctx: &PanelContext) -> OverviewPane
     let d = &input.daily;
     let date = ctx.today() + Duration::days(i64::from(d.day_offset));
     let back = can_go_back(date, d.earliest_day);
+    let shared_pool = input.cards.iter().any(|c| c.shared_pool);
+    let mut spend = top_providers(&input.spend);
+    if shared_pool {
+        for row in spend
+            .iter_mut()
+            .filter(|r| r.provider == ProviderId::Cursor)
+        {
+            row.color = Srgb::POOL_BUILD.with_alpha(Srgb::PANEL_ACCENT_ALPHA);
+        }
+    }
     OverviewPanelVm {
         title: "TokenMon",
         version_text: format!("v{}", input.version.as_deref().unwrap_or("1.0.0")),
@@ -654,9 +716,9 @@ pub fn build_overview(input: &OverviewInput, ctx: &PanelContext) -> OverviewPane
             has_navigation: back || d.day_offset < 0,
             can_go_back: back,
             can_go_forward: d.day_offset < 0,
-            chart: build_hourly_chart(&d.hours, d.day_offset == 0),
+            chart: hourly_chart(&d.hours, d.day_offset == 0, shared_pool),
         },
-        top_providers: top_providers(&input.spend),
+        top_providers: spend,
         next_resets: next_resets(&input.resets, ctx),
     }
 }

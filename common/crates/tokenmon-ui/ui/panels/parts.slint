@@ -1,7 +1,7 @@
 // Panel building blocks composed from the ws-ui-kit components. Every string
 // is decided in Rust (src/panels); these only lay out what they are given.
 import { Theme, Typo, PanelMetrics, PanelCard, PanelSectionHeader, DigitText, SlimUsageTrack, SegmentedUsageBar, UsageLegendChip, MetricStatGrid, ProviderHeaderRow, StaleDataCaption, CollapsibleSectionHeader, SourceTag, DailyBudgetBars, HoverOverlay, Logos } from "../components/kit.slint";
-import { TrackData, ModelsData, DailyData, FooterData, HeaderData, BreakdownData } from "types.slint";
+import { TrackData, ModelsData, DailyData, FooterData, HeaderData, BreakdownData, PoolSplitData } from "types.slint";
 
 /// Plain 12pt caption (secondary, or warning orange).
 export component Caption inherits Text {
@@ -173,6 +173,55 @@ export component BreakdownCard inherits PanelCard {
     in property <BreakdownData> data;
     PanelSectionHeader { title: @tr("Usage Breakdown"); }
     SplitBar { data: root.data; }
+}
+
+/// Usage Breakdown of a shared pool: the stacked bar, then each product with
+/// what its share is made of.
+export component PoolSplitCard inherits PanelCard {
+    in property <PoolSplitData> data;
+    PanelSectionHeader { title: @tr("Usage Breakdown"); }
+    SegmentedUsageBar { segments: root.data.segments; }
+    for group in root.data.groups: VerticalLayout {
+        spacing: 3px;
+        VerticalLayout {
+            padding-bottom: 5px;
+            Rectangle { height: 1px; background: Theme.separator; }
+        }
+        HorizontalLayout {
+            spacing: 6px;
+            Rectangle {
+                width: 7px;
+                height: 7px;
+                y: (parent.height - 7px) / 2;
+                border-radius: 3.5px;
+                background: group.color;
+            }
+            DigitText { text: group.title; horizontal-stretch: 1; }
+            DigitText { text: group.value; }
+        }
+        if group.items.length > 0: HorizontalLayout {
+            padding-left: 13px;
+            spacing: 14px;
+            alignment: start;
+            for item in group.items: HorizontalLayout {
+                spacing: 5px;
+                Rectangle {
+                    width: 7px;
+                    height: 7px;
+                    y: (parent.height - 7px) / 2;
+                    border-radius: 3.5px;
+                    background: item.color;
+                }
+                Text {
+                    text: item.text;
+                    font-family: Typo.family;
+                    letter-spacing: Typo.tracking(self.font-size, self.font-weight);
+                    font-size: Typo.caption-size;
+                    color: Theme.secondary;
+                }
+            }
+        }
+    }
 }
 
 /// Pool header row plus tracks: "Usage Pool Weekly ........ 36% Used".

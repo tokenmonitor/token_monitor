@@ -1553,3 +1553,6 @@ msgstr "Bar menu memaparkan paling banyak empat graf bar."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot menggunakan akaun Cursor anda."
+
+msgid "{} this month"
+msgstr "{} bulan ini"

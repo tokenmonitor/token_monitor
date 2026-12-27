@@ -25,6 +25,27 @@ export struct BreakdownData {
     chips-height: length,
 }
 
+/// One line under a product of the shared pool: "Chat 4%".
+export struct SplitItemData {
+    color: color,
+    text: string,
+}
+
+/// One product of the shared pool's split.
+export struct SplitProductData {
+    color: color,
+    title: string,
+    value: string,
+    items: [SplitItemData],
+}
+
+/// The shared pool's split: the stacked bar, then a block per product.
+export struct PoolSplitData {
+    present: bool,
+    segments: [BarSegment],
+    groups: [SplitProductData],
+}
+
 export struct TrackData {
     label: string,
     show-label: bool,

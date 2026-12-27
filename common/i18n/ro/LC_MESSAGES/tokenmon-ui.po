@@ -1553,3 +1553,6 @@ msgstr "În bara de meniu apar cel mult patru grafice cu bare."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot folosește contul dvs. Cursor."
+
+msgid "{} this month"
+msgstr "{} luna aceasta"

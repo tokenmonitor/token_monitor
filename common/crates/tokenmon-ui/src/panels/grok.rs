@@ -3,12 +3,14 @@
 use chrono::{DateTime, Utc};
 use tokenmon_core::usage::SavedResets;
 use tokenmon_core::{ProviderId, Srgb, tr, tr_noop};
+use tokenmon_provider_grok::shared_pool::PoolShare;
 
 use super::common::{
-    DailyBudgetInput, DailyBudgetVm, FooterVm, HeaderVm, PanelContext, PanelKind, PanelVm,
-    ProviderStatus, SignInAction, TrackVm, build_daily_budget, geometry, waiting_message,
+    DailyBudgetInput, DailyBudgetVm, FooterVm, HeaderVm, MetricGridVm, PanelContext, PanelKind,
+    PanelVm, ProviderStatus, SignInAction, TrackVm, build_daily_budget, geometry, waiting_message,
 };
 use super::format;
+use super::shared_pool::PoolSplitVm;
 use crate::kit::breakdown::{BreakdownCardVm, BreakdownItem, build_card};
 
 /// A Grok product percentage (already filtered by the visibility settings).
@@ -36,6 +38,8 @@ pub struct GrokSnapshotInput {
     pub week: Option<DailyBudgetInput>,
     /// Saved SuperGrok limit resets (loaded by the poller, not the snapshot).
     pub saved_resets: Option<SavedResets>,
+    /// The products' shares of a shared pool, when reported.
+    pub pool_shares: Option<Vec<PoolShare>>,
 }
 
 /// Grok panel input.
@@ -52,6 +56,9 @@ pub struct GrokInput {
 /// Grok usage body.
 #[derive(Debug, Clone, PartialEq)]
 pub struct GrokUsage {
+    /// The account's shared pool: sign-in, sign-out and the week arrows act on
+    /// the pool.
+    pub pooled: bool,
     /// `Usage Pool Weekly`.
     pub pool_title: String,
     /// `N% Used`.
@@ -63,6 +70,10 @@ pub struct GrokUsage {
     pub breakdown: Option<BreakdownCardVm>,
     /// Daily chart.
     pub daily: Option<DailyBudgetVm>,
+    /// The pool's split between the products.
+    pub split: Option<PoolSplitVm>,
+    /// The month's spend and tokens.
+    pub metrics: Option<MetricGridVm>,
     /// Footer controls.
     pub footer: FooterVm,
 }
@@ -127,6 +138,9 @@ pub fn build(input: &GrokInput, ctx: &PanelContext) -> PanelVm<GrokUsage> {
     PanelVm::with_usage(
         header,
         GrokUsage {
+            pooled: false,
+            split: None,
+            metrics: None,
             pool_title: tr!("Usage Pool Weekly"),
             pool_used_text: format::percent_used(snap.used_percent),
             track,

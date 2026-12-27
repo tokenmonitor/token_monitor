@@ -1553,3 +1553,6 @@ msgstr "Menüüribal kuvatakse kuni neli tulpdiagrammi."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot kasutab teie Cursori kontot."
+
+msgid "{} this month"
+msgstr "{} sel kuul"

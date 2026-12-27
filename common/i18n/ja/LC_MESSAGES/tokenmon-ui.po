@@ -1553,3 +1553,6 @@ msgstr "メニューバーに表示できる棒グラフは 4 つまでです。
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot は Cursor アカウントを使用します。"
+
+msgid "{} this month"
+msgstr "今月 {}"

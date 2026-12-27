@@ -29,6 +29,8 @@ use slint::platform::{Platform, WindowAdapter};
 use slint::{ComponentHandle, PhysicalSize, Rgb8Pixel};
 use tokenmon_core::usage::PaceHeadroom;
 use tokenmon_core::{AppTheme, ProviderId, Srgb};
+use tokenmon_provider_grok::shared_pool::{PoolProduct, PoolShare};
+use tokenmon_ui::kit::breakdown::BreakdownItem;
 use tokenmon_ui::panels::bridge::*;
 use tokenmon_ui::panels::claude_chatgpt::*;
 use tokenmon_ui::panels::common::*;
@@ -37,9 +39,13 @@ use tokenmon_ui::panels::gemini::{
 };
 use tokenmon_ui::panels::grok::{self, GrokInput, GrokSnapshotInput, ProductInput};
 use tokenmon_ui::panels::grokbot_cursor::*;
+use tokenmon_ui::panels::insights::{ResetInput, ResetWindow, SpendInput, SplitInput, SplitPart};
 use tokenmon_ui::panels::opencode_openrouter::*;
 use tokenmon_ui::panels::overview::*;
-use tokenmon_ui::panels::switcher::build_switcher;
+use tokenmon_ui::panels::shared_pool::{
+    PoolBuildInput, PoolInput, PoolTabInput, build_pool_build, build_pool_tab,
+};
+use tokenmon_ui::panels::switcher::{build_switcher, name_pool_tabs};
 use tokenmon_ui::panels::ui;
 
 /// Registers the bundled Inter fonts so text renders the same everywhere.
@@ -224,6 +230,7 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
 
     // Grok
     let gsnap = GrokSnapshotInput {
+        pool_shares: None,
         saved_resets: None,
         used_percent: 36.0,
         resets_at: Some(at(2026, 7, 16, 20, 25)),
@@ -403,6 +410,7 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
 
     // Cursor
     let csnap = CursorSnapshotInput {
+        pool_cost: None,
         plan_name: "Grok Build Ultra".into(),
         pools: vec![
             CursorPoolInput {
@@ -844,6 +852,7 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
             has_budget_source: false,
             remaining_usd: None,
             detail: tokenmon_ui::panels::overview::CardDetail::Single,
+            shared_pool: false,
         })
         .collect();
     cards[0].has_snapshot = true;
@@ -964,6 +973,195 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
         check_and_save("overview_comparisons", &buf, h);
         count += 1;
     }
+    count += render_shared_pool(last);
     win(&ui::PanelWindow::new().unwrap(), "unused");
-    assert!(count == 32, "expected the full scenario table, ran {count}");
+    assert!(count == 38, "expected the full scenario table, ran {count}");
+}
+/// The panels of an account on one shared pool: the combined tab with and
+/// without a split, Grok Chat, Grok Bot, Grok Build and the All tab. Every
+/// figure is made up.
+fn render_shared_pool(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) -> usize {
+    let c = ctx();
+    let visible = [
+        ProviderId::GrokAll,
+        ProviderId::Grok,
+        ProviderId::Grokbot,
+        ProviderId::Cursor,
+        ProviderId::Claude,
+    ];
+    let tabs = |selected| tab_rows(&name_pool_tabs(build_switcher(&visible, selected), true));
+    let resets_at = Some(at(2026, 7, 16, 20, 25));
+    let cost = |usd, total: u64| CursorCostInput {
+        metered_cycle_usd: usd,
+        cycle_tokens: total,
+        cycle_input_tokens: total / 30,
+        cycle_output_tokens: total / 90,
+    };
+    let share = |product, percent| PoolShare { product, percent };
+    let item = |label: &str, amount, color| BreakdownItem {
+        id: label.into(),
+        label: label.into(),
+        color,
+        amount,
+        value_text: None,
+    };
+    let pool = PoolInput {
+        used_percent: 48.0,
+        resets_at,
+        daily: days(),
+    };
+    let combined = PoolTabInput {
+        tab: ProviderId::GrokAll,
+        name: "Grok",
+        status: status(),
+        pool: Some(pool.clone()),
+        chat_products: vec![product("Chat", 4.0), product("Imagine", 2.0)],
+        saved_resets: None,
+        shares: Some(vec![
+            share(PoolProduct::Build, 14.0),
+            share(PoolProduct::Chat, 7.0),
+            share(PoolProduct::Bot, 27.0),
+        ]),
+        bot_items: vec![
+            item("You", 15.0, Srgb::rgb(0.38, 0.42, 0.50)),
+            item("Routines", 7.0, Srgb::rgb(0.40, 0.56, 0.82)),
+            item("Bot to Bot", 5.0, Srgb::rgb(0.42, 0.68, 0.70)),
+        ],
+        build_cost: Some(cost(7.2, 9_400_000)),
+        total_cost: Some(cost(18.4, 38_600_000)),
+    };
+    let chat = PoolTabInput {
+        tab: ProviderId::Grok,
+        name: "Grok Chat",
+        ..combined.clone()
+    };
+    let unsplit = PoolTabInput {
+        shares: None,
+        ..combined.clone()
+    };
+    let mut count = 0;
+    for (name, input) in [
+        ("pool_all_split", combined),
+        ("pool_all", unsplit),
+        ("pool_chat", chat),
+    ] {
+        let w = ui::PanelWindow::new().unwrap();
+        w.set_selected(ui::ProviderTab::Grok);
+        font!(w);
+        w.set_tabs(tabs(input.tab));
+        apply_grok(&w.global::<ui::GrokVm>(), &build_pool_tab(&input, &c));
+        let (buf, h) = render(&w, last, |w| w.get_content_height());
+        check_and_save(name, &buf, h);
+        count += 1;
+    }
+
+    {
+        let input = PoolBuildInput {
+            name: "Grok Build",
+            status: status(),
+            pool: Some(pool.clone()),
+            cost: Some(cost(7.2, 9_400_000)),
+        };
+        let w = ui::PanelWindow::new().unwrap();
+        w.set_selected(ui::ProviderTab::Cursor);
+        font!(w);
+        w.set_tabs(tabs(ProviderId::Cursor));
+        apply_cursor(&w.global::<ui::CursorVm>(), &build_pool_build(&input, &c));
+        let (buf, h) = render(&w, last, |w| w.get_content_height());
+        check_and_save("pool_build", &buf, h);
+        count += 1;
+    }
+
+    {
+        let input = GrokbotInput {
+            status: status(),
+            snapshot: Some(GrokbotSnapshotInput {
+                pool_name: "Weekly".into(),
+                used_percent: 48.0,
+                has_included_allowance: true,
+                resets_at,
+                breakdown: Some(breakdown_items()),
+                daily: days(),
+            }),
+        };
+        let mut panel = build_grokbot(&input, &c);
+        panel.header.title = "Grok Bot".into();
+        let w = ui::PanelWindow::new().unwrap();
+        w.set_selected(ui::ProviderTab::Grokbot);
+        font!(w);
+        w.set_tabs(tabs(ProviderId::Grokbot));
+        apply_grokbot(&w.global::<ui::GrokbotVm>(), &panel);
+        let (buf, h) = render(&w, last, |w| w.get_content_height());
+        check_and_save("pool_bot", &buf, h);
+        count += 1;
+    }
+
+    {
+        let card = |provider, percent, detail| OverviewCardInput {
+            provider,
+            has_snapshot: true,
+            percent: Some(percent),
+            reset_at: resets_at,
+            signed_in: true,
+            needs_sign_in: false,
+            key_usage_usd: None,
+            has_budget_source: false,
+            remaining_usd: None,
+            detail,
+            shared_pool: true,
+        };
+        let split = CardDetail::Split(SplitInput {
+            parts: [
+                (PoolProduct::Chat, 7.0),
+                (PoolProduct::Bot, 27.0),
+                (PoolProduct::Build, 14.0),
+            ]
+            .map(|(p, weight)| SplitPart {
+                label: p.label().into(),
+                weight,
+                color: Some(p.color()),
+            })
+            .to_vec(),
+            estimated: false,
+        });
+        let activity = |series| HourActivityInput {
+            series,
+            quota_percent: 2.0,
+            tokens: Some(1000),
+        };
+        let mut hours = vec![Vec::new(); 24];
+        hours[9] = vec![activity(HourSeries::Grok), activity(HourSeries::Grokbot)];
+        hours[11] = vec![activity(HourSeries::Cursor)];
+        let input = OverviewInput {
+            version: Some("1.10.1".into()),
+            cards: vec![
+                card(ProviderId::GrokAll, 48.0, split),
+                card(ProviderId::Claude, 38.0, CardDetail::Single),
+            ],
+            daily: OverviewDailyInput {
+                day_offset: 0,
+                hours,
+                earliest_day: None,
+            },
+            spend: vec![SpendInput {
+                provider: ProviderId::GrokAll,
+                usd: 18.4,
+                estimated: false,
+            }],
+            resets: vec![ResetInput {
+                provider: ProviderId::GrokAll,
+                window: ResetWindow::Weekly,
+                at: c.now + chrono::Duration::hours(97),
+            }],
+        };
+        let w = ui::PanelWindow::new().unwrap();
+        w.set_selected(ui::ProviderTab::Overview);
+        font!(w);
+        w.set_tabs(tabs(ProviderId::Overview));
+        apply_overview(&w.global::<ui::OverviewVm>(), &build_overview(&input, &c));
+        let (buf, h) = render(&w, last, |w| w.get_content_height());
+        check_and_save("pool_overview", &buf, h);
+        count += 1;
+    }
+    count
 }

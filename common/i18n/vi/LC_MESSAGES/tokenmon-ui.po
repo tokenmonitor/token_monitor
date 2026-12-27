@@ -1553,3 +1553,6 @@ msgstr "Thanh menu hiển thị tối đa bốn biểu đồ cột."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot dùng tài khoản Cursor của bạn."
+
+msgid "{} this month"
+msgstr "{} tháng này"

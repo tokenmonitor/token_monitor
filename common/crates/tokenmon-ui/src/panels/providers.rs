@@ -15,9 +15,10 @@ use tokenmon_provider_claude::hover::ClaudeModelHoverDetail;
 use tokenmon_provider_claude::{
     ClaudeCodeUsageSummary, ClaudeSnapshot, ClaudeUsageWindow, UsageTotals,
 };
-use tokenmon_provider_cursor::{CursorSnapshot, PoolKind};
+use tokenmon_provider_cursor::{CursorCostStats, CursorSnapshot, PoolKind};
 use tokenmon_provider_gemini::{GeminiSnapshot, QuotaBucket, WindowKind as GeminiWindow};
 use tokenmon_provider_grok::models::{ProductCatalog, ProductUsage, WeeklyUsageSnapshot};
+use tokenmon_provider_grok::shared_pool::pool_shares;
 use tokenmon_provider_grokbot::{BreakdownUnit, GrokbotSnapshot, GrokbotUsageBreakdown};
 use tokenmon_provider_opencode::snapshot::{
     ModelUsage as OpenCodeModel, OpenCodeSnapshot, WindowKind, WindowUsage,
@@ -75,6 +76,7 @@ impl GrokSnapshotInput {
                 .collect(),
             week,
             saved_resets: None,
+            pool_shares: pool_shares(s),
         }
     }
 }
@@ -138,6 +140,15 @@ pub fn grokbot_breakdown_items(
 
 // --------------------------------- Cursor ----------------------------------
 
+fn cost_input(c: CursorCostStats) -> CursorCostInput {
+    CursorCostInput {
+        metered_cycle_usd: c.metered_cycle_usd,
+        cycle_tokens: tokens(c.cycle_tokens),
+        cycle_input_tokens: tokens(c.cycle_input_tokens),
+        cycle_output_tokens: tokens(c.cycle_output_tokens),
+    }
+}
+
 impl From<&CursorSnapshot> for CursorSnapshotInput {
     fn from(s: &CursorSnapshot) -> Self {
         Self {
@@ -153,12 +164,8 @@ impl From<&CursorSnapshot> for CursorSnapshotInput {
                 .collect(),
             resets_at: s.resets_at(),
             daily: None,
-            cost: s.cost_stats.map(|c| CursorCostInput {
-                metered_cycle_usd: c.metered_cycle_usd,
-                cycle_tokens: tokens(c.cycle_tokens),
-                cycle_input_tokens: tokens(c.cycle_input_tokens),
-                cycle_output_tokens: tokens(c.cycle_output_tokens),
-            }),
+            cost: s.cost_stats.map(cost_input),
+            pool_cost: s.all_cost_stats().map(cost_input),
         }
     }
 }

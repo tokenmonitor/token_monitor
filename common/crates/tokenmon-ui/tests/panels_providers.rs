@@ -26,6 +26,7 @@ fn product(name: &str, pct: f64) -> ProductInput {
 
 fn grok_snap() -> GrokSnapshotInput {
     GrokSnapshotInput {
+        pool_shares: None,
         saved_resets: None,
         used_percent: 36.4,
         resets_at: Some(at(2026, 7, 16, 20, 25)),
@@ -255,6 +256,7 @@ fn test_grokbot_waiting() {
 
 fn cursor_snap() -> CursorSnapshotInput {
     CursorSnapshotInput {
+        pool_cost: None,
         plan_name: "Grok Build Ultra".into(),
         pools: vec![
             CursorPoolInput {
@@ -907,6 +909,7 @@ fn test_exhausted_provider_panels_keep_their_own_reset() {
     let expected = Some("Limit reached · Resets in 1 hour 35 minutes");
 
     let grok = GrokSnapshotInput {
+        pool_shares: None,
         saved_resets: None,
         used_percent: 100.0,
         resets_at: reset,

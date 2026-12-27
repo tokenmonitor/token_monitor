@@ -1553,3 +1553,6 @@ msgstr "메뉴 막대에는 막대 그래프가 최대 네 개 표시됩니다."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot은 Cursor 계정을 사용합니다."
+
+msgid "{} this month"
+msgstr "이번 달 {}"

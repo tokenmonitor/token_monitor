@@ -1553,3 +1553,6 @@ msgstr "Na pasku menu widać najwyżej cztery wykresy słupkowe."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot korzysta z Twojego konta Cursor."
+
+msgid "{} this month"
+msgstr "{} w tym miesiącu"

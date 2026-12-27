@@ -16,9 +16,11 @@ use super::grok::GrokUsage;
 use super::grokbot_cursor::{CursorUsage, GrokbotUsage};
 use super::opencode_openrouter::{OpenCodeUsage, OpenRouterPanelVm};
 use super::overview::OverviewPanelVm;
+use super::shared_pool::PoolSplitVm;
 use super::switcher::RowVm;
 use super::ui;
 use crate::kit::breakdown::BreakdownCardVm;
+use crate::kit::segments::SegmentSpec;
 
 fn color(c: Srgb) -> Color {
     let (r, g, b) = c.to_rgb8();
@@ -85,16 +87,7 @@ fn breakdown(card: Option<&BreakdownCardVm>) -> ui::BreakdownData {
     };
     ui::BreakdownData {
         present: true,
-        segments: model(
-            card.segments
-                .iter()
-                .map(|s| ui::BarSegment {
-                    width: s.width as f32,
-                    color: color(s.color),
-                    remainder: s.remainder,
-                })
-                .collect(),
-        ),
+        segments: model(card.segments.iter().map(segment).collect()),
         rows: chip_rows(card),
         chips_height: card.chips_height as f32,
     }
@@ -381,6 +374,42 @@ pub fn provider_tab(provider: ProviderId) -> ui::ProviderTab {
     }
 }
 
+fn pool_split(split: Option<&PoolSplitVm>) -> ui::PoolSplitData {
+    let segments = split.map(|s| s.segments.as_slice()).unwrap_or_default();
+    let groups = split.map(|s| s.groups.as_slice()).unwrap_or_default();
+    ui::PoolSplitData {
+        present: split.is_some(),
+        segments: model(segments.iter().map(segment).collect()),
+        groups: model(
+            groups
+                .iter()
+                .map(|g| ui::SplitProductData {
+                    color: color(g.color),
+                    title: text(g.title),
+                    value: text(&g.value_text),
+                    items: model(
+                        g.items
+                            .iter()
+                            .map(|i| ui::SplitItemData {
+                                color: color(i.color),
+                                text: text(&i.text),
+                            })
+                            .collect(),
+                    ),
+                })
+                .collect(),
+        ),
+    }
+}
+
+fn segment(s: &SegmentSpec) -> ui::BarSegment {
+    ui::BarSegment {
+        width: s.width as f32,
+        color: color(s.color),
+        remainder: s.remainder,
+    }
+}
+
 /// Fills a [`ui::GrokVm`].
 pub fn apply_grok(w: &ui::GrokVm<'_>, p: &PanelVm<GrokUsage>) {
     let (message, button) = frame_text(p);
@@ -388,7 +417,19 @@ pub fn apply_grok(w: &ui::GrokVm<'_>, p: &PanelVm<GrokUsage>) {
     w.set_has_usage(p.usage.is_some());
     w.set_message(message);
     w.set_button(button);
+    // Without figures, the frame's button says whose session it opens.
+    w.set_pooled(p.usage.as_ref().map_or_else(
+        || {
+            p.sign_in
+                .as_ref()
+                .is_some_and(|a| a.provider == ProviderId::Cursor)
+        },
+        |u| u.pooled,
+    ));
     if let Some(u) = &p.usage {
+        w.set_split(pool_split(u.split.as_ref()));
+        w.set_has_metrics(u.metrics.is_some());
+        w.set_metrics(metrics(u.metrics.as_ref().unwrap_or(&no_metrics())));
         w.set_pool_title(upper(&u.pool_title));
         w.set_pool_used(text(&u.pool_used_text));
         w.set_tracks(model(vec![track(&u.track)]));

@@ -1553,3 +1553,6 @@ msgstr "בשורת התפריטים מוצגים עד ארבעה תרשימי ע
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot משתמש בחשבון Cursor שלכם."
+
+msgid "{} this month"
+msgstr "{} החודש"

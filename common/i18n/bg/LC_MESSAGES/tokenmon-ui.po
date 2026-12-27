@@ -1553,3 +1553,6 @@ msgstr "В лентата с менюта се показват най-мног�
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot използва вашия акаунт в Cursor."
+
+msgid "{} this month"
+msgstr "{} този месец"

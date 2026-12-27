@@ -1553,3 +1553,6 @@ msgstr "Menyu zolağında ən çox dörd sütun qrafiki göstərilir."
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot Cursor hesabınızdan istifadə edir."
+
+msgid "{} this month"
+msgstr "bu ay {}"

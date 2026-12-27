@@ -1553,3 +1553,6 @@ msgstr "У рядку меню відображається щонайбільш
 
 msgid "Grok Bot uses your Cursor account."
 msgstr "Grok Bot використовує ваш обліковий запис Cursor."
+
+msgid "{} this month"
+msgstr "{} цього місяця"

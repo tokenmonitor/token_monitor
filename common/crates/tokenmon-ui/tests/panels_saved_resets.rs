@@ -109,6 +109,7 @@ fn test_claude_chatgpt_and_grok_footers_show_the_pill_only_with_resets() {
                 status: status(),
                 is_signed_in: true,
                 snapshot: Some(GrokSnapshotInput {
+                    pool_shares: None,
                     saved_resets: r,
                     used_percent: 10.0,
                     resets_at: None,
