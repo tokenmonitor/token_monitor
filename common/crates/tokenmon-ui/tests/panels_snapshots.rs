@@ -1081,7 +1081,10 @@ fn render_shared_pool(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) -> 
                 has_included_allowance: true,
                 resets_at,
                 breakdown: Some(breakdown_items()),
-                daily: days(),
+                daily: days().map(|mut d| {
+                    d.accent = ProviderId::Grokbot.panel_accent();
+                    d
+                }),
             }),
         };
         let mut panel = build_grokbot(&input, &c);
