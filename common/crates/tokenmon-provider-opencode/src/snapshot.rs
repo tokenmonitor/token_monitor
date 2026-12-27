@@ -110,6 +110,9 @@ pub struct OpenCodeSnapshot {
     pub windows: Vec<WindowUsage>,
     /// Weekly per-model usage.
     pub models: Vec<ModelUsage>,
+    /// Per-model Go usage inside the subscription month, the window the
+    /// headline percent measures.
+    pub monthly_go_models: Vec<ModelUsage>,
     /// `true` when computed from the local database.
     pub is_estimated: bool,
     /// Monthly total tokens.
@@ -143,6 +146,16 @@ impl OpenCodeSnapshot {
             .map_or(0.0, WindowUsage::used_percent)
     }
 
+    /// The models behind [`Self::monthly_used_percent`]: the month's Go
+    /// models, or the weekly list when there is no monthly window.
+    pub fn headline_models(&self) -> &[ModelUsage] {
+        if self.window(WindowKind::Monthly).is_some() {
+            &self.monthly_go_models
+        } else {
+            &self.models
+        }
+    }
+
     /// Whether local statistics contributed anything to display.
     pub fn has_local_stats(&self) -> bool {
         !self.models.is_empty() || self.monthly_tokens > 0 || self.monthly_estimated_usd > 0.0
@@ -160,6 +173,7 @@ impl OpenCodeSnapshot {
             } else {
                 local.models.clone()
             },
+            monthly_go_models: local.monthly_go_models.clone(),
             monthly_tokens: if take_totals {
                 local.monthly_tokens
             } else {
