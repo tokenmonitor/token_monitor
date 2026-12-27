@@ -18,7 +18,7 @@ use tokenmon_core::polling::{PollOutcome, PollingLoop, ProviderRefresh};
 use tokenmon_core::usage::{DailyBudgetDay, WeekOffset};
 use tokenmon_core::{
     AuthEvent, AuthEventListener, BoxFuture, Clock, ProviderAuthSession, ProviderError,
-    ProviderErrorContext, ProviderId, ProviderUsagePoller,
+    ProviderErrorContext, ProviderId, ProviderUsagePoller, UsageError,
 };
 
 use crate::breakdown::GrokbotUsageBreakdown;
@@ -118,6 +118,18 @@ fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
+/// Whether `error` is the service's answer that the account has no Grok Bot,
+/// as opposed to a failure to get an answer.
+fn says_not_available(error: &ProviderError) -> bool {
+    matches!(
+        error,
+        ProviderError::Custom {
+            usage: UsageError::BadResponse(_),
+            ..
+        }
+    )
+}
+
 struct SessionEvents(Weak<GrokbotUsagePoller>);
 
 impl AuthEventListener for SessionEvents {
@@ -127,6 +139,7 @@ impl AuthEventListener for SessionEvents {
         };
         poller.clear_snapshot();
         if event == AuthEvent::AccountReset {
+            poller.no_pool.store(true, Ordering::SeqCst);
             lock(&poller.publisher).account_reset();
         }
     }
@@ -144,6 +157,8 @@ pub struct GrokbotUsagePoller {
     poll_interval: Arc<dyn Fn(bool) -> Option<Duration> + Send + Sync>,
     status: Mutex<Status>,
     refreshing: AtomicBool,
+    /// The account is known to share no pool, whatever snapshot is held.
+    no_pool: AtomicBool,
     menu_open: AtomicBool,
     polling: Arc<PollingLoop>,
 }
@@ -186,6 +201,7 @@ impl GrokbotUsagePoller {
                 poll_interval: config.poll_interval,
                 status: Mutex::new(Status::default()),
                 refreshing: AtomicBool::new(false),
+                no_pool: AtomicBool::new(false),
                 menu_open: AtomicBool::new(false),
                 polling,
             }
@@ -204,6 +220,16 @@ impl GrokbotUsagePoller {
     /// The last published snapshot.
     pub fn snapshot(&self) -> Option<GrokbotSnapshot> {
         lock(&self.publisher).snapshot().cloned()
+    }
+
+    /// Whether the signed-in account shares one Grok pool; `None` while no
+    /// answer says. An account answered that Grok Bot is not available shares
+    /// none, and neither does a new account until it is read.
+    pub fn shared_pool(&self) -> Option<bool> {
+        if self.no_pool.load(Ordering::SeqCst) {
+            return Some(false);
+        }
+        self.snapshot().map(|s| s.is_unified)
     }
 
     /// This period's usage by source: the last one fetched, kept when a later
@@ -268,7 +294,13 @@ impl GrokbotUsagePoller {
             },
             |snapshot| self.publish(snapshot),
             || {},
-            |_message| lock(&self.status).last_error = lock(&failure).take(),
+            |_message| {
+                let error = lock(&failure).take();
+                if error.as_ref().is_some_and(says_not_available) {
+                    self.no_pool.store(true, Ordering::SeqCst);
+                }
+                lock(&self.status).last_error = error;
+            },
         )
         .await;
         if outcome == PollOutcome::Success {
@@ -304,6 +336,7 @@ impl GrokbotUsagePoller {
             snapshot.remaining_percent().round()
         );
         lock(&self.publisher).publish(snapshot);
+        self.no_pool.store(false, Ordering::SeqCst);
         {
             let mut status = lock(&self.status);
             status.last_error = None;

@@ -13,7 +13,7 @@ use tokenmon_core::storage::{InMemoryStringStore, TextStore};
 use tokenmon_core::{
     AuthEvent, AuthEventListener, AuthSession, AuthSessionState, CapturedSession,
     CredentialStoreError, ManualClock, ProviderAuthSession, ProviderError, ProviderErrorContext,
-    ProviderUsagePoller, SessionGeneration,
+    ProviderUsagePoller, SessionGeneration, UsageError,
 };
 use tokenmon_provider_grokbot::{
     BreakdownFetchFn, BreakdownSlice, BreakdownUnit, FetchFn, GrokbotEntitlement,
@@ -249,4 +249,50 @@ async fn test_grokbot_stale_breakdown_is_dropped_and_sign_out_clears_it() {
     switch.store(true, Ordering::SeqCst);
     p.perform_refresh().await;
     assert!(p.breakdown().is_none());
+}
+
+/// The pool is read from the account on screen: an account answered that Grok
+/// Bot is not available, or a different account, shares none. A failure that
+/// says nothing about the account keeps the last reading.
+#[tokio::test]
+async fn test_grokbot_shared_pool_follows_the_account() {
+    let session = FakeSession::new(true);
+    let answer = Arc::new(Mutex::new(Ok(GrokbotSnapshot {
+        is_unified: true,
+        ..snapshot(40.0)
+    })));
+    let next = Arc::clone(&answer);
+    let p = poller(&session, move || next.lock().unwrap().clone(), || Ok(None));
+    assert_eq!(p.shared_pool(), None);
+    p.perform_refresh().await;
+    assert_eq!(p.shared_pool(), Some(true));
+
+    for transient in [
+        ProviderError::Network(CTX, "offline".into()),
+        ProviderError::BadResponse(CTX, "challenge".into()),
+        ProviderError::from_usage(UsageError::RateLimited { retry_after: None }, CTX),
+    ] {
+        *answer.lock().unwrap() = Err(transient);
+        p.perform_refresh().await;
+        assert_eq!(p.shared_pool(), Some(true));
+    }
+
+    let message = "Grok Bot is not available on this Cursor account.".to_owned();
+    *answer.lock().unwrap() = Err(ProviderError::Custom {
+        message: message.clone(),
+        usage: UsageError::BadResponse(message),
+    });
+    p.perform_refresh().await;
+    assert_eq!(p.shared_pool(), Some(false));
+
+    *answer.lock().unwrap() = Ok(GrokbotSnapshot {
+        is_unified: true,
+        ..snapshot(40.0)
+    });
+    p.perform_refresh().await;
+    assert_eq!(p.shared_pool(), Some(true));
+    session.fire(AuthEvent::SignedOut);
+    assert_eq!(p.shared_pool(), None);
+    session.fire(AuthEvent::AccountReset);
+    assert_eq!(p.shared_pool(), Some(false));
 }
