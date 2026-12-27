@@ -205,6 +205,7 @@ fn test_cursor_snapshot_maps_cost_stats() {
         on_demand_enabled: false,
         on_demand_used_usd: None,
         on_demand_limit_usd: None,
+        bot_cost_stats: None,
         cost_stats: Some(CursorCostStats {
             metered_cycle_usd: 2.5,
             cycle_tokens: 100,

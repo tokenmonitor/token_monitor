@@ -54,6 +54,7 @@ fn test_cursor_snapshot_maps_plan_and_pools() {
         on_demand_enabled: false,
         on_demand_used_usd: None,
         on_demand_limit_usd: None,
+        bot_cost_stats: None,
         cost_stats: None,
         account_email: None,
         utc_tokens: tokenmon_core::storage::tokens::TokenBatch::default(),

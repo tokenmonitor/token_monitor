@@ -15,7 +15,8 @@ use tokenmon_core::{AuthSession, Clock, ProviderError, ProviderErrorContext, Usa
 
 use crate::aggregate::{
     CursorCacheEntry, CursorDayHourlyUsage, CursorEventAggregates, CursorEventCache,
-    CursorEventLedger, EVENTS_MAX_PAGES, EVENTS_PAGE_SIZE, aggregate_events, events_window_start,
+    CursorEventLedger, EVENTS_MAX_PAGES, EVENTS_PAGE_SIZE, aggregate_cost_stats, aggregate_events,
+    events_window_start,
 };
 use crate::events::{CursorUsageEvent, events_page_from_object};
 use crate::http::{CURSOR_BASE_URL, CursorHttp, reject_unauthorized_body};
@@ -113,6 +114,7 @@ impl CursorUsageClient {
             },
             Some(a) => {
                 snapshot.cost_stats = Some(a.cost_stats);
+                snapshot.bot_cost_stats = Some(a.bot_cost_stats);
                 snapshot.utc_tokens = a.utc_tokens;
                 snapshot.daily_tokens = a.tokens_by_day;
                 let hourly = if a.hourly.day_start == today {
@@ -153,8 +155,12 @@ impl CursorUsageClient {
                 return entry.aggregates;
             }
         };
-        let aggregates =
+        let mut aggregates =
             aggregate_events(&*self.clock, &ledger.events, snapshot, window_start, now);
+        aggregates.bot_cost_stats = aggregate_cost_stats(
+            &ledger.bot_events,
+            snapshot.billing_cycle_start.unwrap_or(window_start),
+        );
         self.cache.store(
             cookie,
             CursorCacheEntry {
@@ -172,23 +178,23 @@ impl CursorUsageClient {
         window_start: DateTime<Utc>,
         now: DateTime<Utc>,
     ) -> Result<CursorEventLedger, ProviderError> {
-        match entry
+        let cached = entry
             .ledger
             .as_ref()
-            .filter(|l| l.can_extend(window_start, now))
-        {
-            Some(cached) => {
-                let from = cached.incremental_from();
-                let fresh = self.fetch_all_events(cookie, from, now).await?;
-                Ok(cached.extended(from, fresh, now))
-            }
-            None => Ok(CursorEventLedger {
-                window_start,
-                events: self.fetch_all_events(cookie, window_start, now).await?,
-                fetched_through: now,
-                full_fetch_at: now,
-            }),
+            .filter(|l| l.can_extend(window_start, now));
+        if let Some(cached) = cached {
+            let from = cached.incremental_from();
+            let (fresh, fresh_bot) = self.fetch_all_events(cookie, from, now).await?;
+            return Ok(cached.extended(from, fresh, fresh_bot, now));
         }
+        let (events, bot_events) = self.fetch_all_events(cookie, window_start, now).await?;
+        Ok(CursorEventLedger {
+            window_start,
+            events,
+            bot_events,
+            fetched_through: now,
+            full_fetch_at: now,
+        })
     }
 
     /// `fetchAllEvents(from, to)`: pages of 500, at most 40 pages, stopping on
@@ -198,9 +204,10 @@ impl CursorUsageClient {
         cookie: &str,
         from: DateTime<Utc>,
         to: DateTime<Utc>,
-    ) -> Result<Vec<CursorUsageEvent>, ProviderError> {
+    ) -> Result<(Vec<CursorUsageEvent>, Vec<CursorUsageEvent>), ProviderError> {
         let (start_ms, end_ms) = (from.timestamp_millis(), to.timestamp_millis());
         let mut events = Vec::new();
+        let mut bot_events = Vec::new();
         let mut paged = 0_usize;
         for page in 1..=EVENTS_MAX_PAGES {
             let body = json!({
@@ -216,6 +223,7 @@ impl CursorUsageClient {
             let parsed = events_page_from_object(&reject_unauthorized_body(&bytes, CTX)?);
             paged += parsed.page_count;
             events.extend(parsed.events);
+            bot_events.extend(parsed.bot_events);
             let total_reached =
                 parsed.total > 0 && i64::try_from(paged).is_ok_and(|p| p >= parsed.total);
             if parsed.page_count < EVENTS_PAGE_SIZE || total_reached {
@@ -225,7 +233,7 @@ impl CursorUsageClient {
                 tracing::warn!("Cursor events hit the {EVENTS_MAX_PAGES}-page cap");
             }
         }
-        Ok(events)
+        Ok((events, bot_events))
     }
 }
 

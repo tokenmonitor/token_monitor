@@ -254,6 +254,8 @@ pub struct CursorEventAggregates {
     pub window_start: DateTime<Utc>,
     /// Cycle cost and tokens.
     pub cost_stats: CursorCostStats,
+    /// The same figures for Grok Bot events alone.
+    pub bot_cost_stats: CursorCostStats,
     /// Hourly activity of today.
     pub hourly: CursorDayHourlyUsage,
     /// Tokens per day, for budget estimation.
@@ -296,6 +298,7 @@ pub fn aggregate_events(
         fetched_at: now,
         window_start,
         cost_stats: aggregate_cost_stats(events, cycle_start),
+        bot_cost_stats: CursorCostStats::default(),
         hourly: CursorDayHourlyUsage {
             day_start,
             hour_weights: hour_weights(clock, events, day_start),
@@ -336,6 +339,8 @@ pub struct CursorEventLedger {
     pub window_start: DateTime<Utc>,
     /// Events, any order.
     pub events: Vec<CursorUsageEvent>,
+    /// Grok Bot events, any order.
+    pub bot_events: Vec<CursorUsageEvent>,
     /// Newest instant covered by a fetch.
     pub fetched_through: DateTime<Utc>,
     /// When the whole window was last paged.
@@ -360,25 +365,28 @@ impl CursorEventLedger {
     }
 
     /// The ledger after an incremental fetch: old events before `from` plus
-    /// `fresh` (overlap events are replaced, not duplicated).
+    /// the fresh ones (overlap events are replaced, not duplicated).
     #[must_use]
     pub fn extended(
         &self,
         from: DateTime<Utc>,
         fresh: Vec<CursorUsageEvent>,
+        fresh_bot: Vec<CursorUsageEvent>,
         now: DateTime<Utc>,
     ) -> Self {
-        let events = self
-            .events
-            .iter()
-            .filter(|e| e.date < from)
-            .cloned()
-            .chain(fresh)
-            .collect();
+        let splice = |old: &[CursorUsageEvent], fresh: Vec<CursorUsageEvent>| {
+            old.iter()
+                .filter(|e| e.date < from)
+                .cloned()
+                .chain(fresh)
+                .collect()
+        };
         Self {
-            events,
+            window_start: self.window_start,
+            events: splice(&self.events, fresh),
+            bot_events: splice(&self.bot_events, fresh_bot),
             fetched_through: now,
-            ..self.clone()
+            full_fetch_at: self.full_fetch_at,
         }
     }
 }

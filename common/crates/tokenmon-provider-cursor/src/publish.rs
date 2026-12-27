@@ -77,6 +77,7 @@ pub fn carry_over(new: CursorFetchResult, previous: Option<&PreviousPublish>) ->
     CursorFetchResult {
         snapshot: CursorSnapshot {
             cost_stats: prev.snapshot.cost_stats,
+            bot_cost_stats: prev.snapshot.bot_cost_stats,
             daily_tokens: prev.snapshot.daily_tokens.clone(),
             ..new.snapshot
         },
