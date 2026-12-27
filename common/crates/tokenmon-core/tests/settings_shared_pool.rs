@@ -179,3 +179,34 @@ fn the_pool_alert_polls_its_source_without_the_combined_tab() {
         assert!(!off.needs_polling(Grokbot), "{tab}");
     }
 }
+
+/// Tabs chosen in one mode can leave the other with none. A change of mode
+/// then turns on that mode's Grok tab and selects it.
+#[test]
+fn a_change_of_mode_never_leaves_no_provider_tab() {
+    let only_claude: BTreeSet<ProviderId> = std::iter::once(Claude).collect();
+    let pooled = Settings::default()
+        .with_enabled_providers(&only_claude)
+        .unwrap()
+        .with_shared_pool(true)
+        .with_provider_enabled(GrokAll, true)
+        .unwrap()
+        .with_provider_enabled(Claude, false)
+        .unwrap()
+        .with_selected_provider(GrokAll);
+    let separate = pooled.with_shared_pool(false);
+    assert_eq!(separate.visible_usage_providers(), [Grok]);
+    assert_eq!(separate.selected_provider, Grok);
+
+    let only_grok: BTreeSet<ProviderId> = std::iter::once(Grok).collect();
+    let pooled = shared()
+        .with_provider_enabled(GrokAll, false)
+        .unwrap()
+        .with_shared_pool(false)
+        .with_enabled_providers(&only_grok)
+        .unwrap()
+        .with_selected_provider(Grok)
+        .with_shared_pool(true);
+    assert_eq!(pooled.visible_usage_providers(), [GrokAll]);
+    assert_eq!(pooled.selected_provider, GrokAll);
+}
