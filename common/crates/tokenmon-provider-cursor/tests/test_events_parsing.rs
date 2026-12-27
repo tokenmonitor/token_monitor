@@ -352,6 +352,7 @@ fn rollover_invalidates_event_caches() {
     let ledger = CursorEventLedger {
         window_start: start,
         events: Vec::new(),
+        bot_events: Vec::new(),
         fetched_through: now,
         full_fetch_at: now,
     };
@@ -366,4 +367,37 @@ fn rollover_invalidates_event_caches() {
         assert!(!ledger.can_extend(window, checked));
     }
     assert!(!a.is_fresh(&utc(), start, now + chrono::Duration::minutes(1)));
+}
+
+/// Grok Bot events are kept apart: they are no part of Cursor's own figures
+/// and join them in the figures for the whole shared pool.
+#[test]
+fn grok_bot_events_count_only_toward_the_shared_pool() {
+    use tokenmon_provider_cursor::{CursorCostStats, events_page_from_object};
+    let now = at(2026, 8, 10, 12, 0);
+    let t = ms(now);
+    let body = json!({"usageEventsDisplay": [
+        {"timestamp": t, "model": "composer", "chargedCents": 100, "tokenUsage": {"inputTokens": 10}},
+        {"timestamp": t, "model": "grok-bot-default", "chargedCents": 900, "tokenUsage": {"inputTokens": 90}},
+    ]});
+    let page = events_page_from_object(body.as_object().unwrap());
+    assert_eq!(
+        (page.events.len(), page.bot_events.len(), page.page_count),
+        (1, 1, 2)
+    );
+
+    let start = now - chrono::Duration::days(1);
+    let mut snap = parse_summary(common::summary_body(now).to_string().as_bytes(), now).unwrap();
+    assert_eq!(snap.all_cost_stats(), None);
+    snap.cost_stats = Some(aggregate_cost_stats(&page.events, start));
+    snap.bot_cost_stats = Some(aggregate_cost_stats(&page.bot_events, start));
+    assert_eq!(
+        snap.all_cost_stats(),
+        Some(CursorCostStats {
+            metered_cycle_usd: 10.0,
+            cycle_tokens: 100,
+            cycle_input_tokens: 100,
+            cycle_output_tokens: 0,
+        })
+    );
 }

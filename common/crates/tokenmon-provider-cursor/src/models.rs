@@ -68,6 +68,23 @@ pub struct CursorCostStats {
     pub cycle_output_tokens: i64,
 }
 
+impl CursorCostStats {
+    /// The figures of both sets of events together.
+    #[must_use]
+    pub fn plus(self, other: Self) -> Self {
+        Self {
+            metered_cycle_usd: self.metered_cycle_usd + other.metered_cycle_usd,
+            cycle_tokens: self.cycle_tokens.saturating_add(other.cycle_tokens),
+            cycle_input_tokens: self
+                .cycle_input_tokens
+                .saturating_add(other.cycle_input_tokens),
+            cycle_output_tokens: self
+                .cycle_output_tokens
+                .saturating_add(other.cycle_output_tokens),
+        }
+    }
+}
+
 /// What one successful Cursor refresh publishes.
 #[derive(Debug, Clone, PartialEq)]
 pub struct CursorSnapshot {
@@ -94,7 +111,10 @@ pub struct CursorSnapshot {
     /// On-demand limit in USD.
     pub on_demand_limit_usd: Option<f64>,
     /// Event-derived cycle figures; `None` when events were unavailable.
+    /// Grok Bot events are not counted.
     pub cost_stats: Option<CursorCostStats>,
+    /// The same figures for Grok Bot events alone.
+    pub bot_cost_stats: Option<CursorCostStats>,
     /// Account email from `/api/auth/me`.
     pub account_email: Option<String>,
     /// UTC daily counts for history.
@@ -104,6 +124,13 @@ pub struct CursorSnapshot {
 }
 
 impl CursorSnapshot {
+    /// Cycle figures over every event, Grok Bot included: what the whole
+    /// shared pool spent.
+    pub fn all_cost_stats(&self) -> Option<CursorCostStats> {
+        let own = self.cost_stats?;
+        Some(own.plus(self.bot_cost_stats.unwrap_or_default()))
+    }
+
     /// Cursor's allowance is always a monthly (billing-cycle) pool.
     pub fn usage_pool(&self) -> UsagePool {
         UsagePool::Monthly

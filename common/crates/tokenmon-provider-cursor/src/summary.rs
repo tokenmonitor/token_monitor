@@ -142,6 +142,7 @@ pub fn parse_summary_object(
             .and_then(|o| number(o.get("limit")))
             .map(|c| c / 100.0),
         cost_stats: None,
+        bot_cost_stats: None,
         account_email: None,
         utc_tokens: tokenmon_core::storage::tokens::TokenBatch::default(),
         daily_tokens: BTreeMap::new(),

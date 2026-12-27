@@ -42,16 +42,27 @@ pub struct CursorUsageEvent {
 }
 
 impl CursorUsageEvent {
-    /// Parses one event; `None` for Grokbot events and events without a valid
-    /// timestamp.
+    /// Parses one event; `None` for Grok Bot events and events without a
+    /// valid timestamp.
     pub fn from_json(json: &Map<String, Value>) -> Option<Self> {
+        Self::parse(json).filter(|event| !event.is_grok_bot())
+    }
+
+    /// Parses one Grok Bot event; `None` for every other event and for events
+    /// without a valid timestamp.
+    pub fn bot_from_json(json: &Map<String, Value>) -> Option<Self> {
+        Self::parse(json).filter(Self::is_grok_bot)
+    }
+
+    fn is_grok_bot(&self) -> bool {
+        self.model.starts_with(BOT_MODEL_PREFIX)
+    }
+
+    fn parse(json: &Map<String, Value>) -> Option<Self> {
         let model = json
             .get("model")
             .and_then(Value::as_str)
             .unwrap_or_default();
-        if model.starts_with(BOT_MODEL_PREFIX) {
-            return None;
-        }
         let date = event_timestamp(json)?;
         let usage = json.get("tokenUsage").and_then(Value::as_object);
         let count = |key: &str| usage.and_then(|u| number(u.get(key))).unwrap_or(0.0);
@@ -99,8 +110,10 @@ fn charged_cents(json: &Map<String, Value>, usage: Option<&Map<String, Value>>) 
 /// One page of events.
 #[derive(Debug, Clone, PartialEq)]
 pub struct EventsPage {
-    /// Parsed events (Grokbot and timestamp-less ones are dropped).
+    /// Parsed events (Grok Bot and timestamp-less ones are left out).
     pub events: Vec<CursorUsageEvent>,
+    /// The page's Grok Bot events.
+    pub bot_events: Vec<CursorUsageEvent>,
     /// Raw number of events on the page, including skipped ones.
     pub page_count: usize,
     /// `totalUsageEventsCount`, 0 when unknown.
@@ -151,6 +164,11 @@ pub fn events_page_from_object(root: &Map<String, Value>) -> EventsPage {
             .iter()
             .filter_map(Value::as_object)
             .filter_map(CursorUsageEvent::from_json)
+            .collect(),
+        bot_events: raw
+            .iter()
+            .filter_map(Value::as_object)
+            .filter_map(CursorUsageEvent::bot_from_json)
             .collect(),
         page_count: raw.len(),
         total,
