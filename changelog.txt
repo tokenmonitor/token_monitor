@@ -1,3 +1,9 @@
+TokenMon (unreleased)
+ - new:for The X Subscription, where Grok, Grok Bot and Grok Build draw on one weekly limit: a combined Grok tab shows the pool, its Daily Budget and this month's spend and tokens for all three, and Grok Chat, Grok Bot and Grok Build can each have a tab of their own. Settings has a switch for each tab and menu bar graph, and the usage alert watches the pool once
+ - new:the All tab ranks Top providers this month by spend and lists the Next resets
+ - change:All tab cards split the bar by model for Claude, OpenCode and OpenRouter, and Gemini's card shows a bar for each model group
+ - change:Cursor is shown as Grok Build
+
 TokenMon v1.16.10 2026-12-26
  - fix:Claude Opus 5.6 and Sonnet 5.6 showed "No price"; they are now priced like Opus 5.5 and Sonnet 5.5
  - new:on macOS, TokenMon shows its icon in the Dock so you can keep it there; clicking it opens the panel. Settings → General → Show TokenMon in the Dock turns it off
