@@ -48,7 +48,8 @@ impl PollingInputs {
 }
 
 fn graph_providers(settings: &Settings) -> BTreeSet<ProviderId> {
-    ProviderId::MENU_BAR_GRAPH_PROVIDERS
+    settings
+        .tab_order()
         .into_iter()
         .filter(|p| settings.shows_menu_bar_graph(*p))
         .collect()
@@ -254,7 +255,7 @@ impl AppModel {
                 }
                 let next_graphs = graph_providers(&now);
                 for added in next_graphs.difference(&graphs) {
-                    if let Some(e) = model.registry.entry(*added) {
+                    if let Some(e) = model.registry.entry(now.headline_source(*added)) {
                         let poller = Arc::clone(&e.poller);
                         tokio::spawn(async move { poller.refresh_now().await });
                     }

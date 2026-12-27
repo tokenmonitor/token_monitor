@@ -256,6 +256,24 @@ async fn test_newly_graphed_provider_refreshes_now() {
     );
 }
 
+/// A shared pool's graph refreshes the source of its figures, not the combined
+/// tab, which has no poller.
+#[tokio::test(start_paused = true)]
+async fn test_newly_graphed_pool_refreshes_its_source() {
+    let f = fixture();
+    f.settings.set_shared_pool(true);
+    f.settings.set_menu_bar_graph(ProviderId::GrokAll, false);
+    let _watch = f.model.watch_settings();
+    settle().await;
+    f.settings.set_menu_bar_graph(ProviderId::GrokAll, true);
+    tokio::time::sleep(CHANGE_COALESCING * 3).await;
+    settle().await;
+    assert_eq!(
+        f.poller(ProviderId::Grokbot).count(PollerCall::RefreshNow),
+        1
+    );
+}
+
 /// The alert watcher notifies once when a headline crosses the threshold.
 #[tokio::test]
 async fn test_alert_watcher_notifies_once_over_threshold() {
