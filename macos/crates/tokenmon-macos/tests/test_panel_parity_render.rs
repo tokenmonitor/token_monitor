@@ -305,6 +305,8 @@ fn a_provider_panel_renders_at_2x_for_parity_review() {
             hours,
             earliest_day: Some(day(2026, 11, 1)),
         },
+        spend: Vec::new(),
+        resets: Vec::new(),
     };
     let w = window(ui::ProviderTab::Overview, ProviderId::Overview, &visible);
     apply_overview(

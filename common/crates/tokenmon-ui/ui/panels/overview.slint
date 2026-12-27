@@ -1,6 +1,6 @@
 import { PanelHeader, Caption, ActionButton, SplitBar, UsageTrack } from "parts.slint";
 import { Theme, Typo, PanelCard, PanelSectionHeader, PanelMetaLabel, DigitText, SlimUsageTrack, ResetCaption, WeekChartNavigation, ProviderHeaderRow, Logos } from "../components/kit.slint";
-import { TabRowData, OverviewCardData, HourBarData, LegendData } from "types.slint";
+import { TabRowData, OverviewCardData, HourBarData, LegendData, SpendRowData, ResetRowData } from "types.slint";
 
 /// State and actions of the Overview panel body; the host sets and connects these once.
 export global OverviewVm {
@@ -20,6 +20,8 @@ export global OverviewVm {
     in property <[HourBarData]> hours;
     in property <[LegendData]> legend;
     in property <string> empty-message;
+    in property <[SpendRowData]> top-providers;
+    in property <[ResetRowData]> next-resets;
 }
 
 /// A card's sign-out control: the icon, then "Are you sure you want to sign
@@ -273,6 +275,49 @@ export component OverviewBody inherits VerticalLayout {
             can-next: OverviewVm.can-forward;
             previous-week => { OverviewVm.previous-day(); }
             next-week => { OverviewVm.next-day(); }
+        }
+    }
+    if OverviewVm.top-providers.length > 0: PanelCard {
+        HorizontalLayout {
+            spacing: 8px;
+            PanelSectionHeader { title: @tr("Top providers this month"); horizontal-stretch: 1; }
+            PanelMetaLabel { label: @tr("by spend"); vertical-alignment: center; }
+        }
+        for row in OverviewVm.top-providers: VerticalLayout {
+            spacing: 6px;
+            HorizontalLayout {
+                spacing: 8px;
+                Image {
+                    source: Logos.image(row.logo-key);
+                    colorize: Theme.primary;
+                    width: 14px;
+                    height: 14px;
+                    y: (parent.height - 14px) / 2;
+                }
+                DigitText { text: row.title; horizontal-stretch: 1; overflow: elide; }
+                DigitText { text: row.value; horizontal-alignment: right; }
+            }
+            SlimUsageTrack {
+                shows-label: false;
+                percent: row.percent;
+                fill: row.color;
+            }
+        }
+    }
+    if OverviewVm.next-resets.length > 0: PanelCard {
+        PanelSectionHeader { title: @tr("Next resets"); }
+        for row in OverviewVm.next-resets: HorizontalLayout {
+            spacing: 8px;
+            Image {
+                source: Logos.image(row.logo-key);
+                colorize: Theme.primary;
+                width: 14px;
+                height: 14px;
+                y: (parent.height - 14px) / 2;
+            }
+            DigitText { text: row.title; }
+            PanelMetaLabel { label: row.window; vertical-alignment: center; }
+            DigitText { text: row.in-text; horizontal-stretch: 1; horizontal-alignment: right; }
         }
     }
 }

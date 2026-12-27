@@ -6,7 +6,10 @@ use tokenmon_core::usage::UsageSource;
 use tokenmon_core::{ProviderId, Srgb, tr, tr_noop};
 
 use super::common::{PanelContext, TrackVm, geometry};
-use super::insights::{SplitInput, split_bar};
+use super::insights::{
+    ResetInput, ResetRowVm, SpendInput, SpendRowVm, SplitInput, next_resets, split_bar,
+    top_providers,
+};
 use crate::kit::breakdown::BreakdownCardVm;
 use tokenmon_core::overview::format::format_tokens_at;
 
@@ -610,6 +613,10 @@ pub struct OverviewInput {
     pub cards: Vec<OverviewCardInput>,
     /// Daily usage card.
     pub daily: OverviewDailyInput,
+    /// Monthly spend of the providers that report it.
+    pub spend: Vec<SpendInput>,
+    /// Every reported reset instant.
+    pub resets: Vec<ResetInput>,
 }
 
 /// Rendered Overview panel.
@@ -623,6 +630,10 @@ pub struct OverviewPanelVm {
     pub cards: Vec<OverviewCardVm>,
     /// Daily usage card.
     pub daily: OverviewDailyVm,
+    /// Top providers this month; empty hides the card.
+    pub top_providers: Vec<SpendRowVm>,
+    /// Next resets; empty hides the card.
+    pub next_resets: Vec<ResetRowVm>,
 }
 
 /// Builds the Overview panel.
@@ -641,5 +652,7 @@ pub fn build_overview(input: &OverviewInput, ctx: &PanelContext) -> OverviewPane
             can_go_forward: d.day_offset < 0,
             chart: build_hourly_chart(&d.hours, d.day_offset == 0),
         },
+        top_providers: top_providers(&input.spend),
+        next_resets: next_resets(&input.resets, ctx),
     }
 }

@@ -493,7 +493,11 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
         )
         .with_view(ProviderId::Grokbot, sources::grokbot_source(&grokbot))
         .with_view(ProviderId::Gemini, sources::gemini_source(&gemini))
+        .with_insight(ProviderId::Grok, insights::grok_insight(&grok))
+        .with_insight(ProviderId::Grokbot, insights::grokbot_insight(&grokbot))
+        .with_insight(ProviderId::Cursor, insights::cursor_insight(&cursor))
         .with_insight(ProviderId::Claude, insights::claude_insight(&claude))
+        .with_insight(ProviderId::ChatGpt, insights::chatgpt_insight(&chatgpt))
         .with_insight(ProviderId::Gemini, insights::gemini_insight(&gemini))
         .with_insight(ProviderId::OpenCode, insights::opencode_insight(&opencode))
         .with_insight(

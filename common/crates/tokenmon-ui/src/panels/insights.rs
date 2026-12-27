@@ -1,13 +1,17 @@
-//! How an All tab card's usage divides.
+//! The All tab's comparisons across providers: how a card's usage divides,
+//! which providers cost the most this month and which limits reset next.
 
-use tokenmon_core::{Srgb, tr};
+use chrono::{DateTime, Utc};
+use tokenmon_core::{ProviderId, Srgb, tr, tr_noop};
 
-use super::common::geometry;
+use super::common::{PanelContext, geometry};
 use super::format;
 use crate::kit::breakdown::{BreakdownCardVm, BreakdownItem, build_split};
 
 /// Named parts a split bar shows before the rest become `Other`.
 const MAX_NAMED_PARTS: usize = 3;
+/// Rows the Next resets card lists.
+pub const MAX_RESETS: usize = 5;
 
 /// One part of a card's usage, such as a model.
 #[derive(Debug, Clone, PartialEq)]
@@ -80,4 +84,141 @@ pub fn shade(base: Srgb, index: usize) -> Srgb {
         2 => mix(0.0, 0.35),
         _ => Srgb::rgb(0.50, 0.50, 0.52),
     }
+}
+
+// ----------------------------- Top providers --------------------------------
+
+/// What one provider reports spending this month.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SpendInput {
+    /// Provider.
+    pub provider: ProviderId,
+    /// US dollars.
+    pub usd: f64,
+    /// Priced from token counts rather than billed, so marked `~`.
+    pub estimated: bool,
+}
+
+/// One ranked row of Top providers this month.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SpendRowVm {
+    /// Provider.
+    pub provider: ProviderId,
+    /// Display name.
+    pub title: String,
+    /// `$18.40`, or `~$96.40` for an estimate.
+    pub value_text: String,
+    /// Bar fill against the biggest spender, `0..=1`.
+    pub fraction: f64,
+    /// Bar colour.
+    pub color: Srgb,
+}
+
+/// Providers that spent something, biggest first.
+pub fn top_providers(spend: &[SpendInput]) -> Vec<SpendRowVm> {
+    let mut spent: Vec<&SpendInput> = spend
+        .iter()
+        .filter(|s| s.usd.is_finite() && s.usd > 0.0)
+        .collect();
+    spent.sort_by(|a, b| b.usd.total_cmp(&a.usd));
+    let most = spent.first().map_or(0.0, |s| s.usd);
+    spent
+        .into_iter()
+        .map(|s| SpendRowVm {
+            provider: s.provider,
+            title: s.provider.display_name().to_owned(),
+            value_text: format!(
+                "{}{}",
+                if s.estimated { "~" } else { "" },
+                format::usd(s.usd)
+            ),
+            fraction: s.usd / most,
+            color: s.provider.panel_accent(),
+        })
+        .collect()
+}
+
+// ------------------------------ Next resets ---------------------------------
+
+/// Which of a provider's windows resets.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum ResetWindow {
+    /// A five-hour rate window.
+    FiveHour,
+    /// A weekly allowance.
+    Weekly,
+    /// A monthly allowance or billing cycle.
+    Monthly,
+}
+
+impl ResetWindow {
+    /// Label beside the provider name.
+    pub const fn label(self) -> &'static str {
+        match self {
+            Self::FiveHour => tr_noop!("5-Hour Window"),
+            Self::Weekly => tr_noop!("Weekly"),
+            Self::Monthly => tr_noop!("Monthly"),
+        }
+    }
+}
+
+/// A reported reset instant.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ResetInput {
+    /// Provider.
+    pub provider: ProviderId,
+    /// Window.
+    pub window: ResetWindow,
+    /// When it resets.
+    pub at: DateTime<Utc>,
+}
+
+/// One row of Next resets.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ResetRowVm {
+    /// Provider.
+    pub provider: ProviderId,
+    /// Display name.
+    pub title: String,
+    /// Window label, translated.
+    pub window: String,
+    /// `in 2h 56m`.
+    pub in_text: String,
+}
+
+/// `in 45m`, `in 2h 56m` or `in 3d 14h`, rounded down to the minute.
+pub fn time_until(at: DateTime<Utc>, now: DateTime<Utc>) -> String {
+    let minutes = (at - now).num_minutes().max(0);
+    let (days, hours) = (minutes / 1440, minutes / 60);
+    if days > 0 {
+        tr!("in {}d {}h", days, hours % 24)
+    } else if hours > 0 {
+        tr!("in {}h {}m", hours, minutes % 60)
+    } else {
+        tr!("in {}m", minutes)
+    }
+}
+
+/// The soonest upcoming resets, at most [`MAX_RESETS`], one per provider and
+/// window.
+pub fn next_resets(resets: &[ResetInput], ctx: &PanelContext) -> Vec<ResetRowVm> {
+    let mut upcoming: Vec<ResetInput> = resets.iter().copied().filter(|r| r.at > ctx.now).collect();
+    upcoming.sort_by_key(|r| (r.at, r.provider, r.window));
+    let mut seen: Vec<(ProviderId, ResetWindow)> = Vec::new();
+    upcoming
+        .into_iter()
+        .filter(|r| {
+            let key = (r.provider, r.window);
+            let first = !seen.contains(&key);
+            seen.push(key);
+            first
+        })
+        .take(MAX_RESETS)
+        .map(|r| ResetRowVm {
+            provider: r.provider,
+            title: r.provider.display_name().to_owned(),
+            window: tokenmon_core::i18n::tr(r.window.label()).into_owned(),
+            in_text: time_until(r.at, ctx.now),
+        })
+        .collect()
 }

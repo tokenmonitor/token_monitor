@@ -862,6 +862,8 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
                 hours: hrs,
                 earliest_day: None,
             },
+            spend: Vec::new(),
+            resets: Vec::new(),
         };
         let w = ui::PanelWindow::new().unwrap();
         w.set_selected(ui::ProviderTab::Overview);
@@ -878,9 +880,11 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
         }
         count += 1;
     }
-    // The All tab with split cards and group rows.
+    // The All tab with split cards, group rows, top providers and next resets.
     {
-        use tokenmon_ui::panels::insights::{SplitInput, SplitPart};
+        use tokenmon_ui::panels::insights::{
+            ResetInput, ResetWindow, SpendInput, SplitInput, SplitPart,
+        };
         use tokenmon_ui::panels::overview::{CardDetail, CardGroup};
         let split = |parts: &[(&str, f64)]| {
             CardDetail::Split(SplitInput {
@@ -921,6 +925,16 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
                 _ => CardDetail::Single,
             };
         }
+        let spend = |provider, usd, estimated| SpendInput {
+            provider,
+            usd,
+            estimated,
+        };
+        let reset = |provider, window, hours| ResetInput {
+            provider,
+            window,
+            at: c.now + chrono::Duration::hours(hours),
+        };
         let input = OverviewInput {
             version: Some("1.10.1".into()),
             cards: compared,
@@ -929,6 +943,17 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
                 hours: vec![Vec::new(); 24],
                 earliest_day: None,
             },
+            spend: vec![
+                spend(ProviderId::Claude, 96.4, true),
+                spend(ProviderId::Cursor, 31.2, false),
+                spend(ProviderId::OpenRouter, 18.4, false),
+            ],
+            resets: vec![
+                reset(ProviderId::Claude, ResetWindow::FiveHour, 3),
+                reset(ProviderId::ChatGpt, ResetWindow::Weekly, 50),
+                reset(ProviderId::Grok, ResetWindow::Weekly, 90),
+                reset(ProviderId::Cursor, ResetWindow::Monthly, 400),
+            ],
         };
         let w = ui::PanelWindow::new().unwrap();
         w.set_selected(ui::ProviderTab::Overview);

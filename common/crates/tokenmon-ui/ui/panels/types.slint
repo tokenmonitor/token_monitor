@@ -141,6 +141,24 @@ export struct OverviewCardData {
     groups: [TrackData],
 }
 
+/// One row of Top providers this month.
+export struct SpendRowData {
+    logo-key: string,
+    title: string,
+    value: string,
+    /// 0...100, against the biggest spender.
+    percent: float,
+    color: color,
+}
+
+/// One row of Next resets.
+export struct ResetRowData {
+    logo-key: string,
+    title: string,
+    window: string,
+    in-text: string,
+}
+
 export struct TabData {
     label: string,
     logo-key: string,

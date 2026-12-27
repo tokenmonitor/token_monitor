@@ -1520,3 +1520,21 @@ msgstr "Mostrar TokenMon en el Dock"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "Mostrar TokenMon en la barra de tareas"
+
+msgid "Top providers this month"
+msgstr "Principales proveedores este mes"
+
+msgid "by spend"
+msgstr "por gasto"
+
+msgid "Next resets"
+msgstr "Próximos restablecimientos"
+
+msgid "in {}d {}h"
+msgstr "en {} d {} h"
+
+msgid "in {}h {}m"
+msgstr "en {} h {} min"
+
+msgid "in {}m"
+msgstr "en {} min"

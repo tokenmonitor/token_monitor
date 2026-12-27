@@ -1520,3 +1520,21 @@ msgstr "Kuva TokenMon Dockis"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "Kuva TokenMon tegumiribal"
+
+msgid "Top providers this month"
+msgstr "Selle kuu suurimad teenusepakkujad"
+
+msgid "by spend"
+msgstr "kulu järgi"
+
+msgid "Next resets"
+msgstr "Järgmised lähtestused"
+
+msgid "in {}d {}h"
+msgstr "{}p {}t pärast"
+
+msgid "in {}h {}m"
+msgstr "{}t {}min pärast"
+
+msgid "in {}m"
+msgstr "{}min pärast"

@@ -1520,3 +1520,21 @@ msgstr "Εμφάνιση του TokenMon στο Dock"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "Εμφάνιση του TokenMon στη γραμμή εργασιών"
+
+msgid "Top providers this month"
+msgstr "Κορυφαίοι πάροχοι αυτόν τον μήνα"
+
+msgid "by spend"
+msgstr "κατά δαπάνη"
+
+msgid "Next resets"
+msgstr "Επόμενες επαναφορές"
+
+msgid "in {}d {}h"
+msgstr "σε {}ημ {}ώ"
+
+msgid "in {}h {}m"
+msgstr "σε {}ώ {}λ"
+
+msgid "in {}m"
+msgstr "σε {}λ"

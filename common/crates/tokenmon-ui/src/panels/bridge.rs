@@ -574,6 +574,29 @@ pub fn apply_overview(w: &ui::OverviewVm<'_>, v: &OverviewPanelVm) {
             })
             .collect(),
     ));
+    w.set_top_providers(model(
+        v.top_providers
+            .iter()
+            .map(|r| ui::SpendRowData {
+                logo_key: opt(r.provider.logo_asset_key()),
+                title: text(&r.title),
+                value: text(&r.value_text),
+                percent: (r.fraction * 100.0) as f32,
+                color: color(r.color),
+            })
+            .collect(),
+    ));
+    w.set_next_resets(model(
+        v.next_resets
+            .iter()
+            .map(|r| ui::ResetRowData {
+                logo_key: opt(r.provider.logo_asset_key()),
+                title: text(&r.title),
+                window: text(&r.window),
+                in_text: text(&r.in_text),
+            })
+            .collect(),
+    ));
     w.set_daily_title(upper(&v.daily.title));
     w.set_has_nav(v.daily.has_navigation);
     w.set_can_back(v.daily.can_go_back);

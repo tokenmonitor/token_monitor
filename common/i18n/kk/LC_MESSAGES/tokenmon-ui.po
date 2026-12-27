@@ -1520,3 +1520,21 @@ msgstr "TokenMon-ды Dock-та көрсету"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "TokenMon-ды тапсырмалар тақтасында көрсету"
+
+msgid "Top providers this month"
+msgstr "Осы айдағы жетекші провайдерлер"
+
+msgid "by spend"
+msgstr "шығын бойынша"
+
+msgid "Next resets"
+msgstr "Келесі қалпына келтірулер"
+
+msgid "in {}d {}h"
+msgstr "{} к {} сағ кейін"
+
+msgid "in {}h {}m"
+msgstr "{} сағ {} мин кейін"
+
+msgid "in {}m"
+msgstr "{} мин кейін"

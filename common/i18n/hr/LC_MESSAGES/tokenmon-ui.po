@@ -1520,3 +1520,21 @@ msgstr "Prikaži TokenMon u Docku"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "Prikaži TokenMon na programskoj traci"
+
+msgid "Top providers this month"
+msgstr "Vodeći pružatelji ovog mjeseca"
+
+msgid "by spend"
+msgstr "po potrošnji"
+
+msgid "Next resets"
+msgstr "Sljedeća ponovna postavljanja"
+
+msgid "in {}d {}h"
+msgstr "za {}d {}h"
+
+msgid "in {}h {}m"
+msgstr "za {}h {}min"
+
+msgid "in {}m"
+msgstr "za {}min"

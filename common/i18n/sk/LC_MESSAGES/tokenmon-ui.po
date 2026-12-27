@@ -1520,3 +1520,21 @@ msgstr "Zobraziť TokenMon v Docku"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "Zobraziť TokenMon na paneli úloh"
+
+msgid "Top providers this month"
+msgstr "Najväčší poskytovatelia tento mesiac"
+
+msgid "by spend"
+msgstr "podľa výdavkov"
+
+msgid "Next resets"
+msgstr "Najbližšie obnovenia"
+
+msgid "in {}d {}h"
+msgstr "o {}d {}h"
+
+msgid "in {}h {}m"
+msgstr "o {}h {}min"
+
+msgid "in {}m"
+msgstr "o {}min"

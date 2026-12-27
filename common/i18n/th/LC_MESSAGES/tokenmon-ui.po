@@ -1520,3 +1520,21 @@ msgstr "แสดง TokenMon ใน Dock"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "แสดง TokenMon ในแถบงาน"
+
+msgid "Top providers this month"
+msgstr "ผู้ให้บริการอันดับต้นเดือนนี้"
+
+msgid "by spend"
+msgstr "ตามค่าใช้จ่าย"
+
+msgid "Next resets"
+msgstr "การรีเซ็ตถัดไป"
+
+msgid "in {}d {}h"
+msgstr "ใน {}วัน {}ชม."
+
+msgid "in {}h {}m"
+msgstr "ใน {}ชม. {}น."
+
+msgid "in {}m"
+msgstr "ใน {}น."

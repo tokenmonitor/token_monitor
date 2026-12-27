@@ -1,30 +1,54 @@
-//! How each provider's All tab card divides its usage.
+//! What each provider adds to the All tab's comparisons: how its card divides,
+//! what it reports spending this month and when its windows reset.
 
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use chrono::{DateTime, Utc};
-use tokenmon_core::Clock;
+use chrono::{DateTime, Datelike, Utc};
 use tokenmon_core::usage::Calendar;
+use tokenmon_core::{Clock, ProviderId};
+use tokenmon_provider_chatgpt::{ChatGptPoller, ChatGptSnapshot};
 use tokenmon_provider_claude::ClaudeUsagePoller;
 use tokenmon_provider_claude::budget::weekly_model_weights;
+use tokenmon_provider_cursor::{CursorSnapshot, CursorUsagePoller};
 use tokenmon_provider_gemini::{GeminiSnapshot, GeminiUsagePoller, WindowKind as GeminiWindow};
+use tokenmon_provider_grok::provider_poller::GrokProviderPoller;
+use tokenmon_provider_grokbot::GrokbotUsagePoller;
 use tokenmon_provider_opencode::model_name::display_name;
 use tokenmon_provider_opencode::poller::OpenCodeUsagePoller;
-use tokenmon_provider_opencode::snapshot::OpenCodeSnapshot;
-use tokenmon_provider_openrouter::{OpenRouterSnapshot, OpenRouterUsagePoller};
-use tokenmon_ui::panels::insights::{SplitInput, SplitPart};
+use tokenmon_provider_opencode::snapshot::{OpenCodeSnapshot, WindowKind};
+use tokenmon_provider_openrouter::{LimitReset, OpenRouterSnapshot, OpenRouterUsagePoller};
+use tokenmon_ui::panels::insights::{ResetInput, ResetWindow, SpendInput, SplitInput, SplitPart};
 use tokenmon_ui::panels::overview::{CardDetail, CardGroup};
+
+/// The longest ChatGPT window still shown as the five-hour one.
+const SHORT_WINDOW_SECONDS: i64 = 24 * 60 * 60;
 
 /// One provider's contribution.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct ProviderInsight {
     /// How its card draws usage.
     pub detail: CardDetail,
+    /// What it spent this month, when it reports spend.
+    pub spend: Option<SpendInput>,
+    /// Its reported reset instants.
+    pub resets: Vec<ResetInput>,
 }
 
 /// Reads a provider's [`ProviderInsight`] at `now`.
 pub type InsightSource = Arc<dyn Fn(DateTime<Utc>, &dyn Clock) -> ProviderInsight + Send + Sync>;
+
+fn reset(
+    provider: ProviderId,
+    window: ResetWindow,
+    at: Option<DateTime<Utc>>,
+) -> Option<ResetInput> {
+    at.map(|at| ResetInput {
+        provider,
+        window,
+        at,
+    })
+}
 
 /// A model name's family: `Opus 5.5` is `Opus`, `GLM-5.1` is `GLM`.
 fn family(name: &str) -> &str {
@@ -60,22 +84,127 @@ fn split(weights: Vec<(String, f64)>, estimated: bool) -> CardDetail {
     })
 }
 
-/// Claude's split from this computer's Claude Code logs.
+/// Grok's weekly reset.
+pub fn grok_insight(poller: &Arc<GrokProviderPoller>) -> InsightSource {
+    let poller = Arc::clone(poller);
+    Arc::new(move |_, _| ProviderInsight {
+        resets: reset(
+            ProviderId::Grok,
+            ResetWindow::Weekly,
+            poller.usage().snapshot().and_then(|s| s.resets_at),
+        )
+        .into_iter()
+        .collect(),
+        ..ProviderInsight::default()
+    })
+}
+
+/// Grok Bot's weekly reset.
+pub fn grokbot_insight(poller: &Arc<GrokbotUsagePoller>) -> InsightSource {
+    let poller = Arc::clone(poller);
+    Arc::new(move |_, _| ProviderInsight {
+        resets: reset(
+            ProviderId::Grokbot,
+            ResetWindow::Weekly,
+            poller.snapshot().and_then(|s| s.resets_at),
+        )
+        .into_iter()
+        .collect(),
+        ..ProviderInsight::default()
+    })
+}
+
+/// Cursor's metered spend and billing-cycle reset.
+pub fn cursor_values(s: &CursorSnapshot) -> ProviderInsight {
+    ProviderInsight {
+        spend: s.cost_stats.map(|c| SpendInput {
+            provider: ProviderId::Cursor,
+            usd: c.metered_cycle_usd,
+            estimated: false,
+        }),
+        resets: reset(ProviderId::Cursor, ResetWindow::Monthly, s.resets_at())
+            .into_iter()
+            .collect(),
+        ..ProviderInsight::default()
+    }
+}
+
+/// [`cursor_values`] of the latest snapshot.
+pub fn cursor_insight(poller: &Arc<CursorUsagePoller>) -> InsightSource {
+    let poller = Arc::clone(poller);
+    Arc::new(move |_, _| {
+        poller
+            .snapshot()
+            .map_or_else(ProviderInsight::default, |s| cursor_values(&s))
+    })
+}
+
+/// Claude's split and spend from this computer's Claude Code logs, and both
+/// its resets.
 pub fn claude_insight(poller: &Arc<ClaudeUsagePoller>) -> InsightSource {
     let poller = Arc::clone(poller);
     Arc::new(move |now, clock| {
+        let snapshot = poller.snapshot();
+        let weekly = poller.weekly_resets_at(now);
         let weights = weekly_model_weights(
             &poller.local_daily_tokens(),
-            poller.weekly_resets_at(now),
+            weekly,
             &Calendar::local(clock),
         );
         ProviderInsight {
             detail: split(weights, true),
+            spend: poller.code_usage().map(|c| SpendInput {
+                provider: ProviderId::Claude,
+                usd: c.month.cost_usd,
+                estimated: true,
+            }),
+            resets: [
+                reset(
+                    ProviderId::Claude,
+                    ResetWindow::FiveHour,
+                    snapshot
+                        .as_ref()
+                        .and_then(|s| s.five_hour.as_ref())
+                        .and_then(|w| w.resets_at),
+                ),
+                reset(ProviderId::Claude, ResetWindow::Weekly, weekly),
+            ]
+            .into_iter()
+            .flatten()
+            .collect(),
         }
     })
 }
 
-/// Gemini's group bars.
+/// ChatGPT's resets; a window of up to a day counts as the five-hour one.
+pub fn chatgpt_values(s: &ChatGptSnapshot) -> ProviderInsight {
+    ProviderInsight {
+        resets: [&s.primary, &s.secondary]
+            .into_iter()
+            .flatten()
+            .filter_map(|w| {
+                let window = match w.window_seconds {
+                    Some(seconds) if seconds <= SHORT_WINDOW_SECONDS => ResetWindow::FiveHour,
+                    _ => ResetWindow::Weekly,
+                };
+                reset(ProviderId::ChatGpt, window, w.resets_at)
+            })
+            .collect(),
+        ..ProviderInsight::default()
+    }
+}
+
+/// [`chatgpt_values`] of the latest snapshot.
+pub fn chatgpt_insight(poller: &Arc<ChatGptPoller>) -> InsightSource {
+    let poller = Arc::clone(poller);
+    Arc::new(move |_, _| {
+        poller
+            .snapshot()
+            .map_or_else(ProviderInsight::default, |s| chatgpt_values(&s))
+    })
+}
+
+/// Gemini's group bars and resets.
 pub fn gemini_values(s: &GeminiSnapshot) -> ProviderInsight {
     let groups: Vec<CardGroup> = s
         .groups
@@ -89,12 +218,28 @@ pub fn gemini_values(s: &GeminiSnapshot) -> ProviderInsight {
             })
         })
         .collect();
+    let resets = s
+        .groups
+        .iter()
+        .flat_map(|g| {
+            [
+                (ResetWindow::FiveHour, GeminiWindow::FiveHour),
+                (ResetWindow::Weekly, GeminiWindow::Weekly),
+            ]
+            .into_iter()
+            .filter_map(|(window, kind)| {
+                reset(ProviderId::Gemini, window, g.bucket(kind)?.resets_at)
+            })
+        })
+        .collect();
     ProviderInsight {
         detail: if groups.is_empty() {
             CardDetail::Single
         } else {
             CardDetail::Groups(groups)
         },
+        spend: None,
+        resets,
     }
 }
 
@@ -108,7 +253,7 @@ pub fn gemini_insight(poller: &Arc<GeminiUsagePoller>) -> InsightSource {
     })
 }
 
-/// OpenCode's split by model family.
+/// OpenCode's split by model family, its locally priced month and its resets.
 pub fn opencode_values(s: &OpenCodeSnapshot) -> ProviderInsight {
     ProviderInsight {
         detail: family_split(
@@ -117,6 +262,23 @@ pub fn opencode_values(s: &OpenCodeSnapshot) -> ProviderInsight {
                 .map(|m| (m.model_id.as_str(), m.percent_of_window)),
             true,
         ),
+        spend: s.has_local_stats().then_some(SpendInput {
+            provider: ProviderId::OpenCode,
+            usd: s.monthly_estimated_usd,
+            estimated: true,
+        }),
+        resets: s
+            .windows
+            .iter()
+            .filter_map(|w| {
+                let window = match w.kind {
+                    WindowKind::Rolling5h => ResetWindow::FiveHour,
+                    WindowKind::Weekly => ResetWindow::Weekly,
+                    WindowKind::Monthly => ResetWindow::Monthly,
+                };
+                reset(ProviderId::OpenCode, window, w.resets_at)
+            })
+            .collect(),
     }
 }
 
@@ -130,8 +292,20 @@ pub fn opencode_insight(poller: &Arc<OpenCodeUsagePoller>) -> InsightSource {
     })
 }
 
-/// OpenRouter's split by model family.
-pub fn openrouter_values(s: &OpenRouterSnapshot) -> ProviderInsight {
+/// OpenRouter's split by model family, this UTC month's spend and the key
+/// limit's reset.
+pub fn openrouter_values(s: &OpenRouterSnapshot, now: DateTime<Utc>) -> ProviderInsight {
+    let month: f64 = s
+        .spend_by_utc_day
+        .iter()
+        .filter(|(day, _)| (day.year(), day.month()) == (now.year(), now.month()))
+        .map(|(_, usd)| usd)
+        .sum();
+    let window = match s.limit_reset {
+        Some(LimitReset::Weekly) => Some(ResetWindow::Weekly),
+        Some(LimitReset::Monthly) => Some(ResetWindow::Monthly),
+        Some(LimitReset::Daily | LimitReset::Other) | None => None,
+    };
     ProviderInsight {
         detail: family_split(
             s.models
@@ -139,15 +313,24 @@ pub fn openrouter_values(s: &OpenRouterSnapshot) -> ProviderInsight {
                 .map(|m| (m.model_id.as_str(), m.percent_of_window)),
             true,
         ),
+        spend: Some(SpendInput {
+            provider: ProviderId::OpenRouter,
+            usd: month,
+            estimated: false,
+        }),
+        resets: window
+            .and_then(|w| reset(ProviderId::OpenRouter, w, s.resets_at()))
+            .into_iter()
+            .collect(),
     }
 }
 
 /// [`openrouter_values`] of the latest snapshot.
 pub fn openrouter_insight(poller: &Arc<OpenRouterUsagePoller>) -> InsightSource {
     let poller = Arc::clone(poller);
-    Arc::new(move |_, _| {
+    Arc::new(move |now, _| {
         poller
             .snapshot()
-            .map_or_else(ProviderInsight::default, |s| openrouter_values(&s))
+            .map_or_else(ProviderInsight::default, |s| openrouter_values(&s, now))
     })
 }

@@ -1520,3 +1520,21 @@ msgstr "Dock에 TokenMon 표시"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "작업 표시줄에 TokenMon 표시"
+
+msgid "Top providers this month"
+msgstr "이번 달 상위 제공업체"
+
+msgid "by spend"
+msgstr "지출순"
+
+msgid "Next resets"
+msgstr "다음 초기화"
+
+msgid "in {}d {}h"
+msgstr "{}일 {}시간 후"
+
+msgid "in {}h {}m"
+msgstr "{}시간 {}분 후"
+
+msgid "in {}m"
+msgstr "{}분 후"

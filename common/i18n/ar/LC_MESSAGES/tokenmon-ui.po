@@ -1520,3 +1520,21 @@ msgstr "إظهار TokenMon في Dock"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "إظهار TokenMon في شريط المهام"
+
+msgid "Top providers this month"
+msgstr "أعلى المزودين هذا الشهر"
+
+msgid "by spend"
+msgstr "حسب الإنفاق"
+
+msgid "Next resets"
+msgstr "عمليات إعادة التعيين القادمة"
+
+msgid "in {}d {}h"
+msgstr "بعد {} ي {} س"
+
+msgid "in {}h {}m"
+msgstr "بعد {} س {} د"
+
+msgid "in {}m"
+msgstr "بعد {} د"
