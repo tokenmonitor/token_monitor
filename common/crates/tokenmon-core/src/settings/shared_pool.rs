@@ -253,7 +253,8 @@ impl Settings {
         let next = Self {
             shared_pool,
             ..self
-        };
+        }
+        .with_a_provider_tab();
         let selected = next.selected_provider;
         let replacement = if shared_pool {
             ProviderId::GrokAll
@@ -267,6 +268,28 @@ impl Settings {
             return next.with_selected_provider(replacement);
         }
         next.with_selection_on_an_open_tab()
+    }
+
+    /// Turns on the current mode's Grok tab when no provider tab is on.
+    fn with_a_provider_tab(self) -> Self {
+        if !self.visible_usage_providers().is_empty() {
+            return self;
+        }
+        if self.shared_pool {
+            let mut tabs = self.pool_tabs();
+            tabs.insert(ProviderId::GrokAll);
+            Self {
+                shared_pool_tabs: Some(tabs),
+                ..self
+            }
+        } else {
+            let mut tabs = self.enabled_provider_ids.clone();
+            tabs.insert(ProviderId::Grok);
+            Self {
+                enabled_provider_ids: tabs,
+                ..self
+            }
+        }
     }
 
     /// Falls back to Overview when the selected tab is off.
