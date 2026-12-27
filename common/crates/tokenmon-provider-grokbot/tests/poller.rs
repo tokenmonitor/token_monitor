@@ -29,6 +29,7 @@ fn snap(
         entitlement: GrokbotEntitlement::Cursor,
         account_email: None,
         has_included_allowance: true,
+        is_unified: false,
     }
 }
 

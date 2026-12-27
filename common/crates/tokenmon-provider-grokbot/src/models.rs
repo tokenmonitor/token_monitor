@@ -33,6 +33,9 @@ pub struct GrokbotSnapshot {
     pub account_email: Option<String>,
     /// False when the plan has no included allowance (on-demand billing).
     pub has_included_allowance: bool,
+    /// True when the account shares one weekly pool across Cursor and Grok
+    /// products (The X Subscription) and [`Self::resets_at`] is present.
+    pub is_unified: bool,
 }
 
 impl GrokbotSnapshot {

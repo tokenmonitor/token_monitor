@@ -131,6 +131,7 @@ fn grokbot_poller(env: &Env, with_breakdown: bool) -> Arc<GrokbotUsagePoller> {
                 entitlement: GrokbotEntitlement::Cursor,
                 account_email: None,
                 has_included_allowance: true,
+                is_unified: false,
             })
         })
     });

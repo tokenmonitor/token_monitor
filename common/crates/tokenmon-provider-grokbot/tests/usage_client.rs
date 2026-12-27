@@ -47,6 +47,40 @@ fn test_parses_cursor_funded_weekly_allowance() {
     assert_eq!(s.fetched_at, fetched_at());
 }
 
+/// `isUnified` with a reset instant marks the shared weekly pool, in either
+/// field spelling.
+#[test]
+fn a_unified_account_with_a_reset_shares_one_pool() {
+    for body in [
+        r#"{"usagePercent":48,"isUnified":true,"nextResetTimestampUtc":"2026-08-27T11:00:00Z"}"#,
+        r#"{"usage_percent":48,"is_unified":true,"next_reset_timestamp_utc":"2026-08-27T11:00:00Z"}"#,
+    ] {
+        assert!(parse(body).unwrap().is_unified, "{body}");
+    }
+}
+
+/// Without the flag, or with it false, the account is not unified.
+#[test]
+fn an_account_without_the_flag_is_not_unified() {
+    for body in [
+        r#"{"usagePercent":48,"nextResetTimestampUtc":"2026-08-27T11:00:00Z"}"#,
+        r#"{"usagePercent":48,"isUnified":false,"nextResetTimestampUtc":"2026-08-27T11:00:00Z"}"#,
+    ] {
+        assert!(!parse(body).unwrap().is_unified, "{body}");
+    }
+}
+
+/// A unified flag without a usable reset keeps the account on today's layout.
+#[test]
+fn a_unified_flag_without_a_usable_reset_is_ignored() {
+    for body in [
+        r#"{"usagePercent":48,"isUnified":true}"#,
+        r#"{"usagePercent":48,"isUnified":true,"nextResetTimestampUtc":"soon"}"#,
+    ] {
+        assert!(!parse(body).unwrap().is_unified, "{body}");
+    }
+}
+
 /// SuperGrok-funded allowance with a label.
 #[test]
 fn test_parses_super_grok_funded_allowance() {
