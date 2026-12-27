@@ -123,13 +123,14 @@ fn polling(s: &Settings) -> Vec<ProviderId> {
         .collect()
 }
 
-/// `needsPolling` formula: tab, Overview, pinned bars, alert, enablement.
+/// `needsPolling` formula: tab, Overview, pinned bars, alert, enablement. Grok
+/// Bot is also polled while Grok is wanted, to detect a shared pool.
 #[test]
 fn test_needs_polling_formula() {
     let s = Settings::default();
-    assert_eq!(polling(&s), vec![Grok]);
+    assert_eq!(polling(&s), vec![Grok, Grokbot]);
     let s = s.with_selected_provider(Claude);
-    assert_eq!(polling(&s), vec![Grok, Claude]);
+    assert_eq!(polling(&s), vec![Grok, Claude, Grokbot]);
     let off = s.clone().with_menu_bar_graph(Grok, false);
     assert_eq!(polling(&off), vec![Claude]);
     let overview = Settings::default().with_selected_provider(Overview);
@@ -187,10 +188,11 @@ fn test_alert_providers_limit_alert_polling_and_persist() {
 fn test_disabled_provider_does_not_poll() {
     let s = Settings::default()
         .with_menu_bar_graph(Grokbot, true)
-        .with_enabled_providers(&set_of(&[Grok, Claude]))
+        .with_menu_bar_graph(ChatGpt, true)
+        .with_enabled_providers(&set_of(&[Claude]))
         .expect("valid");
     assert!(!s.needs_polling(Grokbot));
-    assert!(s.needs_polling(Grok));
+    assert!(!s.needs_polling(ChatGpt));
 }
 
 /// `pollInterval` combines `needsPolling` with the open/closed interval.

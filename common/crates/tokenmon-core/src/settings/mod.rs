@@ -13,6 +13,7 @@ mod app;
 mod file;
 mod login_item;
 mod model;
+mod shared_pool;
 
 pub use app::AppSettings;
 pub use file::{SETTINGS_FILE_NAME, SettingsFile, SettingsMap, decode_map};

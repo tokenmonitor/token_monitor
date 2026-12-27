@@ -412,7 +412,7 @@ pub fn build_view(env: &ViewEnv<'_>, state: &PanelState, provider: ProviderId) -
     let view = snapshot_view(env, state, &settings, provider);
     match (provider, view) {
         (ProviderId::Overview, _) => PanelView::Overview(overview(env, state)),
-        (ProviderId::Grok, v) => PanelView::Grok(build_grok(
+        (ProviderId::Grok | ProviderId::GrokAll, v) => PanelView::Grok(build_grok(
             &GrokInput {
                 status,
                 is_signed_in: env.sessions.auth_state(provider).is_signed_in,

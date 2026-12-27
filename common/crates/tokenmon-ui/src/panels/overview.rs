@@ -104,7 +104,11 @@ pub struct OverviewCardVm {
 
 fn meta(p: ProviderId) -> &'static str {
     match p {
-        ProviderId::Grok | ProviderId::Claude | ProviderId::Grokbot | ProviderId::Gemini => {
+        ProviderId::Grok
+        | ProviderId::GrokAll
+        | ProviderId::Claude
+        | ProviderId::Grokbot
+        | ProviderId::Gemini => {
             tr_noop!("— Weekly")
         }
         ProviderId::OpenCode | ProviderId::Cursor => tr_noop!("— Monthly"),

@@ -334,7 +334,7 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
         DailyQuotaDeltaStore::new(Arc::clone(&text), "cursor_daily_usage", Arc::clone(clock)),
         Arc::clone(clock),
         Arc::new(CursorUsageClient::new(cursor_http, Arc::clone(clock))),
-        Arc::new(move || enabled.snapshot().is_provider_enabled(ProviderId::Cursor)),
+        Arc::new(move || enabled.snapshot().may_fetch(ProviderId::Cursor)),
         Arc::new(move |menu_open| {
             interval
                 .snapshot()
@@ -393,8 +393,7 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
     };
     let enabled_for = |p: ProviderId| {
         let settings = Arc::clone(settings);
-        Arc::new(move || settings.snapshot().is_provider_enabled(p))
-            as Arc<dyn Fn() -> bool + Send + Sync>
+        Arc::new(move || settings.snapshot().may_fetch(p)) as Arc<dyn Fn() -> bool + Send + Sync>
     };
 
     let chatgpt_cache = Arc::new(AccessTokenCache::new());
@@ -492,6 +491,10 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
             sources::openrouter_source(&openrouter),
         )
         .with_view(ProviderId::Grokbot, sources::grokbot_source(&grokbot))
+        .with_shared_pool({
+            let grokbot = Arc::clone(&grokbot);
+            Arc::new(move || grokbot.snapshot().map(|s| s.is_unified))
+        })
         .with_view(ProviderId::Gemini, sources::gemini_source(&gemini))
         .with_insight(ProviderId::Grok, insights::grok_insight(&grok))
         .with_insight(ProviderId::Grokbot, insights::grokbot_insight(&grokbot))
