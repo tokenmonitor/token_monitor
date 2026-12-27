@@ -10,8 +10,10 @@ use tokenmon_ui::settings::{SettingsBackend, SettingsSnapshot};
 
 /// A shared pool as the store reports it before the user has chosen anything.
 fn shared() -> SettingsSnapshot {
-    let mut s = SettingsSnapshot::default();
-    s.shared_pool = true;
+    let mut s = SettingsSnapshot {
+        shared_pool: true,
+        ..SettingsSnapshot::default()
+    };
     s.enabled_providers.retain(|p| !p.is_in_shared_pool());
     s.enabled_providers.push(GrokAll);
     s.menu_bar_graph_providers = vec![GrokAll];
