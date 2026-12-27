@@ -331,3 +331,33 @@ async fn test_sync_menu_open_follows_panel_visibility() {
     assert!(!f.model.is_menu_open());
     assert!(f.pollers.iter().all(|p| !p.menu_is_open()));
 }
+
+/// A shared pool raises one alert, as the combined Grok one, from Grok Bot's
+/// figure, and none while there is no figure or nothing to read it from.
+#[tokio::test]
+async fn test_alert_watcher_alerts_the_shared_pool_once() {
+    let f = fixture();
+    f.settings.set_threshold_enabled(true);
+    f.settings.set_threshold_percent(80.0);
+    f.settings.set_provider_alert(ProviderId::GrokAll, true);
+    let sink = Arc::new(RecordingNotifier::default());
+    let watcher = |registry: ProviderRegistry| {
+        AlertWatcher::new(
+            registry.with_shared_pool(Arc::new(|| Some(true))),
+            Arc::clone(&f.settings),
+            ThresholdNotifier::new(f.settings.file(), sink.clone()),
+        )
+    };
+    let pooled = watcher(f.model.registry().clone());
+    pooled.evaluate_all();
+    watcher(ProviderRegistry::new(Vec::new())).evaluate_all();
+    assert!(f.settings.snapshot().shared_pool);
+    assert_eq!(sink.alerts().len(), 0);
+
+    f.poller(ProviderId::Grokbot).set_headline(85.0, None);
+    pooled.evaluate_all();
+    pooled.evaluate_all();
+    let alerts = sink.alerts();
+    assert_eq!(alerts.len(), 1);
+    assert_eq!(alerts[0].provider, ProviderId::GrokAll);
+}

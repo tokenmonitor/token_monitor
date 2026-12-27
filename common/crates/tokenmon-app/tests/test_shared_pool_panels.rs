@@ -359,3 +359,49 @@ async fn test_shared_pool_without_figures_asks_for_the_pool_session() {
     assert_eq!(vm.kind, PanelKind::SignedOut);
     assert_eq!(vm.sign_in.map(|a| a.provider), Some(ProviderId::Cursor));
 }
+
+/// The reset titles of the All tab, and how many spend rows it has, with Grok
+/// Bot's tab as the only pool tab.
+fn overview_of_a_lone_product(registry: ProviderRegistry) -> Option<(Vec<String>, usize)> {
+    let dir = tempfile::tempdir().ok()?;
+    let app = build(dir.path())?;
+    app.settings.set_shared_pool(true);
+    app.settings
+        .set_provider_enabled(ProviderId::Grokbot, true)
+        .ok()?;
+    app.settings
+        .set_provider_enabled(ProviderId::GrokAll, false)
+        .ok()?;
+    let model = AppModel::new(
+        registry,
+        Arc::clone(&app.settings),
+        tokio::runtime::Handle::current(),
+    );
+    let store = OverviewStore::open(dir.path());
+    let clock = ManualClock::new(now());
+    let env = ViewEnv {
+        model: &model,
+        sessions: &app.sessions,
+        overview: &store,
+        version: "1",
+        now: now(),
+        clock: &clock,
+    };
+    let vm = overview(&env, &PanelState::new(ProviderId::Grok));
+    Some((
+        vm.next_resets.into_iter().map(|r| r.title).collect(),
+        vm.top_providers.len(),
+    ))
+}
+
+/// A product tab with neither the combined tab nor Grok Build lists the pool's
+/// reset once and no spend, and a pool with nothing to report lists neither.
+#[tokio::test]
+async fn test_shared_pool_with_one_product_tab_invents_nothing() {
+    assert_eq!(
+        overview_of_a_lone_product(registry()),
+        Some((vec!["Grok".to_owned()], 0))
+    );
+    let silent = ProviderRegistry::new(registry().entries().to_vec());
+    assert_eq!(overview_of_a_lone_product(silent), Some((Vec::new(), 0)));
+}

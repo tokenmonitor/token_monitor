@@ -212,3 +212,25 @@ fn test_cursor_spend_and_cycle_reset() {
     assert_eq!(insight.spend.as_ref().unwrap().usd, 12.5);
     assert_eq!(resets(&insight), [ResetWindow::Monthly]);
 }
+
+/// Gemini groups with no weekly window leave the card its single bar; their
+/// other resets are still listed.
+#[test]
+fn test_gemini_without_weekly_windows_keeps_one_bar() {
+    let insight = gemini_values(&GeminiSnapshot {
+        groups: vec![QuotaGroup {
+            name: "Gemini Models".to_owned(),
+            description: None,
+            buckets: vec![QuotaBucket {
+                id: String::new(),
+                name: String::new(),
+                window: WindowKind::FiveHour,
+                remaining_fraction: 0.5,
+                resets_at: Some(now() + Duration::hours(1)),
+            }],
+        }],
+        fetched_at: now(),
+    });
+    assert_eq!(insight.detail, CardDetail::Single);
+    assert_eq!(resets(&insight), [ResetWindow::FiveHour]);
+}
