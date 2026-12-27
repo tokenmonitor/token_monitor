@@ -200,6 +200,7 @@ fn test_has_local_stats_each_signal() {
 
 fn console() -> OpenCodeSnapshot {
     OpenCodeSnapshot {
+        monthly_go_models: Vec::new(),
         windows: vec![WindowUsage {
             kind: WindowKind::Monthly,
             used_usd: 6.0,

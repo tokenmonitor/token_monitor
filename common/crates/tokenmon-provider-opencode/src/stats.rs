@@ -155,6 +155,7 @@ pub fn snapshot(scan: &Scan, now: DateTime<Utc>) -> OpenCodeSnapshot {
     OpenCodeSnapshot {
         windows: vec![rolling, weekly, monthly],
         models: model_usage(&week_rows),
+        monthly_go_models: model_usage(&go_rows_in(scan, month)),
         is_estimated: true,
         monthly_tokens: tokens,
         monthly_estimated_usd: usd,

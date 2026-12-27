@@ -59,6 +59,16 @@ impl OpenCodeSnapshot {
     /// assert_eq!(preview.windows[0].kind, WindowKind::Rolling5h);
     /// ```
     pub fn preview(now: DateTime<Utc>) -> Self {
+        let models = vec![
+            model(
+                "minimax-m3",
+                9,
+                (14_200_000, 1_300_000, 512_000_000),
+                4.1,
+                48.0,
+            ),
+            model("kimi-k3", 3, (8_900_000, 420_000, 301_000_000), 2.6, 30.0),
+        ];
         Self {
             windows: vec![
                 window(
@@ -79,16 +89,8 @@ impl OpenCodeSnapshot {
                     120,
                 ),
             ],
-            models: vec![
-                model(
-                    "minimax-m3",
-                    9,
-                    (14_200_000, 1_300_000, 512_000_000),
-                    4.1,
-                    48.0,
-                ),
-                model("kimi-k3", 3, (8_900_000, 420_000, 301_000_000), 2.6, 30.0),
-            ],
+            models: models.clone(),
+            monthly_go_models: models,
             is_estimated: false,
             monthly_tokens: 48_000_000,
             monthly_estimated_usd: 22.4,
