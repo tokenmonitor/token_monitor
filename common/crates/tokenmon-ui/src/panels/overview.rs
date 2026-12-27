@@ -313,17 +313,6 @@ impl HourSeries {
         }
     }
 
-    /// Title and colour on the chart of a shared pool, whose products have
-    /// their own names and colours.
-    fn pooled(self) -> (&'static str, Srgb) {
-        let product = |color: Srgb| color.with_alpha(Srgb::PANEL_ACCENT_ALPHA);
-        match self {
-            Self::Grokbot => ("Grok Bot", product(Srgb::POOL_BOT)),
-            Self::Cursor => (self.title(), product(Srgb::POOL_BUILD)),
-            other => (other.title(), other.color()),
-        }
-    }
-
     /// Where this series' tokens were counted: OpenCode's from `opencode.db`
     /// and Claude's from the transcripts, both on this PC; Grok's, Grokbot's
     /// and Cursor's are the account's.
@@ -355,12 +344,7 @@ pub struct HourActivityInput {
 /// `Go 1.20% of weekly share · 3.4M tokens on this PC` when the tokens were
 /// counted on this computer.
 pub fn segment_help(a: &HourActivityInput) -> String {
-    help(a, a.series.title())
-}
-
-/// [`segment_help`] under the series name `title`.
-fn help(a: &HourActivityInput, title: &str) -> String {
-    let percent = format!("{:.2}", a.quota_percent);
+    let (title, percent) = (a.series.title(), format!("{:.2}", a.quota_percent));
     let quota = match a.series {
         HourSeries::Grok | HourSeries::Grokbot => tr!("{} {}% of weekly", title, percent),
         HourSeries::Claude => tr!("{} {}% of 5-hour window", title, percent),
@@ -513,21 +497,6 @@ pub fn hour_label(hour: u32) -> String {
 
 /// Builds the hourly chart from 24 hours of per-series activity.
 pub fn build_hourly_chart(hours: &[Vec<HourActivityInput>], is_today: bool) -> HourlyChartVm {
-    hourly_chart(hours, is_today, false)
-}
-
-fn hourly_chart(
-    hours: &[Vec<HourActivityInput>],
-    is_today: bool,
-    shared_pool: bool,
-) -> HourlyChartVm {
-    let look = |series: HourSeries| {
-        if shared_pool {
-            series.pooled()
-        } else {
-            (series.title(), series.color())
-        }
-    };
     let total = |h: &[HourActivityInput]| h.iter().map(|a| a.quota_percent.max(0.0)).sum::<f64>();
     let active: Vec<u32> = hours
         .iter()
@@ -568,7 +537,7 @@ fn hourly_chart(
             );
             let tooltip = ordered
                 .iter()
-                .map(|a| help(a, look(a.series).0))
+                .map(|a| segment_help(a))
                 .collect::<Vec<_>>()
                 .join(" · ");
             HourColumnVm {
@@ -579,7 +548,7 @@ fn hourly_chart(
                     .zip(heights)
                     .map(|(a, height)| HourSegmentVm {
                         height,
-                        color: look(a.series).1,
+                        color: a.series.color(),
                     })
                     .collect(),
                 tooltip: format!("{}: {tooltip}", hour_label(hour)),
@@ -597,8 +566,8 @@ fn hourly_chart(
             })
         })
         .map(|s| LegendVm {
-            title: look(*s).0,
-            color: look(*s).1,
+            title: s.title(),
+            color: s.color(),
         })
         .collect();
     HourlyChartVm {
@@ -716,7 +685,7 @@ pub fn build_overview(input: &OverviewInput, ctx: &PanelContext) -> OverviewPane
             has_navigation: back || d.day_offset < 0,
             can_go_back: back,
             can_go_forward: d.day_offset < 0,
-            chart: hourly_chart(&d.hours, d.day_offset == 0, shared_pool),
+            chart: build_hourly_chart(&d.hours, d.day_offset == 0),
         },
         top_providers: spend,
         next_resets: next_resets(&input.resets, ctx),

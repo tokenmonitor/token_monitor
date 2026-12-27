@@ -295,3 +295,29 @@ fn test_hour_shares_and_tokens() {
     assert_eq!(h.tokens[Cursor.index()], Some(9));
     assert_eq!(h.tokens[Grok.index()], None);
 }
+
+/// A shared pool's hours survive a save, merge by the larger value and are
+/// cleaned like the series; a file without them reads as before.
+#[test]
+fn test_pool_hours_are_saved_and_merged() {
+    let day = d(2026, 10, 22);
+    let part = |weights: &[f64]| OverviewDaySeries {
+        pool: weights.to_vec(),
+        ..Default::default()
+    };
+    let mut history = OverviewHistory::default();
+    assert!(history.record(&part(&[0.0, 2.0]), day));
+    assert!(history.record(&part(&[1.0, 1.0, 3.0]), day));
+    let reloaded = OverviewHistory::decode(&history.encode());
+    assert_eq!(
+        reloaded.series(day).map(|s| s.pool.clone()),
+        Some(vec![1.0, 2.0, 3.0])
+    );
+    assert_eq!(part(&[-1.0; 30]).normalized().pool, [0.0; 24]);
+    let old = r#"{"days":{"2026-10-22":{"weights":{"grok":[1.0]}}},"version":1}"#;
+    let series = OverviewHistory::decode(old).series(day).cloned();
+    assert_eq!(
+        series.map(|s| (s.pool.len(), s.weights.len())),
+        Some((0, 1))
+    );
+}

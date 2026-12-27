@@ -162,6 +162,23 @@ pub struct OverviewDaySeries {
     /// Per-hour percentage points of the provider's allowance.
     #[serde(default)]
     pub weights: BTreeMap<OverviewSeries, Vec<f64>>,
+    /// Per-hour percentage points of a shared Grok pool, which no hour can be
+    /// split by product. A field of its own so that a build which does not
+    /// know it still reads the rest of the history.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub pool: Vec<f64>,
+}
+
+/// Per hour, `max` of the two arrays, the shorter one padded with zero.
+fn merge_hours<T: Copy + Default>(x: &[T], y: &[T], max: impl Fn(T, T) -> T) -> Vec<T> {
+    (0..x.len().max(y.len()))
+        .map(|i| {
+            max(
+                x.get(i).copied().unwrap_or_default(),
+                y.get(i).copied().unwrap_or_default(),
+            )
+        })
+        .collect()
 }
 
 fn merge_max<T: Copy + Default>(
@@ -173,14 +190,7 @@ fn merge_max<T: Copy + Default>(
     keys.into_iter()
         .map(|k| {
             let merged = match (a.get(&k), b.get(&k)) {
-                (Some(x), Some(y)) => (0..x.len().max(y.len()))
-                    .map(|i| {
-                        max(
-                            x.get(i).copied().unwrap_or_default(),
-                            y.get(i).copied().unwrap_or_default(),
-                        )
-                    })
-                    .collect(),
+                (Some(x), Some(y)) => merge_hours(x, y, &max),
                 (Some(x), None) => x.clone(),
                 (None, Some(y)) => y.clone(),
                 (None, None) => Vec::new(),
@@ -207,12 +217,40 @@ impl OverviewDaySeries {
         me
     }
 
-    /// `true` when any weight is greater than zero.
-    pub fn has_activity(&self) -> bool {
-        self.weights.values().flatten().any(|w| *w > 0.0)
+    /// Returns the series with a shared pool's hours of `date`, from `hourly`
+    /// readings of the whole pool; readings of another day are ignored.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use chrono::NaiveDate;
+    /// use tokenmon_core::overview::{DayHourly, OverviewDaySeries};
+    /// let day = NaiveDate::from_ymd_opt(2026, 10, 22).unwrap();
+    /// let hourly = DayHourly { day, weights: vec![1.5; 24] };
+    /// let series = OverviewDaySeries::default().with_pool(Some(&hourly), day);
+    /// assert_eq!(series.pool[9], 1.5);
+    /// ```
+    #[must_use]
+    pub fn with_pool(self, hourly: Option<&DayHourly>, date: NaiveDate) -> Self {
+        match hourly.and_then(|h| same_day_24(h.day, date, &h.weights)) {
+            Some(w) => Self {
+                pool: sanitize(w),
+                ..self
+            },
+            None => self,
+        }
     }
 
-    /// Per series and per hour, the larger value; shorter arrays are padded
+    /// `true` when any weight is greater than zero.
+    pub fn has_activity(&self) -> bool {
+        self.weights
+            .values()
+            .flatten()
+            .chain(&self.pool)
+            .any(|w| *w > 0.0)
+    }
+
+    /// Per series (the pool included) and per hour, the larger value; shorter arrays are padded
     /// with zero and a series present on one side only is kept.
     ///
     /// # Examples
@@ -228,6 +266,7 @@ impl OverviewDaySeries {
         Self {
             tokens: merge_max(&self.tokens, &other.tokens, Ord::max),
             weights: merge_max(&self.weights, &other.weights, f64::max),
+            pool: merge_hours(&self.pool, &other.pool, f64::max),
         }
     }
 
@@ -252,7 +291,17 @@ impl OverviewDaySeries {
             .into_iter()
             .map(|(k, v)| (k, v.into_iter().take(HOURS).map(|t| t.max(0)).collect()))
             .collect();
-        Self { tokens, weights }
+        let pool = self
+            .pool
+            .into_iter()
+            .take(HOURS)
+            .map(|w| if w.is_finite() { w.max(0.0) } else { 0.0 })
+            .collect();
+        Self {
+            tokens,
+            weights,
+            pool,
+        }
     }
 }
 

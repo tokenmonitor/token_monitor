@@ -41,12 +41,31 @@ pub fn hour_series(series: OverviewSeries) -> HourSeries {
 }
 
 /// The 24 hour columns of `series`, each listing the series active in that
-/// hour in stack order.
+/// hour in stack order. An hour of a shared pool draws the pool once, as Grok,
+/// in place of what its products recorded.
 pub fn hour_columns(series: &OverviewDaySeries) -> Vec<Vec<HourActivityInput>> {
     (0..HOURS)
         .map(|hour| {
-            OverviewSeries::STACK_ORDER
+            let pool = series
+                .pool
+                .get(hour)
+                .copied()
+                .filter(|w| w.is_finite() && *w > 0.0)
+                .map(|quota_percent| HourActivityInput {
+                    series: HourSeries::Grok,
+                    quota_percent,
+                    tokens: None,
+                });
+            let pooled = pool.is_some();
+            let products = OverviewSeries::STACK_ORDER
                 .into_iter()
+                .filter(|s| {
+                    !pooled
+                        || !matches!(
+                            s,
+                            OverviewSeries::Grok | OverviewSeries::Grokbot | OverviewSeries::Cursor
+                        )
+                })
                 .filter_map(|s| {
                     let weight = series.weights.get(&s)?.get(hour).copied()?;
                     (weight.is_finite() && weight > 0.0).then(|| HourActivityInput {
@@ -58,8 +77,8 @@ pub fn hour_columns(series: &OverviewDaySeries) -> Vec<Vec<HourActivityInput>> {
                             .and_then(|t| t.get(hour))
                             .map(|t| u64::try_from(*t).unwrap_or(0)),
                     })
-                })
-                .collect()
+                });
+            pool.into_iter().chain(products).collect()
         })
         .collect()
 }
@@ -85,7 +104,9 @@ fn contributes(provider: ProviderId, settings: &Settings, sessions: &Sessions) -
     }
 }
 
-/// Today's series from every contributing provider's hourly data.
+/// Today's series from every contributing provider's hourly data. On a shared
+/// pool, Grok Bot's readings are the pool's hours and no Grok product records
+/// its own.
 pub fn today_series(
     registry: &ProviderRegistry,
     settings: &Settings,
@@ -93,7 +114,7 @@ pub fn today_series(
     calendar: &Calendar<'_>,
     today: NaiveDate,
 ) -> OverviewDaySeries {
-    let inputs = ProviderId::USAGE_PROVIDERS
+    let mut inputs = ProviderId::USAGE_PROVIDERS
         .into_iter()
         .filter(|p| contributes(*p, settings, sessions))
         .filter_map(|p| registry.hourly(p).and_then(|source| source(calendar)))
@@ -107,7 +128,12 @@ pub fn today_series(
             }
             acc
         });
-    build_today_series(&inputs, today)
+    let pool = settings.shared_pool.then(|| {
+        inputs.grok = None;
+        inputs.cursor = None;
+        inputs.grokbot.take()
+    });
+    build_today_series(&inputs, today).with_pool(pool.flatten().as_ref(), today)
 }
 
 /// Records today's live series into `store` so history accumulates while the
