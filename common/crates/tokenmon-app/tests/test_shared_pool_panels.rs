@@ -231,11 +231,16 @@ async fn test_shared_pool_without_the_combined_tab_cards_each_product() {
     assert_eq!(seen.resets, ["Grok"]);
 }
 
-/// Reported shares split the All tab's card, leaving an unused product out.
+/// Reported shares split the All tab's card in product order, leaving an
+/// unused product out.
 #[test]
 fn test_reported_shares_split_the_pool_card() {
     let share = |product, percent| PoolShare { product, percent };
-    let shares = vec![share(PoolProduct::Chat, 0.0), share(PoolProduct::Bot, 27.0)];
+    let shares = vec![
+        share(PoolProduct::Build, 14.0),
+        share(PoolProduct::Chat, 0.0),
+        share(PoolProduct::Bot, 27.0),
+    ];
     let CardDetail::Split(split) = pool_values(Some(shares), None, None).detail else {
         panic!("split");
     };
@@ -244,7 +249,13 @@ fn test_reported_shares_split_the_pool_card() {
         .iter()
         .map(|p| (p.label.as_str(), p.weight, p.color))
         .collect();
-    assert_eq!(parts, [("Grok Bot", 27.0, Some(PoolProduct::Bot.color()))]);
+    assert_eq!(
+        parts,
+        [
+            ("Grok Bot", 27.0, Some(PoolProduct::Bot.color())),
+            ("Grok Build", 14.0, Some(PoolProduct::Build.color())),
+        ]
+    );
 }
 
 /// Without a shared pool the panels and cards are the separate providers'.

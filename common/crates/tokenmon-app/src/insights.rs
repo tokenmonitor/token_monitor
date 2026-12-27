@@ -123,8 +123,10 @@ pub fn pool_values(
     resets_at: Option<DateTime<Utc>>,
     cursor: Option<&CursorSnapshot>,
 ) -> ProviderInsight {
+    // Product order, as on the combined tab.
+    let mut shares = shares.unwrap_or_default();
+    shares.sort_by_key(|s| s.product);
     let parts: Vec<SplitPart> = shares
-        .unwrap_or_default()
         .into_iter()
         .filter(|s| s.percent > 0.0)
         .map(|s| SplitPart {
