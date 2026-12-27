@@ -29,7 +29,8 @@ use tokenmon_ui::panels::opencode_openrouter::{
     build_openrouter,
 };
 use tokenmon_ui::panels::overview::{
-    CardAction, OverviewCardInput, OverviewCardVm, OverviewInput, OverviewPanelVm, build_overview,
+    CardAction, CardDetail, OverviewCardInput, OverviewCardVm, OverviewInput, OverviewPanelVm,
+    build_overview,
 };
 use tokenmon_ui::panels::switcher::{RowVm, tab_provider};
 
@@ -333,6 +334,7 @@ pub fn card_inputs(
                 key_usage_usd,
                 has_budget_source,
                 remaining_usd,
+                detail: CardDetail::Single,
             })
         })
         .collect()
@@ -368,11 +370,18 @@ pub fn overview(env: &ViewEnv<'_>, state: &PanelState) -> OverviewPanelVm {
     let daily = env
         .overview
         .daily_input(state.offset(ProviderId::Overview), &live, today);
-    let cards = card_inputs(
+    let mut cards = card_inputs(
         env.model,
         env.sessions,
         openrouter_card_facts(env, state, &settings),
     );
+    for card in &mut cards {
+        let Some(source) = env.model.registry().insight(card.provider) else {
+            continue;
+        };
+        let insight = source(env.now, env.clock);
+        card.detail = insight.detail;
+    }
     build_overview(
         &OverviewInput {
             version: Some(env.version.to_owned()),

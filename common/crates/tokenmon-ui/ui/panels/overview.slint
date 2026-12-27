@@ -1,4 +1,4 @@
-import { PanelHeader, Caption, ActionButton } from "parts.slint";
+import { PanelHeader, Caption, ActionButton, SplitBar, UsageTrack } from "parts.slint";
 import { Theme, Typo, PanelCard, PanelSectionHeader, PanelMetaLabel, DigitText, SlimUsageTrack, ResetCaption, WeekChartNavigation, ProviderHeaderRow, Logos } from "../components/kit.slint";
 import { TabRowData, OverviewCardData, HourBarData, LegendData } from "types.slint";
 
@@ -116,11 +116,13 @@ export component OverviewBody inherits VerticalLayout {
             Rectangle { horizontal-stretch: 1; }
             DigitText { text: c.used-text; vertical-alignment: center; }
         }
-        SlimUsageTrack {
+        if c.groups.length == 0 && !c.split.present: SlimUsageTrack {
             shows-label: false;
             percent: c.percent;
             fill: c.color;
         }
+        if c.split.present: SplitBar { data: c.split; }
+        for group in c.groups: UsageTrack { data: group; }
         if c.caption != "": Text {
             text: c.caption;
             font-family: Typo.family;

@@ -11,6 +11,7 @@ pub mod format;
 pub mod gemini;
 pub mod grok;
 pub mod grokbot_cursor;
+pub mod insights;
 pub mod opencode_openrouter;
 pub mod overview;
 pub mod providers;

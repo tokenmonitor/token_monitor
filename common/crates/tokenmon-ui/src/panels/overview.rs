@@ -5,7 +5,9 @@ use chrono::{DateTime, Duration, FixedOffset, NaiveDate, Timelike, Utc};
 use tokenmon_core::usage::UsageSource;
 use tokenmon_core::{ProviderId, Srgb, tr, tr_noop};
 
-use super::common::{PanelContext, geometry};
+use super::common::{PanelContext, TrackVm, geometry};
+use super::insights::{SplitInput, split_bar};
+use crate::kit::breakdown::BreakdownCardVm;
 use tokenmon_core::overview::format::format_tokens_at;
 
 use super::format;
@@ -18,6 +20,29 @@ pub enum CardAction {
     OpenSignIn(ProviderId),
     /// Select the provider's tab (OpenRouter's API-key flow).
     SelectTab(ProviderId),
+}
+
+/// What a card's usage area shows beside the headline percent.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub enum CardDetail {
+    /// One bar for the whole allowance.
+    #[default]
+    Single,
+    /// The used portion divided by model or product.
+    Split(SplitInput),
+    /// One bar per model group, in place of the headline percent and bar.
+    Groups(Vec<CardGroup>),
+}
+
+/// One model group of a [`CardDetail::Groups`] card.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CardGroup {
+    /// Group name as the provider reports it.
+    pub title: String,
+    /// Used percent of the group's weekly window.
+    pub used_percent: f64,
+    /// When the group's window resets.
+    pub resets_at: Option<DateTime<Utc>>,
 }
 
 /// Raw state for one Overview card.
@@ -42,6 +67,8 @@ pub struct OverviewCardInput {
     pub has_budget_source: bool,
     /// OpenRouter: `remainingUSD`.
     pub remaining_usd: Option<f64>,
+    /// How the card draws its usage.
+    pub detail: CardDetail,
 }
 
 /// A rendered Overview provider card.
@@ -53,7 +80,8 @@ pub struct OverviewCardVm {
     pub title: String,
     /// Meta label (`— Weekly`), uppercased by the renderer.
     pub meta: &'static str,
-    /// Trailing text (`N% Used` or a USD amount).
+    /// Trailing text (`N% Used` or a USD amount); empty when the groups carry
+    /// their own figures.
     pub used_text: String,
     /// Fill fraction `0..=1`.
     pub fraction: f64,
@@ -65,6 +93,10 @@ pub struct OverviewCardVm {
     pub sign_in: Option<(String, CardAction)>,
     /// Sign-out control target.
     pub sign_out: Option<ProviderId>,
+    /// The split bar and legend drawn in place of the single bar.
+    pub split: Option<BreakdownCardVm>,
+    /// Group bars drawn in place of the single bar; the caption is theirs.
+    pub groups: Vec<TrackVm>,
 }
 
 fn meta(p: ProviderId) -> &'static str {
@@ -156,20 +188,46 @@ pub fn build_card(c: &OverviewCardInput, ctx: &PanelContext) -> OverviewCardVm {
     } else {
         format::percent_used(percent)
     };
+    let color = if p == ProviderId::OpenCode {
+        PURPLE
+    } else {
+        p.panel_accent()
+    };
+    let split = match &c.detail {
+        CardDetail::Split(input) => split_bar(input, percent, color),
+        CardDetail::Single | CardDetail::Groups(_) => None,
+    };
+    let groups: Vec<TrackVm> = match &c.detail {
+        CardDetail::Groups(groups) => groups
+            .iter()
+            .map(|g| {
+                TrackVm::new(
+                    &g.title,
+                    g.used_percent,
+                    color,
+                    ctx.limit_reset_caption(g.resets_at, g.used_percent),
+                )
+            })
+            .collect(),
+        CardDetail::Single | CardDetail::Split(_) => Vec::new(),
+    };
+    let (used_text, caption) = if groups.is_empty() {
+        (used_text, caption)
+    } else {
+        (String::new(), None)
+    };
     OverviewCardVm {
         provider: p,
         title: p.display_name().to_owned(),
         meta: meta(p),
         used_text,
         fraction: format::clamp_percent(percent) / 100.0,
-        color: if p == ProviderId::OpenCode {
-            PURPLE
-        } else {
-            p.panel_accent()
-        },
+        color,
         caption,
         sign_in,
         sign_out,
+        split,
+        groups,
     }
 }
 

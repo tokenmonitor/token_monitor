@@ -135,6 +135,10 @@ export struct OverviewCardData {
     caption: string,
     sign-in: string,
     has-sign-out: bool,
+    /// Drawn in place of the single bar when present.
+    split: BreakdownData,
+    /// Group bars drawn in place of the single bar.
+    groups: [TrackData],
 }
 
 export struct TabData {

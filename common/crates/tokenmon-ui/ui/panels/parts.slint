@@ -146,9 +146,10 @@ export component UsageTrack inherits SlimUsageTrack {
 /// "Usage Breakdown" card: one bar split by what spent the pool, then the
 /// legend chips, placed by `kit::breakdown` so long legends wrap and each full
 /// row spans the card.
-export component BreakdownCard inherits PanelCard {
+/// A split bar and its placed legend chips.
+export component SplitBar inherits VerticalLayout {
     in property <BreakdownData> data;
-    PanelSectionHeader { title: @tr("Usage Breakdown"); }
+    spacing: 8px;
     SegmentedUsageBar { segments: root.data.segments; }
     Rectangle {
         height: root.data.chips-height;
@@ -166,6 +167,12 @@ export component BreakdownCard inherits PanelCard {
             }
         }
     }
+}
+
+export component BreakdownCard inherits PanelCard {
+    in property <BreakdownData> data;
+    PanelSectionHeader { title: @tr("Usage Breakdown"); }
+    SplitBar { data: root.data; }
 }
 
 /// Pool header row plus tracks: "Usage Pool Weekly ........ 36% Used".

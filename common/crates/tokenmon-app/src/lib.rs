@@ -12,6 +12,7 @@ pub mod alerts;
 pub mod app;
 pub mod daily;
 pub mod flush;
+pub mod insights;
 pub mod language;
 pub mod leaderboard;
 pub mod logging;
