@@ -643,11 +643,17 @@ impl Settings {
                     || self.shows_menu_bar_graph(view)
                     || self.alert_watches(view))
         };
+        // The pool's alert belongs to no single tab: it holds while any is on.
+        let pool_alert = self.shared_pool
+            && self.alert_watches(ProviderId::GrokAll)
+            && ProviderId::SHARED_POOL_MEMBERS
+                .iter()
+                .any(|member| self.is_provider_enabled(*member));
         !matches!(p, ProviderId::Overview | ProviderId::GrokAll)
             && (wanted(p)
                 || (p.is_in_shared_pool() && wanted(ProviderId::GrokAll))
                 || (p == ProviderId::Grokbot
-                    && (wanted(ProviderId::Grok) || wanted(ProviderId::Cursor))))
+                    && (pool_alert || wanted(ProviderId::Grok) || wanted(ProviderId::Cursor))))
     }
 
     /// `pollSeconds(menuIsOpen)`.
