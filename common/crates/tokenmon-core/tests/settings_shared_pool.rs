@@ -160,3 +160,22 @@ fn the_combined_tab_needs_a_shared_pool_to_be_selected() {
     let s = decode_settings(br#"{"selectedProvider": "grokall"}"#);
     assert_eq!(s.selected_provider, Grok);
 }
+
+/// The pool alert keeps Grok Bot polled with any one product tab on, even with
+/// the combined tab off and nothing Grok selected or drawn.
+#[test]
+fn the_pool_alert_polls_its_source_without_the_combined_tab() {
+    for tab in ProviderId::SHARED_POOL_MEMBERS {
+        let mut s = shared()
+            .with_provider_enabled(tab, true)
+            .unwrap()
+            .with_provider_enabled(GrokAll, false)
+            .unwrap()
+            .with_selected_provider(Claude);
+        assert!(!s.shows_menu_bar_graph(tab), "{tab}");
+        s.threshold_enabled = true;
+        assert!(s.needs_polling(Grokbot), "{tab}");
+        let off = s.with_provider_alert(GrokAll, false);
+        assert!(!off.needs_polling(Grokbot), "{tab}");
+    }
+}
