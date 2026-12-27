@@ -9,12 +9,13 @@ targets = ["x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu", "aarch64-apple-
 version = 2
 yanked = "deny"
 
-# Only "unmaintained" notices from Slint's transitive tree are ignored, each
-# one narrowly by advisory ID. Vulnerability advisories are never ignored
-# here. Re-check on every Slint bump: drop an entry as soon as Slint (1.18.1
+# Entries are ignored one narrowly by advisory ID: "unmaintained" notices with
+# no safe upgrade, and one vulnerability (RUSTSEC-2026-0724) that has no fix in
+# the zbus major version Slint uses. Re-check on every Slint bump: drop an entry as soon as Slint (1.18.1
 # is the latest release at the time of writing) stops pulling the crate.
 # `cargo tree -i <crate> --target all` shows the path.
 ignore = [
+    { id = "RUSTSEC-2026-0724", reason = "zbus 5.x has no fixed release (fixed in 6.9.0) and is pulled in by i-slint-backend-winit, ksni and tokenmon-platform-linux; Linux-only, absent from the Windows binary. A denial of service: a peer that can message TokenMon on D-Bus can cut it off from the bus. Drop this entry when those move to zbus 6.9 or later." },
     { id = "RUSTSEC-2024-0436", reason = "paste (proc-macro, compile time only) via slint -> image -> exr -> pulp; used by the Slint compiler, never linked into the app or reachable at run time." },
     { id = "RUSTSEC-2026-0441", reason = "pin-utils via spin_on in slint-build, slint-macros and the skia renderer; archived but a tiny pin! helper with no known flaw; Slint owns the swap." },
     { id = "RUSTSEC-2026-0192", reason = "ttf-parser via winit -> sctk-adwaita (Wayland client-side decorations); Linux-only, absent from the Windows binary; no known vulnerability." },
