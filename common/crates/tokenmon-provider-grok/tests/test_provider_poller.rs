@@ -162,3 +162,15 @@ async fn test_refresh_now_does_not_fetch_while_grok_is_disabled() {
     assert_eq!(r.fetch.0.load(Ordering::SeqCst), 0);
     assert_eq!(r.provider.headline_used_percent(), None);
 }
+
+/// On a shared pool the combined tab reads Grok's saved resets and Chat
+/// breakdown, so Grok is fetched though it has no tab of its own.
+#[tokio::test]
+async fn test_shared_pool_fetches_grok_for_the_combined_tab() {
+    let shared = Settings::default().with_shared_pool(true);
+    assert!(!shared.is_provider_enabled(ProviderId::Grok));
+    assert!(shared.is_provider_enabled(ProviderId::GrokAll));
+    let r = rig(shared);
+    r.provider.refresh_now().await;
+    assert_eq!(r.fetch.0.load(Ordering::SeqCst), 1);
+}
