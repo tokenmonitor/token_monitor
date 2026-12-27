@@ -335,6 +335,8 @@ fn test_overview_panel_header_and_navigation() {
             hours: vec![Vec::new(); 24],
             earliest_day: None,
         },
+        spend: Vec::new(),
+        resets: Vec::new(),
     };
     let v = build_overview(&input, &ctx());
     assert_eq!((v.title, v.version_text.as_str()), ("TokenMon", "v1.0.0"));

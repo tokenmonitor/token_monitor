@@ -1520,3 +1520,21 @@ msgstr "Hiển thị TokenMon trên Dock"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "Hiển thị TokenMon trên thanh tác vụ"
+
+msgid "Top providers this month"
+msgstr "Nhà cung cấp hàng đầu tháng này"
+
+msgid "by spend"
+msgstr "theo chi tiêu"
+
+msgid "Next resets"
+msgstr "Lần đặt lại tiếp theo"
+
+msgid "in {}d {}h"
+msgstr "sau {} ngày {} giờ"
+
+msgid "in {}h {}m"
+msgstr "sau {} giờ {} phút"
+
+msgid "in {}m"
+msgstr "sau {} phút"

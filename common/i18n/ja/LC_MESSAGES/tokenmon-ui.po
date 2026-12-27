@@ -1520,3 +1520,21 @@ msgstr "TokenMon を Dock に表示"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "TokenMon をタスクバーに表示"
+
+msgid "Top providers this month"
+msgstr "今月の上位プロバイダー"
+
+msgid "by spend"
+msgstr "支出順"
+
+msgid "Next resets"
+msgstr "次のリセット"
+
+msgid "in {}d {}h"
+msgstr "あと{}日{}時間"
+
+msgid "in {}h {}m"
+msgstr "あと{}時間{}分"
+
+msgid "in {}m"
+msgstr "あと{}分"

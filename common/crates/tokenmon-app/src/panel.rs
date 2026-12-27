@@ -375,18 +375,24 @@ pub fn overview(env: &ViewEnv<'_>, state: &PanelState) -> OverviewPanelVm {
         env.sessions,
         openrouter_card_facts(env, state, &settings),
     );
+    let mut spend = Vec::new();
+    let mut resets = Vec::new();
     for card in &mut cards {
         let Some(source) = env.model.registry().insight(card.provider) else {
             continue;
         };
         let insight = source(env.now, env.clock);
         card.detail = insight.detail;
+        spend.extend(insight.spend);
+        resets.extend(insight.resets);
     }
     build_overview(
         &OverviewInput {
             version: Some(env.version.to_owned()),
             cards,
             daily,
+            spend,
+            resets,
         },
         &PanelContext {
             now: env.now,

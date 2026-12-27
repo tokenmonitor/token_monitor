@@ -1,4 +1,5 @@
-//! All tab cards: split bars and group rows.
+//! The All tab's comparisons: split bars, group rows, top providers and next
+//! resets.
 #![allow(
     missing_docs,
     clippy::unwrap_used,
@@ -132,4 +133,73 @@ fn test_group_card_has_no_header_percent() {
         [("Gemini Models", 0.22), ("Claude and GPT models", 0.6)]
     );
     assert!(vm.groups.iter().all(|t| t.caption.is_some()));
+}
+
+/// Only providers that spent something are ranked, biggest first, with
+/// estimates marked.
+#[test]
+fn test_top_providers_ranks_by_spend() {
+    let spend = |provider, usd, estimated| SpendInput {
+        provider,
+        usd,
+        estimated,
+    };
+    let rows = top_providers(&[
+        spend(ProviderId::OpenRouter, 18.4, false),
+        spend(ProviderId::OpenCode, 0.0, true),
+        spend(ProviderId::Claude, 96.4, true),
+        spend(ProviderId::Cursor, f64::NAN, false),
+    ]);
+    let listed: Vec<(ProviderId, &str)> = rows
+        .iter()
+        .map(|r| (r.provider, r.value_text.as_str()))
+        .collect();
+    assert_eq!(
+        listed,
+        [
+            (ProviderId::Claude, "~$96.40"),
+            (ProviderId::OpenRouter, "$18.40"),
+        ]
+    );
+    assert_eq!(rows[0].fraction, 1.0);
+    assert!(top_providers(&[]).is_empty());
+}
+
+/// Upcoming resets come soonest first, one per provider and window, five at
+/// most; past ones are left out.
+#[test]
+fn test_next_resets_lists_the_soonest_five() {
+    let ctx = ctx();
+    let reset = |provider, window, minutes| ResetInput {
+        provider,
+        window,
+        at: ctx.now + Duration::minutes(minutes),
+    };
+    let rows = next_resets(
+        &[
+            reset(ProviderId::Grok, ResetWindow::Weekly, 5_000),
+            reset(ProviderId::Claude, ResetWindow::FiveHour, 176),
+            reset(ProviderId::Claude, ResetWindow::FiveHour, 200),
+            reset(ProviderId::ChatGpt, ResetWindow::FiveHour, 45),
+            reset(ProviderId::Gemini, ResetWindow::Weekly, -1),
+            reset(ProviderId::OpenCode, ResetWindow::Monthly, 40_000),
+            reset(ProviderId::OpenRouter, ResetWindow::Monthly, 50_000),
+            reset(ProviderId::Claude, ResetWindow::Weekly, 9_000),
+        ],
+        &ctx,
+    );
+    let listed: Vec<(ProviderId, &str, &str)> = rows
+        .iter()
+        .map(|r| (r.provider, r.window.as_str(), r.in_text.as_str()))
+        .collect();
+    assert_eq!(
+        listed,
+        [
+            (ProviderId::ChatGpt, "5-Hour Window", "in 45m"),
+            (ProviderId::Claude, "5-Hour Window", "in 2h 56m"),
+            (ProviderId::Grok, "Weekly", "in 3d 11h"),
+            (ProviderId::Claude, "Weekly", "in 6d 6h"),
+            (ProviderId::OpenCode, "Monthly", "in 27d 18h"),
+        ]
+    );
 }

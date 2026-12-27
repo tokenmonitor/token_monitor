@@ -1520,3 +1520,21 @@ msgstr "Dock-এ TokenMon দেখান"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "টাস্কবারে TokenMon দেখান"
+
+msgid "Top providers this month"
+msgstr "এই মাসের শীর্ষ প্রদানকারী"
+
+msgid "by spend"
+msgstr "খরচ অনুযায়ী"
+
+msgid "Next resets"
+msgstr "পরবর্তী রিসেট"
+
+msgid "in {}d {}h"
+msgstr "{}দিন {}ঘ পরে"
+
+msgid "in {}h {}m"
+msgstr "{}ঘ {}মি পরে"
+
+msgid "in {}m"
+msgstr "{}মি পরে"

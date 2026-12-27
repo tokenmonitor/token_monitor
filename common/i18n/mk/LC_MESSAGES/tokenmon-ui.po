@@ -1520,3 +1520,21 @@ msgstr "Прикажи го TokenMon во Dock"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "Прикажи го TokenMon во лентата со задачи"
+
+msgid "Top providers this month"
+msgstr "Водечки даватели овој месец"
+
+msgid "by spend"
+msgstr "по трошење"
+
+msgid "Next resets"
+msgstr "Следни ресетирања"
+
+msgid "in {}d {}h"
+msgstr "за {}д {}ч"
+
+msgid "in {}h {}m"
+msgstr "за {}ч {}мин"
+
+msgid "in {}m"
+msgstr "за {}мин"

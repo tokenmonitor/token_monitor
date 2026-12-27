@@ -1520,3 +1520,21 @@ msgstr "Показувати TokenMon у Dock"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "Показувати TokenMon на панелі завдань"
+
+msgid "Top providers this month"
+msgstr "Провідні постачальники за місяць"
+
+msgid "by spend"
+msgstr "за витратами"
+
+msgid "Next resets"
+msgstr "Найближчі скидання"
+
+msgid "in {}d {}h"
+msgstr "через {} д {} год"
+
+msgid "in {}h {}m"
+msgstr "через {} год {} хв"
+
+msgid "in {}m"
+msgstr "через {} хв"

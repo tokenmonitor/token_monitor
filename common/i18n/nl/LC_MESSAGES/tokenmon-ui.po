@@ -1520,3 +1520,21 @@ msgstr "Toon TokenMon in het Dock"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "Toon TokenMon in de taakbalk"
+
+msgid "Top providers this month"
+msgstr "Topaanbieders deze maand"
+
+msgid "by spend"
+msgstr "op uitgaven"
+
+msgid "Next resets"
+msgstr "Volgende resets"
+
+msgid "in {}d {}h"
+msgstr "over {}d {}u"
+
+msgid "in {}h {}m"
+msgstr "over {}u {}m"
+
+msgid "in {}m"
+msgstr "over {}m"

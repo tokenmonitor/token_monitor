@@ -1520,3 +1520,21 @@ msgstr "Sýna TokenMon í Dock"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "Sýna TokenMon á verkstikunni"
+
+msgid "Top providers this month"
+msgstr "Helstu þjónustuveitur mánaðarins"
+
+msgid "by spend"
+msgstr "eftir útgjöldum"
+
+msgid "Next resets"
+msgstr "Næstu endurstillingar"
+
+msgid "in {}d {}h"
+msgstr "eftir {}d {}klst."
+
+msgid "in {}h {}m"
+msgstr "eftir {}klst. {}mín."
+
+msgid "in {}m"
+msgstr "eftir {}mín."

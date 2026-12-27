@@ -1520,3 +1520,21 @@ msgstr "TokenMon'u Dock'ta göster"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "TokenMon'u görev çubuğunda göster"
+
+msgid "Top providers this month"
+msgstr "Bu ayın önde gelen sağlayıcıları"
+
+msgid "by spend"
+msgstr "harcamaya göre"
+
+msgid "Next resets"
+msgstr "Sıradaki sıfırlamalar"
+
+msgid "in {}d {}h"
+msgstr "{}g {}sa sonra"
+
+msgid "in {}h {}m"
+msgstr "{}sa {}dk sonra"
+
+msgid "in {}m"
+msgstr "{}dk sonra"

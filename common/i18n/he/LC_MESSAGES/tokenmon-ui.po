@@ -1520,3 +1520,21 @@ msgstr "הצג את TokenMon ב-Dock"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "הצג את TokenMon בשורת המשימות"
+
+msgid "Top providers this month"
+msgstr "הספקים המובילים החודש"
+
+msgid "by spend"
+msgstr "לפי הוצאה"
+
+msgid "Next resets"
+msgstr "האיפוסים הבאים"
+
+msgid "in {}d {}h"
+msgstr "בעוד {} ימ׳ {} שע׳"
+
+msgid "in {}h {}m"
+msgstr "בעוד {} שע׳ {} דק׳"
+
+msgid "in {}m"
+msgstr "בעוד {} דק׳"

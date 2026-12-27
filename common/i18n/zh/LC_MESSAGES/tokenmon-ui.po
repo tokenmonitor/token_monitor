@@ -1520,3 +1520,21 @@ msgstr "在程序坞中显示 TokenMon"
 
 msgid "Show TokenMon in the taskbar"
 msgstr "在任务栏中显示 TokenMon"
+
+msgid "Top providers this month"
+msgstr "本月主要服务商"
+
+msgid "by spend"
+msgstr "按支出"
+
+msgid "Next resets"
+msgstr "即将重置"
+
+msgid "in {}d {}h"
+msgstr "{}天{}小时后"
+
+msgid "in {}h {}m"
+msgstr "{}小时{}分钟后"
+
+msgid "in {}m"
+msgstr "{}分钟后"
