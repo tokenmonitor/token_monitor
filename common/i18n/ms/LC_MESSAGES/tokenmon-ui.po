@@ -1538,3 +1538,18 @@ msgstr "dalam {}j {}m"
 
 msgid "in {}m"
 msgstr "dalam {}m"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot dan Build dalam satu tab"
+
+msgid "Grok (all)"
+msgstr "Grok (semua)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (semua) menggabungkan Grok Chat, Grok Bot dan Grok Build. Setiap satu juga boleh mempunyai tab sendiri."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Bar menu memaparkan paling banyak empat graf bar."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot menggunakan akaun Cursor anda."

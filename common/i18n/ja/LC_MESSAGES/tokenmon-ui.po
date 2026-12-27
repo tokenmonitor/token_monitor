@@ -1538,3 +1538,18 @@ msgstr "あと{}時間{}分"
 
 msgid "in {}m"
 msgstr "あと{}分"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat、Bot、Build を 1 つのタブに表示"
+
+msgid "Grok (all)"
+msgstr "Grok (すべて)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (すべて) は Grok Chat、Grok Bot、Grok Build をまとめます。それぞれ個別のタブも表示できます。"
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "メニューバーに表示できる棒グラフは 4 つまでです。"
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot は Cursor アカウントを使用します。"

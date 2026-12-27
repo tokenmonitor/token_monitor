@@ -71,6 +71,7 @@ export struct ProviderRowData {
     enabled: bool,
     toggle-enabled: bool,
     position: int,
+    detail: string,
 }
 
 export struct AccountRowData {
@@ -824,11 +825,19 @@ export component SettingsWindow inherits Window {
                                     key: row.logo;
                                     opacity: row.toggle-enabled ? 1 : 0.5;
                                 }
-                                Text {
-                                    text: row.name;
-                                    vertical-alignment: center;
+                                VerticalLayout {
+                                    alignment: center;
                                     horizontal-stretch: 1;
                                     opacity: row.toggle-enabled ? 1 : 0.5;
+                                    Text {
+                                        text: row.name;
+                                    }
+                                    if row.detail != "": Text {
+                                        text: row.detail;
+                                        font-size: 11px;
+                                        color: SettingsStyle.secondary;
+                                        overflow: elide;
+                                    }
                                 }
                                 Switch {
                                     checked: row.enabled;

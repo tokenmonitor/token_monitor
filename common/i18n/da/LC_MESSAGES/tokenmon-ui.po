@@ -1538,3 +1538,18 @@ msgstr "om {}t {}m"
 
 msgid "in {}m"
 msgstr "om {}m"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot og Build i én fane"
+
+msgid "Grok (all)"
+msgstr "Grok (alle)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (alle) samler Grok Chat, Grok Bot og Grok Build. Hver af dem kan også have sin egen fane."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Menulinjen viser højst fire søjlediagrammer."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot bruger din Cursor-konto."

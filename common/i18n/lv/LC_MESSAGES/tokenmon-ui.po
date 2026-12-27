@@ -1538,3 +1538,18 @@ msgstr "pēc {} st. {} min."
 
 msgid "in {}m"
 msgstr "pēc {} min."
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot un Build vienā cilnē"
+
+msgid "Grok (all)"
+msgstr "Grok (viss)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (viss) apvieno Grok Chat, Grok Bot un Grok Build. Katram var būt arī sava cilne."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Izvēļņu joslā tiek rādītas ne vairāk kā četras joslu diagrammas."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot izmanto jūsu Cursor kontu."

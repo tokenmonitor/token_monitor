@@ -1538,3 +1538,18 @@ msgstr "{}घं {}मि में"
 
 msgid "in {}m"
 msgstr "{}मि में"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "एक टैब में Chat, Bot और Build"
+
+msgid "Grok (all)"
+msgstr "Grok (सभी)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (सभी) में Grok Chat, Grok Bot और Grok Build एक साथ हैं। हर एक का अपना टैब भी हो सकता है।"
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "मेन्यू बार में अधिकतम चार बार ग्राफ़ दिखते हैं।"
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot आपके Cursor खाते का उपयोग करता है।"

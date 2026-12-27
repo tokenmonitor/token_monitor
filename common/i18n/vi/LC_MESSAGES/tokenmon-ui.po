@@ -1538,3 +1538,18 @@ msgstr "sau {} giờ {} phút"
 
 msgid "in {}m"
 msgstr "sau {} phút"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot và Build trong một thẻ"
+
+msgid "Grok (all)"
+msgstr "Grok (tất cả)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (tất cả) gộp Grok Chat, Grok Bot và Grok Build. Mỗi mục cũng có thể có thẻ riêng."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Thanh menu hiển thị tối đa bốn biểu đồ cột."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot dùng tài khoản Cursor của bạn."

@@ -1538,3 +1538,18 @@ msgstr "{}t {}min pärast"
 
 msgid "in {}m"
 msgstr "{}min pärast"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot ja Build ühel kaardil"
+
+msgid "Grok (all)"
+msgstr "Grok (kõik)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (kõik) ühendab Grok Chati, Grok Boti ja Grok Buildi. Igaühel võib olla ka oma kaart."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Menüüribal kuvatakse kuni neli tulpdiagrammi."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot kasutab teie Cursori kontot."

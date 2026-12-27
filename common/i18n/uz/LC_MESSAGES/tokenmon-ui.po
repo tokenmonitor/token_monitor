@@ -1538,3 +1538,18 @@ msgstr "{}soat {}daq ichida"
 
 msgid "in {}m"
 msgstr "{}daq ichida"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot va Build bitta yorliqda"
+
+msgid "Grok (all)"
+msgstr "Grok (hammasi)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (hammasi) Grok Chat, Grok Bot va Grok Build’ni birlashtiradi. Har birining o‘z yorlig‘i ham bo‘lishi mumkin."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Menyu satrida ko‘pi bilan to‘rtta ustunli diagramma ko‘rsatiladi."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot Cursor hisobingizdan foydalanadi."

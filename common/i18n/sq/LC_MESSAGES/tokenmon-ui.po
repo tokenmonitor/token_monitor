@@ -1538,3 +1538,18 @@ msgstr "pas {}o {}min"
 
 msgid "in {}m"
 msgstr "pas {}min"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot dhe Build në një skedë"
+
+msgid "Grok (all)"
+msgstr "Grok (të gjitha)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (të gjitha) bashkon Grok Chat, Grok Bot dhe Grok Build. Secili mund të ketë edhe skedën e vet."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Në shiritin e menysë shfaqen më së shumti katër grafikë me shtylla."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot përdor llogarinë tuaj Cursor."

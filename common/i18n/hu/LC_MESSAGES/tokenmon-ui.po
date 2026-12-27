@@ -1538,3 +1538,18 @@ msgstr "{} ó {} p múlva"
 
 msgid "in {}m"
 msgstr "{} p múlva"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot és Build egy lapon"
+
+msgid "Grok (all)"
+msgstr "Grok (összes)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "A Grok (összes) egyesíti a Grok Chat, a Grok Bot és a Grok Build adatait. Mindegyiknek saját lapja is lehet."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "A menüsorban legfeljebb négy oszlopdiagram jelenik meg."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "A Grok Bot az Ön Cursor-fiókját használja."

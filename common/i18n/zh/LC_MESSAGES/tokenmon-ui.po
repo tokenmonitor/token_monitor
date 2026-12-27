@@ -1538,3 +1538,18 @@ msgstr "{}小时{}分钟后"
 
 msgid "in {}m"
 msgstr "{}分钟后"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat、Bot 和 Build 合为一个标签页"
+
+msgid "Grok (all)"
+msgstr "Grok (全部)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (全部) 合并了 Grok Chat、Grok Bot 和 Grok Build。每一项也可以单独显示标签页。"
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "菜单栏最多显示四个柱状图。"
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot 使用您的 Cursor 账户。"

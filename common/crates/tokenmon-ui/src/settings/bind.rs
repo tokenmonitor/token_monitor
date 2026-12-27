@@ -10,8 +10,8 @@ use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 
 use super::model::ExportFormat;
 use super::screen::{
-    ACCOUNTS_FOOTER, ALERTS_FOOTER, AccountRow, CATEGORIES_FOOTER, HISTORY_FOOTER,
-    PROVIDERS_FOOTER, ProviderRow, SettingsScreen, SettingsTab, ToggleRow, UPDATES_FOOTER,
+    ALERTS_FOOTER, AccountRow, CATEGORIES_FOOTER, HISTORY_FOOTER, ProviderRow, SettingsScreen,
+    SettingsTab, ToggleRow, UPDATES_FOOTER,
 };
 use super::view_model::{SettingsViewModel, Step};
 
@@ -52,6 +52,7 @@ fn provider_rows(rows: &[ProviderRow]) -> ModelRc<ProviderRowData> {
             enabled: r.enabled,
             toggle_enabled: r.toggle_enabled,
             position: r.position,
+            detail: r.detail.as_str().into(),
         })
         .collect();
     ModelRc::new(VecModel::from(v))
@@ -116,14 +117,14 @@ pub fn apply_screen(w: &SettingsWindow, s: &SettingsScreen) {
 
     let p = &s.providers;
     w.set_provider_rows(provider_rows(&p.rows));
-    w.set_providers_footer(tokenmon_core::i18n::tr(PROVIDERS_FOOTER).as_ref().into());
+    w.set_providers_footer(p.footer.as_str().into());
     w.set_show_selected_only(p.show_selected_only);
     w.set_graph_rows(toggle_rows(&p.graph_rows));
     w.set_menu_bar_footer(p.menu_bar_footer.as_str().into());
 
     let a = &s.accounts;
     w.set_account_rows(account_rows(&a.rows));
-    w.set_accounts_footer(tokenmon_core::i18n::tr(ACCOUNTS_FOOTER).as_ref().into());
+    w.set_accounts_footer(a.footer.as_str().into());
     w.set_accounts_privacy_note(a.privacy_note.as_str().into());
     w.set_openrouter_connected(a.openrouter_connected);
     w.set_openrouter_error(a.openrouter_error.as_str().into());

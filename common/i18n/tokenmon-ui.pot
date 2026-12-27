@@ -2050,3 +2050,18 @@ msgstr ""
 #: windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:591
 msgid "← Back"
 msgstr ""
+
+msgid "Chat, Bot and Build in one tab"
+msgstr ""
+
+msgid "Grok (all)"
+msgstr ""
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr ""
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr ""
+
+msgid "Grok Bot uses your Cursor account."
+msgstr ""

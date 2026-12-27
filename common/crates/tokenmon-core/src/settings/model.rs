@@ -605,12 +605,7 @@ impl Settings {
 
     /// `alertWatches(p)`: the alert is on and `p` is one of its providers.
     pub fn alert_watches(&self, p: ProviderId) -> bool {
-        let chosen = match (self.shared_pool, p.is_in_shared_pool()) {
-            // One pool, one alert: the combined tab carries it.
-            (true, true) => p == ProviderId::GrokAll && self.pool_alert_on(),
-            _ => self.alert_providers.contains(&p),
-        };
-        self.threshold_enabled && chosen
+        self.threshold_enabled && self.alert_chosen(p)
     }
 
     /// `showsMenuBarGraph(p)`.
@@ -735,10 +730,14 @@ impl Settings {
     /// ```
     #[must_use]
     pub fn move_provider(self, moving: ProviderId, target: ProviderId) -> Self {
-        // The combined Grok tab sits at Grok's place in the order.
-        let stored = |p| match p {
-            ProviderId::GrokAll => ProviderId::Grok,
-            other => other,
+        // A shared pool's tabs move as one, at Grok's place in the order.
+        let shared = self.shared_pool;
+        let stored = |p: ProviderId| {
+            if shared && p.is_in_shared_pool() {
+                ProviderId::Grok
+            } else {
+                p
+            }
         };
         let (moving, target) = (stored(moving), stored(target));
         let mut order = self.provider_order.to_vec();

@@ -24,6 +24,7 @@ pub use model::{
     LEGACY_GRAPH_FLAGS, PanelSection, ParseSettingsEnumError, Settings, SettingsKey,
     THRESHOLD_RANGE, ThemePreference, migrate_graph_flags,
 };
+pub use shared_pool::{pool_provider_name, pool_tab_order};
 
 /// Decodes raw `settings.json` bytes into a valid [`Settings`]. Never fails or
 /// panics: corrupt input yields clamped defaults. This is the fuzzed entry point.

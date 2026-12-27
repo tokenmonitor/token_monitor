@@ -1538,3 +1538,18 @@ msgstr "через {} год {} хв"
 
 msgid "in {}m"
 msgstr "через {} хв"
+
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot і Build на одній вкладці"
+
+msgid "Grok (all)"
+msgstr "Grok (усе)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (усе) об’єднує Grok Chat, Grok Bot і Grok Build. Кожен із них також може мати власну вкладку."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "У рядку меню відображається щонайбільше чотири стовпчикові діаграми."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot використовує ваш обліковий запис Cursor."
