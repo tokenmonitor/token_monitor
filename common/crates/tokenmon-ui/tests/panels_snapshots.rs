@@ -1133,8 +1133,8 @@ fn render_shared_pool(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) -> 
             tokens: Some(1000),
         };
         let mut hours = vec![Vec::new(); 24];
-        hours[9] = vec![activity(HourSeries::Grok), activity(HourSeries::Grokbot)];
-        hours[11] = vec![activity(HourSeries::Cursor)];
+        hours[9] = vec![activity(HourSeries::Grok)];
+        hours[11] = vec![activity(HourSeries::Grok)];
         let input = OverviewInput {
             version: Some("1.10.1".into()),
             cards: vec![
