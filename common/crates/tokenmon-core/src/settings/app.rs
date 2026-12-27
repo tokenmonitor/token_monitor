@@ -207,6 +207,37 @@ impl AppSettings {
         Ok(())
     }
 
+    /// Switches one tab on or off.
+    ///
+    /// # Errors
+    ///
+    /// [`InvalidEnabledProviders`] when the change is refused; nothing is saved.
+    pub fn set_provider_enabled(
+        &self,
+        p: ProviderId,
+        on: bool,
+    ) -> Result<(), InvalidEnabledProviders> {
+        let mut result = Ok(());
+        self.mutate(|s| match s.clone().with_provider_enabled(p, on) {
+            Ok(next) => next,
+            Err(e) => {
+                result = Err(e);
+                s.clone()
+            }
+        });
+        result
+    }
+
+    /// Switches the usage alert for `p` on or off.
+    pub fn set_provider_alert(&self, p: ProviderId, on: bool) {
+        self.mutate(|s| s.clone().with_provider_alert(p, on));
+    }
+
+    /// Records whether the account shares one Grok pool.
+    pub fn set_shared_pool(&self, shared_pool: bool) {
+        self.mutate(|s| s.clone().with_shared_pool(shared_pool));
+    }
+
     /// Sets the provider order (normalized before it is stored).
     pub fn set_provider_order(&self, raw: &[ProviderId]) {
         self.mutate(|s| s.clone().with_provider_order(raw));

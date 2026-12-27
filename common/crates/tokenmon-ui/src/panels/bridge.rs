@@ -370,7 +370,7 @@ pub fn tab_rows(rows: &[RowVm]) -> ModelRc<ui::TabRowData> {
 pub fn provider_tab(provider: ProviderId) -> ui::ProviderTab {
     match provider {
         ProviderId::Overview => ui::ProviderTab::Overview,
-        ProviderId::Grok => ui::ProviderTab::Grok,
+        ProviderId::Grok | ProviderId::GrokAll => ui::ProviderTab::Grok,
         ProviderId::Grokbot => ui::ProviderTab::Grokbot,
         ProviderId::Cursor => ui::ProviderTab::Cursor,
         ProviderId::Claude => ui::ProviderTab::Claude,

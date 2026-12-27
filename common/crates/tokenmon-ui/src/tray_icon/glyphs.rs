@@ -148,7 +148,7 @@ pub fn draw_logo(
         stroke_poly(pm, pts, closed, w, paint, t);
     };
     match provider {
-        ProviderId::Grok => {
+        ProviderId::Grok | ProviderId::GrokAll => {
             circle(pm, (0.5, 0.5, 0.38), Some(w), paint, t);
             line(pm, &[(0.18, 0.88), (0.82, 0.12)], false);
         }

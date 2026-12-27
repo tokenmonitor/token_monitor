@@ -43,6 +43,15 @@ pub struct Srgb {
 }
 
 impl Srgb {
+    /// Grok's part of The X Subscription's shared weekly pool.
+    pub const POOL_GROK: Self = Self::rgb(0.11, 0.38, 0.82);
+
+    /// Grok Bot's part of the shared pool (`#668cd1`).
+    pub const POOL_BOT: Self = Self::rgb(102.0 / 255.0, 140.0 / 255.0, 209.0 / 255.0);
+
+    /// Grok Build's part of the shared pool (`#8cc7ff`).
+    pub const POOL_BUILD: Self = Self::rgb(140.0 / 255.0, 199.0 / 255.0, 1.0);
+
     /// Opacity applied to an accent when used for bars and charts in the panel.
     pub const PANEL_ACCENT_ALPHA: f64 = 0.85;
 
@@ -112,6 +121,9 @@ pub enum ProviderId {
     Grokbot,
     /// Google Gemini, read from the Antigravity CLI (`agy usage`).
     Gemini,
+    /// The combined Grok tab of an account on one shared weekly pool; never a
+    /// polled provider. It reads Grok, Grok Bot and Grok Build.
+    GrokAll,
 }
 
 impl ProviderId {
@@ -155,6 +167,17 @@ impl ProviderId {
         Self::Gemini,
     ];
 
+    /// The providers that draw on the shared weekly pool of The X Subscription.
+    pub const SHARED_POOL_MEMBERS: [Self; 3] = [Self::Grok, Self::Grokbot, Self::Cursor];
+
+    /// Whether this is a member of the shared pool or its combined tab.
+    pub const fn is_in_shared_pool(self) -> bool {
+        matches!(
+            self,
+            Self::GrokAll | Self::Grok | Self::Grokbot | Self::Cursor
+        )
+    }
+
     /// Persisted id (also the serde and `Display` form).
     pub const fn as_str(self) -> &'static str {
         match self {
@@ -167,6 +190,7 @@ impl ProviderId {
             Self::OpenRouter => "openrouter",
             Self::Grokbot => "grokbot",
             Self::Gemini => "gemini",
+            Self::GrokAll => "grokall",
         }
     }
 
@@ -174,7 +198,7 @@ impl ProviderId {
     pub const fn display_name(self) -> &'static str {
         match self {
             Self::Overview => "Overview",
-            Self::Grok => "Grok",
+            Self::Grok | Self::GrokAll => "Grok",
             Self::Cursor => "Grok Build",
             Self::OpenCode => "OpenCode",
             Self::Claude => "Claude",
@@ -203,7 +227,7 @@ impl ProviderId {
                 Some("https://chatgpt.com/settings/usage?tab=overview#usage-limit-resets")
             }
             Self::Claude => Some("https://claude.ai/settings/usage"),
-            Self::Grok => Some("https://grok.com/"),
+            Self::Grok | Self::GrokAll => Some("https://grok.com/"),
             _ => None,
         }
     }
@@ -226,7 +250,7 @@ impl ProviderId {
     pub const fn logo_asset_key(self) -> Option<&'static str> {
         match self {
             Self::Overview => None,
-            Self::Grok => Some("grok"),
+            Self::Grok | Self::GrokAll => Some("grok"),
             Self::Cursor => Some("cursor"),
             Self::OpenCode => Some("opencode"),
             Self::Claude => Some("anthropic"),
@@ -244,7 +268,7 @@ impl ProviderId {
     pub const fn accent(self) -> Srgb {
         match self {
             Self::Overview => Srgb::rgb(0.50, 0.50, 0.50),
-            Self::Grok => Srgb::rgb(0.11, 0.38, 0.82),
+            Self::Grok | Self::GrokAll => Srgb::POOL_GROK,
             Self::OpenCode => Srgb::rgb(1.00, 0.55, 0.00),
             Self::Cursor => Srgb::rgb(0.18, 0.53, 0.38),
             Self::Claude => Srgb::rgb(0.85, 0.47, 0.34),
@@ -268,10 +292,11 @@ impl ProviderId {
     }
 
     /// The provider whose sign-in session this provider uses
-    /// (`Grokbot` shares Cursor's; everything else is its own).
+    /// (`Grokbot` and the combined Grok tab, whose pool figures come from it,
+    /// share Cursor's; everything else is its own).
     pub const fn sign_in_provider(self) -> Self {
         match self {
-            Self::Grokbot => Self::Cursor,
+            Self::Grokbot | Self::GrokAll => Self::Cursor,
             other => other,
         }
     }
@@ -331,6 +356,7 @@ impl FromStr for ProviderId {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         Self::ALL_CASES
             .into_iter()
+            .chain([Self::GrokAll])
             .find(|p| p.as_str() == s)
             .ok_or_else(|| ParseProviderIdError(s.to_owned()))
     }

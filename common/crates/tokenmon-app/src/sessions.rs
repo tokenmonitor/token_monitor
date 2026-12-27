@@ -65,6 +65,7 @@ pub fn auth_config_of(provider: ProviderId) -> Option<AuthConfig> {
         ProviderId::ChatGpt => Some(tokenmon_provider_chatgpt::auth::chatgpt_auth_config()),
         ProviderId::OpenCode => Some(tokenmon_provider_opencode::auth::auth_config()),
         ProviderId::Overview
+        | ProviderId::GrokAll
         | ProviderId::OpenRouter
         | ProviderId::Grokbot
         | ProviderId::Gemini => None,

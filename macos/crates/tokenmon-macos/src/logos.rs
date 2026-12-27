@@ -23,7 +23,7 @@ macro_rules! logo {
 pub fn logo_svg(provider: ProviderId) -> &'static [u8] {
     match provider {
         ProviderId::Overview => logo!("tokenmon-mark.svg"),
-        ProviderId::Grok => logo!("grok.svg"),
+        ProviderId::Grok | ProviderId::GrokAll => logo!("grok.svg"),
         ProviderId::Grokbot => logo!("grokbot.svg"),
         ProviderId::Cursor => logo!("cursor.svg"),
         ProviderId::Claude => logo!("anthropic.svg"),

@@ -10,6 +10,10 @@ use crate::insights::InsightSource;
 use crate::poller::SharedPoller;
 use crate::sources::{HistoryAccess, HourlySource, NoHistory, ViewSource};
 
+/// Reads whether the account draws Grok, Grok Bot and Grok Build from one
+/// pool; `None` until a reading has arrived.
+pub type SharedPoolProbe = Arc<dyn Fn() -> Option<bool> + Send + Sync>;
+
 /// Identity of a session object. Two entries with the same key share one
 /// session (Grokbot runs on Cursor's).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -42,6 +46,7 @@ pub struct ProviderRegistry {
     hourly: BTreeMap<ProviderId, HourlySource>,
     insights: BTreeMap<ProviderId, InsightSource>,
     history: Option<Arc<dyn HistoryAccess>>,
+    shared_pool: Option<SharedPoolProbe>,
 }
 
 impl ProviderRegistry {
@@ -55,6 +60,7 @@ impl ProviderRegistry {
             hourly: BTreeMap::new(),
             insights: BTreeMap::new(),
             history: None,
+            shared_pool: None,
         }
     }
 
@@ -68,6 +74,18 @@ impl ProviderRegistry {
     /// The Grok history, or an empty one when none is registered.
     pub fn history(&self) -> Arc<dyn HistoryAccess> {
         self.history.clone().unwrap_or_else(|| Arc::new(NoHistory))
+    }
+
+    /// Registers how a shared pool is detected.
+    #[must_use]
+    pub fn with_shared_pool(mut self, probe: SharedPoolProbe) -> Self {
+        self.shared_pool = Some(probe);
+        self
+    }
+
+    /// The latest shared pool reading, when a probe has one.
+    pub fn shared_pool(&self) -> Option<bool> {
+        self.shared_pool.as_ref().and_then(|probe| probe())
     }
 
     /// Registers `provider`'s typed panel source.

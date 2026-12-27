@@ -195,11 +195,19 @@ pub enum SettingsKey {
     ShowInDock,
     /// `desktopMenuDefaulted` (Windows-only).
     DesktopMenuDefaulted,
+    /// `grokSharedPool`: the account is on one shared Grok pool.
+    SharedPool,
+    /// `grokSharedPoolTabs`: Grok tabs on while the pool is shared.
+    SharedPoolTabs,
+    /// `grokSharedPoolMenuBarGraphs`: Grok graphs on while the pool is shared.
+    SharedPoolGraphs,
+    /// `grokSharedPoolAlert`: the usage alert watches the shared pool.
+    SharedPoolAlert,
 }
 
 impl SettingsKey {
     /// All keys.
-    pub const ALL: [Self; 18] = [
+    pub const ALL: [Self; 22] = [
         Self::ShowCategoriesInMenuBar,
         Self::MenuBarGraphProviders,
         Self::ShowSelectedProviderInMenuBar,
@@ -218,6 +226,10 @@ impl SettingsKey {
         Self::AppLanguage,
         Self::ShowInDock,
         Self::DesktopMenuDefaulted,
+        Self::SharedPool,
+        Self::SharedPoolTabs,
+        Self::SharedPoolGraphs,
+        Self::SharedPoolAlert,
     ];
 
     /// The JSON key.
@@ -241,6 +253,10 @@ impl SettingsKey {
             Self::AppLanguage => "appLanguage",
             Self::ShowInDock => "showInDock",
             Self::DesktopMenuDefaulted => "desktopMenuDefaulted",
+            Self::SharedPool => "grokSharedPool",
+            Self::SharedPoolTabs => "grokSharedPoolTabs",
+            Self::SharedPoolGraphs => "grokSharedPoolMenuBarGraphs",
+            Self::SharedPoolAlert => "grokSharedPoolAlert",
         }
     }
 
@@ -272,6 +288,10 @@ impl SettingsKey {
             Self::AppLanguage => s.language.as_str().into(),
             Self::ShowInDock => s.show_in_dock.into(),
             Self::DesktopMenuDefaulted => s.desktop_menu_defaulted.into(),
+            Self::SharedPool => s.shared_pool.into(),
+            Self::SharedPoolTabs => optional_strings(s.shared_pool_tabs.as_ref()),
+            Self::SharedPoolGraphs => optional_strings(s.shared_pool_graphs.as_ref()),
+            Self::SharedPoolAlert => s.shared_pool_alert.map_or(Value::Null, Value::from),
         }
     }
 }
@@ -281,6 +301,11 @@ fn strings<'a>(items: impl Iterator<Item = &'a str>) -> Value {
     let mut v: Vec<&str> = items.collect();
     v.sort_unstable();
     Value::Array(v.into_iter().map(Value::from).collect())
+}
+
+/// A chosen set as its stored form; `null` while the user has not chosen.
+fn optional_strings(set: Option<&BTreeSet<ProviderId>>) -> Value {
+    set.map_or(Value::Null, |s| strings(s.iter().map(|p| p.as_str())))
 }
 
 /// Returned by [`Settings::with_enabled_providers`] when the proposed set is empty
@@ -350,6 +375,15 @@ pub struct Settings {
     /// Whether the desktop right-click menu entry has been turned on once by
     /// default (Windows-only). After that it follows the user's choice.
     pub desktop_menu_defaulted: bool,
+    /// The account draws Grok, Grok Bot and Grok Build from one weekly pool,
+    /// as last reported by the provider.
+    pub shared_pool: bool,
+    /// Grok tabs on while the pool is shared; `None` until chosen.
+    pub shared_pool_tabs: Option<BTreeSet<ProviderId>>,
+    /// Grok menu-bar graphs on while the pool is shared; `None` until chosen.
+    pub shared_pool_graphs: Option<BTreeSet<ProviderId>>,
+    /// Whether the alert watches the shared pool; `None` until chosen.
+    pub shared_pool_alert: Option<bool>,
 }
 
 fn usage_set() -> BTreeSet<ProviderId> {
@@ -389,6 +423,10 @@ impl Default for Settings {
             language: String::new(),
             show_in_dock: true,
             desktop_menu_defaulted: false,
+            shared_pool: false,
+            shared_pool_tabs: None,
+            shared_pool_graphs: None,
+            shared_pool_alert: None,
         }
     }
 }
@@ -465,9 +503,15 @@ impl Settings {
     /// ```
     pub fn from_map(map: &SettingsMap) -> Self {
         let usage = usage_set();
+        let shared_pool = read_bool(map, SettingsKey::SharedPool, false);
+        let shared_pool_tabs = read_pool_set(map, SettingsKey::SharedPoolTabs);
         let enabled: BTreeSet<ProviderId> = read_providers(map, SettingsKey::EnabledProviderIds)
             .map(|v| v.into_iter().filter(|p| usage.contains(p)).collect())
-            .filter(|s: &BTreeSet<_>| !s.is_empty())
+            // Empty is valid only while the shared pool's own tabs fill the list.
+            .filter(|s: &BTreeSet<_>| {
+                !s.is_empty()
+                    || (shared_pool && shared_pool_tabs.as_ref().is_some_and(|t| !t.is_empty()))
+            })
             .unwrap_or_else(default_enabled);
         Self {
             show_categories_in_menu_bar: read_bool(map, SettingsKey::ShowCategoriesInMenuBar, true),
@@ -503,6 +547,7 @@ impl Settings {
                 .get(SettingsKey::SelectedProvider.as_str())
                 .and_then(Value::as_str)
                 .and_then(|s| s.parse().ok())
+                .filter(|p| shared_pool || *p != ProviderId::GrokAll)
                 .unwrap_or(ProviderId::Grok),
             enabled_provider_ids: enabled,
             provider_order: ProviderId::normalized_order(
@@ -525,6 +570,12 @@ impl Settings {
                 .unwrap_or_default(),
             show_in_dock: read_bool(map, SettingsKey::ShowInDock, true),
             desktop_menu_defaulted: read_bool(map, SettingsKey::DesktopMenuDefaulted, false),
+            shared_pool,
+            shared_pool_tabs,
+            shared_pool_graphs: read_pool_set(map, SettingsKey::SharedPoolGraphs),
+            shared_pool_alert: map
+                .get(SettingsKey::SharedPoolAlert.as_str())
+                .and_then(Value::as_bool),
         }
     }
 
@@ -535,9 +586,10 @@ impl Settings {
         ProviderId::normalized_order(&self.provider_order)
     }
 
-    /// `visibleUsageProviders`: the ordered providers that are enabled.
+    /// `visibleUsageProviders`: the tabs and cards that are on, in order. With
+    /// a shared pool this includes [`ProviderId::GrokAll`], which has no poller.
     pub fn visible_usage_providers(&self) -> Vec<ProviderId> {
-        self.ordered_usage_providers()
+        self.tab_order()
             .into_iter()
             .filter(|p| self.is_provider_enabled(*p))
             .collect()
@@ -545,17 +597,28 @@ impl Settings {
 
     /// `isProviderEnabled(p)`.
     pub fn is_provider_enabled(&self, p: ProviderId) -> bool {
-        self.enabled_provider_ids.contains(&p)
+        match (self.shared_pool, p.is_in_shared_pool()) {
+            (true, true) => self.pool_tab_on(p),
+            _ => self.enabled_provider_ids.contains(&p),
+        }
     }
 
     /// `alertWatches(p)`: the alert is on and `p` is one of its providers.
     pub fn alert_watches(&self, p: ProviderId) -> bool {
-        self.threshold_enabled && self.alert_providers.contains(&p)
+        let chosen = match (self.shared_pool, p.is_in_shared_pool()) {
+            // One pool, one alert: the combined tab carries it.
+            (true, true) => p == ProviderId::GrokAll && self.pool_alert_on(),
+            _ => self.alert_providers.contains(&p),
+        };
+        self.threshold_enabled && chosen
     }
 
     /// `showsMenuBarGraph(p)`.
     pub fn shows_menu_bar_graph(&self, p: ProviderId) -> bool {
-        self.menu_bar_graph_providers.contains(&p)
+        match (self.shared_pool, p.is_in_shared_pool()) {
+            (true, true) => self.pool_graph_on(p),
+            _ => self.menu_bar_graph_providers.contains(&p),
+        }
     }
 
     /// Whether a dropdown section is expanded (`!collapsed.contains`).
@@ -563,8 +626,10 @@ impl Settings {
         !self.collapsed_panel_sections.contains(&section)
     }
 
-    /// `needsPolling(p)`: `p` is a real, enabled provider and at least one
-    /// consumer wants its data (selected tab, Overview, a pinned bar, or an alert).
+    /// `needsPolling(p)`: `p` is a polled provider and at least one consumer
+    /// wants its data (selected tab, Overview, a pinned bar, or an alert), either
+    /// its own or one that reads it: the combined Grok tab, and for Grok Bot the
+    /// Grok and Grok Build tabs, whose pool figures and pool detection it serves.
     ///
     /// # Examples
     ///
@@ -577,11 +642,17 @@ impl Settings {
     /// assert!(!s.needs_polling(Overview));
     /// ```
     pub fn needs_polling(&self, p: ProviderId) -> bool {
-        p != ProviderId::Overview
-            && self.is_provider_enabled(p)
-            && (self.selected_provider.polls(p)
-                || self.menu_bar_graph_providers.contains(&p)
-                || self.alert_watches(p))
+        let wanted = |view: ProviderId| {
+            self.is_provider_enabled(view)
+                && (self.selected_provider.polls(view)
+                    || self.shows_menu_bar_graph(view)
+                    || self.alert_watches(view))
+        };
+        !matches!(p, ProviderId::Overview | ProviderId::GrokAll)
+            && (wanted(p)
+                || (p.is_in_shared_pool() && wanted(ProviderId::GrokAll))
+                || (p == ProviderId::Grokbot
+                    && (wanted(ProviderId::Grok) || wanted(ProviderId::Cursor))))
     }
 
     /// `pollSeconds(menuIsOpen)`.
@@ -664,6 +735,12 @@ impl Settings {
     /// ```
     #[must_use]
     pub fn move_provider(self, moving: ProviderId, target: ProviderId) -> Self {
+        // The combined Grok tab sits at Grok's place in the order.
+        let stored = |p| match p {
+            ProviderId::GrokAll => ProviderId::Grok,
+            other => other,
+        };
+        let (moving, target) = (stored(moving), stored(target));
         let mut order = self.provider_order.to_vec();
         let (Some(from), Some(to)) = (
             order.iter().position(|p| *p == moving),
@@ -686,18 +763,11 @@ impl Settings {
         if enabled.is_empty() || !enabled.is_subset(&usage) {
             return Err(InvalidEnabledProviders);
         }
-        let selected = if self.selected_provider == ProviderId::Overview
-            || enabled.contains(&self.selected_provider)
-        {
-            self.selected_provider
-        } else {
-            ProviderId::Overview
-        };
         Ok(Self {
             enabled_provider_ids: enabled.clone(),
-            selected_provider: selected,
             ..self
-        })
+        }
+        .with_selection_on_an_open_tab())
     }
 
     /// Replaces the alert providers (non-usage ids are dropped; empty stays empty).
@@ -715,6 +785,9 @@ impl Settings {
     pub fn with_menu_bar_graph(self, p: ProviderId, shown: bool) -> Self {
         if !p.supports_menu_bar_graph() {
             return self;
+        }
+        if p.is_in_shared_pool() && (self.shared_pool || p == ProviderId::GrokAll) {
+            return self.with_pool_graph(p, shown);
         }
         let mut set = self.menu_bar_graph_providers.clone();
         if shown {
@@ -771,6 +844,11 @@ pub fn migrate_graph_flags(map: &SettingsMap) -> BTreeSet<ProviderId> {
         .filter(|(_, key, default)| map.get(*key).and_then(Value::as_bool).unwrap_or(*default))
         .map(|(p, _, _)| *p)
         .collect()
+}
+
+/// A chosen shared-pool set; `None` while the key is absent or `null`.
+fn read_pool_set(map: &SettingsMap, key: SettingsKey) -> Option<BTreeSet<ProviderId>> {
+    read_providers(map, key).map(|v| v.into_iter().filter(|p| p.is_in_shared_pool()).collect())
 }
 
 fn decode_products(map: &SettingsMap) -> BTreeSet<GrokProduct> {

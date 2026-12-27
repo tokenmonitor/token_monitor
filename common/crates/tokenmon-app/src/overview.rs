@@ -70,7 +70,7 @@ pub fn hour_columns(series: &OverviewDaySeries) -> Vec<Vec<HourActivityInput>> {
 pub fn gate(provider: ProviderId, settings: &Settings, sessions: &Sessions) -> ProviderGate {
     let state = sessions.auth_state(provider);
     ProviderGate {
-        enabled: settings.is_provider_enabled(provider),
+        enabled: settings.uses_source(provider),
         signed_in: state.is_signed_in,
         needs_sign_in: state.needs_sign_in,
     }

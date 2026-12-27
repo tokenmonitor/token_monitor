@@ -398,7 +398,7 @@ impl ReportSource for AppReportSource {
                 };
                 provider_report(
                     e.provider,
-                    q.settings.is_provider_enabled(e.provider),
+                    q.settings.uses_source(e.provider),
                     quota,
                     &state,
                 )
