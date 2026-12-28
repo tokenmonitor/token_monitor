@@ -32,6 +32,10 @@ pub struct SplitInput {
     pub parts: Vec<SplitPart>,
     /// The parts are estimates, so each figure is marked `~`.
     pub estimated: bool,
+    /// The weights are percents of the whole limit as the provider reports
+    /// them, and are shown as they are. Otherwise they share out the used
+    /// percent.
+    pub of_pool: bool,
 }
 
 /// The bar and legend of a split card, or `None` when nothing was used or
@@ -61,7 +65,11 @@ pub fn split_bar(input: &SplitInput, used_percent: f64, base: Srgb) -> Option<Br
         .into_iter()
         .enumerate()
         .map(|(index, (label, weight, color))| {
-            let percent = used * weight / total;
+            let percent = if input.of_pool {
+                weight
+            } else {
+                used * weight / total
+            };
             BreakdownItem {
                 id: label.clone(),
                 label,

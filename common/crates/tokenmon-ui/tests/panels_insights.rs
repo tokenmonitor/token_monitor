@@ -24,7 +24,11 @@ fn part(label: &str, weight: f64) -> SplitPart {
 }
 
 fn split(parts: Vec<SplitPart>, estimated: bool) -> SplitInput {
-    SplitInput { parts, estimated }
+    SplitInput {
+        parts,
+        estimated,
+        of_pool: false,
+    }
 }
 
 fn card(provider: ProviderId, detail: CardDetail) -> OverviewCardInput {
