@@ -6425,7 +6425,7 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 
 [[package]]
 name = "tokenmon-app"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "chrono",
  "hex",
@@ -6458,7 +6458,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-core"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "chrono",
  "chrono-tz",
@@ -6479,7 +6479,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-linux"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "chrono",
  "ksni",
@@ -6498,7 +6498,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-macos"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "block2 0.6.2",
  "chrono",
@@ -6531,7 +6531,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-mcp"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "bytes",
  "chrono",
@@ -6549,7 +6549,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-platform"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "reqwest",
  "serde",
@@ -6569,7 +6569,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-platform-linux"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "chacha20poly1305",
  "futures",
@@ -6590,7 +6590,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-platform-windows"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "tempfile",
  "tokenmon-core",
@@ -6606,7 +6606,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-provider-chatgpt"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "chrono",
  "serde",
@@ -6619,7 +6619,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-provider-claude"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "chrono",
  "proptest",
@@ -6634,7 +6634,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-provider-cursor"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "chrono",
  "futures",
@@ -6647,7 +6647,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-provider-gemini"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "chrono",
  "serde_json",
@@ -6658,7 +6658,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-provider-grok"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "chrono",
  "proptest",
@@ -6677,7 +6677,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-provider-grokbot"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "chrono",
  "serde_json",
@@ -6690,7 +6690,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-provider-opencode"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "chrono",
  "rusqlite",
@@ -6703,7 +6703,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-provider-openrouter"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "chrono",
  "futures",
@@ -6718,7 +6718,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-signin-protocol"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -6727,7 +6727,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-ui"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "chrono",
  "icu_decimal",
@@ -6750,7 +6750,7 @@ dependencies = [
 
 [[package]]
 name = "tokenmon-windows"
-version = "1.16.10"
+version = "1.17.0"
 dependencies = [
  "chrono",
  "slint",
