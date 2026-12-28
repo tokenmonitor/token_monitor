@@ -59,8 +59,9 @@ pub enum PanelEvent {
     SubmitApiKey(String),
     /// `Replace API Key…` was clicked.
     ReplaceApiKey,
-    /// The "Update available" pill opens the platform's download page.
-    OpenDownloadPage,
+    /// The "Update available" pill: macOS installs in place, Windows and Linux
+    /// open the download page.
+    UpdatePressed,
     /// Open the TokenMon donation form.
     Donate,
     /// The leaderboard button beside the heart: open the standings.
@@ -117,7 +118,7 @@ pub fn connect_chrome(w: &ui::PanelWindow, handler: &PanelHandler) {
         });
     });
     let h = handler.clone();
-    w.on_update_pill_clicked(move || h(PanelEvent::OpenDownloadPage));
+    w.on_update_pill_clicked(move || h(PanelEvent::UpdatePressed));
     let h = handler.clone();
     w.global::<ui::PanelChrome>()
         .on_donate(move || h(PanelEvent::Donate));

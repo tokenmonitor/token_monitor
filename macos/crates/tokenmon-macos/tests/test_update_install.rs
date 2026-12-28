@@ -10,13 +10,14 @@ use std::sync::{Arc, Mutex};
 
 use tempfile::TempDir;
 use tokenmon_core::BoxFuture;
+use tokenmon_core::update::feed::ReleaseFeedFetcher;
 use tokenmon_core::update::{
     AppVersion, AssetKind, InstallError, InstallOutcome, InstallRequest, ReleaseAsset,
-    UpdateInstaller, sha256_hex,
+    UpdateChecker, UpdateError, UpdateInstaller, UpdateSettings, UrlOpener, sha256_hex,
 };
 use tokenmon_macos::update::{
     AppVerifier, BundleInfo, MacInstallerParts, MacUpdateInstaller, Relauncher, bundle_of,
-    can_replace_app, is_translocated, locate_app, macos_release_source,
+    can_replace_app, is_translocated, locate_app, macos_release_source, update_from_panel,
 };
 use tokenmon_platform::install::download::{DownloadedFile, Downloader};
 use zip::write::SimpleFileOptions;
@@ -408,4 +409,91 @@ fn live_install_of_a_built_zip() {
     let info = CodesignVerifier.verify(&s.installed, ID, None).unwrap();
     assert_eq!(info.version.to_string(), version);
     assert!(leftovers(&s).is_empty(), "{:?}", leftovers(&s));
+}
+
+/// One newer `v` release with a verifiable app zip.
+struct PanelFeed;
+impl ReleaseFeedFetcher for PanelFeed {
+    fn fetch(&self) -> BoxFuture<'_, Result<Vec<u8>, UpdateError>> {
+        let body = format!(
+            r#"{{"tag_name":"v2.0.0","html_url":"https://github.com/tokenmonitor/token_monitor/releases/tag/v2.0.0","assets":[{{"name":"TokenMon-2.0.0.zip","browser_download_url":"https://github.com/tokenmonitor/token_monitor/releases/download/v2.0.0/TokenMon-2.0.0.zip","digest":"sha256:{}"}}]}}"#,
+            "c".repeat(64)
+        );
+        Box::pin(async move { Ok(body.into_bytes()) })
+    }
+}
+
+struct AutoChecks;
+impl UpdateSettings for AutoChecks {
+    fn checks_for_updates(&self) -> bool {
+        true
+    }
+}
+
+#[derive(Default)]
+struct Pages(Mutex<Vec<String>>);
+impl UrlOpener for Pages {
+    fn open(&self, url: &str) {
+        self.0.lock().unwrap().push(url.to_owned());
+    }
+}
+
+/// Counts installs and answers each the same way.
+struct PanelInstaller {
+    succeeds: bool,
+    installs: Mutex<usize>,
+}
+impl UpdateInstaller for PanelInstaller {
+    fn can_replace_running_app(&self) -> bool {
+        true
+    }
+    fn install(
+        &self,
+        _request: InstallRequest,
+    ) -> BoxFuture<'_, Result<InstallOutcome, InstallError>> {
+        *self.installs.lock().unwrap() += 1;
+        let result = if self.succeeds {
+            Ok(InstallOutcome::Relaunching)
+        } else {
+            Err(InstallError::NotWritable)
+        };
+        Box::pin(async move { result })
+    }
+}
+
+/// Presses the panel's update button with a newer release available; returns
+/// whether to quit, the installs run and the pages opened.
+fn press_update(succeeds: bool) -> (bool, usize, Vec<String>) {
+    let pages = Arc::new(Pages::default());
+    let checker = UpdateChecker::new(
+        macos_release_source(),
+        AppVersion::parse("1.0.0"),
+        Arc::new(AutoChecks),
+        Arc::new(PanelFeed),
+        pages.clone(),
+    );
+    let installer = PanelInstaller {
+        succeeds,
+        installs: Mutex::default(),
+    };
+    let quit = block_on(async {
+        checker.check_now().await;
+        update_from_panel(&checker, &installer).await
+    });
+    let installs = *installer.installs.lock().unwrap();
+    let opened = pages.0.lock().unwrap().clone();
+    (quit, installs, opened)
+}
+
+/// The panel's button installs in place, without opening a page.
+#[test]
+fn the_panel_button_installs_in_place() {
+    assert_eq!(press_update(true), (true, 1, Vec::new()));
+}
+
+/// A failed install leaves the app running and opens the download page.
+#[test]
+fn a_failed_panel_install_opens_the_download_page() {
+    let page = "https://tokenmon.xyz/download.html?platform=mac".to_owned();
+    assert_eq!(press_update(false), (false, 1, vec![page]));
 }

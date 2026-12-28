@@ -599,7 +599,7 @@ impl Ui {
                 self.render(false);
             }
             Action::OpenUrl(url) => self.updates.open_url(url),
-            Action::OpenDownloadPage => self.updates.checker.open_download_page(),
+            Action::Update => self.updates.checker.open_download_page(),
             Action::OpenLeaderboard => {
                 self.app.open_leaderboard(|url| self.updates.open_url(url));
             }

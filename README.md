@@ -50,7 +50,7 @@ The allowance and pace still follow each provider's reset time or billing cycle.
 | **History** | Daily usage kept on this Mac for the charts; SuperGrok snapshots export as CSV or JSON |
 | **Alerts** | Optional notification when a provider's usage crosses a threshold; choose the threshold and which providers it watches in Settings › General (off by default) |
 | **Settings** | Four tabs: General (language, launch at login, updates, refresh intervals, alerts), Providers (tab order and menu bar graphs), Accounts (sign-in for each provider), and Data (product categories, export) |
-| **Updates** | The "Update available" pill opens the [download page](https://tokenmon.xyz/download.html) for your operating system. Settings offers a verified in-place install (see [macos/docs/NOTARIZATION.md](macos/docs/NOTARIZATION.md#in-app-updates)) |
+| **Updates** | On macOS the "Update available" pill installs the release in place after verifying it (see [macos/docs/NOTARIZATION.md](macos/docs/NOTARIZATION.md#in-app-updates)) and opens the download page if that fails. On Windows and Linux it opens the [download page](https://tokenmon.xyz/download.html), and Settings offers a verified in-place install |
 | **Agent app** | No Dock icon by default (`LSUIElement`) |
 
 ## Requirements

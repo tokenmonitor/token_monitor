@@ -20,7 +20,7 @@ use tempfile::{Builder, TempDir};
 use tokenmon_core::BoxFuture;
 use tokenmon_core::update::{
     AppVersion, AssetKind, InstallError, InstallOutcome, InstallRequest, MAX_DOWNLOAD_BYTES,
-    MAX_EXTRACTED_BYTES, ReleaseSource, UpdateInstaller,
+    MAX_EXTRACTED_BYTES, ReleaseSource, UpdateChecker, UpdateInstaller,
 };
 use tokenmon_platform::install::archive::extract_zip;
 use tokenmon_platform::install::download::{Downloader, HttpDownloader, TrustPolicy};
@@ -43,6 +43,13 @@ pub const APP_BUNDLE_NAME: &str = "TokenMon.app";
 pub fn macos_release_source() -> ReleaseSource {
     ReleaseSource::new(MACOS_TAG_PREFIX, MACOS_ASSET_PREFIX)
         .with_download_page("https://tokenmon.xyz/download.html?platform=mac")
+}
+
+/// The panel's "Update available" button: installs the release in place, and
+/// opens the download page if the install fails. Returns `true` when the app
+/// should quit to finish a relaunch.
+pub async fn update_from_panel(checker: &UpdateChecker, installer: &dyn UpdateInstaller) -> bool {
+    checker.install_available_update(installer).await
 }
 
 fn archive_err(msg: &str) -> InstallError {
