@@ -185,17 +185,30 @@ fn test_breakdown_products_respect_visibility() {
     );
 }
 
+/// Grok Bot is listed whatever the product switches say, unless every product
+/// is switched off, and alone it still makes a breakdown.
+#[test]
+fn test_grok_bot_is_listed_without_a_switch_of_its_own() {
+    let build_only = ProductCatalog::normalize_visible_ids(&["build".to_owned()]);
+    assert!(build_only.contains("grokbot"));
+    assert!(ProductCatalog::normalize_visible_ids(&[]).is_empty());
+    let products = [ProductUsage::new("grokbot", "Grok Bot", 20.0)];
+    let listed = ProductCatalog::breakdown_products(&products, &build_only);
+    assert_eq!(listed.len(), 1);
+    assert_eq!(ProductCatalog::short_name("grokbot"), "Grok Bot");
+}
+
 /// Persisted visible ids normalize as the spec says.
 #[test]
 fn test_normalize_visible_ids() {
     let stored = ["CHAT".to_owned(), "bogus".to_owned()];
     assert_eq!(
         ProductCatalog::normalize_visible_ids(&stored),
-        visible(&["chat"])
+        visible(&["chat", "grokbot"])
     );
     assert_eq!(
         ProductCatalog::normalize_visible_ids(&["bogus".to_owned()]).len(),
-        6
+        7
     );
     assert!(ProductCatalog::normalize_visible_ids(&[]).is_empty());
 }

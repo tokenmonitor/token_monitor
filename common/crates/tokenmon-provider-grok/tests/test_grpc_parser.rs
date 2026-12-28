@@ -71,7 +71,8 @@ fn test_grpc_live_credits_config_enum_map() {
     );
 }
 
-/// The enum map pins 1=API, 2=Grok Build, 3=Other, 4=Chat, 5=Imagine, 6=Voice.
+/// The enum map pins 1=API, 2=Grok Build, 3=Other, 4=Chat, 5=Imagine, 6=Voice,
+/// 9=Grok Bot, 10=Grok Build.
 #[test]
 fn test_product_enum_map_is_pinned() {
     let expected = [
@@ -81,6 +82,8 @@ fn test_product_enum_map_is_pinned() {
         (4, "chat", "Chat"),
         (5, "imagine", "Imagine"),
         (6, "voice", "Voice"),
+        (9, "grokbot", "Grok Bot"),
+        (10, "build", "Grok Build"),
     ];
     for (value, id, name) in expected {
         assert_eq!(product_for_enum(value), (id.to_owned(), name.to_owned()));
@@ -137,6 +140,20 @@ fn test_grpc_product_breakdown_with_explicit_zero_voice_percent() {
     assert_eq!(parsed.products.len(), 4);
     assert!(pct(&parsed, "voice").is_none());
     assert_close(pct(&parsed, "imagine").unwrap(), 12.0);
+}
+
+/// Enum 9 is Grok Bot, and enum 10 adds to Grok Build's figure.
+#[test]
+fn test_grpc_names_grok_bot_and_grok_build() {
+    let frame = synthetic_frame(
+        48.0,
+        &[(9, Some(20.0)), (2, Some(4.0)), (10, Some(3.0))],
+        2_000_000_000,
+    );
+    let parsed = parse_usage(&frame, now()).unwrap();
+    assert_eq!(parsed.products.len(), 2);
+    assert_close(pct(&parsed, "grokbot").unwrap(), 20.0);
+    assert_close(pct(&parsed, "build").unwrap(), 7.0);
 }
 
 /// A reset already in the past is kept when it is the canonical `[1,5,1]`.

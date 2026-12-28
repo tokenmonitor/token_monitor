@@ -178,9 +178,10 @@ pub fn grok_source(poller: &Arc<GrokProviderPoller>) -> ViewSource {
             .map(|p| p.as_str().to_owned())
             .collect();
         let mut visible = ProductCatalog::normalize_visible_ids(&ids);
-        // With a shared pool, Grok Build has its own tab.
+        // With a shared pool, Grok Build and Grok Bot have their own tabs.
         if q.settings.shared_pool {
             visible.remove("build");
+            visible.remove("grokbot");
         }
         let mut input = GrokSnapshotInput::from_snapshot(&snapshot, &visible, week);
         input.saved_resets = usage.saved_resets();

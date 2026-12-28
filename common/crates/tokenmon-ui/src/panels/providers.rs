@@ -53,10 +53,17 @@ fn tokens(n: i64) -> u64 {
 
 fn product(p: &ProductUsage) -> ProductInput {
     let (r, g, b) = p.color_token.srgb();
+    // Grok Bot has no colour token: stored history carries the tokens, and a
+    // build that met an unknown one could not read it.
+    let color = if p.id == "grokbot" {
+        Srgb::POOL_BOT
+    } else {
+        Srgb::rgb(r, g, b)
+    };
     ProductInput {
         short_name: ProductCatalog::short_name(&p.id),
         percent: p.percent_of_pool,
-        color: Srgb::rgb(r, g, b),
+        color,
     }
 }
 

@@ -1,5 +1,6 @@
 TokenMon (unreleased)
  - new:for The X Subscription, where Grok, Grok Bot and Grok Build draw on one weekly limit: a combined Grok tab shows the pool, its Daily Budget and this month's spend and tokens for all three, and Grok Chat, Grok Bot and Grok Build can each have a tab of their own. Settings has a switch for each tab and menu bar graph, and the usage alert watches the pool once
+ - new:the Grok tab's breakdown lists Grok Bot and Grok Build use where grok.com reports it
  - new:the All tab ranks Top providers this month by spend and lists the Next resets
  - change:All tab cards split the bar by model for Claude, OpenCode and OpenRouter, and Gemini's card shows a bar for each model group
  - change:Cursor is shown as Grok Build
