@@ -36,7 +36,7 @@ TokenMon updates itself from GitHub releases (`macos/crates/tokenmon-macos/src/u
 
 **Verify.** Before anything on disk changes:
 
-1. **Digest** — the SHA-256 of the downloaded zip must equal the `sha256:` digest GitHub records for that asset. A release without a digest is not installed; the release page opens instead.
+1. **Digest** — the SHA-256 of the downloaded zip must equal the `sha256:` digest GitHub records for that asset. A release without a digest is not installed; the download page opens instead.
 2. **Signature** — the app's code signature must validate (all architectures, strict, nested code) against the requirement `identifier "com.modelmonitor.app"`, plus `anchor apple generic` and the running app's Team ID when the running copy is Developer ID signed. Ad-hoc builds are checked against the identifier only.
 3. **Bundle id** — `CFBundleIdentifier` must be `com.modelmonitor.app`.
 4. **Version** — `CFBundleShortVersionString` must be strictly newer than the running version.
@@ -48,8 +48,8 @@ The checks run on a staged copy (`.TokenMon-update-<uuid>.app`) placed next to t
 
 **Fallbacks.**
 
-- The installed copy cannot replace itself (its folder is not writable, or macOS is running it from App Translocation): a translocated copy is asked to move into Applications; otherwise the release's `.pkg` is downloaded for the user to open, or the release page opens when there is none.
-- The zip is missing, has no digest, or fails any check: the release page opens with the reason.
+- The installed copy cannot replace itself (its folder is not writable, or macOS is running it from App Translocation): a translocated copy is asked to move into Applications; otherwise the release's `.pkg` is downloaded for the user to open, or the download page opens when there is none.
+- The zip is missing, has no digest, or fails any check: the download page opens with the reason.
 
 **Keychain prompt after an update.** Ad-hoc signed builds have no stable signing identity, so macOS treats each update as a new app and asks once whether it may read the TokenMon Keychain item. Choose **Always Allow**. Developer ID builds keep access across updates.
 
