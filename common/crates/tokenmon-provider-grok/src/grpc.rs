@@ -108,24 +108,26 @@ pub fn empty_response_error() -> ProviderError {
 
 /// Maps an enum value of field 1 inside a field-7 message to `(id, name)`.
 ///
-/// Verified against a live SuperGrok response (Build 30%, Chat 21%, Imagine
-/// 12%, Other 1%). Unknown values become `product-N` / `Product N`.
+/// Verified against live SuperGrok responses: 9 is what Grok Bot's use draws
+/// and 10 what the Grok Build command line draws on a shared pool. Unknown
+/// values become `product-N` / `Product N`.
 ///
 /// # Examples
 ///
 /// ```
 /// use tokenmon_provider_grok::grpc::product_for_enum;
 /// assert_eq!(product_for_enum(5), ("imagine".to_owned(), "Imagine".to_owned()));
-/// assert_eq!(product_for_enum(9).0, "product-9");
+/// assert_eq!(product_for_enum(42).0, "product-42");
 /// ```
 pub fn product_for_enum(value: u64) -> (String, String) {
     let (id, name) = match value {
         1 => ("api", "API"),
-        2 => ("build", "Grok Build"),
+        2 | 10 => ("build", "Grok Build"),
         3 => ("other", "Other"),
         4 => ("chat", "Chat"),
         5 => ("imagine", "Imagine"),
         6 => ("voice", "Voice"),
+        9 => ("grokbot", "Grok Bot"),
         n => return (format!("product-{n}"), format!("Product {n}")),
     };
     (id.to_owned(), name.to_owned())

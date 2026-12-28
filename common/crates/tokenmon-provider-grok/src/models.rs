@@ -89,8 +89,9 @@ impl ProductCatalog {
     /// Preference toggle order; also the default visible set.
     pub const KNOWN_IDS: [&'static str; 6] = ["build", "api", "chat", "imagine", "voice", "other"];
     /// Visual priority for bars, chips and legends.
-    pub const DISPLAY_ORDER: [&'static str; 6] =
-        ["chat", "build", "imagine", "voice", "api", "other"];
+    pub const DISPLAY_ORDER: [&'static str; 7] = [
+        "chat", "build", "grokbot", "imagine", "voice", "api", "other",
+    ];
 
     /// Index of `id` (lowercased) in [`Self::DISPLAY_ORDER`]; `99` when unknown.
     pub fn display_index(id: &str) -> usize {
@@ -114,6 +115,7 @@ impl ProductCatalog {
     pub fn display_name(id: &str) -> String {
         match id.to_lowercase().as_str() {
             "build" => "Grok Build".into(),
+            "grokbot" => "Grok Bot".into(),
             "api" => "API".into(),
             "chat" => "Chat".into(),
             "imagine" => "Imagine".into(),
@@ -210,7 +212,7 @@ impl ProductCatalog {
         visible: &HashSet<String>,
     ) -> Vec<ProductUsage> {
         let shown = Self::panel_products(products, visible);
-        if shown.iter().all(|p| p.color_token == ProductColor::Other) {
+        if shown.iter().all(|p| p.id.eq_ignore_ascii_case("other")) {
             Vec::new()
         } else {
             shown
@@ -220,7 +222,8 @@ impl ProductCatalog {
     /// The persisted visible-product set after normalization: lowercased and
     /// intersected with [`Self::KNOWN_IDS`]; a non-empty stored set that
     /// normalizes to nothing falls back to all known ids, an explicitly empty
-    /// one stays empty.
+    /// one stays empty. `grokbot` has no switch of its own and joins every set
+    /// that is not empty.
     pub fn normalize_visible_ids(stored: &[String]) -> HashSet<String> {
         let all = || Self::KNOWN_IDS.iter().map(|s| (*s).to_owned()).collect();
         let kept: HashSet<String> = stored
@@ -228,11 +231,15 @@ impl ProductCatalog {
             .map(|s| s.to_lowercase())
             .filter(|s| Self::KNOWN_IDS.contains(&s.as_str()))
             .collect();
-        if kept.is_empty() && !stored.is_empty() {
+        let mut visible: HashSet<String> = if kept.is_empty() && !stored.is_empty() {
             all()
         } else {
             kept
+        };
+        if !visible.is_empty() {
+            visible.insert("grokbot".into());
         }
+        visible
     }
 }
 

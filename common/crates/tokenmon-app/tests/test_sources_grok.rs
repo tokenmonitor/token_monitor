@@ -49,6 +49,7 @@ impl GrokFetch for WithProducts {
             s.products = vec![
                 ProductUsage::new("chat", "Chat", 30.0),
                 ProductUsage::new("build", "Build", 12.0),
+                ProductUsage::new("grokbot", "Grok Bot", 9.0),
             ];
             Ok(s)
         })
@@ -174,10 +175,10 @@ async fn test_production_registry_exposes_hourly_sources_and_history() {
     assert_eq!(registry.history().snapshots().len(), 0);
 }
 
-/// On a shared pool Grok Build has its own tab, so Grok Chat's breakdown
-/// leaves it out.
+/// On a shared pool Grok Build and Grok Bot have their own tabs, so Grok
+/// Chat's breakdown leaves them out. Otherwise the Grok tab names them.
 #[tokio::test]
-async fn test_shared_pool_leaves_build_out_of_the_grok_breakdown() {
+async fn test_shared_pool_leaves_other_tabs_out_of_the_grok_breakdown() {
     let e = env();
     e.sign_in(ProviderId::Grok);
     let p = poller_of(&e, Arc::new(WithProducts));
@@ -188,7 +189,7 @@ async fn test_shared_pool_leaves_build_out_of_the_grok_breakdown() {
         SnapshotView::Grok(Some(input)) => Some(input.breakdown_products.len()),
         _ => None,
     };
-    assert_eq!(products(Settings::default()), Some(2));
+    assert_eq!(products(Settings::default()), Some(3));
     assert_eq!(
         products(Settings::default().with_shared_pool(true)),
         Some(1)
