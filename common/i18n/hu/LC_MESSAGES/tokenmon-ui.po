@@ -1556,3 +1556,6 @@ msgstr "A Grok Bot az Ön Cursor-fiókját használja."
 
 msgid "{} this month"
 msgstr "{} ebben a hónapban"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "TokenMon {} letöltése, ellenőrzése és telepítése"

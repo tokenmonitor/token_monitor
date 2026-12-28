@@ -844,10 +844,7 @@ impl Ui {
                     self.hide_panel();
                     self.updates.open_url(url);
                 }
-                Action::OpenDownloadPage => {
-                    self.hide_panel();
-                    self.updates.checker.open_download_page();
-                }
+                Action::Update => self.install_update(),
                 Action::OpenLeaderboard => {
                     self.hide_panel();
                     self.app.open_leaderboard(|url| self.updates.open_url(url));
@@ -965,6 +962,22 @@ impl Ui {
             p.hide();
         }
         self.app.model.sync_menu_open(false);
+    }
+
+    /// Installs the available update; a scheduled relaunch quits this copy.
+    fn install_update(&self) {
+        let updates = Arc::clone(&self.updates);
+        self.handle.spawn(async move {
+            let relaunching =
+                crate::update::update_from_panel(&updates.checker, updates.installer.as_ref())
+                    .await;
+            if relaunching {
+                let _ = slint::invoke_from_event_loop(|| {
+                    let _ = slint::quit_event_loop();
+                });
+            }
+        });
+        self.render(false);
     }
 
     fn show_panel(&self) {

@@ -1556,3 +1556,6 @@ msgstr "Grok Bot naudoja jūsų Cursor paskyrą."
 
 msgid "{} this month"
 msgstr "{} šį mėnesį"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Atsisiųsti, patikrinti ir įdiegti TokenMon {}"

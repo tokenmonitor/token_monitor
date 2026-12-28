@@ -118,8 +118,9 @@ pub enum Action {
     ToggleSection(PanelSection),
     /// Store this OpenRouter key.
     SubmitApiKey(String),
-    /// Open the platform's download page.
-    OpenDownloadPage,
+    /// Act on the available update: install it (macOS) or open the download
+    /// page (Windows, Linux).
+    Update,
     /// Open this URL in the default browser.
     OpenUrl(&'static str),
     /// Open the leaderboard and attempt a throttled upload if sharing is on.
@@ -223,7 +224,7 @@ impl PanelState {
             PanelEvent::SubmitApiKey(key) => vec![Action::SubmitApiKey(key.clone())],
             PanelEvent::Donate => vec![Action::OpenUrl(crate::SUPPORT_URL)],
             PanelEvent::OpenLeaderboard => vec![Action::OpenLeaderboard],
-            PanelEvent::OpenDownloadPage => vec![Action::OpenDownloadPage],
+            PanelEvent::UpdatePressed => vec![Action::Update],
             PanelEvent::ManageResets(p) => p
                 .resets_page_url()
                 .map(Action::OpenUrl)

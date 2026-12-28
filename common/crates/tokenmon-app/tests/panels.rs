@@ -189,8 +189,8 @@ async fn test_events_reduce_to_actions() {
         vec![Action::OpenLeaderboard]
     );
     assert_eq!(
-        state.handle(&PanelEvent::OpenDownloadPage, &g, &[]),
-        vec![Action::OpenDownloadPage]
+        state.handle(&PanelEvent::UpdatePressed, &g, &[]),
+        vec![Action::Update]
     );
     assert_eq!(
         state.handle(&PanelEvent::ManageResets(ProviderId::ChatGpt), &g, &[]),

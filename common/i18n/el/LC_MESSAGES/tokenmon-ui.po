@@ -1556,3 +1556,6 @@ msgstr "Το Grok Bot χρησιμοποιεί τον λογαριασμό σα�
 
 msgid "{} this month"
 msgstr "{} αυτόν τον μήνα"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Λήψη, επαλήθευση και εγκατάσταση του TokenMon {}"

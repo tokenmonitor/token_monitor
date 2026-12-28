@@ -1556,3 +1556,6 @@ msgstr "Grok Bot 使用您的 Cursor 账户。"
 
 msgid "{} this month"
 msgstr "本月 {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "下载、验证并安装 TokenMon {}"

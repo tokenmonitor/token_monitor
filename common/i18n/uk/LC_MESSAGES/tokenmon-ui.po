@@ -1556,3 +1556,6 @@ msgstr "Grok Bot використовує ваш обліковий запис C
 
 msgid "{} this month"
 msgstr "{} цього місяця"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Завантажити, перевірити й установити TokenMon {}"

@@ -1556,3 +1556,6 @@ msgstr "Grok Bot იყენებს თქვენს Cursor ანგარ
 
 msgid "{} this month"
 msgstr "{} ამ თვეში"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "TokenMon {}-ის ჩამოტვირთვა, შემოწმება და ინსტალაცია"
