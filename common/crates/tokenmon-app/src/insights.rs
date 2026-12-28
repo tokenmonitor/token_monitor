@@ -82,6 +82,7 @@ fn split(weights: Vec<(String, f64)>, estimated: bool) -> CardDetail {
             })
             .collect(),
         estimated,
+        of_pool: false,
     })
 }
 
@@ -142,6 +143,7 @@ pub fn pool_values(
             CardDetail::Split(SplitInput {
                 parts,
                 estimated: false,
+                of_pool: true,
             })
         },
         spend: cursor

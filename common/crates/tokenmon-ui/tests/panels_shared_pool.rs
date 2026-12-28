@@ -214,6 +214,7 @@ fn test_split_bar_keeps_the_order_of_coloured_parts() {
                 })
                 .to_vec(),
             estimated: false,
+            of_pool: false,
         };
         split_bar(&input, 40.0, Srgb::POOL_GROK)
             .map(|card| card.chips.into_iter().map(|c| c.name).collect::<Vec<_>>())
@@ -226,4 +227,28 @@ fn test_split_bar_keeps_the_order_of_coloured_parts() {
         order(None),
         Some(vec!["Big".to_owned(), "Small".to_owned()])
     );
+}
+
+/// The pool's card gives each product the figure reported for it, short of the
+/// headline or not.
+#[test]
+fn test_pool_split_shows_the_reported_figures() {
+    let input = SplitInput {
+        parts: [("Grok", 7.0), ("Grok Bot", 20.0)]
+            .map(|(label, weight)| SplitPart {
+                label: label.into(),
+                weight,
+                color: Some(Srgb::POOL_BOT),
+            })
+            .to_vec(),
+        estimated: false,
+        of_pool: true,
+    };
+    let figures = split_bar(&input, 48.0, Srgb::POOL_GROK).map(|card| {
+        card.chips
+            .into_iter()
+            .map(|c| c.value_text)
+            .collect::<Vec<_>>()
+    });
+    assert_eq!(figures, Some(vec!["7%".to_owned(), "20%".to_owned()]));
 }

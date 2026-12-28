@@ -244,6 +244,7 @@ fn test_reported_shares_split_the_pool_card() {
     let CardDetail::Split(split) = pool_values(Some(shares), None, None).detail else {
         panic!("split");
     };
+    assert!(split.of_pool);
     let parts: Vec<_> = split
         .parts
         .iter()

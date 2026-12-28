@@ -906,6 +906,7 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
                     })
                     .collect(),
                 estimated: true,
+                of_pool: false,
             })
         };
         let group = |title: &str, used: f64| CardGroup {
@@ -1126,6 +1127,7 @@ fn render_shared_pool(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) -> 
             })
             .to_vec(),
             estimated: false,
+            of_pool: false,
         });
         let activity = |series| HourActivityInput {
             series,
