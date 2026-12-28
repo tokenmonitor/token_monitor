@@ -212,12 +212,9 @@ export component PoolSplitCard inherits PanelCard {
                     border-radius: 3.5px;
                     background: item.color;
                 }
-                Text {
+                Caption {
                     text: item.text;
-                    font-family: Typo.family;
-                    letter-spacing: Typo.tracking(self.font-size, self.font-weight);
-                    font-size: Typo.caption-size;
-                    color: Theme.secondary;
+                    wrap: no-wrap;
                 }
             }
         }
