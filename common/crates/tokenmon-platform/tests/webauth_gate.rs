@@ -274,34 +274,24 @@ fn embedded_frames_may_load_foreign_https_hosts_but_the_page_may_not() {
     }
 }
 
+/// A refused https page is named by its host; allowed pages and other schemes
+/// are not reported.
 #[test]
-fn grok_navigation_enforces_auth_hosts() {
-    use tokenmon_core::net::Domain;
+fn refused_host_names_only_blocked_https_pages() {
     use tokenmon_platform::webauth::gate::NavigationPolicy;
-    const AUTH_HOSTS: [&str; 5] = [
-        "accounts.x.ai",
-        "auth.x.ai",
-        "api.x.com",
-        "twitter.com",
-        "x.com",
-    ];
-    let mut cfg = webauth_common::grok_config();
-    cfg.is_auth_host = Arc::new(|host, _| Domain::matches(host, &AUTH_HOSTS));
-    cfg.policy.is_domain = Arc::new(|d| Domain::matches(d, &["grok.com", "x.ai"]));
-    let p = NavigationPolicy::from_config(&cfg);
-    for ok in [
-        "https://accounts.x.ai/sign-in?redirect=https%3A%2F%2Fgrok.com%2F",
-        "https://x.com/i/oauth2",
-        "https://grok.com/",
+    let p = NavigationPolicy::from_config(&claude_config());
+    assert_eq!(
+        p.refused_host("https://IDP.example/x?code=secret")
+            .as_deref(),
+        Some("idp.example")
+    );
+    for quiet in [
+        "https://claude.ai/new",
+        "about:blank",
+        "http://idp.example/",
+        "",
     ] {
-        assert!(p.allows(ok), "{ok}");
-    }
-    for bad in [
-        "https://x.com.evil.example/",
-        "https://evil.example/",
-        "http://x.com/",
-    ] {
-        assert!(!p.allows(bad), "{bad}");
+        assert_eq!(p.refused_host(quiet), None, "{quiet}");
     }
 }
 

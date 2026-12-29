@@ -1060,7 +1060,12 @@ impl Ctx {
                             l.set(true);
                             ctx.publish_snapshot();
                         }
-                        _ => args.SetCancel(true)?,
+                        ctx => {
+                            args.SetCancel(true)?;
+                            if let Some(ctx) = ctx {
+                                ctx.report_refused(&uri);
+                            }
+                        }
                     }
                 }
             }
@@ -1169,6 +1174,12 @@ impl Ctx {
         Ok(())
     }
 
+    fn report_refused(self: &Rc<Self>, uri: &str) {
+        if let Some(host) = self.nav.refused_host(uri) {
+            self.dispatch(Input::NavigationRefused { host });
+        }
+    }
+
     /// `window.open` / target=_blank: a child web view in the same profile.
     fn on_new_window(
         self: &Rc<Self>,
@@ -1178,7 +1189,9 @@ impl Ctx {
         unsafe {
             let mut uri = PWSTR::null();
             args.Uri(&mut uri)?;
-            if !self.nav.allows(&take_pwstr(uri)) {
+            let uri = take_pwstr(uri);
+            if !self.nav.allows(&uri) {
+                self.report_refused(&uri);
                 return args.SetHandled(true);
             }
             let Some(env) = self.env.borrow().clone() else {

@@ -208,6 +208,9 @@ impl Session {
             } => {
                 let allow = self.policy.allows_frame(&url, main_frame);
                 self.send(&HostMsg::NavDecision { id, allow });
+                if main_frame && !allow {
+                    self.report_refused(&url);
+                }
             }
             HelperMsg::Navigated { view, url, stage } => self.on_navigated(view, &url, stage),
             HelperMsg::Snapshot {
@@ -238,6 +241,12 @@ impl Session {
         }
     }
 
+    fn report_refused(&mut self, url: &str) {
+        if let Some(host) = self.policy.refused_host(url) {
+            self.dispatch(Input::NavigationRefused { host });
+        }
+    }
+
     /// A page that committed on a host the allowlist refuses (a main-frame
     /// navigation the engine could not tell from an embedded frame) is blanked
     /// and never reaches the machine.
@@ -245,6 +254,7 @@ impl Session {
         if !self.policy.allows(url) {
             tracing::warn!("blanking a page on a refused host");
             self.send(&HostMsg::Blank);
+            self.report_refused(url);
             return;
         }
         if stage == LoadStage::Finished {

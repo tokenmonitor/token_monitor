@@ -219,12 +219,13 @@ define_class!(
             // SAFETY: the target frame of a live navigation action.
             let is_main_frame = unsafe { action.targetFrame() }
                 .is_none_or(|frame| unsafe { frame.isMainFrame() });
-            let allowed = self
-                .ivars()
-                .session
-                .borrow()
-                .upgrade()
+            let session = self.ivars().session.borrow().upgrade();
+            let allowed = session
+                .as_ref()
                 .is_some_and(|s| s.nav.allows_frame(&url, is_main_frame));
+            if let Some(s) = session.filter(|_| !allowed && is_main_frame) {
+                s.report_refused(&url);
+            }
             handler.call((if allowed {
                 WKNavigationActionPolicy::Allow
             } else {
@@ -316,6 +317,7 @@ impl Controller {
             .unwrap_or_default();
         let session = self.ivars().session.borrow().upgrade()?;
         if !session.nav.allows(&url) {
+            session.report_refused(&url);
             return None;
         }
         Some(session.open_popup(self.mtm(), configuration))
@@ -668,6 +670,12 @@ impl Session {
         let top = self.popups.borrow().last().cloned();
         if let Some(top) = top {
             self.close_popup_view(&top);
+        }
+    }
+
+    fn report_refused(self: &Rc<Self>, url: &str) {
+        if let Some(host) = self.nav.refused_host(url) {
+            self.dispatch(Input::NavigationRefused { host });
         }
     }
 

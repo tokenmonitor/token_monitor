@@ -49,8 +49,8 @@ fn main_frame_is_gated_and_subframes_only_need_https() {
     wait_for(&events, "closed");
 }
 
-/// A page that committed on a refused host is blanked and never reaches the
-/// sign-in machine as a finished navigation.
+/// A page that committed on a refused host is blanked, never reaches the
+/// sign-in machine as a finished navigation, and is named in the window.
 #[test]
 fn page_on_a_refused_host_is_blanked() {
     let (launcher, probe) = FakeLauncher::new(|h| {
@@ -62,6 +62,9 @@ fn page_on_a_refused_host_is_blanked() {
         })
         .expect("send");
         h.expect("blank", |m| matches!(m, HostMsg::Blank));
+        h.expect("status naming the host", |m| {
+            format!("{m:?}").contains("evil.example")
+        });
         h.tx.send(HelperMsg::Click {
             button: Button::Cancel,
         })
