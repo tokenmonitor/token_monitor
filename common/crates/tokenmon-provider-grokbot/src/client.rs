@@ -8,6 +8,7 @@ use std::sync::Arc;
 
 use chrono::{DateTime, Utc};
 use serde_json::json;
+use tokenmon_core::util::percent_decode;
 use tokenmon_core::{Clock, ProviderError, ProviderErrorContext};
 use tokenmon_provider_cursor::CursorHttp;
 
@@ -134,22 +135,4 @@ pub fn access_token_from_cookie_header(header: &str) -> Option<String> {
     let decoded = percent_decode(value)?;
     let token = decoded.rsplit("::").next().unwrap_or(&decoded);
     (token.split('.').count() == 3).then(|| token.to_owned())
-}
-
-/// Decodes `%XX` escapes; `None` for a malformed escape or non-UTF-8 result.
-fn percent_decode(text: &str) -> Option<String> {
-    let bytes = text.as_bytes();
-    let mut out = Vec::with_capacity(bytes.len());
-    let mut i = 0;
-    while i < bytes.len() {
-        if bytes[i] == b'%' {
-            let hex = text.get(i + 1..i + 3)?;
-            out.push(u8::from_str_radix(hex, 16).ok()?);
-            i += 3;
-        } else {
-            out.push(bytes[i]);
-            i += 1;
-        }
-    }
-    String::from_utf8(out).ok()
 }
