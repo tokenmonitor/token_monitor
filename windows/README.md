@@ -8,7 +8,7 @@ One Cargo workspace at the repository root (`Cargo.toml`, `Cargo.lock`, `rust-to
 
 | Folder | Contents |
 |---|---|
-| `common/crates/` | Code shared by the desktop ports: `tokenmon-core`, the seven `tokenmon-provider-*` crates, `tokenmon-ui`, `tokenmon-platform` (traits, state machines, fakes and portable logic, no `unsafe`), `tokenmon-app` (the composition root as a library) and `tokenmon-shell` (the panel window shared with Linux) |
+| `common/crates/` | Code shared by the desktop ports: `tokenmon-core`, the seven `tokenmon-provider-*` crates, `tokenmon-ui`, `tokenmon-platform` (traits, state machines, fakes and portable logic, no `unsafe`), `tokenmon-app` (the composition root as a library) and `tokenmon-shell` (the panel window and its behaviour, shared with Linux) |
 | `common/fuzz/`, `common/scripts/` | The cargo-fuzz targets and corpus, and the CI scripts |
 | `windows/crates/tokenmon-platform-windows` | The Win32/WinRT adapters (DPAPI, toasts, power events, registry and shell, appearance, WebView2) and the Windows update logic (relaunch, PE and Authenticode checks, the installer). The only crate allowed to use `unsafe` |
 | `windows/crates/tokenmon-windows` | The `TokenMon.exe` binary: Win32 shell, tray wiring and display glue |

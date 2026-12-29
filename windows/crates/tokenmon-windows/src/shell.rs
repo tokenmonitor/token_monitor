@@ -7,11 +7,10 @@
 //! Background callbacks (pipe server, toast click, Settings quit) reach the UI
 //! through `slint::invoke_from_event_loop`.
 
-use std::cell::{Cell, RefCell};
 use std::process::ExitCode;
-use std::rc::{Rc, Weak};
+use std::rc::Rc;
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use chrono::{DateTime, Utc};
 use slint::ComponentHandle;
@@ -20,7 +19,7 @@ use tokenmon_core::polling::TokioSleeper;
 use tokenmon_core::storage::AppPaths;
 use tokenmon_core::update::UrlOpener;
 use tokenmon_core::usage::Calendar;
-use tokenmon_core::{AppTheme, Clock, ProviderId, SystemClock, ThemeTracker};
+use tokenmon_core::{AppTheme, Clock, ProviderId, SystemClock};
 use tokenmon_platform::power::{SystemEventSource, SystemWakeGate};
 use tokenmon_platform::shell::{
     DesktopVerb, IpcMessage, LaunchArgs, LoginItemService, RunKeyLoginItem, StartupDecision,
@@ -36,13 +35,7 @@ use tokenmon_platform_windows::shell::windows::{
 };
 use tokenmon_platform_windows::webauth::WindowsWebAuthHost;
 use tokenmon_provider_opencode::db::DataDirEnv;
-use tokenmon_ui::panels::common::UpdatePillVm;
-use tokenmon_ui::panels::events::{PanelEvent, PanelHandler};
-use tokenmon_ui::panels::overview::OverviewCardVm;
-use tokenmon_ui::panels::switcher::{RowVm, build_switcher, name_pool_tabs};
-use tokenmon_ui::settings::bind::{
-    SettingsWindow, apply_theme, create_settings_window, refresh, select_opening_tab,
-};
+use tokenmon_ui::settings::bind::{SettingsWindow, refresh};
 use tokenmon_ui::settings::{NativeSaveDialog, SettingsViewModel};
 use tokenmon_ui::tray_icon::{MenuAction, MenuEntry, TrayBitmap};
 use tray_icon::menu::{Menu, MenuEvent, MenuItem, PredefinedMenuItem};
@@ -50,26 +43,25 @@ use tray_icon::{Icon, MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, 
 
 use tokenmon_app::app::{App, AppInputs};
 use tokenmon_app::overview::{OverviewStore, next_midnight, record_live};
-use tokenmon_app::panel::{Action, PanelState, PanelView, ViewEnv, build_view, commit_api_key};
-use tokenmon_app::panel_host::{SinglePanel, TaskbarPark, TaskbarStep, select_tab};
 use tokenmon_app::placement::{
     PlacementInput, fallback_icon, keep_moved_panel, max_panel_height_dip, place_panel,
     resolve_anchor, scale_px,
 };
 use tokenmon_app::settings_host::{AppHost, AppSettingsBackend, HostParts, default_desktop_menu};
-use tokenmon_app::startup::{PendingShow, StartupFailure, retry};
+use tokenmon_app::startup::{StartupFailure, retry};
 use tokenmon_app::tray::{
-    ClickAction, MenuCommand, Rect, TrayBackend, TrayController, TrayData, click_action,
-    context_menu, icon_size, menu_command, was_foreground,
+    Rect, TrayBackend, TrayController, TrayData, context_menu, icon_size, menu_command,
 };
 use tokenmon_app::updates::UpdateService;
+use tokenmon_shell::panel_window::{PANEL_WIDTH_DIP, PanelWindow};
+use tokenmon_shell::platform::ShellPlatform;
+use tokenmon_shell::ui::{LOCAL_CLOCK, SHOW_REQUEST, Ui, UiParts, current, now_and_clock, with_ui};
 
 mod display;
 mod system;
 mod theme;
 mod tray_wiring;
 
-use tokenmon_shell::panel_window::{PANEL_WIDTH_DIP, PanelWindow};
 use tray_wiring::wire_tray;
 
 /// How often the UI tick runs (tray state, live panel, rollover).
@@ -89,66 +81,6 @@ static DEBUG_PANEL: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBoo
 
 fn debug_panel() -> bool {
     DEBUG_PANEL.load(std::sync::atomic::Ordering::Relaxed)
-}
-
-/// A "show the panel" request from the pipe that may precede the UI.
-static SHOW_REQUEST: PendingShow = PendingShow::new();
-
-/// What the UI thread owns. `Rc` state is not `Send`, so background callbacks
-/// (tray, menu, pipe, toast) never capture it: they post a closure that
-/// reaches it through [`with_ui`] on the UI thread.
-struct Ui {
-    /// The one panel window; every tab is a body inside it (#81).
-    panel: SinglePanel<PanelWindow>,
-    state: RefCell<PanelState>,
-    rows: RefCell<Vec<RowVm>>,
-    cards: RefCell<Vec<OverviewCardVm>>,
-    last_view: RefCell<Option<PanelView>>,
-    /// The "Update available" pill last applied to the panel window.
-    last_pill: RefCell<Option<UpdatePillVm>>,
-    anchor: Cell<Option<Rect>>,
-    /// Whether the user dragged the panel away from the tray icon: it then
-    /// stays where it was left for as long as the app runs.
-    moved: Rc<Cell<bool>>,
-    /// "Show TokenMon in the taskbar": the panel minimized in place of hidden.
-    park: TaskbarPark,
-    /// Whether the selected panel has keyboard focus, and when it last lost it
-    /// (to tell "was in front" at a tray press; see [`was_foreground`]).
-    focused: Cell<bool>,
-    focus_lost_at: Cell<Option<Instant>>,
-    /// The decision taken when the left button went down on the tray icon.
-    pending_click: Cell<Option<ClickAction>>,
-    store: Arc<OverviewStore>,
-    app: Rc<App>,
-    version: String,
-    updates: Arc<UpdateService>,
-    handle: tokio::runtime::Handle,
-    settings_vm: Arc<SettingsViewModel>,
-    settings_window: RefCell<Option<Rc<SettingsWindow>>>,
-    /// The app theme last applied to the windows (`AppsUseLightTheme`).
-    theme: RefCell<ThemeTracker>,
-    tick: slint::Timer,
-    me: Rc<RefCell<Weak<Ui>>>,
-}
-
-thread_local! {
-    static UI: RefCell<Option<Rc<Ui>>> = const { RefCell::new(None) };
-}
-
-/// Runs `f` on the UI thread with the UI state, if it is set up.
-fn with_ui(f: impl FnOnce(&Rc<Ui>) + Send + 'static) {
-    let _ = slint::invoke_from_event_loop(move || {
-        if let Some(ui) = UI.with(|u| u.borrow().clone()) {
-            f(&ui);
-        }
-    });
-}
-
-/// The OS clock: local offsets follow the zone's DST rules per instant.
-static LOCAL_CLOCK: SystemClock = SystemClock;
-
-fn now_and_clock() -> (DateTime<Utc>, &'static SystemClock) {
-    (Utc::now(), &LOCAL_CLOCK)
 }
 
 /// Opens web pages in the default browser.
@@ -176,525 +108,140 @@ impl Notifier for LogNotifier {
     }
 }
 
-impl Ui {
-    /// The handler every panel window routes its actions to.
-    fn handler(&self) -> PanelHandler {
-        let weak = self.me.borrow().clone();
-        Rc::new(move |event| {
-            if let Some(ui) = weak.upgrade() {
-                ui.on_event(&event);
-            }
-        })
+/// What Windows decides for the shared shell.
+struct WindowsShell;
+
+impl ShellPlatform for WindowsShell {
+    fn system_theme(&self) -> AppTheme {
+        theme::app_theme()
     }
 
-    /// The panel window, created and wired on first use. There is never a
-    /// second one: tabs switch inside it.
-    fn panel_window(&self) -> Option<Rc<PanelWindow>> {
-        match self.panel.get_or_create() {
-            Ok(w) => Some(w),
-            Err(e) => {
-                tracing::error!(error = %e, "panel window failed");
-                None
-            }
+    fn theme_changed(&self, theme: AppTheme, settings: Option<&slint::Window>) {
+        if let Some(window) = settings {
+            theme::style_title_bar(window, theme);
         }
     }
 
-    /// Escape closes the panel and focus changes are tracked for the tray
-    /// click toggle. Losing focus does NOT close it: the panel stays open
-    /// until the user closes it (maintainer decision on #81).
-    fn wire_window_events(&self, window: &PanelWindow) {
-        use slint::winit_030::{EventResult, WinitWindowAccessor, winit};
-        let weak = self.me.borrow().clone();
-        window.window().on_winit_window_event(move |_, event| {
-            use winit::event::WindowEvent;
-            use winit::keyboard::{Key, NamedKey};
-            let Some(ui) = weak.upgrade() else {
-                return EventResult::Propagate;
-            };
-            match event {
-                WindowEvent::Focused(focused) => {
-                    ui.note_focus(*focused);
-                    // A click on the taskbar button restored the parked panel.
-                    let now = Instant::now();
-                    if *focused
-                        && ui
-                            .panel
-                            .existing()
-                            .is_some_and(|w| ui.park.take_restore(&*w, now))
-                    {
-                        ui.app.model.set_menu_open(true);
-                        ui.replace_soon();
-                    }
-                }
-                // WM_SETTINGCHANGE: the app theme may have changed.
-                WindowEvent::ThemeChanged(_) => ui.sync_theme(),
-                // The window took its real size (first show, new content, a
-                // DPI change): re-anchor it so it never hangs into the taskbar.
-                // Deferred so placement never runs inside a winit callback.
-                WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. } => {
-                    ui.replace_soon();
-                }
-                WindowEvent::KeyboardInput { event, .. }
-                    if event.state.is_pressed()
-                        && event.logical_key == Key::Named(NamedKey::Escape) =>
-                {
-                    ui.hide_all();
-                }
-                _ => {}
-            }
-            EventResult::Propagate
-        });
-    }
-
-    /// The theme new windows start with: the last one applied, else the effective one.
-    fn current_theme(&self) -> AppTheme {
-        let known = self.theme.borrow().current();
-        known.unwrap_or_else(|| {
-            let now = theme::effective_theme(&self.app.settings);
-            self.theme.borrow_mut().update(now);
-            now
-        })
-    }
-
-    /// Re-reads the app theme and, when it changed, restyles the panel,
-    /// Settings and its title bar. Runs on the tick and on theme-change events.
-    fn sync_theme(&self) {
-        let next = theme::effective_theme(&self.app.settings);
-        let Some(now) = self.theme.borrow_mut().update(next) else {
-            return;
-        };
-        if let Some(panel) = self.panel.existing() {
-            panel.set_theme(now);
+    /// A panel the user moved keeps its place, pulled back only as far as
+    /// needed to stay whole inside the work area of the monitor it is on.
+    fn place(&self, window: &PanelWindow, anchor: Option<Rect>, moved: bool) {
+        if moved {
+            keep_moved(window);
+        } else {
+            place_at_anchor(window, anchor);
         }
-        if let Some(settings) = self.settings_window.borrow().as_ref() {
-            apply_theme(settings, now);
-            theme::style_title_bar(settings.window(), now);
-        }
+        log_actual_geometry(window);
     }
 
-    /// Records a focus change of the selected panel.
-    fn note_focus(&self, focused: bool) {
-        self.focused.set(focused);
-        if debug_panel() {
-            tracing::info!(focused, "panel: focus changed");
-        }
-        if !focused {
-            self.focus_lost_at.set(Some(Instant::now()));
-        }
-    }
-
-    /// Whether the panel was the foreground window at this instant (see
-    /// [`was_foreground`]).
-    fn panel_was_foreground(&self) -> bool {
-        was_foreground(
-            self.focused.get(),
-            self.focus_lost_at.get().map(|t| t.elapsed()),
-        )
-    }
-
-    /// Brings the visible panel to the front with keyboard focus.
-    fn raise_panel(&self) {
-        if let Some(hwnd) = self
-            .panel
-            .existing()
-            .and_then(|w| system::hwnd_of(w.window()))
-        {
+    fn raise(&self, window: &PanelWindow) -> bool {
+        if let Some(hwnd) = system::hwnd_of(window.window()) {
             system::bring_to_front(hwnd);
         }
+        false
     }
 
-    /// Applies the tray-click decision taken at press time.
-    fn finish_tray_click(&self) {
-        let action = self
-            .pending_click
-            .take()
-            .unwrap_or_else(|| click_action(self.is_panel_visible(), self.panel_was_foreground()));
-        match action {
-            ClickAction::Show => self.show_selected(),
-            ClickAction::BringToFront => self.raise_panel(),
-            ClickAction::Hide => self.hide_all(),
-        }
-    }
-
-    /// Switches to `provider`'s tab and shows the panel.
-    fn show_tab(&self, provider: ProviderId) {
-        select_tab(&mut self.state.borrow_mut(), provider, &|p| {
-            self.app.settings.set_selected_provider(p);
-        });
-        self.render(true);
-    }
-
-    /// Shows the panel on the selected tab.
-    fn show_selected(&self) {
-        let provider = self.state.borrow().selected;
-        self.show_tab(provider);
-    }
-
-    /// Builds the selected provider's view and applies it; with `reveal` the
-    /// window is placed near the tray and shown. Without it, nothing happens
-    /// unless the view changed.
-    fn render(&self, reveal: bool) {
-        let provider = self.state.borrow().selected;
-        let (now, clock) = now_and_clock();
-        let view = {
-            let state = self.state.borrow();
-            build_view(
-                &ViewEnv {
-                    model: &self.app.model,
-                    sessions: &self.app.sessions,
-                    overview: &self.store,
-                    version: &self.version,
-                    now,
-                    clock,
-                },
-                &state,
-                provider,
-            )
-        };
-        let settings = self.app.settings.snapshot();
-        let rows = name_pool_tabs(
-            build_switcher(&settings.visible_usage_providers(), provider),
-            settings.shared_pool,
-        );
-        let pill = UpdatePillVm::from_state(&self.updates.checker.state());
-        // A matching view means the window already exists, so asking for it
-        // here creates nothing.
-        if !reveal
-            && self.last_view.borrow().as_ref() == Some(&view)
-            && *self.rows.borrow() == rows
-            && *self.last_pill.borrow() == pill
-        {
-            return;
-        }
-        let Some(window) = self.panel_window() else {
-            return;
-        };
-        if let PanelView::Overview(vm) = &view {
-            self.cards.borrow_mut().clone_from(&vm.cards);
-        }
-        window.apply(&view, &rows);
-        window.set_update_pill(pill.as_ref());
-        *self.last_pill.borrow_mut() = pill;
-        *self.rows.borrow_mut() = rows;
-        *self.last_view.borrow_mut() = Some(view);
-        if !reveal && window.is_visible() && !self.park.is_parked() {
-            // New content can change the panel's height: re-fit it against
-            // the same anchor so it never grows down into the taskbar.
-            self.place(&window);
-        }
-        if reveal {
-            self.park.unpark(&*window);
-            self.place(&window);
-            window.show();
-            if let Some(hwnd) = system::hwnd_of(window.window()) {
-                system::set_taskbar_button(hwnd, self.in_taskbar());
-                let accepted = system::bring_to_front(hwnd);
-                if debug_panel() {
-                    tracing::info!(accepted, "panel: bring to front after show");
-                }
-            }
-            debug_assert_eq!(self.panel.creations(), 1, "one panel window only");
-            self.log_actual_geometry(&window);
-            // On the first show the native window only now exists, and the
-            // position set before it did can be dropped: place it again.
-            self.replace_soon();
-            self.app.model.set_menu_open(true);
-        }
-    }
-
-    /// Re-anchors the panel on the next event-loop turn, if it is still on
-    /// screen then.
-    fn replace_soon(&self) {
-        let weak = self.me.borrow().clone();
-        slint::Timer::single_shot(std::time::Duration::ZERO, move || {
-            let Some(ui) = weak.upgrade() else {
-                return;
-            };
-            if let Some(window) = ui
-                .panel
-                .existing()
-                .filter(|w| w.is_visible() && !ui.park.is_parked())
-            {
-                ui.place(&window);
-                ui.log_actual_geometry(&window);
-            }
-        });
-    }
-
-    /// Anchors the window to the tray icon on the side away from the taskbar,
-    /// inside the monitor's work area, at that monitor's DPI. A panel the user
-    /// moved keeps its place, pulled back only as far as needed to stay whole
-    /// inside the work area of the monitor it is on.
-    fn place(&self, window: &PanelWindow) {
-        // A minimized window reports an off-screen position; it is placed
-        // again once it is restored.
-        if window.is_minimized() {
-            return;
-        }
-        if self.moved.get() {
-            Self::keep_moved(window);
-            return;
-        }
-        let anchor = self.anchor.get().unwrap_or_else(default_anchor);
-        let facts = display::monitor_at(center(anchor).0, center(anchor).1);
-        // Cap the window first so a tall panel scrolls instead of running off
-        // the work area; `logical_size` is the full content height and
-        // `place_panel` clamps it the same way.
-        window.set_panel_max_height(max_panel_height_dip(facts.work.height, facts.dpi));
-        let placement = place_panel(&PlacementInput {
-            icon: anchor,
-            monitor: facts.monitor,
-            work: facts.work,
-            dpi: facts.dpi,
-            logical_size: window.logical_size(),
-        });
-        window.window().set_position(slint::PhysicalPosition::new(
-            placement.origin.0,
-            placement.origin.1,
-        ));
-        if debug_panel() {
-            tracing::info!(
-                anchor = ?anchor,
-                monitor = ?facts.monitor,
-                work = ?facts.work,
-                dpi = facts.dpi,
-                logical_size = ?window.logical_size(),
-                edge = ?placement.edge,
-                size = ?placement.size,
-                gap = placement.gap,
-                origin = ?placement.origin,
-                clamped = placement.clamped,
-                "panel: place"
-            );
-        }
-    }
-
-    /// `--debug-panel`: what the window really is after showing, to compare
-    /// with the placement that was computed.
-    fn log_actual_geometry(&self, window: &PanelWindow) {
-        if !debug_panel() {
-            return;
-        }
-        let (size, pos) = (window.window().size(), window.window().position());
-        tracing::info!(
-            actual_size = ?(size.width, size.height),
-            actual_position = ?(pos.x, pos.y),
-            scale_factor = window.window().scale_factor(),
-            hwnd = ?system::hwnd_of(window.window()),
-            panel_windows_created = self.panel.creations(),
-            "panel: shown (one panel window)"
-        );
-    }
-
-    /// Keeps a moved panel where the user left it, inside the work area of the
-    /// monitor under its top centre.
-    fn keep_moved(window: &PanelWindow) {
-        let pos = window.window().position();
-        let probe_x = pos.x + scale_px(PANEL_WIDTH_DIP, 96) / 2;
-        let facts = display::monitor_at(probe_x, pos.y);
-        window.set_panel_max_height(max_panel_height_dip(facts.work.height, facts.dpi));
-        let origin = keep_moved_panel((pos.x, pos.y), window.logical_size(), facts.work, facts.dpi);
-        if origin != (pos.x, pos.y) {
-            window
-                .window()
-                .set_position(slint::PhysicalPosition::new(origin.0, origin.1));
-        }
-        if debug_panel() {
-            tracing::info!(from = ?(pos.x, pos.y), to = ?origin, work = ?facts.work, "panel: keep moved");
-        }
-    }
-
-    /// Whether the panel is open on screen (not hidden, not minimized to the
-    /// taskbar).
-    fn is_panel_visible(&self) -> bool {
-        self.panel.existing().is_some_and(|w| w.is_visible()) && !self.park.is_parked()
-    }
-
-    /// "Show TokenMon in the taskbar".
-    fn in_taskbar(&self) -> bool {
-        self.app.settings.snapshot().show_in_dock
-    }
-
-    /// Closes the panel: minimized to the taskbar while the setting is on,
-    /// hidden otherwise.
-    fn hide_all(&self) {
-        if let Some(w) = self.panel.existing() {
-            self.park.close(self.in_taskbar(), &*w);
-        }
-        self.focused.set(false);
-        // Also when nothing is visible: a window closed another way (Alt+F4)
-        // must not leave the pollers on the active cadence.
-        self.app.model.sync_menu_open(false);
-    }
-
-    /// Brings the panel in line with "Show TokenMon in the taskbar": at start
-    /// and on every tick. The taskbar notices a style change only when the
-    /// window is shown again, so it is set while the window is hidden.
-    fn sync_taskbar(&self) {
-        let window = self.panel.existing();
-        match self
-            .park
-            .sync(self.in_taskbar(), window.as_deref().map(|w| w as _))
-        {
-            TaskbarStep::Park => {
-                self.render(false);
-                let Some(w) = self.panel_window() else { return };
-                self.place(&w);
-                if let Some(h) = system::hwnd_of(w.window()) {
-                    system::set_taskbar_button(h, true);
-                }
-                self.park.park(&*w, Instant::now());
-                self.app.model.sync_menu_open(false);
-            }
-            TaskbarStep::Restyle(on) => {
-                if let Some(w) = window {
-                    w.hide();
-                    if let Some(h) = system::hwnd_of(w.window()) {
-                        system::set_taskbar_button(h, on);
-                    }
-                    w.show();
-                    self.raise_panel();
-                }
-            }
-            TaskbarStep::Nothing | TaskbarStep::Unpark => {}
-        }
-    }
-
-    /// Acts on a "show" request that arrived over the pipe.
-    fn show_pending(&self) {
-        if SHOW_REQUEST.take() {
-            self.show_selected();
-        }
-    }
-
-    fn on_event(&self, event: &PanelEvent) {
-        let actions = {
-            let (rows, cards) = (self.rows.borrow(), self.cards.borrow());
-            self.state.borrow_mut().handle(event, &rows, &cards)
-        };
-        for action in actions {
-            self.perform(action);
-        }
-    }
-
-    fn perform(&self, action: Action) {
-        match action {
-            Action::Redraw => self.render(false),
-            Action::Show(p) => self.show_tab(p),
-            Action::OpenSettings => {
-                self.hide_all();
-                self.open_settings();
-            }
-            Action::Quit => self.run_command(MenuCommand::Quit),
-            Action::SignIn(p) => {
-                // A failure is logged and kept with the session; the redraw
-                // shows it in the panel.
-                let _ = self.app.signin.start(p);
-                self.render(false);
-            }
-            Action::SignOut(p) => {
-                self.app.signin.sign_out(p);
-                self.render(false);
-            }
-            Action::ToggleSection(section) => {
-                let expanded = self.app.settings.snapshot().is_expanded(section);
-                self.app.settings.set_expanded(!expanded, section);
-                self.render(false);
-            }
-            Action::OpenUrl(url) => self.updates.open_url(url),
-            Action::Update => self.updates.checker.open_download_page(),
-            Action::OpenLeaderboard => {
-                self.app.open_leaderboard(|url| self.updates.open_url(url));
-            }
-            Action::SubmitApiKey(key) => {
-                let accepted =
-                    commit_api_key(&mut self.state.borrow_mut(), &self.app.sessions, &key);
-                if accepted {
-                    self.app.model.sign_in_completed(ProviderId::OpenRouter);
-                }
-                self.render(false);
+    fn after_show(&self, window: &PanelWindow, in_taskbar: bool) {
+        if let Some(hwnd) = system::hwnd_of(window.window()) {
+            system::set_taskbar_button(hwnd, in_taskbar);
+            let accepted = system::bring_to_front(hwnd);
+            if debug_panel() {
+                tracing::info!(accepted, "panel: bring to front after show");
             }
         }
     }
 
-    fn open_settings(&self) {
-        let existing = self.settings_window.borrow().clone();
-        let window = match existing {
-            Some(w) => w,
-            None => match create_settings_window(Arc::clone(&self.settings_vm)) {
-                Ok(w) => {
-                    w.set_has_taskbar(true);
-                    *self.settings_window.borrow_mut() = Some(Rc::clone(&w));
-                    w
-                }
-                Err(e) => {
-                    tracing::error!(error = %e, "settings window failed");
-                    return;
-                }
-            },
-        };
-        refresh(&window, &self.settings_vm);
-        select_opening_tab(&window, &self.settings_vm);
-        let theme = self.current_theme();
-        apply_theme(&window, theme);
-        let _ = window.show();
-        // The native window exists only once shown.
-        theme::style_title_bar(window.window(), theme);
-    }
-
-    fn run_command(&self, command: MenuCommand) {
-        match command {
-            MenuCommand::Show(p) => self.show_tab(p),
-            MenuCommand::OpenSettings => self.open_settings(),
-            MenuCommand::CheckForUpdates => {
-                let checker = Arc::clone(&self.updates.checker);
-                self.handle
-                    .spawn(async move { checker.check_manually().await });
-            }
-            MenuCommand::Quit => {
-                if system::confirm_box(&tokenmon_core::confirm::quit_question()) {
-                    self.quit();
-                }
-            }
+    fn set_taskbar_button(&self, window: &PanelWindow, on: bool) {
+        if let Some(hwnd) = system::hwnd_of(window.window()) {
+            system::set_taskbar_button(hwnd, on);
         }
     }
 
-    fn quit(&self) {
-        let (now, clock) = now_and_clock();
-        record_live(
-            &self.store,
-            self.app.model.registry(),
-            &self.app.settings.snapshot(),
-            &self.app.sessions,
-            now,
-            clock,
-        );
-        self.app.model.quit();
-        let _ = slint::quit_event_loop();
+    /// The taskbar notices a style change only when the window is shown again,
+    /// so it is set while the window is hidden.
+    fn restyle_taskbar(&self, window: &PanelWindow, on: bool) -> bool {
+        window.hide();
+        self.set_taskbar_button(window, on);
+        window.show();
+        true
+    }
+
+    /// Settings shows everything Windows supports without a change.
+    fn prepare_settings(&self, _window: &SettingsWindow) {}
+
+    fn confirm(&self, question: &str) -> bool {
+        system::confirm_box(question)
     }
 }
 
-/// The seam that builds the one panel window: wires its actions and keys to
-/// the UI the first time the shell needs it.
-fn panel_factory(
-    me: &Rc<RefCell<Weak<Ui>>>,
-) -> tokenmon_app::panel_host::WindowFactory<PanelWindow> {
-    let me = Rc::clone(me);
-    Box::new(move || {
-        let weak = me.borrow().clone();
-        let ui = weak.upgrade().ok_or("the UI is gone")?;
-        let closer = weak.clone();
-        let on_close: Rc<dyn Fn()> = Rc::new(move || {
-            if let Some(ui) = closer.upgrade() {
-                ui.hide_all();
-            }
-        });
-        let window = PanelWindow::create(&ui.handler(), &on_close, Rc::clone(&ui.moved))
-            .map_err(|e| e.to_string())?;
-        ui.wire_window_events(&window);
-        window.set_theme(ui.current_theme());
-        Ok(Rc::new(window))
-    })
+/// Anchors the window to the tray icon on the side away from the taskbar,
+/// inside the monitor's work area, at that monitor's DPI.
+fn place_at_anchor(window: &PanelWindow, anchor: Option<Rect>) {
+    let anchor = anchor.unwrap_or_else(default_anchor);
+    let facts = display::monitor_at(center(anchor).0, center(anchor).1);
+    // Cap the window first so a tall panel scrolls instead of running off
+    // the work area; `logical_size` is the full content height and
+    // `place_panel` clamps it the same way.
+    window.set_panel_max_height(max_panel_height_dip(facts.work.height, facts.dpi));
+    let placement = place_panel(&PlacementInput {
+        icon: anchor,
+        monitor: facts.monitor,
+        work: facts.work,
+        dpi: facts.dpi,
+        logical_size: window.logical_size(),
+    });
+    window.window().set_position(slint::PhysicalPosition::new(
+        placement.origin.0,
+        placement.origin.1,
+    ));
+    if debug_panel() {
+        tracing::info!(
+            anchor = ?anchor,
+            monitor = ?facts.monitor,
+            work = ?facts.work,
+            dpi = facts.dpi,
+            logical_size = ?window.logical_size(),
+            edge = ?placement.edge,
+            size = ?placement.size,
+            gap = placement.gap,
+            origin = ?placement.origin,
+            clamped = placement.clamped,
+            "panel: place"
+        );
+    }
+}
+
+/// `--debug-panel`: what the window really is, to compare with the placement
+/// that was computed.
+fn log_actual_geometry(window: &PanelWindow) {
+    if !debug_panel() {
+        return;
+    }
+    let (size, pos) = (window.window().size(), window.window().position());
+    tracing::info!(
+        actual_size = ?(size.width, size.height),
+        actual_position = ?(pos.x, pos.y),
+        scale_factor = window.window().scale_factor(),
+        hwnd = ?system::hwnd_of(window.window()),
+        "panel: geometry"
+    );
+}
+
+/// Keeps a moved panel where the user left it, inside the work area of the
+/// monitor under its top centre.
+fn keep_moved(window: &PanelWindow) {
+    let pos = window.window().position();
+    let probe_x = pos.x + scale_px(PANEL_WIDTH_DIP, 96) / 2;
+    let facts = display::monitor_at(probe_x, pos.y);
+    window.set_panel_max_height(max_panel_height_dip(facts.work.height, facts.dpi));
+    let origin = keep_moved_panel((pos.x, pos.y), window.logical_size(), facts.work, facts.dpi);
+    if origin != (pos.x, pos.y) {
+        window
+            .window()
+            .set_position(slint::PhysicalPosition::new(origin.0, origin.1));
+    }
+    if debug_panel() {
+        tracing::info!(from = ?(pos.x, pos.y), to = ?origin, work = ?facts.work, "panel: keep moved");
+    }
 }
 
 /// Centre of a rectangle.
@@ -875,37 +422,19 @@ fn run_primary(pipe: &str, show_panel: bool, version: &str) -> ExitCode {
 
     let settings_vm = settings_view_model(&app, &updates, version, runtime.handle());
     let store = Arc::new(OverviewStore::open(&dir));
-    let selected = app.settings.snapshot().selected_provider;
-    let me: Rc<RefCell<Weak<Ui>>> = Rc::default();
-    let ui = Rc::new(Ui {
-        panel: SinglePanel::new(panel_factory(&me)),
-        state: RefCell::new(PanelState::new(selected)),
-        rows: RefCell::new(Vec::new()),
-        cards: RefCell::new(Vec::new()),
-        last_view: RefCell::new(None),
-        last_pill: RefCell::new(None),
-        anchor: Cell::new(None),
-        moved: Rc::default(),
-        park: TaskbarPark::default(),
-        focused: Cell::new(false),
-        focus_lost_at: Cell::new(None),
-        pending_click: Cell::new(None),
-        store,
+    let ui = Ui::install(UiParts {
         app: Rc::clone(&app),
+        store,
         version: version.to_owned(),
         updates,
         handle: runtime.handle().clone(),
         settings_vm,
-        settings_window: RefCell::new(None),
-        theme: RefCell::new(ThemeTracker::new()),
-        tick: slint::Timer::default(),
-        me: Rc::clone(&me),
+        platform: Rc::new(WindowsShell),
+        debug_panel: debug_panel(),
     });
-    *ui.me.borrow_mut() = Rc::downgrade(&ui);
-    UI.with(|u| *u.borrow_mut() = Some(Rc::clone(&ui)));
     // Logoff, shutdown and restart must run the quit path too.
     if let Err(e) = system::create_session_window(|| {
-        if let Some(ui) = UI.with(|u| u.borrow().clone()) {
+        if let Some(ui) = current() {
             ui.quit();
         }
     }) {
@@ -922,7 +451,7 @@ fn run_primary(pipe: &str, show_panel: bool, version: &str) -> ExitCode {
     // Drop the UI (its timer owns the tray icon, so NIM_DELETE runs) before
     // the process ends, then stop the workers without waiting forever for a
     // blocking scan.
-    UI.with(|u| u.borrow_mut().take());
+    Ui::uninstall();
     drop(ui);
     drop(server);
     for t in &tasks {

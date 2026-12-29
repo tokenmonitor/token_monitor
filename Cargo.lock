@@ -6721,10 +6721,16 @@ dependencies = [
 name = "tokenmon-shell"
 version = "1.17.1"
 dependencies = [
+ "chrono",
  "slint",
+ "tempfile",
  "tokenmon-app",
  "tokenmon-core",
+ "tokenmon-platform",
+ "tokenmon-provider-opencode",
  "tokenmon-ui",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]

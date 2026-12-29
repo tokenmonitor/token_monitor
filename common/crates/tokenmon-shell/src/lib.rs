@@ -2,3 +2,5 @@
 //! what drives it. Each app supplies what its desktop decides.
 
 pub mod panel_window;
+pub mod platform;
+pub mod ui;
