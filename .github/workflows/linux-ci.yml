@@ -96,10 +96,10 @@ jobs:
         run: cargo build --locked -p tokenmon-platform-linux -p tokenmon-linux
 
       - name: cargo clippy (-D warnings)
-        run: cargo clippy --locked -p tokenmon-platform-linux -p tokenmon-linux --all-targets -- -D warnings
+        run: cargo clippy --locked -p tokenmon-platform-linux -p tokenmon-linux -p tokenmon-shell --all-targets -- -D warnings
 
       - name: cargo test
-        run: cargo test --locked -p tokenmon-platform-linux -p tokenmon-linux
+        run: cargo test --locked -p tokenmon-platform-linux -p tokenmon-linux -p tokenmon-shell
 
       - name: Install shellcheck
         run: sudo apt-get install -y -qq shellcheck

@@ -65,12 +65,11 @@ use tokenmon_app::tray::{
 use tokenmon_app::updates::UpdateService;
 
 mod display;
-mod panels;
 mod system;
 mod theme;
 mod tray_wiring;
 
-use panels::{PANEL_WIDTH_DIP, PanelWindow};
+use tokenmon_shell::panel_window::{PANEL_WIDTH_DIP, PanelWindow};
 use tray_wiring::wire_tray;
 
 /// How often the UI tick runs (tray state, live panel, rollover).
@@ -295,7 +294,11 @@ impl Ui {
 
     /// Brings the visible panel to the front with keyboard focus.
     fn raise_panel(&self) {
-        if let Some(hwnd) = self.panel.existing().and_then(|w| w.hwnd()) {
+        if let Some(hwnd) = self
+            .panel
+            .existing()
+            .and_then(|w| system::hwnd_of(w.window()))
+        {
             system::bring_to_front(hwnd);
         }
     }
@@ -383,7 +386,7 @@ impl Ui {
             self.park.unpark(&*window);
             self.place(&window);
             window.show();
-            if let Some(hwnd) = window.hwnd() {
+            if let Some(hwnd) = system::hwnd_of(window.window()) {
                 system::set_taskbar_button(hwnd, self.in_taskbar());
                 let accepted = system::bring_to_front(hwnd);
                 if debug_panel() {
@@ -477,7 +480,7 @@ impl Ui {
             actual_size = ?(size.width, size.height),
             actual_position = ?(pos.x, pos.y),
             scale_factor = window.window().scale_factor(),
-            hwnd = ?window.hwnd(),
+            hwnd = ?system::hwnd_of(window.window()),
             panel_windows_created = self.panel.creations(),
             "panel: shown (one panel window)"
         );
@@ -537,7 +540,7 @@ impl Ui {
                 self.render(false);
                 let Some(w) = self.panel_window() else { return };
                 self.place(&w);
-                if let Some(h) = w.hwnd() {
+                if let Some(h) = system::hwnd_of(w.window()) {
                     system::set_taskbar_button(h, true);
                 }
                 self.park.park(&*w, Instant::now());
@@ -546,7 +549,7 @@ impl Ui {
             TaskbarStep::Restyle(on) => {
                 if let Some(w) = window {
                     w.hide();
-                    if let Some(h) = w.hwnd() {
+                    if let Some(h) = system::hwnd_of(w.window()) {
                         system::set_taskbar_button(h, on);
                     }
                     w.show();
