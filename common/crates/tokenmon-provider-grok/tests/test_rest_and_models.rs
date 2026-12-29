@@ -249,11 +249,13 @@ fn test_grok_domain_excludes_x_and_twitter() {
     assert!(!is_auth_host("x.com.evil.example"));
 }
 
-/// The return page is any grok.com URL; lookalikes are rejected.
+/// The return page is any grok.com URL but the sign-in host; lookalikes are
+/// rejected.
 #[test]
 fn test_grok_return_page_rejects_lookalike_host() {
     assert!(is_return_page("https://grok.com/?_s=usage"));
     assert!(is_return_page("https://www.grok.com/"));
+    assert!(!is_return_page("https://auth.grok.com/set-cookie"));
     assert!(!is_return_page("https://grok.com.evil.example/"));
     assert!(!is_return_page("not a url"));
 }

@@ -1,5 +1,27 @@
 //! Cookie/host domain matching (spec 01 section 1.1.5).
 
+/// Every host a sign-in with an xAI account passes through.
+///
+/// Grok and Cursor share one xAI account page. It is served from
+/// `accounts.x.ai` and `accounts.spacexsi.com`, offers the Google, Apple,
+/// GitHub and X buttons, and finishes by visiting a `/set-cookie` page on each
+/// product's `auth.` host, whichever product the sign-in started from.
+/// Refusing any of these leaves the page waiting without an error.
+pub const XAI_SIGN_IN_HOSTS: [&str; 12] = [
+    "accounts.x.ai",
+    "auth.x.ai",
+    "accounts.spacexsi.com",
+    "auth.spacexsi.com",
+    "auth.grok.com",
+    "auth.cursor.com",
+    "accounts.google.com",
+    "appleid.apple.com",
+    "idmsa.apple.com",
+    "github.com",
+    "x.com",
+    "twitter.com",
+];
+
 /// Namespace for [`Domain::matches`].
 #[derive(Debug, Clone, Copy)]
 pub struct Domain;
