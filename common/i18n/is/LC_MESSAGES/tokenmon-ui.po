@@ -1559,3 +1559,9 @@ msgstr "{} í þessum mánuði"
 
 msgid "Download, verify, and install TokenMon {}"
 msgstr "Sækja, staðfesta og setja upp TokenMon {}"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Skráðu þig inn á {} til að sjá hlut hverrar vöru."
+
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Þessi gluggi getur ekki opnað {}. Ef innskráning stöðvast hér skaltu prófa aðra innskráningarleið."

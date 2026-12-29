@@ -1559,3 +1559,9 @@ msgstr "осы айда {}"
 
 msgid "Download, verify, and install TokenMon {}"
 msgstr "TokenMon {} нұсқасын жүктеу, тексеру және орнату"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Әр өнімнің үлесін көру үшін {} қызметіне кіріңіз."
+
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Бұл терезе {} мекенжайын аша алмайды. Кіру осы жерде тоқтаса, басқа кіру тәсілін қолданып көріңіз."

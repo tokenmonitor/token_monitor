@@ -1559,3 +1559,9 @@ msgstr "{} bulan ini"
 
 msgid "Download, verify, and install TokenMon {}"
 msgstr "Unduh, verifikasi, dan pasang TokenMon {}"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Masuk ke {} untuk melihat porsi setiap produk."
+
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Jendela ini tidak dapat membuka {}. Jika proses masuk berhenti di sini, coba opsi masuk lain."

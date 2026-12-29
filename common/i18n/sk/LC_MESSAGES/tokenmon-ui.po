@@ -1559,3 +1559,9 @@ msgstr "{} tento mesiac"
 
 msgid "Download, verify, and install TokenMon {}"
 msgstr "Stiahnuť, overiť a nainštalovať TokenMon {}"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Prihláste sa do {}, aby ste videli podiel jednotlivých produktov."
+
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Toto okno nemôže otvoriť {}. Ak sa prihlásenie tu zastaví, skúste iný spôsob prihlásenia."

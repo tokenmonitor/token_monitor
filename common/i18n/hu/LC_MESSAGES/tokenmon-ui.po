@@ -1559,3 +1559,9 @@ msgstr "{} ebben a hónapban"
 
 msgid "Download, verify, and install TokenMon {}"
 msgstr "TokenMon {} letöltése, ellenőrzése és telepítése"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Az egyes termékek részesedésének megtekintéséhez jelentkezzen be ide: {}."
+
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Ez az ablak nem tudja megnyitni a következőt: {}. Ha a bejelentkezés itt elakad, próbáljon másik bejelentkezési módot."
