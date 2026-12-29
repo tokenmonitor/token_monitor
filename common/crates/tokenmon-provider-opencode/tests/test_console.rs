@@ -449,6 +449,10 @@ fn test_auth_policy() {
     assert!(!is_auth_host("evil.example", "/console/login"));
     assert!(is_return_page("opencode.ai", "/console/wrk_1"));
     assert!(!is_return_page("opencode.ai", "/console/login"));
+    assert!(!is_return_page(
+        "opencode.ai",
+        "/console/auth/social/github/callback"
+    ));
     assert!(!is_return_page("auth.opencode.ai", "/console"));
     assert!(is_return_page("OpenCode.ai", "/x/workspace/y"));
     assert!(is_return_page("app.opencode.ai", "/auth/done"));

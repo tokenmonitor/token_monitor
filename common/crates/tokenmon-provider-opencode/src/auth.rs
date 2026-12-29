@@ -56,9 +56,13 @@ pub fn looks_like_auth_cookie(name: &str) -> bool {
         .any(|k| n.contains(k))
 }
 
+/// Identity-provider hosts of the console's sign-in buttons. Their cookies are
+/// never captured.
+pub const AUTH_IDP_HOSTS: [&str; 3] = ["auth.opencode.ai", "github.com", "accounts.google.com"];
+
 /// Host and path belong to the identity provider's login flow.
 pub fn is_auth_host(host: &str, path: &str) -> bool {
-    Domain::matches(host, &["auth.opencode.ai"])
+    Domain::matches(host, &AUTH_IDP_HOSTS)
         || (Domain::matches(host, &["opencode.ai"])
             && (path.contains("/auth/authorize") || path.contains("/console/login")))
 }
@@ -72,7 +76,7 @@ pub fn is_return_page(host: &str, path: &str) -> bool {
         return false;
     }
     if path.starts_with("/console") {
-        return !path.starts_with("/console/login");
+        return !(path.starts_with("/console/login") || path.starts_with("/console/auth/"));
     }
     path.contains("/workspace") || (path.starts_with("/auth") && !path.contains("authorize"))
 }
