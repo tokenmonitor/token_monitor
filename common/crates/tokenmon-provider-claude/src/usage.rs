@@ -2,6 +2,7 @@
 
 use chrono::{DateTime, Utc};
 use serde_json::{Map, Value};
+use tokenmon_core::net::{looks_like_html, looks_like_login_page};
 use tokenmon_core::usage::{SavedResets, UsagePool};
 use tokenmon_core::util::parse_flexible;
 use tokenmon_core::{ProviderError, ProviderErrorContext, UsageError};
@@ -112,44 +113,6 @@ fn limit_window(limits: &[&Map<String, Value>], group: &str) -> Option<ClaudeUsa
         resets_at: reset_date(entry.get("resets_at")),
         scope_name: scope_name(entry.get("scope")),
     })
-}
-
-fn looks_like_html(data: &[u8]) -> bool {
-    let head = &data[..data.len().min(512)];
-    std::str::from_utf8(head).is_ok_and(|s| s.trim_start().starts_with('<'))
-}
-
-fn contains(hay: &[u8], needle: &str) -> bool {
-    hay.windows(needle.len()).any(|w| w == needle.as_bytes())
-}
-
-const CHALLENGE: [&str; 6] = [
-    "cf-chl",
-    "challenge-platform",
-    "cf_chl_opt",
-    "just a moment...",
-    "attention required! | cloudflare",
-    "cf-browser-verification",
-];
-const LOGIN: [&str; 10] = [
-    "type=\"password\"",
-    "type='password'",
-    "sign in",
-    "sign-in",
-    "signin",
-    "log in",
-    "log-in",
-    "login",
-    "authkit",
-    "workos",
-];
-
-fn looks_like_login_page(data: &[u8]) -> bool {
-    if !looks_like_html(data) {
-        return false;
-    }
-    let lower = data[..data.len().min(65_536)].to_ascii_lowercase();
-    !CHALLENGE.iter().any(|m| contains(&lower, m)) && LOGIN.iter().any(|m| contains(&lower, m))
 }
 
 /// Saved-reset grants in the usage payload's `cedar_ember` block:
