@@ -27,7 +27,9 @@ use std::time::Duration;
 use tokenmon_core::storage::tokens::{TokenBatch, TokenHistory};
 
 use chrono::{DateTime, Utc};
-use tokenmon_core::polling::{PollOutcome, PollingLoop, PollingLoopBuilder, ProviderRefresh};
+use tokenmon_core::polling::{
+    PollOutcome, PollingLoop, PollingLoopBuilder, ProviderRefresh, RefreshFlag,
+};
 use tokenmon_core::settings::AppSettings;
 use tokenmon_core::storage::{DailyQuotaDeltaStore, HourlyDeltaActivityStore, QuotaWindow};
 use tokenmon_core::usage::{Calendar, DailyBudgetDay, WeekOffset};
@@ -148,15 +150,6 @@ struct State {
     budget_reference_now: Option<DateTime<Utc>>,
 }
 
-/// Clears the in-flight flag on drop.
-struct RefreshGuard<'a>(&'a AtomicBool);
-
-impl Drop for RefreshGuard<'_> {
-    fn drop(&mut self) {
-        self.0.store(false, Ordering::SeqCst);
-    }
-}
-
 /// Forwards session events to the poller without keeping it alive.
 struct SessionListener(Weak<ClaudeUsagePoller>);
 
@@ -187,7 +180,7 @@ pub struct ClaudeUsagePoller {
     daily: Mutex<DailyQuotaDeltaStore>,
     state: Mutex<State>,
     menu_open: AtomicBool,
-    refreshing: AtomicBool,
+    refreshing: RefreshFlag,
     polling: Arc<PollingLoop>,
 }
 
@@ -219,19 +212,10 @@ impl ClaudeUsagePoller {
         configure: impl FnOnce(PollingLoopBuilder) -> PollingLoopBuilder,
     ) -> Arc<Self> {
         let poller = Arc::new_cyclic(|weak: &Weak<Self>| {
-            let for_interval = weak.clone();
-            let for_refresh = weak.clone();
-            let builder = PollingLoop::builder(
-                move || for_interval.upgrade().and_then(|p| p.poll_interval()),
-                move || {
-                    let poller = for_refresh.upgrade();
-                    async move {
-                        match poller {
-                            Some(p) => p.perform_refresh().await,
-                            None => PollOutcome::Skipped,
-                        }
-                    }
-                },
+            let builder = PollingLoop::builder_for(
+                weak,
+                Self::poll_interval,
+                |poller: Arc<Self>| async move { poller.perform_refresh().await },
             )
             .clock(Arc::clone(&deps.clock));
             Self {
@@ -245,7 +229,7 @@ impl ClaudeUsagePoller {
                 daily: Mutex::new(deps.daily),
                 state: Mutex::new(State::default()),
                 menu_open: AtomicBool::new(false),
-                refreshing: AtomicBool::new(false),
+                refreshing: RefreshFlag::default(),
                 polling: configure(builder).build(),
             }
         });
@@ -303,7 +287,7 @@ impl ClaudeUsagePoller {
 
     /// Whether a refresh is running.
     pub fn is_refreshing(&self) -> bool {
-        self.refreshing.load(Ordering::SeqCst)
+        self.refreshing.is_refreshing()
     }
 
     /// Drops the claude.ai snapshot, bars and error; keeps the Claude Code
@@ -395,11 +379,12 @@ impl ClaudeUsagePoller {
             .settings
             .snapshot()
             .is_provider_enabled(ProviderId::Claude)
-            || self.refreshing.swap(true, Ordering::SeqCst)
         {
             return PollOutcome::Skipped;
         }
-        let _guard = RefreshGuard(&self.refreshing);
+        let Some(_guard) = self.refreshing.try_begin() else {
+            return PollOutcome::Skipped;
+        };
         self.load_code_usage().await;
         let Some(cookie) = self.auth.cookie_header().filter(|c| !c.is_empty()) else {
             self.auth.set_needs_sign_in(true);

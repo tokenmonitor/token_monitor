@@ -191,6 +191,34 @@ impl PollingLoop {
         }
     }
 
+    /// Starts a builder for a loop that `owner` holds. The loop keeps only the
+    /// weak reference: once the owner is gone it parks, and a refresh reports
+    /// [`PollOutcome::Skipped`].
+    pub fn builder_for<P, I, R, Fut>(owner: &Weak<P>, interval: I, refresh: R) -> PollingLoopBuilder
+    where
+        P: Send + Sync + 'static,
+        I: Fn(&P) -> Option<Duration> + Send + Sync + 'static,
+        R: Fn(Arc<P>) -> Fut + Send + Sync + 'static,
+        Fut: Future<Output = PollOutcome> + Send + 'static,
+    {
+        let for_interval = owner.clone();
+        let for_refresh = owner.clone();
+        let refresh = Arc::new(refresh);
+        Self::builder(
+            move || for_interval.upgrade().and_then(|p| interval(&p)),
+            move || {
+                let owner = for_refresh.clone();
+                let refresh = Arc::clone(&refresh);
+                async move {
+                    match owner.upgrade() {
+                        Some(owner) => refresh(owner).await,
+                        None => PollOutcome::Skipped,
+                    }
+                }
+            },
+        )
+    }
+
     /// Starts a builder whose refreshes report no outcome, so the loop always
     /// waits the plain interval (the update checker).
     pub fn builder_unit<I, R, Fut>(interval: I, refresh: R) -> PollingLoopBuilder

@@ -11,7 +11,7 @@ use std::time::Duration;
 use tokenmon_core::storage::tokens::TokenHistory;
 
 use chrono::{DateTime, Utc};
-use tokenmon_core::polling::{PollOutcome, PollingLoop, ProviderRefresh};
+use tokenmon_core::polling::{PollOutcome, PollingLoop, ProviderRefresh, RefreshFlag};
 use tokenmon_core::{
     AuthEvent, AuthEventListener, AuthSession, Clock, ProviderError, ProviderErrorContext,
     ProviderId, ProviderUsagePoller,
@@ -52,14 +52,6 @@ impl AuthEventListener for SignedOutClears {
     }
 }
 
-struct RefreshGuard<'a>(&'a AtomicBool);
-
-impl Drop for RefreshGuard<'_> {
-    fn drop(&mut self) {
-        self.0.store(false, Ordering::SeqCst);
-    }
-}
-
 /// Polls OpenRouter usage for the saved API key.
 ///
 /// The timing (interval, backoff, `Retry-After`, wake gate) is core's
@@ -74,7 +66,7 @@ pub struct OpenRouterUsagePoller {
     is_enabled: Arc<dyn Fn() -> bool + Send + Sync>,
     poll_interval: Arc<dyn Fn(bool) -> Option<Duration> + Send + Sync>,
     state: Arc<Mutex<State>>,
-    refreshing: AtomicBool,
+    refreshing: RefreshFlag,
     menu_open: AtomicBool,
     polling: Arc<PollingLoop>,
 }
@@ -104,19 +96,10 @@ impl OpenRouterUsagePoller {
         let state = Arc::new(Mutex::new(State::default()));
         auth.add_listener(Arc::new(SignedOutClears(Arc::clone(&state))));
         Arc::new_cyclic(|weak: &Weak<Self>| {
-            let for_interval = weak.clone();
-            let for_refresh = weak.clone();
-            let polling = PollingLoop::builder(
-                move || for_interval.upgrade().and_then(|p| p.current_interval()),
-                move || {
-                    let weak = for_refresh.clone();
-                    async move {
-                        match weak.upgrade() {
-                            Some(poller) => poller.perform_refresh().await,
-                            None => PollOutcome::Skipped,
-                        }
-                    }
-                },
+            let polling = PollingLoop::builder_for(
+                weak,
+                Self::current_interval,
+                |poller: Arc<Self>| async move { poller.perform_refresh().await },
             )
             .clock(Arc::clone(&clock))
             .build();
@@ -128,7 +111,7 @@ impl OpenRouterUsagePoller {
                 is_enabled,
                 poll_interval,
                 state,
-                refreshing: AtomicBool::new(false),
+                refreshing: RefreshFlag::default(),
                 menu_open: AtomicBool::new(false),
                 polling,
             }
@@ -159,10 +142,12 @@ impl OpenRouterUsagePoller {
     /// Skips when the provider is disabled, a refresh is running, there is no
     /// key (flags `needs_sign_in`) or the key was already rejected.
     pub async fn perform_refresh(&self) -> PollOutcome {
-        if !(self.is_enabled)() || self.refreshing.swap(true, Ordering::SeqCst) {
+        if !(self.is_enabled)() {
             return PollOutcome::Skipped;
         }
-        let _guard = RefreshGuard(&self.refreshing);
+        let Some(_guard) = self.refreshing.try_begin() else {
+            return PollOutcome::Skipped;
+        };
         let Some(key) = self.auth.api_key() else {
             self.auth.set_needs_sign_in(true);
             let mut s = lock(&self.state);
