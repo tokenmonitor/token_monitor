@@ -335,8 +335,14 @@ impl SignInMachine {
             }
             Input::NavigationRefused { host } => self.refused_host = Some(host),
             Input::NavSnapshot(s) => self.nav.snapshot = s,
-            Input::PopupOpened => self.nav.popup_depth += 1,
-            Input::PopupClosed => self.popup_closed(&mut out),
+            Input::PopupOpened => {
+                self.refused_host = None;
+                self.nav.popup_depth += 1;
+            }
+            Input::PopupClosed => {
+                self.refused_host = None;
+                self.popup_closed(&mut out);
+            }
             Input::BackClicked => {
                 match BackAction::decide(self.nav.snapshot.can_go_back, self.nav.popup_depth) {
                     BackAction::GoBack => out.push(Action::GoBack),
