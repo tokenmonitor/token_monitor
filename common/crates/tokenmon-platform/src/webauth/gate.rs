@@ -156,11 +156,27 @@ impl NavigationPolicy {
             return false;
         };
         let host = u.host_str().unwrap_or("").to_lowercase();
-        let allowed = (self.is_provider_host)(&host) || (self.is_auth_host)(&host, "/");
+        let allowed = self.is_known_host(&host);
         if !allowed {
             tracing::info!(%host, "sign-in window blocked a navigation");
         }
         allowed
+    }
+
+    /// The host of an `https` page that [`NavigationPolicy::allows`] refuses,
+    /// to tell the user which page was stopped. `None` for an allowed page and
+    /// for other schemes, which no sign-in page needs.
+    pub fn refused_host(&self, uri: &str) -> Option<String> {
+        if !is_navigation_allowed(uri) {
+            return None;
+        }
+        let host = Url::parse(uri).ok()?.host_str()?.to_lowercase();
+        (!self.is_known_host(&host)).then_some(host)
+    }
+
+    /// Whether a lowercase `host` is the provider's own or an identity host.
+    fn is_known_host(&self, host: &str) -> bool {
+        (self.is_provider_host)(host) || (self.is_auth_host)(host, "/")
     }
 
     /// Whether a navigation in a frame may proceed. The window's own page

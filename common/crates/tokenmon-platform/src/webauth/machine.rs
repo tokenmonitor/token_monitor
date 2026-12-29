@@ -84,6 +84,11 @@ pub enum Input {
         /// Final URL.
         url: String,
     },
+    /// The navigation policy refused to open a page (not an embedded frame).
+    NavigationRefused {
+        /// The page's host.
+        host: String,
+    },
     /// The active view's history/loading state changed.
     NavSnapshot(NavSnapshot),
     /// A popup view was created and shown.
@@ -206,6 +211,7 @@ pub struct SignInMachine {
     flow: Flow,
     nav: NavState,
     hint_shown: bool,
+    refused_host: Option<String>,
     dismissed: bool,
     main_url: Option<Url>,
     did_navigate_main_after_auth: bool,
@@ -230,6 +236,7 @@ impl SignInMachine {
             flow: Flow::Idle,
             nav: NavState::default(),
             hint_shown: false,
+            refused_host: None,
             dismissed: false,
             main_url: None,
             did_navigate_main_after_auth: false,
@@ -263,7 +270,12 @@ impl SignInMachine {
     pub fn status_text(&self) -> String {
         match &self.phase {
             Phase::SigningIn => {
-                if self.nav.has_popup() {
+                if let Some(host) = &self.refused_host {
+                    tokenmon_core::tr!(
+                        "This window can't open {}. If sign-in stops here, try another sign-in option.",
+                        host
+                    )
+                } else if self.nav.has_popup() {
                     tokenmon_core::tr!("Complete sign-in in the popup above.")
                 } else if self.hint_shown {
                     tokenmon_core::tr!("Signed in? Choose Finish Sign-In to complete.")
@@ -315,8 +327,13 @@ impl SignInMachine {
                 delay: STATUS_HINT_DELAY,
             }),
             Input::NavigationFinished { view, url } => {
+                // A refused page can be replaced by a blank one.
+                if url != "about:blank" {
+                    self.refused_host = None;
+                }
                 self.navigation_finished(view, &url, &mut out);
             }
+            Input::NavigationRefused { host } => self.refused_host = Some(host),
             Input::NavSnapshot(s) => self.nav.snapshot = s,
             Input::PopupOpened => self.nav.popup_depth += 1,
             Input::PopupClosed => self.popup_closed(&mut out),

@@ -283,6 +283,27 @@ fn test_status_text_priority() {
     assert_ne!(subtitle, m.status_text());
 }
 
+/// A refused page is named in the status text until another page finishes; a
+/// blank page put in its place does not clear it.
+#[test]
+fn test_refused_page_is_named_until_the_next_page() {
+    let mut m = machine();
+    let subtitle = m.status_text();
+    m.handle(Input::NavigationRefused {
+        host: "idp.example".into(),
+    });
+    let refused = m.status_text();
+    assert!(refused.contains("idp.example"), "{refused}");
+    let finished = |url: &str| Input::NavigationFinished {
+        view: ViewKind::Main,
+        url: url.into(),
+    };
+    m.handle(finished("about:blank"));
+    assert_eq!(m.status_text(), refused);
+    m.handle(finished("https://claude.ai/login"));
+    assert_eq!(m.status_text(), subtitle);
+}
+
 /// A manual capture that fails shows the policy message, enables retry and
 /// re-arms the return latch so the next return fires again.
 #[test]
