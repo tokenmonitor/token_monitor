@@ -6490,6 +6490,7 @@ dependencies = [
  "tokenmon-platform",
  "tokenmon-platform-linux",
  "tokenmon-provider-opencode",
+ "tokenmon-shell",
  "tokenmon-ui",
  "tokio",
  "tracing",
@@ -6717,6 +6718,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "tokenmon-shell"
+version = "1.17.1"
+dependencies = [
+ "slint",
+ "tokenmon-app",
+ "tokenmon-core",
+ "tokenmon-ui",
+]
+
+[[package]]
 name = "tokenmon-signin-protocol"
 version = "1.17.1"
 dependencies = [
@@ -6760,6 +6771,7 @@ dependencies = [
  "tokenmon-platform",
  "tokenmon-platform-windows",
  "tokenmon-provider-opencode",
+ "tokenmon-shell",
  "tokenmon-ui",
  "tokio",
  "tracing",

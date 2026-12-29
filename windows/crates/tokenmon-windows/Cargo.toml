@@ -13,6 +13,7 @@ workspace = true
 
 [dependencies]
 tokenmon-app = { workspace = true }
+tokenmon-shell = { workspace = true }
 tokenmon-core = { workspace = true }
 tokenmon-platform = { workspace = true }
 tokenmon-platform-windows = { workspace = true }

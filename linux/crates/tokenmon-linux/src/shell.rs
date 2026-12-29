@@ -67,10 +67,9 @@ use crate::updater::{
     DetachedRelauncher, LinuxUpdateInstaller, ProcessScriptRunner, linux_release_source,
 };
 
-mod panels;
 mod tray;
 
-use panels::PanelWindow;
+use tokenmon_shell::panel_window::PanelWindow;
 use tray::{HostState, HostWatch, LinuxTray, TrayCallbacks};
 
 /// How often the UI tick runs (tray state, live panel, rollover).

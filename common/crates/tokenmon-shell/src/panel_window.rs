@@ -5,11 +5,12 @@
 use std::rc::Rc;
 
 use slint::ComponentHandle;
-use tokenmon_app::panel::PanelView;
 use tokenmon_core::AppTheme;
 use tokenmon_ui::panels::common::UpdatePillVm;
 use tokenmon_ui::panels::switcher::RowVm;
 use tokenmon_ui::panels::{bridge, events, ui};
+
+use tokenmon_app::panel::PanelView;
 
 /// The panel's width in logical pixels (`PanelWindow` in the UI crate).
 pub const PANEL_WIDTH_DIP: f32 = 420.0;
@@ -21,7 +22,9 @@ pub struct PanelWindow {
 
 impl PanelWindow {
     /// Creates the window, routes every body's actions to `handler` and the
-    /// close button to `on_close`.
+    /// close button to `on_close`. Dragging the handle beside the close button
+    /// moves the window and sets `moved`, so it is no longer re-anchored to the
+    /// tray icon.
     pub fn create(
         handler: &events::PanelHandler,
         on_close: &Rc<dyn Fn()>,
@@ -54,6 +57,11 @@ impl PanelWindow {
             slint::CloseRequestResponse::KeepWindowShown
         });
         Ok(Self { window })
+    }
+
+    /// The panel component: its properties and callbacks.
+    pub fn component(&self) -> &ui::PanelWindow {
+        &self.window
     }
 
     /// The Slint window.
@@ -90,7 +98,8 @@ impl PanelWindow {
 
     /// The size the layout wants, in logical pixels. Read from the component,
     /// not from the window: before the first show the window's own size is not
-    /// meaningful (#81).
+    /// meaningful (it may be zero or at the wrong scale), which put the panel
+    /// at the icon's centre and off-screen (#81).
     pub fn logical_size(&self) -> (f32, f32) {
         (PANEL_WIDTH_DIP, self.window.get_content_height())
     }

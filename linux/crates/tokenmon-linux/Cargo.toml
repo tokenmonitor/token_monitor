@@ -15,6 +15,7 @@ workspace = true
 # still builds there).
 [target.'cfg(unix)'.dependencies]
 tokenmon-app = { workspace = true }
+tokenmon-shell = { workspace = true }
 tokenmon-core = { workspace = true }
 tokenmon-platform = { workspace = true }
 tokenmon-platform-linux = { workspace = true }

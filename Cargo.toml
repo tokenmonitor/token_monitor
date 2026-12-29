@@ -21,6 +21,7 @@ members = [
     "windows/crates/tokenmon-platform-windows",
     "common/crates/tokenmon-ui",
     "common/crates/tokenmon-app",
+    "common/crates/tokenmon-shell",
     "windows/crates/tokenmon-windows",
     "macos/crates/tokenmon-macos",
     "linux/crates/tokenmon-platform-linux",
@@ -56,6 +57,7 @@ tokenmon-platform-linux = { path = "linux/crates/tokenmon-platform-linux" }
 tokenmon-signin-protocol = { path = "linux/crates/tokenmon-signin-protocol" }
 tokenmon-ui = { path = "common/crates/tokenmon-ui" }
 tokenmon-app = { path = "common/crates/tokenmon-app" }
+tokenmon-shell = { path = "common/crates/tokenmon-shell" }
 
 # Runtime (feature sets are minimal; crates add what they need)
 tokio = { version = "1.54", default-features = false }
