@@ -102,12 +102,15 @@ impl CursorSignIn {
     /// assert!(!CursorSignIn::is_auth_page("github.com.evil.example", "/"));
     /// assert!(!CursorSignIn::is_auth_page("cursor.com.evil.example", "/login"));
     /// assert!(!CursorSignIn::is_auth_page("cursor.com", "/dashboard"));
+    /// assert!(CursorSignIn::is_auth_page("grok.com", "/"));
+    /// assert!(!CursorSignIn::is_auth_page("grok.com", "/dashboard"));
     /// ```
     pub fn is_auth_page(host: &str, path: &str) -> bool {
-        Domain::matches(host, &CURSOR_AUTH_HOSTS)
-            || Domain::matches(host, &XAI_SIGN_IN_HOSTS)
-            || (Domain::matches(host, &CURSOR_COOKIE_HOSTS)
-                && (path.contains("/login") || path.contains("/signin")))
+        !Self::is_return_page(host, path)
+            && (Domain::matches(host, &CURSOR_AUTH_HOSTS)
+                || Domain::matches(host, &XAI_SIGN_IN_HOSTS)
+                || (Domain::matches(host, &CURSOR_COOKIE_HOSTS)
+                    && (path.contains("/login") || path.contains("/signin"))))
     }
 
     /// Whether the page is the post-sign-in return page: a cursor.com host and

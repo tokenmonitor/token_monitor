@@ -241,6 +241,24 @@ fn test_every_window_opens_its_sign_in_pages_and_no_lookalikes() {
     }
 }
 
+/// The X Subscription's dashboard on grok.com ends Cursor's sign-in only after
+/// a sign-in page, and its host stays open in the window.
+#[test]
+fn test_cursor_grok_dashboard_returns_only_after_a_sign_in_page() {
+    use tokenmon_platform::webauth::gate::{GateEvent, NavigationPolicy, ReturnGate};
+    let config = sign_in_config(ProviderId::Cursor).expect("config");
+    let mut gate = ReturnGate::new(
+        Arc::clone(&config.is_auth_host),
+        Arc::clone(&config.is_return_page),
+    );
+    let dashboard = url::Url::parse("https://grok.com/dashboard").expect("url");
+    let sign_in = url::Url::parse("https://accounts.x.ai/sign-in").expect("url");
+    assert_eq!(gate.note(&dashboard), GateEvent::None);
+    assert_eq!(gate.note(&sign_in), GateEvent::AuthHost);
+    assert_eq!(gate.note(&dashboard), GateEvent::ReturnPage);
+    assert!(NavigationPolicy::from_config(&config).allows("https://grok.com/dashboard"));
+}
+
 /// Cookies of the identity hosts are never captured with the session.
 #[test]
 fn test_identity_host_cookies_are_not_captured() {
