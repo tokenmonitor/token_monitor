@@ -18,6 +18,9 @@ export global GrokVm {
     callback pool-previous-week();
     callback pool-next-week();
     in property <PoolSplitData> split;
+    // Asks for grok.com's own sign-in, which the product shares come from.
+    in property <string> grok-message;
+    in property <string> grok-button;
     in property <bool> has-metrics;
     in property <[MetricItem]> metrics;
     in property <HeaderData> header;
@@ -50,6 +53,11 @@ export component GrokBody inherits VerticalLayout {
         tracks: GrokVm.tracks;
     }
     if GrokVm.has-usage && GrokVm.split.present: PoolSplitCard { data: GrokVm.split; }
+    if GrokVm.has-usage && GrokVm.grok-button != "": MessageBlock {
+        text: GrokVm.grok-message;
+        button: GrokVm.grok-button;
+        clicked => { GrokVm.sign-in(); }
+    }
     if GrokVm.has-usage && GrokVm.breakdown.present: BreakdownCard { data: GrokVm.breakdown; }
     if GrokVm.has-usage && GrokVm.daily.present: DailyCard {
         data: GrokVm.daily;

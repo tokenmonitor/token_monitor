@@ -72,10 +72,21 @@ pub struct GrokUsage {
     pub daily: Option<DailyBudgetVm>,
     /// The pool's split between the products.
     pub split: Option<PoolSplitVm>,
+    /// Asks for the grok.com sign-in that a shared pool's product shares need.
+    pub grok_sign_in: Option<GrokSignInVm>,
     /// The month's spend and tokens.
     pub metrics: Option<MetricGridVm>,
     /// Footer controls.
     pub footer: FooterVm,
+}
+
+/// The prompt for grok.com's own sign-in.
+#[derive(Debug, Clone, PartialEq)]
+pub struct GrokSignInVm {
+    /// Why it is needed.
+    pub message: String,
+    /// The button.
+    pub action: SignInAction,
 }
 
 /// Builds the Grok panel.
@@ -140,6 +151,7 @@ pub fn build(input: &GrokInput, ctx: &PanelContext) -> PanelVm<GrokUsage> {
         GrokUsage {
             pooled: false,
             split: None,
+            grok_sign_in: None,
             metrics: None,
             pool_title: tr!("Usage Pool Weekly"),
             pool_used_text: format::percent_used(snap.used_percent),

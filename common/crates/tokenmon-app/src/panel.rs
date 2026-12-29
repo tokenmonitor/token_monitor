@@ -374,6 +374,7 @@ fn pool_tab(
             name: settings.provider_name(tab),
             status: status(env, settings.headline_source(tab)),
             pool,
+            grok_signed_in: env.sessions.signed_in(ProviderId::Grok),
             chat_products,
             saved_resets,
             shares,

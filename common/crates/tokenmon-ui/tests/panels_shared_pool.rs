@@ -38,6 +38,7 @@ fn tab(provider: ProviderId, shares: Option<Vec<PoolShare>>) -> PoolTabInput {
         name: "Grok",
         status: status(),
         pool: Some(pool()),
+        grok_signed_in: true,
         chat_products: vec![ProductInput {
             short_name: "Chat".into(),
             percent: 4.0,
@@ -56,6 +57,27 @@ fn shares(parts: &[(PoolProduct, f64)]) -> Vec<PoolShare> {
         .iter()
         .map(|&(product, percent)| PoolShare { product, percent })
         .collect()
+}
+
+/// The product shares come from grok.com, which has its own sign-in: both Grok
+/// tabs ask for it while it is missing, and only then.
+#[test]
+fn test_pool_tabs_ask_for_a_missing_grok_com_sign_in() {
+    let ctx = ctx();
+    for provider in [ProviderId::GrokAll, ProviderId::Grok] {
+        let mut input = tab(provider, None);
+        let prompt = |input: &PoolTabInput| {
+            build_pool_tab(input, &ctx)
+                .usage
+                .expect("the pool still shows")
+                .grok_sign_in
+        };
+        assert_eq!(prompt(&input), None);
+        input.grok_signed_in = false;
+        let shown = prompt(&input).expect("prompt");
+        assert_eq!(shown.action.provider, ProviderId::Grok);
+        assert!(shown.message.contains("grok.com"));
+    }
 }
 
 /// The combined tab splits the pool by product in a fixed order, each with
