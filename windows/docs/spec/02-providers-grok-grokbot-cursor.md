@@ -57,9 +57,9 @@ Error descriptions (`ProviderError.errorDescription`):
 |---|---|
 | Sign-in sheet title | `Sign in to Grok` |
 | Subtitle | `Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com.` |
-| Start URL (exact, percent-encoded) | `https://accounts.x.ai/sign-in?redirect=https%3A%2F%2Fgrok.com%2F%3F_s%3Dusage` |
-| Auth (identity) hosts, allowed to load during sign-in, cookies never captured | `accounts.x.ai`, `auth.x.ai`, `api.x.com`, `twitter.com`, `x.com` (`Domain.matches`) |
-| Return page (sign-in complete) | any URL whose host `Domain.matches(["grok.com"])`. `grok.com.evil.example` is rejected. |
+| Start URL (exact, percent-encoded) | `https://grok.com/sign-in?return_to=%2F%3F_s%3Dusage` |
+| Auth (identity) hosts, allowed to load during sign-in, cookies never captured | `XAI_SIGN_IN_HOSTS`, shared with Cursor (`Domain.matches`) |
+| Return page (sign-in complete) | any URL whose host `Domain.matches(["grok.com"])`, except the sign-in host `auth.grok.com`. `grok.com.evil.example` is rejected. |
 | Return delay before capture | 1.5 s (`returnDelayNanoseconds = 1_500_000_000`). The default for other providers is 0.8 s. |
 | Session/cookie hosts (`grokHosts`) | `grok.com`, `x.ai`. These are also the **sign-out hosts**. |
 | `isGrokDomain(d)` | `Domain.matches(d, ["grok.com","x.ai"])`. Tests: `.grok.com` and `accounts.x.ai` pass; `evilgrok.com` and `x.ai.evil.example` fail. |

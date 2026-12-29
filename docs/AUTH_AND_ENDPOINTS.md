@@ -29,7 +29,9 @@ When the flow returns to the provider's own page, `WebKitCookieCapture` reads th
 | Claude | `claude.ai`, `www.claude.ai`, `api.claude.ai` | `sessionKey`, `lastActiveOrg` |
 | ChatGPT | `chatgpt.com`, `www.chatgpt.com`, `auth.openai.com`, `api.openai.com` | the `__Secure-next-auth.session-token` family (including chunks `.0`, `.1`, …) |
 
-Hosts that only take part in sign-in, such as `x.com` / `accounts.x.ai` for Grok or GitHub / Google for Cursor, are allowed to load in the sign-in view but their cookies are never captured. An email shown for the account comes from the provider's API or a plausible email-shaped cookie value; nothing else is inferred.
+Hosts that only take part in sign-in, such as `accounts.spacexsi.com` / `x.com` for Grok or GitHub / Google for Cursor and OpenCode, are allowed to load in the sign-in view but their cookies are never captured. Any other page is refused, and the window names the refused host.
+
+Grok and Cursor share one xAI account page, so both windows allow the same hosts (`XAI_SIGN_IN_HOSTS` in `tokenmon-core`): `accounts.x.ai` and `accounts.spacexsi.com` serve the page, `auth.x.ai`, `auth.spacexsi.com`, `auth.grok.com` and `auth.cursor.com` set its cookies, and Google, Apple, GitHub and X are its sign-in buttons. An email shown for the account comes from the provider's API or a plausible email-shaped cookie value; nothing else is inferred.
 
 ChatGPT's session cookie rolls: `/api/auth/session` returns a renewed `Set-Cookie`, which `applyRefreshedCookies` folds back into the stored header (only for essential cookies; a renewed chunk replaces the whole chunk family).
 
@@ -73,7 +75,9 @@ The XCTest host uses `InMemoryCredentialStore` and never reads, migrates, or wri
 
 ## Grok (SuperGrok weekly pool)
 
-Sign-in starts at `https://accounts.x.ai/sign-in?redirect=https://grok.com/?_s=usage`; capture runs once the flow returns to `grok.com`.
+Sign-in starts at `https://grok.com/sign-in?return_to=/?_s=usage`, which redirects to the xAI account page; capture runs once the flow returns to `grok.com`.
+
+On The X Subscription the weekly pool is read through the Cursor session. Each product's share still comes from `grok.com`, so the Grok tabs ask for that sign-in while it is missing.
 
 | Method | URL | Notes |
 |--------|-----|-------|
