@@ -180,6 +180,8 @@ fn test_every_window_opens_its_sign_in_pages_and_no_lookalikes() {
         "auth.cursor.com",
         "auth.x.ai",
         "auth.spacexsi.com",
+        "auth.grokusercontent.com",
+        "auth.grokipedia.com",
         "accounts.google.com",
         "appleid.apple.com",
         "github.com",
@@ -232,6 +234,10 @@ fn test_every_window_opens_its_sign_in_pages_and_no_lookalikes() {
             "evilx.com",
             "evilgrok.com",
             "spacexsi.com",
+            "grokusercontent.com",
+            "assets.grokusercontent.com",
+            "evilauth.grokusercontent.com",
+            "grokipedia.com",
         ] {
             assert!(
                 !policy.allows(&format!("https://{bad}/login")),
@@ -264,7 +270,13 @@ fn test_cursor_grok_dashboard_returns_only_after_a_sign_in_page() {
 fn test_identity_host_cookies_are_not_captured() {
     for provider in [ProviderId::Grok, ProviderId::Cursor, ProviderId::OpenCode] {
         let is_domain = sign_in_config(provider).expect("config").policy.is_domain;
-        for host in ["github.com", "accounts.google.com", "accounts.spacexsi.com"] {
+        for host in [
+            "github.com",
+            "accounts.google.com",
+            "accounts.spacexsi.com",
+            "auth.grokusercontent.com",
+            "auth.grokipedia.com",
+        ] {
             assert!(!is_domain(host), "{provider} {host}");
         }
     }
