@@ -51,12 +51,6 @@ pub fn app_theme() -> AppTheme {
     appearance::apps_theme()
 }
 
-/// The theme to render with: the user's Appearance choice, resolved against the
-/// Windows app mode when it is "System".
-pub fn effective_theme(settings: &AppSettings) -> AppTheme {
-    settings.snapshot().theme_preference.resolve(app_theme())
-}
-
 /// Restyles the windows whenever the Appearance choice changes (a burst
 /// collapses into one call); dropping the result stops it.
 pub fn observe_preference(

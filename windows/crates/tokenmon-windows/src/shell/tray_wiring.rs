@@ -6,9 +6,9 @@ use super::{
     Arc, Calendar, ComponentHandle, DateTime, Duration, Icon, LOCAL_CLOCK, Menu, MenuAction,
     MenuEntry, MenuEvent, MenuItem, MouseButton, MouseButtonState, PredefinedMenuItem, ProviderId,
     Rc, Rect, StartupFailure, TICK, TRAY_ATTEMPTS, TrayBackend, TrayBitmap, TrayController,
-    TrayData, TrayIcon, TrayIconBuilder, TrayIconEvent, Ui, Utc, center, click_action,
-    context_menu, debug_panel, default_anchor, display, icon_size, menu_command, next_midnight,
-    now_and_clock, record_live, refresh, resolve_anchor, retry, system, theme, with_ui,
+    TrayData, TrayIcon, TrayIconBuilder, TrayIconEvent, Ui, Utc, center, context_menu, debug_panel,
+    default_anchor, display, icon_size, menu_command, next_midnight, now_and_clock, record_live,
+    refresh, resolve_anchor, retry, system, theme, with_ui,
 };
 
 /// Drives the real tray icon.
@@ -148,19 +148,16 @@ pub(super) fn wire_tray(ui: &Rc<Ui>, show_panel: bool) -> Result<(), StartupFail
             );
         }
         with_ui(move |ui| {
-            ui.anchor.set(Some(anchor));
+            ui.set_anchor(anchor);
             match phase {
                 Phase::Hover => {}
-                // The press already moved focus to the taskbar: decide now,
-                // from whether the panel was in front just before it.
                 Phase::Press => {
-                    let action = click_action(ui.is_panel_visible(), ui.panel_was_foreground());
+                    let action = ui.tray_press();
                     if debug_panel() {
                         tracing::info!(?action, "panel: tray press");
                     }
-                    ui.pending_click.set(Some(action));
                 }
-                Phase::Release => ui.finish_tray_click(),
+                Phase::Release => ui.tray_release(),
             }
         });
     }));
@@ -203,7 +200,7 @@ fn on_tick(ui: &Rc<Ui>, tick: &mut TickState) {
     let used = tokenmon_app::tray::headline_percents(ui.app.model.registry(), &settings);
     let sessions = Arc::clone(&ui.app.sessions);
     let signed_in = move |p: ProviderId| sessions.signed_in(p);
-    let anchor = ui.anchor.get().unwrap_or_else(default_anchor);
+    let anchor = ui.anchor().unwrap_or_else(default_anchor);
     let dpi = display::monitor_at(center(anchor).0, center(anchor).1).dpi;
     tick.controller.refresh(
         &TrayData {
