@@ -976,7 +976,7 @@ fn render_all_states(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) {
     }
     count += render_shared_pool(last);
     win(&ui::PanelWindow::new().unwrap(), "unused");
-    assert!(count == 38, "expected the full scenario table, ran {count}");
+    assert!(count == 39, "expected the full scenario table, ran {count}");
 }
 /// The panels of an account on one shared pool: the combined tab with and
 /// without a split, Grok Chat, Grok Bot, Grok Build and the All tab. Every
@@ -1016,6 +1016,7 @@ fn render_shared_pool(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) -> 
         name: "Grok",
         status: status(),
         pool: Some(pool.clone()),
+        grok_signed_in: true,
         chat_products: vec![product("Chat", 4.0), product("Imagine", 2.0)],
         saved_resets: None,
         shares: Some(vec![
@@ -1040,8 +1041,14 @@ fn render_shared_pool(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) -> 
         shares: None,
         ..combined.clone()
     };
+    let signed_out_of_grok = PoolTabInput {
+        grok_signed_in: false,
+        chat_products: Vec::new(),
+        ..unsplit.clone()
+    };
     let mut count = 0;
     for (name, input) in [
+        ("pool_grok_sign_in", signed_out_of_grok),
         ("pool_all_split", combined),
         ("pool_all", unsplit),
         ("pool_chat", chat),

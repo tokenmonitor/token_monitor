@@ -12,7 +12,7 @@ use super::common::{
     TrackVm, build_daily_budget, geometry, standard_frame,
 };
 use super::format;
-use super::grok::{GrokUsage, ProductInput};
+use super::grok::{GrokSignInVm, GrokUsage, ProductInput};
 use super::grokbot_cursor::{CursorCostInput, CursorUsage, cost_metrics};
 use crate::kit::breakdown::{BreakdownItem, build_card, pool_percents, segment_percents};
 use crate::kit::segments::{ProductShare, SegmentSpec, layout_segments};
@@ -39,6 +39,9 @@ pub struct PoolTabInput {
     pub status: ProviderStatus,
     /// The pool; `None` before a reading.
     pub pool: Option<PoolInput>,
+    /// Whether grok.com, which reports the products' shares, is signed in. Its
+    /// session is separate from the one the pool is read through.
+    pub grok_signed_in: bool,
     /// Grok Chat, Imagine and Voice shares.
     pub chat_products: Vec<ProductInput>,
     /// Saved usage-limit resets.
@@ -248,6 +251,10 @@ pub fn build_pool_tab(input: &PoolTabInput, ctx: &PanelContext) -> PanelVm<GrokU
             split: combined.then(|| build_split(input)).flatten(),
             breakdown: (!chat.is_empty()).then(|| build_card(&chat, geometry::CARD_INNER_WIDTH)),
             daily: pool_daily(pool, color, ctx),
+            grok_sign_in: (!input.grok_signed_in).then(|| GrokSignInVm {
+                message: tr!("Sign in to {} to see each product's share.", "grok.com"),
+                action: SignInAction::to_provider(ProviderId::Grok),
+            }),
             metrics: input
                 .total_cost
                 .as_ref()
