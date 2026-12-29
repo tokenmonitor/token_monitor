@@ -113,8 +113,8 @@ pub struct Ui {
     pub settings_window: RefCell<Option<Rc<SettingsWindow>>>,
     /// The app theme last applied to the windows.
     theme: RefCell<ThemeTracker>,
-    /// The periodic tick.
-    pub tick: slint::Timer,
+    /// Drives the periodic tick.
+    pub(crate) timer: slint::Timer,
     debug_panel: bool,
     me: Weak<Ui>,
 }
@@ -164,7 +164,7 @@ impl Ui {
             settings_vm: parts.settings_vm,
             settings_window: RefCell::new(None),
             theme: RefCell::new(ThemeTracker::new()),
-            tick: slint::Timer::default(),
+            timer: slint::Timer::default(),
             debug_panel: parts.debug_panel,
             me: me.clone(),
         });
@@ -306,6 +306,11 @@ impl Ui {
     /// Records where the tray icon is.
     pub fn set_anchor(&self, anchor: Rect) {
         self.anchor.set(Some(anchor));
+    }
+
+    /// What this desktop decides.
+    pub(crate) fn platform(&self) -> &dyn ShellPlatform {
+        self.platform.as_ref()
     }
 
     /// Where the tray icon was last seen.

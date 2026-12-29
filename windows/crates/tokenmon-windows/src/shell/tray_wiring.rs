@@ -1,18 +1,16 @@
-//! Tray icon wiring: the real tray icon, its click and menu events, and the
-//! periodic UI tick. Windows glue only; every decision is in `tokenmon_app::tray`,
+//! Tray icon wiring: the real tray icon and its click and menu events. Windows
+//! glue only; every decision is in `tokenmon_app::tray`,
 //! `tokenmon_app::placement` and `tokenmon_app::panel`.
 
 use super::{
-    Arc, Calendar, ComponentHandle, DateTime, Duration, Icon, LOCAL_CLOCK, Menu, MenuAction,
-    MenuEntry, MenuEvent, MenuItem, MouseButton, MouseButtonState, PredefinedMenuItem, ProviderId,
-    Rc, Rect, StartupFailure, TICK, TRAY_ATTEMPTS, TrayBackend, TrayBitmap, TrayController,
-    TrayData, TrayIcon, TrayIconBuilder, TrayIconEvent, Ui, Utc, center, context_menu, debug_panel,
-    default_anchor, display, icon_size, menu_command, next_midnight, now_and_clock, record_live,
-    refresh, resolve_anchor, retry, system, theme, with_ui,
+    Duration, Icon, Menu, MenuAction, MenuEntry, MenuEvent, MenuItem, MouseButton,
+    MouseButtonState, PredefinedMenuItem, Rc, Rect, StartupFailure, TRAY_ATTEMPTS, TrayBackend,
+    TrayBitmap, TrayController, TrayIcon, TrayIconBuilder, TrayIconEvent, Ui, WindowsShell, center,
+    context_menu, debug_panel, display, menu_command, resolve_anchor, retry, system, with_ui,
 };
 
 /// Drives the real tray icon.
-struct TrayIconBackend(TrayIcon);
+pub(super) struct TrayIconBackend(pub(super) TrayIcon);
 
 impl TrayBackend for TrayIconBackend {
     fn update(&mut self, bitmap: &TrayBitmap, tooltip: &str) -> bool {
@@ -36,7 +34,7 @@ impl TrayBackend for TrayIconBackend {
     }
 }
 
-fn tray_menu(entries: &[MenuEntry]) -> Menu {
+pub(super) fn tray_menu(entries: &[MenuEntry]) -> Menu {
     let menu = Menu::new();
     for entry in entries {
         match entry {
@@ -56,18 +54,15 @@ fn tray_menu(entries: &[MenuEntry]) -> Menu {
     menu
 }
 
-/// What the periodic UI tick remembers between runs.
-struct TickState {
-    controller: TrayController<TrayIconBackend>,
-    menu: Vec<MenuEntry>,
-    next_midnight: DateTime<Utc>,
-}
-
 /// Creates the tray icon and routes its clicks and menu.
 ///
 /// # Errors
 /// [`StartupFailure::Tray`] when the icon cannot be created after retries.
-pub(super) fn wire_tray(ui: &Rc<Ui>, show_panel: bool) -> Result<(), StartupFailure> {
+pub(super) fn wire_tray(
+    ui: &Rc<Ui>,
+    shell: &WindowsShell,
+    show_panel: bool,
+) -> Result<(), StartupFailure> {
     let settings = ui.app.settings.snapshot();
     let entries = context_menu(&settings);
     let build = || -> Result<TrayIcon, String> {
@@ -170,82 +165,11 @@ pub(super) fn wire_tray(ui: &Rc<Ui>, show_panel: bool) -> Result<(), StartupFail
         with_ui(move |ui| ui.run_command(menu_command(action)));
     }));
 
-    let mut tick = TickState {
-        controller: TrayController::new(TrayIconBackend(tray)),
-        menu: entries,
-        next_midnight: next_midnight(Utc::now(), &Calendar::local(&LOCAL_CLOCK)),
-    };
-    let weak = Rc::downgrade(ui);
-    ui.tick.start(slint::TimerMode::Repeated, TICK, move || {
-        if let Some(ui) = weak.upgrade() {
-            on_tick(&ui, &mut tick);
-        }
-    });
+    *shell.tray.borrow_mut() = Some(TrayController::new(TrayIconBackend(tray)));
+    ui.start_ticking(entries);
 
     if show_panel {
         ui.show_selected();
     }
     Ok(())
-}
-
-/// The 2 s tick: re-renders the tray (usage, settings, taskbar theme, DPI and
-/// icon-size changes all show up as a different render key; the controller
-/// touches the OS only when it changed), swaps the context menu when the
-/// provider set changed, keeps an open panel live, rolls the Overview over at
-/// local midnight and records the Overview history.
-fn on_tick(ui: &Rc<Ui>, tick: &mut TickState) {
-    ui.sync_taskbar();
-    let (now, clock) = now_and_clock();
-    let settings = ui.app.settings.snapshot();
-    let used = tokenmon_app::tray::headline_percents(ui.app.model.registry(), &settings);
-    let sessions = Arc::clone(&ui.app.sessions);
-    let signed_in = move |p: ProviderId| sessions.signed_in(p);
-    let anchor = ui.anchor().unwrap_or_else(default_anchor);
-    let dpi = display::monitor_at(center(anchor).0, center(anchor).1).dpi;
-    tick.controller.refresh(
-        &TrayData {
-            settings: &settings,
-            used_percent: &used,
-            signed_in: &signed_in,
-        },
-        icon_size(display::small_icon_metric(dpi), dpi),
-        theme::taskbar_theme(),
-    );
-
-    ui.sync_theme();
-
-    let entries = context_menu(&settings);
-    if entries != tick.menu {
-        tick.controller
-            .backend_mut()
-            .0
-            .set_menu(Some(Box::new(tray_menu(&entries))));
-        tick.menu = entries;
-    }
-
-    if now >= tick.next_midnight {
-        tick.next_midnight = next_midnight(now, &Calendar::local(clock));
-        ui.state.borrow_mut().reset_offsets();
-    }
-    // Cheap and written only when the series changed, so a poll just before
-    // midnight reaches yesterday's row within one tick.
-    record_live(
-        &ui.store,
-        ui.app.model.registry(),
-        &settings,
-        &ui.app.sessions,
-        now,
-        clock,
-    );
-    // A panel hidden by some other route (Alt+F4) must not keep the pollers
-    // on the active cadence.
-    ui.app.model.sync_menu_open(ui.is_panel_visible());
-    if ui.is_panel_visible() {
-        ui.render(false);
-    }
-    if let Some(window) = ui.settings_window.borrow().as_ref()
-        && window.window().is_visible()
-    {
-        refresh(window, &ui.settings_vm);
-    }
 }

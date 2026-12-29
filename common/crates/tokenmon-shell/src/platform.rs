@@ -1,9 +1,10 @@
 //! What the desktop decides for the shared shell. Each app implements it.
 
 use slint::Window;
-use tokenmon_app::tray::Rect;
+use tokenmon_app::tray::{Rect, TrayData};
 use tokenmon_core::AppTheme;
 use tokenmon_ui::settings::bind::SettingsWindow;
+use tokenmon_ui::tray_icon::MenuEntry;
 
 use crate::panel_window::PanelWindow;
 
@@ -36,6 +37,16 @@ pub trait ShellPlatform {
 
     /// Sets what Settings shows differently on this desktop, on every open.
     fn prepare_settings(&self, window: &SettingsWindow);
+
+    /// Redraws the tray icon and tooltip for `data`. `anchor` is where the
+    /// icon was last seen and `theme` the theme the app is showing.
+    fn refresh_tray(&self, data: &TrayData<'_>, anchor: Option<Rect>, theme: AppTheme);
+
+    /// Replaces the tray's context menu.
+    fn set_tray_menu(&self, entries: &[MenuEntry]);
+
+    /// Runs at the end of every tick. `show` opens the panel.
+    fn after_tick(&self, show: &dyn Fn());
 
     /// Asks the user a yes or no question.
     fn confirm(&self, question: &str) -> bool;

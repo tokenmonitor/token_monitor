@@ -15,10 +15,8 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
-use chrono::{DateTime, Utc};
-use slint::ComponentHandle;
 use tokenmon_app::app::{App, AppInputs};
-use tokenmon_app::overview::{OverviewStore, next_midnight, record_live};
+use tokenmon_app::overview::OverviewStore;
 use tokenmon_app::placement::{
     PlacementInput, keep_moved_panel, max_panel_height_dip, place_panel,
 };
@@ -27,7 +25,6 @@ use tokenmon_app::startup::StartupFailure;
 use tokenmon_app::tray::{Rect, TrayController, TrayData, context_menu, menu_command};
 use tokenmon_app::updates::UpdateService;
 use tokenmon_core::polling::TokioSleeper;
-use tokenmon_core::usage::Calendar;
 use tokenmon_core::{AppTheme, Clock, ProviderId, SystemClock};
 use tokenmon_platform::notify::ActivationHandler;
 use tokenmon_platform::power::{SystemEventSource, SystemWakeGate};
@@ -48,10 +45,10 @@ use tokenmon_platform_linux::webauth::LinuxWebAuthHost;
 use tokenmon_provider_opencode::db::DataDirEnv;
 use tokenmon_shell::panel_window::PanelWindow;
 use tokenmon_shell::platform::ShellPlatform;
-use tokenmon_shell::ui::{LOCAL_CLOCK, SHOW_REQUEST, Ui, UiParts, now_and_clock, with_ui};
-use tokenmon_ui::settings::bind::{SettingsWindow, refresh};
+use tokenmon_shell::ui::{SHOW_REQUEST, Ui, UiParts, with_ui};
+use tokenmon_ui::settings::bind::SettingsWindow;
 use tokenmon_ui::settings::{NativeSaveDialog, SettingsViewModel};
-use tokenmon_ui::tray_icon::TaskbarTheme;
+use tokenmon_ui::tray_icon::{MenuEntry, TaskbarTheme};
 
 use crate::anchor::{anchor_from_click, fallback_anchor, panel_always_dark, panel_side_for};
 use crate::services::{HttpsOpener, NoDesktopVerb, PRIVACY_NOTE, VAULT_UNAVAILABLE, xdg_open};
@@ -63,9 +60,6 @@ use crate::updater::{
 mod tray;
 
 use tray::{HostState, HostWatch, LinuxTray, TrayCallbacks};
-
-/// How often the UI tick runs (tray state, live panel, rollover).
-const TICK: Duration = Duration::from_secs(2);
 
 /// How long to wait for a tray host before concluding the desktop has none
 /// and opening the panel as a normal window so the app is never invisible.
@@ -80,6 +74,7 @@ struct LinuxShell {
     /// Whether the desktop asks for dark, kept current by the theme watcher.
     system_dark: Arc<AtomicBool>,
     tray: RefCell<Option<LinuxTray>>,
+    controller: RefCell<Option<TrayController<TrayHandleBackend>>>,
     host_watch: HostWatch,
     started: Instant,
     /// The no-tray notice has been handled (panel shown once).
@@ -90,6 +85,22 @@ impl LinuxShell {
     /// The glyph colour for the panel the tray icon sits in.
     fn tray_theme(&self, app_theme: AppTheme) -> TaskbarTheme {
         panel_theme(app_theme.is_dark(), panel_always_dark(self.desktop.desktop))
+    }
+
+    /// With no tray host after a grace period (GNOME without the AppIndicator
+    /// extension), the app would be invisible: open the panel as a normal
+    /// window once and say how to get the tray icon.
+    fn check_tray_host(&self, show: &dyn Fn()) {
+        if self.no_tray_handled.get()
+            || self.host_watch.get() == HostState::Online
+            || self.started.elapsed() < TRAY_HOST_PATIENCE
+        {
+            return;
+        }
+        self.no_tray_handled.set(true);
+        tracing::warn!(desktop = %self.desktop.desktop, "no tray host: showing the panel as a window");
+        show();
+        crate::dialog::notify_no_tray(self.desktop.capabilities.tray_package());
     }
 }
 
@@ -175,6 +186,27 @@ impl ShellPlatform for LinuxShell {
         window.set_platform_privacy_note(tokenmon_core::i18n::tr(PRIVACY_NOTE).as_ref().into());
     }
 
+    fn refresh_tray(&self, data: &TrayData<'_>, _anchor: Option<Rect>, theme: AppTheme) {
+        // The tray offers every icon size and the host picks one.
+        if let Some(controller) = self.controller.borrow_mut().as_mut() {
+            controller.refresh(
+                data,
+                tokenmon_ui::tray_icon::TrayIconSize::Px32,
+                self.tray_theme(theme),
+            );
+        }
+    }
+
+    fn set_tray_menu(&self, entries: &[MenuEntry]) {
+        if let Some(tray) = self.tray.borrow().as_ref() {
+            tray.set_rows(rows(entries));
+        }
+    }
+
+    fn after_tick(&self, show: &dyn Fn()) {
+        self.check_tray_host(show);
+    }
+
     fn confirm(&self, question: &str) -> bool {
         crate::dialog::confirm(question)
     }
@@ -206,86 +238,6 @@ fn monitor(window: &PanelWindow) -> (Rect, f32) {
         })
         .flatten()
         .unwrap_or((fallback, window.window().scale_factor()))
-}
-
-/// The 2 s tick: re-renders the tray, swaps the menu when the provider set
-/// changed, keeps an open panel live, rolls the Overview over at local
-/// midnight, records the Overview history and decides what to do when the
-/// desktop shows no tray.
-fn on_tick(
-    ui: &Ui,
-    shell: &LinuxShell,
-    controller: &mut TrayController<TrayHandleBackend>,
-    state: &mut TickState,
-) {
-    ui.sync_taskbar();
-    let (now, clock) = now_and_clock();
-    let settings = ui.app.settings.snapshot();
-    let used = tokenmon_app::tray::headline_percents(ui.app.model.registry(), &settings);
-    let sessions = Arc::clone(&ui.app.sessions);
-    let signed_in = move |p: ProviderId| sessions.signed_in(p);
-    controller.refresh(
-        &TrayData {
-            settings: &settings,
-            used_percent: &used,
-            signed_in: &signed_in,
-        },
-        tokenmon_ui::tray_icon::TrayIconSize::Px32,
-        shell.tray_theme(ui.current_theme()),
-    );
-    ui.sync_theme();
-
-    let entries = context_menu(&settings);
-    if entries != state.menu {
-        if let Some(tray) = shell.tray.borrow().as_ref() {
-            tray.set_rows(rows(&entries));
-        }
-        state.menu = entries;
-    }
-    if now >= state.next_midnight {
-        state.next_midnight = next_midnight(now, &Calendar::local(clock));
-        ui.state.borrow_mut().reset_offsets();
-    }
-    record_live(
-        &ui.store,
-        ui.app.model.registry(),
-        &settings,
-        &ui.app.sessions,
-        now,
-        clock,
-    );
-    ui.app.model.sync_menu_open(ui.is_panel_visible());
-    if ui.is_panel_visible() {
-        ui.render(false);
-    }
-    if let Some(window) = ui.settings_window.borrow().as_ref()
-        && window.window().is_visible()
-    {
-        refresh(window, &ui.settings_vm);
-    }
-    check_tray_host(ui, shell);
-}
-
-/// With no tray host after a grace period (GNOME without the AppIndicator
-/// extension), the app would be invisible: open the panel as a normal
-/// window once and say how to get the tray icon.
-fn check_tray_host(ui: &Ui, shell: &LinuxShell) {
-    if shell.no_tray_handled.get()
-        || shell.host_watch.get() == HostState::Online
-        || shell.started.elapsed() < TRAY_HOST_PATIENCE
-    {
-        return;
-    }
-    shell.no_tray_handled.set(true);
-    tracing::warn!(desktop = %shell.desktop.desktop, "no tray host: showing the panel as a window");
-    ui.show_selected();
-    crate::dialog::notify_no_tray(shell.desktop.capabilities.tray_package());
-}
-
-/// What the periodic tick remembers between runs.
-struct TickState {
-    menu: Vec<tokenmon_ui::tray_icon::MenuEntry>,
-    next_midnight: DateTime<Utc>,
 }
 
 /// The tray controller's backend: tooltip updates go to the running tray.
@@ -496,6 +448,7 @@ fn run_primary(paths: &LinuxPaths, show_panel: bool, version: &str) -> ExitCode 
         desktop: detect_from_process(),
         system_dark: Arc::clone(&system_dark),
         tray: RefCell::new(None),
+        controller: RefCell::new(None),
         host_watch: HostWatch::default(),
         started: Instant::now(),
         no_tray_handled: Cell::new(false),
@@ -523,8 +476,8 @@ fn run_primary(paths: &LinuxPaths, show_panel: bool, version: &str) -> ExitCode 
 
     let result = slint::run_event_loop_until_quit();
     ui.quit();
-    // Drop the UI (its timer owns the tray controller) before the process
-    // ends, then stop the workers without waiting forever for a blocking scan.
+    // Drop the UI and the tray before the process ends, then stop the workers
+    // without waiting forever for a blocking scan.
     if let Some(tray) = shell.tray.borrow_mut().take() {
         tray.shutdown();
     }
@@ -587,18 +540,8 @@ fn wire_tray(
     let proxy = tray.proxy();
     *shell.tray.borrow_mut() = Some(tray);
 
-    let mut controller = TrayController::new(proxy);
-    let mut state = TickState {
-        menu: entries,
-        next_midnight: next_midnight(Utc::now(), &Calendar::local(&LOCAL_CLOCK)),
-    };
-    let weak = Rc::downgrade(ui);
-    let shell = Rc::clone(shell);
-    ui.tick.start(slint::TimerMode::Repeated, TICK, move || {
-        if let Some(ui) = weak.upgrade() {
-            on_tick(&ui, &shell, &mut controller, &mut state);
-        }
-    });
+    *shell.controller.borrow_mut() = Some(TrayController::new(proxy));
+    ui.start_ticking(entries);
     if show_panel {
         ui.show_selected();
     }

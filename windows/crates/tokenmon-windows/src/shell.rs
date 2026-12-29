@@ -7,18 +7,16 @@
 //! Background callbacks (pipe server, toast click, Settings quit) reach the UI
 //! through `slint::invoke_from_event_loop`.
 
+use std::cell::RefCell;
 use std::process::ExitCode;
 use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
 
-use chrono::{DateTime, Utc};
-use slint::ComponentHandle;
 use tokenmon_core::alerts::{Notifier, ThresholdAlert};
 use tokenmon_core::polling::TokioSleeper;
 use tokenmon_core::storage::AppPaths;
 use tokenmon_core::update::UrlOpener;
-use tokenmon_core::usage::Calendar;
 use tokenmon_core::{AppTheme, Clock, ProviderId, SystemClock};
 use tokenmon_platform::power::{SystemEventSource, SystemWakeGate};
 use tokenmon_platform::shell::{
@@ -35,14 +33,14 @@ use tokenmon_platform_windows::shell::windows::{
 };
 use tokenmon_platform_windows::webauth::WindowsWebAuthHost;
 use tokenmon_provider_opencode::db::DataDirEnv;
-use tokenmon_ui::settings::bind::{SettingsWindow, refresh};
+use tokenmon_ui::settings::bind::SettingsWindow;
 use tokenmon_ui::settings::{NativeSaveDialog, SettingsViewModel};
 use tokenmon_ui::tray_icon::{MenuAction, MenuEntry, TrayBitmap};
 use tray_icon::menu::{Menu, MenuEvent, MenuItem, PredefinedMenuItem};
 use tray_icon::{Icon, MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent};
 
 use tokenmon_app::app::{App, AppInputs};
-use tokenmon_app::overview::{OverviewStore, next_midnight, record_live};
+use tokenmon_app::overview::OverviewStore;
 use tokenmon_app::placement::{
     PlacementInput, fallback_icon, keep_moved_panel, max_panel_height_dip, place_panel,
     resolve_anchor, scale_px,
@@ -55,17 +53,14 @@ use tokenmon_app::tray::{
 use tokenmon_app::updates::UpdateService;
 use tokenmon_shell::panel_window::{PANEL_WIDTH_DIP, PanelWindow};
 use tokenmon_shell::platform::ShellPlatform;
-use tokenmon_shell::ui::{LOCAL_CLOCK, SHOW_REQUEST, Ui, UiParts, current, now_and_clock, with_ui};
+use tokenmon_shell::ui::{SHOW_REQUEST, Ui, UiParts, current, with_ui};
 
 mod display;
 mod system;
 mod theme;
 mod tray_wiring;
 
-use tray_wiring::wire_tray;
-
-/// How often the UI tick runs (tray state, live panel, rollover).
-const TICK: Duration = Duration::from_secs(2);
+use tray_wiring::{TrayIconBackend, tray_menu, wire_tray};
 
 /// Tray icon creation is retried this many times (one second apart) before
 /// giving up: right after logon Explorer's taskbar may not exist yet.
@@ -109,7 +104,11 @@ impl Notifier for LogNotifier {
 }
 
 /// What Windows decides for the shared shell.
-struct WindowsShell;
+#[derive(Default)]
+struct WindowsShell {
+    /// The tray icon, once [`wire_tray`] has created it.
+    tray: RefCell<Option<TrayController<TrayIconBackend>>>,
+}
 
 impl ShellPlatform for WindowsShell {
     fn system_theme(&self) -> AppTheme {
@@ -167,6 +166,32 @@ impl ShellPlatform for WindowsShell {
 
     /// Settings shows everything Windows supports without a change.
     fn prepare_settings(&self, _window: &SettingsWindow) {}
+
+    /// Settings, the taskbar theme, DPI and icon size all change the render
+    /// key; the controller touches the OS only when it changed.
+    fn refresh_tray(&self, data: &TrayData<'_>, anchor: Option<Rect>, _theme: AppTheme) {
+        if let Some(controller) = self.tray.borrow_mut().as_mut() {
+            let anchor = anchor.unwrap_or_else(default_anchor);
+            let dpi = display::monitor_at(center(anchor).0, center(anchor).1).dpi;
+            controller.refresh(
+                data,
+                icon_size(display::small_icon_metric(dpi), dpi),
+                theme::taskbar_theme(),
+            );
+        }
+    }
+
+    fn set_tray_menu(&self, entries: &[MenuEntry]) {
+        if let Some(controller) = self.tray.borrow_mut().as_mut() {
+            controller
+                .backend_mut()
+                .0
+                .set_menu(Some(Box::new(tray_menu(entries))));
+        }
+    }
+
+    /// The notification area is always there.
+    fn after_tick(&self, _show: &dyn Fn()) {}
 
     fn confirm(&self, question: &str) -> bool {
         system::confirm_box(question)
@@ -422,6 +447,7 @@ fn run_primary(pipe: &str, show_panel: bool, version: &str) -> ExitCode {
 
     let settings_vm = settings_view_model(&app, &updates, version, runtime.handle());
     let store = Arc::new(OverviewStore::open(&dir));
+    let shell = Rc::new(WindowsShell::default());
     let ui = Ui::install(UiParts {
         app: Rc::clone(&app),
         store,
@@ -429,7 +455,7 @@ fn run_primary(pipe: &str, show_panel: bool, version: &str) -> ExitCode {
         updates,
         handle: runtime.handle().clone(),
         settings_vm,
-        platform: Rc::new(WindowsShell),
+        platform: Rc::clone(&shell) as Rc<dyn ShellPlatform>,
         debug_panel: debug_panel(),
     });
     // Logoff, shutdown and restart must run the quit path too.
@@ -441,18 +467,18 @@ fn run_primary(pipe: &str, show_panel: bool, version: &str) -> ExitCode {
         tracing::warn!(error = %e, "session-end window unavailable; logoff will not flush");
     }
     let show_panel = SHOW_REQUEST.mark_ready() || show_panel;
-    if let Err(failure) = wire_tray(&ui, show_panel) {
+    if let Err(failure) = wire_tray(&ui, &shell, show_panel) {
         return fail(&failure);
     }
     ui.sync_taskbar();
 
     let result = slint::run_event_loop_until_quit();
     ui.quit();
-    // Drop the UI (its timer owns the tray icon, so NIM_DELETE runs) before
-    // the process ends, then stop the workers without waiting forever for a
-    // blocking scan.
+    // Drop the UI and the tray icon (so NIM_DELETE runs) before the process
+    // ends, then stop the workers without waiting forever for a blocking scan.
     Ui::uninstall();
     drop(ui);
+    drop(shell);
     drop(server);
     for t in &tasks {
         t.abort();

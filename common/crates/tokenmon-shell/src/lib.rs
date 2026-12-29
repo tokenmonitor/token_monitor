@@ -3,4 +3,5 @@
 
 pub mod panel_window;
 pub mod platform;
+pub mod tick;
 pub mod ui;
