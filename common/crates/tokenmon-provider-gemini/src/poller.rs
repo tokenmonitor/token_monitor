@@ -6,7 +6,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError, Weak};
 use std::time::Duration;
 
 use chrono::{DateTime, Utc};
-use tokenmon_core::polling::{PollOutcome, PollingLoop};
+use tokenmon_core::polling::{PollOutcome, PollingLoop, RefreshFlag};
 use tokenmon_core::storage::TextStore;
 use tokenmon_core::usage::WeekOffset;
 use tokenmon_core::{Clock, ProviderError, ProviderErrorContext, ProviderId, ProviderUsagePoller};
@@ -43,14 +43,6 @@ fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-struct RefreshGuard<'a>(&'a AtomicBool);
-
-impl Drop for RefreshGuard<'_> {
-    fn drop(&mut self) {
-        self.0.store(false, Ordering::SeqCst);
-    }
-}
-
 /// Polls the Antigravity CLI for the account's Gemini quota.
 ///
 /// The loop's closures hold only a [`Weak`] reference, so dropping the poller
@@ -63,7 +55,7 @@ pub struct GeminiUsagePoller {
     poll_interval: Arc<dyn Fn(bool) -> Option<Duration> + Send + Sync>,
     state: Mutex<State>,
     bars: Mutex<GeminiBars>,
-    refreshing: AtomicBool,
+    refreshing: RefreshFlag,
     menu_open: AtomicBool,
     polling: Arc<PollingLoop>,
 }
@@ -75,19 +67,10 @@ impl GeminiUsagePoller {
     /// Outside a tokio runtime (the loop spawns its waits on it).
     pub fn new(config: GeminiPollerConfig) -> Arc<Self> {
         Arc::new_cyclic(|weak: &Weak<Self>| {
-            let for_interval = weak.clone();
-            let for_refresh = weak.clone();
-            let polling = PollingLoop::builder(
-                move || for_interval.upgrade().and_then(|p| p.current_interval()),
-                move || {
-                    let weak = for_refresh.clone();
-                    async move {
-                        match weak.upgrade() {
-                            Some(poller) => poller.perform_refresh().await,
-                            None => PollOutcome::Skipped,
-                        }
-                    }
-                },
+            let polling = PollingLoop::builder_for(
+                weak,
+                Self::current_interval,
+                |poller: Arc<Self>| async move { poller.perform_refresh().await },
             )
             .clock(Arc::clone(&config.clock))
             .build();
@@ -100,7 +83,7 @@ impl GeminiUsagePoller {
                 poll_interval: config.poll_interval,
                 state: Mutex::new(State::default()),
                 bars: Mutex::new(bars),
-                refreshing: AtomicBool::new(false),
+                refreshing: RefreshFlag::default(),
                 menu_open: AtomicBool::new(false),
                 polling,
             }
@@ -133,10 +116,12 @@ impl GeminiUsagePoller {
     /// One refresh attempt. Skips when the provider is disabled or a refresh
     /// is already running.
     pub async fn perform_refresh(&self) -> PollOutcome {
-        if !(self.is_enabled)() || self.refreshing.swap(true, Ordering::SeqCst) {
+        if !(self.is_enabled)() {
             return PollOutcome::Skipped;
         }
-        let _guard = RefreshGuard(&self.refreshing);
+        let Some(_guard) = self.refreshing.try_begin() else {
+            return PollOutcome::Skipped;
+        };
         let fetched = self.source.fetch().await;
         let now = self.clock.now();
         let parsed = fetched

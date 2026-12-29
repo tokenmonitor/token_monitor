@@ -14,6 +14,9 @@
 //! sleep calls [`PollingLoop::pause`] and [`PollingLoop::resume`] (the "wake
 //! gate").
 //!
+//! A poller holds a [`RefreshFlag`] and builds its loop with
+//! [`PollingLoop::builder_for`].
+//!
 //! [`ProviderRefresh::run`] is the fetch / stale-session / error step every
 //! provider shares, producing the [`PollOutcome`].
 //!
@@ -44,6 +47,7 @@ mod backoff;
 mod outcome;
 mod polling_loop;
 mod refresh;
+mod refresh_flag;
 mod time;
 
 pub mod testing;
@@ -52,4 +56,5 @@ pub use backoff::BackoffTimer;
 pub use outcome::{PollOutcome, RefreshError};
 pub use polling_loop::{PollingLoop, PollingLoopBuilder};
 pub use refresh::ProviderRefresh;
+pub use refresh_flag::{RefreshFlag, RefreshGuard};
 pub use time::{JitterSource, RandomJitter, Sleeper, TokioSleeper};

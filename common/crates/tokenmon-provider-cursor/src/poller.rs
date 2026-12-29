@@ -22,7 +22,7 @@ use std::time::Duration;
 use tokenmon_core::storage::tokens::TokenHistory;
 
 use chrono::{DateTime, NaiveDate, Utc};
-use tokenmon_core::polling::{PollOutcome, PollingLoop, ProviderRefresh};
+use tokenmon_core::polling::{PollOutcome, PollingLoop, ProviderRefresh, RefreshFlag};
 use tokenmon_core::storage::{DailyQuotaDeltaStore, QuotaWindow};
 use tokenmon_core::usage::attaching_tokens;
 use tokenmon_core::usage::{Calendar, DailyBudgetDay, DailyTokenUsage, WeekOffset};
@@ -122,15 +122,6 @@ fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-/// Clears `refreshing` when a refresh ends, however it ends.
-struct RefreshGuard<'a>(&'a AtomicBool);
-
-impl Drop for RefreshGuard<'_> {
-    fn drop(&mut self) {
-        self.0.store(false, Ordering::SeqCst);
-    }
-}
-
 struct SessionEvents(Weak<CursorUsagePoller>);
 
 impl AuthEventListener for SessionEvents {
@@ -156,7 +147,7 @@ pub struct CursorUsagePoller {
     is_enabled: Arc<dyn Fn() -> bool + Send + Sync>,
     poll_interval: Arc<dyn Fn(bool) -> Option<Duration> + Send + Sync>,
     state: Mutex<State>,
-    refreshing: AtomicBool,
+    refreshing: RefreshFlag,
     menu_open: AtomicBool,
     polling: Arc<PollingLoop>,
 }
@@ -177,19 +168,10 @@ impl CursorUsagePoller {
     /// Outside a tokio runtime (the loop spawns its waits on it).
     pub fn new(config: CursorPollerConfig) -> Arc<Self> {
         let poller = Arc::new_cyclic(|weak: &Weak<Self>| {
-            let for_interval = weak.clone();
-            let for_refresh = weak.clone();
-            let polling = PollingLoop::builder(
-                move || for_interval.upgrade().and_then(|p| p.current_interval()),
-                move || {
-                    let weak = for_refresh.clone();
-                    async move {
-                        match weak.upgrade() {
-                            Some(poller) => poller.perform_refresh().await,
-                            None => PollOutcome::Skipped,
-                        }
-                    }
-                },
+            let polling = PollingLoop::builder_for(
+                weak,
+                Self::current_interval,
+                |poller: Arc<Self>| async move { poller.perform_refresh().await },
             )
             .clock(Arc::clone(&config.clock))
             .build();
@@ -203,7 +185,7 @@ impl CursorUsagePoller {
                 is_enabled: config.is_enabled,
                 poll_interval: config.poll_interval,
                 state: Mutex::new(State::default()),
-                refreshing: AtomicBool::new(false),
+                refreshing: RefreshFlag::default(),
                 menu_open: AtomicBool::new(false),
                 polling,
             }
@@ -241,7 +223,7 @@ impl CursorUsagePoller {
 
     /// Whether a refresh is in flight.
     pub fn is_refreshing(&self) -> bool {
-        self.refreshing.load(Ordering::SeqCst)
+        self.refreshing.is_refreshing()
     }
 
     /// Whether the menu is open.
@@ -299,10 +281,12 @@ impl CursorUsagePoller {
     /// Skips when the provider is disabled or a refresh is running. Without a
     /// cookie it flags `needs_sign_in` and skips.
     pub async fn perform_refresh(&self) -> PollOutcome {
-        if !(self.is_enabled)() || self.refreshing.swap(true, Ordering::SeqCst) {
+        if !(self.is_enabled)() {
             return PollOutcome::Skipped;
         }
-        let _guard = RefreshGuard(&self.refreshing);
+        let Some(_guard) = self.refreshing.try_begin() else {
+            return PollOutcome::Skipped;
+        };
         let Some(cookie) = self.session.cookie_header().filter(|c| !c.is_empty()) else {
             self.session.set_needs_sign_in(true);
             let mut state = lock(&self.state);

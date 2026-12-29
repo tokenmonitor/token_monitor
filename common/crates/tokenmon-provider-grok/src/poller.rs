@@ -9,6 +9,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use chrono::{DateTime, Utc};
+use tokenmon_core::polling::RefreshFlag;
 use tokenmon_core::usage::SavedResets;
 use tokenmon_core::{
     AuthEvent, AuthEventListener, AuthSession, BoxFuture, Clock, ProviderError,
@@ -84,21 +85,12 @@ pub struct GrokUsagePoller {
     saved_resets_fetcher: Option<Arc<dyn GrokSavedResetsFetch>>,
     hourly: Option<Arc<dyn HourlySink>>,
     enabled: AtomicBool,
-    refreshing: AtomicBool,
+    refreshing: RefreshFlag,
     state: Arc<Mutex<State>>,
 }
 
 fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
-}
-
-/// Clears the refreshing flag when the refresh ends or is dropped.
-struct RefreshGuard<'a>(&'a AtomicBool);
-
-impl Drop for RefreshGuard<'_> {
-    fn drop(&mut self) {
-        self.0.store(false, Ordering::SeqCst);
-    }
 }
 
 impl GrokUsagePoller {
@@ -118,7 +110,7 @@ impl GrokUsagePoller {
             saved_resets_fetcher: None,
             hourly,
             enabled: AtomicBool::new(true),
-            refreshing: AtomicBool::new(false),
+            refreshing: RefreshFlag::default(),
             state: Arc::new(Mutex::new(State::default())),
         };
         let email = poller.auth.state().account_email;
@@ -155,10 +147,12 @@ impl GrokUsagePoller {
     /// (`Unauthorized`/`NotSignedIn`) counts toward invalidating the session.
     /// Dropping the returned future cancels the fetch without recording an error.
     pub async fn perform_refresh(&self) -> RefreshOutcome {
-        if !self.enabled.load(Ordering::SeqCst) || self.refreshing.swap(true, Ordering::SeqCst) {
+        if !self.enabled.load(Ordering::SeqCst) {
             return RefreshOutcome::Skipped;
         }
-        let _guard = RefreshGuard(&self.refreshing);
+        let Some(_guard) = self.refreshing.try_begin() else {
+            return RefreshOutcome::Skipped;
+        };
         let session = self.auth.state();
         let cookie = self.auth.cookie_header();
         let Some(cookie) = cookie.filter(|_| session.is_signed_in && !session.needs_sign_in) else {

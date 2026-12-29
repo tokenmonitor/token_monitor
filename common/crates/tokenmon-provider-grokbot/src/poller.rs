@@ -14,7 +14,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError, Weak};
 use std::time::Duration;
 
 use chrono::{DateTime, Utc};
-use tokenmon_core::polling::{PollOutcome, PollingLoop, ProviderRefresh};
+use tokenmon_core::polling::{PollOutcome, PollingLoop, ProviderRefresh, RefreshFlag};
 use tokenmon_core::usage::{DailyBudgetDay, WeekOffset};
 use tokenmon_core::{
     AuthEvent, AuthEventListener, BoxFuture, Clock, ProviderAuthSession, ProviderError,
@@ -105,15 +105,6 @@ struct Status {
     last_refreshed_at: Option<DateTime<Utc>>,
 }
 
-/// Clears `refreshing` when a refresh ends, however it ends.
-struct RefreshGuard<'a>(&'a AtomicBool);
-
-impl Drop for RefreshGuard<'_> {
-    fn drop(&mut self) {
-        self.0.store(false, Ordering::SeqCst);
-    }
-}
-
 fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(PoisonError::into_inner)
 }
@@ -156,7 +147,7 @@ pub struct GrokbotUsagePoller {
     is_enabled: Arc<dyn Fn() -> bool + Send + Sync>,
     poll_interval: Arc<dyn Fn(bool) -> Option<Duration> + Send + Sync>,
     status: Mutex<Status>,
-    refreshing: AtomicBool,
+    refreshing: RefreshFlag,
     /// The account is known to share no pool, whatever snapshot is held.
     no_pool: AtomicBool,
     menu_open: AtomicBool,
@@ -174,19 +165,10 @@ impl GrokbotUsagePoller {
     /// Outside a tokio runtime (the loop spawns its waits on it).
     pub fn new(config: GrokbotPollerConfig) -> Arc<Self> {
         let poller = Arc::new_cyclic(|weak: &Weak<Self>| {
-            let for_interval = weak.clone();
-            let for_refresh = weak.clone();
-            let polling = PollingLoop::builder(
-                move || for_interval.upgrade().and_then(|p| p.current_interval()),
-                move || {
-                    let weak = for_refresh.clone();
-                    async move {
-                        match weak.upgrade() {
-                            Some(poller) => poller.perform_refresh().await,
-                            None => PollOutcome::Skipped,
-                        }
-                    }
-                },
+            let polling = PollingLoop::builder_for(
+                weak,
+                Self::current_interval,
+                |poller: Arc<Self>| async move { poller.perform_refresh().await },
             )
             .clock(Arc::clone(&config.clock))
             .build();
@@ -200,7 +182,7 @@ impl GrokbotUsagePoller {
                 is_enabled: config.is_enabled,
                 poll_interval: config.poll_interval,
                 status: Mutex::new(Status::default()),
-                refreshing: AtomicBool::new(false),
+                refreshing: RefreshFlag::default(),
                 no_pool: AtomicBool::new(false),
                 menu_open: AtomicBool::new(false),
                 polling,
@@ -250,7 +232,7 @@ impl GrokbotUsagePoller {
 
     /// Whether a refresh is in flight.
     pub fn is_refreshing(&self) -> bool {
-        self.refreshing.load(Ordering::SeqCst)
+        self.refreshing.is_refreshing()
     }
 
     /// Whether the menu is open.
@@ -267,10 +249,12 @@ impl GrokbotUsagePoller {
     /// Skips when the provider is disabled or a refresh is running. Without a
     /// cookie it flags `needs_sign_in` and skips.
     pub async fn perform_refresh(&self) -> PollOutcome {
-        if !(self.is_enabled)() || self.refreshing.swap(true, Ordering::SeqCst) {
+        if !(self.is_enabled)() {
             return PollOutcome::Skipped;
         }
-        let _guard = RefreshGuard(&self.refreshing);
+        let Some(_guard) = self.refreshing.try_begin() else {
+            return PollOutcome::Skipped;
+        };
         let Some(cookie) = self.session.cookie_header().filter(|c| !c.is_empty()) else {
             self.session.set_needs_sign_in(true);
             let no_snapshot = lock(&self.publisher).snapshot().is_none();
