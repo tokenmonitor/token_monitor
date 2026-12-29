@@ -505,7 +505,7 @@ Per-provider configs (owned by provider slices; listed for completeness):
 
 | Session | title | subtitle | start URL | return delay |
 |---|---|---|---|---|
-| Grok | Sign in to Grok | Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com. | `https://accounts.x.ai/sign-in?redirect=https%3A%2F%2Fgrok.com%2F%3F_s%3Dusage` | 1.5 s |
+| Grok | Sign in to Grok | Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com. | `https://grok.com/sign-in?return_to=%2F%3F_s%3Dusage` | 1.5 s |
 | Cursor | Sign in to Cursor | Sign in to your Cursor account. This window finishes on its own once you reach the dashboard. | `https://cursor.com/dashboard/usage` | 0.8 s |
 | Claude | Sign in to Claude | Sign in to your Claude account. This window finishes on its own once you return to claude.ai. | `https://claude.ai/new` | 0.8 s |
 | ChatGPT | Sign in to ChatGPT | Sign in to your ChatGPT account. This window finishes on its own once you return to chatgpt.com. | `https://chatgpt.com/` | 0.8 s |
