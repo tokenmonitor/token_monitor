@@ -1,3 +1,9 @@
+TokenMon v1.17.1 2026-12-29
+ - fix:signing in to Grok no longer stops at "Completing sign-in"; the window now opens the sites xAI lists for sign-in, for Grok and for Grok Build
+ - fix:the sign-in window now opens Google, Apple and GitHub for Grok, and Google and GitHub for OpenCode
+ - new:when the sign-in window can't open a site, it names it
+ - new:on The X Subscription, the combined Grok tab and Grok Chat show a sign-in button while grok.com is signed out, which each product's share needs
+
 TokenMon v1.17.0 2026-12-27
  - fix:on macOS, clicking "Update available" installs the update in the app again; the download page opens only if the install fails
  - new:for The X Subscription, where Grok, Grok Bot and Grok Build draw on one weekly limit: a combined Grok tab shows the pool, its Daily Budget and this month's spend and tokens for all three, and Grok Chat, Grok Bot and Grok Build can each have a tab of their own. Settings has a switch for each tab and menu bar graph, and the usage alert watches the pool once
