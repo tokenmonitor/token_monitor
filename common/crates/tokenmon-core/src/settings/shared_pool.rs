@@ -153,11 +153,6 @@ impl Settings {
         pool_provider_name(p, self.shared_pool)
     }
 
-    /// The colour of `p`'s own tab and menu-bar graph.
-    pub fn provider_accent(&self, p: ProviderId) -> Srgb {
-        pool_provider_accent(p, self.shared_pool)
-    }
-
     /// Whether the user has the alert switched on for `p`, whether or not alerts
     /// are enabled at all.
     pub fn alert_chosen(&self, p: ProviderId) -> bool {

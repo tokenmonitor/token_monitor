@@ -3,7 +3,7 @@
 //! Owner: ws-tray. Source: spec 04 section 2.7 (Windows tray mapping).
 //!
 //! Everything here is a pure function of its inputs; the `tray-icon` crate
-//! wiring (and the registry read behind [`TaskbarThemeSource`]) belongs to
+//! wiring (and the registry read of the taskbar theme) belongs to
 //! ws-app. The pipeline is:
 //!
 //! 1. [`TrayContent::from_inputs`] decides what to draw.
@@ -26,7 +26,7 @@ pub use glyphs::{draw_logo, fill_rrect};
 pub use mark::{decode_ico_frame, mark_rgba};
 pub use menu::{MenuAction, MenuEntry, MenuInputs, build_menu};
 pub use render::{TrayBitmap, TrayIconRequest, TrayIconSize, render_tray_icon};
-pub use theme::{FixedThemeSource, TaskbarTheme, TaskbarThemeSource};
+pub use theme::TaskbarTheme;
 pub use tooltip::{
     TOOLTIP_MAX_UTF16, TOOLTIP_TITLE, TooltipEntry, build_tooltip, encode_tip_utf16,
     tooltip_for_content, tooltip_with_title,

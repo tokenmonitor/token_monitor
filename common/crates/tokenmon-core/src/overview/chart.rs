@@ -14,12 +14,6 @@ use crate::provider::{ProviderId, Srgb};
 pub const TRACK_HEIGHT: f64 = 68.0;
 /// Width of a bar stem in points.
 pub const STEM_WIDTH: f64 = 12.0;
-/// Corner radius of a bar in points.
-pub const CORNER_RADIUS: f64 = 5.0;
-/// Height of the axis label row; the chart frame is `TRACK_HEIGHT + AXIS_HEIGHT`.
-pub const AXIS_HEIGHT: f64 = 19.0;
-/// Height of the capsule drawn for an hour without activity.
-pub const EMPTY_CAPSULE_HEIGHT: f64 = 2.0;
 /// Smallest bar height for an hour with activity.
 pub const MIN_BAR_HEIGHT: f64 = 3.0;
 /// Smallest visible slice height.

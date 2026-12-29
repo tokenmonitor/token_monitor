@@ -19,11 +19,10 @@ pub mod series;
 pub mod usage;
 
 pub use chart::{
-    AXIS_HEIGHT, AxisLabel, BarModel, CORNER_RADIUS, ChartModel, EMPTY_CAPSULE_HEIGHT, LegendEntry,
-    STEM_WIDTH, SliceModel, TRACK_HEIGHT, axis_hours, axis_label_text, bar_height, can_go_back,
-    day_for_offset, day_title, empty_message, midnight_schedule, next_offset, previous_offset,
-    segment_heights, series_color, series_legend_title, series_title, show_navigation,
-    tooltip_text, visible_hours,
+    AxisLabel, BarModel, ChartModel, LegendEntry, STEM_WIDTH, SliceModel, TRACK_HEIGHT, axis_hours,
+    axis_label_text, bar_height, can_go_back, day_for_offset, day_title, empty_message,
+    midnight_schedule, next_offset, previous_offset, segment_heights, series_color,
+    series_legend_title, series_title, show_navigation, tooltip_text, visible_hours,
 };
 pub use history::{OverviewHistory, RETENTION_DAYS};
 pub use series::{

@@ -12,8 +12,7 @@ use std::collections::HashSet;
 use common::utc;
 use tokenmon_core::net::Domain;
 use tokenmon_provider_grok::auth::{
-    CookieRecord, auth_config, is_auth_host, is_grok_domain, is_preferred_session_cookie,
-    is_return_page, select_session_cookies,
+    auth_config, is_auth_host, is_grok_domain, is_preferred_session_cookie, is_return_page,
 };
 use tokenmon_provider_grok::models::{
     ProductCatalog, ProductColor, ProductUsage, WeeklyUsageSnapshot, clamp_percent, fill_fraction,
@@ -260,39 +259,6 @@ fn test_grok_return_page_rejects_lookalike_host() {
     assert!(!is_return_page("not a url"));
 }
 
-fn cookie(name: &str, domain: &str) -> CookieRecord {
-    CookieRecord {
-        name: name.to_owned(),
-        value: format!("{name}-v"),
-        domain: domain.to_owned(),
-    }
-}
-
-/// Only the grok.com session cookie is persisted; X session cookies and
-/// trackers in the same jar are dropped.
-#[test]
-fn test_grok_policy_drops_x_session_cookies() {
-    let jar = [
-        cookie("sso", "grok.com"),
-        cookie("auth_token", "x.com"),
-        cookie("ct0", "x.com"),
-        cookie("_ga", "grok.com"),
-    ];
-    assert_eq!(select_session_cookies(&jar).as_deref(), Some("sso=sso-v"));
-}
-
-/// A jar without `sso` / `sso-rw` captures nothing.
-#[test]
-fn test_grok_policy_without_session_cookie_captures_nothing() {
-    let jar = [
-        cookie("x-session-hint", "grok.com"),
-        cookie("_ga", "grok.com"),
-    ];
-    assert!(select_session_cookies(&jar).is_none());
-    let rw_only = [cookie("SSO-RW", "grok.com")];
-    assert!(select_session_cookies(&rw_only).is_some());
-}
-
 /// The `AuthConfig` carries the spec constants.
 #[test]
 fn test_auth_config_constants() {
@@ -302,18 +268,6 @@ fn test_auth_config_constants() {
     assert_eq!(cfg.max_attempts, 4);
     assert!(cfg.is_essential("sso") && cfg.is_essential("sso-rw") && !cfg.is_essential("_ga"));
     assert!(is_preferred_session_cookie("SSO") && is_preferred_session_cookie("sso-rw"));
-}
-
-/// Regression (#53): a jar with only `sso-rw` yields a stored cookie header.
-#[test]
-fn test_select_session_cookies_accepts_sso_rw_only() {
-    let jar = [CookieRecord {
-        name: "sso-rw".into(),
-        value: "rw".into(),
-        domain: ".grok.com".into(),
-    }];
-    assert_eq!(select_session_cookies(&jar).as_deref(), Some("sso-rw=rw"));
-    assert!(auth_config().is_preferred_session_cookie("SSO-RW"));
 }
 
 /// `testGrokIsWeekly`.

@@ -8,7 +8,8 @@ use tokenmon_core::{
     AuthSession, BrowserStateCleaner, Clock, ProviderAuthSession, ProviderId, SystemClock,
 };
 use tokenmon_platform::secrets::{FakeEncryptor, Vault};
-use tokenmon_platform::webauth::{FakeWebAuthHost, WebAuthHost};
+use tokenmon_platform::webauth::cookies::capture;
+use tokenmon_platform::webauth::{FakeWebAuthHost, WebAuthHost, WebCookie};
 
 struct Rig {
     _dir: tempfile::TempDir,
@@ -263,6 +264,46 @@ fn test_cursor_grok_dashboard_returns_only_after_a_sign_in_page() {
     assert_eq!(gate.note(&sign_in), GateEvent::AuthHost);
     assert_eq!(gate.note(&dashboard), GateEvent::ReturnPage);
     assert!(NavigationPolicy::from_config(&config).allows("https://grok.com/dashboard"));
+}
+
+/// The `Cookie` header Grok's window stores for a browser jar.
+fn grok_header(jar: &[(&str, &str)]) -> Option<String> {
+    let jar: Vec<WebCookie> = jar
+        .iter()
+        .map(|(name, domain)| WebCookie {
+            name: (*name).to_owned(),
+            value: format!("{name}-v"),
+            domain: (*domain).to_owned(),
+            path: "/".to_owned(),
+            http_only: true,
+            secure: true,
+            expires_unix: None,
+        })
+        .collect();
+    let policy = sign_in_config(ProviderId::Grok).expect("config").policy;
+    capture(&jar, &policy).map(|c| c.cookie_header)
+}
+
+/// Only the grok.com session cookie is stored; X session cookies and trackers
+/// in the same jar are dropped.
+#[test]
+fn test_grok_capture_drops_x_session_cookies() {
+    let jar = [
+        ("sso", "grok.com"),
+        ("auth_token", "x.com"),
+        ("ct0", "x.com"),
+        ("_ga", "grok.com"),
+    ];
+    assert_eq!(grok_header(&jar).as_deref(), Some("sso=sso-v"));
+}
+
+/// A jar needs `sso` or `sso-rw`, in any case; `sso-rw` alone is enough.
+#[test]
+fn test_grok_capture_needs_a_session_cookie() {
+    let jar = [("x-session-hint", "grok.com"), ("_ga", "grok.com")];
+    assert_eq!(grok_header(&jar), None);
+    let rw_only = [("SSO-RW", ".grok.com")];
+    assert_eq!(grok_header(&rw_only).as_deref(), Some("SSO-RW=SSO-RW-v"));
 }
 
 /// Cookies of the identity hosts are never captured with the session.

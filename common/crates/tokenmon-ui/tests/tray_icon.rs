@@ -407,11 +407,9 @@ fn test_size_nearest() {
     assert_eq!(TrayIconSize::nearest(36), TrayIconSize::Px40);
 }
 
-/// Theme source trait and registry-value mapping.
+/// Registry-value mapping of the taskbar theme.
 #[test]
-fn test_theme_source_and_registry_mapping() {
-    let src: &dyn TaskbarThemeSource = &FixedThemeSource(TaskbarTheme::Light);
-    assert_eq!(src.taskbar_theme(), TaskbarTheme::Light);
+fn test_theme_registry_mapping() {
     assert_eq!(
         TaskbarTheme::from_system_uses_light_theme(Some(7)),
         TaskbarTheme::Light
