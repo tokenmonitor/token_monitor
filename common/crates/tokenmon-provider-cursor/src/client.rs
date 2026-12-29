@@ -2,16 +2,15 @@
 //!
 //! [`CursorUsageClient::fetch_snapshot`] runs `usage-summary` and `auth/me`
 //! concurrently, then adds event-derived figures through the cache/ledger in
-//! [`crate::aggregate`]. [`CursorFetcher`] wraps it as a
-//! [`tokenmon_core::UsageFetcher`] bound to an auth session.
+//! [`crate::aggregate`].
 
 use std::collections::BTreeMap;
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 
 use chrono::{DateTime, NaiveDate, Utc};
 use serde_json::json;
 use tokenmon_core::usage::Calendar;
-use tokenmon_core::{AuthSession, Clock, ProviderError, ProviderErrorContext, UsageFetcher};
+use tokenmon_core::{Clock, ProviderError, ProviderErrorContext};
 
 use crate::aggregate::{
     CursorCacheEntry, CursorDayHourlyUsage, CursorEventAggregates, CursorEventCache,
@@ -234,79 +233,5 @@ impl CursorUsageClient {
             }
         }
         Ok((events, bot_events))
-    }
-}
-
-/// [`UsageFetcher`] for Cursor bound to a cookie session.
-///
-/// It keeps the last successful snapshot, and reports auth outcomes to the
-/// session (three strikes invalidate it, a success resets the counter).
-pub struct CursorFetcher {
-    client: CursorUsageClient,
-    session: Arc<dyn AuthSession>,
-    clock: Arc<dyn Clock>,
-    last: Mutex<Option<CursorFetchResult>>,
-}
-
-impl CursorFetcher {
-    /// Binds `client` to `session`.
-    pub fn new(
-        client: CursorUsageClient,
-        session: Arc<dyn AuthSession>,
-        clock: Arc<dyn Clock>,
-    ) -> Self {
-        Self {
-            client,
-            session,
-            clock,
-            last: Mutex::new(None),
-        }
-    }
-
-    /// The underlying client (for cache clearing on sign-out).
-    pub fn client(&self) -> &CursorUsageClient {
-        &self.client
-    }
-
-    /// The full last result, including hourly and weight data.
-    pub fn last_result(&self) -> Option<CursorFetchResult> {
-        self.last
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner)
-            .clone()
-    }
-}
-
-impl UsageFetcher for CursorFetcher {
-    type Snapshot = CursorSnapshot;
-
-    async fn fetch(&self) -> Result<CursorSnapshot, ProviderError> {
-        let cookie = self
-            .session
-            .cookie_header()
-            .filter(|c| !c.is_empty())
-            .ok_or(ProviderError::NotSignedIn(CTX))?;
-        match self.client.fetch_snapshot(&cookie, self.clock.now()).await {
-            Ok(result) => {
-                self.session.record_auth_success();
-                let snapshot = result.snapshot.clone();
-                *self
-                    .last
-                    .lock()
-                    .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(result);
-                Ok(snapshot)
-            }
-            Err(error) => {
-                if matches!(error, ProviderError::Unauthorized(_)) {
-                    self.session
-                        .record_auth_failure("Cursor rejected the session");
-                }
-                Err(error)
-            }
-        }
-    }
-
-    fn snapshot(&self) -> Option<CursorSnapshot> {
-        self.last_result().map(|r| r.snapshot)
     }
 }

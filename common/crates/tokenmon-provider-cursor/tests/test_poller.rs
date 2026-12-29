@@ -391,6 +391,16 @@ async fn test_cursor_current_unauthorized_invalidates_session_after_three() {
     );
 }
 
+/// A success resets the session's strike counter.
+#[tokio::test]
+async fn test_cursor_success_resets_strikes() {
+    let session = FakeSession::signed_in();
+    session.record_auth_failure("x");
+    let h = harness_with(session, true, None, |_| Ok(fetch_result(None)));
+    h.poller.refresh_now().await;
+    assert_eq!(h.session.snapshot_state().consecutive_auth_failures, 0);
+}
+
 /// A successful refresh publishes the snapshot, the bars and the label, and
 /// clears the sign-in flag.
 #[tokio::test]

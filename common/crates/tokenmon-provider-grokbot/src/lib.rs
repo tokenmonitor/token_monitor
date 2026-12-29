@@ -7,8 +7,7 @@
 //! * [`models`]: [`GrokbotSnapshot`] and [`GrokbotEntitlement`].
 //! * [`parse`]: [`parse_usage_status`], the untrusted-body parser.
 //! * [`breakdown`]: [`GrokbotUsageBreakdown`], the usage-by-source parser.
-//! * [`client`]: [`GrokbotUsageClient`] and the session-aware
-//!   [`GrokbotFetcher`].
+//! * [`client`]: the requests, in [`GrokbotUsageClient`].
 //! * [`poller`]: [`GrokbotUsagePoller`], the `ProviderUsagePoller` on core's
 //!   `PollingLoop` over the shared Cursor session.
 //! * [`publish`]: [`GrokbotPublisher`], the poller-side state: history stores,

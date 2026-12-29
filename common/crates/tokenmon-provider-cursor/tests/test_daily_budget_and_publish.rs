@@ -1,23 +1,17 @@
-//! Daily-budget blending, publish carry-over and the `UsageFetcher` binding
-//! of the Cursor poller.
+//! Daily-budget blending and publish carry-over of the Cursor poller.
 
-#![allow(clippy::unwrap_used)] // helpers and fakes outside `#[test]` fns
+#![allow(clippy::unwrap_used)] // helpers outside `#[test]` fns
 
 mod common;
 
 use std::collections::BTreeMap;
-use std::sync::{Arc, Mutex};
 
 use chrono::NaiveDate;
-use common::{at, harness};
-use tokenmon_core::{
-    AUTH_FAILURE_THRESHOLD, AuthEventListener, AuthSession, AuthSessionState, ManualClock,
-    ProviderError, ProviderErrorContext, SessionGeneration, UsageFetcher,
-};
+use common::at;
+use tokenmon_core::ManualClock;
 use tokenmon_provider_cursor::{
-    BlendInputs, CursorCostStats, CursorDayHourlyUsage, CursorFetchResult, CursorFetcher,
-    PreviousPublish, account_email_changed, blend_daily_budget, carry_over, cycle_length_days,
-    parse_summary,
+    BlendInputs, CursorCostStats, CursorDayHourlyUsage, CursorFetchResult, PreviousPublish,
+    account_email_changed, blend_daily_budget, carry_over, cycle_length_days, parse_summary,
 };
 
 fn day(m: u32, d: u32) -> NaiveDate {
@@ -254,86 +248,4 @@ fn test_cycle_length_and_account_email_rules() {
     assert!(account_email_changed(Some("a@b.c"), Some("x@y.z")));
     assert!(!account_email_changed(Some("a@b.c"), Some("a@b.c")));
     assert!(!account_email_changed(None, Some("a@b.c")));
-}
-
-/// Minimal session fake with the real three-strike state machine.
-struct FakeSession {
-    cookie: Option<String>,
-    state: Mutex<AuthSessionState>,
-}
-
-impl AuthSession for FakeSession {
-    fn cookie_header(&self) -> Option<String> {
-        self.cookie.clone()
-    }
-    fn state(&self) -> AuthSessionState {
-        self.state.lock().unwrap().clone()
-    }
-    fn record_auth_failure(&self, reason: &str) -> bool {
-        self.state.lock().unwrap().record_auth_failure(reason)
-    }
-    fn record_auth_success(&self) {
-        self.state.lock().unwrap().record_auth_success();
-    }
-    fn is_current(&self, generation: SessionGeneration) -> bool {
-        self.state.lock().unwrap().is_current(generation)
-    }
-    fn add_listener(&self, _: Arc<dyn AuthEventListener>) {}
-}
-
-fn session(cookie: Option<&str>) -> Arc<FakeSession> {
-    let mut state = AuthSessionState::default();
-    state.mark_signed_in(None);
-    Arc::new(FakeSession {
-        cookie: cookie.map(str::to_owned),
-        state: Mutex::new(state),
-    })
-}
-
-/// No cookie means NotSignedIn and no request.
-#[tokio::test]
-async fn test_fetcher_without_cookie_is_not_signed_in() {
-    let h = harness(at(2026, 8, 10, 12, 0), vec![]).await;
-    let clock = h.clock.clone();
-    let fetcher = CursorFetcher::new(h.client, session(None), clock);
-    let e = fetcher.fetch().await.unwrap_err();
-    assert_eq!(e, ProviderError::NotSignedIn(ProviderErrorContext::Cursor));
-    assert!(fetcher.snapshot().is_none());
-}
-
-/// A success is remembered and resets the strike counter.
-#[tokio::test]
-async fn test_fetcher_success_records_auth_success_and_keeps_snapshot() {
-    let h = harness(at(2026, 8, 10, 12, 0), vec![]).await;
-    let s = session(Some("WorkosCursorSessionToken=t"));
-    s.record_auth_failure("x");
-    let fetcher = CursorFetcher::new(h.client, s.clone(), h.clock.clone());
-    let snap = fetcher.fetch().await.unwrap();
-    assert_eq!(snap.used_percent, 5.0);
-    assert_eq!(fetcher.snapshot().unwrap(), snap);
-    assert_eq!(s.state().consecutive_auth_failures, 0);
-}
-
-/// Three consecutive rejections invalidate the session.
-#[tokio::test]
-async fn test_fetcher_current_unauthorized_invalidates_session_after_three() {
-    use wiremock::matchers::method;
-    use wiremock::{Mock, MockServer, ResponseTemplate};
-    let server = MockServer::start().await;
-    Mock::given(method("GET"))
-        .respond_with(ResponseTemplate::new(401))
-        .mount(&server)
-        .await;
-    let clock = Arc::new(ManualClock::new(at(2026, 8, 10, 12, 0)));
-    let client = tokenmon_provider_cursor::CursorUsageClient::new(
-        common::cursor_http(&server.uri()),
-        clock.clone(),
-    );
-    let s = session(Some("c=1"));
-    let fetcher = CursorFetcher::new(client, s.clone(), clock);
-    for _ in 0..AUTH_FAILURE_THRESHOLD {
-        assert!(fetcher.fetch().await.is_err());
-    }
-    assert!(s.state().needs_sign_in);
-    assert!(fetcher.snapshot().is_none());
 }

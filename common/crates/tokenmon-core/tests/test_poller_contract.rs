@@ -1,11 +1,11 @@
-//! Contract tests for the poller traits.
+//! Contract tests for the poller trait.
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 use chrono::{DateTime, Utc};
 use proptest::prelude::*;
-use tokenmon_core::{BoxFuture, ProviderError, ProviderId, ProviderUsagePoller, UsageFetcher};
+use tokenmon_core::{BoxFuture, ProviderError, ProviderId, ProviderUsagePoller};
 
 #[derive(Default)]
 struct Fake {
@@ -45,17 +45,6 @@ impl ProviderUsagePoller for Fake {
     fn clear_snapshot(&self) {}
 }
 
-impl UsageFetcher for Fake {
-    type Snapshot = u32;
-    #[allow(clippy::unused_async_trait_impl)]
-    async fn fetch(&self) -> Result<u32, ProviderError> {
-        Ok(7)
-    }
-    fn snapshot(&self) -> Option<u32> {
-        Some(7)
-    }
-}
-
 /// The poller trait is object-safe, so the app can hold a heterogeneous registry.
 #[test]
 fn test_poller_is_object_safe() {
@@ -63,21 +52,6 @@ fn test_poller_is_object_safe() {
     p.set_menu_open(true);
     assert_eq!(p.provider(), ProviderId::Claude);
     assert_eq!(p.headline_used_percent(), Some(42.0));
-}
-
-/// The typed fetcher half works with a native async fn and a snapshot type.
-#[test]
-fn test_fetcher_returns_snapshot() {
-    let f = Fake::default();
-    let fut = f.fetch();
-    let mut fut = std::pin::pin!(fut);
-    let waker = std::task::Waker::noop();
-    let mut cx = std::task::Context::from_waker(waker);
-    match fut.as_mut().poll(&mut cx) {
-        std::task::Poll::Ready(r) => assert_eq!(r.unwrap(), 7),
-        std::task::Poll::Pending => panic!("ready future expected"),
-    }
-    assert_eq!(f.snapshot(), Some(7));
 }
 
 fn any_provider() -> impl Strategy<Value = ProviderId> {
