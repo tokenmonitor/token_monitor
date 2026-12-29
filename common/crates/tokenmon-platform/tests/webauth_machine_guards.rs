@@ -283,8 +283,8 @@ fn test_status_text_priority() {
     assert_ne!(subtitle, m.status_text());
 }
 
-/// A refused page is named in the status text until another page finishes; a
-/// blank page put in its place does not clear it.
+/// A refused page is named in the status text until another page finishes or a
+/// popup opens or closes; a blank page put in its place does not clear it.
 #[test]
 fn test_refused_page_is_named_until_the_next_page() {
     let mut m = machine();
@@ -301,6 +301,18 @@ fn test_refused_page_is_named_until_the_next_page() {
     m.handle(finished("about:blank"));
     assert_eq!(m.status_text(), refused);
     m.handle(finished("https://claude.ai/login"));
+    assert_eq!(m.status_text(), subtitle);
+
+    let refused_page = || Input::NavigationRefused {
+        host: "idp.example".into(),
+    };
+    m.handle(refused_page());
+    m.handle(Input::PopupOpened);
+    let popup = m.status_text();
+    assert!(!popup.contains("idp.example"), "{popup}");
+    assert_ne!(popup, subtitle);
+    m.handle(refused_page());
+    m.handle(Input::PopupClosed);
     assert_eq!(m.status_text(), subtitle);
 }
 
