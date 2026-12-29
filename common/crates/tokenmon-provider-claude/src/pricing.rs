@@ -5,6 +5,7 @@
 //! input (1 hour).
 
 use crate::tokens::ModelTokens;
+use tokenmon_core::model_name;
 
 /// Date the table was last checked against Anthropic's price page.
 pub const RATES_VERIFIED_ON: &str = "2026-12-26";
@@ -113,8 +114,8 @@ pub fn cost(t: &ModelTokens, model_id: &str) -> Option<f64> {
 
 /// Display name of a Claude model id (`claude-opus-5-5` -> `Opus 5.5`).
 ///
-/// Uses the base id, strips a leading `claude-`, then applies the OpenCode
-/// model-naming rules (spec 03 section 3.9).
+/// Uses the base id, strips a leading `claude-`, then applies
+/// [`model_name::display_name`].
 ///
 /// # Examples
 ///
@@ -126,65 +127,5 @@ pub fn cost(t: &ModelTokens, model_id: &str) -> Option<f64> {
 pub fn display_name(model_id: &str) -> String {
     let base = base_model_id(model_id);
     let stripped = base.strip_prefix("claude-").unwrap_or(&base);
-    opencode_display(stripped)
-}
-
-fn brand(lower: &str) -> Option<&'static str> {
-    match lower {
-        "gpt" => Some("GPT"),
-        "glm" => Some("GLM"),
-        "minimax" => Some("MiniMax"),
-        "deepseek" => Some("DeepSeek"),
-        "mimo" => Some("MiMo"),
-        "hy3" => Some("HY3"),
-        _ => None,
-    }
-}
-
-fn is_numeric_word(s: &str) -> bool {
-    !s.is_empty() && s.chars().all(|c| c.is_ascii_digit() || c == '.')
-}
-
-fn capitalize_first(s: &str) -> String {
-    let mut chars = s.chars();
-    chars.next().map_or_else(String::new, |c| {
-        c.to_uppercase().collect::<String>() + chars.as_str()
-    })
-}
-
-/// `OpenCodeModelName.display` (spec 03 section 3.9). Private copy so this
-/// crate does not depend on the OpenCode crate.
-fn opencode_display(id: &str) -> String {
-    if id.to_lowercase().contains("muse-spark") {
-        return "Muse Spark".to_owned();
-    }
-    let words =
-        id.split('-')
-            .filter(|p| !p.is_empty())
-            .fold(Vec::<String>::new(), |mut words, part| {
-                let digits = part.bytes().all(|b| b.is_ascii_digit());
-                match words.last_mut() {
-                    Some(prev) if digits && is_numeric_word(prev) => {
-                        prev.push('.');
-                        prev.push_str(part);
-                    }
-                    Some(prev)
-                        if (prev == "GPT" || prev == "GLM")
-                            && part.chars().next().is_some_and(|c| c.is_ascii_digit()) =>
-                    {
-                        prev.push('-');
-                        prev.push_str(part);
-                    }
-                    _ => words.push(
-                        brand(&part.to_lowercase())
-                            .map_or_else(|| capitalize_first(part), str::to_owned),
-                    ),
-                }
-                words
-            });
-    if words.is_empty() {
-        id.to_owned()
-    } else {
-        words.join(" ")
-    }
+    model_name::display_name(stripped)
 }
