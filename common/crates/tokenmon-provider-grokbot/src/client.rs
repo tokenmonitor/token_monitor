@@ -1,15 +1,14 @@
 //! The Grokbot fetch pipeline (spec 02 sections 2.1 and 2.2).
 //!
-//! [`GrokbotUsageClient`] performs the one POST. [`GrokbotFetcher`] binds it
-//! to the **Cursor** cookie session: Grokbot rejections count against Cursor's
-//! three-strike counter, except a non-challenge 403, which is a transient
-//! "no access" error and never a strike.
+//! [`GrokbotUsageClient`] performs the requests with the **Cursor** cookie.
+//! A non-challenge 403 is a transient "no access" error, not a rejected
+//! session.
 
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 
 use chrono::{DateTime, Utc};
 use serde_json::json;
-use tokenmon_core::{AuthSession, Clock, ProviderError, ProviderErrorContext, UsageFetcher};
+use tokenmon_core::{Clock, ProviderError, ProviderErrorContext};
 use tokenmon_provider_cursor::CursorHttp;
 
 use crate::breakdown::GrokbotUsageBreakdown;
@@ -153,80 +152,4 @@ fn percent_decode(text: &str) -> Option<String> {
         }
     }
     String::from_utf8(out).ok()
-}
-
-/// [`UsageFetcher`] for Grokbot bound to the shared Cursor session.
-pub struct GrokbotFetcher {
-    client: GrokbotUsageClient,
-    session: Arc<dyn AuthSession>,
-    clock: Arc<dyn Clock>,
-    last: Mutex<Option<GrokbotSnapshot>>,
-}
-
-impl GrokbotFetcher {
-    /// Binds `client` to the Cursor `session`.
-    pub fn new(
-        client: GrokbotUsageClient,
-        session: Arc<dyn AuthSession>,
-        clock: Arc<dyn Clock>,
-    ) -> Self {
-        Self {
-            client,
-            session,
-            clock,
-            last: Mutex::new(None),
-        }
-    }
-
-    /// Forgets the last snapshot (sign-out). History stores are untouched.
-    pub fn clear_snapshot(&self) {
-        *self.lock() = None;
-    }
-
-    fn lock(&self) -> std::sync::MutexGuard<'_, Option<GrokbotSnapshot>> {
-        self.last
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner)
-    }
-}
-
-impl UsageFetcher for GrokbotFetcher {
-    type Snapshot = GrokbotSnapshot;
-
-    async fn fetch(&self) -> Result<GrokbotSnapshot, ProviderError> {
-        let cookie = self
-            .session
-            .cookie_header()
-            .filter(|c| !c.is_empty())
-            .ok_or(ProviderError::NotSignedIn(CTX))?;
-        // The generation guard: a 401 that arrives after the user signed out
-        // and in again belongs to the old cookie and must not strike the new
-        // session.
-        let state = self.session.state();
-        let generation = state.session_generation;
-        let result = self
-            .client
-            .fetch_usage_status(&cookie, state.account_email.as_deref(), self.clock.now())
-            .await;
-        match result {
-            Ok(snapshot) => {
-                self.session.record_auth_success();
-                *self.lock() = Some(snapshot.clone());
-                Ok(snapshot)
-            }
-            Err(error) => {
-                if matches!(error, ProviderError::Unauthorized(_))
-                    && self.session.is_current(generation)
-                {
-                    self.session
-                        .record_auth_failure("Cursor rejected the session");
-                }
-                Err(error)
-            }
-        }
-    }
-
-    fn snapshot(&self) -> Option<GrokbotSnapshot> {
-        self.lock().clone()
-    }
 }

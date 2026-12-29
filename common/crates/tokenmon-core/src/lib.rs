@@ -4,7 +4,7 @@
 //! contracts every other crate codes against:
 //!
 //! * [`provider`]: [`ProviderId`], accent colors, ordering, and the
-//!   [`ProviderUsagePoller`] traits.
+//!   [`ProviderUsagePoller`] trait.
 //! * [`auth`]: [`CredentialStore`], [`AuthConfig`], session state and events.
 //! * [`clock`]: the injectable [`Clock`].
 //! * [`net`]: [`UsageError`] / [`ProviderError`] (and, later, the HTTP wrapper).
@@ -43,5 +43,5 @@ pub use clock::{Clock, FixedClock, ManualClock, SystemClock};
 pub use net::error::{ProviderError, ProviderErrorContext, UsageError};
 pub use provider::{
     BoxFuture, ParseProviderIdError, PollIntervalInputs, ProviderId, ProviderUsagePoller, Srgb,
-    UsageFetcher, select_poll_interval,
+    select_poll_interval,
 };

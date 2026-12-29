@@ -434,8 +434,7 @@ macro_rules! delegate_polling_lifecycle {
 ///
 /// The app holds `Arc<dyn ProviderUsagePoller>` per provider for menu-open
 /// refresh, headline percentages, alerts and wake handling. Implementations
-/// use interior mutability and are shared across tasks. Snapshot access is on
-/// [`UsageFetcher`], which carries the snapshot type.
+/// use interior mutability and are shared across tasks.
 pub trait ProviderUsagePoller: Send + Sync {
     /// Which provider this poller serves.
     fn provider(&self) -> ProviderId;
@@ -483,21 +482,4 @@ pub trait ProviderUsagePoller: Send + Sync {
 
     /// Drops the displayed snapshot but keeps history (sign-out, reset).
     fn clear_snapshot(&self);
-}
-
-/// The typed fetch half of a poller: one network round trip producing a
-/// provider-specific snapshot.
-///
-/// Implemented by each provider's client; the poller wraps it with state,
-/// the polling loop and error recording.
-pub trait UsageFetcher: Send + Sync {
-    /// Provider-specific immutable snapshot (for example Grok pools or Claude
-    /// windows).
-    type Snapshot: Clone + Send + Sync + 'static;
-
-    /// Fetches a fresh snapshot.
-    fn fetch(&self) -> impl Future<Output = Result<Self::Snapshot, ProviderError>> + Send;
-
-    /// The most recent successful snapshot, if any.
-    fn snapshot(&self) -> Option<Self::Snapshot>;
 }
