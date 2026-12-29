@@ -31,7 +31,7 @@ When the flow returns to the provider's own page, `WebKitCookieCapture` reads th
 
 Hosts that only take part in sign-in, such as `accounts.spacexsi.com` / `x.com` for Grok or GitHub / Google for Cursor and OpenCode, are allowed to load in the sign-in view but their cookies are never captured. Any other page is refused, and the window names the refused host.
 
-Grok and Cursor share one xAI account page, so both windows allow the same hosts (`XAI_SIGN_IN_HOSTS` in `tokenmon-core`): `accounts.x.ai` and `accounts.spacexsi.com` serve the page, `auth.x.ai`, `auth.spacexsi.com`, `auth.grok.com` and `auth.cursor.com` set its cookies, and Google, Apple, GitHub and X are its sign-in buttons. An email shown for the account comes from the provider's API or a plausible email-shaped cookie value; nothing else is inferred.
+Grok and Cursor share one xAI account page, so both windows allow the same hosts (`XAI_SIGN_IN_HOSTS` in `tokenmon-core`): `accounts.x.ai` and `accounts.spacexsi.com` serve the page, `auth.x.ai`, `auth.spacexsi.com`, `auth.grok.com`, `auth.cursor.com`, `auth.grokusercontent.com` and `auth.grokipedia.com` set its cookies, and Google, Apple, GitHub and X are its sign-in buttons. xAI publishes [the domains its sign-in needs](https://grok.com/help/troubleshooting/sign-in-domains); of `grokusercontent.com`, which serves user-generated content, only the `auth.` host is allowed. An email shown for the account comes from the provider's API or a plausible email-shaped cookie value; nothing else is inferred.
 
 ChatGPT's session cookie rolls: `/api/auth/session` returns a renewed `Set-Cookie`, which `applyRefreshedCookies` folds back into the stored header (only for essential cookies; a renewed chunk replaces the whole chunk family).
 

@@ -5,15 +5,20 @@
 /// Grok and Cursor share one xAI account page. It is served from
 /// `accounts.x.ai` and `accounts.spacexsi.com`, offers the Google, Apple,
 /// GitHub and X buttons, and finishes by visiting a `/set-cookie` page on each
-/// product's `auth.` host, whichever product the sign-in started from.
-/// Refusing any of these leaves the page waiting without an error.
-pub const XAI_SIGN_IN_HOSTS: [&str; 12] = [
+/// product's `auth.` host, whichever product the sign-in started from. Those
+/// include `auth.grokusercontent.com` and `auth.grokipedia.com`, listed in
+/// xAI's <https://grok.com/help/troubleshooting/sign-in-domains>. Only the
+/// `auth.` host is named there: `grokusercontent.com` serves user-generated
+/// content. Refusing any of these hosts leaves the page waiting.
+pub const XAI_SIGN_IN_HOSTS: [&str; 14] = [
     "accounts.x.ai",
     "auth.x.ai",
     "accounts.spacexsi.com",
     "auth.spacexsi.com",
     "auth.grok.com",
     "auth.cursor.com",
+    "auth.grokusercontent.com",
+    "auth.grokipedia.com",
     "accounts.google.com",
     "appleid.apple.com",
     "idmsa.apple.com",
