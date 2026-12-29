@@ -10,7 +10,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use chrono::FixedOffset;
+use chrono::{FixedOffset, Utc};
 use slint::Window;
 use tokenmon_app::app::{App, AppInputs};
 use tokenmon_app::overview::OverviewStore;
@@ -18,7 +18,9 @@ use tokenmon_app::panel::Action;
 use tokenmon_app::panel_host::PARK_SETTLE;
 use tokenmon_app::settings_host::{AppHost, AppSettingsBackend, HostParts};
 use tokenmon_app::testing::RefusingInstaller;
-use tokenmon_app::tray::{ClickAction, MenuCommand, PRESS_FOCUS_WINDOW, Rect};
+use tokenmon_app::tray::{
+    ClickAction, MenuCommand, PRESS_FOCUS_WINDOW, Rect, TrayData, context_menu,
+};
 use tokenmon_app::updates::UpdateService;
 use tokenmon_core::alerts::RecordingNotifier;
 use tokenmon_core::storage::AppPaths;
@@ -33,11 +35,13 @@ use tokenmon_platform::webauth::FakeWebAuthHost;
 use tokenmon_provider_opencode::db::DataDirEnv;
 use tokenmon_shell::panel_window::PanelWindow;
 use tokenmon_shell::platform::ShellPlatform;
+use tokenmon_shell::tick::{TICK, Ticker};
 use tokenmon_shell::ui::{
     SHOW_REQUEST, Ui, UiParts, WindowSignal, current, window_signal, with_ui,
 };
 use tokenmon_ui::settings::bind::SettingsWindow;
 use tokenmon_ui::settings::{NativeSaveDialog, SettingsViewModel};
+use tokenmon_ui::tray_icon::MenuEntry;
 
 /// A desktop that records each call and answers as the test sets it.
 #[derive(Default)]
@@ -47,6 +51,7 @@ struct FakeDesktop {
     place_after_raise: Cell<bool>,
     raise_after_restyle: Cell<bool>,
     yes: Cell<bool>,
+    show_after_tick: Cell<bool>,
 }
 
 impl FakeDesktop {
@@ -101,6 +106,25 @@ impl ShellPlatform for FakeDesktop {
 
     fn prepare_settings(&self, _window: &SettingsWindow) {
         self.note("prepare_settings");
+    }
+
+    fn refresh_tray(&self, data: &TrayData<'_>, anchor: Option<Rect>, theme: AppTheme) {
+        self.note(format!(
+            "tray anchor={} {theme:?} dock={}",
+            anchor.is_some(),
+            data.settings.show_in_dock
+        ));
+    }
+
+    fn set_tray_menu(&self, entries: &[MenuEntry]) {
+        self.note(format!("menu {}", entries.len()));
+    }
+
+    fn after_tick(&self, show: &dyn Fn()) {
+        self.note("after_tick");
+        if self.show_after_tick.replace(false) {
+            show();
+        }
     }
 
     fn confirm(&self, question: &str) -> bool {
@@ -515,4 +539,82 @@ fn test_native_window_events_become_shell_signals() {
         Some(WindowSignal::Resized)
     );
     assert_eq!(window_signal(&WindowEvent::CloseRequested), None);
+}
+
+/// The menu the tray shows for the settings as they are.
+fn menu(f: &Fixture) -> Vec<MenuEntry> {
+    context_menu(&f.ui.app.settings.snapshot())
+}
+
+#[test]
+fn test_a_tick_redraws_the_tray_and_keeps_the_panel_live() {
+    let f = fixture();
+    f.ui.app.settings.set_show_in_dock(false);
+    let mut ticker = Ticker::new(menu(&f), Utc::now());
+    ticker.tick(&f.ui);
+    assert_eq!(
+        f.desktop.take(),
+        ["tray anchor=false Light dock=false", "after_tick"]
+    );
+    // The tray is drawn with the theme on screen, before the next one is read.
+    f.ui.show_tab(ProviderId::Claude);
+    f.ui.perform(Action::OpenSettings);
+    f.ui.show_selected();
+    common::run_posted();
+    f.desktop.take();
+    f.desktop.dark.set(true);
+    ticker.tick(&f.ui);
+    let calls = f.desktop.take();
+    assert_eq!(calls[0], "tray anchor=false Light dock=false");
+    assert_eq!(calls[1], "theme Dark settings=true");
+    assert!(f.ui.is_panel_visible());
+}
+
+#[test]
+fn test_a_tick_swaps_the_menu_only_when_it_changed() {
+    let f = fixture();
+    let mut ticker = Ticker::new(Vec::new(), Utc::now());
+    ticker.tick(&f.ui);
+    assert_eq!(FakeDesktop::count(&f.desktop.take(), "menu"), 1);
+    ticker.tick(&f.ui);
+    assert_eq!(FakeDesktop::count(&f.desktop.take(), "menu"), 0);
+}
+
+#[test]
+fn test_a_new_day_returns_the_panels_to_the_current_period() {
+    let f = fixture();
+    f.ui.show_tab(ProviderId::Claude);
+    panel(&f).component().invoke_close_panel();
+    let claude = ProviderId::Claude;
+    f.ui.state.borrow_mut().handle(
+        &tokenmon_ui::panels::events::PanelEvent::PreviousPeriod(claude),
+        &[],
+        &[],
+    );
+    assert_eq!(f.ui.state.borrow().offset(claude), -1);
+    let mut ticker = Ticker::new(menu(&f), Utc::now());
+    ticker.tick(&f.ui);
+    assert_eq!(f.ui.state.borrow().offset(claude), -1);
+    let mut stale = Ticker::new(menu(&f), Utc::now() - chrono::Duration::days(2));
+    stale.tick(&f.ui);
+    assert_eq!(f.ui.state.borrow().offset(claude), 0);
+}
+
+#[test]
+fn test_the_desktop_can_ask_for_the_panel_after_a_tick() {
+    let f = fixture();
+    let mut ticker = Ticker::new(menu(&f), Utc::now());
+    f.desktop.show_after_tick.set(true);
+    ticker.tick(&f.ui);
+    assert!(f.ui.is_panel_visible());
+}
+
+#[test]
+fn test_ticking_runs_on_its_own() {
+    let f = fixture();
+    f.ui.start_ticking(menu(&f));
+    f.desktop.take();
+    std::thread::sleep(TICK + Duration::from_millis(100));
+    common::run_posted();
+    assert_eq!(FakeDesktop::count(&f.desktop.take(), "after_tick"), 1);
 }
