@@ -1559,3 +1559,9 @@ msgstr "{} tháng này"
 
 msgid "Download, verify, and install TokenMon {}"
 msgstr "Tải xuống, xác minh và cài đặt TokenMon {}"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Đăng nhập {} để xem tỷ lệ của từng sản phẩm."
+
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Cửa sổ này không thể mở {}. Nếu quá trình đăng nhập dừng ở đây, hãy thử tùy chọn đăng nhập khác."

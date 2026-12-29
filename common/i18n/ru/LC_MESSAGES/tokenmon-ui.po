@@ -1559,3 +1559,9 @@ msgstr "{} за этот месяц"
 
 msgid "Download, verify, and install TokenMon {}"
 msgstr "Загрузить, проверить и установить TokenMon {}"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Войдите в {}, чтобы увидеть долю каждого продукта."
+
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Это окно не может открыть {}. Если вход остановился на этом шаге, попробуйте другой способ входа."

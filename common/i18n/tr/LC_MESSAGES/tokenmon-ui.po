@@ -1559,3 +1559,9 @@ msgstr "bu ay {}"
 
 msgid "Download, verify, and install TokenMon {}"
 msgstr "TokenMon {} sürümünü indir, doğrula ve yükle"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Her ürünün payını görmek için {} hizmetinde oturum açın."
+
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Bu pencere {} adresini açamıyor. Oturum açma burada durursa başka bir oturum açma seçeneğini deneyin."

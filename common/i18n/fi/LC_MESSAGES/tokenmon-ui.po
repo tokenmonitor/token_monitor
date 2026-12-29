@@ -1559,3 +1559,9 @@ msgstr "{} tässä kuussa"
 
 msgid "Download, verify, and install TokenMon {}"
 msgstr "Lataa, vahvista ja asenna TokenMon {}"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Kirjaudu palveluun {} nähdäksesi kunkin tuotteen osuuden."
+
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Tämä ikkuna ei voi avata osoitetta {}. Jos kirjautuminen pysähtyy tähän, kokeile toista kirjautumistapaa."

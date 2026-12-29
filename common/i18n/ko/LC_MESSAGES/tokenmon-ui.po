@@ -1559,3 +1559,9 @@ msgstr "이번 달 {}"
 
 msgid "Download, verify, and install TokenMon {}"
 msgstr "TokenMon {} 다운로드, 확인 및 설치"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "제품별 비중을 보려면 {}에 로그인하세요."
+
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "이 창에서는 {}을(를) 열 수 없습니다. 로그인이 여기서 멈추면 다른 로그인 방법을 사용해 보세요."

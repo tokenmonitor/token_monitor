@@ -1559,3 +1559,9 @@ msgstr "{} αυτόν τον μήνα"
 
 msgid "Download, verify, and install TokenMon {}"
 msgstr "Λήψη, επαλήθευση και εγκατάσταση του TokenMon {}"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Συνδεθείτε στο {} για να δείτε το μερίδιο κάθε προϊόντος."
+
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Αυτό το παράθυρο δεν μπορεί να ανοίξει το {}. Αν η σύνδεση σταματήσει εδώ, δοκιμάστε άλλη επιλογή σύνδεσης."

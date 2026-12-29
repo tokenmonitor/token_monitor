@@ -1559,3 +1559,9 @@ msgstr "本月 {}"
 
 msgid "Download, verify, and install TokenMon {}"
 msgstr "下载、验证并安装 TokenMon {}"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "登录 {} 以查看各产品的占比。"
+
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "此窗口无法打开 {}。如果登录停在这里，请尝试其他登录方式。"

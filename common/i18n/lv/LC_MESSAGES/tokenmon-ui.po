@@ -1559,3 +1559,9 @@ msgstr "{} šomēnes"
 
 msgid "Download, verify, and install TokenMon {}"
 msgstr "Lejupielādēt, pārbaudīt un instalēt TokenMon {}"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Piesakieties {}, lai redzētu katra produkta daļu."
+
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Šis logs nevar atvērt {}. Ja pieteikšanās šeit apstājas, izmēģiniet citu pieteikšanās iespēju."

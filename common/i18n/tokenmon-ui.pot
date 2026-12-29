@@ -187,7 +187,7 @@ msgstr ""
 msgid "Clear…"
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/nav.rs:36 linux/crates/tokenmon-platform-linux/src/webauth/host.rs:87 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:469 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:612
+#: common/crates/tokenmon-platform/src/webauth/nav.rs:36 linux/crates/tokenmon-platform-linux/src/webauth/host.rs:87 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:471 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:612
 msgid "Close popup"
 msgstr ""
 
@@ -199,7 +199,7 @@ msgstr ""
 msgid "Collapsed"
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/machine.rs:267
+#: common/crates/tokenmon-platform/src/webauth/machine.rs:279
 msgid "Complete sign-in in the popup above."
 msgstr ""
 
@@ -219,7 +219,7 @@ msgstr ""
 msgid "Continue"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/settings/settings.slint:1113 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:847
+#: common/crates/tokenmon-ui/ui/settings/settings.slint:1113 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:855
 msgid "Copy"
 msgstr ""
 
@@ -303,7 +303,7 @@ msgstr ""
 msgid "Cursor dashboard"
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:846
+#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:854
 msgid "Cut"
 msgstr ""
 
@@ -355,7 +355,7 @@ msgstr ""
 msgid "Download, verify, and install TokenMon {}"
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:835 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:842 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:866
+#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:843 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:850 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:874
 msgid "Edit"
 msgstr ""
 
@@ -395,15 +395,15 @@ msgstr ""
 msgid "February"
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/machine.rs:284 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:484 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:618
+#: common/crates/tokenmon-platform/src/webauth/machine.rs:296 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:486 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:618
 msgid "Finish Sign-In"
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/machine.rs:274
+#: common/crates/tokenmon-platform/src/webauth/machine.rs:286
 msgid "Finishing sign-in…"
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/machine.rs:285
+#: common/crates/tokenmon-platform/src/webauth/machine.rs:297
 msgid "Finishing…"
 msgstr ""
 
@@ -715,7 +715,7 @@ msgstr ""
 msgid "No Claude session cookie found. Finish signing in to claude.ai, then click Capture Session."
 msgstr ""
 
-#: common/crates/tokenmon-provider-cursor/src/auth.rs:69
+#: common/crates/tokenmon-provider-cursor/src/auth.rs:63
 msgid "No Cursor session cookie found. Finish signing in until you see the usage dashboard, then click Capture Session."
 msgstr ""
 
@@ -763,7 +763,7 @@ msgstr ""
 msgid "No price"
 msgstr ""
 
-#: common/crates/tokenmon-provider-grok/src/auth.rs:45
+#: common/crates/tokenmon-provider-grok/src/auth.rs:35
 msgid "No session cookies found. Finish signing in, then click Capture Session."
 msgstr ""
 
@@ -891,7 +891,7 @@ msgstr ""
 msgid "Over today's allowance"
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:848
+#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:856
 msgid "Paste"
 msgstr ""
 
@@ -959,7 +959,7 @@ msgstr ""
 msgid "Release payload is too large"
 msgstr ""
 
-#: linux/crates/tokenmon-platform-linux/src/webauth/host.rs:84 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:454 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:770 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:600
+#: linux/crates/tokenmon-platform-linux/src/webauth/host.rs:84 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:456 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:778 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:600
 msgid "Reload"
 msgstr ""
 
@@ -971,7 +971,7 @@ msgstr ""
 msgid "Remove public nickname?"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/bridge.rs:583 common/crates/tokenmon-ui/src/settings/bind.rs:586 common/crates/tokenmon-ui/ui/settings/settings.slint:1116
+#: common/crates/tokenmon-ui/src/panels/bridge.rs:586 common/crates/tokenmon-ui/src/settings/bind.rs:586 common/crates/tokenmon-ui/ui/settings/settings.slint:1116
 msgid "Replace API Key…"
 msgstr ""
 
@@ -1115,7 +1115,7 @@ msgstr ""
 msgid "See my row"
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:849
+#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:857
 msgid "Select All"
 msgstr ""
 
@@ -1135,7 +1135,7 @@ msgstr ""
 msgid "Session expired. Please sign in again."
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/grok.rs:92
+#: common/crates/tokenmon-ui/src/panels/grok.rs:103
 msgid "Session expired. Sign in again to load usage."
 msgstr ""
 
@@ -1203,7 +1203,7 @@ msgstr ""
 msgid "Sign In to {}…"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/grok.rs:104 common/crates/tokenmon-ui/ui/settings/settings.slint:932
+#: common/crates/tokenmon-ui/src/panels/grok.rs:115 common/crates/tokenmon-ui/ui/settings/settings.slint:932
 msgid "Sign In…"
 msgstr ""
 
@@ -1219,7 +1219,7 @@ msgstr ""
 msgid "Sign in to Claude"
 msgstr ""
 
-#: common/crates/tokenmon-provider-cursor/src/auth.rs:81
+#: common/crates/tokenmon-provider-cursor/src/auth.rs:75
 msgid "Sign in to Cursor"
 msgstr ""
 
@@ -1255,7 +1255,7 @@ msgstr ""
 msgid "Sign in to load usage."
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/grok.rs:102 common/crates/tokenmon-ui/src/panels/shared_pool.rs:113
+#: common/crates/tokenmon-ui/src/panels/grok.rs:113 common/crates/tokenmon-ui/src/panels/shared_pool.rs:116
 msgid "Sign in to load your usage."
 msgstr ""
 
@@ -1279,7 +1279,7 @@ msgstr ""
 msgid "Sign in to your Claude account. This window finishes on its own once you return to claude.ai."
 msgstr ""
 
-#: common/crates/tokenmon-provider-cursor/src/auth.rs:83
+#: common/crates/tokenmon-provider-cursor/src/auth.rs:77
 msgid "Sign in to your Cursor account. This window finishes on its own once you reach the dashboard."
 msgstr ""
 
@@ -1287,11 +1287,15 @@ msgstr ""
 msgid "Sign in to {} to load usage."
 msgstr ""
 
+#: common/crates/tokenmon-ui/src/panels/shared_pool.rs:255
+msgid "Sign in to {} to see each product's share."
+msgstr ""
+
 #: common/crates/tokenmon-provider-grok/src/auth.rs:17
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/common.rs:308 common/crates/tokenmon-ui/ui/panels/overview.slint:71 common/crates/tokenmon-ui/ui/panels/parts.slint:445
+#: common/crates/tokenmon-ui/src/panels/common.rs:308 common/crates/tokenmon-ui/ui/panels/overview.slint:71 common/crates/tokenmon-ui/ui/panels/parts.slint:442
 msgid "Sign out"
 msgstr ""
 
@@ -1319,23 +1323,23 @@ msgstr ""
 msgid "Signature verification is only available on Windows."
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/machine.rs:287
+#: common/crates/tokenmon-platform/src/webauth/machine.rs:299
 msgid "Signed In"
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/machine.rs:276 common/crates/tokenmon-ui/src/settings/screen.rs:303
+#: common/crates/tokenmon-platform/src/webauth/machine.rs:288 common/crates/tokenmon-ui/src/settings/screen.rs:303
 msgid "Signed in"
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/machine.rs:275
+#: common/crates/tokenmon-platform/src/webauth/machine.rs:287
 msgid "Signed in as {}"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/grok.rs:114
+#: common/crates/tokenmon-ui/src/panels/grok.rs:125
 msgid "Signed in — waiting for usage data."
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/machine.rs:269
+#: common/crates/tokenmon-platform/src/webauth/machine.rs:281
 msgid "Signed in? Choose Finish Sign-In to complete."
 msgstr ""
 
@@ -1355,7 +1359,7 @@ msgstr ""
 msgid "Stats"
 msgstr ""
 
-#: linux/crates/tokenmon-platform-linux/src/webauth/host.rs:85 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:768 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:761
+#: linux/crates/tokenmon-platform-linux/src/webauth/host.rs:85 macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:776 windows/crates/tokenmon-platform-windows/src/webauth/webview2.rs:761
 msgid "Stop"
 msgstr ""
 
@@ -1559,6 +1563,10 @@ msgstr ""
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr ""
 
+#: common/crates/tokenmon-platform/src/webauth/machine.rs:274
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr ""
+
 #: common/crates/tokenmon-core/src/usage/source.rs:86
 msgid "This {}"
 msgstr ""
@@ -1631,7 +1639,7 @@ msgstr ""
 msgid "Top providers this month"
 msgstr ""
 
-#: common/crates/tokenmon-provider-cursor/src/models.rs:24 common/crates/tokenmon-provider-cursor/src/models.rs:33 common/crates/tokenmon-ui/src/panels/shared_pool.rs:277
+#: common/crates/tokenmon-provider-cursor/src/models.rs:24 common/crates/tokenmon-provider-cursor/src/models.rs:33 common/crates/tokenmon-ui/src/panels/shared_pool.rs:284
 msgid "Total"
 msgstr ""
 
@@ -1647,7 +1655,7 @@ msgstr ""
 msgid "Total tokens"
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/machine.rs:286
+#: common/crates/tokenmon-platform/src/webauth/machine.rs:298
 msgid "Try Again"
 msgstr ""
 
@@ -1663,7 +1671,7 @@ msgstr ""
 msgid "Turn a provider on to show its tab in the menu. Drag a row to set the order of tabs, Overview cards, and menu bar graphs."
 msgstr ""
 
-#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:845
+#: macos/crates/tokenmon-macos/src/shell/webauth_mac.rs:853
 msgid "Undo"
 msgstr ""
 
@@ -1719,7 +1727,7 @@ msgstr ""
 msgid "Usage Pool Monthly"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/grok.rs:144 common/crates/tokenmon-ui/src/panels/shared_pool.rs:245 common/crates/tokenmon-ui/src/panels/shared_pool.rs:276
+#: common/crates/tokenmon-ui/src/panels/grok.rs:156 common/crates/tokenmon-ui/src/panels/shared_pool.rs:248 common/crates/tokenmon-ui/src/panels/shared_pool.rs:283
 msgid "Usage Pool Weekly"
 msgstr ""
 
@@ -1943,11 +1951,11 @@ msgstr ""
 msgid "{} session expired. Sign in again."
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/shared_pool.rs:166
+#: common/crates/tokenmon-ui/src/panels/shared_pool.rs:169
 msgid "{} this month"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/usage/monthly_change.rs:44 common/crates/tokenmon-ui/src/panels/shared_pool.rs:165
+#: common/crates/tokenmon-core/src/usage/monthly_change.rs:44 common/crates/tokenmon-ui/src/panels/shared_pool.rs:168
 msgid "{} tokens"
 msgstr ""
 
