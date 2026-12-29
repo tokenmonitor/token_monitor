@@ -48,23 +48,3 @@ impl TaskbarTheme {
         }
     }
 }
-
-/// Source of the current taskbar theme.
-///
-/// ws-app implements this over the registry (and re-queries on
-/// `WM_SETTINGCHANGE` with `ImmersiveColorSet`); tests use
-/// [`FixedThemeSource`].
-pub trait TaskbarThemeSource {
-    /// The theme the taskbar is using right now.
-    fn taskbar_theme(&self) -> TaskbarTheme;
-}
-
-/// A [`TaskbarThemeSource`] that always answers the same theme.
-#[derive(Debug, Clone, Copy)]
-pub struct FixedThemeSource(pub TaskbarTheme);
-
-impl TaskbarThemeSource for FixedThemeSource {
-    fn taskbar_theme(&self) -> TaskbarTheme {
-        self.0
-    }
-}
