@@ -7,7 +7,7 @@
 //! * `retry_after`: [`parse_retry_after`] (0 to 3600 s, never panics).
 //! * `detect`: [`looks_like_html`], [`looks_like_login_page`],
 //!   [`is_bot_challenge`], [`is_unauthorized_message`].
-//! * `domain`: [`Domain::matches`].
+//! * `domain`: [`Domain::matches`] and [`XAI_SIGN_IN_HOSTS`].
 //! * `request`: header building and the status to [`UsageError`] mapping.
 //! * `http`: [`ProviderHttp`], the `reqwest` wrapper providers call.
 //!
@@ -25,7 +25,7 @@ pub mod retry_after;
 pub use detect::{
     is_bot_challenge, is_unauthorized_message, looks_like_html, looks_like_login_page,
 };
-pub use domain::Domain;
+pub use domain::{Domain, XAI_SIGN_IN_HOSTS};
 pub use error::{ProviderError, ProviderErrorContext, UsageError};
 pub use http::{
     DEFAULT_MAX_RESPONSE_BYTES, HttpResponse, ProviderHttp, RequestOptions, ResponseTooLarge,

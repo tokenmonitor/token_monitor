@@ -9,7 +9,7 @@
 use std::time::Duration;
 
 use tokenmon_core::AuthConfig;
-use tokenmon_core::net::Domain;
+use tokenmon_core::net::{Domain, XAI_SIGN_IN_HOSTS};
 
 /// Hosts whose cookies belong to the Cursor session. Also the sign-out hosts.
 /// The first entry is the base host used to parse refreshed cookies.
@@ -20,22 +20,16 @@ pub const CURSOR_COOKIE_HOSTS: [&str; 4] = [
     "api2.cursor.sh",
 ];
 
-/// Identity-provider hosts that count as "still on a sign-in page".
-/// Cursor's login page hands off through WorkOS (`api.workos.com`) to either
-/// its own AuthKit page (`authenticate.cursor.sh`) or the Grok Build account
-/// page (`accounts.spacexsi.com`), which offers Apple, GitHub, Google and X
-/// (X's OAuth pages live on `x.com`, `api.x.com` and `twitter.com`).
-pub const CURSOR_AUTH_HOSTS: [&str; 10] = [
+/// Hosts of Cursor's own sign-in that are not Cursor cookie hosts, besides
+/// [`XAI_SIGN_IN_HOSTS`]. Cursor's login page hands off through WorkOS
+/// (`api.workos.com`) to either its AuthKit page (`authenticate.cursor.sh`) or
+/// the xAI account page. An account on The X Subscription has its dashboard on
+/// `grok.com`.
+pub const CURSOR_AUTH_HOSTS: [&str; 4] = [
     "authenticator.cursor.sh",
     "authenticator.cursor.com",
     "api.workos.com",
-    "accounts.spacexsi.com",
-    "accounts.google.com",
-    "appleid.apple.com",
-    "github.com",
-    "x.com",
-    "api.x.com",
-    "twitter.com",
+    "grok.com",
 ];
 
 /// Lowercase name of the one cookie that carries the Cursor session.
@@ -111,16 +105,19 @@ impl CursorSignIn {
     /// ```
     pub fn is_auth_page(host: &str, path: &str) -> bool {
         Domain::matches(host, &CURSOR_AUTH_HOSTS)
+            || Domain::matches(host, &XAI_SIGN_IN_HOSTS)
             || (Domain::matches(host, &CURSOR_COOKIE_HOSTS)
                 && (path.contains("/login") || path.contains("/signin")))
     }
 
     /// Whether the page is the post-sign-in return page: a cursor.com host and
-    /// a path containing `/dashboard` or `/settings`.
+    /// a path containing `/dashboard` or `/settings`, or the grok.com dashboard
+    /// of The X Subscription.
     pub fn is_return_page(host: &str, path: &str) -> bool {
         let host = host.to_ascii_lowercase();
-        (host == "cursor.com" || host.ends_with(".cursor.com"))
-            && (path.contains("/dashboard") || path.contains("/settings"))
+        ((host == "cursor.com" || host.ends_with(".cursor.com"))
+            && (path.contains("/dashboard") || path.contains("/settings")))
+            || (host == "grok.com" && path.starts_with("/dashboard"))
     }
 
     /// `isCursorDomain(d)`: whether a cookie domain belongs to Cursor.

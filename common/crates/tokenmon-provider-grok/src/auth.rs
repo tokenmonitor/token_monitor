@@ -7,7 +7,7 @@
 use std::time::Duration;
 
 use tokenmon_core::AuthConfig;
-use tokenmon_core::net::Domain;
+use tokenmon_core::net::{Domain, XAI_SIGN_IN_HOSTS};
 use url::Url;
 
 /// Title of the sign-in window.
@@ -18,19 +18,9 @@ pub const SIGN_IN_SUBTITLE: &str = tokenmon_core::tr_noop!(
     "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 );
 
-/// Sign-in start URL (exact, percent-encoded).
-pub const SIGN_IN_START_URL: &str =
-    "https://accounts.x.ai/sign-in?redirect=https%3A%2F%2Fgrok.com%2F%3F_s%3Dusage";
-
-/// Identity hosts allowed to load during sign-in; their cookies are never
-/// captured.
-pub const AUTH_HOSTS: [&str; 5] = [
-    "accounts.x.ai",
-    "auth.x.ai",
-    "api.x.com",
-    "twitter.com",
-    "x.com",
-];
+/// Sign-in start URL (exact, percent-encoded): grok.com's own entry, which
+/// redirects to the xAI account page with the destination that page expects.
+pub const SIGN_IN_START_URL: &str = "https://grok.com/sign-in?return_to=%2F%3F_s%3Dusage";
 
 /// Session/cookie hosts, also the sign-out hosts.
 pub const GROK_HOSTS: [&str; 2] = ["grok.com", "x.ai"];
@@ -51,17 +41,22 @@ pub fn is_grok_domain(domain: &str) -> bool {
     Domain::matches(domain, &GROK_HOSTS)
 }
 
-/// Whether a host is an identity host allowed during sign-in.
+/// Whether a host is an identity host allowed during sign-in. Cookies of the
+/// ones outside [`GROK_HOSTS`] are never captured.
 pub fn is_auth_host(host: &str) -> bool {
-    Domain::matches(host, &AUTH_HOSTS)
+    Domain::matches(host, &XAI_SIGN_IN_HOSTS)
 }
 
 /// Whether `url` is the post-sign-in return page: any URL whose host is
-/// `grok.com` or a subdomain. `grok.com.evil.example` is rejected.
+/// `grok.com` or a subdomain, except the sign-in host `auth.grok.com`.
+/// `grok.com.evil.example` is rejected.
 pub fn is_return_page(url: &str) -> bool {
     Url::parse(url)
         .ok()
-        .and_then(|u| u.host_str().map(|h| Domain::matches(h, &["grok.com"])))
+        .and_then(|u| {
+            u.host_str()
+                .map(|h| Domain::matches(h, &["grok.com"]) && !is_auth_host(h))
+        })
         .unwrap_or(false)
 }
 

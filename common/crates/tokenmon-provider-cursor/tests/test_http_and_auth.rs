@@ -246,6 +246,8 @@ fn test_return_page_and_auth_cookie_heuristic() {
         "/dashboard"
     ));
     assert!(!CursorSignIn::is_return_page("cursor.com", "/pricing"));
+    assert!(CursorSignIn::is_return_page("grok.com", "/dashboard"));
+    assert!(!CursorSignIn::is_return_page("grok.com", "/"));
     assert!(CursorSignIn::looks_like_auth_cookie(
         "WorkosCursorSessionToken"
     ));

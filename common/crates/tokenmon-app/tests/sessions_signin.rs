@@ -168,6 +168,90 @@ fn test_grok_sign_in_adopts_the_captured_session_and_completes() {
     assert_eq!(*r.completed.lock().expect("lock"), vec![ProviderId::Grok]);
 }
 
+/// Every window opens the pages its provider's sign-in passes through, as the
+/// app configures it, and refuses hosts that only look like them.
+#[test]
+fn test_every_window_opens_its_sign_in_pages_and_no_lookalikes() {
+    use tokenmon_platform::webauth::gate::NavigationPolicy;
+    let xai = [
+        "accounts.x.ai",
+        "accounts.spacexsi.com",
+        "auth.grok.com",
+        "auth.cursor.com",
+        "auth.x.ai",
+        "auth.spacexsi.com",
+        "accounts.google.com",
+        "appleid.apple.com",
+        "github.com",
+        "x.com",
+        "api.x.com",
+        "twitter.com",
+        "grok.com",
+    ];
+    let cursor = ["api.workos.com", "authenticate.cursor.sh", "cursor.com"];
+    let cases: [(ProviderId, Vec<&str>); 6] = [
+        (ProviderId::Grok, xai.to_vec()),
+        (ProviderId::Cursor, [&xai[..], &cursor].concat()),
+        (ProviderId::Grokbot, [&xai[..], &cursor].concat()),
+        (
+            ProviderId::Claude,
+            vec!["claude.ai", "accounts.google.com", "appleid.apple.com"],
+        ),
+        (
+            ProviderId::ChatGpt,
+            vec![
+                "chatgpt.com",
+                "auth.openai.com",
+                "accounts.google.com",
+                "appleid.apple.com",
+                "login.live.com",
+                "login.microsoftonline.com",
+            ],
+        ),
+        (
+            ProviderId::OpenCode,
+            vec!["opencode.ai", "github.com", "accounts.google.com"],
+        ),
+    ];
+    for (provider, hosts) in cases {
+        let config = sign_in_config(provider).expect("config");
+        let policy = NavigationPolicy::from_config(&config);
+        assert!(policy.allows(&config.start_url), "{provider} start");
+        for host in hosts {
+            assert!(
+                policy.allows(&format!("https://{host}/x")),
+                "{provider} {host}"
+            );
+            assert!(
+                !policy.allows(&format!("https://{host}.evil.example/login")),
+                "{provider} {host}"
+            );
+        }
+        for bad in [
+            "evilgithub.com",
+            "evilx.com",
+            "evilgrok.com",
+            "spacexsi.com",
+        ] {
+            assert!(
+                !policy.allows(&format!("https://{bad}/login")),
+                "{provider} {bad}"
+            );
+        }
+    }
+}
+
+/// Cookies of the identity hosts are never captured with the session.
+#[test]
+fn test_identity_host_cookies_are_not_captured() {
+    for provider in [ProviderId::Grok, ProviderId::Cursor, ProviderId::OpenCode] {
+        let is_domain = sign_in_config(provider).expect("config").policy.is_domain;
+        for host in ["github.com", "accounts.google.com", "accounts.spacexsi.com"] {
+            assert!(!is_domain(host), "{provider} {host}");
+        }
+    }
+}
+
 /// Each provider's predicates tell sign-in pages from the signed-in return
 /// page.
 #[test]
