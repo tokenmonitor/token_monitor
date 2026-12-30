@@ -33,10 +33,7 @@ struct OverviewView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            Image("Mascot")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 40)
+            Image("MascotSmall")
                 .accessibilityHidden(true)
             Text("TokenMon")
                 .font(.title2.bold())

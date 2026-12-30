@@ -40,6 +40,8 @@ assets: ## Make the asset catalog from the desktop apps' art
 	sips -z 1024 1024 $(ART) --out $(CATALOG)/AppIcon.appiconset/icon.png >/dev/null
 	printf '%s\n' '{"images":[{"filename":"icon.png","idiom":"universal","platform":"ios","size":"1024x1024"}],$(INFO)}' > $(CATALOG)/AppIcon.appiconset/Contents.json
 	python3 -I scripts/mascot.py $(LOGOS)/tokenmon-mark.svg $(CATALOG)/Mascot.imageset 220
+	# Drawn at its size, so the outline keeps its width.
+	python3 -I scripts/mascot.py $(LOGOS)/tokenmon-mark.svg $(CATALOG)/MascotSmall.imageset 40
 	cp $(LOGOS)/anthropic.svg $(CATALOG)/claude.imageset/logo.svg
 	cp $(LOGOS)/openai.svg $(CATALOG)/chatgpt.imageset/logo.svg
 	cp $(LOGOS)/grok.svg $(CATALOG)/grok.imageset/logo.svg
