@@ -6680,6 +6680,7 @@ dependencies = [
  "tokenmon-provider-grokbot",
  "tokenmon-provider-opencode",
  "tokenmon-provider-openrouter",
+ "tokenmon-signin-config",
  "tokenmon-ui",
  "tokio",
  "tracing",
@@ -6974,6 +6975,20 @@ dependencies = [
  "tokenmon-ui",
  "tokio",
  "tracing",
+]
+
+[[package]]
+name = "tokenmon-signin-config"
+version = "1.17.2"
+dependencies = [
+ "tokenmon-core",
+ "tokenmon-platform",
+ "tokenmon-provider-chatgpt",
+ "tokenmon-provider-claude",
+ "tokenmon-provider-cursor",
+ "tokenmon-provider-grok",
+ "tokenmon-provider-opencode",
+ "url",
 ]
 
 [[package]]

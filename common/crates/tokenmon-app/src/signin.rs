@@ -2,18 +2,15 @@
 //! captured session (spec 04 section 4, spec 01 section 6.3).
 
 use std::sync::Arc;
-use std::time::Duration;
 
-use tokenmon_core::net::Domain;
-use tokenmon_core::{AuthConfig, CapturedSession, ProviderAuthSession, ProviderId};
+use tokenmon_core::{CapturedSession, ProviderAuthSession, ProviderId};
 use tokenmon_platform::secrets::SecretStoreError;
-use tokenmon_platform::webauth::gate::{AuthHostFn, ReturnPageFn};
-use tokenmon_platform::webauth::{
-    CapturePolicy, CapturedCookies, SignInConfig, SignInDelegate, WebAuthError, WebAuthHost,
-};
+use tokenmon_platform::webauth::{CapturedCookies, SignInDelegate, WebAuthError, WebAuthHost};
 use url::Url;
 
-use crate::sessions::{Sessions, auth_config_of, slug};
+use crate::sessions::{Sessions, slug};
+
+pub use tokenmon_signin_config::sign_in_config;
 
 /// Where to get the WebView2 runtime the sign-in window needs (https only).
 pub const WEBVIEW2_DOWNLOAD_URL: &str = "https://developer.microsoft.com/microsoft-edge/webview2/";
@@ -45,121 +42,6 @@ pub fn sign_in_failure_message(error: &WebAuthError) -> String {
 /// Called on the UI side after a sign-in finished (refresh pollers, update
 /// panels). Receives the provider whose window was opened.
 pub type SignInCompleted = Arc<dyn Fn(ProviderId) + Send + Sync>;
-
-fn host_and_path(url: &Url) -> (String, String) {
-    (
-        url.host_str().unwrap_or_default().to_lowercase(),
-        url.path().to_owned(),
-    )
-}
-
-fn domain_predicate(config: &AuthConfig) -> impl Fn(&str) -> bool + Send + Sync + use<> {
-    let hosts = config.hosts.clone();
-    move |domain| {
-        let hosts: Vec<&str> = hosts.iter().map(String::as_str).collect();
-        Domain::matches(domain, &hosts)
-    }
-}
-
-/// The sign-in window configuration of `provider`, or `None` when it has no
-/// window (OpenRouter takes an API key instead).
-///
-/// Grokbot opens Cursor's window. Grok accepts both `sso` and `sso-rw`
-/// (through its [`AuthConfig`] allowlist).
-pub fn sign_in_config(provider: ProviderId) -> Option<SignInConfig> {
-    let target = provider.sign_in_provider();
-    let auth = auth_config_of(target)?;
-    let mut policy;
-    let (title, subtitle, start_url, delay): (&str, &str, &str, Duration);
-    let is_auth_host: AuthHostFn;
-    let is_return: ReturnPageFn;
-    match target {
-        ProviderId::Grok => {
-            use tokenmon_provider_grok::auth as g;
-            policy = CapturePolicy::new(auth.clone(), Arc::new(g::is_grok_domain));
-            (title, subtitle, start_url, delay) = (
-                g::SIGN_IN_TITLE,
-                g::SIGN_IN_SUBTITLE,
-                g::SIGN_IN_START_URL,
-                g::RETURN_DELAY,
-            );
-            is_auth_host = Arc::new(|host, _| g::is_auth_host(host));
-            is_return = Arc::new(|url| g::is_return_page(url.as_str()));
-        }
-        ProviderId::Cursor => {
-            use tokenmon_provider_cursor::auth::CursorSignIn as c;
-            policy = CapturePolicy::new(auth.clone(), Arc::new(c::is_cursor_domain));
-            policy.looks_like_auth_cookie = Arc::new(c::looks_like_auth_cookie);
-            (title, subtitle, start_url, delay) =
-                (c::TITLE, c::SUBTITLE, c::START_URL, c::RETURN_DELAY);
-            is_auth_host = Arc::new(c::is_auth_page);
-            is_return = Arc::new(|url| {
-                let (h, p) = host_and_path(url);
-                c::is_return_page(&h, &p)
-            });
-        }
-        ProviderId::Claude => {
-            use tokenmon_provider_claude::auth as a;
-            policy = CapturePolicy::new(auth.clone(), Arc::new(domain_predicate(&auth)));
-            (title, subtitle, start_url, delay) = (
-                a::SIGN_IN_TITLE,
-                a::SIGN_IN_SUBTITLE,
-                a::SIGN_IN_START_URL,
-                Duration::from_millis(800),
-            );
-            is_auth_host = Arc::new(a::is_auth_host);
-            is_return = Arc::new(|url| {
-                let (h, p) = host_and_path(url);
-                a::is_return_page(&h, &p)
-            });
-        }
-        ProviderId::ChatGpt => {
-            use tokenmon_provider_chatgpt::auth::{self as a, ChatGptSignIn as c};
-            policy = CapturePolicy::new(auth.clone(), Arc::new(domain_predicate(&auth)));
-            policy.looks_like_auth_cookie = Arc::new(a::looks_like_auth_cookie);
-            (title, subtitle, start_url, delay) = (
-                c::TITLE,
-                c::SUBTITLE,
-                c::START_URL,
-                Duration::from_millis(800),
-            );
-            is_auth_host = Arc::new(a::is_auth_host);
-            is_return = Arc::new(|url| {
-                let (h, p) = host_and_path(url);
-                a::is_return_page(&h, &p)
-            });
-        }
-        ProviderId::OpenCode => {
-            use tokenmon_provider_opencode::auth as a;
-            policy = CapturePolicy::new(auth.clone(), Arc::new(domain_predicate(&auth)));
-            policy.looks_like_auth_cookie = Arc::new(a::looks_like_auth_cookie);
-            (title, subtitle, start_url, delay) = (
-                tokenmon_core::tr_noop!("Sign in to OpenCode"),
-                tokenmon_core::tr_noop!(
-                    "Sign in to the OpenCode console. This window finishes on its own once you reach your workspace."
-                ),
-                a::START_URL,
-                a::CAPTURE_RETRY_DELAY,
-            );
-            is_auth_host = Arc::new(a::is_auth_host);
-            is_return = Arc::new(|url| {
-                let (h, p) = host_and_path(url);
-                a::is_return_page(&h, &p)
-            });
-        }
-        _ => return None,
-    }
-    Some(SignInConfig {
-        provider_slug: slug(provider).to_owned(),
-        title: tokenmon_core::i18n::tr(title).into_owned(),
-        subtitle: tokenmon_core::i18n::tr(subtitle).into_owned(),
-        start_url: start_url.to_owned(),
-        return_delay: delay,
-        is_auth_host,
-        is_return_page: is_return,
-        policy,
-    })
-}
 
 /// Adopts what the sign-in window captured into the provider's session and
 /// reports completion.
