@@ -20,18 +20,13 @@ use tokenmon_app::overview::OverviewStore;
 use tokenmon_app::placement::{
     PlacementInput, keep_moved_panel, max_panel_height_dip, place_panel,
 };
-use tokenmon_app::settings_host::{AppHost, AppSettingsBackend, HostParts};
 use tokenmon_app::startup::StartupFailure;
 use tokenmon_app::tray::{Rect, TrayController, TrayData, context_menu, menu_command};
 use tokenmon_app::updates::UpdateService;
-use tokenmon_core::polling::TokioSleeper;
-use tokenmon_core::{AppTheme, Clock, ProviderId, SystemClock};
+use tokenmon_core::{AppTheme, ProviderId, SystemClock};
 use tokenmon_platform::notify::ActivationHandler;
-use tokenmon_platform::power::{SystemEventSource, SystemWakeGate};
 use tokenmon_platform::secrets::VaultBacking;
-use tokenmon_platform::shell::{
-    InstanceState, IpcMessage, LaunchArgs, LoginItemService, StartupDecision, decide_startup,
-};
+use tokenmon_platform::shell::{IpcMessage, LaunchArgs, LoginItemService};
 use tokenmon_platform_linux::appearance::{ThemeCallback, system_theme_watcher};
 use tokenmon_platform_linux::autostart::DesktopAutostart;
 use tokenmon_platform_linux::desktop::{DesktopInfo, SessionType, detect_from_process};
@@ -43,11 +38,13 @@ use tokenmon_platform_linux::power::system_event_source;
 use tokenmon_platform_linux::secrets::secret_service_encryptor;
 use tokenmon_platform_linux::webauth::LinuxWebAuthHost;
 use tokenmon_provider_opencode::db::DataDirEnv;
+use tokenmon_shell::lifecycle::{
+    background_runtime, follow_changes, run_single_instance, settings_view_model, shut_down,
+};
 use tokenmon_shell::panel_window::PanelWindow;
 use tokenmon_shell::platform::ShellPlatform;
 use tokenmon_shell::ui::{SHOW_REQUEST, Ui, UiParts, with_ui};
 use tokenmon_ui::settings::bind::SettingsWindow;
-use tokenmon_ui::settings::{NativeSaveDialog, SettingsViewModel};
 use tokenmon_ui::tray_icon::{MenuEntry, TaskbarTheme};
 
 use crate::anchor::{anchor_from_click, fallback_anchor, panel_always_dark, panel_side_for};
@@ -64,9 +61,6 @@ use tray::{HostState, HostWatch, LinuxTray, TrayCallbacks};
 /// How long to wait for a tray host before concluding the desktop has none
 /// and opening the panel as a normal window so the app is never invisible.
 const TRAY_HOST_PATIENCE: Duration = Duration::from_secs(12);
-
-/// Longest the exit waits for blocking scans (transcripts, SQLite) to end.
-const RUNTIME_SHUTDOWN: Duration = Duration::from_secs(2);
 
 /// What Linux decides for the shared shell, and what its tray needs.
 struct LinuxShell {
@@ -267,22 +261,9 @@ pub fn run(args: &[String], version: &str) -> ExitCode {
     }
     let lock = FlockInstanceLock::new(paths.lock_path());
     let client = UnixIpcClient::new(paths.socket_path());
-    match decide_startup(launch, &lock, &client) {
-        Ok(StartupDecision::RunPrimary { guard, show_panel }) => {
-            let code = run_primary(&paths, show_panel, version);
-            drop(guard);
-            code
-        }
-        Ok(StartupDecision::HandedOff) => ExitCode::SUCCESS,
-        Ok(StartupDecision::HandoffFailed(e)) => {
-            tracing::error!(error = %e, "could not reach the running instance");
-            ExitCode::FAILURE
-        }
-        Err(e) => {
-            tracing::error!(error = %e, "single-instance check failed");
-            ExitCode::FAILURE
-        }
-    }
+    run_single_instance(launch, &lock, &client, |show_panel| {
+        run_primary(&paths, show_panel, version)
+    })
 }
 
 /// Tells the user startup failed, then the caller returns, which releases the
@@ -312,11 +293,7 @@ fn select_backend() -> Result<(), slint::PlatformError> {
 }
 
 fn run_primary(paths: &LinuxPaths, show_panel: bool, version: &str) -> ExitCode {
-    let runtime = match tokio::runtime::Builder::new_multi_thread()
-        .worker_threads(2)
-        .enable_all()
-        .build()
-    {
+    let runtime = match background_runtime() {
         Ok(r) => r,
         Err(e) => return fail(&StartupFailure::Assembly(e.to_string())),
     };
@@ -392,55 +369,25 @@ fn run_primary(paths: &LinuxPaths, show_panel: bool, version: &str) -> ExitCode 
     };
     tasks.push(updates.spawn_loop(runtime.handle()));
 
-    // Turning "Check automatically" on or off applies at once.
-    let checker = Arc::clone(&updates.checker);
-    let _updates_observer = tokenmon_app::observe::ObservationLoop::start(
-        runtime.handle(),
-        app.settings.subscribe(),
-        Duration::from_millis(100),
-        false,
-        |s| s.checks_for_updates,
-        move |_| {
-            checker.settings_changed();
-        },
-    );
-    // Choosing a language in Settings redraws the panel in it at once.
-    let _language_observer = tokenmon_app::observe::ObservationLoop::start(
-        runtime.handle(),
-        app.settings.subscribe(),
-        Duration::from_millis(100),
-        false,
-        |s| s.language.clone(),
-        move |_| with_ui(|ui| ui.render(false)),
-    );
-    // Choosing Light, Dark or System in Settings restyles the windows at once.
-    let _theme_observer = tokenmon_app::observe::ObservationLoop::start(
-        runtime.handle(),
-        app.settings.subscribe(),
-        Duration::from_millis(100),
-        false,
-        |s| s.theme_preference,
-        move |_| with_ui(|ui| ui.sync_theme()),
-    );
-
     // The desktop's dark/light setting: the portal when there is one, with the
     // environment, gsettings and KDE's kdeglobals as fallbacks.
     let theme_watcher = system_theme_watcher(config_home(paths));
 
-    // Sleep pauses every loop; wake resumes them once the network is back.
-    system_event_source().start(Arc::new(SystemWakeGate::new(
-        Arc::new(TokioSleeper),
-        runtime.handle().clone(),
-        app.wake_callbacks(),
-    )));
+    let _observers = follow_changes(&app, &updates, &system_event_source(), runtime.handle());
 
+    let login = Arc::new(DesktopAutostart::new(paths.autostart_file(), exe));
+    // A moved or updated install leaves a stale entry; point it here.
+    if login.is_stale().unwrap_or(false) {
+        let _ = login.register();
+    }
     let settings_vm = settings_view_model(
-        &paths_autostart(paths),
-        &exe,
         &app,
         &updates,
         version,
         runtime.handle(),
+        login,
+        Arc::new(NoDesktopVerb),
+        crate::dialog::confirm,
     );
     let store = Arc::new(OverviewStore::open(&dir));
     let system_dark = Arc::new(AtomicBool::new(theme_watcher.current().is_dark()));
@@ -484,16 +431,8 @@ fn run_primary(paths: &LinuxPaths, show_panel: bool, version: &str) -> ExitCode 
     Ui::uninstall();
     drop(ui);
     drop(server);
-    for t in &tasks {
-        t.abort();
-    }
     drop(enter);
-    runtime.shutdown_timeout(RUNTIME_SHUTDOWN);
-    if result.is_ok() {
-        ExitCode::SUCCESS
-    } else {
-        ExitCode::FAILURE
-    }
+    shut_down(runtime, &tasks, &result)
 }
 
 /// `$XDG_CONFIG_HOME` (the folder that holds `autostart/`).
@@ -503,10 +442,6 @@ fn config_home(paths: &LinuxPaths) -> std::path::PathBuf {
         .parent()
         .map(std::path::Path::to_path_buf)
         .unwrap_or_default()
-}
-
-fn paths_autostart(paths: &LinuxPaths) -> std::path::PathBuf {
-    paths.autostart_file()
 }
 
 /// Creates the tray and starts the UI tick.
@@ -548,42 +483,3 @@ fn wire_tray(
     ui.sync_taskbar();
     Ok(())
 }
-
-/// The Settings window's view model over the real services.
-fn settings_view_model(
-    autostart_file: &std::path::Path,
-    exe: &std::path::Path,
-    app: &Rc<App>,
-    updates: &Arc<UpdateService>,
-    version: &str,
-    handle: &tokio::runtime::Handle,
-) -> Arc<SettingsViewModel> {
-    let login = Arc::new(DesktopAutostart::new(autostart_file, exe));
-    // A moved or updated install leaves a stale entry; point it here.
-    if login.is_stale().unwrap_or(false) {
-        let _ = login.register();
-    }
-    let host = AppHost::new(HostParts {
-        settings: Arc::clone(&app.settings),
-        model: Arc::clone(&app.model),
-        sessions: Arc::clone(&app.sessions),
-        signin: Arc::clone(&app.signin),
-        updates: Arc::clone(updates),
-        login_item: login as Arc<dyn LoginItemService>,
-        desktop_verb: Arc::new(NoDesktopVerb),
-        history: app.model.registry().history(),
-        version: version.to_owned(),
-        tz: Arc::new(|at| SystemClock.local_offset_at(at)),
-        handle: handle.clone(),
-        quit: Arc::new(|| with_ui(|ui| ui.quit())),
-        confirm: Arc::new(crate::dialog::confirm),
-    });
-    Arc::new(SettingsViewModel::new(
-        Arc::new(AppSettingsBackend::new(Arc::clone(&app.settings))),
-        Arc::new(host),
-        Arc::new(NativeSaveDialog),
-    ))
-}
-
-#[allow(unused_imports)]
-use InstanceState as _;

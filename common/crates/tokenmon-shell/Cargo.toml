@@ -14,14 +14,13 @@ workspace = true
 [dependencies]
 tokenmon-app = { workspace = true }
 tokenmon-core = { workspace = true }
+tokenmon-platform = { workspace = true }
 tokenmon-ui = { workspace = true }
 slint = { workspace = true, features = ["std", "compat-1-18", "backend-winit", "renderer-software", "software-renderer-systemfonts", "unstable-winit-030"] }
 tracing = { workspace = true }
-tokio = { workspace = true, features = ["rt"] }
+tokio = { workspace = true, features = ["rt-multi-thread"] }
 chrono = { workspace = true }
 
 [dev-dependencies]
 tempfile = { workspace = true }
-tokio = { workspace = true, features = ["rt-multi-thread"] }
-tokenmon-platform = { workspace = true }
 tokenmon-provider-opencode = { workspace = true }
