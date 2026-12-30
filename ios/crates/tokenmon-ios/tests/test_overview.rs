@@ -1,0 +1,99 @@
+//! The All page the phone draws: a card per plan and the next resets.
+
+mod common;
+
+use std::sync::{Arc, Mutex, PoisonError};
+
+use chrono::{DateTime, TimeZone as _, Utc};
+use common::{Phone, fetchers, sign_in};
+use tokenmon_core::{BoxFuture, Clock, ManualClock, ProviderError};
+use tokenmon_ios::{Fetchers, Plan};
+use tokenmon_provider_grok::models::WeeklyUsageSnapshot;
+use tokenmon_provider_grok::poller::GrokFetch;
+
+/// A Grok week whose used share the test raises between reads.
+struct Rising {
+    clock: Arc<ManualClock>,
+    used: Arc<Mutex<f64>>,
+}
+
+impl GrokFetch for Rising {
+    fn fetch(
+        &self,
+        _cookie_header: String,
+        _account_email: Option<String>,
+    ) -> BoxFuture<'_, Result<WeeklyUsageSnapshot, ProviderError>> {
+        let used = *self.used.lock().unwrap_or_else(PoisonError::into_inner);
+        let snapshot = WeeklyUsageSnapshot::new(self.clock.now(), used);
+        Box::pin(async move { Ok(snapshot) })
+    }
+}
+
+fn minute(minute: u32) -> DateTime<Utc> {
+    Utc.with_ymd_and_hms(2026, 3, 11, 12, minute, 0)
+        .single()
+        .expect("a valid date")
+}
+
+/// Before any sign-in every card asks for one and nothing else is listed.
+#[tokio::test(flavor = "multi_thread")]
+async fn signed_out_cards_ask_for_a_sign_in() {
+    let phone = Phone::new();
+    let page = phone.open().overview();
+    assert_eq!(page.cards.len(), 3);
+    assert!(page.cards.iter().all(|c| c.sign_in.is_some()), "{page:?}");
+    assert_eq!(page.resets, []);
+    assert_eq!(page.hours, []);
+    assert!(page.empty.is_some(), "the chart says why it is empty");
+}
+
+/// A signed-in plan's card carries its weekly figure, and its windows are
+/// listed soonest first.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_signed_in_plan_has_its_figure_and_resets() {
+    let phone = Phone::new();
+    let app = phone.open();
+    sign_in(&app.sign_in(Plan::Claude), Plan::Claude);
+    app.refresh().await;
+    let page = app.overview();
+    let claude = &page.cards[0];
+    assert_eq!(claude.plan, Plan::Claude);
+    assert_eq!(claude.used_text, "62% Used");
+    assert!((claude.fraction - 0.62).abs() < 1e-9);
+    assert_eq!(claude.sign_in, None);
+    assert!(claude.caption.is_some(), "a reset line");
+    let resets: Vec<_> = page.resets.iter().map(|r| (r.plan, &*r.window)).collect();
+    assert_eq!(
+        resets,
+        [(Plan::Claude, "5-Hour Window"), (Plan::Claude, "Weekly")]
+    );
+}
+
+/// Use seen to rise between two reads is drawn in today's hour.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_rise_between_reads_is_drawn_in_todays_hours() {
+    let phone = Phone::new();
+    let clock = Arc::new(ManualClock::new(minute(0)));
+    let used = Arc::new(Mutex::new(10.0));
+    let rising = Fetchers {
+        grok: Arc::new(Rising {
+            clock: Arc::clone(&clock),
+            used: Arc::clone(&used),
+        }),
+        ..fetchers()
+    };
+    let app = phone.open_at(&(Arc::clone(&clock) as Arc<dyn Clock>), rising);
+    sign_in(&app.sign_in(Plan::Grok), Plan::Grok);
+    app.refresh().await;
+    clock.set(minute(5));
+    *used.lock().unwrap_or_else(PoisonError::into_inner) = 12.0;
+    app.refresh().await;
+    let page = app.overview();
+    assert_eq!(page.empty, None);
+    let shown: Vec<_> = page.legend.iter().map(|l| &*l.title).collect();
+    assert_eq!(shown, ["Grok"]);
+    let bars = page.hours.iter().filter(|h| !h.segments.is_empty()).count();
+    assert_eq!(bars, 1);
+    app.sign_out(Plan::Grok);
+    assert_eq!(app.overview().hours, []);
+}

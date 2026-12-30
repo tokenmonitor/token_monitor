@@ -37,17 +37,19 @@ struct RootView: View {
     }
 }
 
-/// The plan pages behind the tab grid.
+/// The All page and the plan pages behind the tab grid.
 private struct HomeView: View {
     let model: AppModel
-    @AppStorage("page") private var page = PlanKind.claude
+    @AppStorage("page") private var page = Page.all
 
     var body: some View {
         VStack(spacing: 0) {
-            TabGrid(plans: model.dashboard.plans.map(\.plan.kind), selection: $page)
+            TabGrid(pages: [.all] + model.dashboard.plans.map { Page($0.plan.kind) }, selection: $page)
                 .padding(.horizontal, 16)
-            if let state = model.dashboard.plans.first(where: { $0.plan.kind == page }) {
+            if let state = model.dashboard.plans.first(where: { $0.plan.kind == page.plan }) {
                 PlanView(model: model, state: state)
+            } else {
+                OverviewView(model: model) { page = Page($0) }
             }
         }
         .background(Theme.window)

@@ -58,6 +58,11 @@ final class AppModel {
         tokenMon.dailyChart(plan: plan, weekOffset: weekOffset)
     }
 
+    /// The All page.
+    func overview() -> Overview {
+        tokenMon.overview()
+    }
+
     /// Shows the sign-in sheet for `plan`.
     func startSignIn(_ plan: Plan) {
         signIn = SignInController(

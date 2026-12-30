@@ -1,16 +1,37 @@
 import SwiftUI
 
-/// The page tabs, four to a row, each with its provider's logo and name.
+/// A page behind the tabs. Raw values are stored.
+enum Page: String, Hashable {
+    case all
+    case claude
+    case chatgpt
+    case grok
+
+    init(_ plan: PlanKind) {
+        switch plan {
+        case .claude: self = .claude
+        case .chatgpt: self = .chatgpt
+        case .grok: self = .grok
+        }
+    }
+
+    /// The page's plan; none for the All page.
+    var plan: PlanKind? {
+        PlanKind(rawValue: rawValue)
+    }
+}
+
+/// The page tabs, four to a row: All, then each plan with its logo and name.
 struct TabGrid: View {
-    let plans: [PlanKind]
-    @Binding var selection: PlanKind
+    let pages: [Page]
+    @Binding var selection: Page
 
     private static let columns = 4
     private static let shape = RoundedRectangle(cornerRadius: 12)
 
-    private var rows: [[PlanKind]] {
-        stride(from: 0, to: plans.count, by: Self.columns).map {
-            Array(plans[$0..<min($0 + Self.columns, plans.count)])
+    private var rows: [[Page]] {
+        stride(from: 0, to: pages.count, by: Self.columns).map {
+            Array(pages[$0..<min($0 + Self.columns, pages.count)])
         }
     }
 
@@ -34,14 +55,16 @@ struct TabGrid: View {
         .overlay(Self.shape.strokeBorder(Theme.track))
     }
 
-    private func tab(_ plan: PlanKind) -> some View {
-        let selected = plan == selection
+    private func tab(_ page: Page) -> some View {
+        let selected = page == selection
         return Button {
-            selection = plan
+            selection = page
         } label: {
             HStack(spacing: 3) {
-                PlanLogo(plan: plan, size: 13)
-                Text(plan.name)
+                if let plan = page.plan {
+                    PlanLogo(plan: plan, size: 13)
+                }
+                Text(page.plan?.name ?? "All")
                     .font(.system(size: 11.5, weight: selected ? .semibold : .regular))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)

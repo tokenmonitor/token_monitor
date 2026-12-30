@@ -150,7 +150,7 @@ private struct LimitRow: View {
                 }
             }
             if !hasReset {
-                UsageBar(usedPercent: limit.usedPercent, accent: accent)
+                UsageBar(fraction: limit.usedPercent / 100, accent: accent)
             }
             if let caption {
                 Text(caption)
@@ -162,9 +162,9 @@ private struct LimitRow: View {
     }
 }
 
-/// The share of a window used.
-private struct UsageBar: View {
-    let usedPercent: Double
+/// The share of a limit used, from 0 to 1.
+struct UsageBar: View {
+    let fraction: Double
     let accent: Color
 
     var body: some View {
@@ -173,7 +173,7 @@ private struct UsageBar: View {
                 Capsule().fill(Theme.track)
                 Capsule()
                     .fill(accent)
-                    .frame(width: geometry.size.width * min(max(usedPercent / 100, 0), 1))
+                    .frame(width: geometry.size.width * min(max(fraction, 0), 1))
             }
         }
         .frame(height: 8)

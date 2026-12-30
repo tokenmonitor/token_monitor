@@ -1,0 +1,231 @@
+import SwiftUI
+
+/// The All page: every plan's card, today's use by hour and the next resets.
+/// Every figure is Rust's.
+struct OverviewView: View {
+    let model: AppModel
+    /// Shows a plan's page.
+    let open: (PlanKind) -> Void
+
+    var body: some View {
+        ScrollView {
+            // The reset lines count down while the page is open.
+            TimelineView(.everyMinute) { timeline in
+                content(model.overview(), at: timeline.date)
+            }
+            .padding(16)
+        }
+        .refreshable { await model.refresh() }
+    }
+
+    private func content(_ page: Overview, at now: Date) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            header
+            ForEach(page.cards, id: \.plan) { card in
+                ProviderCard(card: card, now: now, open: open) { model.startSignIn(card.plan) }
+            }
+            UsageTodayCard(page: page)
+            if !page.resets.isEmpty {
+                resets(page.resets)
+            }
+        }
+    }
+
+    private var header: some View {
+        HStack(spacing: 10) {
+            Image("Mascot")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 40)
+                .accessibilityHidden(true)
+            Text("TokenMon")
+                .font(.title2.bold())
+            Spacer()
+            if model.isRefreshing {
+                ProgressView()
+            }
+        }
+    }
+
+    private func resets(_ rows: [Reset]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            CardTitle("Next resets")
+            ForEach(rows, id: \.self) { row in
+                HStack(spacing: 8) {
+                    PlanLogo(plan: row.plan.kind, size: 18)
+                    Text(row.title)
+                        .fontWeight(.semibold)
+                    Text(row.window)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Text(row.inText)
+                        .font(.subheadline)
+                        .monospacedDigit()
+                }
+            }
+        }
+        .padding(16)
+        .card()
+    }
+}
+
+/// A card's small capitals heading.
+struct CardTitle: View {
+    private let text: String
+
+    init(_ text: String) {
+        self.text = text
+    }
+
+    var body: some View {
+        Text(text)
+            .textCase(.uppercase)
+            .font(.caption.weight(.semibold))
+            .tracking(1.4)
+            .foregroundStyle(.secondary)
+    }
+}
+
+/// One plan's weekly figure; tapping it shows the plan's page.
+private struct ProviderCard: View {
+    let card: Card
+    let now: Date
+    let open: (PlanKind) -> Void
+    let signIn: () -> Void
+
+    private var hasReset: Bool {
+        ResetCaption.hasReset(card.resetsAt, now: now)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Button {
+                open(card.plan.kind)
+            } label: {
+                figures.contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            if let label = card.signIn {
+                Button(label, action: signIn)
+                    .buttonStyle(.bordered)
+                    .buttonBorderShape(.capsule)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .card()
+    }
+
+    private var figures: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                PlanLogo(plan: card.plan.kind, size: 20)
+                Text(card.title)
+                    .fontWeight(.semibold)
+                Text(card.meta)
+                    .textCase(.uppercase)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                if !hasReset {
+                    Text(card.usedText)
+                        .font(.subheadline)
+                        .monospacedDigit()
+                }
+            }
+            if !hasReset {
+                UsageBar(fraction: card.fraction, accent: card.plan.kind.barColor)
+            }
+            if let caption = hasReset ? "Reset. Pull down to update." : card.caption {
+                Text(caption)
+                    .font(.footnote)
+                    .foregroundStyle(.tertiary)
+            }
+        }
+    }
+}
+
+/// Today's use by hour, stacked by plan.
+private struct UsageTodayCard: View {
+    let page: Overview
+
+    private static let height: CGFloat = 68
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            CardTitle("Usage today")
+            if let empty = page.empty {
+                Text(empty)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            } else {
+                chart
+                legend
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .card()
+    }
+
+    private var chart: some View {
+        HStack(alignment: .bottom, spacing: 3) {
+            ForEach(page.hours, id: \.hour) { hour in
+                column(hour)
+            }
+        }
+    }
+
+    private func column(_ hour: Hour) -> some View {
+        VStack(spacing: 4) {
+            // The first segment is the bottom one.
+            VStack(spacing: 0) {
+                ForEach(Array(hour.segments.enumerated().reversed()), id: \.offset) { _, segment in
+                    Color(segment.color)
+                        .frame(height: Self.height * segment.height)
+                }
+                if hour.segments.isEmpty {
+                    Theme.track.frame(height: 3)
+                }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 2))
+            .frame(height: Self.height, alignment: .bottom)
+            // Wider than its column, so it takes no room from the bars.
+            Color.clear
+                .frame(height: 12)
+                .overlay {
+                    if let label = hour.label {
+                        Text(label)
+                            .font(.system(size: 10))
+                            .foregroundStyle(.secondary)
+                            .fixedSize()
+                    }
+                }
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(hour.help)
+        .accessibilityHidden(hour.segments.isEmpty)
+    }
+
+    private var legend: some View {
+        HStack(spacing: 14) {
+            ForEach(page.legend, id: \.title) { entry in
+                HStack(spacing: 5) {
+                    Circle()
+                        .fill(Color(entry.color))
+                        .frame(width: 7, height: 7)
+                    Text(entry.title)
+                        .font(.caption)
+                }
+            }
+        }
+    }
+}
+
+private extension Color {
+    init(_ color: Rgba) {
+        self.init(.sRGB, red: color.red, green: color.green, blue: color.blue, opacity: color.alpha)
+    }
+}

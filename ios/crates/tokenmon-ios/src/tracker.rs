@@ -24,6 +24,7 @@ use tokenmon_provider_claude::poller::{
 };
 use tokenmon_provider_grok::client::{LiveGrokFetch, ReqwestTransport};
 use tokenmon_provider_grok::history::{FileBacking, GrokHistoryStore};
+use tokenmon_provider_grok::hourly::GrokHourly;
 use tokenmon_provider_grok::models::ProductCatalog;
 use tokenmon_provider_grok::poller::{GrokFetch, GrokUsagePoller};
 use tokenmon_signin_config::{auth_config_of, sign_in_config};
@@ -31,9 +32,11 @@ use tokenmon_viewmodel::daily::{
     ChartContext, cycle_input, daily_input, grok_week_input, noun_for,
 };
 use tokenmon_viewmodel::panels::common::{PanelContext, build_daily_budget};
+use tokenmon_viewmodel::panels::overview::HourSeries;
 use tokio::runtime::Runtime;
 
 use crate::chart::{self, DailyChart};
+use crate::overview::{self, Overview};
 use crate::plan::{Limit, Plan, PlanState, Share};
 use crate::readings::{ForgetOnNewAccount, Readings};
 use crate::secrets::{KeychainVault, SecretStorage};
@@ -173,6 +176,7 @@ pub struct TokenMon {
     claude: Arc<ClaudeUsagePoller>,
     chatgpt: Arc<ChatGptPoller>,
     grok: Arc<GrokUsagePoller>,
+    grok_hourly: Arc<GrokHourly>,
 }
 
 impl TokenMon {
@@ -251,8 +255,13 @@ impl TokenMon {
             poll_interval: Arc::new(move |open| {
                 interval.snapshot().poll_interval(ProviderId::ChatGpt, open)
             }),
-            daily: DailyQuotaDeltaStore::new(text, "chatgpt_daily_usage", Arc::clone(clock)),
+            daily: DailyQuotaDeltaStore::new(
+                Arc::clone(&text),
+                "chatgpt_daily_usage",
+                Arc::clone(clock),
+            ),
         });
+        let grok_hourly = Arc::new(GrokHourly::open(Arc::clone(&text), clock));
         let grok = Arc::new(GrokUsagePoller::new(
             grok_session.clone(),
             GrokHistoryStore::open(
@@ -261,7 +270,7 @@ impl TokenMon {
             ),
             Arc::clone(clock),
             fetchers.grok,
-            None,
+            Some(grok_hourly.clone()),
         ));
         drop(entered);
 
@@ -278,6 +287,7 @@ impl TokenMon {
             claude,
             chatgpt,
             grok,
+            grok_hourly,
         }))
     }
 
@@ -519,6 +529,37 @@ impl TokenMon {
         Some(chart::chart(&input, vm, |day| {
             self.readings.was_read(plan, day)
         }))
+    }
+
+    /// The All page.
+    pub fn overview(&self) -> Overview {
+        let states: Vec<(PlanState, bool)> = Plan::ALL
+            .into_iter()
+            .map(|p| (self.state(p), self.session(p).state().needs_sign_in))
+            .collect();
+        let calendar = Calendar::local(self.clock.as_ref());
+        let today = calendar.date_of(self.clock.now());
+        let hourly = [
+            (
+                HourSeries::Claude,
+                Plan::Claude,
+                self.claude.hourly_weights(),
+            ),
+            (HourSeries::Grok, Plan::Grok, self.grok_hourly.read()),
+        ];
+        // Only a signed-in plan's hours, and only when they are today's.
+        let series: Vec<(HourSeries, [f64; 24])> = hourly
+            .into_iter()
+            .filter(|(_, plan, (start, _))| {
+                self.session(*plan).state().is_signed_in && calendar.date_of(*start) == today
+            })
+            .map(|(series, _, (_, weights))| (series, weights))
+            .collect();
+        let ctx = PanelContext {
+            now: self.clock.now(),
+            calendar,
+        };
+        overview::overview(&states, &series, &ctx)
     }
 
     /// A new sign-in window for `plan`.

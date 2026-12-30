@@ -1,0 +1,246 @@
+//! The All page: a card per plan, today's use by hour and the next resets, as
+//! the desktop's view models decide them. Swift only draws what is here.
+
+use chrono::DateTime;
+use tokenmon_core::{ProviderId, Srgb};
+use tokenmon_viewmodel::panels::common::{PanelContext, geometry};
+use tokenmon_viewmodel::panels::insights::{ResetInput, ResetWindow, next_resets};
+use tokenmon_viewmodel::panels::overview::{
+    CardDetail, HourActivityInput, HourSeries, OverviewCardInput, build_card, build_hourly_chart,
+};
+
+use crate::plan::{Plan, PlanState};
+
+/// One provider's card.
+#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+pub struct Card {
+    /// The plan.
+    pub plan: Plan,
+    /// Its name.
+    pub title: String,
+    /// What the figure covers, e.g. `— Weekly`.
+    pub meta: String,
+    /// `N% Used`.
+    pub used_text: String,
+    /// Fill of the bar, from 0 to 1.
+    pub fraction: f64,
+    /// The reset line.
+    pub caption: Option<String>,
+    /// The sign-in button's label, when the card asks for a sign-in.
+    pub sign_in: Option<String>,
+    /// When the figures end, as Unix seconds.
+    pub resets_at: Option<i64>,
+}
+
+/// A color of the hourly chart.
+#[derive(Debug, Clone, Copy, PartialEq, uniffi::Record)]
+pub struct Rgba {
+    /// Red, from 0 to 1.
+    pub red: f64,
+    /// Green.
+    pub green: f64,
+    /// Blue.
+    pub blue: f64,
+    /// Opacity.
+    pub alpha: f64,
+}
+
+impl From<Srgb> for Rgba {
+    fn from(c: Srgb) -> Self {
+        Self {
+            red: c.red,
+            green: c.green,
+            blue: c.blue,
+            alpha: c.alpha,
+        }
+    }
+}
+
+/// One provider's part of an hour's bar.
+#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+pub struct Segment {
+    /// Its height, as a share of the chart's.
+    pub height: f64,
+    /// Its color.
+    pub color: Rgba,
+}
+
+/// One hour of the chart.
+#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+pub struct Hour {
+    /// The hour, from 0 to 23.
+    pub hour: u32,
+    /// Bottom to top; none for an idle hour.
+    pub segments: Vec<Segment>,
+    /// The axis label, on the hours that have one.
+    pub label: Option<String>,
+    /// What the hour's bar stands for.
+    pub help: String,
+}
+
+/// One provider in the chart's legend.
+#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+pub struct Legend {
+    /// Its name.
+    pub title: String,
+    /// Its color.
+    pub color: Rgba,
+}
+
+/// One of the next resets.
+#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+pub struct Reset {
+    /// The plan.
+    pub plan: Plan,
+    /// Its name.
+    pub title: String,
+    /// The window that resets.
+    pub window: String,
+    /// `in 2h 56m`.
+    pub in_text: String,
+}
+
+/// The All page.
+#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+pub struct Overview {
+    /// A card per plan.
+    pub cards: Vec<Card>,
+    /// Today's hours; none when nothing was used.
+    pub hours: Vec<Hour>,
+    /// The providers the hours show.
+    pub legend: Vec<Legend>,
+    /// What the chart says when it has no hours.
+    pub empty: Option<String>,
+    /// The soonest resets.
+    pub resets: Vec<Reset>,
+}
+
+fn plan_of(provider: ProviderId) -> Option<Plan> {
+    Plan::ALL.into_iter().find(|p| p.provider() == provider)
+}
+
+fn card(state: &PlanState, needs_sign_in: bool, ctx: &PanelContext) -> Card {
+    let headline = state.headline();
+    let resets_at = headline.and_then(|l| l.resets_at);
+    let vm = build_card(
+        &OverviewCardInput {
+            provider: state.plan.provider(),
+            has_snapshot: state.updated_at.is_some(),
+            percent: headline.map(|l| l.used_percent),
+            reset_at: resets_at.and_then(|at| DateTime::from_timestamp(at, 0)),
+            signed_in: state.signed_in,
+            needs_sign_in: needs_sign_in || !state.signed_in,
+            key_usage_usd: None,
+            has_budget_source: false,
+            remaining_usd: None,
+            detail: CardDetail::Single,
+            shared_pool: false,
+        },
+        ctx,
+    );
+    Card {
+        plan: state.plan,
+        title: vm.title,
+        meta: tokenmon_core::i18n::tr(vm.meta).into_owned(),
+        used_text: vm.used_text,
+        fraction: vm.fraction,
+        caption: vm.caption,
+        sign_in: vm.sign_in.map(|(label, _)| label),
+        resets_at,
+    }
+}
+
+fn resets(states: &[PlanState], ctx: &PanelContext) -> Vec<Reset> {
+    let inputs: Vec<ResetInput> = states
+        .iter()
+        .filter(|s| s.signed_in)
+        .flat_map(|s| {
+            s.limits.iter().filter_map(|limit| {
+                Some(ResetInput {
+                    provider: s.plan.provider(),
+                    window: if limit.weekly {
+                        ResetWindow::Weekly
+                    } else {
+                        ResetWindow::FiveHour
+                    },
+                    at: DateTime::from_timestamp(limit.resets_at?, 0)?,
+                })
+            })
+        })
+        .collect();
+    next_resets(&inputs, ctx)
+        .into_iter()
+        .filter_map(|row| {
+            Some(Reset {
+                plan: plan_of(row.provider)?,
+                title: row.title,
+                window: row.window,
+                in_text: row.in_text,
+            })
+        })
+        .collect()
+}
+
+/// Today's 24 hours from each series' weights.
+fn hour_inputs(series: &[(HourSeries, [f64; 24])]) -> Vec<Vec<HourActivityInput>> {
+    (0..24)
+        .map(|hour| {
+            series
+                .iter()
+                .filter(|(_, weights)| weights[hour].is_finite() && weights[hour] > 0.0)
+                .map(|(series, weights)| HourActivityInput {
+                    series: *series,
+                    quota_percent: weights[hour],
+                    tokens: None,
+                })
+                .collect()
+        })
+        .collect()
+}
+
+/// The page for `states`, each with whether its session asks for a sign-in,
+/// and today's hourly weights of the series that record them.
+pub(crate) fn overview(
+    states: &[(PlanState, bool)],
+    series: &[(HourSeries, [f64; 24])],
+    ctx: &PanelContext,
+) -> Overview {
+    let cards = states
+        .iter()
+        .map(|(state, needs)| card(state, *needs, ctx))
+        .collect();
+    let plans: Vec<PlanState> = states.iter().map(|(state, _)| state.clone()).collect();
+    let chart = build_hourly_chart(&hour_inputs(series), true);
+    Overview {
+        cards,
+        hours: chart
+            .columns
+            .into_iter()
+            .map(|c| Hour {
+                hour: c.hour,
+                segments: c
+                    .segments
+                    .into_iter()
+                    .map(|s| Segment {
+                        height: s.height / geometry::STEM_HEIGHT,
+                        color: s.color.into(),
+                    })
+                    .collect(),
+                label: c.axis_label,
+                help: c.tooltip,
+            })
+            .collect(),
+        legend: chart
+            .legend
+            .into_iter()
+            .map(|l| Legend {
+                title: l.title.to_owned(),
+                color: l.color.into(),
+            })
+            .collect(),
+        empty: chart
+            .empty_message
+            .map(|m| tokenmon_core::i18n::tr(m).into_owned()),
+        resets: resets(&plans, ctx),
+    }
+}
