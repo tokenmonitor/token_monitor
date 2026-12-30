@@ -37,26 +37,22 @@ struct RootView: View {
     }
 }
 
-/// The plan pages behind a segmented control.
+/// The plan pages behind the tab grid.
 private struct HomeView: View {
     let model: AppModel
-    @AppStorage("page") private var page = PlanKind.claude.rawValue
+    @AppStorage("page") private var page = PlanKind.claude
 
     var body: some View {
         VStack(spacing: 0) {
-            Picker("Plan", selection: $page) {
-                ForEach(model.dashboard.plans, id: \.plan) { state in
-                    Text(state.plan.kind.name).tag(state.plan.kind.rawValue)
-                }
-            }
-            .pickerStyle(.segmented)
-            .padding(.horizontal, 16)
-            if let state = model.dashboard.plans.first(where: { $0.plan.kind.rawValue == page }) {
+            TabGrid(plans: model.dashboard.plans.map(\.plan.kind), selection: $page)
+                .padding(.horizontal, 16)
+            if let state = model.dashboard.plans.first(where: { $0.plan.kind == page }) {
                 PlanView(model: model, state: state)
             }
         }
         .background(Theme.window)
-        .navigationTitle("TokenMon")
+        // The page is named by its own header; the app shows no name of its own.
+        .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             NavigationLink("Plans") {

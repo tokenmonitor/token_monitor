@@ -6,6 +6,8 @@ enum Theme {
     static let card = dynamic(light: 0xFFFFFF, dark: 0x1E1E1E)
     static let action = dynamic(light: 0x34303D, dark: 0x5A5468)
     static let good = dynamic(light: 0x087347, dark: 0x64D9A1)
+    static let selected = dynamic(light: 0xFFFFFF, dark: 0x484848)
+    static let line = dynamic(light: 0xC8C8C8, dark: 0x474747)
     static let track = Color.primary.opacity(0.12)
 
     private static func dynamic(light: UInt32, dark: UInt32) -> Color {
