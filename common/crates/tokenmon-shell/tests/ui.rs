@@ -10,29 +10,31 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use chrono::{FixedOffset, Utc};
+use chrono::Utc;
 use slint::Window;
 use tokenmon_app::app::{App, AppInputs};
 use tokenmon_app::overview::OverviewStore;
 use tokenmon_app::panel::Action;
 use tokenmon_app::panel_host::PARK_SETTLE;
-use tokenmon_app::settings_host::{AppHost, AppSettingsBackend, HostParts};
 use tokenmon_app::testing::RefusingInstaller;
 use tokenmon_app::tray::{
     ClickAction, MenuCommand, PRESS_FOCUS_WINDOW, Rect, TrayData, context_menu,
 };
 use tokenmon_app::updates::UpdateService;
 use tokenmon_core::alerts::RecordingNotifier;
+use tokenmon_core::settings::{AppSettings, ThemePreference};
 use tokenmon_core::storage::AppPaths;
 use tokenmon_core::update::{
     AppVersion, ReleaseFeedFetcher, ReleaseSource, UpdateChecker, UpdateError, UpdateSettings,
     UrlOpener,
 };
 use tokenmon_core::{AppTheme, BoxFuture, ProviderId, SystemClock};
+use tokenmon_platform::power::FakeEventSource;
 use tokenmon_platform::secrets::{FakeEncryptor, VaultBacking};
 use tokenmon_platform::shell::{DesktopVerb, MemoryRegistry, RunKeyLoginItem};
 use tokenmon_platform::webauth::FakeWebAuthHost;
 use tokenmon_provider_opencode::db::DataDirEnv;
+use tokenmon_shell::lifecycle::{follow_changes, settings_view_model};
 use tokenmon_shell::panel_window::PanelWindow;
 use tokenmon_shell::platform::ShellPlatform;
 use tokenmon_shell::tick::{TICK, Ticker};
@@ -40,7 +42,6 @@ use tokenmon_shell::ui::{
     SHOW_REQUEST, Ui, UiParts, WindowSignal, current, window_signal, with_ui,
 };
 use tokenmon_ui::settings::bind::SettingsWindow;
-use tokenmon_ui::settings::{NativeSaveDialog, SettingsViewModel};
 use tokenmon_ui::tray_icon::MenuEntry;
 
 /// A desktop that records each call and answers as the test sets it.
@@ -142,11 +143,11 @@ impl UrlOpener for Pages {
     }
 }
 
-struct Checks;
+struct Checks(Arc<AppSettings>);
 
 impl UpdateSettings for Checks {
     fn checks_for_updates(&self) -> bool {
-        true
+        self.0.snapshot().checks_for_updates
     }
 }
 
@@ -166,6 +167,9 @@ struct Fixture {
     desktop: Rc<FakeDesktop>,
     pages: Arc<Pages>,
     feed: Arc<Feed>,
+    updates: Arc<UpdateService>,
+    /// Where the login item and the desktop verb are written.
+    registry: Arc<MemoryRegistry>,
     runtime: &'static tokio::runtime::Runtime,
     /// The apps keep the runtime entered on the UI thread.
     _enter: tokio::runtime::EnterGuard<'static>,
@@ -207,7 +211,7 @@ fn fixture() -> Fixture {
         checker: Arc::new(UpdateChecker::new(
             ReleaseSource::new("linux-v", "tokenmon-linux-"),
             AppVersion::parse("1.0.0"),
-            Arc::new(Checks),
+            Arc::new(Checks(Arc::clone(&app.settings))),
             Arc::clone(&feed) as Arc<dyn ReleaseFeedFetcher>,
             Arc::clone(&pages) as Arc<dyn UrlOpener>,
         )),
@@ -215,32 +219,21 @@ fn fixture() -> Fixture {
         opener: Arc::clone(&pages) as Arc<dyn UrlOpener>,
     });
     let registry = Arc::new(MemoryRegistry::new());
-    let host = AppHost::new(HostParts {
-        settings: Arc::clone(&app.settings),
-        model: Arc::clone(&app.model),
-        sessions: Arc::clone(&app.sessions),
-        signin: Arc::clone(&app.signin),
-        updates: Arc::clone(&updates),
-        login_item: Arc::new(RunKeyLoginItem::new(registry.clone(), "tokenmon")),
-        desktop_verb: Arc::new(DesktopVerb::new(registry, "tokenmon")),
-        history: app.model.registry().history(),
-        version: "1.0.0".to_owned(),
-        tz: Arc::new(|_| FixedOffset::east_opt(0).unwrap()),
-        handle: runtime.handle().clone(),
-        quit: Arc::new(|| {}),
-        confirm: Arc::new(|_| false),
-    });
-    let settings_vm = Arc::new(SettingsViewModel::new(
-        Arc::new(AppSettingsBackend::new(Arc::clone(&app.settings))),
-        Arc::new(host),
-        Arc::new(NativeSaveDialog),
-    ));
+    let settings_vm = settings_view_model(
+        &app,
+        &updates,
+        "1.0.0",
+        runtime.handle(),
+        Arc::new(RunKeyLoginItem::new(registry.clone(), "tokenmon")),
+        Arc::new(DesktopVerb::new(registry.clone(), "tokenmon")),
+        |_| true,
+    );
     let desktop = Rc::new(FakeDesktop::default());
     let ui = Ui::install(UiParts {
         store: Arc::new(OverviewStore::open(dir.path())),
         app,
         version: "1.0.0".to_owned(),
-        updates,
+        updates: Arc::clone(&updates),
         handle: runtime.handle().clone(),
         settings_vm,
         platform: Rc::clone(&desktop) as Rc<dyn ShellPlatform>,
@@ -251,6 +244,8 @@ fn fixture() -> Fixture {
         desktop,
         pages,
         feed,
+        updates,
+        registry,
         runtime,
         _enter: enter,
         _dir: dir,
@@ -617,4 +612,68 @@ fn test_ticking_runs_on_its_own() {
     std::thread::sleep(TICK + Duration::from_millis(100));
     common::run_posted();
     assert_eq!(FakeDesktop::count(&f.desktop.take(), "after_tick"), 1);
+}
+
+/// Drives `runtime` and runs what its tasks post, until `done`. A runtime on
+/// this thread keeps what they post here, where [`common::run_posted`] finds it.
+fn wait_until(runtime: &tokio::runtime::Runtime, what: &str, mut done: impl FnMut() -> bool) {
+    let end = std::time::Instant::now() + Duration::from_secs(10);
+    while !done() {
+        assert!(
+            std::time::Instant::now() < end,
+            "timed out waiting for {what}"
+        );
+        runtime.block_on(tokio::time::sleep(Duration::from_millis(5)));
+        common::run_posted();
+    }
+}
+
+#[test]
+fn test_settings_reach_the_login_item_and_quit() {
+    let f = fixture();
+    assert_eq!(f.registry.keys(), [""; 0]);
+    f.ui.settings_vm.set_launch_at_login(true);
+    assert_ne!(f.registry.keys(), [""; 0]);
+    f.ui.settings_vm.quit();
+    assert_eq!(common::loop_ends(), 0);
+    common::run_posted();
+    assert_eq!(common::loop_ends(), 1);
+}
+
+#[test]
+fn test_changes_made_while_running_are_followed() {
+    let f = fixture();
+    let local = tokio::runtime::Builder::new_current_thread()
+        .enable_time()
+        .build()
+        .unwrap();
+    let events = FakeEventSource::new();
+    let held = Arc::strong_count(&f.ui.app.model);
+    let observers = follow_changes(&f.ui.app, &f.updates, &events, local.handle());
+    // The source keeps the wake gate, which reaches the pollers.
+    assert!(Arc::strong_count(&f.ui.app.model) > held);
+
+    f.ui.app
+        .settings
+        .set_theme_preference(ThemePreference::Dark);
+    wait_until(&local, "the theme", || {
+        f.desktop
+            .calls
+            .borrow()
+            .iter()
+            .any(|c| c.starts_with("theme Dark"))
+    });
+
+    assert!(f.ui.existing_panel().is_none());
+    f.ui.app.settings.set_language("es");
+    wait_until(&local, "the redraw", || f.ui.existing_panel().is_some());
+
+    // Turning the check off clears what the last check found.
+    f.runtime.block_on(f.updates.checker.check_manually());
+    assert!(f.updates.checker.state().status_message.is_some());
+    f.ui.app.settings.set_checks_for_updates(false);
+    wait_until(&local, "the update check", || {
+        f.updates.checker.state().status_message.is_none()
+    });
+    drop(observers);
 }
