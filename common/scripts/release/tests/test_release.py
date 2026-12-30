@@ -146,6 +146,18 @@ class PushTags(unittest.TestCase):
         self.assertEqual(pushed, ["v1.14.0", "windows-v1.14.0", "linux-v1.14.0"])
 
 
+class Messages(unittest.TestCase):
+    def test_lines_reach_a_log_file_at_once(self):
+        """A redirected log is not held back until exit."""
+        written = io.BytesIO()
+        log = io.TextIOWrapper(written, encoding="utf-8")
+        with patch.object(release, "workspace_version", return_value="1.14.0"), \
+                patch.object(release, "publish_drafts", lambda version: print("published")), \
+                contextlib.redirect_stdout(log):
+            release.main(["publish"])
+            self.assertEqual(written.getvalue(), b"published\n")
+
+
 class WorkspaceVersion(unittest.TestCase):
     def test_reads_the_workspace_package_version(self):
         """The release version is [workspace.package] version in Cargo.toml."""
