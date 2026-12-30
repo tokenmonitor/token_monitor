@@ -20,6 +20,7 @@ pub mod daily;
 pub mod export;
 pub mod grpc;
 pub mod history;
+pub mod hourly;
 pub mod models;
 pub mod poller;
 pub mod provider_poller;

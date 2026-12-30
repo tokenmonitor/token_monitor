@@ -4,10 +4,9 @@
 //! for its polling loop.
 
 use std::path::PathBuf;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::Arc;
 use std::time::Duration;
 
-use chrono::{DateTime, Utc};
 use tokenmon_core::settings::AppSettings;
 use tokenmon_core::storage::{AppPaths, DailyQuotaDeltaStore, HourlyDeltaActivityStore, TextStore};
 use tokenmon_core::{BoxFuture, Clock, ProviderError, ProviderErrorContext, ProviderId};
@@ -18,6 +17,7 @@ use tokenmon_provider_cursor::http::CursorHttp;
 use tokenmon_provider_cursor::poller::{CursorPollerConfig, CursorUsagePoller};
 use tokenmon_provider_grok::client::{LiveGrokFetch, ReqwestTransport};
 use tokenmon_provider_grok::history::{FileBacking, GrokHistoryStore};
+pub use tokenmon_provider_grok::hourly::GrokHourly;
 use tokenmon_provider_grok::poller::{GrokUsagePoller, HourlySink};
 use tokenmon_provider_grok::provider_poller::GrokProviderPoller;
 use tokenmon_provider_opencode::console::{
@@ -124,36 +124,6 @@ impl CostEstimator for ZenEstimator {
     }
 }
 
-/// Feeds Grok's good polls into the hourly activity store.
-/// The Grok hourly store the poller records into, readable by the Overview.
-pub struct GrokHourly {
-    store: Mutex<HourlyDeltaActivityStore>,
-    clock: Arc<dyn Clock>,
-}
-
-impl GrokHourly {
-    /// The store's day start and its 24 hourly weights.
-    pub fn read(&self) -> (DateTime<Utc>, [f64; 24]) {
-        let store = self.store.lock().unwrap_or_else(PoisonError::into_inner);
-        (store.day_start(), store.hour_weights())
-    }
-}
-
-impl HourlySink for GrokHourly {
-    fn record(&self, used_percent: f64, at: DateTime<Utc>) {
-        self.store
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .record(used_percent, at);
-    }
-    fn clear(&self) {
-        self.store
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .clear(self.clock.now());
-    }
-}
-
 /// The OpenCode console GET over reqwest.
 struct ReqwestConsole {
     client: reqwest::Client,
@@ -245,14 +215,7 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
     let dir = paths.directory()?;
     let user_agent = tokenmon_core::util::user_agent(*version);
 
-    let grok_hourly = Arc::new(GrokHourly {
-        store: Mutex::new(HourlyDeltaActivityStore::new(
-            Arc::clone(&text),
-            "grok_hourly_today",
-            Arc::clone(clock),
-        )),
-        clock: Arc::clone(clock),
-    });
+    let grok_hourly = Arc::new(GrokHourly::open(Arc::clone(&text), clock));
     let grok_live = Arc::new(LiveGrokFetch::new(
         Arc::new(ReqwestTransport::new().map_err(|e| BuildError::Http(e.to_string()))?),
         Arc::clone(clock),
