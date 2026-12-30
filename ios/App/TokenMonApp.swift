@@ -1,11 +1,21 @@
 import SwiftUI
 
-/// The app's entry point.
 @main
 struct TokenMonApp: App {
+    private let launch = Result { try AppModel() }
+
     var body: some Scene {
         WindowGroup {
-            Text("TokenMon \(coreVersion())")
+            switch launch {
+            case let .success(model):
+                RootView(model: model)
+            case let .failure(error):
+                ContentUnavailableView(
+                    "TokenMon could not start",
+                    systemImage: "exclamationmark.triangle",
+                    description: Text(String(describing: error))
+                )
+            }
         }
     }
 }

@@ -192,6 +192,16 @@ pub struct SignInView {
     pub primary_title: String,
     /// Finish button enabled.
     pub primary_enabled: bool,
+    /// A warning about the page on screen.
+    pub notice: Option<String>,
+}
+
+/// Google refuses to sign in inside an embedded web view, and the app presents
+/// itself as what it is, so the user is pointed at another way in.
+fn notice_for(url: &str) -> Option<String> {
+    url.starts_with("https://accounts.google.com/").then(|| {
+        "Google may refuse this window. If it does, go back and sign in with your email.".to_owned()
+    })
 }
 
 impl From<ViewModel> for SignInView {
@@ -204,6 +214,7 @@ impl From<ViewModel> for SignInView {
             done: vm.show_check,
             primary_title: vm.primary_title,
             primary_enabled: vm.primary_enabled,
+            notice: notice_for(&vm.full_url),
         }
     }
 }
