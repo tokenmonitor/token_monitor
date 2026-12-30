@@ -80,16 +80,27 @@ struct OnePlanView: View {
             }
             Spacer(minLength: 0)
             if let figures = entry.figures, figures.signedIn, let used = figures.usedPercent {
-                usage(figures, used: used)
+                if ResetCaption.hasReset(figures.resetsAt, now: entry.date) {
+                    message("Reset. Open TokenMon to update")
+                } else {
+                    usage(figures, used: used)
+                }
+            } else if entry.figures?.signedIn == true {
+                message("Open TokenMon to load usage")
             } else {
-                Text(entry.figures?.signedIn == true ? "Open TokenMon to load usage" : "Sign in with TokenMon")
-                    .font(.system(size: 13))
-                    .foregroundStyle(.secondary)
-                Spacer(minLength: 0)
+                message("Sign in with TokenMon")
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .containerBackground(Theme.card, for: .widget)
+    }
+
+    @ViewBuilder
+    private func message(_ text: String) -> some View {
+        Text(text)
+            .font(.system(size: 13))
+            .foregroundStyle(.secondary)
+        Spacer(minLength: 0)
     }
 
     @ViewBuilder
@@ -104,7 +115,7 @@ struct OnePlanView: View {
                 .font(.system(size: 13, weight: .semibold))
         }
         Group {
-            if let reset = ResetCaption.day(for: figures.resetsAt, now: entry.date) {
+            if let reset = ResetCaption.day(for: figures.resetsAt) {
                 Text(reset)
             }
             if let updatedAt = figures.updatedAt {

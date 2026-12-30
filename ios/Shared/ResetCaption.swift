@@ -2,25 +2,28 @@ import Foundation
 
 /// When a limit resets and when figures were fetched, in words.
 enum ResetCaption {
+    /// Whether the window has ended, so that figures fetched for it are out of
+    /// date.
+    static func hasReset(_ resetsAt: Int64?, now: Date) -> Bool {
+        resetsAt.map { date($0) <= now } ?? false
+    }
+
     /// The time left within a day, else the day. For a screen that is redrawn.
     static func text(for resetsAt: Int64?, now: Date) -> String? {
         guard let resetsAt else { return nil }
         let seconds = date(resetsAt).timeIntervalSince(now)
-        if seconds > 0, seconds < 24 * 3600 {
+        if seconds < 24 * 3600 {
             let left = Duration.seconds(seconds)
                 .formatted(.units(allowed: [.hours, .minutes], width: .narrow))
             return "Resets in \(left)"
         }
-        return day(for: resetsAt, now: now)
+        return day(for: resetsAt)
     }
 
     /// The day and time, which stays true however long it is on screen.
-    static func day(for resetsAt: Int64?, now: Date) -> String? {
+    static func day(for resetsAt: Int64?) -> String? {
         guard let resetsAt else { return nil }
         let reset = date(resetsAt)
-        if reset <= now {
-            return "Reset since the last update"
-        }
         return "Resets \(reset.formatted(.dateTime.weekday(.abbreviated).hour().minute()))"
     }
 

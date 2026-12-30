@@ -49,14 +49,26 @@ struct PlanView: View {
             Text(model.isRefreshing ? "Loading usage…" : "No usage yet. Pull to refresh.")
                 .foregroundStyle(.secondary)
         } else {
-            VStack(spacing: 0) {
-                ForEach(state.limits, id: \.label) { limit in
-                    LimitRow(limit: limit, accent: state.plan.kind.accent)
-                }
+            // A window can end while the page is open.
+            TimelineView(.everyMinute) { timeline in
+                windows(at: timeline.date)
             }
-            .background(Theme.card, in: RoundedRectangle(cornerRadius: 16))
         }
-        if !state.breakdown.isEmpty {
+    }
+
+    @ViewBuilder
+    private func windows(at now: Date) -> some View {
+        VStack(spacing: 0) {
+            ForEach(state.limits, id: \.label) { limit in
+                LimitRow(limit: limit, accent: state.plan.kind.accent, now: now)
+            }
+        }
+        .background(Theme.card, in: RoundedRectangle(cornerRadius: 16))
+        // The breakdown is of the pool's week, so it ends with it.
+        let weekEnded = state.limits.contains {
+            $0.weekly && ResetCaption.hasReset($0.resetsAt, now: now)
+        }
+        if !state.breakdown.isEmpty, !weekEnded {
             breakdown
         }
     }
@@ -112,6 +124,15 @@ struct PlanView: View {
 private struct LimitRow: View {
     let limit: Limit
     let accent: Color
+    let now: Date
+
+    private var hasReset: Bool {
+        ResetCaption.hasReset(limit.resetsAt, now: now)
+    }
+
+    private var caption: String? {
+        hasReset ? "Reset. Pull down to update." : ResetCaption.text(for: limit.resetsAt, now: now)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -119,12 +140,16 @@ private struct LimitRow: View {
                 Text(limit.label)
                     .fontWeight(.semibold)
                 Spacer()
-                Text("\(limit.usedPercent, format: .number.precision(.fractionLength(0)))% Used")
-                    .monospacedDigit()
+                if !hasReset {
+                    Text("\(limit.usedPercent, format: .number.precision(.fractionLength(0)))% Used")
+                        .monospacedDigit()
+                }
             }
-            UsageBar(usedPercent: limit.usedPercent, accent: accent)
-            if let reset = ResetCaption.text(for: limit.resetsAt, now: .now) {
-                Text(reset)
+            if !hasReset {
+                UsageBar(usedPercent: limit.usedPercent, accent: accent)
+            }
+            if let caption {
+                Text(caption)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
