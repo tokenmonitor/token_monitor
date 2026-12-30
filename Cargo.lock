@@ -6713,6 +6713,7 @@ dependencies = [
  "tokenmon-provider-claude",
  "tokenmon-provider-grok",
  "tokenmon-signin-config",
+ "tokenmon-viewmodel",
  "tokio",
  "tracing",
  "uniffi",

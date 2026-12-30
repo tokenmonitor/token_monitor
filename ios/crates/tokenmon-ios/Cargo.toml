@@ -30,6 +30,8 @@ tokenmon-signin-config = { workspace = true }
 tokenmon-provider-claude = { workspace = true }
 tokenmon-provider-chatgpt = { workspace = true }
 tokenmon-provider-grok = { workspace = true }
+tokenmon-viewmodel = { workspace = true }
+chrono = { workspace = true }
 uniffi = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
@@ -39,6 +41,5 @@ tokio = { workspace = true, features = ["rt", "rt-multi-thread", "time", "sync",
 zeroize = "1.8"
 
 [dev-dependencies]
-chrono = { workspace = true }
 tempfile = { workspace = true }
 tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros"] }

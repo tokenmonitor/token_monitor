@@ -1,0 +1,129 @@
+//! The daily budget chart, as the desktop's view model decides it. Swift only
+//! draws what is here.
+
+use chrono::NaiveDate;
+use tokenmon_viewmodel::panels::common::{
+    DailyBudgetInput, DailyBudgetVm, DayBarVm, FooterTone, PourTone, geometry,
+};
+
+/// The color of a figure that says how things stand.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+pub enum Tone {
+    /// There is pool to spare.
+    Good,
+    /// Little to spare.
+    Warning,
+    /// Over pace, or nothing left.
+    Risk,
+}
+
+/// What earlier days' overspend has used of a day.
+#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+pub struct Poured {
+    /// Height of its fill, from 0 to 1; on today it includes today's own use.
+    pub fill: f64,
+    /// The figure under the column.
+    pub label: String,
+    /// How much of the day is used up.
+    pub tone: Tone,
+    /// The column is today, whose figure stays its own use.
+    pub today: bool,
+}
+
+/// One day of the chart.
+#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+pub struct Column {
+    /// Two letters of the weekday.
+    pub weekday: String,
+    /// The day's use as text; `None` when its usage was never read.
+    pub used: Option<String>,
+    /// Height of the day's own fill, from 0 to 1.
+    pub fill: f64,
+    /// The day belongs to the window before an early reset.
+    pub faded: bool,
+    /// The day is still to come.
+    pub future: bool,
+    /// Overspend poured into the day, for the Usage view.
+    pub poured: Option<Poured>,
+    /// The Forecast draws this day.
+    pub ahead: bool,
+    /// Whether the current pace covers it; `None` without a pace.
+    pub covered: Option<bool>,
+}
+
+/// The daily budget card.
+#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+pub struct DailyChart {
+    /// The card's title.
+    pub title: String,
+    /// One day's allowance, as a percent of the pool.
+    pub allowance: Option<String>,
+    /// The dates shown.
+    pub range: String,
+    /// The days, oldest first.
+    pub columns: Vec<Column>,
+    /// The pace line.
+    pub footer: Option<String>,
+    /// Its color.
+    pub tone: Option<Tone>,
+    /// An earlier week can be shown.
+    pub can_previous: bool,
+    /// A later week can be shown.
+    pub can_next: bool,
+    /// The Forecast view is offered.
+    pub can_forecast: bool,
+}
+
+fn column(bar: DayBarVm, spent: f64, was_read: bool) -> Column {
+    // A day without a reading is blank unless growth was credited to it.
+    let blank = !bar.future && !was_read && spent <= 0.0;
+    Column {
+        weekday: bar.weekday,
+        used: (!blank).then_some(bar.value_label),
+        fill: bar.fill_height / geometry::STEM_HEIGHT,
+        faded: bar.fill_opacity < 1.0,
+        future: bar.future,
+        poured: bar.poured.map(|p| Poured {
+            fill: p.fill_height / geometry::STEM_HEIGHT,
+            label: p.value_label,
+            tone: match p.tone {
+                PourTone::Free => Tone::Good,
+                PourTone::Partial => Tone::Warning,
+                PourTone::Empty => Tone::Risk,
+            },
+            today: p.today,
+        }),
+        ahead: bar.ahead.is_some(),
+        covered: bar.ahead.and_then(|a| a.covered),
+    }
+}
+
+/// The chart of `vm`, built from `input`; `was_read` says which days' usage
+/// was read.
+pub(crate) fn chart(
+    input: &DailyBudgetInput,
+    vm: DailyBudgetVm,
+    was_read: impl Fn(NaiveDate) -> bool,
+) -> DailyChart {
+    let columns = vm
+        .bars
+        .into_iter()
+        .zip(&input.days)
+        .map(|(bar, day)| column(bar, day.spent, was_read(day.date)))
+        .collect();
+    DailyChart {
+        title: vm.title,
+        allowance: vm.allowance_text,
+        range: vm.range_label,
+        columns,
+        footer: vm.footer,
+        tone: vm.footer_tone.map(|t| match t {
+            FooterTone::Good => Tone::Good,
+            FooterTone::Warning => Tone::Warning,
+            FooterTone::Risk => Tone::Risk,
+        }),
+        can_previous: vm.arrows.is_some_and(|a| a.previous),
+        can_next: vm.arrows.is_some_and(|a| a.next),
+        can_forecast: vm.can_forecast,
+    }
+}

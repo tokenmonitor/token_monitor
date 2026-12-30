@@ -3,11 +3,13 @@
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, PoisonError};
 
+use chrono::DateTime;
 use tokenmon_core::net::ProviderHttp;
 use tokenmon_core::settings::{AppSettings, SettingsFile};
 use tokenmon_core::storage::{
     DailyQuotaDeltaStore, FileBackedStringStore, HourlyDeltaActivityStore, TextStore,
 };
+use tokenmon_core::usage::{Calendar, WeekOffset};
 use tokenmon_core::{
     AuthSession, Clock, CookieAuthSession, CredentialStore, ProviderAuthSession,
     ProviderErrorContext, ProviderId, ProviderUsagePoller, SystemClock,
@@ -25,9 +27,15 @@ use tokenmon_provider_grok::history::{FileBacking, GrokHistoryStore};
 use tokenmon_provider_grok::models::ProductCatalog;
 use tokenmon_provider_grok::poller::{GrokFetch, GrokUsagePoller};
 use tokenmon_signin_config::{auth_config_of, sign_in_config};
+use tokenmon_viewmodel::daily::{
+    ChartContext, cycle_input, daily_input, grok_week_input, noun_for,
+};
+use tokenmon_viewmodel::panels::common::{PanelContext, build_daily_budget};
 use tokio::runtime::Runtime;
 
+use crate::chart::{self, DailyChart};
 use crate::plan::{Limit, Plan, PlanState, Share};
+use crate::readings::Readings;
 use crate::secrets::{KeychainVault, SecretStorage};
 use crate::sign_in::SignIn;
 use crate::snapshot;
@@ -153,6 +161,8 @@ impl Drop for Background {
 pub struct TokenMon {
     runtime: Background,
     widget_dir: PathBuf,
+    clock: Arc<dyn Clock>,
+    readings: Readings,
     /// Makes reading the plans and writing the snapshot one step.
     publishing: Mutex<()>,
     /// Lets one refresh run at a time.
@@ -247,6 +257,8 @@ impl TokenMon {
         Ok(Arc::new(Self {
             runtime,
             widget_dir: widget_dir.to_owned(),
+            clock: Arc::clone(clock),
+            readings: Readings::open(data_dir),
             publishing: Mutex::new(()),
             refreshing: tokio::sync::Mutex::new(()),
             claude_session,
@@ -363,6 +375,20 @@ impl TokenMon {
         }
     }
 
+    /// Notes the day of each plan's latest reading.
+    fn note_readings(&self) {
+        let calendar = Calendar::local(self.clock.as_ref());
+        for state in Plan::ALL.into_iter().map(|p| self.state(p)) {
+            let read_at = state
+                .updated_at
+                .and_then(|at| DateTime::from_timestamp(at, 0));
+            if let Some(at) = read_at.filter(|_| state.signed_in) {
+                self.readings
+                    .record(state.plan, state.email.as_deref(), calendar.date_of(at));
+            }
+        }
+    }
+
     /// Reads every plan and gives the widget its copy.
     fn publish(&self) -> Dashboard {
         let _one_writer = self
@@ -427,7 +453,62 @@ impl TokenMon {
         if let Err(e) = work.await {
             tracing::warn!(error = %e, "a refresh did not finish");
         }
+        self.note_readings();
         self.publish()
+    }
+
+    /// The daily budget of the plan's week `week_offset` weeks from this one
+    /// (0 or less), or `None` while there are no figures to draw.
+    pub fn daily_chart(&self, plan: Plan, week_offset: i32) -> Option<DailyChart> {
+        if !self.session(plan).state().is_signed_in {
+            return None;
+        }
+        let now = self.clock.now();
+        let calendar = Calendar::local(self.clock.as_ref());
+        let context = |used, resets_at| ChartContext {
+            provider: plan.provider(),
+            noun: noun_for(plan.provider()),
+            period_used_percent: used,
+            period_start: None,
+            resets_at,
+            week_offset,
+            now,
+            calendar: &calendar,
+        };
+        let input = match plan {
+            Plan::Claude => {
+                let snapshot = self.claude.snapshot()?;
+                let used = snapshot.seven_day.as_ref().map(|w| w.used_percent);
+                let ctx = context(used, self.claude.weekly_resets_at(now));
+                cycle_input(&ctx, |offset: WeekOffset| {
+                    daily_input(&self.claude.daily_budget_days_at(offset), &ctx)
+                })
+            }
+            Plan::ChatGpt => {
+                let snapshot = self.chatgpt.snapshot()?;
+                let used = snapshot.weekly_window().map(|w| w.used_percent);
+                let ctx = context(used, self.chatgpt.weekly_resets_at(now));
+                cycle_input(&ctx, |offset| {
+                    daily_input(&self.chatgpt.daily_budget_days_at(offset), &ctx)
+                })
+            }
+            Plan::Grok => {
+                let snapshot = self.grok.snapshot()?;
+                let ctx = context(Some(snapshot.used_percent), snapshot.resets_at);
+                cycle_input(&ctx, |offset| {
+                    let week = self.grok.week(i64::from(offset.get()))?;
+                    grok_week_input(&week, &ctx)
+                })
+            }
+        }?;
+        let panel = PanelContext {
+            now,
+            calendar: Calendar::local(self.clock.as_ref()),
+        };
+        let vm = build_daily_budget(&input, &panel)?;
+        Some(chart::chart(&input, vm, |day| {
+            self.readings.was_read(plan, day)
+        }))
     }
 
     /// A new sign-in window for `plan`.
@@ -439,6 +520,7 @@ impl TokenMon {
     /// Forgets the plan's session and figures.
     pub fn sign_out(&self, plan: Plan) -> Dashboard {
         self.session(plan).sign_out();
+        self.readings.forget(plan);
         self.publish()
     }
 }

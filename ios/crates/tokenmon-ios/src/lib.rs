@@ -5,15 +5,19 @@
 //!
 //! * [`TokenMon`]: the signed-in plans, their usage and sign-out.
 //! * [`SignIn`]: one sign-in window's state machine.
+//! * [`DailyChart`]: the daily budget, from the desktop's view model.
 //! * [`SecretStorage`]: the Keychain, implemented in Swift.
 //! * [`snapshot`]: the usage figures the widget reads.
 
+mod chart;
 mod plan;
+mod readings;
 mod secrets;
 mod sign_in;
 pub mod snapshot;
 mod tracker;
 
+pub use chart::{Column, DailyChart, Poured, Tone};
 pub use plan::{Limit, Plan, PlanState, Share};
 pub use secrets::{SecretStorage, StorageError};
 pub use sign_in::{
