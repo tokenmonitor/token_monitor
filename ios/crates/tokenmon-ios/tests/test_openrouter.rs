@@ -8,14 +8,17 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
 use common::{FakeRouter, Phone, fetchers, router_client};
+use tokenmon_core::{BoxFuture, ProviderError};
 use tokenmon_ios::{Fetchers, KeyError, Source, TokenMon};
+use tokenmon_provider_openrouter::{Endpoint, EndpointFetcher};
+use tokio::sync::Semaphore;
 
 const KEY: &str = "sk-or-v1-fixture-key-value";
 
 fn answering(router: FakeRouter) -> Fetchers {
     let router = Arc::new(router);
     Fetchers {
-        openrouter: Arc::new(move |_| Ok(router_client(Arc::clone(&router)))),
+        openrouter: Arc::new(move |_| Ok(router_client(router.clone()))),
         ..fetchers()
     }
 }
@@ -150,6 +153,48 @@ async fn another_key_starts_with_no_figures() {
     app.save_open_router_key("sk-or-v1-second-fixture")
         .expect("a well-formed key");
     assert_eq!(app.open_router_page(false).stats, []);
+}
+
+/// Endpoints that answer only once released, and say when they were asked.
+struct Held {
+    asked: Arc<Semaphore>,
+    release: Arc<Semaphore>,
+}
+
+impl EndpointFetcher for Held {
+    fn fetch(&self, endpoint: Endpoint) -> BoxFuture<'_, Result<Vec<u8>, ProviderError>> {
+        Box::pin(async move {
+            self.asked.add_permits(1);
+            let _released = self.release.acquire().await.expect("never closed");
+            FakeRouter::default().fetch(endpoint).await
+        })
+    }
+}
+
+/// Figures that arrive for a key replaced while they were fetched are dropped.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_replaced_keys_late_figures_are_dropped() {
+    let (asked, release) = (Arc::new(Semaphore::new(0)), Arc::new(Semaphore::new(0)));
+    let held = Arc::new(Held {
+        asked: Arc::clone(&asked),
+        release: Arc::clone(&release),
+    });
+    let app = Phone::new().open_with(Fetchers {
+        openrouter: Arc::new(move |_| Ok(router_client(held.clone()))),
+        ..fetchers()
+    });
+    app.save_open_router_key(KEY).expect("a well-formed key");
+    let refresh = tokio::spawn({
+        let app = Arc::clone(&app);
+        async move { app.refresh().await }
+    });
+    asked.acquire().await.expect("never closed").forget();
+    app.save_open_router_key("sk-or-v1-second-fixture")
+        .expect("a well-formed key");
+    release.add_permits(Semaphore::MAX_PERMITS / 2);
+    refresh.await.expect("the refresh ends");
+    let page = app.open_router_page(false);
+    assert_eq!(page.stats, [], "{page:?}");
 }
 
 /// A refused key shows no figures and says why, without the key.

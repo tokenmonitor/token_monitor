@@ -136,7 +136,7 @@ impl EndpointFetcher for FakeRouter {
 }
 
 /// A client over `fetcher` that estimates no prices.
-pub fn router_client(fetcher: Arc<FakeRouter>) -> OpenRouterUsageClient {
+pub fn router_client(fetcher: Arc<dyn EndpointFetcher>) -> OpenRouterUsageClient {
     OpenRouterUsageClient::new(fetcher, Arc::new(NoEstimate))
 }
 
