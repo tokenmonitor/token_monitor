@@ -19,11 +19,10 @@ use tokenmon_provider_opencode::model_name::display_name;
 use tokenmon_provider_opencode::poller::OpenCodeUsagePoller;
 use tokenmon_provider_opencode::snapshot::{OpenCodeSnapshot, WindowKind};
 use tokenmon_provider_openrouter::{LimitReset, OpenRouterSnapshot, OpenRouterUsagePoller};
-use tokenmon_ui::panels::insights::{ResetInput, ResetWindow, SpendInput, SplitInput, SplitPart};
+use tokenmon_ui::panels::insights::{
+    ResetInput, ResetWindow, SHORT_WINDOW_SECONDS, SpendInput, SplitInput, SplitPart,
+};
 use tokenmon_ui::panels::overview::{CardDetail, CardGroup};
-
-/// The longest ChatGPT window still shown as the five-hour one.
-const SHORT_WINDOW_SECONDS: i64 = 24 * 60 * 60;
 
 /// One provider's contribution.
 #[derive(Debug, Clone, Default, PartialEq)]

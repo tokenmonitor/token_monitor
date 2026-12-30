@@ -33,6 +33,7 @@ use tokenmon_viewmodel::daily::{
     ChartContext, cycle_input, daily_input, grok_week_input, noun_for,
 };
 use tokenmon_viewmodel::panels::common::{PanelContext, build_daily_budget};
+use tokenmon_viewmodel::panels::insights::SHORT_WINDOW_SECONDS;
 use tokenmon_viewmodel::panels::overview::HourSeries;
 use tokio::runtime::Runtime;
 
@@ -44,10 +45,6 @@ use crate::readings::{ForgetOnNewAccount, Readings};
 use crate::secrets::{KeychainVault, SecretStorage};
 use crate::sign_in::SignIn;
 use crate::snapshot;
-
-/// The longest ChatGPT window listed as the five-hour one, as on the desktop
-/// (`tokenmon-app/src/insights.rs`).
-const SHORT_WINDOW_SECONDS: i64 = 24 * 60 * 60;
 
 /// The app could not be set up.
 #[derive(Debug, thiserror::Error, uniffi::Error)]

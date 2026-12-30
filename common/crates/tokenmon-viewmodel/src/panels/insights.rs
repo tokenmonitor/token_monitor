@@ -173,6 +173,10 @@ impl ResetWindow {
     }
 }
 
+/// The longest window listed as the five-hour one, in seconds, where a
+/// provider gives a window's length.
+pub const SHORT_WINDOW_SECONDS: i64 = 24 * 60 * 60;
+
 /// A reported reset instant.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ResetInput {
