@@ -17,5 +17,15 @@ struct TokenMonApp: App {
                 )
             }
         }
+        .backgroundTask(.appRefresh(BackgroundRefresh.identifier)) {
+            BackgroundRefresh.schedule()
+            await refresh()
+        }
+    }
+
+    private func refresh() async {
+        if case let .success(model) = launch {
+            await model.refresh()
+        }
     }
 }

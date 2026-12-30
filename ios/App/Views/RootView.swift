@@ -13,8 +13,10 @@ struct RootView: View {
                 SignInSheet(controller: controller)
             }
             .onChange(of: scenePhase, initial: true) { _, phase in
-                if phase == .active {
-                    Task { await model.refresh() }
+                switch phase {
+                case .active: Task { await model.refresh() }
+                case .background: BackgroundRefresh.schedule()
+                default: break
                 }
             }
     }
