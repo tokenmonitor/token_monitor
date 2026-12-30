@@ -1,20 +1,64 @@
 import SwiftUI
 
-/// The app's screen, its sign-in sheet and the refresh on coming to the front.
+/// The app's screens, its sign-in sheet and the refresh on coming to the front.
 struct RootView: View {
     @Bindable var model: AppModel
+    @AppStorage("welcomed") private var welcomed = false
+    @AppStorage("setUp") private var setUp = false
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        NavigationStack {
-            ConnectView(model: model)
+        screen
+            .sheet(item: $model.signIn, onDismiss: model.reload) { controller in
+                SignInSheet(controller: controller)
+            }
+            .onChange(of: scenePhase, initial: true) { _, phase in
+                if phase == .active {
+                    Task { await model.refresh() }
+                }
+            }
+    }
+
+    @ViewBuilder
+    private var screen: some View {
+        if !welcomed {
+            WelcomeView { welcomed = true }
+        } else if !setUp {
+            NavigationStack {
+                ConnectView(model: model) { setUp = true }
+            }
+        } else {
+            NavigationStack {
+                HomeView(model: model)
+            }
         }
-        .sheet(item: $model.signIn, onDismiss: model.reload) { controller in
-            SignInSheet(controller: controller)
+    }
+}
+
+/// The plan pages behind a segmented control.
+private struct HomeView: View {
+    let model: AppModel
+    @AppStorage("page") private var page = Plan.claude.logo
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Picker("Plan", selection: $page) {
+                ForEach(model.dashboard.plans, id: \.plan.logo) { state in
+                    Text(state.plan.name).tag(state.plan.logo)
+                }
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal, 16)
+            if let state = model.dashboard.plans.first(where: { $0.plan.logo == page }) {
+                PlanView(model: model, state: state)
+            }
         }
-        .onChange(of: scenePhase, initial: true) { _, phase in
-            if phase == .active {
-                Task { await model.refresh() }
+        .background(Theme.window)
+        .navigationTitle("TokenMon")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            NavigationLink("Plans") {
+                ConnectView(model: model)
             }
         }
     }

@@ -1,0 +1,134 @@
+import SwiftUI
+
+/// One plan's usage.
+struct PlanView: View {
+    let model: AppModel
+    let state: PlanState
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                header
+                if state.signedIn {
+                    usage
+                    footer
+                } else {
+                    signedOut
+                }
+            }
+            .padding(16)
+        }
+        .refreshable { await model.refresh() }
+    }
+
+    private var header: some View {
+        HStack(spacing: 12) {
+            PlanLogo(plan: state.plan)
+            Text(state.plan.name)
+                .font(.title2.bold())
+            if let planName = state.planName {
+                Text(planName)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+            if model.isRefreshing {
+                ProgressView()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var usage: some View {
+        if let error = state.error {
+            Text(error)
+                .font(.footnote)
+                .foregroundStyle(.red)
+        }
+        if state.limits.isEmpty {
+            Text(model.isRefreshing ? "Loading usage…" : "No usage yet. Pull to refresh.")
+                .foregroundStyle(.secondary)
+        } else {
+            VStack(spacing: 0) {
+                ForEach(state.limits, id: \.label) { limit in
+                    LimitRow(limit: limit, accent: state.plan.accent)
+                }
+            }
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 16))
+        }
+    }
+
+    private var footer: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if let updatedAt = state.updatedAt {
+                let date = Date(timeIntervalSince1970: TimeInterval(updatedAt))
+                Text("Updated \(date, format: .relative(presentation: .named))")
+            }
+            if let email = state.email {
+                Text(email)
+            }
+            Button("Sign Out", role: .destructive) { model.signOut(state.plan) }
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+    }
+
+    private var signedOut: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let error = state.error {
+                Text(error)
+                    .font(.footnote)
+                    .foregroundStyle(.red)
+            }
+            Text("Sign in to see your \(state.plan.name) limits.")
+                .foregroundStyle(.secondary)
+            Button("Sign In") { model.startSignIn(state.plan) }
+                .buttonStyle(.borderedProminent)
+                .tint(Theme.action)
+        }
+    }
+}
+
+/// One rate-limit window: its name, share used, bar and reset.
+private struct LimitRow: View {
+    let limit: Limit
+    let accent: Color
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(limit.label)
+                    .fontWeight(.semibold)
+                Spacer()
+                Text("\(limit.usedPercent, format: .number.precision(.fractionLength(0)))% Used")
+                    .monospacedDigit()
+            }
+            UsageBar(usedPercent: limit.usedPercent, accent: accent)
+            if let reset = ResetCaption.text(for: limit.resetsAt, now: .now) {
+                Text(reset)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(16)
+    }
+}
+
+/// The share of a window used.
+private struct UsageBar: View {
+    let usedPercent: Double
+    let accent: Color
+
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Theme.track)
+                Capsule()
+                    .fill(accent)
+                    .frame(width: geometry.size.width * min(max(usedPercent / 100, 0), 1))
+            }
+        }
+        .frame(height: 8)
+        .accessibilityHidden(true)
+    }
+}

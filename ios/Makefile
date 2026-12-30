@@ -15,9 +15,13 @@ ROOT     := ..
 LIBRARY  := $(ROOT)/target/$(TARGET)/release/libtokenmon_ios.a
 APP_ID   := com.modelmonitor.app.ios
 APP      := build/Build/Products/Release-iphoneos/TokenMon.app
-ICONSET  := Generated/Assets.xcassets/AppIcon.appiconset
+CATALOG  := Generated/Assets.xcassets
+LOGOS    := $(ROOT)/common/crates/tokenmon-ui/ui/assets/logos
+# The Mac app draws its icon source stretched to a square.
+ART      := $(ROOT)/macos/scripts/app-icon-source.png
+INFO     := "info":{"author":"xcode","version":1}
 
-.PHONY: help rust bindings icon project build install launch run clean
+.PHONY: help rust bindings assets project build install launch run clean
 
 help: ## Show this help (default)
 	@awk 'BEGIN { FS = ":.*## " } /^[a-zA-Z_-]+:.*## / { printf "  %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
@@ -29,14 +33,18 @@ bindings: rust ## Generate the Swift bindings from the library
 	$(CARGO) run --locked -j $(JOBS) -q -p tokenmon-ios --features bindgen --bin uniffi-bindgen -- \
 		generate $(LIBRARY) --language swift --out-dir Generated
 
-# The Mac app draws the same source stretched to a square.
-icon: ## Make the app icon from the Mac app's icon source
-	mkdir -p $(ICONSET)
-	sips -z 1024 1024 $(ROOT)/macos/scripts/app-icon-source.png --out $(ICONSET)/icon.png >/dev/null
-	printf '%s\n' '{"images":[{"filename":"icon.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}' > $(ICONSET)/Contents.json
-	printf '%s\n' '{"info":{"author":"xcode","version":1}}' > Generated/Assets.xcassets/Contents.json
+assets: ## Make the asset catalog from the desktop apps' art
+	mkdir -p $(CATALOG)/AppIcon.appiconset $(CATALOG)/Mascot.imageset $(CATALOG)/claude.imageset $(CATALOG)/chatGpt.imageset
+	printf '%s\n' '{$(INFO)}' > $(CATALOG)/Contents.json
+	sips -z 1024 1024 $(ART) --out $(CATALOG)/AppIcon.appiconset/icon.png >/dev/null
+	printf '%s\n' '{"images":[{"filename":"icon.png","idiom":"universal","platform":"ios","size":"1024x1024"}],$(INFO)}' > $(CATALOG)/AppIcon.appiconset/Contents.json
+	cp $(CATALOG)/AppIcon.appiconset/icon.png $(CATALOG)/Mascot.imageset/icon.png
+	printf '%s\n' '{"images":[{"filename":"icon.png","idiom":"universal"}],$(INFO)}' > $(CATALOG)/Mascot.imageset/Contents.json
+	cp $(LOGOS)/anthropic.svg $(CATALOG)/claude.imageset/logo.svg
+	cp $(LOGOS)/openai.svg $(CATALOG)/chatGpt.imageset/logo.svg
+	for set in claude chatGpt; do printf '%s\n' '{"images":[{"filename":"logo.svg","idiom":"universal"}],$(INFO),"properties":{"preserves-vector-representation":true,"template-rendering-intent":"template"}}' > $(CATALOG)/$$set.imageset/Contents.json; done
 
-project: bindings icon ## Generate the Xcode project
+project: bindings assets ## Generate the Xcode project
 	@test -f Local.xcconfig || { echo "ios/Local.xcconfig is missing (see the top of this Makefile)" >&2; exit 1; }
 	xcodegen generate --quiet
 
