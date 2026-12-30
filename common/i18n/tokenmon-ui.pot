@@ -19,11 +19,11 @@ msgstr ""
 msgid "1 minute"
 msgstr ""
 
-#: common/crates/tokenmon-provider-opencode/src/snapshot.rs:40 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:38
+#: common/crates/tokenmon-provider-opencode/src/snapshot.rs:40 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:35
 msgid "5-Hour"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:241 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:337 common/crates/tokenmon-ui/src/panels/gemini.rs:155 common/crates/tokenmon-ui/src/panels/insights.rs:169
+#: common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:241 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:337 common/crates/tokenmon-ui/src/panels/gemini.rs:155 common/crates/tokenmon-ui/src/panels/providers.rs:269
 msgid "5-Hour Window"
 msgstr ""
 
@@ -35,7 +35,7 @@ msgstr ""
 msgid "API (Other Models)"
 msgstr ""
 
-#: common/crates/tokenmon-provider-openrouter/src/snapshot.rs:23 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:268
+#: common/crates/tokenmon-provider-openrouter/src/snapshot.rs:23 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:265
 msgid "Account credits"
 msgstr ""
 
@@ -47,7 +47,7 @@ msgstr ""
 msgid "Active days"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:411
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:408
 msgid "Add Key"
 msgstr ""
 
@@ -283,19 +283,19 @@ msgstr ""
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Make sure a keyring (gnome-keyring or KWallet) is running and unlocked, then try again."
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:497
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:494
 msgid "Credit Budget"
 msgstr ""
 
-#: common/crates/tokenmon-provider-openrouter/src/snapshot.rs:288 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:453
+#: common/crates/tokenmon-provider-openrouter/src/snapshot.rs:288 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:450
 msgid "Credit limit"
 msgstr ""
 
-#: common/crates/tokenmon-provider-openrouter/src/snapshot.rs:286 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:275
+#: common/crates/tokenmon-provider-openrouter/src/snapshot.rs:286 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:272
 msgid "Credits purchased"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:449
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:446
 msgid "Credits used"
 msgstr ""
 
@@ -311,7 +311,7 @@ msgstr ""
 msgid "Daily"
 msgstr ""
 
-#: common/crates/tokenmon-ui/ui/components/charts.slint:520 common/crates/tokenmon-ui/ui/components/charts.slint:525 common/crates/tokenmon-viewmodel/src/panels/common.rs:1321
+#: common/crates/tokenmon-ui/ui/components/charts.slint:520 common/crates/tokenmon-ui/ui/components/charts.slint:525 common/crates/tokenmon-viewmodel/src/panels/common.rs:1326
 msgid "Daily Budget"
 msgstr ""
 
@@ -367,7 +367,7 @@ msgstr ""
 msgid "Enter an OpenRouter API key."
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:214
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:211
 msgid "Estimated from local sessions — sign in for console accuracy."
 msgstr ""
 
@@ -443,7 +443,7 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/gemini.rs:129 common/crates/tokenmon-ui/src/panels/overview.rs:162
+#: common/crates/tokenmon-ui/src/panels/gemini.rs:129 common/crates/tokenmon-viewmodel/src/panels/overview.rs:161
 msgid "Get the Antigravity CLI…"
 msgstr ""
 
@@ -499,7 +499,7 @@ msgstr ""
 msgid "Input"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:192 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:234
+#: common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:192 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:231
 msgid "Input tokens"
 msgstr ""
 
@@ -543,7 +543,7 @@ msgstr ""
 msgid "Key backups are unencrypted."
 msgstr ""
 
-#: common/crates/tokenmon-provider-openrouter/src/snapshot.rs:24 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:269
+#: common/crates/tokenmon-provider-openrouter/src/snapshot.rs:24 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:266
 msgid "Key limit"
 msgstr ""
 
@@ -551,7 +551,7 @@ msgstr ""
 msgid "Key operation failed"
 msgstr ""
 
-#: common/crates/tokenmon-provider-openrouter/src/snapshot.rs:287 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:276
+#: common/crates/tokenmon-provider-openrouter/src/snapshot.rs:287 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:273
 msgid "Key spending limit"
 msgstr ""
 
@@ -655,11 +655,11 @@ msgstr ""
 msgid "Monday"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/usage/pool.rs:47 common/crates/tokenmon-provider-opencode/src/snapshot.rs:42 common/crates/tokenmon-ui/src/panels/insights.rs:171 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:40
+#: common/crates/tokenmon-core/src/usage/pool.rs:47 common/crates/tokenmon-provider-opencode/src/snapshot.rs:42 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:37 common/crates/tokenmon-ui/ui/settings/settings.slint:1143
 msgid "Monthly"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:190 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:232
+#: common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:190 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:229
 msgid "Monthly spend"
 msgstr ""
 
@@ -727,7 +727,7 @@ msgstr ""
 msgid "No Grok Bot allowance on this account. Grokbot needs a Cursor or SuperGrok plan that includes it."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/overview/chart.rs:418 common/crates/tokenmon-ui/src/panels/overview.rs:517
+#: common/crates/tokenmon-core/src/overview/chart.rs:418 common/crates/tokenmon-viewmodel/src/panels/overview.rs:516
 msgid "No Grok, Grokbot, OpenCode, Grok Build, or Claude activity yet today."
 msgstr ""
 
@@ -739,7 +739,7 @@ msgstr ""
 msgid "No OpenCode workspace on this account."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/overview/chart.rs:420 common/crates/tokenmon-ui/src/panels/overview.rs:519
+#: common/crates/tokenmon-core/src/overview/chart.rs:420 common/crates/tokenmon-viewmodel/src/panels/overview.rs:518
 msgid "No activity recorded on this day."
 msgstr ""
 
@@ -747,11 +747,11 @@ msgstr ""
 msgid "No budget"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:492
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:489
 msgid "No credit limit"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:190
+#: common/crates/tokenmon-viewmodel/src/panels/overview.rs:189
 msgid "No credit limit — {} spent on this key"
 msgstr ""
 
@@ -759,7 +759,7 @@ msgstr ""
 msgid "No installer was published — opening the release page."
 msgstr ""
 
-#: common/crates/tokenmon-provider-claude/src/hover.rs:179 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:174 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:162
+#: common/crates/tokenmon-provider-claude/src/hover.rs:179 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:174 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:159
 msgid "No price"
 msgstr ""
 
@@ -767,11 +767,11 @@ msgstr ""
 msgid "No session cookies found. Finish signing in, then click Capture Session."
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard.rs:737 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:427 common/crates/tokenmon-ui/src/settings/bind.rs:433 common/crates/tokenmon-ui/ui/panels/chatgpt.slint:36
+#: common/crates/tokenmon-app/src/leaderboard.rs:737 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:424 common/crates/tokenmon-ui/src/settings/bind.rs:433 common/crates/tokenmon-ui/ui/panels/chatgpt.slint:36
 msgid "No usage data yet."
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:149
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:146
 msgid "No usage in last 5h"
 msgstr ""
 
@@ -787,7 +787,7 @@ msgstr ""
 msgid "No usage yet · {}%/day"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:185
+#: common/crates/tokenmon-viewmodel/src/panels/overview.rs:184
 msgid "No {} data yet"
 msgstr ""
 
@@ -799,7 +799,7 @@ msgstr ""
 msgid "No {} history (recorded since {})"
 msgstr ""
 
-#: common/crates/tokenmon-platform/src/webauth/nav.rs:37 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:459
+#: common/crates/tokenmon-platform/src/webauth/nav.rs:37 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:456
 msgid "None"
 msgstr ""
 
@@ -867,7 +867,7 @@ msgstr ""
 msgid "OpenRouter rejected the API key. Check or replace it."
 msgstr ""
 
-#: common/crates/tokenmon-provider-grokbot/src/breakdown.rs:83 common/crates/tokenmon-ui/src/panels/insights.rs:61 common/crates/tokenmon-ui/src/settings/model.rs:65
+#: common/crates/tokenmon-provider-grokbot/src/breakdown.rs:83 common/crates/tokenmon-ui/src/settings/model.rs:65 common/crates/tokenmon-viewmodel/src/panels/insights.rs:61
 msgid "Other"
 msgstr ""
 
@@ -875,7 +875,7 @@ msgstr ""
 msgid "Output"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:193 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:235
+#: common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:193 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:232
 msgid "Output tokens"
 msgstr ""
 
@@ -899,7 +899,7 @@ msgstr ""
 msgid "Paste an API key (sk-or-v1-…)"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:420
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:417
 msgid "Paste an OpenRouter API key to track spending against your purchased credits."
 msgstr ""
 
@@ -963,7 +963,7 @@ msgstr ""
 msgid "Reload"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:466
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:463
 msgid "Remaining"
 msgstr ""
 
@@ -1103,7 +1103,7 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:409 common/crates/tokenmon-ui/ui/settings/settings.slint:1079
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:406 common/crates/tokenmon-ui/ui/settings/settings.slint:1079
 msgid "Save Key"
 msgstr ""
 
@@ -1199,7 +1199,7 @@ msgstr ""
 msgid "Sign In Again…"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/i18n/mod.rs:118 common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:68 common/crates/tokenmon-ui/src/panels/overview.rs:134 common/crates/tokenmon-ui/src/panels/overview.rs:143
+#: common/crates/tokenmon-core/src/i18n/mod.rs:118 common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:68 common/crates/tokenmon-viewmodel/src/panels/common.rs:106 common/crates/tokenmon-viewmodel/src/panels/overview.rs:133
 msgid "Sign In to {}…"
 msgstr ""
 
@@ -1263,7 +1263,7 @@ msgstr ""
 msgid "Sign in to the OpenCode console to load official Go usage."
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:185
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:182
 msgid "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
 msgstr ""
 
@@ -1347,7 +1347,7 @@ msgstr ""
 msgid "Spend this month"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:469
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:466
 msgid "Spent today"
 msgstr ""
 
@@ -1555,7 +1555,7 @@ msgstr ""
 msgid "This desktop is not showing tray icons, so TokenMon opened its window instead. To get the tray icon, install the GNOME Shell extension AppIndicator and KStatusNotifierItem Support ({}), enable it and log in again."
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:499
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:496
 msgid "This key has no credit limit, so usage shows as spend only."
 msgstr ""
 
@@ -1631,7 +1631,7 @@ msgstr ""
 msgid "Tokens this month"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:220 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:507
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:217 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:504
 msgid "Top Models by Spend"
 msgstr ""
 
@@ -1647,11 +1647,11 @@ msgstr ""
 msgid "Total spend"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:462
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:459
 msgid "Total spent"
 msgstr ""
 
-#: common/crates/tokenmon-app/src/leaderboard.rs:741 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:193 common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:191 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:233
+#: common/crates/tokenmon-app/src/leaderboard.rs:741 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:193 common/crates/tokenmon-ui/src/panels/grokbot_cursor.rs:191 common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:230
 msgid "Total tokens"
 msgstr ""
 
@@ -1735,11 +1735,11 @@ msgstr ""
 msgid "Usage Pool {}"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/overview/chart.rs:409 common/crates/tokenmon-ui/src/panels/overview.rs:583
+#: common/crates/tokenmon-core/src/overview/chart.rs:409 common/crates/tokenmon-viewmodel/src/panels/overview.rs:582
 msgid "Usage Today"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/overview/chart.rs:410 common/crates/tokenmon-ui/src/panels/overview.rs:584
+#: common/crates/tokenmon-core/src/overview/chart.rs:410 common/crates/tokenmon-viewmodel/src/panels/overview.rs:583
 msgid "Usage Yesterday"
 msgstr ""
 
@@ -1747,7 +1747,7 @@ msgstr ""
 msgid "Usage request failed (HTTP {})."
 msgstr ""
 
-#: common/crates/tokenmon-core/src/overview/chart.rs:411 common/crates/tokenmon-ui/src/panels/overview.rs:585
+#: common/crates/tokenmon-core/src/overview/chart.rs:411 common/crates/tokenmon-viewmodel/src/panels/overview.rs:584
 msgid "Usage {}"
 msgstr ""
 
@@ -1851,15 +1851,15 @@ msgstr ""
 msgid "by spend"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/insights.rs:205
+#: common/crates/tokenmon-viewmodel/src/panels/insights.rs:205
 msgid "in {}d {}h"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/insights.rs:207
+#: common/crates/tokenmon-viewmodel/src/panels/insights.rs:207
 msgid "in {}h {}m"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/insights.rs:209
+#: common/crates/tokenmon-viewmodel/src/panels/insights.rs:209
 msgid "in {}m"
 msgstr ""
 
@@ -1871,7 +1871,7 @@ msgstr ""
 msgid "on this {}"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:482
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:479
 msgid "revealed"
 msgstr ""
 
@@ -1927,11 +1927,11 @@ msgstr ""
 msgid "{} network error: {}"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:195
+#: common/crates/tokenmon-viewmodel/src/panels/overview.rs:194
 msgid "{} of credits left"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:442
+#: common/crates/tokenmon-ui/src/panels/opencode_openrouter.rs:439
 msgid "{} of {} · {} left"
 msgstr ""
 
@@ -1979,15 +1979,15 @@ msgstr ""
 msgid "{} {} · {} vs {}"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/overview/chart.rs:53 common/crates/tokenmon-ui/src/panels/overview.rs:350
+#: common/crates/tokenmon-core/src/overview/chart.rs:53 common/crates/tokenmon-viewmodel/src/panels/overview.rs:349
 msgid "{} {}% of 5-hour window"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/overview/chart.rs:51 common/crates/tokenmon-ui/src/panels/overview.rs:349
+#: common/crates/tokenmon-core/src/overview/chart.rs:51 common/crates/tokenmon-viewmodel/src/panels/overview.rs:348
 msgid "{} {}% of weekly"
 msgstr ""
 
-#: common/crates/tokenmon-core/src/overview/chart.rs:55 common/crates/tokenmon-ui/src/panels/overview.rs:352
+#: common/crates/tokenmon-core/src/overview/chart.rs:55 common/crates/tokenmon-viewmodel/src/panels/overview.rs:351
 msgid "{} {}% of weekly share"
 msgstr ""
 
@@ -2059,27 +2059,27 @@ msgstr ""
 msgid "{}M"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:492
+#: common/crates/tokenmon-viewmodel/src/panels/overview.rs:491
 msgid "{}a"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:494
+#: common/crates/tokenmon-viewmodel/src/panels/overview.rs:493
 msgid "{}p"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:118
+#: common/crates/tokenmon-viewmodel/src/panels/overview.rs:117
 msgid "— Codex"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:119
+#: common/crates/tokenmon-viewmodel/src/panels/overview.rs:118
 msgid "— Credits"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:117
+#: common/crates/tokenmon-viewmodel/src/panels/overview.rs:116
 msgid "— Monthly"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/overview.rs:115 common/crates/tokenmon-ui/src/panels/overview.rs:247
+#: common/crates/tokenmon-viewmodel/src/panels/overview.rs:114 common/crates/tokenmon-viewmodel/src/panels/overview.rs:246
 msgid "— Weekly"
 msgstr ""
 

@@ -75,7 +75,7 @@ pub struct BreakdownCardVm {
 /// # Examples
 ///
 /// ```
-/// use tokenmon_ui::kit::breakdown::segment_percents;
+/// use tokenmon_viewmodel::kit::breakdown::segment_percents;
 /// let slices = segment_percents(&[25.0, 12.0, 6.0, 4.0]);
 /// assert!((slices.iter().sum::<f64>() - 100.0).abs() < 1e-9);
 /// assert_eq!(segment_percents(&[0.0, 0.0]), vec![0.0, 0.0]);
@@ -98,7 +98,7 @@ pub fn segment_percents(amounts: &[f64]) -> Vec<f64> {
 /// # Examples
 ///
 /// ```
-/// use tokenmon_ui::kit::breakdown::pool_percents;
+/// use tokenmon_viewmodel::kit::breakdown::pool_percents;
 /// assert_eq!(pool_percents(&[25.0, 12.0, 6.0, 4.0]), vec![25, 12, 6, 4]);
 /// assert_eq!(pool_percents(&[50.31, 28.09, 21.6]), vec![50, 28, 22]);
 /// assert_eq!(pool_percents(&[-5.0, 10.0]), vec![0, 10]);
@@ -156,7 +156,7 @@ fn chip_width(label: &str, value: &str) -> f64 {
 ///
 /// ```
 /// use tokenmon_core::Srgb;
-/// use tokenmon_ui::kit::breakdown::{build_card, BreakdownItem};
+/// use tokenmon_viewmodel::kit::breakdown::{build_card, BreakdownItem};
 /// let item = |id: &str, amount: f64| BreakdownItem {
 ///     id: id.into(), label: id.into(), color: Srgb::rgb(0.5, 0.5, 0.5),
 ///     amount, value_text: None,

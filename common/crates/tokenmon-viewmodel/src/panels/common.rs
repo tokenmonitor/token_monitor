@@ -1293,6 +1293,11 @@ fn footer_tone(input: &DailyBudgetInput, ctx: &PanelContext) -> Option<FooterTon
     })
 }
 
+/// `ModelPalette.orange` (OpenCode Go, 5-hour bar).
+pub const ORANGE: Srgb = Srgb::rgb(1.0, 0.55, 0.0);
+/// `ModelPalette.purple` (weekly/monthly bars, Zen).
+pub const PURPLE: Srgb = Srgb::rgb(0.58, 0.44, 0.86);
+
 /// Build the daily-budget card: every bar of the page, and for the live page
 /// the overspend poured into the days still to come and their Forecast.
 pub fn build_daily_budget(input: &DailyBudgetInput, ctx: &PanelContext) -> Option<DailyBudgetVm> {

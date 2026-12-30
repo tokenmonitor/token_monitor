@@ -19,7 +19,7 @@ pub const ROW_GAP: f64 = 6.0;
 /// # Examples
 ///
 /// ```
-/// use tokenmon_ui::kit::flow::rows;
+/// use tokenmon_viewmodel::kit::flow::rows;
 /// assert_eq!(rows(&[80.0, 90.0, 100.0, 60.0], 290.0, 14.0), vec![vec![0, 1], vec![2, 3]]);
 /// assert!(rows(&[], 300.0, 14.0).is_empty());
 /// ```
@@ -55,7 +55,7 @@ pub fn rows(widths: &[f64], max_width: f64, spacing: f64) -> Vec<Vec<usize>> {
 /// # Examples
 ///
 /// ```
-/// use tokenmon_ui::kit::flow::x_positions;
+/// use tokenmon_viewmodel::kit::flow::x_positions;
 /// assert_eq!(x_positions(&[60.0, 80.0, 100.0], 300.0, 14.0, true), vec![0.0, 90.0, 200.0]);
 /// assert_eq!(x_positions(&[60.0, 80.0], 300.0, 14.0, false), vec![0.0, 74.0]);
 /// ```
@@ -97,7 +97,7 @@ pub struct Placed {
 /// # Examples
 ///
 /// ```
-/// use tokenmon_ui::kit::flow::place;
+/// use tokenmon_viewmodel::kit::flow::place;
 /// let (placed, height) = place(&[80.0, 90.0, 100.0, 60.0], 14.0, 290.0);
 /// assert_eq!(placed.len(), 4);
 /// assert_eq!(placed[2].y, 20.0); // second row: 14 + 6
@@ -139,7 +139,7 @@ pub fn place(widths: &[f64], height: f64, max_width: f64) -> (Vec<Placed>, f64) 
 /// # Examples
 ///
 /// ```
-/// use tokenmon_ui::kit::flow::estimate_text_width;
+/// use tokenmon_viewmodel::kit::flow::estimate_text_width;
 /// assert!(estimate_text_width("Group chats", 12.0) > estimate_text_width("You", 12.0));
 /// assert_eq!(estimate_text_width("", 12.0), 0.0);
 /// ```

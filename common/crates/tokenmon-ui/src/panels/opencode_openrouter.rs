@@ -13,10 +13,7 @@ use super::common::{
 };
 use super::format;
 
-/// `ModelPalette.orange` (OpenCode Go, 5-hour bar).
-pub const ORANGE: Srgb = Srgb::rgb(1.0, 0.55, 0.0);
-/// `ModelPalette.purple` (weekly/monthly bars, Zen).
-pub const PURPLE: Srgb = Srgb::rgb(0.58, 0.44, 0.86);
+pub use tokenmon_viewmodel::panels::common::{ORANGE, PURPLE};
 
 // -------------------------------- OpenCode ---------------------------------
 

@@ -6,7 +6,7 @@ use tokenmon_core::settings::pool_provider_name;
 use tokenmon_core::usage::UsageSource;
 use tokenmon_core::{ProviderId, Srgb, tr, tr_noop};
 
-use super::common::{PanelContext, TrackVm, geometry};
+use super::common::{ORANGE, PURPLE, PanelContext, TrackVm, geometry};
 use super::insights::{
     ResetInput, ResetRowVm, SpendInput, SpendRowVm, SplitInput, next_resets, split_bar,
     top_providers,
@@ -15,7 +15,6 @@ use crate::kit::breakdown::BreakdownCardVm;
 use tokenmon_core::overview::format::format_tokens_at;
 
 use super::format;
-use super::opencode_openrouter::{ORANGE, PURPLE};
 
 /// What a card's sign-in button does.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -412,7 +411,7 @@ pub struct HourlyChartVm {
 /// Bar height: 0 if no activity, else `min(68, max(3, 68*a/max))`.
 ///
 /// ```
-/// use tokenmon_ui::panels::overview::bar_height;
+/// use tokenmon_viewmodel::panels::overview::bar_height;
 /// assert_eq!(bar_height(5.0, 10.0, 60.0), 30.0);
 /// assert_eq!(bar_height(0.001, 10.0, 60.0), 3.0);
 /// assert_eq!(bar_height(0.0, 10.0, 60.0), 0.0);
@@ -428,7 +427,7 @@ pub fn bar_height(activity: f64, max_activity: f64, track: f64) -> f64 {
 /// Proportional segment heights with a lifted minimum for thin slices.
 ///
 /// ```
-/// use tokenmon_ui::panels::overview::segment_heights;
+/// use tokenmon_viewmodel::panels::overview::segment_heights;
 /// assert_eq!(segment_heights(&[1.0, 3.0], 40.0, 1.0), vec![10.0, 30.0]);
 /// ```
 pub fn segment_heights(activities: &[f64], total: f64, minimum: f64) -> Vec<f64> {
