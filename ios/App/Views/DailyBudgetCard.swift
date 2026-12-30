@@ -7,6 +7,8 @@ struct DailyBudgetCard: View {
     let state: PlanState
     @AppStorage("forecast") private var forecast = false
     @State private var weekOffset: Int32 = 0
+    /// The column tapped, whose day is described under the chart.
+    @State private var selected: Int?
 
     var body: some View {
         if let chart = model.dailyChart(state.plan, weekOffset: weekOffset) {
@@ -16,13 +18,23 @@ struct DailyBudgetCard: View {
                 paging(chart)
                 HStack(spacing: 0) {
                     // The seven columns stand for seven different days.
-                    ForEach(Array(chart.columns.enumerated()), id: \.offset) { _, column in
-                        DayColumn(
-                            column: column,
-                            accent: state.plan.kind.barColor,
-                            forecasting: forecasting
-                        )
+                    ForEach(Array(chart.columns.enumerated()), id: \.offset) { index, column in
+                        Button {
+                            selected = selected == index ? nil : index
+                        } label: {
+                            DayColumn(
+                                column: column,
+                                accent: state.plan.kind.barColor,
+                                forecasting: forecasting
+                            )
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(selected == index ? .isSelected : [])
                     }
+                }
+                if let selected, chart.columns.indices.contains(selected) {
+                    detail(chart.columns[selected], forecasting: forecasting)
                 }
                 if let footer = chart.footer {
                     Text(footer)
@@ -32,6 +44,19 @@ struct DailyBudgetCard: View {
             }
             .padding(16)
             .card()
+            .onChange(of: weekOffset) { selected = nil }
+        }
+    }
+
+    private func detail(_ column: Column, forecasting: Bool) -> some View {
+        let line = forecasting ? column.aheadDetail ?? column.detail : column.poured?.detail ?? column.detail
+        return VStack(alignment: .leading, spacing: 2) {
+            Text(column.title)
+                .font(.subheadline.weight(.semibold))
+            // A day still to come has nothing to say without a pace.
+            Text(line ?? (column.future ? "No estimate yet" : "No reading for this day"))
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         }
     }
 

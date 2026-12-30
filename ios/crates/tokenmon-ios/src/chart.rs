@@ -28,6 +28,8 @@ pub struct Poured {
     pub tone: Tone,
     /// The column is today, whose figure stays its own use.
     pub today: bool,
+    /// What a tap on the day says in the Usage view.
+    pub detail: Option<String>,
 }
 
 /// One day of the chart.
@@ -35,6 +37,12 @@ pub struct Poured {
 pub struct Column {
     /// Two letters of the weekday.
     pub weekday: String,
+    /// The day in full, e.g. `Wednesday, Mar 11`.
+    pub title: String,
+    /// What a tap on the day says of its own use; `None` when never read.
+    pub detail: Option<String>,
+    /// What a tap says in the Forecast view, for a day still to come.
+    pub ahead_detail: Option<String>,
     /// The day's use as text; `None` when its usage was never read.
     pub used: Option<String>,
     /// Height of the day's own fill, from 0 to 1.
@@ -79,6 +87,9 @@ fn column(bar: DayBarVm, spent: f64, was_read: bool) -> Column {
     let blank = !bar.future && !was_read && spent <= 0.0;
     Column {
         weekday: bar.weekday,
+        title: bar.hover.title,
+        detail: bar.hover.usage_line.filter(|_| !blank),
+        ahead_detail: bar.ahead.as_ref().and_then(|a| a.hover.usage_line.clone()),
         used: (!blank).then_some(bar.value_label),
         fill: bar.fill_height / geometry::STEM_HEIGHT,
         faded: bar.fill_opacity < 1.0,
@@ -92,6 +103,7 @@ fn column(bar: DayBarVm, spent: f64, was_read: bool) -> Column {
                 PourTone::Empty => Tone::Risk,
             },
             today: p.today,
+            detail: p.hover.usage_line,
         }),
         ahead: bar.ahead.is_some(),
         covered: bar.ahead.and_then(|a| a.covered),

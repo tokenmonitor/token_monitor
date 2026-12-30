@@ -87,6 +87,11 @@ async fn days_never_read_are_blank() {
     let chart = week.read(&app, at(11, 12), 20.0).await;
     // Saturday to Tuesday were not read; Wednesday was.
     assert_eq!(used(&chart), [None, None, None, None, Some("0%")]);
+    // A tap names every day, and says nothing of one never read.
+    assert_eq!(chart.columns[0].title, "Saturday, Mar 7");
+    assert_eq!(chart.columns[0].detail, None);
+    assert!(chart.columns[4].detail.is_some(), "today has a detail");
+    assert!(chart.columns[5].ahead_detail.is_some(), "a forecast");
     assert_eq!(chart.columns.len(), 7);
     assert_eq!(chart.tone, Some(Tone::Good));
     assert!(chart.footer.is_some(), "a pace line");
