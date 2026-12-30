@@ -68,6 +68,10 @@ struct PlanView: View {
         let weekEnded = state.limits.contains {
             $0.weekly && ResetCaption.hasReset($0.resetsAt, now: now)
         }
+        if !weekEnded {
+            DailyBudgetCard(model: model, state: state)
+                .id(state.plan)
+        }
         if !state.breakdown.isEmpty, !weekEnded {
             breakdown
         }

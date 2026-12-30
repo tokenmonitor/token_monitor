@@ -53,6 +53,11 @@ final class AppModel {
         dashboard = await tokenMon.refresh()
     }
 
+    /// The plan's daily budget for the week `weekOffset` weeks from this one.
+    func dailyChart(_ plan: Plan, weekOffset: Int32) -> DailyChart? {
+        tokenMon.dailyChart(plan: plan, weekOffset: weekOffset)
+    }
+
     /// Shows the sign-in sheet for `plan`.
     func startSignIn(_ plan: Plan) {
         signIn = SignInController(

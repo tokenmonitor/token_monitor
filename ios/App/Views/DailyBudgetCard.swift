@@ -1,0 +1,190 @@
+import SwiftUI
+
+/// The daily budget: a column a day for one week, seen as use so far or as the
+/// forecast for the days to come. Every figure is Rust's.
+struct DailyBudgetCard: View {
+    let model: AppModel
+    let state: PlanState
+    @AppStorage("forecast") private var forecast = false
+    @State private var weekOffset: Int32 = 0
+
+    var body: some View {
+        if let chart = model.dailyChart(state.plan, weekOffset: weekOffset) {
+            let forecasting = chart.canForecast && forecast
+            VStack(alignment: .leading, spacing: 12) {
+                header(chart, forecasting: forecasting)
+                paging(chart)
+                HStack(spacing: 0) {
+                    // The seven columns stand for seven different days.
+                    ForEach(Array(chart.columns.enumerated()), id: \.offset) { _, column in
+                        DayColumn(
+                            column: column,
+                            accent: state.plan.kind.barColor,
+                            forecasting: forecasting
+                        )
+                    }
+                }
+                if let footer = chart.footer {
+                    Text(footer)
+                        .font(.subheadline)
+                        .foregroundStyle(chart.tone.map { AnyShapeStyle($0.color) } ?? AnyShapeStyle(.secondary))
+                }
+            }
+            .padding(16)
+            .card()
+        }
+    }
+
+    private func header(_ chart: DailyChart, forecasting: Bool) -> some View {
+        HStack(spacing: 8) {
+            Text(chart.title)
+                .textCase(.uppercase)
+                .font(.caption.weight(.semibold))
+                .tracking(1.4)
+                .foregroundStyle(.secondary)
+            if let allowance = chart.allowance {
+                Text(allowance)
+                    .font(.subheadline.weight(.semibold))
+                    .monospacedDigit()
+            }
+            Spacer(minLength: 0)
+            HStack(spacing: 0) {
+                view("Usage", selected: !forecasting) { forecast = false }
+                view("Forecast", selected: forecasting) { forecast = true }
+                    .disabled(!chart.canForecast)
+                    .opacity(chart.canForecast ? 1 : 0.4)
+            }
+            .padding(2)
+            .background(Theme.navButton, in: RoundedRectangle(cornerRadius: 9))
+        }
+    }
+
+    private func view(_ name: String, selected: Bool, choose: @escaping () -> Void) -> some View {
+        Button(action: choose) {
+            Text(name)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(selected ? .primary : .secondary)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(
+                    selected ? Theme.selectedSegment : .clear,
+                    in: RoundedRectangle(cornerRadius: 7)
+                )
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    private func paging(_ chart: DailyChart) -> some View {
+        HStack {
+            arrow("Previous week", image: "chevron.left", enabled: chart.canPrevious) {
+                weekOffset -= 1
+            }
+            Spacer()
+            Text(chart.range)
+                .font(.subheadline.weight(.semibold))
+            Spacer()
+            arrow("Next week", image: "chevron.right", enabled: chart.canNext) {
+                weekOffset += 1
+            }
+        }
+    }
+
+    private func arrow(
+        _ name: String,
+        image: String,
+        enabled: Bool,
+        turn: @escaping () -> Void
+    ) -> some View {
+        Button(action: turn) {
+            Image(systemName: image)
+                .font(.footnote.weight(.semibold))
+                .frame(width: 44, height: 36)
+                .background(Theme.navButton, in: RoundedRectangle(cornerRadius: 9))
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .opacity(enabled ? 1 : 0.4)
+        .accessibilityLabel(name)
+    }
+}
+
+/// One day: its bar over its figure and weekday.
+private struct DayColumn: View {
+    let column: Column
+    let accent: Color
+    let forecasting: Bool
+
+    private static let height: CGFloat = 72
+
+    private var projecting: Bool {
+        forecasting && column.ahead
+    }
+
+    private var poured: Poured? {
+        forecasting ? nil : column.poured
+    }
+
+    var body: some View {
+        VStack(spacing: 5) {
+            stem
+            figure
+                .font(.caption.weight(.semibold))
+                .monospacedDigit()
+                .frame(height: 16)
+            Text(column.weekday)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .opacity(column.future && !projecting && poured == nil ? 0.5 : 1)
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var stem: some View {
+        ZStack(alignment: .bottom) {
+            Theme.track
+            if let poured, poured.fill > 0 {
+                poured.tone.color.opacity(0.27)
+                    .frame(height: Self.height * min(poured.fill, 1))
+            }
+            if projecting, let covered = column.covered {
+                (covered ? Theme.good : Theme.risk).opacity(0.27)
+            }
+            if column.fill > 0 {
+                accent.opacity(column.faded ? 0.45 : 1)
+                    .frame(height: Self.height * min(column.fill, 1))
+            }
+        }
+        .frame(width: 16, height: Self.height)
+        .clipShape(RoundedRectangle(cornerRadius: 6))
+    }
+
+    @ViewBuilder
+    private var figure: some View {
+        if projecting {
+            if let covered = column.covered {
+                Image(systemName: covered ? "checkmark" : "xmark")
+                    .foregroundStyle(covered ? Theme.good : Theme.risk)
+                    .accessibilityLabel(covered ? "On track" : "At risk")
+            } else {
+                Text("—").foregroundStyle(.secondary)
+            }
+        } else if let poured, !poured.today {
+            Text(poured.label).foregroundStyle(poured.tone.color)
+        } else {
+            // Blank for a day whose usage was never read.
+            Text(column.used ?? " ")
+        }
+    }
+}
+
+extension Tone {
+    var color: Color {
+        switch self {
+        case .good: Theme.good
+        case .warning: Theme.warning
+        case .risk: Theme.risk
+        }
+    }
+}

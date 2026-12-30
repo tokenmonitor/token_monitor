@@ -16,6 +16,8 @@ enum Theme {
     /// The empty part of a usage bar, and the lines of the tab grid.
     static let track = primary.opacity(0.12)
     static let selectedTab = primary.opacity(0.08)
+    static let selectedSegment = primary.opacity(0.16)
+    static let navButton = primary.opacity(0.08)
 
     static let action = dynamic(light: 0x34303D, dark: 0x5A5468)
     static let good = dynamic(light: 0x087347, dark: 0x64D9A1)
