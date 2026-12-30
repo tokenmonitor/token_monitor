@@ -268,16 +268,23 @@ pub struct SignIn {
     navigation: NavigationPolicy,
     machine: Mutex<SignInMachine>,
     session: Arc<CookieAuthSession>,
+    /// Runs once the session is stored.
+    signed_in: Box<dyn Fn() + Send + Sync>,
 }
 
 impl SignIn {
-    pub(crate) fn new(config: &SignInConfig, session: Arc<CookieAuthSession>) -> Arc<Self> {
+    pub(crate) fn new(
+        config: &SignInConfig,
+        session: Arc<CookieAuthSession>,
+        signed_in: Box<dyn Fn() + Send + Sync>,
+    ) -> Arc<Self> {
         Arc::new(Self {
             title: config.title.clone(),
             start_url: config.start_url.clone(),
             navigation: NavigationPolicy::from_config(config),
             machine: Mutex::new(SignInMachine::new(config)),
             session,
+            signed_in,
         })
     }
 
@@ -320,7 +327,10 @@ impl SignIn {
                     Action::ClosePopup => SignInEffect::ClosePopup,
                     Action::ReadCookies => SignInEffect::ReadCookies,
                     Action::CloseWindow => SignInEffect::Close,
-                    Action::NotifyComplete => SignInEffect::Completed,
+                    Action::NotifyComplete => {
+                        (self.signed_in)();
+                        SignInEffect::Completed
+                    }
                     Action::UpdateView(vm) => SignInEffect::Show { view: vm.into() },
                 });
             }

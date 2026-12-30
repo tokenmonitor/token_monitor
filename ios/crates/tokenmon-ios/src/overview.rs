@@ -23,6 +23,25 @@ pub enum Source {
     OpenRouter,
 }
 
+impl Source {
+    /// The provider behind it.
+    pub(crate) const fn provider(self) -> ProviderId {
+        match self {
+            Self::Plan { plan } => plan.provider(),
+            Self::OpenRouter => ProviderId::OpenRouter,
+        }
+    }
+
+    /// The phone's source for `provider`, if it has one.
+    pub(crate) fn of(provider: ProviderId) -> Option<Self> {
+        if provider == ProviderId::OpenRouter {
+            return Some(Self::OpenRouter);
+        }
+        let plan = Plan::ALL.into_iter().find(|p| p.provider() == provider)?;
+        Some(Self::Plan { plan })
+    }
+}
+
 /// One provider's card.
 #[derive(Debug, Clone, PartialEq, uniffi::Record)]
 pub struct Card {
@@ -127,14 +146,6 @@ pub struct Overview {
     pub resets: Vec<Reset>,
 }
 
-fn source_of(provider: ProviderId) -> Option<Source> {
-    if provider == ProviderId::OpenRouter {
-        return Some(Source::OpenRouter);
-    }
-    let plan = Plan::ALL.into_iter().find(|p| p.provider() == provider)?;
-    Some(Source::Plan { plan })
-}
-
 /// A card as the desktop's view model words it.
 fn card(source: Source, input: &OverviewCardInput, ctx: &PanelContext) -> Card {
     let vm = build_card(input, ctx);
@@ -192,7 +203,7 @@ fn resets(states: &[PlanState], others: &[ResetInput], ctx: &PanelContext) -> Ve
         .into_iter()
         .filter_map(|row| {
             Some(Reset {
-                source: source_of(row.provider)?,
+                source: Source::of(row.provider)?,
                 title: row.title,
                 window: row.window,
                 in_text: row.in_text,

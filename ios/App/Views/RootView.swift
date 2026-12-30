@@ -43,16 +43,21 @@ private struct HomeView: View {
     @AppStorage("page") private var page = Page.all
 
     private var pages: [Page] {
-        [.all] + model.dashboard.plans.map { Page($0.plan.kind) } + [.openrouter]
+        [.all] + model.dashboard.providers.filter(\.on).map { Page($0.source.kind) }
+    }
+
+    /// The stored page, or All when its provider is off.
+    private var current: Page {
+        pages.contains(page) ? page : .all
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            TabGrid(pages: pages, selection: $page)
+            TabGrid(pages: pages, selection: Binding(get: { current }, set: { page = $0 }))
                 .padding(.horizontal, 16)
-            if let state = model.dashboard.plans.first(where: { $0.plan.kind == page.plan }) {
+            if let state = model.dashboard.plans.first(where: { $0.plan.kind == current.plan }) {
                 PlanView(model: model, state: state)
-            } else if page == .openrouter {
+            } else if current == .openrouter {
                 OpenRouterView(model: model)
             } else {
                 OverviewView(model: model) { page = Page($0) }

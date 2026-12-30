@@ -2,9 +2,11 @@
 
 Claude, ChatGPT and Grok limits and daily budgets and OpenRouter credits on an
 iPhone, with a small widget for one plan. It can notify when a plan or a key
-limit passes a chosen share; that is checked when the app refreshes. It is dark
-unless Light mode is on in Settings, and the widget follows. It is a test build
-installed from Xcode. It is not on TestFlight or the App Store.
+limit passes a chosen share; that is checked when the app refreshes. Each
+provider has a switch in Settings: one that is off is not shown or fetched and
+stays signed in. It is dark unless Light mode is on in Settings, and the widget
+follows. It is a test build installed from Xcode. It is not on TestFlight or the
+App Store.
 
 ## Layout
 

@@ -81,7 +81,9 @@ struct OnePlanView: View {
                     .font(.system(size: 13, weight: .semibold))
             }
             Spacer(minLength: 0)
-            if let figures = entry.figures, figures.signedIn, let used = figures.usedPercent {
+            if entry.figures?.off == true {
+                message("Turned off in TokenMon")
+            } else if let figures = entry.figures, figures.signedIn, let used = figures.usedPercent {
                 if ResetCaption.hasReset(figures.resetsAt, now: entry.date) {
                     message("Reset. Open TokenMon to update")
                 } else {

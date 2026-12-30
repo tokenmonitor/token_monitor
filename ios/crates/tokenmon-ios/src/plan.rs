@@ -57,6 +57,8 @@ pub struct Share {
 pub struct PlanState {
     /// Which plan.
     pub plan: Plan,
+    /// Its switch is on.
+    pub on: bool,
     /// A session is stored.
     pub signed_in: bool,
     /// The account's e-mail, when the provider told it.

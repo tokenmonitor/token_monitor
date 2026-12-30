@@ -137,6 +137,10 @@ impl OpenRouter {
         Ok(())
     }
 
+    pub(crate) fn key_saved(&self) -> bool {
+        self.session.api_key().is_some()
+    }
+
     pub(crate) fn remove_key(&self) {
         self.session.sign_out();
     }

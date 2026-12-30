@@ -44,12 +44,13 @@ use tokenmon_viewmodel::panels::providers::ZenEstimator;
 use crate::alerts::{Alert, AlertSettings};
 use crate::chart::{self, DailyChart};
 use crate::openrouter::{KeyError, OpenRouter, OpenRouterPage};
-use crate::overview::{self, Overview};
+use crate::overview::{self, Overview, Source};
 use crate::plan::{Limit, Plan, PlanState, Share};
 use crate::readings::{ForgetOnNewAccount, Readings};
 use crate::secrets::{KeychainVault, SecretStorage};
 use crate::sign_in::SignIn;
 use crate::snapshot;
+use crate::switches::{self, ProviderSwitch};
 
 /// The app could not be set up.
 #[derive(Debug, thiserror::Error, uniffi::Error)]
@@ -91,6 +92,8 @@ fn shares(products: &[tokenmon_provider_grok::models::ProductUsage]) -> Vec<Shar
 pub struct Dashboard {
     /// In [`Plan::ALL`] order.
     pub plans: Vec<PlanState>,
+    /// Every provider's switch, in the order the app shows them.
+    pub providers: Vec<ProviderSwitch>,
     /// Set when the widget may be showing older figures.
     pub widget_error: Option<String>,
 }
@@ -340,6 +343,10 @@ impl TokenMon {
         }
     }
 
+    fn is_on(&self, provider: ProviderId) -> bool {
+        self.settings.snapshot().is_provider_enabled(provider)
+    }
+
     fn state(&self, plan: Plan) -> PlanState {
         let session = self.session(plan).state();
         let mut breakdown = Vec::new();
@@ -425,6 +432,7 @@ impl TokenMon {
         };
         PlanState {
             plan,
+            on: self.is_on(plan.provider()),
             signed_in: session.is_signed_in,
             email: session.account_email,
             plan_name,
@@ -466,6 +474,7 @@ impl TokenMon {
         });
         Dashboard {
             plans,
+            providers: switches::switches(&self.settings.snapshot()),
             widget_error,
         }
     }
@@ -508,11 +517,17 @@ impl TokenMon {
         let (claude, chatgpt) = (Arc::clone(&self.claude), Arc::clone(&self.chatgpt));
         let grok = Arc::clone(&self.grok);
         let openrouter = Arc::clone(&self.openrouter);
+        // The other pollers check their switch themselves.
+        let grok_on = self.is_on(ProviderId::Grok);
         let work = self.runtime.get().spawn(async move {
             tokio::join!(
                 claude.refresh_now(),
                 chatgpt.refresh_now(),
-                grok.perform_refresh(),
+                async {
+                    if grok_on {
+                        grok.perform_refresh().await;
+                    }
+                },
                 openrouter.refresh()
             );
         });
@@ -625,6 +640,7 @@ impl TokenMon {
         ];
         for (plan, used, resets_at) in figures {
             let state = self.session(plan).state();
+            let used = used.filter(|_| self.is_on(plan.provider()));
             // A window that has ended says nothing about the one now.
             let ended = resets_at.is_some_and(|at| at <= self.clock.now());
             if let Some(used) = used.filter(|_| state.is_signed_in && !ended) {
@@ -638,6 +654,7 @@ impl TokenMon {
             }
         }
         if let Some((used, resets_at)) = self.openrouter.headline()
+            && self.is_on(ProviderId::OpenRouter)
             && resets_at.is_none_or(|at| at > self.clock.now())
         {
             notifier.evaluate(ProviderId::OpenRouter, used, &settings, None, resets_at);
@@ -650,6 +667,7 @@ impl TokenMon {
         let states: Vec<(PlanState, bool)> = Plan::ALL
             .into_iter()
             .map(|p| (self.state(p), self.session(p).state().needs_sign_in))
+            .filter(|(state, _)| state.on)
             .collect();
         let calendar = Calendar::local(self.clock.as_ref());
         let today = calendar.date_of(self.clock.now());
@@ -665,7 +683,9 @@ impl TokenMon {
         let series: Vec<(HourSeries, [f64; 24])> = hourly
             .into_iter()
             .filter(|(_, plan, (start, _))| {
-                self.session(*plan).state().is_signed_in && calendar.date_of(*start) == today
+                self.is_on(plan.provider())
+                    && self.session(*plan).state().is_signed_in
+                    && calendar.date_of(*start) == today
             })
             .map(|(series, _, (_, weights))| (series, weights))
             .collect();
@@ -673,19 +693,29 @@ impl TokenMon {
             now: self.clock.now(),
             calendar,
         };
-        overview::overview(
+        let router_on = self.is_on(ProviderId::OpenRouter);
+        let mut page = overview::overview(
             &states,
-            self.openrouter.card().as_ref(),
-            self.openrouter.reset(),
+            self.openrouter.card().filter(|_| router_on).as_ref(),
+            self.openrouter.reset().filter(|_| router_on),
             &series,
             &ctx,
-        )
+        );
+        let order = switches::switches(&self.settings.snapshot());
+        page.cards
+            .sort_by_key(|card| order.iter().position(|s| s.source == card.source));
+        page
     }
 
     /// A new sign-in window for `plan`.
     pub fn sign_in(&self, plan: Plan) -> Arc<SignIn> {
         let config = sign_in_config(plan.provider()).expect("every plan has a sign-in window");
-        SignIn::new(&config, Arc::clone(self.session(plan)))
+        let settings = Arc::clone(&self.settings);
+        SignIn::new(
+            &config,
+            Arc::clone(self.session(plan)),
+            Box::new(move || switches::set(&settings, plan.provider(), true)),
+        )
     }
 
     /// The `OpenRouter` page as it is now.
@@ -698,12 +728,37 @@ impl TokenMon {
     /// # Errors
     /// The key is empty, is not an `OpenRouter` key or could not be stored.
     pub fn save_open_router_key(&self, key: &str) -> Result<(), KeyError> {
-        self.openrouter.save_key(key)
+        self.openrouter.save_key(key)?;
+        switches::set(&self.settings, ProviderId::OpenRouter, true);
+        Ok(())
     }
 
     /// Forgets the API key and its figures.
     pub fn remove_open_router_key(&self) {
         self.openrouter.remove_key();
+    }
+
+    /// Turns a provider on or off; the only one on stays on. A provider that is
+    /// off stays signed in.
+    pub fn set_provider_on(&self, source: Source, on: bool) -> Dashboard {
+        switches::set(&self.settings, source.provider(), on);
+        self.publish()
+    }
+
+    /// Ends the first run: the providers signed in to are on, the others off.
+    pub fn finish_setup(&self) -> Dashboard {
+        let signed_in = Plan::ALL
+            .into_iter()
+            .filter(|p| self.session(*p).state().is_signed_in)
+            .map(Plan::provider)
+            .chain(
+                self.openrouter
+                    .key_saved()
+                    .then_some(ProviderId::OpenRouter),
+            )
+            .collect();
+        switches::choose(&self.settings, &signed_in);
+        self.publish()
     }
 
     /// Forgets the plan's session and figures.

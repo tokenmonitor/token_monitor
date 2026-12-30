@@ -21,6 +21,7 @@ mod readings;
 mod secrets;
 mod sign_in;
 pub mod snapshot;
+mod switches;
 mod tracker;
 
 pub use alerts::{Alert, AlertSettings};
@@ -32,6 +33,7 @@ pub use secrets::{SecretStorage, StorageError};
 pub use sign_in::{
     Cookie, NavigationDecision, SignIn, SignInEffect, SignInEvent, SignInTimer, SignInView,
 };
+pub use switches::ProviderSwitch;
 pub use tracker::{Dashboard, Fetchers, SetupError, TokenMon};
 
 uniffi::setup_scaffolding!();

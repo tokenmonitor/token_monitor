@@ -10,8 +10,15 @@ struct SettingsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 8) {
+                heading("Providers")
+                ProviderSwitches(model: model)
+                Text("A provider that is off stays signed in. One stays on.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 4)
                 heading("Accounts")
-                AccountList(plans: model.dashboard.plans) { state in
+                    .padding(.top, 16)
+                AccountList(dashboard: model.dashboard) { state in
                     if state.signedIn {
                         Button("Sign Out", role: .destructive) { model.signOut(state.plan) }
                             .font(.subheadline.weight(.semibold))

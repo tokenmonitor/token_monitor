@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// A card with a row per provider: each plan, then the `OpenRouter` key.
+/// A card with a row per provider, in the order of the settings.
 struct AccountList<Trailing: View, Key: View>: View {
-    let plans: [PlanState]
+    let dashboard: Dashboard
     /// What a plan's row offers.
     @ViewBuilder let trailing: (PlanState) -> Trailing
     /// What the key's row offers.
@@ -10,21 +10,34 @@ struct AccountList<Trailing: View, Key: View>: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            ForEach(plans, id: \.plan) { state in
+            ForEach(dashboard.providers, id: \.source) { provider in
+                if provider.source != dashboard.providers.first?.source {
+                    Divider()
+                }
+                row(provider.source)
+            }
+        }
+        .card()
+    }
+
+    @ViewBuilder
+    private func row(_ source: Source) -> some View {
+        switch source {
+        case .plan(let plan):
+            if let state = dashboard.plans.first(where: { $0.plan == plan }) {
                 AccountRow(
-                    kind: state.plan.kind,
-                    detail: state.email ?? state.plan.kind.limitsName,
+                    kind: plan.kind,
+                    detail: state.email ?? plan.kind.limitsName,
                     error: state.signedIn ? nil : state.error
                 ) {
                     trailing(state)
                 }
-                Divider()
             }
+        case .openRouter:
             AccountRow(kind: .openrouter, detail: PlanKind.openrouter.limitsName, error: nil) {
                 key()
             }
         }
-        .card()
     }
 }
 

@@ -57,6 +57,21 @@ final class AppModel {
         await postAlerts()
     }
 
+    /// Turns a provider on or off. One turned on is fetched at once.
+    func setProvider(_ source: Source, on: Bool) {
+        dashboard = tokenMon.setProviderOn(source: source, on: on)
+        revision += 1
+        if on {
+            Task { await refresh() }
+        }
+    }
+
+    /// Ends the first run: only the providers signed in to stay on.
+    func finishSetup() {
+        dashboard = tokenMon.finishSetup()
+        revision += 1
+    }
+
     /// The plan's daily budget for the week `weekOffset` weeks from this one.
     func dailyChart(_ plan: Plan, weekOffset: Int32) -> DailyChart? {
         tokenMon.dailyChart(plan: plan, weekOffset: weekOffset)
@@ -73,6 +88,7 @@ final class AppModel {
     /// - Throws: `KeyError` when the key is not saved.
     func saveKey(_ key: String) throws {
         try tokenMon.saveOpenRouterKey(key: key)
+        dashboard = tokenMon.dashboard()
         revision += 1
         Task { await refresh() }
     }

@@ -12,7 +12,7 @@ struct ConnectView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Sign in to the ones you use. You can add more later.")
                     .foregroundStyle(.secondary)
-                AccountList(plans: model.dashboard.plans) { state in
+                AccountList(dashboard: model.dashboard) { state in
                     if state.signedIn {
                         Text("Signed in")
                             .font(.subheadline.weight(.semibold))
@@ -29,7 +29,10 @@ struct ConnectView: View {
                         AddKeyButton { addingKey = true }
                     }
                 }
-                Button(action: done) {
+                Button {
+                    model.finishSetup()
+                    done()
+                } label: {
                     Text("Continue")
                         .fontWeight(.semibold)
                         .frame(maxWidth: .infinity)

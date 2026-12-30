@@ -48,6 +48,7 @@ fn the_snapshot_keeps_the_names_the_widget_reads() {
     let folder = tempfile::tempdir().expect("a temporary folder");
     let states = Plan::ALL.map(|plan| PlanState {
         plan,
+        on: true,
         signed_in: true,
         email: Some("person@example.com".to_owned()),
         plan_name: None,
@@ -66,7 +67,7 @@ fn the_snapshot_keeps_the_names_the_widget_reads() {
     let text = std::fs::read_to_string(folder.path().join(FILE_NAME)).expect("readable");
     let entry = |plan: &str| {
         format!(
-            r#"{{"plan":"{plan}","signed_in":true,"label":"Weekly","used_percent":62.0,"resets_at":2,"updated_at":1}}"#
+            r#"{{"plan":"{plan}","signed_in":true,"off":false,"label":"Weekly","used_percent":62.0,"resets_at":2,"updated_at":1}}"#
         )
     };
     assert_eq!(

@@ -26,6 +26,9 @@ pub struct PlanFigures {
     pub plan: String,
     /// A session is stored.
     pub signed_in: bool,
+    /// Its switch is off, so the widget shows no figures.
+    #[serde(default)]
+    pub off: bool,
     /// The headline window's name.
     pub label: Option<String>,
     /// Its share used, in percent.
@@ -42,6 +45,7 @@ impl From<&PlanState> for PlanFigures {
         Self {
             plan: state.plan.provider().as_str().to_owned(),
             signed_in: state.signed_in,
+            off: !state.on,
             label: headline.map(|l| l.label.clone()),
             used_percent: headline.map(|l| l.used_percent),
             resets_at: headline.and_then(|l| l.resets_at),
@@ -71,7 +75,10 @@ pub fn write(dir: &Path, plans: &[PlanState]) -> io::Result<()> {
         before
             .iter()
             .find(|old| old.plan == fresh.plan && old.signed_in)
-            .cloned()
+            .map(|old| PlanFigures {
+                off: fresh.off,
+                ..old.clone()
+            })
             .unwrap_or(fresh)
     };
     let snapshot = Snapshot {

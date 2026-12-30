@@ -17,6 +17,8 @@ struct SharedSnapshot: Decodable {
         /// The provider's id.
         let plan: String
         let signedIn: Bool
+        /// The provider's switch is off.
+        let off: Bool?
         let label: String?
         let usedPercent: Double?
         let resetsAt: Int64?

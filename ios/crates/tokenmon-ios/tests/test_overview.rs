@@ -58,7 +58,8 @@ async fn a_signed_in_plan_has_its_figure_and_resets() {
     sign_in(&app.sign_in(Plan::Claude), Plan::Claude);
     app.refresh().await;
     let page = app.overview();
-    let claude = &page.cards[0];
+    // The cards follow core's order: Grok, then Claude.
+    let claude = &page.cards[1];
     assert_eq!(claude.source, Source::Plan { plan: Plan::Claude });
     assert_eq!(claude.used_text, "62% Used");
     assert!((claude.fraction - 0.62).abs() < 1e-9);
