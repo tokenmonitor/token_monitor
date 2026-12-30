@@ -110,21 +110,6 @@ async fn growth_lands_on_the_day_of_the_reading() {
     );
 }
 
-/// Signing out forgets the days read, and there is no chart without a session.
-#[tokio::test(flavor = "multi_thread")]
-async fn signing_out_forgets_the_days_read() {
-    let week = Week::new();
-    let app = week.open();
-    sign_in(&app.sign_in(Plan::Claude), Plan::Claude);
-    week.read(&app, at(10, 12), 20.0).await;
-    app.sign_out(Plan::Claude);
-    assert_eq!(app.daily_chart(Plan::Claude, 0), None);
-    sign_in(&app.sign_in(Plan::Claude), Plan::Claude);
-    let chart = week.read(&app, at(11, 12), 20.0).await;
-    let before_today = &used(&chart)[..4];
-    assert_eq!(before_today, [None; 4]);
-}
-
 /// Grok gets the chart from its own history.
 #[tokio::test(flavor = "multi_thread")]
 async fn grok_has_a_chart() {

@@ -99,7 +99,6 @@ regions = 95
 functions = 95
 branches = 91
 
-
 [crates.tokenmon-viewmodel]
 lines = 98
 regions = 97

@@ -213,6 +213,19 @@ pub fn session_cookies(plan: Plan) -> Vec<Cookie> {
 /// Runs a sign-in to its end: loads an identity provider page, returns to the
 /// provider and answers every effect. Returns the effects in order.
 pub fn sign_in(window: &SignIn, plan: Plan) -> Vec<SignInEffect> {
+    sign_in_with(window, plan, &session_cookies(plan))
+}
+
+/// Claude's session cookies, naming `organization` as the account, if any.
+pub fn claude_cookies(organization: Option<&str>) -> Vec<Cookie> {
+    let mut cookies = session_cookies(Plan::Claude);
+    cookies.retain(|c| c.name != "lastActiveOrg");
+    cookies.extend(organization.map(|o| cookie("lastActiveOrg", o, ".claude.ai")));
+    cookies
+}
+
+/// [`sign_in`] with the window holding these cookies.
+pub fn sign_in_with(window: &SignIn, plan: Plan, cookies: &[Cookie]) -> Vec<SignInEffect> {
     let loaded = |url: &str| SignInEvent::Loaded {
         popup: false,
         url: url.to_owned(),
@@ -239,7 +252,7 @@ pub fn sign_in(window: &SignIn, plan: Plan) -> Vec<SignInEffect> {
                     events.push_back(SignInEvent::TimerFired { timer: *timer });
                 }
                 SignInEffect::ReadCookies => events.push_back(SignInEvent::CookiesRead {
-                    cookies: session_cookies(plan),
+                    cookies: cookies.to_vec(),
                 }),
                 _ => {}
             }

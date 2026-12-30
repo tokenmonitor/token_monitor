@@ -1,30 +1,26 @@
 //! The days on which each plan's usage was read. The daily store keeps only
-//! growth, so without this a day nobody read looks like an unused one.
+//! growth, so without this a day nobody read looks like an unused one. They
+//! follow that store: kept across sign-outs, wiped when another account signs
+//! in.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
-use std::sync::{Mutex, MutexGuard, PoisonError};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use chrono::{Days, NaiveDate};
-use serde::{Deserialize, Serialize};
 use tokenmon_core::storage::{PlatformPermissions, RETENTION_DAYS, write_atomic};
+use tokenmon_core::{AuthEvent, AuthEventListener};
 
 use crate::plan::Plan;
 
 const FILE_NAME: &str = "readings.json";
 
-/// One account's days.
-#[derive(Debug, Default, Serialize, Deserialize)]
-struct Days_ {
-    /// The account they belong to, when the provider names it.
-    account: Option<String>,
-    days: BTreeSet<NaiveDate>,
-}
-
 /// The stored days of every plan, by provider id.
+type PlanDays = BTreeMap<String, BTreeSet<NaiveDate>>;
+
 pub(crate) struct Readings {
     path: PathBuf,
-    plans: Mutex<BTreeMap<String, Days_>>,
+    plans: Mutex<PlanDays>,
 }
 
 impl Readings {
@@ -41,11 +37,12 @@ impl Readings {
         }
     }
 
-    fn plans(&self) -> MutexGuard<'_, BTreeMap<String, Days_>> {
+    fn plans(&self) -> MutexGuard<'_, PlanDays> {
         self.plans.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
-    fn save(&self, plans: &BTreeMap<String, Days_>) {
+    fn save(&self, plans: &PlanDays) {
+        // Dates as `yyyy-mm-dd` strings.
         let written = serde_json::to_vec(plans)
             .map_err(std::io::Error::other)
             .and_then(|json| write_atomic(&self.path, &json, &PlatformPermissions));
@@ -54,25 +51,19 @@ impl Readings {
         }
     }
 
-    /// Notes that `plan` was read on `day`. Another account starts over.
-    pub(crate) fn record(&self, plan: Plan, account: Option<&str>, day: NaiveDate) {
+    /// Notes that `plan` was read on `day`.
+    pub(crate) fn record(&self, plan: Plan, day: NaiveDate) {
         let mut plans = self.plans();
-        let entry = plans.entry(key(plan)).or_default();
-        let other = entry.account.as_deref() != account;
-        if other {
-            entry.days.clear();
-            entry.account = account.map(str::to_owned);
-        }
-        if entry.days.insert(day) || other {
+        let days = plans.entry(key(plan)).or_default();
+        if days.insert(day) {
             if let Some(oldest) = day.checked_sub_days(Days::new(RETENTION_DAYS.unsigned_abs())) {
-                entry.days.retain(|d| *d >= oldest);
+                days.retain(|d| *d >= oldest);
             }
             self.save(&plans);
         }
     }
 
-    /// Forgets the plan's days.
-    pub(crate) fn forget(&self, plan: Plan) {
+    fn forget(&self, plan: Plan) {
         let mut plans = self.plans();
         if plans.remove(&key(plan)).is_some() {
             self.save(&plans);
@@ -83,10 +74,25 @@ impl Readings {
     pub(crate) fn was_read(&self, plan: Plan, day: NaiveDate) -> bool {
         self.plans()
             .get(&key(plan))
-            .is_some_and(|entry| entry.days.contains(&day))
+            .is_some_and(|days| days.contains(&day))
     }
 }
 
 fn key(plan: Plan) -> String {
     plan.provider().as_str().to_owned()
+}
+
+/// Wipes a plan's days when its session reports another account, the event on
+/// which the pollers wipe their daily history.
+pub(crate) struct ForgetOnNewAccount {
+    pub(crate) readings: Arc<Readings>,
+    pub(crate) plan: Plan,
+}
+
+impl AuthEventListener for ForgetOnNewAccount {
+    fn on_auth_event(&self, event: AuthEvent) {
+        if event == AuthEvent::AccountReset {
+            self.readings.forget(self.plan);
+        }
+    }
 }

@@ -35,7 +35,7 @@ use tokio::runtime::Runtime;
 
 use crate::chart::{self, DailyChart};
 use crate::plan::{Limit, Plan, PlanState, Share};
-use crate::readings::Readings;
+use crate::readings::{ForgetOnNewAccount, Readings};
 use crate::secrets::{KeychainVault, SecretStorage};
 use crate::sign_in::SignIn;
 use crate::snapshot;
@@ -162,7 +162,7 @@ pub struct TokenMon {
     runtime: Background,
     widget_dir: PathBuf,
     clock: Arc<dyn Clock>,
-    readings: Readings,
+    readings: Arc<Readings>,
     /// Makes reading the plans and writing the snapshot one step.
     publishing: Mutex<()>,
     /// Lets one refresh run at a time.
@@ -207,6 +207,17 @@ impl TokenMon {
         let claude_session = session(Plan::Claude);
         let chatgpt_session = session(Plan::ChatGpt);
         let grok_session = session(Plan::Grok);
+        let readings = Arc::new(Readings::open(data_dir));
+        for (plan, session) in [
+            (Plan::Claude, &claude_session),
+            (Plan::ChatGpt, &chatgpt_session),
+            (Plan::Grok, &grok_session),
+        ] {
+            session.add_listener(Arc::new(ForgetOnNewAccount {
+                readings: Arc::clone(&readings),
+                plan,
+            }));
+        }
 
         let settings = Arc::new(AppSettings::new(Arc::new(SettingsFile::open(
             data_dir.join("settings.json"),
@@ -258,7 +269,7 @@ impl TokenMon {
             runtime,
             widget_dir: widget_dir.to_owned(),
             clock: Arc::clone(clock),
-            readings: Readings::open(data_dir),
+            readings,
             publishing: Mutex::new(()),
             refreshing: tokio::sync::Mutex::new(()),
             claude_session,
@@ -383,8 +394,7 @@ impl TokenMon {
                 .updated_at
                 .and_then(|at| DateTime::from_timestamp(at, 0));
             if let Some(at) = read_at.filter(|_| state.signed_in) {
-                self.readings
-                    .record(state.plan, state.email.as_deref(), calendar.date_of(at));
+                self.readings.record(state.plan, calendar.date_of(at));
             }
         }
     }
@@ -520,7 +530,6 @@ impl TokenMon {
     /// Forgets the plan's session and figures.
     pub fn sign_out(&self, plan: Plan) -> Dashboard {
         self.session(plan).sign_out();
-        self.readings.forget(plan);
         self.publish()
     }
 }
