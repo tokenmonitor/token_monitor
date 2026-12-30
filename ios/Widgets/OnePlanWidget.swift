@@ -37,12 +37,14 @@ struct OnePlanEntry: TimelineEntry {
     let plan: WidgetPlan
     /// `nil` until the app has written a snapshot.
     let figures: SharedSnapshot.Figures?
+    /// The app's Light mode switch.
+    let light: Bool
 }
 
 /// Reads the snapshot. It makes no request: only the app talks to providers.
 struct OnePlanProvider: AppIntentTimelineProvider {
     func placeholder(in _: Context) -> OnePlanEntry {
-        OnePlanEntry(date: .now, plan: .claude, figures: nil)
+        OnePlanEntry(date: .now, plan: .claude, figures: nil, light: Appearance.isLight)
     }
 
     func snapshot(for configuration: OnePlanIntent, in _: Context) async -> OnePlanEntry {
@@ -64,7 +66,7 @@ struct OnePlanProvider: AppIntentTimelineProvider {
 
     private func entry(_ plan: WidgetPlan, at date: Date) -> OnePlanEntry {
         let figures = SharedSnapshot.read()?.plans.first { $0.plan == plan.rawValue }
-        return OnePlanEntry(date: date, plan: plan, figures: figures)
+        return OnePlanEntry(date: date, plan: plan, figures: figures, light: Appearance.isLight)
     }
 }
 
@@ -134,9 +136,8 @@ struct OnePlanView: View {
 struct OnePlanWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "OnePlan", intent: OnePlanIntent.self, provider: OnePlanProvider()) { entry in
-            // TokenMon is dark, whatever the iPhone is set to.
             OnePlanView(entry: entry)
-                .environment(\.colorScheme, .dark)
+                .environment(\.colorScheme, Appearance.scheme(light: entry.light))
         }
         .configurationDisplayName("One plan")
         .description("How much of a plan's weekly limit you have used.")

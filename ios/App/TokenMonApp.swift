@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct TokenMonApp: App {
     private let launch = Result { try AppModel() }
+    @AppStorage(Appearance.lightModeKey, store: Appearance.store) private var light = false
 
     var body: some Scene {
         WindowGroup {
@@ -19,8 +20,7 @@ struct TokenMonApp: App {
                 }
             }
             .panelInk()
-            // TokenMon is dark, whatever the iPhone is set to.
-            .preferredColorScheme(.dark)
+            .preferredColorScheme(Appearance.scheme(light: light))
         }
         .backgroundTask(.appRefresh(BackgroundRefresh.identifier)) {
             BackgroundRefresh.schedule()

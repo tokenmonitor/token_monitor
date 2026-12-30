@@ -2,9 +2,10 @@ import Foundation
 
 /// The folder the app and its widget share.
 enum SharedFolder {
+    static let group = "group.com.modelmonitor.app.ios"
+
     static var url: URL? {
-        FileManager.default
-            .containerURL(forSecurityApplicationGroupIdentifier: "group.com.modelmonitor.app.ios")
+        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)
     }
 }
 

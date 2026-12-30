@@ -1,8 +1,9 @@
 # TokenMon for iPhone
 
-Claude, ChatGPT and Grok limits on an iPhone, with a small widget for one plan.
-It is a test build installed from Xcode. It is not on TestFlight or the App
-Store.
+Claude, ChatGPT and Grok limits and daily budgets on an iPhone, with a small
+widget for one plan. It is dark unless Light mode is on in Settings, and the
+widget follows. It is a test build installed from Xcode. It is not on
+TestFlight or the App Store.
 
 ## Layout
 

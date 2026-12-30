@@ -1,0 +1,52 @@
+import SwiftUI
+import WidgetKit
+
+/// The accounts and how TokenMon looks.
+struct SettingsView: View {
+    let model: AppModel
+    @AppStorage(Appearance.lightModeKey, store: Appearance.store) private var light = false
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 8) {
+                heading("Accounts")
+                AccountList(plans: model.dashboard.plans) { state in
+                    if state.signedIn {
+                        Button("Sign Out", role: .destructive) { model.signOut(state.plan) }
+                            .font(.subheadline.weight(.semibold))
+                    } else {
+                        SignInButton(model: model, plan: state.plan)
+                    }
+                }
+                heading("Appearance")
+                    .padding(.top, 16)
+                Toggle("Light mode", isOn: $light)
+                    .fontWeight(.semibold)
+                    .padding(16)
+                    .card()
+                Text("TokenMon has no servers and never sees your passwords.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity)
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 16)
+            }
+            .padding(16)
+        }
+        .background(Theme.window)
+        .navigationTitle("Settings")
+        .onChange(of: light) {
+            WidgetCenter.shared.reloadAllTimelines()
+        }
+    }
+
+    private func heading(_ text: String) -> some View {
+        Text(text)
+            .textCase(.uppercase)
+            .font(.caption.weight(.semibold))
+            .tracking(1.4)
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, 4)
+            .accessibilityAddTraits(.isHeader)
+    }
+}

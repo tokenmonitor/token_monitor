@@ -55,8 +55,10 @@ private struct HomeView: View {
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            NavigationLink("Plans") {
-                ConnectView(model: model)
+            NavigationLink {
+                SettingsView(model: model)
+            } label: {
+                Label("Settings", systemImage: "gearshape")
             }
         }
     }
