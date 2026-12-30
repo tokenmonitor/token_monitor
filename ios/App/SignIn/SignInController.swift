@@ -12,7 +12,7 @@ final class SignInController: NSObject, Identifiable {
     private(set) var chrome: SignInView
     /// The main view, then the open popups. The last one is on screen.
     private(set) var webViews: [WKWebView] = []
-    /// The host of the page on screen.
+    /// The host of the https page on screen, empty until one has arrived.
     private(set) var host = ""
 
     @ObservationIgnored private let window: SignIn
@@ -140,18 +140,25 @@ final class SignInController: NSObject, Identifiable {
         guard let index = webViews.firstIndex(of: view), index > 0 else { return }
         webViews.remove(at: index)
         send(.popupClosed)
+        showAddress()
         report()
     }
 
     /// Tells the machine where the page on screen stands.
     private func report() {
         guard let view = webViews.last else { return }
-        host = view.url?.host() ?? ""
         send(.navigation(
             canGoBack: view.canGoBack,
             isLoading: view.isLoading,
             url: view.url?.absoluteString
         ))
+    }
+
+    /// Names the page the lock stands for. A load in progress does not count:
+    /// its address is not yet the page on screen.
+    private func showAddress() {
+        let url = webViews.last?.url
+        host = url?.scheme == "https" ? url?.host() ?? "" : ""
     }
 
     private func allows(_ action: WKNavigationAction) -> Bool {
@@ -178,6 +185,7 @@ extension SignInController: WKNavigationDelegate {
     }
 
     func webView(_: WKWebView, didCommit _: WKNavigation!) {
+        showAddress()
         report()
     }
 
@@ -185,6 +193,7 @@ extension SignInController: WKNavigationDelegate {
         if let url = webView.url?.absoluteString {
             send(.loaded(popup: webView !== webViews.first, url: url))
         }
+        showAddress()
         report()
     }
 
@@ -207,6 +216,7 @@ extension SignInController: WKUIDelegate {
         guard allows(navigationAction) else { return nil }
         let popup = makeView(configuration)
         webViews.append(popup)
+        showAddress()
         send(.popupOpened)
         return popup
     }

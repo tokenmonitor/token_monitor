@@ -31,8 +31,10 @@ struct SignInSheet: View {
 
     private var header: some View {
         VStack(spacing: 4) {
-            Label(controller.host, systemImage: "lock.fill")
-                .font(.footnote.weight(.semibold))
+            if !controller.host.isEmpty {
+                Label(controller.host, systemImage: "lock.fill")
+                    .font(.footnote.weight(.semibold))
+            }
             Text(controller.chrome.status)
                 .font(.footnote)
                 .foregroundStyle(.secondary)
