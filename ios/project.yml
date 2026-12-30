@@ -20,6 +20,7 @@ targets:
     platform: iOS
     sources:
       - App
+      - Shared
       - Generated/tokenmon_ios.swift
       - path: Generated/Assets.xcassets
     info:
@@ -28,6 +29,10 @@ targets:
         CFBundleDisplayName: TokenMon
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    entitlements:
+      path: Generated/App.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.modelmonitor.app.ios]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.modelmonitor.app.ios
@@ -37,5 +42,26 @@ targets:
         OTHER_SWIFT_FLAGS: -Xcc -fmodule-map-file=$(SRCROOT)/Generated/tokenmon_iosFFI.modulemap
         OTHER_LDFLAGS: -ltokenmon_ios
     dependencies:
+      - target: TokenMonWidgets
       - sdk: Security.framework
       - sdk: SystemConfiguration.framework
+  TokenMonWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widgets
+      - Shared
+      - path: Generated/Assets.xcassets
+    info:
+      path: Generated/Widgets-Info.plist
+      properties:
+        CFBundleDisplayName: TokenMon
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Generated/Widgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.modelmonitor.app.ios]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.modelmonitor.app.ios.widgets

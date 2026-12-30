@@ -1,12 +1,20 @@
 import Foundation
 import Observation
+import WidgetKit
 
 /// What the screens show, and the actions they can take.
 @MainActor
 @Observable
 final class AppModel {
-    /// Every plan's state.
-    private(set) var dashboard: Dashboard
+    /// Every plan's state. The bridge has written the widget's copy by the time
+    /// it changes.
+    private(set) var dashboard: Dashboard {
+        didSet {
+            if dashboard != oldValue {
+                WidgetCenter.shared.reloadAllTimelines()
+            }
+        }
+    }
     /// A refresh is running.
     private(set) var isRefreshing = false
     /// The sign-in sheet on screen.
@@ -26,9 +34,12 @@ final class AppModel {
         )
         let data = support.appending(path: "TokenMon", directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: data, withIntermediateDirectories: true)
+        guard let shared = SharedFolder.url else {
+            throw CocoaError(.fileNoSuchFile)
+        }
         tokenMon = try TokenMon.open(
             dataDir: data.path(percentEncoded: false),
-            widgetDir: data.path(percentEncoded: false),
+            widgetDir: shared.path(percentEncoded: false),
             storage: Keychain()
         )
         dashboard = tokenMon.dashboard()
