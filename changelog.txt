@@ -1,3 +1,6 @@
+TokenMon v1.17.2 2026-12-29
+ - fix:on Linux, updated the D-Bus library to fix two security advisories
+
 TokenMon v1.17.1 2026-12-29
  - fix:signing in to Grok no longer stops at "Completing sign-in"; the window now opens the sites xAI lists for sign-in, for Grok and for Grok Build
  - fix:the sign-in window now opens Google, Apple and GitHub for Grok, and Google and GitHub for OpenCode
