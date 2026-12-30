@@ -7030,6 +7030,8 @@ dependencies = [
  "chrono",
  "tokenmon-core",
  "tokenmon-provider-grok",
+ "tokenmon-provider-opencode",
+ "tokenmon-provider-openrouter",
 ]
 
 [[package]]

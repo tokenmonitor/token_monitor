@@ -13,7 +13,7 @@ use super::common::{
 };
 use super::format;
 
-pub use tokenmon_viewmodel::panels::common::{ORANGE, PURPLE};
+pub use super::common::{ORANGE, PURPLE};
 
 // -------------------------------- OpenCode ---------------------------------
 
@@ -388,7 +388,7 @@ pub struct OpenRouterPanelVm {
 /// the UI re-evaluates this on every edit.
 ///
 /// ```
-/// use tokenmon_ui::panels::opencode_openrouter::key_button_enabled;
+/// use tokenmon_viewmodel::panels::opencode_openrouter::key_button_enabled;
 /// assert!(key_button_enabled("sk-or-v1-x"));
 /// assert!(!key_button_enabled("   "));
 /// ```
