@@ -51,6 +51,7 @@ final class AppModel {
         refreshes += 1
         defer { refreshes -= 1 }
         dashboard = await tokenMon.refresh()
+        await postAlerts()
     }
 
     /// The plan's daily budget for the week `weekOffset` weeks from this one.
@@ -61,6 +62,31 @@ final class AppModel {
     /// The All page.
     func overview() -> Overview {
         tokenMon.overview()
+    }
+
+    func alertSettings() -> AlertSettings {
+        tokenMon.alertSettings()
+    }
+
+    /// Turns the threshold alert on or off.
+    func setAlerts(enabled: Bool) async {
+        tokenMon.setAlertsEnabled(on: enabled)
+        await postAlerts()
+    }
+
+    /// Sets the share used that raises an alert.
+    func setAlerts(percent: UInt32) async {
+        tokenMon.setAlertPercent(percent: percent)
+        await postAlerts()
+    }
+
+    /// Shows the alerts now due. Without permission none is taken, so it is
+    /// still due once permission is given.
+    private func postAlerts() async {
+        guard await Alerts.shared.allowed() else { return }
+        for alert in tokenMon.dueAlerts() {
+            await Alerts.shared.post(alert)
+        }
     }
 
     /// Shows the sign-in sheet for `plan`.

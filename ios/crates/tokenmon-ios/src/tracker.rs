@@ -4,8 +4,9 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, PoisonError};
 
 use chrono::DateTime;
+use tokenmon_core::alerts::{RecordingNotifier, ThresholdNotifier};
 use tokenmon_core::net::ProviderHttp;
-use tokenmon_core::settings::{AppSettings, SettingsFile};
+use tokenmon_core::settings::{AppSettings, SettingsFile, THRESHOLD_RANGE};
 use tokenmon_core::storage::{
     DailyQuotaDeltaStore, FileBackedStringStore, HourlyDeltaActivityStore, TextStore,
 };
@@ -35,6 +36,7 @@ use tokenmon_viewmodel::panels::common::{PanelContext, build_daily_budget};
 use tokenmon_viewmodel::panels::overview::HourSeries;
 use tokio::runtime::Runtime;
 
+use crate::alerts::{Alert, AlertSettings};
 use crate::chart::{self, DailyChart};
 use crate::overview::{self, Overview};
 use crate::plan::{Limit, Plan, PlanState, Share};
@@ -177,6 +179,7 @@ pub struct TokenMon {
     chatgpt: Arc<ChatGptPoller>,
     grok: Arc<GrokUsagePoller>,
     grok_hourly: Arc<GrokHourly>,
+    settings: Arc<AppSettings>,
 }
 
 impl TokenMon {
@@ -288,6 +291,7 @@ impl TokenMon {
             chatgpt,
             grok,
             grok_hourly,
+            settings,
         }))
     }
 
@@ -529,6 +533,69 @@ impl TokenMon {
         Some(chart::chart(&input, vm, |day| {
             self.readings.was_read(plan, day)
         }))
+    }
+
+    /// The alert setting.
+    pub fn alert_settings(&self) -> AlertSettings {
+        let (lowest, highest) = THRESHOLD_RANGE;
+        let settings = self.settings.snapshot();
+        AlertSettings {
+            enabled: settings.threshold_enabled,
+            percent: settings.threshold_percent.round() as u32,
+            lowest: lowest as u32,
+            highest: highest as u32,
+        }
+    }
+
+    /// Turns the alert on or off.
+    pub fn set_alerts_enabled(&self, on: bool) {
+        self.settings.set_threshold_enabled(on);
+    }
+
+    /// Sets the share used that raises an alert.
+    pub fn set_alert_percent(&self, percent: u32) {
+        self.settings.set_threshold_percent(f64::from(percent));
+    }
+
+    /// The alerts due from the figures held, each one once per window. Call
+    /// only when a notification can be shown: an alert returned here counts as
+    /// delivered.
+    pub fn due_alerts(&self) -> Vec<Alert> {
+        let sink = Arc::new(RecordingNotifier::default());
+        let notifier = ThresholdNotifier::new(self.settings.file(), sink.clone());
+        let settings = self.settings.snapshot();
+        let figures = [
+            (
+                Plan::Claude,
+                self.claude.headline_used_percent(),
+                self.claude.headline_resets_at(),
+            ),
+            (
+                Plan::ChatGpt,
+                self.chatgpt.headline_used_percent(),
+                self.chatgpt.headline_resets_at(),
+            ),
+            (
+                Plan::Grok,
+                self.grok.headline_used_percent(),
+                self.grok.headline_resets_at(),
+            ),
+        ];
+        for (plan, used, resets_at) in figures {
+            let state = self.session(plan).state();
+            // A window that has ended says nothing about the one now.
+            let ended = resets_at.is_some_and(|at| at <= self.clock.now());
+            if let Some(used) = used.filter(|_| state.is_signed_in && !ended) {
+                notifier.evaluate(
+                    plan.provider(),
+                    used,
+                    &settings,
+                    state.account_email.as_deref(),
+                    resets_at,
+                );
+            }
+        }
+        sink.alerts().iter().map(Alert::from).collect()
     }
 
     /// The All page.

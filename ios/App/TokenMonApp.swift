@@ -5,6 +5,11 @@ struct TokenMonApp: App {
     private let launch = Result { try AppModel() }
     @AppStorage(Appearance.lightModeKey, store: Appearance.store) private var light = false
 
+    init() {
+        // Before launch ends, so a notification is never missed.
+        Alerts.shared.activate()
+    }
+
     var body: some Scene {
         WindowGroup {
             Group {

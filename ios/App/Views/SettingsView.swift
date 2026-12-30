@@ -1,7 +1,7 @@
 import SwiftUI
 import WidgetKit
 
-/// The accounts and how TokenMon looks.
+/// The accounts, the usage alert and how TokenMon looks.
 struct SettingsView: View {
     let model: AppModel
     @AppStorage(Appearance.lightModeKey, store: Appearance.store) private var light = false
@@ -18,6 +18,9 @@ struct SettingsView: View {
                         SignInButton(model: model, plan: state.plan)
                     }
                 }
+                heading("Alerts")
+                    .padding(.top, 16)
+                AlertsCard(model: model)
                 heading("Appearance")
                     .padding(.top, 16)
                 Toggle("Light mode", isOn: $light)

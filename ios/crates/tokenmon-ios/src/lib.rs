@@ -7,9 +7,11 @@
 //! * [`SignIn`]: one sign-in window's state machine.
 //! * [`DailyChart`]: the daily budget, from the desktop's view model.
 //! * [`Overview`]: the All page, from the desktop's view models.
+//! * [`Alert`]: a threshold crossing, by the desktop's rule.
 //! * [`SecretStorage`]: the Keychain, implemented in Swift.
 //! * [`snapshot`]: the usage figures the widget reads.
 
+mod alerts;
 mod chart;
 mod overview;
 mod plan;
@@ -19,6 +21,7 @@ mod sign_in;
 pub mod snapshot;
 mod tracker;
 
+pub use alerts::{Alert, AlertSettings};
 pub use chart::{Column, DailyChart, Poured, Tone};
 pub use overview::{Card, Hour, Legend, Overview, Reset, Rgba, Segment};
 pub use plan::{Limit, Plan, PlanState, Share};
