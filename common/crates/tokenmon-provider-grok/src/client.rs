@@ -366,10 +366,10 @@ impl GrokUsageClient {
     }
 }
 
-/// Grok's fetch over the reqwest transport: one client per call, carrying the
+/// The poller's fetches over one transport: one client per call, carrying the
 /// cookie header of the moment.
 pub struct LiveGrokFetch {
-    transport: Arc<ReqwestTransport>,
+    transport: Arc<dyn HttpTransport>,
     clock: Arc<dyn Clock>,
     user_agent: String,
 }
@@ -377,7 +377,7 @@ pub struct LiveGrokFetch {
 impl LiveGrokFetch {
     /// A fetch that sends `user_agent` over `transport`.
     pub fn new(
-        transport: Arc<ReqwestTransport>,
+        transport: Arc<dyn HttpTransport>,
         clock: Arc<dyn Clock>,
         user_agent: String,
     ) -> Self {
