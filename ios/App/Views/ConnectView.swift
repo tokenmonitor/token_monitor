@@ -40,11 +40,11 @@ struct ConnectView: View {
 
     private func row(_ state: PlanState) -> some View {
         HStack(spacing: 12) {
-            PlanLogo(plan: state.plan)
+            PlanLogo(plan: state.plan.kind)
             VStack(alignment: .leading, spacing: 2) {
-                Text(state.plan.name)
+                Text(state.plan.kind.name)
                     .fontWeight(.semibold)
-                Text(subtitle(state))
+                Text(state.email ?? state.plan.kind.limitsName)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 if let error = state.error, !state.signedIn {
@@ -65,12 +65,5 @@ struct ConnectView: View {
             }
         }
         .padding(16)
-    }
-
-    private func subtitle(_ state: PlanState) -> String {
-        if let email = state.email {
-            return email
-        }
-        return state.plan == .chatGpt ? "Codex limits" : "Claude limits"
     }
 }

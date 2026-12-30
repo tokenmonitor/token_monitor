@@ -9,17 +9,20 @@ pub enum Plan {
     Claude,
     /// chatgpt.com (Codex limits).
     ChatGpt,
+    /// grok.com (`SuperGrok` weekly pool).
+    Grok,
 }
 
 impl Plan {
     /// Every plan, in the order the app lists them.
-    pub const ALL: [Self; 2] = [Self::Claude, Self::ChatGpt];
+    pub const ALL: [Self; 3] = [Self::Claude, Self::ChatGpt, Self::Grok];
 
     /// The provider behind the plan.
     pub const fn provider(self) -> ProviderId {
         match self {
             Self::Claude => ProviderId::Claude,
             Self::ChatGpt => ProviderId::ChatGpt,
+            Self::Grok => ProviderId::Grok,
         }
     }
 }
@@ -37,6 +40,15 @@ pub struct Limit {
     pub weekly: bool,
 }
 
+/// One product's part of a shared pool.
+#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+pub struct Share {
+    /// The product's name (`Chat`, `Build`).
+    pub name: String,
+    /// Its part of the pool, in percent.
+    pub percent: f64,
+}
+
 /// What the app shows for one plan.
 #[derive(Debug, Clone, PartialEq, uniffi::Record)]
 pub struct PlanState {
@@ -50,6 +62,8 @@ pub struct PlanState {
     pub plan_name: Option<String>,
     /// The windows of the last successful refresh.
     pub limits: Vec<Limit>,
+    /// What used the pool, most first, when the provider breaks it down.
+    pub breakdown: Vec<Share>,
     /// When that refresh ran, as Unix seconds.
     pub updated_at: Option<i64>,
     /// Why the last refresh or sign-in failed.

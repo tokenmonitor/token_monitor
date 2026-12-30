@@ -29,6 +29,7 @@ tokenmon-platform = { workspace = true }
 tokenmon-signin-config = { workspace = true }
 tokenmon-provider-claude = { workspace = true }
 tokenmon-provider-chatgpt = { workspace = true }
+tokenmon-provider-grok = { workspace = true }
 uniffi = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }

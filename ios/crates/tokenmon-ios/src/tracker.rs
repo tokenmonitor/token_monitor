@@ -20,10 +20,14 @@ use tokenmon_provider_claude::fetch::{ClaudeUsageClient, DEFAULT_BASE_URL};
 use tokenmon_provider_claude::poller::{
     ClaudePollerDeps, ClaudeUsagePoller, FetchUsageFn, no_code_usage,
 };
+use tokenmon_provider_grok::client::{LiveGrokFetch, ReqwestTransport};
+use tokenmon_provider_grok::history::{FileBacking, GrokHistoryStore};
+use tokenmon_provider_grok::models::ProductCatalog;
+use tokenmon_provider_grok::poller::{GrokFetch, GrokUsagePoller};
 use tokenmon_signin_config::{auth_config_of, sign_in_config};
 use tokio::runtime::Runtime;
 
-use crate::plan::{Limit, Plan, PlanState};
+use crate::plan::{Limit, Plan, PlanState, Share};
 use crate::secrets::{KeychainVault, SecretStorage};
 use crate::sign_in::SignIn;
 use crate::snapshot;
@@ -47,6 +51,22 @@ impl SetupError {
     }
 }
 
+/// The products that used Grok's pool, as the desktop's breakdown lists them
+/// with every product shown.
+fn shares(products: &[tokenmon_provider_grok::models::ProductUsage]) -> Vec<Share> {
+    let all = ProductCatalog::KNOWN_IDS
+        .iter()
+        .map(|id| (*id).to_owned())
+        .collect();
+    ProductCatalog::breakdown_products(products, &all)
+        .into_iter()
+        .map(|p| Share {
+            name: ProductCatalog::short_name(&p.id),
+            percent: p.percent_of_pool,
+        })
+        .collect()
+}
+
 /// Every plan's state, and why the widget's copy could not be written.
 #[derive(Debug, Clone, PartialEq, uniffi::Record)]
 pub struct Dashboard {
@@ -56,7 +76,7 @@ pub struct Dashboard {
     pub widget_error: Option<String>,
 }
 
-/// The network side of the two pollers.
+/// The network side of the pollers.
 pub struct Fetchers {
     /// claude.ai usage.
     pub claude: Arc<FetchUsageFn>,
@@ -64,6 +84,8 @@ pub struct Fetchers {
     pub chatgpt: Arc<FetchFn>,
     /// The ChatGPT bearer tokens `chatgpt` caches.
     pub chatgpt_tokens: Arc<AccessTokenCache>,
+    /// grok.com usage.
+    pub grok: Arc<dyn GrokFetch>,
 }
 
 impl Fetchers {
@@ -90,6 +112,11 @@ impl Fetchers {
                 Arc::clone(clock),
             ),
             chatgpt_tokens: tokens,
+            grok: Arc::new(LiveGrokFetch::new(
+                Arc::new(ReqwestTransport::new().map_err(|e| SetupError::start(&e))?),
+                Arc::clone(clock),
+                tokenmon_core::util::user_agent(version),
+            )),
         })
     }
 }
@@ -130,8 +157,10 @@ pub struct TokenMon {
     publishing: Mutex<()>,
     claude_session: Arc<CookieAuthSession>,
     chatgpt_session: Arc<CookieAuthSession>,
+    grok_session: Arc<CookieAuthSession>,
     claude: Arc<ClaudeUsagePoller>,
     chatgpt: Arc<ChatGptPoller>,
+    grok: Arc<GrokUsagePoller>,
 }
 
 impl TokenMon {
@@ -165,6 +194,7 @@ impl TokenMon {
         };
         let claude_session = session(Plan::Claude);
         let chatgpt_session = session(Plan::ChatGpt);
+        let grok_session = session(Plan::Grok);
 
         let settings = Arc::new(AppSettings::new(Arc::new(SettingsFile::open(
             data_dir.join("settings.json"),
@@ -200,6 +230,16 @@ impl TokenMon {
             }),
             daily: DailyQuotaDeltaStore::new(text, "chatgpt_daily_usage", Arc::clone(clock)),
         });
+        let grok = Arc::new(GrokUsagePoller::new(
+            grok_session.clone(),
+            GrokHistoryStore::open(
+                Some(Box::new(FileBacking::in_dir(data_dir))),
+                Arc::clone(clock),
+            ),
+            Arc::clone(clock),
+            fetchers.grok,
+            None,
+        ));
         drop(entered);
 
         Ok(Arc::new(Self {
@@ -208,8 +248,10 @@ impl TokenMon {
             publishing: Mutex::new(()),
             claude_session,
             chatgpt_session,
+            grok_session,
             claude,
             chatgpt,
+            grok,
         }))
     }
 
@@ -217,11 +259,13 @@ impl TokenMon {
         match plan {
             Plan::Claude => &self.claude_session,
             Plan::ChatGpt => &self.chatgpt_session,
+            Plan::Grok => &self.grok_session,
         }
     }
 
     fn state(&self, plan: Plan) -> PlanState {
         let session = self.session(plan).state();
+        let mut breakdown = Vec::new();
         let (plan_name, limits, updated_at, error) = match plan {
             Plan::Claude => {
                 let snapshot = self.claude.snapshot();
@@ -278,6 +322,26 @@ impl TokenMon {
                     self.chatgpt.last_error(),
                 )
             }
+            Plan::Grok => {
+                let snapshot = self.grok.snapshot();
+                let limits = snapshot.as_ref().map_or_else(Vec::new, |s| {
+                    vec![Limit {
+                        label: tokenmon_core::tr!("Weekly"),
+                        used_percent: s.used_percent,
+                        resets_at: s.resets_at.map(|t| t.timestamp()),
+                        weekly: true,
+                    }]
+                });
+                if let Some(s) = &snapshot {
+                    breakdown = shares(&s.products);
+                }
+                (
+                    None,
+                    limits,
+                    snapshot.map(|s| s.fetched_at.timestamp()),
+                    self.grok.last_error(),
+                )
+            }
         };
         PlanState {
             plan,
@@ -285,6 +349,7 @@ impl TokenMon {
             email: session.account_email,
             plan_name,
             limits,
+            breakdown,
             updated_at,
             // Being signed out is a state the app draws, not a failure.
             error: if session.is_signed_in {
@@ -345,8 +410,13 @@ impl TokenMon {
     /// Fetches every signed-in plan.
     pub async fn refresh(&self) -> Dashboard {
         let (claude, chatgpt) = (Arc::clone(&self.claude), Arc::clone(&self.chatgpt));
+        let grok = Arc::clone(&self.grok);
         let work = self.runtime.get().spawn(async move {
-            tokio::join!(claude.refresh_now(), chatgpt.refresh_now());
+            tokio::join!(
+                claude.refresh_now(),
+                chatgpt.refresh_now(),
+                grok.perform_refresh()
+            );
         });
         if let Err(e) = work.await {
             tracing::warn!(error = %e, "a refresh did not finish");

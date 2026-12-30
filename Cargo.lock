@@ -6710,6 +6710,7 @@ dependencies = [
  "tokenmon-platform",
  "tokenmon-provider-chatgpt",
  "tokenmon-provider-claude",
+ "tokenmon-provider-grok",
  "tokenmon-signin-config",
  "tokio",
  "tracing",

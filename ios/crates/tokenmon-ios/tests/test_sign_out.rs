@@ -24,6 +24,7 @@ async fn sign_out_clears_the_session_and_the_widget_figures() {
     assert_eq!(written.plans[0].used_percent, None);
     assert_eq!(written.plans[1].used_percent, Some(24.0));
     app.sign_out(Plan::ChatGpt);
+    app.sign_out(Plan::Grok);
     assert!(!phone.keychain.text().contains(SECRET));
     drop(app);
 }

@@ -40,18 +40,18 @@ struct RootView: View {
 /// The plan pages behind a segmented control.
 private struct HomeView: View {
     let model: AppModel
-    @AppStorage("page") private var page = Plan.claude.logo
+    @AppStorage("page") private var page = PlanKind.claude.rawValue
 
     var body: some View {
         VStack(spacing: 0) {
             Picker("Plan", selection: $page) {
-                ForEach(model.dashboard.plans, id: \.plan.logo) { state in
-                    Text(state.plan.name).tag(state.plan.logo)
+                ForEach(model.dashboard.plans, id: \.plan) { state in
+                    Text(state.plan.kind.name).tag(state.plan.kind.rawValue)
                 }
             }
             .pickerStyle(.segmented)
             .padding(.horizontal, 16)
-            if let state = model.dashboard.plans.first(where: { $0.plan.logo == page }) {
+            if let state = model.dashboard.plans.first(where: { $0.plan.kind.rawValue == page }) {
                 PlanView(model: model, state: state)
             }
         }

@@ -14,7 +14,7 @@ mod sign_in;
 pub mod snapshot;
 mod tracker;
 
-pub use plan::{Limit, Plan, PlanState};
+pub use plan::{Limit, Plan, PlanState, Share};
 pub use secrets::{SecretStorage, StorageError};
 pub use sign_in::{
     Cookie, NavigationDecision, SignIn, SignInEffect, SignInEvent, SignInTimer, SignInView,

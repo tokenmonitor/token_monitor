@@ -34,15 +34,17 @@ bindings: rust ## Generate the Swift bindings from the library
 		generate $(LIBRARY) --language swift --out-dir Generated
 
 assets: ## Make the asset catalog from the desktop apps' art
-	mkdir -p $(CATALOG)/AppIcon.appiconset $(CATALOG)/Mascot.imageset $(CATALOG)/claude.imageset $(CATALOG)/chatGpt.imageset
+	rm -rf $(CATALOG)
+	mkdir -p $(CATALOG)/AppIcon.appiconset $(CATALOG)/Mascot.imageset $(CATALOG)/claude.imageset $(CATALOG)/chatgpt.imageset $(CATALOG)/grok.imageset
 	printf '%s\n' '{$(INFO)}' > $(CATALOG)/Contents.json
 	sips -z 1024 1024 $(ART) --out $(CATALOG)/AppIcon.appiconset/icon.png >/dev/null
 	printf '%s\n' '{"images":[{"filename":"icon.png","idiom":"universal","platform":"ios","size":"1024x1024"}],$(INFO)}' > $(CATALOG)/AppIcon.appiconset/Contents.json
 	cp $(CATALOG)/AppIcon.appiconset/icon.png $(CATALOG)/Mascot.imageset/icon.png
 	printf '%s\n' '{"images":[{"filename":"icon.png","idiom":"universal"}],$(INFO)}' > $(CATALOG)/Mascot.imageset/Contents.json
 	cp $(LOGOS)/anthropic.svg $(CATALOG)/claude.imageset/logo.svg
-	cp $(LOGOS)/openai.svg $(CATALOG)/chatGpt.imageset/logo.svg
-	for set in claude chatGpt; do printf '%s\n' '{"images":[{"filename":"logo.svg","idiom":"universal"}],$(INFO),"properties":{"preserves-vector-representation":true,"template-rendering-intent":"template"}}' > $(CATALOG)/$$set.imageset/Contents.json; done
+	cp $(LOGOS)/openai.svg $(CATALOG)/chatgpt.imageset/logo.svg
+	cp $(LOGOS)/grok.svg $(CATALOG)/grok.imageset/logo.svg
+	for set in claude chatgpt grok; do printf '%s\n' '{"images":[{"filename":"logo.svg","idiom":"universal"}],$(INFO),"properties":{"preserves-vector-representation":true,"template-rendering-intent":"template"}}' > $(CATALOG)/$$set.imageset/Contents.json; done
 
 project: bindings assets ## Generate the Xcode project
 	@test -f Local.xcconfig || { echo "ios/Local.xcconfig is missing (see the top of this Makefile)" >&2; exit 1; }

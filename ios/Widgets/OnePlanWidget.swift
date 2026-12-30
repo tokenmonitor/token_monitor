@@ -6,23 +6,21 @@ import WidgetKit
 enum WidgetPlan: String, AppEnum {
     case claude
     case chatgpt
+    case grok
 
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Plan"
     static let caseDisplayRepresentations: [WidgetPlan: DisplayRepresentation] = [
         .claude: "Claude",
         .chatgpt: "ChatGPT",
+        .grok: "Grok",
     ]
 
-    var name: String {
-        self == .claude ? "Claude" : "ChatGPT"
-    }
-
-    var logo: String {
-        self == .claude ? "claude" : "chatGpt"
-    }
-
-    var accent: Color {
-        self == .claude ? Theme.claude : Theme.chatGpt
+    var kind: PlanKind {
+        switch self {
+        case .claude: .claude
+        case .chatgpt: .chatgpt
+        case .grok: .grok
+        }
     }
 }
 
@@ -76,11 +74,8 @@ struct OnePlanView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
-                Image(entry.plan.logo)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 18, height: 18)
-                Text(entry.plan.name)
+                PlanLogo(plan: entry.plan.kind, size: 18)
+                Text(entry.plan.kind.name)
                     .font(.system(size: 13, weight: .semibold))
             }
             Spacer(minLength: 0)
@@ -103,7 +98,7 @@ struct OnePlanView: View {
             .font(.system(size: 34, weight: .bold))
             .monospacedDigit()
         ProgressView(value: min(max(used / 100, 0), 1))
-            .tint(entry.plan.accent)
+            .tint(entry.plan.kind.accent)
         if let label = figures.label {
             Text(label)
                 .font(.system(size: 13, weight: .semibold))

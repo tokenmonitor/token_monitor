@@ -57,6 +57,7 @@ fn the_snapshot_keeps_the_names_the_widget_reads() {
             resets_at: Some(2),
             weekly: true,
         }],
+        breakdown: Vec::new(),
         updated_at: Some(1),
         error: None,
     });
@@ -69,6 +70,11 @@ fn the_snapshot_keeps_the_names_the_widget_reads() {
     };
     assert_eq!(
         text,
-        format!(r#"{{"plans":[{},{}]}}"#, entry("claude"), entry("chatgpt"))
+        format!(
+            r#"{{"plans":[{},{},{}]}}"#,
+            entry("claude"),
+            entry("chatgpt"),
+            entry("grok")
+        )
     );
 }

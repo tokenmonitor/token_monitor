@@ -3,7 +3,7 @@
 mod common;
 
 use common::{Phone, reset_at, sign_in, state_of};
-use tokenmon_ios::{Limit, Plan};
+use tokenmon_ios::{Limit, Plan, Share};
 
 fn limit(label: &str, used_percent: f64, weekly: bool) -> Limit {
     Limit {
@@ -44,6 +44,24 @@ async fn a_refresh_lists_both_windows_of_each_plan() {
             limit("Weekly", 24.0, true)
         ]
     );
+    drop(app);
+}
+
+/// Grok has one weekly window and lists what used it, most first, leaving out
+/// products that used nothing.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_refresh_lists_the_grok_pool_and_its_products() {
+    let phone = Phone::new();
+    let app = phone.open();
+    sign_in(&app.sign_in(Plan::Grok), Plan::Grok);
+    let dashboard = app.refresh().await;
+    let grok = state_of(&dashboard.plans, Plan::Grok);
+    assert_eq!(grok.limits, [limit("Weekly", 48.0, true)]);
+    let share = |name: &str, percent| Share {
+        name: name.to_owned(),
+        percent,
+    };
+    assert_eq!(grok.breakdown, [share("Chat", 21.0), share("Build", 14.0)]);
     drop(app);
 }
 

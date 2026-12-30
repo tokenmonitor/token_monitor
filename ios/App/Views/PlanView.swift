@@ -23,8 +23,8 @@ struct PlanView: View {
 
     private var header: some View {
         HStack(spacing: 12) {
-            PlanLogo(plan: state.plan)
-            Text(state.plan.name)
+            PlanLogo(plan: state.plan.kind)
+            Text(state.plan.kind.name)
                 .font(.title2.bold())
             if let planName = state.planName {
                 Text(planName)
@@ -51,11 +51,30 @@ struct PlanView: View {
         } else {
             VStack(spacing: 0) {
                 ForEach(state.limits, id: \.label) { limit in
-                    LimitRow(limit: limit, accent: state.plan.accent)
+                    LimitRow(limit: limit, accent: state.plan.kind.accent)
                 }
             }
             .background(Theme.card, in: RoundedRectangle(cornerRadius: 16))
         }
+        if !state.breakdown.isEmpty {
+            breakdown
+        }
+    }
+
+    private var breakdown: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Usage breakdown")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.secondary)
+            ForEach(state.breakdown, id: \.name) { share in
+                LabeledContent(share.name) {
+                    Text("\(share.percent, format: .number.precision(.fractionLength(0)))%")
+                        .monospacedDigit()
+                }
+            }
+        }
+        .padding(16)
+        .background(Theme.card, in: RoundedRectangle(cornerRadius: 16))
     }
 
     private var footer: some View {
@@ -80,7 +99,7 @@ struct PlanView: View {
                     .font(.footnote)
                     .foregroundStyle(.red)
             }
-            Text("Sign in to see your \(state.plan.name) limits.")
+            Text("Sign in to see your \(state.plan.kind.limitsName).")
                 .foregroundStyle(.secondary)
             Button("Sign In") { model.startSignIn(state.plan) }
                 .buttonStyle(.borderedProminent)

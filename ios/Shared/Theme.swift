@@ -7,8 +7,6 @@ enum Theme {
     static let action = dynamic(light: 0x34303D, dark: 0x5A5468)
     static let good = dynamic(light: 0x087347, dark: 0x64D9A1)
     static let track = Color.primary.opacity(0.12)
-    static let claude = Color(red: 217 / 255, green: 120 / 255, blue: 87 / 255)
-    static let chatGpt = Color(red: 41 / 255, green: 133 / 255, blue: 117 / 255)
 
     private static func dynamic(light: UInt32, dark: UInt32) -> Color {
         Color(uiColor: UIColor { traits in

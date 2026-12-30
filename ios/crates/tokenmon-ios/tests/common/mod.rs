@@ -9,7 +9,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use chrono::{DateTime, TimeZone as _, Utc};
 use tempfile::TempDir;
-use tokenmon_core::{Clock, SystemClock};
+use tokenmon_core::{BoxFuture, Clock, ProviderError, SystemClock};
 use tokenmon_ios::{
     Cookie, Fetchers, Plan, PlanState, SecretStorage, SignIn, SignInEffect, SignInEvent,
     SignInTimer, StorageError, TokenMon,
@@ -17,6 +17,8 @@ use tokenmon_ios::{
 use tokenmon_provider_chatgpt::client::Fetch;
 use tokenmon_provider_chatgpt::{AccessTokenCache, UsageResponse, UsageWindow};
 use tokenmon_provider_claude::{ClaudeUsageResponse, ClaudeUsageWindow};
+use tokenmon_provider_grok::models::{ProductUsage, WeeklyUsageSnapshot};
+use tokenmon_provider_grok::poller::GrokFetch;
 
 /// A secret value that must never leave the Keychain.
 pub const SECRET: &str = "fixture-session-value";
@@ -75,7 +77,29 @@ fn chatgpt_window(used_percent: f64, window_seconds: i64) -> UsageWindow {
     }
 }
 
-/// Usage that answers at once: Claude 42% and 62%, ChatGPT 8% and 24%.
+struct FakeGrok;
+
+impl GrokFetch for FakeGrok {
+    fn fetch(
+        &self,
+        _cookie_header: String,
+        _account_email: Option<String>,
+    ) -> BoxFuture<'_, Result<WeeklyUsageSnapshot, ProviderError>> {
+        Box::pin(async {
+            let mut snapshot = WeeklyUsageSnapshot::new(Utc::now(), 48.0);
+            snapshot.resets_at = Some(reset_at());
+            snapshot.products = vec![
+                ProductUsage::new("build", "Grok Build", 14.0),
+                ProductUsage::new("chat", "Chat", 21.0),
+                ProductUsage::new("voice", "Voice", 0.0),
+            ];
+            Ok(snapshot)
+        })
+    }
+}
+
+/// Usage that answers at once: Claude 42% and 62%, ChatGPT 8% and 24%, Grok
+/// 48% split between two products.
 pub fn fetchers() -> Fetchers {
     Fetchers {
         claude: Arc::new(|_| {
@@ -105,6 +129,7 @@ pub fn fetchers() -> Fetchers {
             })
         }),
         chatgpt_tokens: Arc::new(AccessTokenCache::new()),
+        grok: Arc::new(FakeGrok),
     }
 }
 
@@ -172,6 +197,7 @@ pub fn session_cookies(plan: Plan) -> Vec<Cookie> {
             SECRET,
             ".chatgpt.com",
         )],
+        Plan::Grok => vec![cookie("sso", SECRET, ".grok.com")],
     }
 }
 
@@ -182,11 +208,14 @@ pub fn sign_in(window: &SignIn, plan: Plan) -> Vec<SignInEffect> {
         popup: false,
         url: url.to_owned(),
     };
-    let mut events = VecDeque::from([
-        SignInEvent::Opened,
-        loaded("https://accounts.google.com/signin"),
-        loaded(&window.start_url()),
-    ]);
+    let (identity, back) = match plan {
+        Plan::Claude | Plan::ChatGpt => ("https://accounts.google.com/signin", window.start_url()),
+        Plan::Grok => (
+            "https://accounts.x.ai/sign-in",
+            "https://grok.com/".to_owned(),
+        ),
+    };
+    let mut events = VecDeque::from([SignInEvent::Opened, loaded(identity), loaded(&back)]);
     let mut seen = Vec::new();
     // Bounded: a failed capture is retried once and then waits for the user.
     for _ in 0..40 {
