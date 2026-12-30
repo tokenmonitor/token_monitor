@@ -2,9 +2,9 @@
 
 Claude, ChatGPT and Grok limits and daily budgets and OpenRouter credits on an
 iPhone, with a small widget for one plan. It can notify when a plan or a key
-limit passes a chosen share; that is checked when the app refreshes. It is
-dark unless Light mode is on in Settings, and the widget follows. It is a test build installed from Xcode. It
-is not on TestFlight or the App Store.
+limit passes a chosen share; that is checked when the app refreshes. It is dark
+unless Light mode is on in Settings, and the widget follows. It is a test build
+installed from Xcode. It is not on TestFlight or the App Store.
 
 ## Layout
 
@@ -19,8 +19,8 @@ is not on TestFlight or the App Store.
 ## Build and install
 
 You need a Mac with Xcode, XcodeGen, the Rust toolchain of this repository with
-the `aarch64-apple-ios` target, an Apple development certificate and an iPhone in
-Developer Mode.
+the `aarch64-apple-ios` target, an Apple development certificate and an iPhone
+in Developer Mode.
 
 Create `ios/Local.xcconfig` (not committed) with your Apple team id:
 
@@ -40,12 +40,13 @@ Xcode's automatic signing registers it and the two app ids on the first build.
 
 ## Data
 
-* Sessions and the OpenRouter API key are one Keychain item, on this device only, readable after the first
-  unlock and never synced. The widget cannot read it.
+* Sessions and the OpenRouter API key are one Keychain item, on this device
+  only, readable after the first unlock and never synced. The widget cannot
+  read it.
 * The App Group holds a snapshot of usage figures, with no cookie, token or
   e-mail.
-* Only the app talks to the providers, so cookies that change are renewed in one
-  place.
+* Only the app talks to the providers, so cookies that change are renewed in
+  one place.
 
 ## Tests
 
