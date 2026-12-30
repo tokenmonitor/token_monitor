@@ -38,6 +38,9 @@ pub struct Limit {
     pub resets_at: Option<i64>,
     /// The window that spans the week, which the widget shows.
     pub weekly: bool,
+    /// A window of a day or less, which Next resets lists as the five-hour
+    /// one.
+    pub short: bool,
 }
 
 /// One product's part of a shared pool.

@@ -45,6 +45,10 @@ use crate::secrets::{KeychainVault, SecretStorage};
 use crate::sign_in::SignIn;
 use crate::snapshot;
 
+/// The longest ChatGPT window listed as the five-hour one, as on the desktop
+/// (`tokenmon-app/src/insights.rs`).
+const SHORT_WINDOW_SECONDS: i64 = 24 * 60 * 60;
+
 /// The app could not be set up.
 #[derive(Debug, thiserror::Error, uniffi::Error)]
 pub enum SetupError {
@@ -316,6 +320,7 @@ impl TokenMon {
                             used_percent: w.used_percent,
                             resets_at: w.resets_at.map(|t| t.timestamp()),
                             weekly,
+                            short: !weekly,
                         };
                     let five = s
                         .five_hour
@@ -349,6 +354,7 @@ impl TokenMon {
                             used_percent: w.used_percent,
                             resets_at: w.resets_at.map(|t| t.timestamp()),
                             weekly: weekly.is_some_and(|week| std::ptr::eq(week, w)),
+                            short: w.window_seconds.is_some_and(|s| s <= SHORT_WINDOW_SECONDS),
                         })
                     })
                     .collect()
@@ -370,6 +376,7 @@ impl TokenMon {
                         used_percent: s.used_percent,
                         resets_at: s.resets_at.map(|t| t.timestamp()),
                         weekly: true,
+                        short: false,
                     }]
                 });
                 if let Some(s) = &snapshot {

@@ -11,6 +11,7 @@ fn limit(label: &str, used_percent: f64, weekly: bool) -> Limit {
         used_percent,
         resets_at: Some(reset_at().timestamp()),
         weekly,
+        short: !weekly,
     }
 }
 

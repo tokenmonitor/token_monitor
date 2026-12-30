@@ -158,10 +158,10 @@ fn resets(states: &[PlanState], ctx: &PanelContext) -> Vec<Reset> {
             s.limits.iter().filter_map(|limit| {
                 Some(ResetInput {
                     provider: s.plan.provider(),
-                    window: if limit.weekly {
-                        ResetWindow::Weekly
-                    } else {
+                    window: if limit.short {
                         ResetWindow::FiveHour
+                    } else {
+                        ResetWindow::Weekly
                     },
                     at: DateTime::from_timestamp(limit.resets_at?, 0)?,
                 })

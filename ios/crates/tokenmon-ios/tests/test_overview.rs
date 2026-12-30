@@ -8,6 +8,8 @@ use chrono::{DateTime, TimeZone as _, Utc};
 use common::{Phone, fetchers, sign_in};
 use tokenmon_core::{BoxFuture, Clock, ManualClock, ProviderError};
 use tokenmon_ios::{Fetchers, Plan};
+use tokenmon_provider_chatgpt::client::Fetch;
+use tokenmon_provider_chatgpt::{UsageResponse, UsageWindow};
 use tokenmon_provider_grok::models::WeeklyUsageSnapshot;
 use tokenmon_provider_grok::poller::GrokFetch;
 
@@ -96,4 +98,54 @@ async fn a_rise_between_reads_is_drawn_in_todays_hours() {
     assert_eq!(bars, 1);
     app.sign_out(Plan::Grok);
     assert_eq!(app.overview().hours, []);
+}
+
+/// `ChatGPT` with these two windows, each given by its length in seconds.
+fn chatgpt_windows(primary: Option<i64>, secondary: Option<i64>) -> Fetchers {
+    Fetchers {
+        chatgpt: Arc::new(move |_, _| {
+            Box::pin(async move {
+                let window = |window_seconds, day| UsageWindow {
+                    used_percent: 10.0,
+                    resets_at: Some(Utc::now() + chrono::Duration::days(day)),
+                    window_seconds,
+                };
+                Ok(Fetch {
+                    response: UsageResponse {
+                        plan_name: None,
+                        allowed: true,
+                        limit_reached: false,
+                        primary: Some(window(primary, 1)),
+                        secondary: Some(window(secondary, 2)),
+                        saved_resets: None,
+                    },
+                    fetched_at: Utc::now(),
+                    set_cookie_headers: Vec::new(),
+                })
+            })
+        }),
+        ..fetchers()
+    }
+}
+
+async fn chatgpt_reset_windows(fetchers: Fetchers) -> Vec<String> {
+    let phone = Phone::new();
+    let app = phone.open_with(fetchers);
+    sign_in(&app.sign_in(Plan::ChatGpt), Plan::ChatGpt);
+    app.refresh().await;
+    app.overview()
+        .resets
+        .into_iter()
+        .map(|r| r.window)
+        .collect()
+}
+
+/// A window of a day or less is listed as the five-hour one, and a longer or
+/// unmeasured one as weekly, as on the desktop.
+#[tokio::test(flavor = "multi_thread")]
+async fn chatgpt_windows_are_named_by_their_length() {
+    let windows = chatgpt_reset_windows(chatgpt_windows(Some(86_400), Some(2_592_000))).await;
+    assert_eq!(windows, ["5-Hour Window", "Weekly"]);
+    let windows = chatgpt_reset_windows(chatgpt_windows(None, Some(604_800))).await;
+    assert_eq!(windows, ["Weekly"]);
 }

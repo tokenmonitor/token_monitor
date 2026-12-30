@@ -56,6 +56,7 @@ fn the_snapshot_keeps_the_names_the_widget_reads() {
             used_percent: 62.0,
             resets_at: Some(2),
             weekly: true,
+            short: false,
         }],
         breakdown: Vec::new(),
         updated_at: Some(1),
