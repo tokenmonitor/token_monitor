@@ -7,11 +7,12 @@ use tokenmon_provider_opencode::snapshot::{
     ModelUsage as OpenCodeModel, OpenCodeSnapshot, WindowKind, WindowUsage,
 };
 use tokenmon_provider_openrouter::{
-    BudgetSource as ProviderBudgetSource, CostEstimator, ModelUsage as OpenRouterModel,
+    BudgetSource as ProviderBudgetSource, CostEstimator, LimitReset, ModelUsage as OpenRouterModel,
     OpenRouterSnapshot,
 };
 
 use super::common::DailyBudgetInput;
+use super::insights::ResetWindow;
 use super::opencode_openrouter::{
     BudgetSource, ORANGE, OpenCodeLocalStatsInput, OpenCodeModelInput, OpenCodeSnapshotInput,
     OpenCodeWindowInput, OpenCodeWindowKind, OpenRouterModelInput, OpenRouterSnapshotInput,
@@ -147,5 +148,15 @@ impl CostEstimator for ZenEstimator {
                 cache_write: 0,
             })
         })
+    }
+}
+
+/// The window a key limit's reset is listed under; a daily or unknown reset is
+/// not listed.
+pub fn reset_window(reset: Option<LimitReset>) -> Option<ResetWindow> {
+    match reset {
+        Some(LimitReset::Weekly) => Some(ResetWindow::Weekly),
+        Some(LimitReset::Monthly) => Some(ResetWindow::Monthly),
+        Some(LimitReset::Daily | LimitReset::Other) | None => None,
     }
 }

@@ -18,11 +18,12 @@ use tokenmon_provider_grokbot::GrokbotUsagePoller;
 use tokenmon_provider_opencode::model_name::display_name;
 use tokenmon_provider_opencode::poller::OpenCodeUsagePoller;
 use tokenmon_provider_opencode::snapshot::{OpenCodeSnapshot, WindowKind};
-use tokenmon_provider_openrouter::{LimitReset, OpenRouterSnapshot, OpenRouterUsagePoller};
+use tokenmon_provider_openrouter::{OpenRouterSnapshot, OpenRouterUsagePoller};
 use tokenmon_ui::panels::insights::{
     ResetInput, ResetWindow, SHORT_WINDOW_SECONDS, SpendInput, SplitInput, SplitPart,
 };
 use tokenmon_ui::panels::overview::{CardDetail, CardGroup};
+use tokenmon_viewmodel::panels::providers::reset_window;
 
 /// One provider's contribution.
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -360,11 +361,7 @@ pub fn openrouter_values(s: &OpenRouterSnapshot, now: DateTime<Utc>) -> Provider
         .filter(|(day, _)| (day.year(), day.month()) == (now.year(), now.month()))
         .map(|(_, usd)| usd)
         .sum();
-    let window = match s.limit_reset {
-        Some(LimitReset::Weekly) => Some(ResetWindow::Weekly),
-        Some(LimitReset::Monthly) => Some(ResetWindow::Monthly),
-        Some(LimitReset::Daily | LimitReset::Other) | None => None,
-    };
+    let window = reset_window(s.limit_reset);
     ProviderInsight {
         detail: family_split(
             s.models
