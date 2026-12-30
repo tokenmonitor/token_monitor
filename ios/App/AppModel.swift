@@ -21,6 +21,8 @@ final class AppModel {
     var signIn: SignInController?
 
     private var refreshes = 0
+    /// Counts the changes to figures that `dashboard` does not carry.
+    private var revision = 0
     @ObservationIgnored private let tokenMon: TokenMon
 
     /// Opens the stored sessions.
@@ -51,6 +53,7 @@ final class AppModel {
         refreshes += 1
         defer { refreshes -= 1 }
         dashboard = await tokenMon.refresh()
+        revision += 1
         await postAlerts()
     }
 
@@ -59,9 +62,31 @@ final class AppModel {
         tokenMon.dailyChart(plan: plan, weekOffset: weekOffset)
     }
 
+    /// The `OpenRouter` page, with every model or only the first few.
+    func openRouter(showAll: Bool = false) -> OpenRouterPage {
+        _ = revision
+        return tokenMon.openRouterPage(showAllModels: showAll)
+    }
+
+    /// Keeps the API key and fetches its figures.
+    ///
+    /// - Throws: `KeyError` when the key is not saved.
+    func saveKey(_ key: String) throws {
+        try tokenMon.saveOpenRouterKey(key: key)
+        revision += 1
+        Task { await refresh() }
+    }
+
+    /// Forgets the API key.
+    func removeKey() {
+        tokenMon.removeOpenRouterKey()
+        revision += 1
+    }
+
     /// The All page.
     func overview() -> Overview {
-        tokenMon.overview()
+        _ = revision
+        return tokenMon.overview()
     }
 
     func alertSettings() -> AlertSettings {

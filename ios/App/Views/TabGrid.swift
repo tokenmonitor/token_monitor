@@ -6,12 +6,14 @@ enum Page: String, Hashable {
     case claude
     case chatgpt
     case grok
+    case openrouter
 
     init(_ plan: PlanKind) {
         switch plan {
         case .claude: self = .claude
         case .chatgpt: self = .chatgpt
         case .grok: self = .grok
+        case .openrouter: self = .openrouter
         }
     }
 
@@ -21,7 +23,8 @@ enum Page: String, Hashable {
     }
 }
 
-/// The page tabs, four to a row: All, then each plan with its logo and name.
+/// The page tabs, four to a row: All, then each provider with its logo and
+/// name.
 struct TabGrid: View {
     let pages: [Page]
     @Binding var selection: Page

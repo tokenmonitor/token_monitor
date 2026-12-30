@@ -35,7 +35,7 @@ bindings: rust ## Generate the Swift bindings from the library
 
 assets: ## Make the asset catalog from the desktop apps' art
 	rm -rf $(CATALOG)
-	mkdir -p $(CATALOG)/AppIcon.appiconset $(CATALOG)/claude.imageset $(CATALOG)/chatgpt.imageset $(CATALOG)/grok.imageset $(CATALOG)/LaunchBackground.colorset
+	mkdir -p $(CATALOG)/AppIcon.appiconset $(CATALOG)/claude.imageset $(CATALOG)/chatgpt.imageset $(CATALOG)/grok.imageset $(CATALOG)/openrouter.imageset $(CATALOG)/LaunchBackground.colorset
 	printf '%s\n' '{$(INFO)}' > $(CATALOG)/Contents.json
 	sips -z 1024 1024 $(ART) --out $(CATALOG)/AppIcon.appiconset/icon.png >/dev/null
 	printf '%s\n' '{"images":[{"filename":"icon.png","idiom":"universal","platform":"ios","size":"1024x1024"}],$(INFO)}' > $(CATALOG)/AppIcon.appiconset/Contents.json
@@ -45,8 +45,9 @@ assets: ## Make the asset catalog from the desktop apps' art
 	cp $(LOGOS)/anthropic.svg $(CATALOG)/claude.imageset/logo.svg
 	cp $(LOGOS)/openai.svg $(CATALOG)/chatgpt.imageset/logo.svg
 	cp $(LOGOS)/grok.svg $(CATALOG)/grok.imageset/logo.svg
+	cp $(LOGOS)/openrouter.svg $(CATALOG)/openrouter.imageset/logo.svg
 	printf '%s\n' '{"colors":[{"idiom":"universal","color":{"color-space":"srgb","components":{"red":"0x1E","green":"0x1E","blue":"0x1E","alpha":"1.000"}}}],$(INFO)}' > $(CATALOG)/LaunchBackground.colorset/Contents.json
-	for set in claude chatgpt grok; do printf '%s\n' '{"images":[{"filename":"logo.svg","idiom":"universal"}],$(INFO),"properties":{"preserves-vector-representation":true,"template-rendering-intent":"template"}}' > $(CATALOG)/$$set.imageset/Contents.json; done
+	for set in claude chatgpt grok openrouter; do printf '%s\n' '{"images":[{"filename":"logo.svg","idiom":"universal"}],$(INFO),"properties":{"preserves-vector-representation":true,"template-rendering-intent":"template"}}' > $(CATALOG)/$$set.imageset/Contents.json; done
 
 project: bindings assets ## Generate the Xcode project
 	@test -f Local.xcconfig || { echo "ios/Local.xcconfig is missing (see the top of this Makefile)" >&2; exit 1; }

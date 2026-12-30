@@ -11,11 +11,23 @@ use tokenmon_viewmodel::panels::overview::{
 
 use crate::plan::{Plan, PlanState};
 
+/// What a card or a reset belongs to.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, uniffi::Enum)]
+pub enum Source {
+    /// A plan signed in to in a web window.
+    Plan {
+        /// The plan.
+        plan: Plan,
+    },
+    /// The `OpenRouter` API key.
+    OpenRouter,
+}
+
 /// One provider's card.
 #[derive(Debug, Clone, PartialEq, uniffi::Record)]
 pub struct Card {
-    /// The plan.
-    pub plan: Plan,
+    /// The provider.
+    pub source: Source,
     /// Its name.
     pub title: String,
     /// What the figure covers, e.g. `— Weekly`.
@@ -90,8 +102,8 @@ pub struct Legend {
 /// One of the next resets.
 #[derive(Debug, Clone, PartialEq, uniffi::Record)]
 pub struct Reset {
-    /// The plan.
-    pub plan: Plan,
+    /// The provider.
+    pub source: Source,
     /// Its name.
     pub title: String,
     /// The window that resets.
@@ -115,42 +127,49 @@ pub struct Overview {
     pub resets: Vec<Reset>,
 }
 
-fn plan_of(provider: ProviderId) -> Option<Plan> {
-    Plan::ALL.into_iter().find(|p| p.provider() == provider)
+fn source_of(provider: ProviderId) -> Option<Source> {
+    if provider == ProviderId::OpenRouter {
+        return Some(Source::OpenRouter);
+    }
+    let plan = Plan::ALL.into_iter().find(|p| p.provider() == provider)?;
+    Some(Source::Plan { plan })
 }
 
-fn card(state: &PlanState, needs_sign_in: bool, ctx: &PanelContext) -> Card {
-    let headline = state.headline();
-    let resets_at = headline.and_then(|l| l.resets_at);
-    let vm = build_card(
-        &OverviewCardInput {
-            provider: state.plan.provider(),
-            has_snapshot: state.updated_at.is_some(),
-            percent: headline.map(|l| l.used_percent),
-            reset_at: resets_at.and_then(|at| DateTime::from_timestamp(at, 0)),
-            signed_in: state.signed_in,
-            needs_sign_in: needs_sign_in || !state.signed_in,
-            key_usage_usd: None,
-            has_budget_source: false,
-            remaining_usd: None,
-            detail: CardDetail::Single,
-            shared_pool: false,
-        },
-        ctx,
-    );
+/// A card as the desktop's view model words it.
+fn card(source: Source, input: &OverviewCardInput, ctx: &PanelContext) -> Card {
+    let vm = build_card(input, ctx);
     Card {
-        plan: state.plan,
+        source,
         title: vm.title,
         meta: tokenmon_core::i18n::tr(vm.meta).into_owned(),
         used_text: vm.used_text,
         fraction: vm.fraction,
         caption: vm.caption,
         sign_in: vm.sign_in.map(|(label, _)| label),
-        resets_at,
+        resets_at: input.reset_at.map(|at| at.timestamp()),
     }
 }
 
-fn resets(states: &[PlanState], ctx: &PanelContext) -> Vec<Reset> {
+fn plan_card(state: &PlanState, needs_sign_in: bool, ctx: &PanelContext) -> Card {
+    let headline = state.headline();
+    let resets_at = headline.and_then(|l| l.resets_at);
+    let input = OverviewCardInput {
+        provider: state.plan.provider(),
+        has_snapshot: state.updated_at.is_some(),
+        percent: headline.map(|l| l.used_percent),
+        reset_at: resets_at.and_then(|at| DateTime::from_timestamp(at, 0)),
+        signed_in: state.signed_in,
+        needs_sign_in: needs_sign_in || !state.signed_in,
+        key_usage_usd: None,
+        has_budget_source: false,
+        remaining_usd: None,
+        detail: CardDetail::Single,
+        shared_pool: false,
+    };
+    card(Source::Plan { plan: state.plan }, &input, ctx)
+}
+
+fn resets(states: &[PlanState], others: &[ResetInput], ctx: &PanelContext) -> Vec<Reset> {
     let inputs: Vec<ResetInput> = states
         .iter()
         .filter(|s| s.signed_in)
@@ -167,12 +186,13 @@ fn resets(states: &[PlanState], ctx: &PanelContext) -> Vec<Reset> {
                 })
             })
         })
+        .chain(others.iter().copied())
         .collect();
     next_resets(&inputs, ctx)
         .into_iter()
         .filter_map(|row| {
             Some(Reset {
-                plan: plan_of(row.provider)?,
+                source: source_of(row.provider)?,
                 title: row.title,
                 window: row.window,
                 in_text: row.in_text,
@@ -199,15 +219,19 @@ fn hour_inputs(series: &[(HourSeries, [f64; 24])]) -> Vec<Vec<HourActivityInput>
 }
 
 /// The page for `states`, each with whether its session asks for a sign-in,
-/// and today's hourly weights of the series that record them.
+/// the card and reset of a saved `OpenRouter` key and today's hourly weights
+/// of the series that record them.
 pub(crate) fn overview(
     states: &[(PlanState, bool)],
+    router: Option<&OverviewCardInput>,
+    router_reset: Option<ResetInput>,
     series: &[(HourSeries, [f64; 24])],
     ctx: &PanelContext,
 ) -> Overview {
     let cards = states
         .iter()
-        .map(|(state, needs)| card(state, *needs, ctx))
+        .map(|(state, needs)| plan_card(state, *needs, ctx))
+        .chain(router.map(|input| card(Source::OpenRouter, input, ctx)))
         .collect();
     let plans: Vec<PlanState> = states.iter().map(|(state, _)| state.clone()).collect();
     let chart = build_hourly_chart(&hour_inputs(series), true);
@@ -241,6 +265,6 @@ pub(crate) fn overview(
         empty: chart
             .empty_message
             .map(|m| tokenmon_core::i18n::tr(m).into_owned()),
-        resets: resets(&plans, ctx),
+        resets: resets(&plans, router_reset.as_slice(), ctx),
     }
 }

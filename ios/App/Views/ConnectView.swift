@@ -5,6 +5,7 @@ struct ConnectView: View {
     let model: AppModel
     /// Leaves this screen.
     let done: () -> Void
+    @State private var addingKey = false
 
     var body: some View {
         ScrollView {
@@ -19,6 +20,14 @@ struct ConnectView: View {
                     } else {
                         SignInButton(model: model, plan: state.plan)
                     }
+                } key: {
+                    if model.openRouter().keySaved {
+                        Text("Key saved")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.good)
+                    } else {
+                        AddKeyButton { addingKey = true }
+                    }
                 }
                 Button(action: done) {
                     Text("Continue")
@@ -28,11 +37,12 @@ struct ConnectView: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .tint(Theme.action)
-                .disabled(!model.dashboard.plans.contains(where: \.signedIn))
+                .disabled(!model.dashboard.plans.contains(where: \.signedIn) && !model.openRouter().keySaved)
             }
             .padding(16)
         }
         .background(Theme.window)
         .navigationTitle("Connect your plans")
+        .sheet(isPresented: $addingKey) { AddKeyView(model: model) }
     }
 }

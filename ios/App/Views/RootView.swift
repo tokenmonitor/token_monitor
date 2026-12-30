@@ -37,17 +37,23 @@ struct RootView: View {
     }
 }
 
-/// The All page and the plan pages behind the tab grid.
+/// The All page and the providers' pages behind the tab grid.
 private struct HomeView: View {
     let model: AppModel
     @AppStorage("page") private var page = Page.all
 
+    private var pages: [Page] {
+        [.all] + model.dashboard.plans.map { Page($0.plan.kind) } + [.openrouter]
+    }
+
     var body: some View {
         VStack(spacing: 0) {
-            TabGrid(pages: [.all] + model.dashboard.plans.map { Page($0.plan.kind) }, selection: $page)
+            TabGrid(pages: pages, selection: $page)
                 .padding(.horizontal, 16)
             if let state = model.dashboard.plans.first(where: { $0.plan.kind == page.plan }) {
                 PlanView(model: model, state: state)
+            } else if page == .openrouter {
+                OpenRouterView(model: model)
             } else {
                 OverviewView(model: model) { page = Page($0) }
             }

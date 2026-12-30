@@ -3,7 +3,7 @@
 use tokenmon_core::ProviderId;
 
 /// A plan the app can sign in to.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, uniffi::Enum)]
 pub enum Plan {
     /// claude.ai.
     Claude,

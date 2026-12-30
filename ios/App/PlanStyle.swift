@@ -8,3 +8,13 @@ extension Plan {
         }
     }
 }
+
+extension Source {
+    /// The look of the provider a card or a reset belongs to.
+    var kind: PlanKind {
+        switch self {
+        case .plan(let plan): plan.kind
+        case .openRouter: .openrouter
+        }
+    }
+}

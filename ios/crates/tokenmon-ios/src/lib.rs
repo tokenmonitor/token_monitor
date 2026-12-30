@@ -8,11 +8,13 @@
 //! * [`DailyChart`]: the daily budget, from the desktop's view model.
 //! * [`Overview`]: the All page, from the desktop's view models.
 //! * [`Alert`]: a threshold crossing, by the desktop's rule.
+//! * [`OpenRouterPage`]: credits and models behind an API key.
 //! * [`SecretStorage`]: the Keychain, implemented in Swift.
 //! * [`snapshot`]: the usage figures the widget reads.
 
 mod alerts;
 mod chart;
+mod openrouter;
 mod overview;
 mod plan;
 mod readings;
@@ -23,7 +25,8 @@ mod tracker;
 
 pub use alerts::{Alert, AlertSettings};
 pub use chart::{Column, DailyChart, Poured, Tone};
-pub use overview::{Card, Hour, Legend, Overview, Reset, Rgba, Segment};
+pub use openrouter::{KeyError, KeyStat, ModelLine, OpenRouterPage};
+pub use overview::{Card, Hour, Legend, Overview, Reset, Rgba, Segment, Source};
 pub use plan::{Limit, Plan, PlanState, Share};
 pub use secrets::{SecretStorage, StorageError};
 pub use sign_in::{

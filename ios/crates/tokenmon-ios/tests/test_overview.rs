@@ -7,7 +7,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 use chrono::{DateTime, TimeZone as _, Utc};
 use common::{Phone, fetchers, sign_in};
 use tokenmon_core::{BoxFuture, Clock, ManualClock, ProviderError};
-use tokenmon_ios::{Fetchers, Plan};
+use tokenmon_ios::{Fetchers, Plan, Source};
 use tokenmon_provider_chatgpt::client::Fetch;
 use tokenmon_provider_chatgpt::{UsageResponse, UsageWindow};
 use tokenmon_provider_grok::models::WeeklyUsageSnapshot;
@@ -59,15 +59,18 @@ async fn a_signed_in_plan_has_its_figure_and_resets() {
     app.refresh().await;
     let page = app.overview();
     let claude = &page.cards[0];
-    assert_eq!(claude.plan, Plan::Claude);
+    assert_eq!(claude.source, Source::Plan { plan: Plan::Claude });
     assert_eq!(claude.used_text, "62% Used");
     assert!((claude.fraction - 0.62).abs() < 1e-9);
     assert_eq!(claude.sign_in, None);
     assert!(claude.caption.is_some(), "a reset line");
-    let resets: Vec<_> = page.resets.iter().map(|r| (r.plan, &*r.window)).collect();
+    let resets: Vec<_> = page.resets.iter().map(|r| (r.source, &*r.window)).collect();
     assert_eq!(
         resets,
-        [(Plan::Claude, "5-Hour Window"), (Plan::Claude, "Weekly")]
+        [
+            (Source::Plan { plan: Plan::Claude }, "5-Hour Window"),
+            (Source::Plan { plan: Plan::Claude }, "Weekly")
+        ]
     );
 }
 

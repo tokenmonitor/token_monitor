@@ -1,9 +1,9 @@
 # TokenMon for iPhone
 
-Claude, ChatGPT and Grok limits and daily budgets on an iPhone, with a small
-widget for one plan. It can notify when a plan passes a chosen share; that is
-checked when the app refreshes. It is dark unless Light mode is on in
-Settings, and the widget follows. It is a test build installed from Xcode. It
+Claude, ChatGPT and Grok limits and daily budgets and OpenRouter credits on an
+iPhone, with a small widget for one plan. It can notify when a plan or a key
+limit passes a chosen share; that is checked when the app refreshes. It is
+dark unless Light mode is on in Settings, and the widget follows. It is a test build installed from Xcode. It
 is not on TestFlight or the App Store.
 
 ## Layout
@@ -40,7 +40,7 @@ Xcode's automatic signing registers it and the two app ids on the first build.
 
 ## Data
 
-* Sessions are one Keychain item, on this device only, readable after the first
+* Sessions and the OpenRouter API key are one Keychain item, on this device only, readable after the first
   unlock and never synced. The widget cannot read it.
 * The App Group holds a snapshot of usage figures, with no cookie, token or
   e-mail.

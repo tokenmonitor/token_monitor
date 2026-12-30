@@ -5,6 +5,7 @@ import WidgetKit
 struct SettingsView: View {
     let model: AppModel
     @AppStorage(Appearance.lightModeKey, store: Appearance.store) private var light = false
+    @State private var addingKey = false
 
     var body: some View {
         ScrollView {
@@ -16,6 +17,13 @@ struct SettingsView: View {
                             .font(.subheadline.weight(.semibold))
                     } else {
                         SignInButton(model: model, plan: state.plan)
+                    }
+                } key: {
+                    if model.openRouter().keySaved {
+                        Button("Sign Out", role: .destructive) { model.removeKey() }
+                            .font(.subheadline.weight(.semibold))
+                    } else {
+                        AddKeyButton { addingKey = true }
                     }
                 }
                 heading("Alerts")
@@ -38,6 +46,7 @@ struct SettingsView: View {
         }
         .background(Theme.window)
         .navigationTitle("Settings")
+        .sheet(isPresented: $addingKey) { AddKeyView(model: model) }
         .onChange(of: light) {
             WidgetCenter.shared.reloadAllTimelines()
         }

@@ -30,6 +30,7 @@ tokenmon-signin-config = { workspace = true }
 tokenmon-provider-claude = { workspace = true }
 tokenmon-provider-chatgpt = { workspace = true }
 tokenmon-provider-grok = { workspace = true }
+tokenmon-provider-openrouter = { workspace = true }
 tokenmon-viewmodel = { workspace = true }
 chrono = { workspace = true }
 uniffi = { workspace = true }

@@ -37,8 +37,13 @@ use tokenmon_viewmodel::panels::insights::SHORT_WINDOW_SECONDS;
 use tokenmon_viewmodel::panels::overview::HourSeries;
 use tokio::runtime::Runtime;
 
+use tokenmon_provider_openrouter::client::DEFAULT_BASE_URL as ROUTER_BASE_URL;
+use tokenmon_provider_openrouter::{ClientFactory, OpenRouterUsageClient, ReqwestFetcher};
+use tokenmon_viewmodel::panels::providers::ZenEstimator;
+
 use crate::alerts::{Alert, AlertSettings};
 use crate::chart::{self, DailyChart};
+use crate::openrouter::{KeyError, OpenRouter, OpenRouterPage};
 use crate::overview::{self, Overview};
 use crate::plan::{Limit, Plan, PlanState, Share};
 use crate::readings::{ForgetOnNewAccount, Readings};
@@ -100,6 +105,8 @@ pub struct Fetchers {
     pub chatgpt_tokens: Arc<AccessTokenCache>,
     /// grok.com usage.
     pub grok: Arc<dyn GrokFetch>,
+    /// openrouter.ai, one client per key.
+    pub openrouter: ClientFactory,
 }
 
 impl Fetchers {
@@ -111,7 +118,21 @@ impl Fetchers {
                 .map_err(|e| SetupError::start(&e))
         };
         let tokens = Arc::new(AccessTokenCache::new());
+        let router_clock = Arc::clone(clock);
+        let openrouter: ClientFactory = Arc::new(move |key| {
+            let fetcher = ReqwestFetcher::new(
+                ROUTER_BASE_URL,
+                key.clone(),
+                version,
+                Arc::clone(&router_clock),
+            )?;
+            Ok(OpenRouterUsageClient::new(
+                Arc::new(fetcher),
+                Arc::new(ZenEstimator),
+            ))
+        });
         Ok(Self {
+            openrouter,
             claude: ClaudeUsageClient::new(
                 http(ProviderErrorContext::Claude, ProviderId::Claude)?,
                 DEFAULT_BASE_URL,
@@ -181,6 +202,7 @@ pub struct TokenMon {
     grok: Arc<GrokUsagePoller>,
     grok_hourly: Arc<GrokHourly>,
     settings: Arc<AppSettings>,
+    openrouter: Arc<OpenRouter>,
 }
 
 impl TokenMon {
@@ -276,6 +298,19 @@ impl TokenMon {
             fetchers.grok,
             Some(grok_hourly.clone()),
         ));
+        let (enabled, interval) = (Arc::clone(&settings), Arc::clone(&settings));
+        let openrouter = Arc::new(OpenRouter::open(
+            &vault,
+            data_dir,
+            clock,
+            fetchers.openrouter,
+            Arc::new(move || enabled.snapshot().may_fetch(ProviderId::OpenRouter)),
+            Arc::new(move |open| {
+                interval
+                    .snapshot()
+                    .poll_interval(ProviderId::OpenRouter, open)
+            }),
+        ));
         drop(entered);
 
         Ok(Arc::new(Self {
@@ -293,6 +328,7 @@ impl TokenMon {
             grok,
             grok_hourly,
             settings,
+            openrouter,
         }))
     }
 
@@ -471,11 +507,13 @@ impl TokenMon {
         let _in_turn = self.refreshing.lock().await;
         let (claude, chatgpt) = (Arc::clone(&self.claude), Arc::clone(&self.chatgpt));
         let grok = Arc::clone(&self.grok);
+        let openrouter = Arc::clone(&self.openrouter);
         let work = self.runtime.get().spawn(async move {
             tokio::join!(
                 claude.refresh_now(),
                 chatgpt.refresh_now(),
-                grok.perform_refresh()
+                grok.perform_refresh(),
+                openrouter.refresh()
             );
         });
         if let Err(e) = work.await {
@@ -599,6 +637,11 @@ impl TokenMon {
                 );
             }
         }
+        if let Some((used, resets_at)) = self.openrouter.headline()
+            && resets_at.is_none_or(|at| at > self.clock.now())
+        {
+            notifier.evaluate(ProviderId::OpenRouter, used, &settings, None, resets_at);
+        }
         sink.alerts().iter().map(Alert::from).collect()
     }
 
@@ -630,13 +673,37 @@ impl TokenMon {
             now: self.clock.now(),
             calendar,
         };
-        overview::overview(&states, &series, &ctx)
+        overview::overview(
+            &states,
+            self.openrouter.card().as_ref(),
+            self.openrouter.reset(),
+            &series,
+            &ctx,
+        )
     }
 
     /// A new sign-in window for `plan`.
     pub fn sign_in(&self, plan: Plan) -> Arc<SignIn> {
         let config = sign_in_config(plan.provider()).expect("every plan has a sign-in window");
         SignIn::new(&config, Arc::clone(self.session(plan)))
+    }
+
+    /// The `OpenRouter` page as it is now.
+    pub fn open_router_page(&self, show_all_models: bool) -> OpenRouterPage {
+        self.openrouter.page(self.clock.as_ref(), show_all_models)
+    }
+
+    /// Keeps an API key in the Keychain. The next refresh uses it.
+    ///
+    /// # Errors
+    /// The key is empty, is not an `OpenRouter` key or could not be stored.
+    pub fn save_open_router_key(&self, key: &str) -> Result<(), KeyError> {
+        self.openrouter.save_key(key)
+    }
+
+    /// Forgets the API key and its figures.
+    pub fn remove_open_router_key(&self) {
+        self.openrouter.remove_key();
     }
 
     /// Forgets the plan's session and figures.

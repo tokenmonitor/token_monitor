@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// The All page: every plan's card, today's use by hour and the next resets.
+/// The All page: every provider's card, today's use by hour and the next resets.
 /// Every figure is Rust's.
 struct OverviewView: View {
     let model: AppModel
-    /// Shows a plan's page.
+    /// Shows a provider's page.
     let open: (PlanKind) -> Void
 
     var body: some View {
@@ -21,8 +21,14 @@ struct OverviewView: View {
     private func content(_ page: Overview, at now: Date) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             header
-            ForEach(page.cards, id: \.plan) { card in
-                ProviderCard(card: card, now: now, open: open) { model.startSignIn(card.plan) }
+            ForEach(page.cards, id: \.source) { card in
+                ProviderCard(card: card, now: now, open: open) {
+                    switch card.source {
+                    case .plan(let plan): model.startSignIn(plan)
+                    // A key is entered on its own page.
+                    case .openRouter: open(.openrouter)
+                    }
+                }
             }
             UsageTodayCard(page: page)
             if !page.resets.isEmpty {
@@ -49,7 +55,7 @@ struct OverviewView: View {
             CardTitle("Next resets")
             ForEach(rows, id: \.self) { row in
                 HStack(spacing: 8) {
-                    PlanLogo(plan: row.plan.kind, size: 18)
+                    PlanLogo(plan: row.source.kind, size: 18)
                     Text(row.title)
                         .fontWeight(.semibold)
                     Text(row.window)
@@ -84,7 +90,7 @@ struct CardTitle: View {
     }
 }
 
-/// One plan's weekly figure; tapping it shows the plan's page.
+/// One provider's figure; tapping it shows its page.
 private struct ProviderCard: View {
     let card: Card
     let now: Date
@@ -98,7 +104,7 @@ private struct ProviderCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Button {
-                open(card.plan.kind)
+                open(card.source.kind)
             } label: {
                 figures.contentShape(Rectangle())
             }
@@ -117,7 +123,7 @@ private struct ProviderCard: View {
     private var figures: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
-                PlanLogo(plan: card.plan.kind, size: 20)
+                PlanLogo(plan: card.source.kind, size: 20)
                 Text(card.title)
                     .fontWeight(.semibold)
                 Text(card.meta)
@@ -132,7 +138,7 @@ private struct ProviderCard: View {
                 }
             }
             if !hasReset {
-                UsageBar(fraction: card.fraction, accent: card.plan.kind.barColor)
+                UsageBar(fraction: card.fraction, accent: card.source.kind.barColor)
             }
             if let caption = hasReset ? "Reset. Pull down to update." : card.caption {
                 Text(caption)

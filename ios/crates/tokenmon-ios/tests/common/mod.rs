@@ -9,7 +9,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use chrono::{DateTime, TimeZone as _, Utc};
 use tempfile::TempDir;
-use tokenmon_core::{BoxFuture, Clock, ProviderError, SystemClock};
+use tokenmon_core::{BoxFuture, Clock, ProviderError, ProviderErrorContext, SystemClock};
 use tokenmon_ios::{
     Cookie, Fetchers, Plan, PlanState, SecretStorage, SignIn, SignInEffect, SignInEvent,
     SignInTimer, StorageError, TokenMon,
@@ -19,6 +19,9 @@ use tokenmon_provider_chatgpt::{AccessTokenCache, UsageResponse, UsageWindow};
 use tokenmon_provider_claude::{ClaudeUsageResponse, ClaudeUsageWindow};
 use tokenmon_provider_grok::models::{ProductUsage, WeeklyUsageSnapshot};
 use tokenmon_provider_grok::poller::GrokFetch;
+use tokenmon_provider_openrouter::{
+    CostEstimator, Endpoint, EndpointFetcher, OpenRouterUsageClient,
+};
 
 /// A secret value that must never leave the Keychain.
 pub const SECRET: &str = "fixture-session-value";
@@ -98,6 +101,54 @@ impl GrokFetch for FakeGrok {
     }
 }
 
+/// The `OpenRouter` endpoints: a key limited to $100 a week with $25 used, or
+/// a refusal.
+#[derive(Debug, Default)]
+pub struct FakeRouter {
+    /// Every request is refused.
+    pub refuse: bool,
+    /// Dollars used of the limit, if not 25.
+    pub used: Option<u32>,
+}
+
+impl EndpointFetcher for FakeRouter {
+    fn fetch(&self, endpoint: Endpoint) -> BoxFuture<'_, Result<Vec<u8>, ProviderError>> {
+        let refused = self.refuse;
+        let used = self.used.unwrap_or(25);
+        Box::pin(async move {
+            if refused {
+                return Err(ProviderError::Unauthorized(
+                    ProviderErrorContext::OpenRouter,
+                ));
+            }
+            Ok(match endpoint {
+                Endpoint::Key => format!(
+                    r#"{{"data":{{"usage":{used},"usage_daily":1.25,"limit":100,
+                    "limit_remaining":{},"limit_reset":"weekly","is_management_key":false}}}}"#,
+                    100 - used
+                )
+                .into_bytes(),
+                Endpoint::Credits => br#"{"data":{"total_credits":0,"total_usage":0}}"#.to_vec(),
+                Endpoint::Activity => br#"{"data":[]}"#.to_vec(),
+            })
+        })
+    }
+}
+
+/// A client over `fetcher` that estimates no prices.
+pub fn router_client(fetcher: Arc<FakeRouter>) -> OpenRouterUsageClient {
+    OpenRouterUsageClient::new(fetcher, Arc::new(NoEstimate))
+}
+
+#[derive(Debug)]
+struct NoEstimate;
+
+impl CostEstimator for NoEstimate {
+    fn estimate(&self, _: &str, _: i64, _: i64) -> Option<f64> {
+        None
+    }
+}
+
 /// Usage that answers at once: Claude 42% and 62%, ChatGPT 8% and 24%, Grok
 /// 48% split between two products.
 pub fn fetchers() -> Fetchers {
@@ -130,6 +181,7 @@ pub fn fetchers() -> Fetchers {
         }),
         chatgpt_tokens: Arc::new(AccessTokenCache::new()),
         grok: Arc::new(FakeGrok),
+        openrouter: Arc::new(|_| Ok(router_client(Arc::new(FakeRouter::default())))),
     }
 }
 

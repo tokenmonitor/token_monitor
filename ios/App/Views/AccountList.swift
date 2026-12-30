@@ -1,39 +1,56 @@
 import SwiftUI
 
-/// A card with a row per plan: its name, account and what `trailing` offers.
-struct AccountList<Trailing: View>: View {
+/// A card with a row per provider: each plan, then the `OpenRouter` key.
+struct AccountList<Trailing: View, Key: View>: View {
     let plans: [PlanState]
+    /// What a plan's row offers.
     @ViewBuilder let trailing: (PlanState) -> Trailing
+    /// What the key's row offers.
+    @ViewBuilder let key: () -> Key
 
     var body: some View {
         VStack(spacing: 0) {
             ForEach(plans, id: \.plan) { state in
-                row(state)
-                if state.plan != plans.last?.plan {
-                    Divider()
+                AccountRow(
+                    kind: state.plan.kind,
+                    detail: state.email ?? state.plan.kind.limitsName,
+                    error: state.signedIn ? nil : state.error
+                ) {
+                    trailing(state)
                 }
+                Divider()
+            }
+            AccountRow(kind: .openrouter, detail: PlanKind.openrouter.limitsName, error: nil) {
+                key()
             }
         }
         .card()
     }
+}
 
-    private func row(_ state: PlanState) -> some View {
+private struct AccountRow<Trailing: View>: View {
+    let kind: PlanKind
+    let detail: String
+    let error: String?
+    @ViewBuilder let trailing: Trailing
+
+    var body: some View {
         HStack(spacing: 12) {
-            PlanLogo(plan: state.plan.kind)
+            PlanLogo(plan: kind)
             VStack(alignment: .leading, spacing: 2) {
-                Text(state.plan.kind.name)
+                Text(kind.name)
                     .fontWeight(.semibold)
-                Text(state.email ?? state.plan.kind.limitsName)
+                Text(detail)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                if let error = state.error, !state.signedIn {
+                if let error {
                     Text(error)
                         .font(.footnote)
                         .foregroundStyle(Theme.risk)
                 }
             }
             Spacer()
-            trailing(state)
+            trailing
         }
         .padding(16)
     }
