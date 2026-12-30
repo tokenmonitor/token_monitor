@@ -27,3 +27,8 @@ target/
 common/fuzz/artifacts/
 common/fuzz/coverage/
 __pycache__/
+
+# iPhone app: generated files and the local signing team
+ios/Generated/
+ios/TokenMon.xcodeproj/
+ios/Local.xcconfig

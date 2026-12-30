@@ -27,6 +27,7 @@ members = [
     "linux/crates/tokenmon-platform-linux",
     "linux/crates/tokenmon-signin-protocol",
     "linux/crates/tokenmon-linux",
+    "ios/crates/tokenmon-ios",
 ]
 
 [workspace.package]
@@ -94,6 +95,9 @@ chacha20poly1305 = "0.10"
 ksni = { version = "0.3", default-features = false, features = ["tokio"] }
 zbus = { version = "5", default-features = false, features = ["tokio"] }
 oo7 = { version = "0.7", default-features = false, features = ["tokio", "native_crypto"] }
+
+# The iPhone bridge. Pinned: the generated Swift must match the library.
+uniffi = "=0.33.0"
 
 # Dev
 wiremock = "0.6"
