@@ -16,6 +16,7 @@ use tokenmon_core::{BoxFuture, Clock, ProviderError, ProviderErrorContext, Usage
 
 use crate::grpc::{self, Parsed};
 use crate::models::{WeeklyUsageSnapshot, synthesize_products};
+use crate::poller::{GrokFetch, GrokSavedResetsFetch};
 
 /// gRPC-web billing endpoint.
 pub const BILLING_ENDPOINT: &str =
@@ -362,5 +363,67 @@ impl GrokUsageClient {
             .with_resets_at(parsed.resets_at)
             .with_products(products)
             .with_account(self.account_email.clone())
+    }
+}
+
+/// Grok's fetch over the reqwest transport: one client per call, carrying the
+/// cookie header of the moment.
+pub struct LiveGrokFetch {
+    transport: Arc<ReqwestTransport>,
+    clock: Arc<dyn Clock>,
+    user_agent: String,
+}
+
+impl LiveGrokFetch {
+    /// A fetch that sends `user_agent` over `transport`.
+    pub fn new(
+        transport: Arc<ReqwestTransport>,
+        clock: Arc<dyn Clock>,
+        user_agent: String,
+    ) -> Self {
+        Self {
+            transport,
+            clock,
+            user_agent,
+        }
+    }
+}
+
+impl GrokFetch for LiveGrokFetch {
+    fn fetch(
+        &self,
+        cookie_header: String,
+        account_email: Option<String>,
+    ) -> BoxFuture<'_, Result<WeeklyUsageSnapshot, ProviderError>> {
+        Box::pin(async move {
+            GrokUsageClient::new(
+                self.transport.clone(),
+                Arc::clone(&self.clock),
+                self.user_agent.clone(),
+                Some(cookie_header),
+                account_email,
+            )
+            .fetch_usage()
+            .await
+        })
+    }
+}
+
+impl GrokSavedResetsFetch for LiveGrokFetch {
+    fn fetch(
+        &self,
+        cookie_header: String,
+    ) -> BoxFuture<'_, Result<Option<SavedResets>, ProviderError>> {
+        Box::pin(async move {
+            GrokUsageClient::new(
+                self.transport.clone(),
+                Arc::clone(&self.clock),
+                self.user_agent.clone(),
+                Some(cookie_header),
+                None,
+            )
+            .fetch_saved_resets()
+            .await
+        })
     }
 }

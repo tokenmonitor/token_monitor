@@ -10,19 +10,15 @@ use std::time::Duration;
 use chrono::{DateTime, Utc};
 use tokenmon_core::settings::AppSettings;
 use tokenmon_core::storage::{AppPaths, DailyQuotaDeltaStore, HourlyDeltaActivityStore, TextStore};
-use tokenmon_core::usage::SavedResets;
 use tokenmon_core::{BoxFuture, Clock, ProviderError, ProviderErrorContext, ProviderId};
 use tokenmon_provider_claude::fetch::{ClaudeUsageClient, DEFAULT_BASE_URL};
 use tokenmon_provider_claude::poller::{ClaudePollerDeps, ClaudeUsagePoller, live_code_usage};
 use tokenmon_provider_cursor::client::CursorUsageClient;
 use tokenmon_provider_cursor::http::CursorHttp;
 use tokenmon_provider_cursor::poller::{CursorPollerConfig, CursorUsagePoller};
-use tokenmon_provider_grok::client::{GrokUsageClient, ReqwestTransport};
+use tokenmon_provider_grok::client::{LiveGrokFetch, ReqwestTransport};
 use tokenmon_provider_grok::history::{FileBacking, GrokHistoryStore};
-use tokenmon_provider_grok::models::WeeklyUsageSnapshot;
-use tokenmon_provider_grok::poller::{
-    GrokFetch, GrokSavedResetsFetch, GrokUsagePoller, HourlySink,
-};
+use tokenmon_provider_grok::poller::{GrokUsagePoller, HourlySink};
 use tokenmon_provider_grok::provider_poller::GrokProviderPoller;
 use tokenmon_provider_opencode::console::{
     ConsoleClient, ConsoleRequest, ConsoleResponse, ConsoleTransport,
@@ -124,53 +120,6 @@ impl CostEstimator for ZenEstimator {
                 cache_read: 0,
                 cache_write: 0,
             })
-        })
-    }
-}
-
-/// Grok's fetch over the reqwest transport: one client per call, carrying the
-/// cookie header of the moment.
-struct LiveGrokFetch {
-    transport: Arc<ReqwestTransport>,
-    clock: Arc<dyn Clock>,
-    user_agent: String,
-}
-
-impl GrokFetch for LiveGrokFetch {
-    fn fetch(
-        &self,
-        cookie_header: String,
-        account_email: Option<String>,
-    ) -> BoxFuture<'_, Result<WeeklyUsageSnapshot, ProviderError>> {
-        Box::pin(async move {
-            GrokUsageClient::new(
-                self.transport.clone(),
-                Arc::clone(&self.clock),
-                self.user_agent.clone(),
-                Some(cookie_header),
-                account_email,
-            )
-            .fetch_usage()
-            .await
-        })
-    }
-}
-
-impl GrokSavedResetsFetch for LiveGrokFetch {
-    fn fetch(
-        &self,
-        cookie_header: String,
-    ) -> BoxFuture<'_, Result<Option<SavedResets>, ProviderError>> {
-        Box::pin(async move {
-            GrokUsageClient::new(
-                self.transport.clone(),
-                Arc::clone(&self.clock),
-                self.user_agent.clone(),
-                Some(cookie_header),
-                None,
-            )
-            .fetch_saved_resets()
-            .await
         })
     }
 }
@@ -304,11 +253,11 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
         )),
         clock: Arc::clone(clock),
     });
-    let grok_live = Arc::new(LiveGrokFetch {
-        transport: Arc::new(ReqwestTransport::new().map_err(|e| BuildError::Http(e.to_string()))?),
-        clock: Arc::clone(clock),
-        user_agent: user_agent.clone(),
-    });
+    let grok_live = Arc::new(LiveGrokFetch::new(
+        Arc::new(ReqwestTransport::new().map_err(|e| BuildError::Http(e.to_string()))?),
+        Arc::clone(clock),
+        user_agent.clone(),
+    ));
     let grok_inner = Arc::new(
         GrokUsagePoller::new(
             sessions.grok.clone(),
