@@ -27,7 +27,8 @@ targets:
       path: Generated/App-Info.plist
       properties:
         CFBundleDisplayName: TokenMon
-        UILaunchScreen: {}
+        UILaunchScreen:
+          UIColorName: LaunchBackground
         UIBackgroundModes: [fetch]
         BGTaskSchedulerPermittedIdentifiers: [com.modelmonitor.app.ios.refresh]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]

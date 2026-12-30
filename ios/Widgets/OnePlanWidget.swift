@@ -132,7 +132,9 @@ struct OnePlanView: View {
 struct OnePlanWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "OnePlan", intent: OnePlanIntent.self, provider: OnePlanProvider()) { entry in
+            // TokenMon is dark, whatever the iPhone is set to.
             OnePlanView(entry: entry)
+                .environment(\.colorScheme, .dark)
         }
         .configurationDisplayName("One plan")
         .description("How much of a plan's weekly limit you have used.")
