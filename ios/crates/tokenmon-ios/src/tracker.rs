@@ -155,6 +155,8 @@ pub struct TokenMon {
     widget_dir: PathBuf,
     /// Makes reading the plans and writing the snapshot one step.
     publishing: Mutex<()>,
+    /// Lets one refresh run at a time.
+    refreshing: tokio::sync::Mutex<()>,
     claude_session: Arc<CookieAuthSession>,
     chatgpt_session: Arc<CookieAuthSession>,
     grok_session: Arc<CookieAuthSession>,
@@ -246,6 +248,7 @@ impl TokenMon {
             runtime,
             widget_dir: widget_dir.to_owned(),
             publishing: Mutex::new(()),
+            refreshing: tokio::sync::Mutex::new(()),
             claude_session,
             chatgpt_session,
             grok_session,
@@ -407,8 +410,11 @@ impl TokenMon {
         self.publish()
     }
 
-    /// Fetches every signed-in plan.
+    /// Fetches every signed-in plan. A call made while another runs waits its
+    /// turn and fetches again: the pollers skip a fetch already in flight, so
+    /// a plan signed in meanwhile would otherwise be missed.
     pub async fn refresh(&self) -> Dashboard {
+        let _in_turn = self.refreshing.lock().await;
         let (claude, chatgpt) = (Arc::clone(&self.claude), Arc::clone(&self.chatgpt));
         let grok = Arc::clone(&self.grok);
         let work = self.runtime.get().spawn(async move {

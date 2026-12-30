@@ -15,11 +15,12 @@ final class AppModel {
             }
         }
     }
-    /// A refresh is running.
-    private(set) var isRefreshing = false
+    /// A refresh is running or waiting its turn.
+    var isRefreshing: Bool { refreshes > 0 }
     /// The sign-in sheet on screen.
     var signIn: SignInController?
 
+    private var refreshes = 0
     @ObservationIgnored private let tokenMon: TokenMon
 
     /// Opens the stored sessions.
@@ -45,11 +46,10 @@ final class AppModel {
         dashboard = tokenMon.dashboard()
     }
 
-    /// Fetches every signed-in plan. A call while one runs does nothing.
+    /// Fetches every signed-in plan.
     func refresh() async {
-        guard !isRefreshing else { return }
-        isRefreshing = true
-        defer { isRefreshing = false }
+        refreshes += 1
+        defer { refreshes -= 1 }
         dashboard = await tokenMon.refresh()
     }
 

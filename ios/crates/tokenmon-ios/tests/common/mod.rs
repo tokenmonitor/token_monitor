@@ -161,13 +161,18 @@ impl Phone {
 
     /// Starts the app.
     pub fn open(&self) -> Arc<TokenMon> {
+        self.open_with(fetchers())
+    }
+
+    /// Starts the app with this network side.
+    pub fn open_with(&self, fetchers: Fetchers) -> Arc<TokenMon> {
         let clock: Arc<dyn Clock> = Arc::new(SystemClock);
         TokenMon::with_fetchers(
             self.data.as_ref().expect("made by new").path(),
             self.widget_dir(),
             Arc::clone(&self.keychain) as Arc<dyn SecretStorage>,
             &clock,
-            fetchers(),
+            fetchers,
         )
         .expect("the runtime starts")
     }
