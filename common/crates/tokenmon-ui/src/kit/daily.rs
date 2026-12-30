@@ -1,13 +1,15 @@
 //! View model for the daily bar charts: turns per-day budget data into the
 //! pre-formatted [`DayBar`](crate::kit::ui::DayBar) structs the Slint charts display.
 
-use chrono::{Datelike, NaiveDate};
+use chrono::NaiveDate;
 use slint::{ModelRc, SharedString, VecModel};
 
 use tokenmon_core::tr;
 
 use crate::kit::hover::{DayUsage, usage_line};
 use crate::kit::ui::{DayBar, HoverCardData, LabelValue};
+
+pub use tokenmon_viewmodel::kit::daily::range_label;
 
 /// Share of a day's allowance below which no fill is drawn.
 const MIN_FILL_FRACTION: f64 = 0.005;
@@ -133,30 +135,6 @@ pub fn day_bars(days: &[DailyBudgetDay], today: NaiveDate, noun: &str) -> ModelR
         .map(|d| day_bar(d, today, noun))
         .collect();
     ModelRc::new(VecModel::from(bars))
-}
-
-/// Header range label: `October 13 – 19` within a month, else
-/// `September 29 – Oct 5`.
-///
-/// # Examples
-///
-/// ```
-/// use chrono::NaiveDate;
-/// use tokenmon_ui::kit::daily::range_label;
-/// let d = |m, day| NaiveDate::from_ymd_opt(2025, m, day).unwrap();
-/// assert_eq!(range_label(d(10, 13), d(10, 19)), "October 13 – 19");
-/// assert_eq!(range_label(d(9, 29), d(10, 5)), "September 29 – Oct 5");
-/// ```
-pub fn range_label(first: NaiveDate, last: NaiveDate) -> String {
-    let start = first.format("%B %-d");
-    if first == last {
-        return start.to_string();
-    }
-    if first.month() == last.month() && first.year() == last.year() {
-        format!("{start} – {}", last.day())
-    } else {
-        format!("{start} – {}", last.format("%b %-d"))
-    }
 }
 
 /// The `14.3%` figure next to the header; empty when the budget is not positive.

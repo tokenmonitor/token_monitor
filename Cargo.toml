@@ -19,6 +19,7 @@ members = [
     "common/crates/tokenmon-mcp",
     "common/crates/tokenmon-platform",
     "common/crates/tokenmon-signin-config",
+    "common/crates/tokenmon-viewmodel",
     "windows/crates/tokenmon-platform-windows",
     "common/crates/tokenmon-ui",
     "common/crates/tokenmon-app",
@@ -59,6 +60,7 @@ tokenmon-platform-linux = { path = "linux/crates/tokenmon-platform-linux" }
 tokenmon-signin-protocol = { path = "linux/crates/tokenmon-signin-protocol" }
 tokenmon-signin-config = { path = "common/crates/tokenmon-signin-config" }
 tokenmon-ui = { path = "common/crates/tokenmon-ui" }
+tokenmon-viewmodel = { path = "common/crates/tokenmon-viewmodel" }
 tokenmon-app = { path = "common/crates/tokenmon-app" }
 tokenmon-shell = { path = "common/crates/tokenmon-shell" }
 

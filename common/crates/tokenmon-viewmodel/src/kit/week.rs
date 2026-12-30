@@ -11,7 +11,7 @@ impl WeekOffset {
     /// # Examples
     ///
     /// ```
-    /// use tokenmon_ui::kit::week::WeekOffset;
+    /// use tokenmon_viewmodel::kit::week::WeekOffset;
     /// assert_eq!(WeekOffset(0).previous(), WeekOffset(-1));
     /// assert_eq!(WeekOffset(-2).previous(), WeekOffset(-3));
     /// ```
@@ -25,7 +25,7 @@ impl WeekOffset {
     /// # Examples
     ///
     /// ```
-    /// use tokenmon_ui::kit::week::WeekOffset;
+    /// use tokenmon_viewmodel::kit::week::WeekOffset;
     /// assert_eq!(WeekOffset(0).next(), WeekOffset(0));
     /// assert_eq!(WeekOffset(-4).next(), WeekOffset(-3));
     /// ```

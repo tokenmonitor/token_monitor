@@ -7,8 +7,8 @@
 pub mod breakdown;
 pub mod daily;
 pub mod flow;
-pub mod hover;
 pub mod palette;
 pub mod segments;
 pub mod ui;
-pub mod week;
+
+pub use tokenmon_viewmodel::kit::{hover, week};

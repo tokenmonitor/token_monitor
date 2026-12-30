@@ -547,7 +547,7 @@ pub struct ModelRowVm {
 /// an asset (Muse, unknown) return `None` and get no badge.
 ///
 /// ```
-/// use tokenmon_ui::panels::common::company_logo_key;
+/// use tokenmon_viewmodel::panels::common::company_logo_key;
 /// assert_eq!(company_logo_key("claude-opus-5-5"), Some("anthropic"));
 /// assert_eq!(company_logo_key("Qwen3 Coder"), Some("alibaba"));
 /// assert_eq!(company_logo_key("muse-spark"), Some("meta"));
@@ -1048,7 +1048,7 @@ const GROK_MIN_DAY_PERCENT: f64 = 0.05;
 ///
 /// ```
 /// use chrono::NaiveDate;
-/// use tokenmon_ui::panels::common::grok_range_label;
+/// use tokenmon_viewmodel::panels::common::grok_range_label;
 /// let d = |m, d| NaiveDate::from_ymd_opt(2026, m, d).unwrap();
 /// assert_eq!(grok_range_label(d(11, 3), d(11, 9)), "Nov 3 \u{2013} Nov 9");
 /// ```

@@ -11,7 +11,7 @@ use tokenmon_core::util::Format;
 /// Clamps a percentage into `0.0..=100.0`; NaN becomes 0.
 ///
 /// ```
-/// use tokenmon_ui::panels::format::clamp_percent;
+/// use tokenmon_viewmodel::panels::format::clamp_percent;
 /// assert_eq!(clamp_percent(140.0), 100.0);
 /// assert_eq!(clamp_percent(-5.0), 0.0);
 /// assert_eq!(clamp_percent(f64::NAN), 0.0);
@@ -23,7 +23,7 @@ pub fn clamp_percent(p: f64) -> f64 {
 /// `"<Int(round(clamp(p)))>% Used"` (rounding half away from zero).
 ///
 /// ```
-/// use tokenmon_ui::panels::format::percent_used;
+/// use tokenmon_viewmodel::panels::format::percent_used;
 /// assert_eq!(percent_used(35.5), "36% Used");
 /// ```
 pub fn percent_used(p: f64) -> String {
@@ -38,7 +38,7 @@ pub fn percent_label(p: f64) -> String {
 /// Compact token count: raw below 1000, then `NK`, `N.NM`/`NM`, `N.NB`.
 ///
 /// ```
-/// use tokenmon_ui::panels::format::tokens;
+/// use tokenmon_viewmodel::panels::format::tokens;
 /// assert_eq!(tokens(999), "999");
 /// assert_eq!(tokens(1_500), "2K");
 /// assert_eq!(tokens(999_500), "1.0M");
@@ -52,7 +52,7 @@ pub fn tokens(n: u64) -> String {
 /// en_US currency: `$1,234.56`.
 ///
 /// ```
-/// use tokenmon_ui::panels::format::usd;
+/// use tokenmon_viewmodel::panels::format::usd;
 /// assert_eq!(usd(1234.5), "$1,234.50");
 /// assert_eq!(usd(0.0), "$0.00");
 /// ```
@@ -64,7 +64,7 @@ pub fn usd(v: f64) -> String {
 ///
 /// ```
 /// use chrono::{FixedOffset, TimeZone, Utc};
-/// use tokenmon_ui::panels::format::reset_caption;
+/// use tokenmon_viewmodel::panels::format::reset_caption;
 /// let utc = FixedOffset::east_opt(0).unwrap();
 /// let t = Utc.with_ymd_and_hms(2026, 7, 16, 20, 25, 0).unwrap();
 /// assert_eq!(reset_caption(t, utc), "Resets Thu 16 July 8:25pm");
@@ -122,7 +122,7 @@ pub fn exhausted_reset_caption(at: Option<DateTime<Utc>>, now: DateTime<Utc>) ->
 ///
 /// ```
 /// use chrono::{Duration, TimeZone, Utc};
-/// use tokenmon_ui::panels::format::reset_caption_relative;
+/// use tokenmon_viewmodel::panels::format::reset_caption_relative;
 /// let now = Utc.with_ymd_and_hms(2026, 7, 16, 10, 0, 0).unwrap();
 /// assert_eq!(reset_caption_relative(now + Duration::minutes(130), now), "Resets in 2 hours");
 /// assert_eq!(reset_caption_relative(now + Duration::seconds(3599), now), "Resets in 1 hour");

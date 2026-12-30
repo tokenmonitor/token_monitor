@@ -10,7 +10,7 @@
 
 pub mod alerts;
 pub mod app;
-pub mod daily;
+pub use tokenmon_viewmodel::daily;
 pub mod flush;
 pub mod insights;
 pub mod language;

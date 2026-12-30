@@ -5,6 +5,9 @@
 //! Pure and portable: the poller supplies the bars, this module decides pace,
 //! navigation state and the over-budget flag.
 
+use crate::panels::common::{
+    AllowanceNoun, DailyBudgetInput, DayInput, FooterKind, TokensInput, WeekArrows,
+};
 use chrono::{DateTime, Days, Utc};
 use tokenmon_core::ProviderId;
 use tokenmon_core::usage::{
@@ -12,9 +15,6 @@ use tokenmon_core::usage::{
     WeekOffset,
 };
 use tokenmon_provider_grok::models::{DAILY_CAP_PERCENT, DailyUsageWeek};
-use tokenmon_ui::panels::common::{
-    AllowanceNoun, DailyBudgetInput, DayInput, FooterKind, TokensInput, WeekArrows,
-};
 
 /// Smallest fill fraction that draws a bar for the generic chart.
 const GENERIC_FILL_THRESHOLD: f64 = 0.005;

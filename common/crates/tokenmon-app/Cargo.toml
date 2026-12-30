@@ -23,6 +23,7 @@ tokenmon-core = { workspace = true }
 tokenmon-platform = { workspace = true }
 tokenmon-signin-config = { workspace = true }
 tokenmon-ui = { workspace = true }
+tokenmon-viewmodel = { workspace = true }
 tokenmon-provider-grok = { workspace = true }
 tokenmon-provider-cursor = { workspace = true }
 tokenmon-provider-grokbot = { workspace = true }

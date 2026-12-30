@@ -13,7 +13,7 @@ pub const POINTER_GAP: f64 = 14.0;
 /// # Examples
 ///
 /// ```
-/// use tokenmon_ui::kit::hover::column_index;
+/// use tokenmon_viewmodel::kit::hover::column_index;
 /// assert_eq!(column_index(119.9, 40.0, 7), Some(2));
 /// assert_eq!(column_index(280.0, 40.0, 7), None);
 /// ```
@@ -35,7 +35,7 @@ pub const STEM_HIT_SLOP: f64 = 4.0;
 /// # Examples
 ///
 /// ```
-/// use tokenmon_ui::kit::hover::stem_index;
+/// use tokenmon_viewmodel::kit::hover::stem_index;
 /// assert_eq!(stem_index(60.0, 40.0, 7, 12.0), Some(1));
 /// assert_eq!(stem_index(41.0, 40.0, 7, 12.0), None);
 /// ```
@@ -54,7 +54,7 @@ pub fn stem_index(x: f64, column_width: f64, columns: usize, stem_width: f64) ->
 /// # Examples
 ///
 /// ```
-/// use tokenmon_ui::kit::hover::label_origin;
+/// use tokenmon_viewmodel::kit::hover::label_origin;
 /// assert_eq!(label_origin((200.0, 50.0), (100.0, 60.0), 300.0), (86.0, 20.0));
 /// assert_eq!(label_origin((40.0, 50.0), (100.0, 60.0), 300.0), (54.0, 20.0));
 /// ```
@@ -91,7 +91,7 @@ pub struct DayUsage {
 /// # Examples
 ///
 /// ```
-/// use tokenmon_ui::kit::hover::{usage_line, DayUsage};
+/// use tokenmon_viewmodel::kit::hover::{usage_line, DayUsage};
 /// let day = DayUsage { spent: 31.0, budget: 100.0 / 7.0, is_prior_window: false };
 /// assert_eq!(usage_line(day, "weekly"), "31.0% of weekly · 217% of daily allowance");
 /// ```
@@ -130,7 +130,7 @@ pub fn usage_line(day: DayUsage, noun: &str) -> String {
 /// # Examples
 ///
 /// ```
-/// use tokenmon_ui::kit::hover::label_origin_within;
+/// use tokenmon_viewmodel::kit::hover::label_origin_within;
 /// let size = (100.0, 60.0);
 /// // Near the bottom edge the label ends at the edge.
 /// assert_eq!(label_origin_within((200.0, 90.0), size, 300.0, Some(100.0)).1, 40.0);
@@ -176,7 +176,7 @@ impl RowFrame {
 /// # Examples
 ///
 /// ```
-/// use tokenmon_ui::kit::hover::{nearest_row_index, RowFrame};
+/// use tokenmon_viewmodel::kit::hover::{nearest_row_index, RowFrame};
 /// let rows = [
 ///     RowFrame { min_y: 20.0, height: 30.0 },
 ///     RowFrame { min_y: 60.0, height: 30.0 },

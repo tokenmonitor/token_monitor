@@ -6669,6 +6669,7 @@ dependencies = [
  "tokenmon-provider-openrouter",
  "tokenmon-signin-config",
  "tokenmon-ui",
+ "tokenmon-viewmodel",
  "tokio",
  "tracing",
  "tracing-subscriber",
@@ -7018,6 +7019,16 @@ dependencies = [
  "tokenmon-provider-grokbot",
  "tokenmon-provider-opencode",
  "tokenmon-provider-openrouter",
+ "tokenmon-viewmodel",
+]
+
+[[package]]
+name = "tokenmon-viewmodel"
+version = "1.17.2"
+dependencies = [
+ "chrono",
+ "tokenmon-core",
+ "tokenmon-provider-grok",
 ]
 
 [[package]]
