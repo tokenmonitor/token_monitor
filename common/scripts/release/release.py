@@ -308,6 +308,9 @@ def main(argv: list[str]) -> int:
     p.add_argument("step", choices=["bump", "preflight", "tag", "wait", "publish", "verify", "all"])
     p.add_argument("--version")
     args = p.parse_args(argv)
+    # A release log in a file must show each line as it is printed.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(line_buffering=True)
     try:
         version = workspace_version() if args.step not in ("preflight", "all") else None
         if args.step == "bump":
