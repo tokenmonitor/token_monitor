@@ -1,11 +1,14 @@
-//! Conversions from the `OpenCode` and `OpenRouter` snapshot types to their
-//! panel inputs, under the same rules as the desktop's other conversions.
+//! What turns `OpenCode` and `OpenRouter` data into their panels' inputs:
+//! the snapshot conversions, under the same rules as the desktop's others,
+//! and the price catalogue for models that report no cost.
 
+use tokenmon_provider_opencode::pricing::{Tokens, catalog_rates};
 use tokenmon_provider_opencode::snapshot::{
     ModelUsage as OpenCodeModel, OpenCodeSnapshot, WindowKind, WindowUsage,
 };
 use tokenmon_provider_openrouter::{
-    BudgetSource as ProviderBudgetSource, ModelUsage as OpenRouterModel, OpenRouterSnapshot,
+    BudgetSource as ProviderBudgetSource, CostEstimator, ModelUsage as OpenRouterModel,
+    OpenRouterSnapshot,
 };
 
 use super::common::DailyBudgetInput;
@@ -127,5 +130,22 @@ impl OpenRouterSnapshotInput {
 impl From<&OpenRouterSnapshot> for OpenRouterSnapshotInput {
     fn from(s: &OpenRouterSnapshot) -> Self {
         Self::from_snapshot(s, false)
+    }
+}
+
+/// Prices zero-cost OpenRouter models from the OpenCode Zen catalogue.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct ZenEstimator;
+
+impl CostEstimator for ZenEstimator {
+    fn estimate(&self, bare_model_id: &str, prompt: i64, completion: i64) -> Option<f64> {
+        catalog_rates(bare_model_id).map(|r| {
+            r.value(Tokens {
+                input: prompt,
+                output: completion,
+                cache_read: 0,
+                cache_write: 0,
+            })
+        })
     }
 }

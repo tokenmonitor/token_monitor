@@ -34,11 +34,11 @@ use tokenmon_provider_gemini::{AgyRunner, GeminiPollerConfig, GeminiUsagePoller}
 use tokenmon_provider_grokbot::{
     GrokbotPollerConfig, GrokbotPublisher, GrokbotUsageClient, GrokbotUsagePoller,
 };
-use tokenmon_provider_opencode::pricing::{Tokens, catalog_rates};
 use tokenmon_provider_openrouter::{
-    ClientFactory, CostEstimator, OpenRouterUsageClient, OpenRouterUsagePoller, ReqwestFetcher,
+    ClientFactory, OpenRouterUsageClient, OpenRouterUsagePoller, ReqwestFetcher,
     client::DEFAULT_BASE_URL as OPENROUTER_BASE_URL,
 };
+use tokenmon_viewmodel::panels::providers::ZenEstimator;
 
 /// Environment variable that points the OpenRouter client at a local test
 /// server (the macOS app's `--mock-openrouter` server).
@@ -106,22 +106,6 @@ pub struct ProviderDeps<'a> {
     pub claude_config_dir: Option<String>,
     /// Where OpenCode's local database is looked up.
     pub opencode_env: DataDirEnv,
-}
-
-/// Prices zero-cost OpenRouter models from the OpenCode Zen catalogue.
-struct ZenEstimator;
-
-impl CostEstimator for ZenEstimator {
-    fn estimate(&self, bare_model_id: &str, prompt: i64, completion: i64) -> Option<f64> {
-        catalog_rates(bare_model_id).map(|r| {
-            r.value(Tokens {
-                input: prompt,
-                output: completion,
-                cache_read: 0,
-                cache_write: 0,
-            })
-        })
-    }
 }
 
 /// The OpenCode console GET over reqwest.
