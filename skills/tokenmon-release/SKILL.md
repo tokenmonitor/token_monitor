@@ -29,7 +29,7 @@ rights on `tokenmonitor/token_monitor_website`). `make help` lists the tasks:
 | --- | --- |
 | `bump --version X.Y.Z` | Updates the root and both Linux sign-in helper manifests, refreshes all four release lockfiles, runs the gate (clippy, translation catalogs), commits, pushes and waits for CI. |
 | `preflight` | Refuses unless: on `master`, clean, equal to `origin/master`; none of the tags exists; `CI` and `Translations` are green on HEAD (`Windows CI` and `Linux CI` too when they ran). |
-| `tag` | Pushes `v<version>`, `windows-v<version>`, then `linux-v<version>` (the Linux tag only while `.github/workflows/linux-release.yml` exists). |
+| `tag` | Pushes `v<version>`, `windows-v<version>`, then `linux-v<version>` (the Linux tag only while `.github/workflows/linux-release.yml` exists). A tag already at HEAD, here or on origin, is kept; a tag on another commit stops the step. |
 | `wait` | Waits for the tag-triggered workflows and fails on any failure: **Release** (`release.yml`: gates, the macOS app's pkg and zip from `macos`, published to the `v` release), **Windows release** (`windows-release.yml`: gates, MSI and portable zip, install/upgrade/uninstall test, **draft** release) and **Linux release** (`linux-release.yml`: Linux CI gates, x86_64 and aarch64 tarballs, `.deb`, `.rpm`, `SHA256SUMS`, **draft** release). |
 | `publish` | Publishes the Windows and Linux drafts with `--latest=false` and marks the `v` release latest. |
 | `verify` | Checks every expected file is on its release, none is a draft, then runs the website's **Release check** workflow with the version (it runs the page's own picker against the real GitHub API and HEADs each installer URL). |
@@ -59,6 +59,29 @@ in the tree).
    look. The script refuses a version that is not newer than the current one.
 3. Report: the three release URLs, the website check result, and
    `https://tokenmon.xyz/download.html?platform=mac|windows|linux` with the appropriate platform selected.
+
+## A lost connection
+
+A command that needs GitHub is tried again every 15 seconds for up to 5 minutes,
+never past the step's own time limit. Only a connection fault or a GitHub 5xx is
+tried again: bad credentials, a missing release and a failed build stop at once.
+A push or a website check that already reached GitHub is not repeated.
+
+When the script gives up, it names what to run next:
+
+| Lost during | Run |
+| --- | --- |
+| `bump`, before the commit | the same command |
+| `bump`, pushing the version commit | `git push origin HEAD:master`, then `make release` |
+| `bump`, waiting for CI | `make release` once CI is green on master |
+| `preflight` | the same command |
+| `tag` | `make release-tag`, then `release-wait`, `release-publish`, `release-verify` |
+| `wait` | `make release-wait`, then `release-publish`, `release-verify` |
+| `publish` | `make release-publish`, then `release-verify` |
+| `verify` | `make release-verify` |
+
+Once a tag is on origin, `make release` stops at `preflight`, so continue with
+the single steps.
 
 ## No website deploy
 

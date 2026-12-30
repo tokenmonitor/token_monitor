@@ -1,7 +1,9 @@
-"""Tests for the pure parts of release.py (asset expectations and version reading)."""
+"""Tests for release.py. No test starts a process, uses the network or sleeps."""
 
 import contextlib
 import io
+import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -10,6 +12,261 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import release  # noqa: E402
+
+
+HEAD = "a" * 40
+OTHER = "b" * 40
+OK = (0, "", "")
+API_DOWN = (1, "", "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com")
+SSH_DOWN = (128, "", "ssh: connect to host github.com port 22: Undefined error: 0\n"
+                     "fatal: Could not read from remote repository.")
+
+
+class Clock:
+    """Stands in for the time module; sleeping moves it forward at once."""
+
+    def __init__(self):
+        self.now = 1000.0
+        self.slept = 0.0
+
+    def time(self):
+        return self.now
+
+    def sleep(self, seconds):
+        self.slept += seconds
+        self.now += seconds
+
+
+class Commands:
+    """Stands in for subprocess.run. Each rule takes the command and returns
+    (exit code, stdout, stderr), or None to leave it to the next rule."""
+
+    def __init__(self, rules):
+        self.rules = rules
+        self.calls = []
+        self.timeouts = []
+        self.clock = Clock()
+
+    def __call__(self, cmd, **kwargs):
+        cmd = tuple(cmd)
+        self.calls.append(cmd)
+        self.timeouts.append(kwargs.get("timeout"))
+        for rule in self.rules:
+            answer = rule(cmd)
+            if answer is not None:
+                return subprocess.CompletedProcess(cmd, *answer)
+        return subprocess.CompletedProcess(cmd, *OK)
+
+    def count(self, *start):
+        return sum(c[: len(start)] == start for c in self.calls)
+
+
+@contextlib.contextmanager
+def faked(*rules):
+    """No real process, network or sleep inside the block."""
+    fake = Commands(rules)
+    with patch.object(release.subprocess, "run", fake), patch.object(release, "time", fake.clock), \
+            contextlib.redirect_stdout(io.StringIO()):
+        yield fake
+
+
+def when(*start, then):
+    """Answer commands that begin with `start`; a list of answers is used in order, its last one repeating."""
+    queue = list(then) if isinstance(then, list) else [then]
+
+    def rule(cmd):
+        if cmd[: len(start)] != start:
+            return None
+        return queue.pop(0) if len(queue) > 1 else queue[0]
+
+    return rule
+
+
+def rev_parse(cmd):
+    """HEAD is HEAD, and there is no local tag."""
+    if cmd[:2] == ("git", "rev-parse"):
+        return (0, HEAD + "\n", "") if cmd[-1] == "HEAD" else (1, "", "")
+    return None
+
+
+class Online(unittest.TestCase):
+    def test_a_dropped_connection_is_tried_again(self):
+        """One drop costs one pause, then the output comes back."""
+        with faked(when("gh", then=[API_DOWN, (0, "ok\n", "")])) as fake:
+            self.assertEqual(release.online("gh", "run", "list"), "ok")
+        self.assertEqual((len(fake.calls), fake.clock.slept), (2, release.RETRY_PAUSE))
+
+    def test_each_form_of_a_lost_connection_is_recognised(self):
+        """Messages from gh, ssh and git when the network fails."""
+        for message in [
+            API_DOWN[2],
+            SSH_DOWN[2],
+            "Connection to github.com closed by remote host.",
+            "client_loop: send disconnect: Broken pipe",
+            "ssh: Could not resolve hostname github.com: nodename nor servname provided",
+            'Get "https://api.github.com/x": dial tcp 127.0.0.1:1: connect: connection refused',
+            "fatal: unable to access 'https://github.com/x': The requested URL returned error: 503",
+        ]:
+            with self.subTest(message=message):
+                self.assertTrue(release.CONNECTION_FAULT.search(message))
+
+    def test_a_github_server_error_is_tried_again(self):
+        """A 5xx is a fault on GitHub, like a drop."""
+        bad_gateway = (1, "", "HTTP 502: Bad Gateway (https://api.github.com/graphql)")
+        with faked(when("gh", then=[bad_gateway, OK])) as fake:
+            release.online("gh", "run", "list")
+        self.assertEqual(len(fake.calls), 2)
+
+    def test_a_long_outage_stops_and_says_the_connection_was_lost(self):
+        """The retries end after RETRY_SECONDS."""
+        with faked(when("gh", then=API_DOWN)) as fake, self.assertRaises(release.ConnectionLost) as caught:
+            release.online("gh", "run", "list")
+        self.assertIn("lost the connection", str(caught.exception))
+        self.assertGreater(len(fake.calls), 2)
+        self.assertLessEqual(fake.clock.slept, release.RETRY_SECONDS)
+
+    def test_retrying_never_passes_the_deadline_of_the_step(self):
+        """Neither a pause nor a call runs past the deadline."""
+        with faked(when("gh", then=API_DOWN)) as fake, self.assertRaises(release.ConnectionLost):
+            release.online("gh", "run", "list", deadline=fake.clock.now + 40)
+        self.assertLessEqual(fake.clock.slept, 40)
+        self.assertLessEqual(max(fake.timeouts), 40)
+
+    def test_a_hung_call_is_cut_off_and_tried_again(self):
+        """Every call carries a timeout."""
+        hung = []
+
+        def hang_once(cmd):
+            if not hung:
+                hung.append(cmd)
+                raise subprocess.TimeoutExpired(cmd, release.CALL_TIMEOUT)
+
+        with faked(hang_once) as fake:
+            release.online("git", "fetch")
+        self.assertEqual(fake.timeouts, [release.CALL_TIMEOUT] * 2)
+
+    def test_refusals_are_not_tried_again(self):
+        """Bad credentials, a refused key and a missing thing stop at once."""
+        for answer in [
+            (1, "", "HTTP 401: Bad credentials"),
+            (128, "", "git@github.com: Permission denied (publickey).\nfatal: Could not read from remote repository."),
+            (1, "", "release not found"),
+        ]:
+            with self.subTest(answer=answer[2]), faked(when("gh", then=answer)) as fake:
+                with self.assertRaises(release.ReleaseError) as caught:
+                    release.online("gh", "release", "view")
+                self.assertNotIsInstance(caught.exception, release.ConnectionLost)
+                self.assertEqual(len(fake.calls), 1)
+
+    def test_a_failed_build_is_not_tried_again(self):
+        failed = json.dumps([{"status": "completed", "conclusion": "failure", "url": "u"}])
+        with faked(when("gh", "run", "list", then=(0, failed, ""))) as fake:
+            with self.assertRaises(release.ReleaseError):
+                release.wait_for_builds("1.14.0")
+        self.assertEqual(len(fake.calls), 1)
+
+
+class SafeRepeats(unittest.TestCase):
+    def test_a_push_that_reached_github_is_not_made_again(self):
+        """The tag is read on origin before a second push."""
+        ref = "refs/tags/v1.14.0"
+        seen = when("git", "ls-remote", "origin", ref, then=[OK, (0, f"{HEAD}\t{ref}\n", "")])
+        with faked(rev_parse, seen, when("git", "push", "origin", "v1.14.0", then=SSH_DOWN)) as fake:
+            release.push_tags("1.14.0")
+        self.assertEqual(fake.count("git", "push", "origin", "v1.14.0"), 1)
+        self.assertEqual(fake.count("git", "push"), 3)
+
+    def test_a_push_that_did_not_reach_github_is_made_again(self):
+        """A tag still absent from origin is pushed again."""
+        with faked(rev_parse, when("git", "push", "origin", "v1.14.0", then=[SSH_DOWN, OK])) as fake:
+            release.push_tags("1.14.0")
+        self.assertEqual(fake.count("git", "push", "origin", "v1.14.0"), 2)
+
+    def test_tags_already_on_origin_at_head_are_skipped(self):
+        """A second `tag` run pushes only what is left."""
+        def there(cmd):
+            if cmd[:3] == ("git", "ls-remote", "origin") and cmd[3] != "refs/tags/linux-v1.14.0":
+                return (0, f"{HEAD}\t{cmd[3]}\n", "")
+            return None
+
+        with faked(rev_parse, there) as fake:
+            release.push_tags("1.14.0")
+        self.assertEqual([c[-1] for c in fake.calls if c[:2] == ("git", "push")], ["linux-v1.14.0"])
+        self.assertEqual(fake.count("git", "tag"), 1)
+
+    def test_a_local_tag_left_at_head_is_pushed(self):
+        """A tag left by a failed push is not created again."""
+        def left_over(cmd):
+            return (0, HEAD + "\n", "") if cmd[:2] == ("git", "rev-parse") else None
+
+        with faked(left_over) as fake:
+            release.push_tags("1.14.0")
+        self.assertEqual(fake.count("git", "tag"), 0)
+        self.assertEqual(fake.count("git", "push"), 3)
+
+    def test_a_tag_on_another_commit_stops_the_release(self):
+        """A tag is never moved."""
+        remote = when("git", "ls-remote", then=(0, f"{OTHER}\trefs/tags/v1.14.0\n", ""))
+        local = when("git", "rev-parse", "-q", then=(0, OTHER + "\n", ""))
+        for place, rules in [("origin", (remote, rev_parse)), ("local", (local, rev_parse))]:
+            with self.subTest(place), faked(*rules) as fake:
+                with self.assertRaisesRegex(release.ReleaseError, "not HEAD"):
+                    release.push_tags("1.14.0")
+                self.assertEqual(fake.count("git", "push"), 0)
+
+
+class ReleaseAssets(unittest.TestCase):
+    def test_a_release_that_does_not_exist_gives_none(self):
+        """Only "release not found" means there is no release."""
+        with faked(when("gh", then=(1, "", "release not found"))):
+            self.assertIsNone(release.release_assets("v1.14.0"))
+
+    def test_a_lost_connection_is_not_read_as_a_missing_release(self):
+        """Offline is an error, not missing files."""
+        with faked(when("gh", then=API_DOWN)), self.assertRaises(release.ConnectionLost):
+            release.release_assets("v1.14.0")
+
+
+class WebsiteCheck(unittest.TestCase):
+    def run_verify(self, *rules):
+        have = lambda tag: set(release.expected_assets("1.14.0")[tag])
+        with patch.object(release, "release_assets", have), faked(*rules) as fake:
+            release.verify("1.14.0")
+        return fake
+
+    def test_a_started_check_is_not_started_again(self):
+        """A run that exists after the drop is the one watched."""
+        runs = when("gh", "run", "list", then=[(0, '[{"databaseId": 1}]', ""), (0, '[{"databaseId": 2}]', "")])
+        fake = self.run_verify(runs, when("gh", "workflow", "run", then=API_DOWN))
+        self.assertEqual(fake.count("gh", "workflow", "run"), 1)
+        self.assertEqual(fake.count("gh", "run", "watch", "2"), 1)
+        self.assertEqual(fake.timeouts[-1], release.WATCH_TIMEOUT)
+
+    def test_an_older_run_is_never_watched(self):
+        """With no new run, verify stops."""
+        with self.assertRaisesRegex(release.ReleaseError, "did not start"):
+            self.run_verify(when("gh", "run", "list", then=(0, '[{"databaseId": 1}]', "")))
+
+
+class Messages(unittest.TestCase):
+    def test_a_lost_connection_names_the_next_step(self):
+        """The message says which make target to run."""
+        err = io.StringIO()
+        with patch.object(release, "workspace_version", return_value="1.14.0"), \
+                faked(when("gh", then=API_DOWN)), contextlib.redirect_stderr(err):
+            self.assertEqual(release.main(["publish"]), 1)
+        self.assertIn("lost the connection", err.getvalue())
+        self.assertIn("make release-publish", err.getvalue())
+
+    def test_lines_reach_a_log_file_at_once(self):
+        """A redirected log is not held back until exit."""
+        written = io.BytesIO()
+        log = io.TextIOWrapper(written, encoding="utf-8")
+        with patch.object(release, "workspace_version", return_value="1.14.0"), \
+                patch.object(release, "publish_drafts", lambda version: print("published")), \
+                contextlib.redirect_stdout(log):
+            release.main(["publish"])
+            self.assertEqual(written.getvalue(), b"published\n")
 
 
 class ExpectedAssets(unittest.TestCase):
@@ -114,14 +371,9 @@ class MissingAssets(unittest.TestCase):
 class PublishDrafts(unittest.TestCase):
     def test_windows_and_linux_are_published_not_latest_and_mac_is_latest(self):
         """Only the v release becomes latest, or the Mac updater would find no TokenMon-*.zip."""
-        calls = []
-        original = release.sh
-        release.sh = lambda *cmd, check=True: calls.append(cmd) or ""
-        try:
-            with contextlib.redirect_stdout(io.StringIO()):
-                release.publish_drafts("1.14.0")
-        finally:
-            release.sh = original
+        with faked() as fake:
+            release.publish_drafts("1.14.0")
+        calls = fake.calls
         edits = {c[3]: c for c in calls if c[:3] == ("gh", "release", "edit")}
         self.assertIn("--latest=false", edits["windows-v1.14.0"])
         self.assertIn("--draft=false", edits["windows-v1.14.0"])
@@ -134,28 +386,10 @@ class PublishDrafts(unittest.TestCase):
 class PushTags(unittest.TestCase):
     def test_linux_tag_is_pushed_after_mac_and_windows(self):
         """The three tags go out in order, each starting its own workflow."""
-        calls = []
-        original = release.sh
-        release.sh = lambda *cmd, check=True: calls.append(cmd) or ""
-        try:
-            with contextlib.redirect_stdout(io.StringIO()):
-                release.push_tags("1.14.0")
-        finally:
-            release.sh = original
-        pushed = [c[-1] for c in calls if c[1] == "push"]
+        with faked(rev_parse) as fake:
+            release.push_tags("1.14.0")
+        pushed = [c[-1] for c in fake.calls if c[1] == "push"]
         self.assertEqual(pushed, ["v1.14.0", "windows-v1.14.0", "linux-v1.14.0"])
-
-
-class Messages(unittest.TestCase):
-    def test_lines_reach_a_log_file_at_once(self):
-        """A redirected log is not held back until exit."""
-        written = io.BytesIO()
-        log = io.TextIOWrapper(written, encoding="utf-8")
-        with patch.object(release, "workspace_version", return_value="1.14.0"), \
-                patch.object(release, "publish_drafts", lambda version: print("published")), \
-                contextlib.redirect_stdout(log):
-            release.main(["publish"])
-            self.assertEqual(written.getvalue(), b"published\n")
 
 
 class WorkspaceVersion(unittest.TestCase):
@@ -183,7 +417,7 @@ class Bump(unittest.TestCase):
         helpers = ["linux/crates/tokenmon-signin", "linux/crates/tokenmon-signin/webkit40"]
         with tempfile.TemporaryDirectory() as d, patch.object(release, "ROOT", Path(d)), \
                 patch.object(release, "workspace_version", return_value="1.16.0"), \
-                patch.object(release, "sh") as run:
+                patch.object(release, "online"), patch.object(release, "sh") as run:
             for directory in [".", *helpers]:
                 path = Path(d, directory, "Cargo.toml")
                 path.parent.mkdir(parents=True, exist_ok=True)
