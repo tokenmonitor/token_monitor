@@ -1,0 +1,368 @@
+//! The app's sessions and pollers, built as the desktop apps build them.
+
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex, PoisonError};
+
+use tokenmon_core::net::ProviderHttp;
+use tokenmon_core::settings::{AppSettings, SettingsFile};
+use tokenmon_core::storage::{
+    DailyQuotaDeltaStore, FileBackedStringStore, HourlyDeltaActivityStore, TextStore,
+};
+use tokenmon_core::{
+    AuthSession, Clock, CookieAuthSession, CredentialStore, ProviderAuthSession,
+    ProviderErrorContext, ProviderId, ProviderUsagePoller, SystemClock,
+};
+use tokenmon_platform::secrets::{SecretRoutingCredentialStore, Vault};
+use tokenmon_provider_chatgpt::client::HttpTransport;
+use tokenmon_provider_chatgpt::poller::FetchFn;
+use tokenmon_provider_chatgpt::{AccessTokenCache, ChatGptPoller, ChatGptPollerConfig};
+use tokenmon_provider_claude::fetch::{ClaudeUsageClient, DEFAULT_BASE_URL};
+use tokenmon_provider_claude::poller::{
+    ClaudePollerDeps, ClaudeUsagePoller, FetchUsageFn, no_code_usage,
+};
+use tokenmon_signin_config::{auth_config_of, sign_in_config};
+use tokio::runtime::Runtime;
+
+use crate::plan::{Limit, Plan, PlanState};
+use crate::secrets::{KeychainVault, SecretStorage};
+use crate::sign_in::SignIn;
+use crate::snapshot;
+
+/// The app could not be set up.
+#[derive(Debug, thiserror::Error, uniffi::Error)]
+pub enum SetupError {
+    /// The HTTP client or the runtime would not start.
+    #[error("TokenMon could not start: {reason}")]
+    Start {
+        /// What failed.
+        reason: String,
+    },
+}
+
+impl SetupError {
+    fn start(error: &impl std::fmt::Display) -> Self {
+        Self::Start {
+            reason: error.to_string(),
+        }
+    }
+}
+
+/// Every plan's state, and why the widget's copy could not be written.
+#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+pub struct Dashboard {
+    /// In [`Plan::ALL`] order.
+    pub plans: Vec<PlanState>,
+    /// Set when the widget may be showing older figures.
+    pub widget_error: Option<String>,
+}
+
+/// The network side of the two pollers.
+pub struct Fetchers {
+    /// claude.ai usage.
+    pub claude: Arc<FetchUsageFn>,
+    /// chatgpt.com usage.
+    pub chatgpt: Arc<FetchFn>,
+    /// The ChatGPT bearer tokens `chatgpt` caches.
+    pub chatgpt_tokens: Arc<AccessTokenCache>,
+}
+
+impl Fetchers {
+    fn live(clock: &Arc<dyn Clock>) -> Result<Self, SetupError> {
+        let version = Some(env!("CARGO_PKG_VERSION"));
+        let http = |context, provider| {
+            let hosts = auth_config_of(provider).map_or_else(Vec::new, |c| c.hosts);
+            ProviderHttp::for_hosts(context, version, Arc::clone(clock), &hosts)
+                .map_err(|e| SetupError::start(&e))
+        };
+        let tokens = Arc::new(AccessTokenCache::new());
+        Ok(Self {
+            claude: ClaudeUsageClient::new(
+                http(ProviderErrorContext::Claude, ProviderId::Claude)?,
+                DEFAULT_BASE_URL,
+            )
+            .into_fetch_fn(Arc::clone(clock)),
+            chatgpt: ChatGptPoller::live_fetch(
+                Arc::new(HttpTransport::new(http(
+                    ProviderErrorContext::ChatGpt,
+                    ProviderId::ChatGpt,
+                )?)),
+                Arc::clone(&tokens),
+                Arc::clone(clock),
+            ),
+            chatgpt_tokens: tokens,
+        })
+    }
+}
+
+/// The runtime the requests run on. Swift may release the app's object from
+/// any thread, so it shuts down without waiting.
+struct Background(Option<Runtime>);
+
+impl Background {
+    fn start() -> Result<Self, SetupError> {
+        tokio::runtime::Builder::new_multi_thread()
+            .worker_threads(1)
+            .enable_all()
+            .build()
+            .map(|runtime| Self(Some(runtime)))
+            .map_err(|e| SetupError::start(&e))
+    }
+
+    fn get(&self) -> &Runtime {
+        self.0.as_ref().expect("taken only when dropped")
+    }
+}
+
+impl Drop for Background {
+    fn drop(&mut self) {
+        if let Some(runtime) = self.0.take() {
+            runtime.shutdown_background();
+        }
+    }
+}
+
+/// The signed-in plans and their usage.
+#[derive(uniffi::Object)]
+pub struct TokenMon {
+    runtime: Background,
+    widget_dir: PathBuf,
+    /// Makes reading the plans and writing the snapshot one step.
+    publishing: Mutex<()>,
+    claude_session: Arc<CookieAuthSession>,
+    chatgpt_session: Arc<CookieAuthSession>,
+    claude: Arc<ClaudeUsagePoller>,
+    chatgpt: Arc<ChatGptPoller>,
+}
+
+impl TokenMon {
+    /// [`TokenMon::open`] with the network and the clock passed in.
+    ///
+    /// # Errors
+    /// The runtime would not start.
+    pub fn with_fetchers(
+        data_dir: &Path,
+        widget_dir: &Path,
+        storage: Arc<dyn SecretStorage>,
+        clock: &Arc<dyn Clock>,
+        fetchers: Fetchers,
+    ) -> Result<Arc<Self>, SetupError> {
+        let runtime = Background::start()?;
+        // The pollers keep the runtime they are built on.
+        let entered = runtime.get().enter();
+
+        let vault = Arc::new(Vault::with_store(
+            data_dir,
+            Arc::new(KeychainVault(storage)),
+        ));
+        let session = |plan: Plan| {
+            let config = auth_config_of(plan.provider()).expect("every plan signs in with cookies");
+            let store: Arc<dyn CredentialStore> = Arc::new(SecretRoutingCredentialStore::new(
+                Arc::clone(&vault),
+                data_dir,
+                &config.store_filename_prefix,
+            ));
+            Arc::new(CookieAuthSession::new(config, store, Arc::clone(clock)))
+        };
+        let claude_session = session(Plan::Claude);
+        let chatgpt_session = session(Plan::ChatGpt);
+
+        let settings = Arc::new(AppSettings::new(Arc::new(SettingsFile::open(
+            data_dir.join("settings.json"),
+        ))));
+        let text: Arc<dyn TextStore> = Arc::new(FileBackedStringStore::new(data_dir, "usage_"));
+        let claude = ClaudeUsagePoller::new(ClaudePollerDeps {
+            settings: Arc::clone(&settings),
+            auth: claude_session.clone(),
+            hourly: HourlyDeltaActivityStore::new(
+                Arc::clone(&text),
+                "claude_hourly_today",
+                Arc::clone(clock),
+            ),
+            daily: DailyQuotaDeltaStore::new(
+                Arc::clone(&text),
+                "claude_daily_usage",
+                Arc::clone(clock),
+            ),
+            clock: Arc::clone(clock),
+            fetch_usage: fetchers.claude,
+            // There are no Claude Code logs on a phone.
+            load_code_usage: no_code_usage(),
+        });
+        let (enabled, interval) = (Arc::clone(&settings), Arc::clone(&settings));
+        let chatgpt = ChatGptPoller::new(ChatGptPollerConfig {
+            session: chatgpt_session.clone(),
+            clock: Arc::clone(clock),
+            token_cache: fetchers.chatgpt_tokens,
+            fetch: fetchers.chatgpt,
+            is_enabled: Arc::new(move || enabled.snapshot().may_fetch(ProviderId::ChatGpt)),
+            poll_interval: Arc::new(move |open| {
+                interval.snapshot().poll_interval(ProviderId::ChatGpt, open)
+            }),
+            daily: DailyQuotaDeltaStore::new(text, "chatgpt_daily_usage", Arc::clone(clock)),
+        });
+        drop(entered);
+
+        Ok(Arc::new(Self {
+            runtime,
+            widget_dir: widget_dir.to_owned(),
+            publishing: Mutex::new(()),
+            claude_session,
+            chatgpt_session,
+            claude,
+            chatgpt,
+        }))
+    }
+
+    fn session(&self, plan: Plan) -> &Arc<CookieAuthSession> {
+        match plan {
+            Plan::Claude => &self.claude_session,
+            Plan::ChatGpt => &self.chatgpt_session,
+        }
+    }
+
+    fn state(&self, plan: Plan) -> PlanState {
+        let session = self.session(plan).state();
+        let (plan_name, limits, updated_at, error) = match plan {
+            Plan::Claude => {
+                let snapshot = self.claude.snapshot();
+                let limits = snapshot.as_ref().map_or_else(Vec::new, |s| {
+                    let window =
+                        |w: &tokenmon_provider_claude::ClaudeUsageWindow, label, weekly| Limit {
+                            label,
+                            used_percent: w.used_percent,
+                            resets_at: w.resets_at.map(|t| t.timestamp()),
+                            weekly,
+                        };
+                    let five = s
+                        .five_hour
+                        .as_ref()
+                        .map(|w| window(w, tokenmon_core::tr!("5-Hour Window"), false));
+                    let week = s
+                        .seven_day
+                        .as_ref()
+                        .map(|w| window(w, s.weekly_label(), true));
+                    five.into_iter().chain(week).collect()
+                });
+                (
+                    None,
+                    limits,
+                    snapshot.map(|s| s.fetched_at.timestamp()),
+                    self.claude.last_error(),
+                )
+            }
+            Plan::ChatGpt => {
+                let snapshot = self.chatgpt.snapshot();
+                let limits = snapshot.as_ref().map_or_else(Vec::new, |s| {
+                    let weekly = s.weekly_window();
+                    [
+                        (&s.primary, tokenmon_core::tr!("5-Hour Window")),
+                        (&s.secondary, tokenmon_core::tr!("Weekly")),
+                    ]
+                    .into_iter()
+                    .filter_map(|(slot, fallback)| {
+                        slot.as_ref().map(|w| Limit {
+                            label: w.label(&fallback),
+                            used_percent: w.used_percent,
+                            resets_at: w.resets_at.map(|t| t.timestamp()),
+                            weekly: weekly.is_some_and(|week| std::ptr::eq(week, w)),
+                        })
+                    })
+                    .collect()
+                });
+                (
+                    snapshot
+                        .as_ref()
+                        .map(tokenmon_provider_chatgpt::ChatGptSnapshot::display_plan_name),
+                    limits,
+                    snapshot.map(|s| s.fetched_at.timestamp()),
+                    self.chatgpt.last_error(),
+                )
+            }
+        };
+        PlanState {
+            plan,
+            signed_in: session.is_signed_in,
+            email: session.account_email,
+            plan_name,
+            limits,
+            updated_at,
+            // Being signed out is a state the app draws, not a failure.
+            error: if session.is_signed_in {
+                error.map(|e| e.to_string())
+            } else {
+                session.last_auth_error
+            },
+        }
+    }
+
+    /// Reads every plan and gives the widget its copy.
+    fn publish(&self) -> Dashboard {
+        let _one_writer = self
+            .publishing
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner);
+        let plans: Vec<PlanState> = Plan::ALL.into_iter().map(|p| self.state(p)).collect();
+        let widget_error = snapshot::write(&self.widget_dir, &plans).err().map(|e| {
+            tracing::warn!(error = %e, "the widget snapshot was not written");
+            e.to_string()
+        });
+        Dashboard {
+            plans,
+            widget_error,
+        }
+    }
+}
+
+#[uniffi::export]
+impl TokenMon {
+    /// Opens the stored sessions. `data_dir` is the app's own folder;
+    /// `widget_dir` is the folder the widget reads.
+    ///
+    /// # Errors
+    /// The HTTP client or the runtime would not start.
+    #[uniffi::constructor]
+    pub fn open(
+        data_dir: &str,
+        widget_dir: &str,
+        storage: Arc<dyn SecretStorage>,
+    ) -> Result<Arc<Self>, SetupError> {
+        let clock: Arc<dyn Clock> = Arc::new(SystemClock);
+        let fetchers = Fetchers::live(&clock)?;
+        Self::with_fetchers(
+            Path::new(data_dir),
+            Path::new(widget_dir),
+            storage,
+            &clock,
+            fetchers,
+        )
+    }
+
+    /// The plans as they are now, without a request.
+    pub fn dashboard(&self) -> Dashboard {
+        self.publish()
+    }
+
+    /// Fetches every signed-in plan.
+    pub async fn refresh(&self) -> Dashboard {
+        let (claude, chatgpt) = (Arc::clone(&self.claude), Arc::clone(&self.chatgpt));
+        let work = self.runtime.get().spawn(async move {
+            tokio::join!(claude.refresh_now(), chatgpt.refresh_now());
+        });
+        if let Err(e) = work.await {
+            tracing::warn!(error = %e, "a refresh did not finish");
+        }
+        self.publish()
+    }
+
+    /// A new sign-in window for `plan`.
+    pub fn sign_in(&self, plan: Plan) -> Arc<SignIn> {
+        let config = sign_in_config(plan.provider()).expect("every plan has a sign-in window");
+        SignIn::new(&config, Arc::clone(self.session(plan)))
+    }
+
+    /// Forgets the plan's session and figures.
+    pub fn sign_out(&self, plan: Plan) -> Dashboard {
+        self.session(plan).sign_out();
+        self.publish()
+    }
+}

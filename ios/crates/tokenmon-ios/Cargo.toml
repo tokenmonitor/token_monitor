@@ -26,6 +26,18 @@ required-features = ["bindgen"]
 [dependencies]
 tokenmon-core = { workspace = true }
 tokenmon-platform = { workspace = true }
+tokenmon-signin-config = { workspace = true }
 tokenmon-provider-claude = { workspace = true }
 tokenmon-provider-chatgpt = { workspace = true }
-uniffi = { workspace = true, features = ["tokio"] }
+uniffi = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "time", "sync", "macros"] }
+zeroize = "1.8"
+
+[dev-dependencies]
+chrono = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros"] }

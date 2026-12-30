@@ -1,9 +1,24 @@
 //! The bridge between TokenMon's shared crates and the iPhone app.
+//!
+//! Rust owns the sign-in rules, the requests, the parsing and the three-strike
+//! rule; Swift draws, drives `WKWebView` and keeps the secrets in the Keychain.
+//!
+//! * [`TokenMon`]: the signed-in plans, their usage and sign-out.
+//! * [`SignIn`]: one sign-in window's state machine.
+//! * [`SecretStorage`]: the Keychain, implemented in Swift.
+//! * [`snapshot`]: the usage figures the widget reads.
+
+mod plan;
+mod secrets;
+mod sign_in;
+pub mod snapshot;
+mod tracker;
+
+pub use plan::{Limit, Plan, PlanState};
+pub use secrets::{SecretStorage, StorageError};
+pub use sign_in::{
+    Cookie, NavigationDecision, SignIn, SignInEffect, SignInEvent, SignInTimer, SignInView,
+};
+pub use tracker::{Dashboard, Fetchers, SetupError, TokenMon};
 
 uniffi::setup_scaffolding!();
-
-/// The TokenMon version this library was built from.
-#[uniffi::export]
-pub fn core_version() -> String {
-    env!("CARGO_PKG_VERSION").to_owned()
-}
