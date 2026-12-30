@@ -92,6 +92,7 @@ struct OnePlanView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .panelInk()
         .containerBackground(Theme.card, for: .widget)
     }
 
@@ -109,7 +110,7 @@ struct OnePlanView: View {
             .font(.system(size: 34, weight: .bold))
             .monospacedDigit()
         ProgressView(value: min(max(used / 100, 0), 1))
-            .tint(entry.plan.kind.accent)
+            .tint(entry.plan.kind.barColor)
         if let label = figures.label {
             Text(label)
                 .font(.system(size: 13, weight: .semibold))
@@ -117,6 +118,7 @@ struct OnePlanView: View {
         Group {
             if let reset = ResetCaption.day(for: figures.resetsAt) {
                 Text(reset)
+                    .foregroundStyle(.tertiary)
             }
             if let updatedAt = figures.updatedAt {
                 Text("Updated \(ResetCaption.time(updatedAt, now: entry.date))")

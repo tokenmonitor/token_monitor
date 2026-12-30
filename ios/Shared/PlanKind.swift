@@ -24,8 +24,13 @@ enum PlanKind: String {
         }
     }
 
+    /// The accent as bars and charts draw it.
+    var barColor: Color {
+        accent.opacity(0.85)
+    }
+
     /// The provider's accent color (`theme.slint`).
-    var accent: Color {
+    private var accent: Color {
         switch self {
         case .claude: Color(red: 217 / 255, green: 120 / 255, blue: 87 / 255)
         case .chatgpt: Color(red: 41 / 255, green: 133 / 255, blue: 117 / 255)

@@ -18,6 +18,7 @@ struct TokenMonApp: App {
                     )
                 }
             }
+            .panelInk()
             // TokenMon is dark, whatever the iPhone is set to.
             .preferredColorScheme(.dark)
         }

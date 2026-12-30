@@ -43,7 +43,7 @@ struct PlanView: View {
         if let error = state.error {
             Text(error)
                 .font(.footnote)
-                .foregroundStyle(.red)
+                .foregroundStyle(Theme.risk)
         }
         if state.limits.isEmpty {
             Text(model.isRefreshing ? "Loading usage…" : "No usage yet. Pull to refresh.")
@@ -60,10 +60,10 @@ struct PlanView: View {
     private func windows(at now: Date) -> some View {
         VStack(spacing: 0) {
             ForEach(state.limits, id: \.label) { limit in
-                LimitRow(limit: limit, accent: state.plan.kind.accent, now: now)
+                LimitRow(limit: limit, accent: state.plan.kind.barColor, now: now)
             }
         }
-        .background(Theme.card, in: RoundedRectangle(cornerRadius: 16))
+        .card()
         // The breakdown is of the pool's week, so it ends with it.
         let weekEnded = state.limits.contains {
             $0.weekly && ResetCaption.hasReset($0.resetsAt, now: now)
@@ -86,7 +86,7 @@ struct PlanView: View {
             }
         }
         .padding(16)
-        .background(Theme.card, in: RoundedRectangle(cornerRadius: 16))
+        .card()
     }
 
     private var footer: some View {
@@ -109,7 +109,7 @@ struct PlanView: View {
             if let error = state.error {
                 Text(error)
                     .font(.footnote)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(Theme.risk)
             }
             Text("Sign in to see your \(state.plan.kind.limitsName).")
                 .foregroundStyle(.secondary)
@@ -151,7 +151,7 @@ private struct LimitRow: View {
             if let caption {
                 Text(caption)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.tertiary)
             }
         }
         .padding(16)

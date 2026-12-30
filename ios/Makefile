@@ -44,7 +44,7 @@ assets: ## Make the asset catalog from the desktop apps' art
 	cp $(LOGOS)/anthropic.svg $(CATALOG)/claude.imageset/logo.svg
 	cp $(LOGOS)/openai.svg $(CATALOG)/chatgpt.imageset/logo.svg
 	cp $(LOGOS)/grok.svg $(CATALOG)/grok.imageset/logo.svg
-	printf '%s\n' '{"colors":[{"idiom":"universal","color":{"color-space":"srgb","components":{"red":"0x32","green":"0x32","blue":"0x32","alpha":"1.000"}}}],$(INFO)}' > $(CATALOG)/LaunchBackground.colorset/Contents.json
+	printf '%s\n' '{"colors":[{"idiom":"universal","color":{"color-space":"srgb","components":{"red":"0x1E","green":"0x1E","blue":"0x1E","alpha":"1.000"}}}],$(INFO)}' > $(CATALOG)/LaunchBackground.colorset/Contents.json
 	for set in claude chatgpt grok; do printf '%s\n' '{"images":[{"filename":"logo.svg","idiom":"universal"}],$(INFO),"properties":{"preserves-vector-representation":true,"template-rendering-intent":"template"}}' > $(CATALOG)/$$set.imageset/Contents.json; done
 
 project: bindings assets ## Generate the Xcode project

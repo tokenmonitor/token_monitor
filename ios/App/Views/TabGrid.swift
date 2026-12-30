@@ -28,9 +28,10 @@ struct TabGrid: View {
             }
         }
         // The gaps between cells show this as the dividers.
-        .background(Theme.line)
+        .background(Theme.track)
+        .background(Theme.window)
         .clipShape(Self.shape)
-        .overlay(Self.shape.strokeBorder(Theme.line))
+        .overlay(Self.shape.strokeBorder(Theme.track))
     }
 
     private func tab(_ plan: PlanKind) -> some View {
@@ -47,7 +48,8 @@ struct TabGrid: View {
             }
             .foregroundStyle(selected ? .primary : .secondary)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(selected ? Theme.selected : Theme.window)
+            .background(selected ? Theme.selectedTab : .clear)
+            .background(Theme.window)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

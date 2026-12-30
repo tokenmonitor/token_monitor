@@ -25,6 +25,7 @@ struct SignInSheet: View {
                 }
             }
         }
+        .panelInk()
         .onAppear { controller.start() }
         .onDisappear { controller.close() }
     }
@@ -41,7 +42,7 @@ struct SignInSheet: View {
             if let notice = controller.chrome.notice {
                 Text(notice)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Theme.warning)
             }
         }
         .multilineTextAlignment(.center)

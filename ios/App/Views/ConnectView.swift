@@ -19,7 +19,7 @@ struct ConnectView: View {
                         }
                     }
                 }
-                .background(Theme.card, in: RoundedRectangle(cornerRadius: 16))
+                .card()
                 if let done {
                     Button(action: done) {
                         Text("Continue")
@@ -50,7 +50,7 @@ struct ConnectView: View {
                 if let error = state.error, !state.signedIn {
                     Text(error)
                         .font(.footnote)
-                        .foregroundStyle(.red)
+                        .foregroundStyle(Theme.risk)
                 }
             }
             Spacer()
