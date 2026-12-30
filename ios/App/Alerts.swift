@@ -21,9 +21,14 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
         [.banner, .sound]
     }
 
+    /// What iOS lets TokenMon do.
+    func status() async -> UNAuthorizationStatus {
+        await center.notificationSettings().authorizationStatus
+    }
+
     /// Whether iOS lets TokenMon notify.
     func allowed() async -> Bool {
-        await center.notificationSettings().authorizationStatus == .authorized
+        await status() == .authorized
     }
 
     /// Asks iOS for permission, which it does only once; the answer.

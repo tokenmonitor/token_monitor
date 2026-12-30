@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 /// The threshold alert's switch and share. The switch is on only while iOS
 /// lets TokenMon notify.
@@ -46,7 +47,12 @@ struct AlertsCard: View {
     private func load() async {
         let settings = model.alertSettings()
         percent = settings.percent
-        enabled = await Alerts.shared.allowed() && settings.enabled
+        let status = await Alerts.shared.status()
+        // Before the first try there is nothing to explain.
+        if status != .notDetermined {
+            allowed = status == .authorized
+        }
+        enabled = status == .authorized && settings.enabled
     }
 
     private func turn(_ on: Bool) {
