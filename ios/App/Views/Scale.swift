@@ -91,7 +91,7 @@ struct CapsuleButton<Label: View>: View {
         Button(action: action) {
             label
                 .textStep(.detail, weight: .semibold)
-                .foregroundStyle(.tint)
+                .foregroundStyle(.primary)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 7)
                 .background(Color(uiColor: .tertiarySystemFill), in: Capsule())

@@ -95,6 +95,7 @@ struct OpenRouterView: View {
                         Text(toggle).tapMargin(15)
                     }
                     .textStep(.note, weight: .semibold)
+                    .foregroundStyle(.primary)
                 }
             }
             .padding(Spacing.card)
