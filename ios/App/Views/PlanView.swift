@@ -49,18 +49,20 @@ struct PlanView: View {
 
     @ViewBuilder
     private func windows(at now: Date) -> some View {
+        // Read on each tick: a countdown's words change with the minute.
+        let limits = model.limits(state.plan)
         VStack(alignment: .leading, spacing: 0) {
             if let title = state.poolTitle {
                 CardTitle(title)
                     .padding([.horizontal, .top], 16)
             }
-            ForEach(state.limits, id: \.label) { limit in
+            ForEach(limits, id: \.label) { limit in
                 LimitRow(limit: limit, accent: state.plan.kind.barColor, now: now)
             }
         }
         .card()
         // The breakdown is of the pool's week, so it ends with it.
-        let weekEnded = state.limits.contains {
+        let weekEnded = limits.contains {
             $0.weekly && ResetCaption.hasReset($0.resetsAt, now: now)
         }
         if !weekEnded {

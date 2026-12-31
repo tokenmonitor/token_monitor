@@ -72,6 +72,12 @@ final class AppModel {
         revision += 1
     }
 
+    /// The plan's windows, with each reset worded for this moment.
+    func limits(_ plan: Plan) -> [Limit] {
+        _ = revision
+        return tokenMon.limits(plan: plan)
+    }
+
     /// The plan's daily budget for the week `weekOffset` weeks from this one.
     func dailyChart(_ plan: Plan, weekOffset: Int32) -> DailyChart? {
         tokenMon.dailyChart(plan: plan, weekOffset: weekOffset)

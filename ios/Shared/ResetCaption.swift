@@ -8,18 +8,6 @@ enum ResetCaption {
         resetsAt.map { date($0) <= now } ?? false
     }
 
-    /// The time left within a day, else the day. For a screen that is redrawn.
-    static func text(for resetsAt: Int64?, now: Date) -> String? {
-        guard let resetsAt else { return nil }
-        let seconds = date(resetsAt).timeIntervalSince(now)
-        if seconds < 24 * 3600 {
-            let left = Duration.seconds(seconds)
-                .formatted(.units(allowed: [.hours, .minutes], width: .narrow))
-            return "Resets in \(left)"
-        }
-        return day(for: resetsAt)
-    }
-
     /// The day and time, which stays true however long it is on screen.
     static func day(for resetsAt: Int64?) -> String? {
         guard let resetsAt else { return nil }

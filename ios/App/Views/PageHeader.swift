@@ -28,9 +28,11 @@ struct PageHeader<Mark: View>: View {
                 Image(systemName: "gearshape")
                     .font(.body)
                     .foregroundStyle(.secondary)
-                    .frame(width: 36, height: 36)
+                    .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
+            // A full-size target that adds no height to the header.
+            .padding(.vertical, -8)
             .accessibilityLabel("Settings")
         }
     }

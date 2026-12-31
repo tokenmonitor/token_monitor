@@ -607,6 +607,11 @@ impl TokenMon {
         self.publish()
     }
 
+    /// The plan's windows, with each reset worded for this moment.
+    pub fn limits(&self, plan: Plan) -> Vec<Limit> {
+        self.state(plan).limits
+    }
+
     /// The daily budget of the plan's week `week_offset` weeks from this one
     /// (0 or less), or `None` while there are no figures to draw.
     pub fn daily_chart(&self, plan: Plan, week_offset: i32) -> Option<DailyChart> {

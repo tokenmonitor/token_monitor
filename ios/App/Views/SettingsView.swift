@@ -12,7 +12,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 heading("Providers")
                 ProviderSwitches(model: model)
-                Text("A provider that is off stays signed in. One stays on.")
+                Text("Providers you turn off stay signed in. At least one stays on.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 4)

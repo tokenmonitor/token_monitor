@@ -10,6 +10,7 @@ use tokenmon_core::{BoxFuture, Clock, ManualClock, ProviderError};
 use tokenmon_ios::{Fetchers, Plan, Source};
 use tokenmon_provider_chatgpt::client::Fetch;
 use tokenmon_provider_chatgpt::{UsageResponse, UsageWindow};
+use tokenmon_provider_claude::{ClaudeUsageResponse, ClaudeUsageWindow};
 use tokenmon_provider_grok::models::WeeklyUsageSnapshot;
 use tokenmon_provider_grok::poller::GrokFetch;
 
@@ -163,4 +164,39 @@ async fn chatgpt_windows_are_named_by_their_length() {
     assert_eq!(windows, ["5-Hour Window", "Weekly"]);
     let windows = chatgpt_reset_windows(chatgpt_windows(None, Some(604_800))).await;
     assert_eq!(windows, ["Weekly"]);
+}
+
+/// Claude with its five-hour window used up, ending at [`reset_at`].
+fn used_up() -> Fetchers {
+    Fetchers {
+        claude: Arc::new(|_| {
+            Box::pin(async {
+                let response = ClaudeUsageResponse {
+                    five_hour: Some(ClaudeUsageWindow {
+                        used_percent: 100.0,
+                        resets_at: Some(minute(50)),
+                        scope_name: None,
+                    }),
+                    seven_day: None,
+                    saved_resets: None,
+                };
+                Ok((response, minute(0)))
+            })
+        }),
+        ..fetchers()
+    }
+}
+
+/// A used-up window's countdown is worded for the moment it is read.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_countdown_is_worded_for_the_moment_it_is_read() {
+    let phone = Phone::new();
+    let clock = Arc::new(ManualClock::new(minute(0)));
+    let app = phone.open_at(&(Arc::clone(&clock) as Arc<dyn Clock>), used_up());
+    sign_in(&app.sign_in(Plan::Claude), Plan::Claude);
+    app.refresh().await;
+    let first = app.limits(Plan::Claude)[0].caption.clone();
+    clock.set(minute(20));
+    let later = app.limits(Plan::Claude)[0].caption.clone();
+    assert!(first.is_some() && first != later, "{first:?} {later:?}");
 }
