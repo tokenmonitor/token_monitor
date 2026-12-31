@@ -6682,6 +6682,7 @@ name = "tokenmon-core"
 version = "1.17.2"
 dependencies = [
  "aws-lc-rs",
+ "base64 0.22.1",
  "chrono",
  "chrono-tz",
  "futures",

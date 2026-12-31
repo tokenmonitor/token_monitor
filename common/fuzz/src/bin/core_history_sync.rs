@@ -11,7 +11,8 @@ use std::sync::Arc;
 use chrono::{TimeZone as _, Utc};
 use libfuzzer_sys::fuzz_target;
 use tokenmon_core::history_sync::{
-    PhoneHistory, SameAccountAnswer, SyncKey, decode_history, merge, open, seal, spend_to_show,
+    PhoneHistory, SameAccountAnswer, SyncKey, decode_history, merge, open, pairing_code,
+    read_pairing_code, seal, spend_to_show,
 };
 use tokenmon_core::{Clock, ManualClock};
 
@@ -22,6 +23,12 @@ fuzz_target!(|data: &[u8]| {
         open(data, &key, now, None).is_err(),
         "nothing opens unsealed"
     );
+    if let Some(read) = std::str::from_utf8(data)
+        .ok()
+        .and_then(|code| read_pairing_code(code).ok())
+    {
+        assert_eq!(pairing_code(&read).as_bytes(), data, "one code per key");
+    }
     let Some(history) = decode_history(data) else {
         return;
     };
