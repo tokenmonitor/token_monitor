@@ -103,6 +103,7 @@ branches = 91
 lines = 98
 regions = 97
 functions = 98
+branches = 95
 
 [crates.tokenmon-windows]
 lines = 95
