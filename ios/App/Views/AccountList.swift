@@ -80,6 +80,7 @@ struct SignInButton: View {
 
     var body: some View {
         Button("Sign In") { model.startSignIn(plan) }
+            .font(.subheadline.weight(.semibold))
             .buttonStyle(.bordered)
             .buttonBorderShape(.capsule)
     }

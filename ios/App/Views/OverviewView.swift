@@ -110,6 +110,7 @@ private struct ProviderCard: View {
             .buttonStyle(.plain)
             if let label = card.signIn {
                 Button(label, action: signIn)
+                    .font(.subheadline.weight(.semibold))
                     .buttonStyle(.bordered)
                     .buttonBorderShape(.capsule)
             }

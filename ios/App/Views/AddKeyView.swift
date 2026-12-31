@@ -72,6 +72,7 @@ struct AddKeyButton: View {
 
     var body: some View {
         Button("Add Key", action: action)
+            .font(.subheadline.weight(.semibold))
             .buttonStyle(.bordered)
             .buttonBorderShape(.capsule)
     }
