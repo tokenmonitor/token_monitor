@@ -23,7 +23,7 @@ msgstr ""
 msgid "5-Hour"
 msgstr ""
 
-#: common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:241 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:337 common/crates/tokenmon-ui/src/panels/gemini.rs:155 common/crates/tokenmon-ui/src/panels/providers.rs:255
+#: common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:241 common/crates/tokenmon-ui/src/panels/claude_chatgpt.rs:337 common/crates/tokenmon-ui/src/panels/gemini.rs:155 common/crates/tokenmon-ui/src/panels/providers.rs:247
 msgid "5-Hour Window"
 msgstr ""
 

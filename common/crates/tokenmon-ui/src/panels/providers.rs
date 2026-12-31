@@ -8,8 +8,8 @@
 use std::collections::HashSet;
 
 use chrono::{DateTime, Utc};
+use tokenmon_core::tr;
 use tokenmon_core::usage::Calendar;
-use tokenmon_core::{Srgb, tr};
 use tokenmon_provider_chatgpt::{ChatGptSnapshot, UsageWindow};
 use tokenmon_provider_claude::hover::ClaudeModelHoverDetail;
 use tokenmon_provider_claude::{
@@ -33,23 +33,15 @@ use super::grokbot_cursor::{
     CursorCostInput, CursorPoolInput, CursorSnapshotInput, GrokbotSnapshotInput,
 };
 use crate::kit::breakdown::BreakdownItem;
-use tokenmon_viewmodel::panels::providers::tokens;
+use tokenmon_viewmodel::panels::providers::{product_color, tokens};
 
 // --------------------------------- Grok ------------------------------------
 
 fn product(p: &ProductUsage) -> ProductInput {
-    let (r, g, b) = p.color_token.srgb();
-    // Grok Bot has no colour token: stored history carries the tokens, and a
-    // build that met an unknown one could not read it.
-    let color = if p.id == "grokbot" {
-        Srgb::POOL_BOT
-    } else {
-        Srgb::rgb(r, g, b)
-    };
     ProductInput {
         short_name: ProductCatalog::short_name(&p.id),
         percent: p.percent_of_pool,
-        color,
+        color: product_color(p),
     }
 }
 

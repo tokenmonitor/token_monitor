@@ -2,6 +2,8 @@
 //! the snapshot conversions, under the same rules as the desktop's others,
 //! and the price catalogue for models that report no cost.
 
+use tokenmon_core::Srgb;
+use tokenmon_provider_grok::models::ProductUsage;
 use tokenmon_provider_opencode::pricing::{Tokens, catalog_rates};
 use tokenmon_provider_opencode::snapshot::{
     ModelUsage as OpenCodeModel, OpenCodeSnapshot, WindowKind, WindowUsage,
@@ -17,6 +19,18 @@ use super::opencode_openrouter::{
     BudgetSource, ORANGE, OpenCodeLocalStatsInput, OpenCodeModelInput, OpenCodeSnapshotInput,
     OpenCodeWindowInput, OpenCodeWindowKind, OpenRouterModelInput, OpenRouterSnapshotInput,
 };
+
+/// The color a Grok product is drawn in.
+#[must_use]
+pub fn product_color(p: &ProductUsage) -> Srgb {
+    // Grok Bot has no colour token: stored history carries the tokens, and a
+    // build that met an unknown one could not read it.
+    if p.id == "grokbot" {
+        return Srgb::POOL_BOT;
+    }
+    let (r, g, b) = p.color_token.srgb();
+    Srgb::rgb(r, g, b)
+}
 
 /// A provider's token count as a panel shows it: never negative.
 pub fn tokens(n: i64) -> u64 {
