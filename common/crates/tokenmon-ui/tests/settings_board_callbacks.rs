@@ -113,12 +113,13 @@ fn test_board_callbacks_report_through_the_event_loop() {
     // Nor is one that arrives after sharing was switched off.
     *f.host.send_outcome.lock().unwrap() = Some(ReportOutcome::Queued);
     w.invoke_board_send();
-    w.set_board_enabled(false);
+    *f.host.board.lock().unwrap() = (false, "ab12cd34".to_owned());
+    w.invoke_board_action("off".into());
     deliver();
-    assert!(w.get_sending());
+    assert!(!w.get_sending());
     assert_eq!(w.get_send_status().as_str(), "");
-    w.set_sending(false);
-    w.set_board_enabled(true);
+    *f.host.board.lock().unwrap() = (true, "ab12cd34".to_owned());
+    w.invoke_board_action("on".into());
 
     // Sharing off: nothing is sent.
     w.set_board_enabled(false);
@@ -199,17 +200,19 @@ fn test_board_callbacks_report_through_the_event_loop() {
     );
     w.set_board_busy(false);
     w.set_board_enabled(true);
-    w.set_board_result("kept".into());
+    *f.host.refresh_result.lock().unwrap() = Some("Total tokens: place 3 of 40".to_owned());
     w.invoke_board_refresh();
-    w.set_board_id("other".into());
+    *f.host.board.lock().unwrap() = (true, "ef56ab78".to_owned());
+    w.invoke_board_action("rotate".into());
     deliver();
-    assert!(
-        w.get_board_busy(),
+    assert!(!w.get_board_busy());
+    assert_eq!(
+        w.get_board_result().as_str(),
+        "",
         "standings for another identity are dropped"
     );
-    assert_eq!(w.get_board_result().as_str(), "kept");
-    w.set_board_busy(false);
-    w.set_board_id("ab12cd34".into());
+    *f.host.board.lock().unwrap() = (true, "ab12cd34".to_owned());
+    w.invoke_board_action("rotate".into());
 
     // Sharing switched off by the host under the same identity clears what was
     // said while it was on.
