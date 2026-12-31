@@ -23,9 +23,11 @@ pub const MIN_WRITE_GAP_SECS: i64 = 60;
 /// How soon a changed history is to be written.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Urgency {
-    /// No sooner than [`MIN_WRITE_GAP_SECS`] after the last write.
+    /// No sooner than [`MIN_WRITE_GAP_SECS`] after the last write. A provider
+    /// that comes, goes, is signed in anew or changes its counter is written
+    /// at once all the same.
     Paced,
-    /// At once: sync turned on, a sign-in changed, or the app is quitting.
+    /// At once: sync was just turned on, or the app is quitting.
     Now,
 }
 
@@ -110,6 +112,7 @@ impl HistoryWriter {
         let path = self.path();
         let now = self.clock.now();
         if self.held.is_none() {
+            self.clear_leftovers();
             self.held = read_back(&path, &self.key, now);
         }
         if let Some(held) = self.held.as_ref().filter(|_| path.is_file()) {
@@ -117,7 +120,8 @@ impl HistoryWriter {
                 return Ok(Offered::Unchanged);
             }
             let age = (now - held.written_at).num_seconds();
-            if urgency == Urgency::Paced && (0..MIN_WRITE_GAP_SECS).contains(&age) {
+            let paced = urgency == Urgency::Paced && same_counters(&history, held);
+            if paced && (0..MIN_WRITE_GAP_SECS).contains(&age) {
                 return Ok(Offered::TooSoon);
             }
         }
@@ -131,6 +135,24 @@ impl HistoryWriter {
         write_atomic(&path, &file, &NoopPermissions)?;
         self.held = Some(history);
         Ok(Offered::Written)
+    }
+
+    /// Removes what a write that was cut off left of this writer's own file.
+    fn clear_leftovers(&self) {
+        let staged = format!(".{}.", file_name(&self.key));
+        let Ok(entries) = fs::read_dir(self.drive.join(FOLDER)) else {
+            return;
+        };
+        for entry in entries.flatten() {
+            let name = entry.file_name();
+            let ours = name.to_str().is_some_and(|name| {
+                name.strip_prefix(&staged)
+                    .is_some_and(|rest| rest.split('.').nth(1) == Some("tmp"))
+            });
+            if ours && let Err(error) = fs::remove_file(entry.path()) {
+                tracing::warn!(%error, "a leftover sync file could not be removed");
+            }
+        }
     }
 
     /// Deletes this writer's file and nothing else; the folder stays.
@@ -155,6 +177,19 @@ fn read_back(path: &Path, key: &SyncKey, now: DateTime<Utc>) -> Option<SyncHisto
         .read_to_end(&mut file)
         .ok()?;
     open(&file, key, now, None).ok()
+}
+
+/// Whether `new` counts the same providers, for the same sign-ins, from the
+/// same counters as `held`.
+fn same_counters(new: &SyncHistory, held: &SyncHistory) -> bool {
+    let counters = |history: &SyncHistory| {
+        history
+            .providers
+            .iter()
+            .map(|p| (p.provider, p.sign_in, p.pooled))
+            .collect::<Vec<_>>()
+    };
+    counters(new) == counters(held)
 }
 
 /// Whether `new` says what `held` says, apart from when it was read and written.

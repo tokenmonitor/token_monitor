@@ -482,3 +482,19 @@ fn a_reading_of_the_next_window_is_not_raised() {
     assert!(nothing.abs() < 1e-9, "{nothing}");
     assert!((one - 1.0).abs() < 1e-9, "{one}");
 }
+
+/// Turning the shared pool on or off changes which counter the file holds. The
+/// join starts from the file in hand, so the difference between the counters
+/// is never booked as use.
+#[test]
+fn a_change_of_counter_books_no_use() {
+    let phone = [reading(15, 10, 37.0, 37.0), reading(15, 11, 38.0, 38.0)];
+    let own = ProviderHistory {
+        provider: ProviderId::Grok,
+        last: reading(15, 9, 37.0, 37.0),
+        ..mac()
+    };
+    assert!((booked(&own, &phone) - 1.0).abs() < 1e-9);
+    assert!((booked(&pooled_mac(37.92), &phone) - 0.08).abs() < 1e-9);
+    assert!((booked(&own, &phone) - 1.0).abs() < 1e-9);
+}

@@ -184,3 +184,54 @@ fn only_its_own_file_is_deleted() {
     assert!(!writer.path().exists());
     assert!(other.is_file());
 }
+
+/// A new sign-in, a change of counter and a provider signed out are not made
+/// to wait out the gap.
+#[test]
+fn a_change_of_counter_is_written_at_once() {
+    let drive = tempfile::tempdir().expect("a temp dir");
+    let (mut writer, clock) = writer(drive.path());
+    let mut held_now = history(10.0, noon());
+    held_now.providers[0].provider = ProviderId::Grok;
+    writer
+        .offer(held_now.clone(), Urgency::Paced)
+        .expect("written");
+
+    let mut pooled = held_now.clone();
+    pooled.providers[0].pooled = true;
+    let offered = writer.offer(pooled.clone(), Urgency::Paced);
+    assert_eq!(offered.expect("written"), Offered::Written);
+
+    let mut signed_in_anew = pooled;
+    signed_in_anew.providers[0].sign_in =
+        serde_json::from_str("[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]").expect("a mark");
+    let offered = writer.offer(signed_in_anew.clone(), Urgency::Paced);
+    assert_eq!(offered.expect("written"), Offered::Written);
+
+    signed_in_anew.providers.clear();
+    let offered = writer.offer(signed_in_anew, Urgency::Paced);
+    assert_eq!(offered.expect("written"), Offered::Written);
+    assert_eq!(held(&writer, clock.now()).providers.len(), 0);
+}
+
+/// The next start removes what a cut-off write left of its own file, and
+/// leaves another Mac's alone.
+#[test]
+fn only_its_own_leftovers_are_removed() {
+    let drive = tempfile::tempdir().expect("a temp dir");
+    let (mut writer, _clock) = writer(drive.path());
+    let folder = drive.path().join(FOLDER);
+    fs::create_dir(&folder).expect("a folder");
+    let name = writer.path().file_name().expect("a name").to_owned();
+    let own = folder.join(format!(".{}.12-0-ff.tmp", name.to_string_lossy()));
+    let other = folder.join(".history-another.tmsync.12-0-ff.tmp");
+    fs::write(&own, b"half").expect("a file");
+    fs::write(&other, b"half").expect("a file");
+
+    writer
+        .offer(history(10.0, noon()), Urgency::Now)
+        .expect("written");
+
+    assert!(!own.exists());
+    assert!(other.is_file());
+}
