@@ -1,0 +1,172 @@
+//! Joining the Mac's history to the phone's own readings.
+
+use std::collections::BTreeMap;
+use std::sync::Arc;
+
+use chrono::{DateTime, NaiveDate, TimeZone as _, Utc};
+use tokenmon_core::history_sync::{
+    AccountCode, KeptApart, Merged, PhoneHistory, ProviderHistory, Reading, SyncDay, SyncKey, merge,
+};
+use tokenmon_core::{Clock, ManualClock, ProviderId};
+
+/// July 2026, UTC.
+fn at(day: u32, hour: u32) -> DateTime<Utc> {
+    Utc.with_ymd_and_hms(2026, 7, day, hour, 0, 0)
+        .single()
+        .expect("a real instant")
+}
+
+fn date(day: u32) -> NaiveDate {
+    NaiveDate::from_ymd_opt(2026, 7, day).expect("a real date")
+}
+
+fn clock() -> Arc<dyn Clock> {
+    Arc::new(ManualClock::new(at(20, 12)))
+}
+
+fn account(name: &str) -> Option<AccountCode> {
+    SyncKey::from_bytes(&[1; 32])
+        .expect("32 bytes")
+        .account_code(ProviderId::Claude, name)
+}
+
+/// A reading of the week, resetting on the 17th, and of the five hours.
+fn reading(day: u32, hour: u32, week: f64, hours: f64) -> Reading {
+    let reset = if at(day, hour) < at(17, 9) { 17 } else { 24 };
+    Reading {
+        at: at(day, hour),
+        day_percent: week,
+        resets_at: Some(at(reset, 9)),
+        hour_percent: Some(hours),
+    }
+}
+
+fn sync_day(day: u32, used: f64, hour: usize) -> SyncDay {
+    let mut hours = [0.0; 24];
+    hours[hour] = used;
+    SyncDay {
+        date: date(day),
+        used,
+        hours,
+    }
+}
+
+/// The Mac read 40% of the week at 14:00 on the 15th, then slept.
+fn mac() -> ProviderHistory {
+    ProviderHistory {
+        provider: ProviderId::Claude,
+        account: account("org"),
+        last: reading(15, 14, 40.0, 20.0),
+        days: vec![sync_day(14, 8.0, 10), sync_day(15, 10.0, 9)],
+    }
+}
+
+fn joined(days: &[(u32, f64)], readings: &[Reading]) -> Merged {
+    let days: BTreeMap<_, _> = days.iter().map(|&(d, used)| (date(d), used)).collect();
+    let phone = PhoneHistory {
+        account: account("org"),
+        days: &days,
+        readings,
+    };
+    merge(&mac(), Some(phone), 7, &clock()).expect("one account")
+}
+
+fn days_of(merged: &Merged) -> Vec<(u32, f64)> {
+    use chrono::Datelike as _;
+    merged
+        .days
+        .iter()
+        .map(|(d, used)| (d.day(), *used))
+        .collect()
+}
+
+/// The phone counts on from the Mac's last reading: earlier readings of its own
+/// add nothing, and later ones add only what the Mac did not see.
+#[test]
+fn a_mac_asleep_from_midday_is_continued_not_added_to() {
+    let merged = joined(
+        &[(15, 9.0)],
+        &[reading(15, 13, 39.0, 18.0), reading(15, 18, 47.0, 35.0)],
+    );
+    assert_eq!(days_of(&merged), [(14, 8.0), (15, 17.0)]);
+    let hours = merged.hours[&date(15)];
+    assert_eq!((hours[9], hours[18]), (10.0, 15.0));
+    assert_eq!(hours.iter().sum::<f64>(), 25.0);
+}
+
+/// Use after midnight is booked on the next day, days and hours alike.
+#[test]
+fn a_phone_reading_the_next_morning_starts_a_new_day() {
+    let merged = joined(&[], &[reading(16, 8, 52.0, 30.0)]);
+    assert_eq!(days_of(&merged), [(14, 8.0), (15, 10.0), (16, 12.0)]);
+    assert_eq!(merged.hours[&date(16)][8], 10.0);
+    assert_eq!(merged.hours[&date(15)][9], 10.0);
+}
+
+/// A weekly reset between the two readings counts the new week from zero, as
+/// the desktop's own store does.
+#[test]
+fn a_reset_between_the_readings_counts_the_new_week() {
+    let merged = joined(&[], &[reading(17, 11, 5.0, 5.0)]);
+    assert_eq!(days_of(&merged), [(14, 8.0), (15, 10.0), (17, 5.0)]);
+}
+
+/// After a day without any reading the hours have no baseline, so the first
+/// reading counts no hour; the day counter still carries over.
+#[test]
+fn hours_restart_after_a_day_unread() {
+    let merged = joined(
+        &[],
+        &[reading(17, 1, 44.0, 40.0), reading(17, 2, 45.0, 46.0)],
+    );
+    let hours = merged.hours[&date(17)];
+    assert_eq!((hours[1], hours[2]), (0.0, 6.0));
+}
+
+/// Days before the Mac's first stay the phone's; from then on the Mac's count.
+#[test]
+fn older_days_stay_the_phones() {
+    let merged = joined(&[(1, 3.0), (14, 99.0), (15, 99.0)], &[]);
+    assert_eq!(days_of(&merged), [(1, 3.0), (14, 8.0), (15, 10.0)]);
+}
+
+/// The result is worked out from the file and the whole log each time, so a
+/// file that arrives late, or twice, gives the same days.
+#[test]
+fn a_late_or_repeated_file_gives_the_same_days() {
+    let log = [
+        reading(15, 18, 47.0, 35.0),
+        reading(16, 8, 52.0, 10.0),
+        reading(16, 20, 60.0, 30.0),
+    ];
+    let first = joined(&[], &log);
+    assert_eq!(joined(&[], &log), first);
+    assert_eq!(days_of(&first), [(14, 8.0), (15, 17.0), (16, 13.0)]);
+}
+
+/// The histories are joined only when both name one account.
+#[test]
+fn another_or_unknown_account_is_kept_apart() {
+    let days = BTreeMap::new();
+    let phone = |account| PhoneHistory {
+        account,
+        days: &days,
+        readings: &[],
+    };
+    let with = |mac: &ProviderHistory, theirs| merge(mac, Some(phone(theirs)), 7, &clock());
+    assert_eq!(with(&mac(), account("other")), Err(KeptApart::OtherAccount));
+    assert_eq!(with(&mac(), None), Err(KeptApart::UnknownAccount));
+    let nameless = ProviderHistory {
+        account: None,
+        ..mac()
+    };
+    assert_eq!(with(&nameless, None), Err(KeptApart::UnknownAccount));
+}
+
+/// A provider the phone is not signed in to is drawn from the Mac alone.
+#[test]
+fn a_mac_only_provider_keeps_the_macs_days() {
+    let merged = merge(&mac(), None, 7, &clock()).expect("nothing to compare");
+    assert_eq!(days_of(&merged), [(14, 8.0), (15, 10.0)]);
+    assert_eq!(merged.hours.len(), 2);
+}

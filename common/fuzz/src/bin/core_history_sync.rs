@@ -1,12 +1,17 @@
-//! Fuzzes the reader of the file a Mac hands to its phone.
+//! Fuzzes the reader of the file a Mac hands to its phone, and the join.
 //!
 //! Invariants: opening any bytes returns, never panics; a history that decodes
-//! seals and opens to an equal one.
+//! seals and opens to an equal one; joining any decoded history with the
+//! phone's readings returns.
 #![no_main]
+
+use std::collections::BTreeMap;
+use std::sync::Arc;
 
 use chrono::{TimeZone as _, Utc};
 use libfuzzer_sys::fuzz_target;
-use tokenmon_core::history_sync::{SyncKey, decode_history, open, seal};
+use tokenmon_core::history_sync::{PhoneHistory, SyncKey, decode_history, merge, open, seal};
+use tokenmon_core::{Clock, ManualClock};
 
 fuzz_target!(|data: &[u8]| {
     let key = SyncKey::from_bytes(&[7; 32]).expect("32 bytes");
@@ -18,4 +23,17 @@ fuzz_target!(|data: &[u8]| {
     let file = seal(&history, &key).expect("a decoded history seals");
     let written = history.written_at;
     assert_eq!(open(&file, &key, written, None), Ok(history.clone()));
+
+    let clock: Arc<dyn Clock> = Arc::new(ManualClock::new(now));
+    let days = BTreeMap::new();
+    let readings: Vec<_> = history.providers.iter().map(|p| p.last).collect();
+    for mac in &history.providers {
+        let phone = PhoneHistory {
+            account: mac.account,
+            days: &days,
+            readings: &readings,
+        };
+        let _ = merge(mac, Some(phone), 7, &clock);
+        let _ = merge(mac, None, 7, &clock);
+    }
 });

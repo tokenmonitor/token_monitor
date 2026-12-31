@@ -1,13 +1,16 @@
-//! Usage history a Mac hands to its phone: the sealed file the Mac writes.
+//! Usage history a Mac hands to its phone: the sealed file the Mac writes,
+//! and how the phone joins it to its own readings.
 //!
 //! The file holds percentages, times and account codes. It holds no token,
 //! name or address.
 
 mod file;
 mod key;
+mod merge;
 
 pub use file::{
     CLOCK_SKEW_SECS, FORMAT_VERSION, MAX_DAYS, MAX_FILE_BYTES, OpenError, ProviderHistory, Reading,
     SealError, SyncDay, SyncHistory, decode_history, open, seal,
 };
 pub use key::{AccountCode, KEY_BYTES, KeyError, SyncKey};
+pub use merge::{KeptApart, Merged, PhoneHistory, merge};
