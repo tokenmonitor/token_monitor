@@ -65,12 +65,13 @@ struct PlanView: View {
         let weekEnded = limits.contains {
             $0.weekly && ResetCaption.hasReset($0.resetsAt, now: now)
         }
+        // The breakdown goes above the budget, as on the Mac.
+        if let breakdown = state.breakdown, !weekEnded {
+            BreakdownCard(breakdown: breakdown)
+        }
         if !weekEnded {
             DailyBudgetCard(model: model, state: state)
                 .id(state.plan)
-        }
-        if let breakdown = state.breakdown, !weekEnded {
-            BreakdownCard(breakdown: breakdown)
         }
     }
 
