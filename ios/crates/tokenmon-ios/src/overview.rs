@@ -6,7 +6,8 @@ use tokenmon_core::{ProviderId, Srgb};
 use tokenmon_viewmodel::panels::common::{PanelContext, geometry};
 use tokenmon_viewmodel::panels::insights::{ResetInput, ResetWindow, next_resets};
 use tokenmon_viewmodel::panels::overview::{
-    CardDetail, HourActivityInput, HourSeries, OverviewCardInput, build_card, build_hourly_chart,
+    CardDetail, HourActivityInput, HourColumnVm, HourSeries, OverviewCardInput, build_card,
+    build_hourly_chart,
 };
 
 use crate::plan::{Plan, PlanState};
@@ -51,8 +52,9 @@ pub struct Card {
     pub title: String,
     /// What the figure covers, e.g. `— Weekly`.
     pub meta: String,
-    /// `N% Used`.
-    pub used_text: String,
+    /// The share used, as text; `None` while there are no figures, and then
+    /// no bar is drawn.
+    pub used_text: Option<String>,
     /// Fill of the bar, from 0 to 1.
     pub fraction: f64,
     /// The reset line.
@@ -153,7 +155,7 @@ fn card(source: Source, input: &OverviewCardInput, ctx: &PanelContext) -> Card {
         source,
         title: vm.title,
         meta: tokenmon_core::i18n::tr(vm.meta).into_owned(),
-        used_text: vm.used_text,
+        used_text: input.has_snapshot.then_some(vm.used_text),
         fraction: vm.fraction,
         caption: vm.caption,
         sign_in: vm.sign_in.map(|(label, _)| label),
@@ -246,12 +248,18 @@ pub(crate) fn overview(
         .collect();
     let plans: Vec<PlanState> = states.iter().map(|(state, _)| state.clone()).collect();
     let chart = build_hourly_chart(&hour_inputs(series), true);
+    let labelled = |c: &HourColumnVm| c.axis_label.is_some();
+    let ends = [
+        chart.columns.iter().position(labelled),
+        chart.columns.iter().rposition(labelled),
+    ];
     Overview {
         cards,
         hours: chart
             .columns
             .into_iter()
-            .map(|c| Hour {
+            .enumerate()
+            .map(|(index, c)| Hour {
                 hour: c.hour,
                 segments: c
                     .segments
@@ -261,7 +269,14 @@ pub(crate) fn overview(
                         color: s.color.into(),
                     })
                     .collect(),
-                label: c.axis_label,
+                // The ends of the axis say which half of the day they are in.
+                label: c.axis_label.map(|label| {
+                    if !ends.contains(&Some(index)) {
+                        return label;
+                    }
+                    let half = if c.hour < 12 { "am" } else { "pm" };
+                    format!("{label}{half}")
+                }),
                 help: c.tooltip,
             })
             .collect(),

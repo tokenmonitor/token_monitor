@@ -9,6 +9,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use chrono::{DateTime, TimeZone as _, Utc};
 use tempfile::TempDir;
+use tokenmon_core::usage::Calendar;
 use tokenmon_core::{BoxFuture, Clock, ProviderError, ProviderErrorContext, SystemClock};
 use tokenmon_ios::{
     Cookie, Fetchers, Plan, PlanState, SecretStorage, SignIn, SignInEffect, SignInEvent,
@@ -22,6 +23,7 @@ use tokenmon_provider_grok::poller::GrokFetch;
 use tokenmon_provider_openrouter::{
     CostEstimator, Endpoint, EndpointFetcher, OpenRouterUsageClient,
 };
+use tokenmon_viewmodel::panels::common::PanelContext;
 
 /// A secret value that must never leave the Keychain.
 pub const SECRET: &str = "fixture-session-value";
@@ -62,6 +64,16 @@ pub fn reset_at() -> DateTime<Utc> {
     Utc.with_ymd_and_hms(2030, 1, 4, 9, 0, 0)
         .single()
         .expect("a valid date")
+}
+
+/// The reset words the desktop draws under a window that ends at
+/// [`reset_at`], with this share of it used.
+pub fn desktop_caption(used_percent: f64) -> Option<String> {
+    let ctx = PanelContext {
+        now: SystemClock.now(),
+        calendar: Calendar::local(&SystemClock),
+    };
+    ctx.limit_reset_caption(Some(reset_at()), used_percent)
 }
 
 fn claude_window(used_percent: f64) -> ClaudeUsageWindow {

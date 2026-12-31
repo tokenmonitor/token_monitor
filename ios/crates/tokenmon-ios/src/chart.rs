@@ -3,7 +3,7 @@
 
 use chrono::NaiveDate;
 use tokenmon_viewmodel::panels::common::{
-    DailyBudgetInput, DailyBudgetVm, DayBarVm, FooterTone, PourTone, geometry,
+    DailyBudgetInput, DailyBudgetVm, DayBarVm, FooterTone, PourTone, geometry, grok_range_label,
 };
 
 /// The color of a figure that says how things stand.
@@ -117,6 +117,11 @@ pub(crate) fn chart(
     vm: DailyBudgetVm,
     was_read: impl Fn(NaiveDate) -> bool,
 ) -> DailyChart {
+    // One form of the dates on a phone, short enough for one line.
+    let range = match (input.days.first(), input.days.last()) {
+        (Some(first), Some(last)) => grok_range_label(first.date, last.date),
+        _ => vm.range_label,
+    };
     let columns = vm
         .bars
         .into_iter()
@@ -126,7 +131,7 @@ pub(crate) fn chart(
     DailyChart {
         title: vm.title,
         allowance: vm.allowance_text,
-        range: vm.range_label,
+        range,
         columns,
         footer: vm.footer,
         tone: vm.footer_tone.map(|t| match t {

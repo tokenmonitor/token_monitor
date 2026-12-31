@@ -124,7 +124,7 @@ async fn a_saved_key_shows_its_credits() {
         .iter()
         .find(|c| c.source == Source::OpenRouter)
         .expect("a card");
-    assert_eq!(card.used_text, "25% Used");
+    assert_eq!(card.used_text.as_deref(), Some("25% Used"));
     assert_eq!(card.caption.as_deref(), Some("$75.00 of credits left"));
     let listed = overview
         .resets

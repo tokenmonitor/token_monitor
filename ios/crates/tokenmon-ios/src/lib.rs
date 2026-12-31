@@ -28,7 +28,7 @@ pub use alerts::{Alert, AlertSettings};
 pub use chart::{Column, DailyChart, Poured, Tone};
 pub use openrouter::{KeyError, KeyStat, ModelLine, OpenRouterPage};
 pub use overview::{Card, Hour, Legend, Overview, Reset, Rgba, Segment, Source};
-pub use plan::{Limit, Plan, PlanState, Share};
+pub use plan::{BarPart, Breakdown, Limit, Plan, PlanState, ResetsPill, Share};
 pub use secrets::{SecretStorage, StorageError};
 pub use sign_in::{
     Cookie, NavigationDecision, SignIn, SignInEffect, SignInEvent, SignInTimer, SignInView,

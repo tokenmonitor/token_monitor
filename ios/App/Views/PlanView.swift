@@ -27,9 +27,7 @@ struct PlanView: View {
             Text(state.plan.kind.name)
                 .font(.title2.bold())
             if let planName = state.planName {
-                Text(planName)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                Pill(text: planName)
             }
             Spacer()
             if model.isRefreshing {
@@ -58,7 +56,11 @@ struct PlanView: View {
 
     @ViewBuilder
     private func windows(at now: Date) -> some View {
-        VStack(spacing: 0) {
+        VStack(alignment: .leading, spacing: 0) {
+            if let title = state.poolTitle {
+                CardTitle(title)
+                    .padding([.horizontal, .top], 16)
+            }
             ForEach(state.limits, id: \.label) { limit in
                 LimitRow(limit: limit, accent: state.plan.kind.barColor, now: now)
             }
@@ -72,37 +74,31 @@ struct PlanView: View {
             DailyBudgetCard(model: model, state: state)
                 .id(state.plan)
         }
-        if !state.breakdown.isEmpty, !weekEnded {
-            breakdown
+        if let breakdown = state.breakdown, !weekEnded {
+            BreakdownCard(breakdown: breakdown)
         }
-    }
-
-    private var breakdown: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Usage breakdown")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.secondary)
-            ForEach(state.breakdown, id: \.name) { share in
-                LabeledContent(share.name) {
-                    Text("\(share.percent, format: .number.precision(.fractionLength(0)))%")
-                        .monospacedDigit()
-                }
-            }
-        }
-        .padding(16)
-        .card()
     }
 
     private var footer: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if let updatedAt = state.updatedAt {
-                let date = Date(timeIntervalSince1970: TimeInterval(updatedAt))
-                Text("Updated \(date, format: .relative(presentation: .named))")
+            if let resets = state.resets {
+                ResetsAvailablePill(resets: resets)
             }
-            if let email = state.email {
-                Text(email)
+            HStack(alignment: .bottom, spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
+                    if let updatedAt = state.updatedAt {
+                        let date = Date(timeIntervalSince1970: TimeInterval(updatedAt))
+                        Text("Updated \(date, format: .relative(presentation: .named))")
+                    }
+                    if let email = state.email {
+                        Text(email)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                    }
+                }
+                Spacer(minLength: 0)
+                SignOutButton { model.signOut(state.plan) }
             }
-            Button("Sign Out", role: .destructive) { model.signOut(state.plan) }
         }
         .font(.footnote)
         .foregroundStyle(.secondary)
@@ -135,7 +131,7 @@ private struct LimitRow: View {
     }
 
     private var caption: String? {
-        hasReset ? "Reset. Pull down to update." : ResetCaption.text(for: limit.resetsAt, now: now)
+        hasReset ? "Reset. Pull down to update." : limit.caption
     }
 
     var body: some View {
@@ -146,6 +142,7 @@ private struct LimitRow: View {
                 Spacer()
                 if !hasReset {
                     Text("\(limit.usedPercent, format: .number.precision(.fractionLength(0)))% Used")
+                        .fontWeight(.semibold)
                         .monospacedDigit()
                 }
             }

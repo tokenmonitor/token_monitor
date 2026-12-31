@@ -88,6 +88,7 @@ async fn days_never_read_are_blank() {
     // Saturday to Tuesday were not read; Wednesday was.
     assert_eq!(used(&chart), [None, None, None, None, Some("0%")]);
     // A tap names every day, and says nothing of one never read.
+    assert_eq!(chart.range, "Mar 7 \u{2013} Mar 13");
     assert_eq!(chart.columns[0].title, "Saturday, Mar 7");
     assert_eq!(chart.columns[0].detail, None);
     assert!(chart.columns[4].detail.is_some(), "today has a detail");

@@ -2,6 +2,8 @@
 
 use tokenmon_core::ProviderId;
 
+use crate::overview::Rgba;
+
 /// A plan the app can sign in to.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, uniffi::Enum)]
 pub enum Plan {
@@ -36,6 +38,8 @@ pub struct Limit {
     pub used_percent: f64,
     /// When the window resets, as Unix seconds.
     pub resets_at: Option<i64>,
+    /// The reset in the desktop's words.
+    pub caption: Option<String>,
     /// The window that spans the week, which the widget shows.
     pub weekly: bool,
     /// A window of a day or less, which Next resets lists as the five-hour
@@ -43,13 +47,48 @@ pub struct Limit {
     pub short: bool,
 }
 
-/// One product's part of a shared pool.
+/// One product's entry under the breakdown bar.
 #[derive(Debug, Clone, PartialEq, uniffi::Record)]
 pub struct Share {
     /// The product's name (`Chat`, `Build`).
     pub name: String,
-    /// Its part of the pool, in percent.
-    pub percent: f64,
+    /// Its part of the pool, as text (`21%`).
+    pub value: String,
+    /// Its color.
+    pub color: Rgba,
+}
+
+/// One stretch of the breakdown bar.
+#[derive(Debug, Clone, Copy, PartialEq, uniffi::Record)]
+pub struct BarPart {
+    /// Its share of the bar's width, from 0 to 1.
+    pub fraction: f64,
+    /// Its product's color; `None` for the unused rest.
+    pub color: Option<Rgba>,
+}
+
+/// What used the pool: one bar split by product, then the legend.
+#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+pub struct Breakdown {
+    /// The bar, left to right.
+    pub bar: Vec<BarPart>,
+    /// The products, most used first.
+    pub legend: Vec<Share>,
+}
+
+/// The "Resets available" pill of an account with saved limit resets.
+#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+pub struct ResetsPill {
+    /// `Resets available`.
+    pub label: String,
+    /// How many.
+    pub count: String,
+    /// When the next one expires, if the provider says.
+    pub help: String,
+    /// The pill's tint.
+    pub accent: Rgba,
+    /// The next one expires within days.
+    pub expires_soon: bool,
 }
 
 /// What the app shows for one plan.
@@ -67,8 +106,12 @@ pub struct PlanState {
     pub plan_name: Option<String>,
     /// The windows of the last successful refresh.
     pub limits: Vec<Limit>,
-    /// What used the pool, most first, when the provider breaks it down.
-    pub breakdown: Vec<Share>,
+    /// The heading over the windows (`Usage Pool Weekly`), once fetched.
+    pub pool_title: Option<String>,
+    /// What used the pool, when the provider breaks it down.
+    pub breakdown: Option<Breakdown>,
+    /// The saved limit resets, when the account has any.
+    pub resets: Option<ResetsPill>,
     /// When that refresh ran, as Unix seconds.
     pub updated_at: Option<i64>,
     /// Why the last refresh or sign-in failed.

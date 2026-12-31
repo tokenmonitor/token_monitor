@@ -131,13 +131,13 @@ private struct ProviderCard: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Spacer()
-                if !hasReset {
-                    Text(card.usedText)
-                        .font(.subheadline)
+                if !hasReset, let used = card.usedText {
+                    Text(used)
+                        .font(.subheadline.weight(.semibold))
                         .monospacedDigit()
                 }
             }
-            if !hasReset {
+            if !hasReset, card.usedText != nil {
                 UsageBar(fraction: card.fraction, accent: card.source.kind.barColor)
             }
             if let caption = hasReset ? "Reset. Pull down to update." : card.caption {
@@ -192,7 +192,7 @@ private struct UsageTodayCard: View {
                     Theme.track.frame(height: 3)
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: 2))
+            .clipShape(RoundedRectangle(cornerRadius: 5))
             .frame(height: Self.height, alignment: .bottom)
             // Wider than its column, so it takes no room from the bars.
             Color.clear
@@ -227,7 +227,8 @@ private struct UsageTodayCard: View {
     }
 }
 
-private extension Color {
+extension Color {
+    /// A color from the bridge.
     init(_ color: Rgba) {
         self.init(.sRGB, red: color.red, green: color.green, blue: color.blue, opacity: color.alpha)
     }

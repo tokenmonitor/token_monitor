@@ -20,15 +20,13 @@ struct SettingsView: View {
                     .padding(.top, 16)
                 AccountList(dashboard: model.dashboard) { state in
                     if state.signedIn {
-                        Button("Sign Out", role: .destructive) { model.signOut(state.plan) }
-                            .font(.subheadline.weight(.semibold))
+                        SignOutButton { model.signOut(state.plan) }
                     } else {
                         SignInButton(model: model, plan: state.plan)
                     }
                 } key: {
                     if model.openRouter().keySaved {
-                        Button("Sign Out", role: .destructive) { model.removeKey() }
-                            .font(.subheadline.weight(.semibold))
+                        SignOutButton { model.removeKey() }
                     } else {
                         AddKeyButton { addingKey = true }
                     }

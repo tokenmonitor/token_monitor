@@ -10,7 +10,7 @@ use tokenmon_core::settings::{AppSettings, SettingsFile, THRESHOLD_RANGE};
 use tokenmon_core::storage::{
     DailyQuotaDeltaStore, FileBackedStringStore, HourlyDeltaActivityStore, TextStore,
 };
-use tokenmon_core::usage::{Calendar, WeekOffset};
+use tokenmon_core::usage::{Calendar, SavedResets, UsagePool, WeekOffset};
 use tokenmon_core::{
     AuthSession, Clock, CookieAuthSession, CredentialStore, ProviderAuthSession,
     ProviderErrorContext, ProviderId, ProviderUsagePoller, SystemClock,
@@ -26,26 +26,29 @@ use tokenmon_provider_claude::poller::{
 use tokenmon_provider_grok::client::{LiveGrokFetch, ReqwestTransport};
 use tokenmon_provider_grok::history::{FileBacking, GrokHistoryStore};
 use tokenmon_provider_grok::hourly::GrokHourly;
-use tokenmon_provider_grok::models::ProductCatalog;
+use tokenmon_provider_grok::models::{ProductCatalog, ProductUsage};
 use tokenmon_provider_grok::poller::{GrokFetch, GrokUsagePoller};
 use tokenmon_signin_config::{auth_config_of, sign_in_config};
 use tokenmon_viewmodel::daily::{
     ChartContext, cycle_input, daily_input, grok_week_input, noun_for,
 };
-use tokenmon_viewmodel::panels::common::{PanelContext, build_daily_budget};
+use tokenmon_viewmodel::kit::breakdown::{BreakdownItem, build_card};
+use tokenmon_viewmodel::panels::common::{
+    PanelContext, SavedResetsVm, build_daily_budget, geometry,
+};
 use tokenmon_viewmodel::panels::insights::SHORT_WINDOW_SECONDS;
 use tokenmon_viewmodel::panels::overview::HourSeries;
 use tokio::runtime::Runtime;
 
 use tokenmon_provider_openrouter::client::DEFAULT_BASE_URL as ROUTER_BASE_URL;
 use tokenmon_provider_openrouter::{ClientFactory, OpenRouterUsageClient, ReqwestFetcher};
-use tokenmon_viewmodel::panels::providers::ZenEstimator;
+use tokenmon_viewmodel::panels::providers::{ZenEstimator, product_color};
 
 use crate::alerts::{Alert, AlertSettings};
 use crate::chart::{self, DailyChart};
 use crate::openrouter::{KeyError, OpenRouter, OpenRouterPage};
 use crate::overview::{self, Overview, Source};
-use crate::plan::{Limit, Plan, PlanState, Share};
+use crate::plan::{BarPart, Breakdown, Limit, Plan, PlanState, ResetsPill, Share};
 use crate::readings::{ForgetOnNewAccount, Readings};
 use crate::secrets::{KeychainVault, SecretStorage};
 use crate::sign_in::SignIn;
@@ -71,20 +74,63 @@ impl SetupError {
     }
 }
 
-/// The products that used Grok's pool, as the desktop's breakdown lists them
-/// with every product shown.
-fn shares(products: &[tokenmon_provider_grok::models::ProductUsage]) -> Vec<Share> {
+/// The breakdown bar and legend of the pool's products, laid out as the
+/// desktop does.
+fn breakdown_of(products: &[ProductUsage]) -> Option<Breakdown> {
     let all = ProductCatalog::KNOWN_IDS
         .iter()
         .map(|id| (*id).to_owned())
         .collect();
-    ProductCatalog::breakdown_products(products, &all)
+    let items: Vec<BreakdownItem> = ProductCatalog::breakdown_products(products, &all)
         .into_iter()
-        .map(|p| Share {
-            name: ProductCatalog::short_name(&p.id),
-            percent: p.percent_of_pool,
+        .map(|p| BreakdownItem {
+            id: ProductCatalog::short_name(&p.id),
+            label: ProductCatalog::short_name(&p.id),
+            color: product_color(&p),
+            amount: p.percent_of_pool,
+            value_text: None,
         })
-        .collect()
+        .collect();
+    if items.is_empty() {
+        return None;
+    }
+    let card = build_card(&items, geometry::CARD_INNER_WIDTH);
+    let width: f64 = card.segments.iter().map(|s| s.width).sum();
+    Some(Breakdown {
+        bar: card
+            .segments
+            .iter()
+            .map(|s| BarPart {
+                fraction: s.width / width,
+                color: (!s.remainder).then(|| s.color.into()),
+            })
+            .collect(),
+        legend: card
+            .chips
+            .into_iter()
+            .map(|c| Share {
+                name: c.name,
+                value: c.value_text,
+                color: c.color.into(),
+            })
+            .collect(),
+    })
+}
+
+/// The "Resets available" pill for `saved`.
+fn pill(saved: SavedResets, provider: ProviderId, ctx: &PanelContext) -> ResetsPill {
+    let vm = SavedResetsVm::new(&saved, provider, ctx);
+    ResetsPill {
+        label: tokenmon_core::i18n::tr(vm.label).into_owned(),
+        count: vm.count_text,
+        help: vm.help,
+        accent: vm.accent.into(),
+        expires_soon: vm.expires_soon,
+    }
+}
+
+fn pool_title(pool: UsagePool) -> String {
+    tokenmon_core::tr!("Usage Pool {}", pool.localized_name())
 }
 
 /// Every plan's state, and why the widget's copy could not be written.
@@ -349,16 +395,21 @@ impl TokenMon {
 
     fn state(&self, plan: Plan) -> PlanState {
         let session = self.session(plan).state();
-        let mut breakdown = Vec::new();
-        let (plan_name, limits, updated_at, error) = match plan {
+        let mut breakdown = None;
+        let mut pool = None;
+        let mut saved = None;
+        let (plan_name, mut limits, updated_at, error) = match plan {
             Plan::Claude => {
                 let snapshot = self.claude.snapshot();
+                pool = snapshot.as_ref().map(|s| pool_title(s.usage_pool()));
+                saved = snapshot.as_ref().and_then(|s| s.saved_resets);
                 let limits = snapshot.as_ref().map_or_else(Vec::new, |s| {
                     let window =
                         |w: &tokenmon_provider_claude::ClaudeUsageWindow, label, weekly| Limit {
                             label,
                             used_percent: w.used_percent,
                             resets_at: w.resets_at.map(|t| t.timestamp()),
+                            caption: None,
                             weekly,
                             short: !weekly,
                         };
@@ -381,6 +432,8 @@ impl TokenMon {
             }
             Plan::ChatGpt => {
                 let snapshot = self.chatgpt.snapshot();
+                pool = snapshot.as_ref().map(|s| pool_title(s.usage_pool()));
+                saved = snapshot.as_ref().and_then(|s| s.saved_resets);
                 let limits = snapshot.as_ref().map_or_else(Vec::new, |s| {
                     let weekly = s.weekly_window();
                     [
@@ -393,6 +446,7 @@ impl TokenMon {
                             label: w.label(&fallback),
                             used_percent: w.used_percent,
                             resets_at: w.resets_at.map(|t| t.timestamp()),
+                            caption: None,
                             weekly: weekly.is_some_and(|week| std::ptr::eq(week, w)),
                             short: w.window_seconds.is_some_and(|s| s <= SHORT_WINDOW_SECONDS),
                         })
@@ -415,12 +469,15 @@ impl TokenMon {
                         label: tokenmon_core::tr!("Weekly"),
                         used_percent: s.used_percent,
                         resets_at: s.resets_at.map(|t| t.timestamp()),
+                        caption: None,
                         weekly: true,
                         short: false,
                     }]
                 });
                 if let Some(s) = &snapshot {
-                    breakdown = shares(&s.products);
+                    breakdown = breakdown_of(&s.products);
+                    pool = Some(tokenmon_core::tr!("Usage Pool Weekly"));
+                    saved = self.grok.saved_resets();
                 }
                 (
                     None,
@@ -430,6 +487,16 @@ impl TokenMon {
                 )
             }
         };
+        let ctx = PanelContext {
+            now: self.clock.now(),
+            calendar: Calendar::local(self.clock.as_ref()),
+        };
+        for limit in &mut limits {
+            let at = limit
+                .resets_at
+                .and_then(|at| DateTime::from_timestamp(at, 0));
+            limit.caption = ctx.limit_reset_caption(at, limit.used_percent);
+        }
         PlanState {
             plan,
             on: self.is_on(plan.provider()),
@@ -437,7 +504,9 @@ impl TokenMon {
             email: session.account_email,
             plan_name,
             limits,
+            pool_title: pool,
             breakdown,
+            resets: saved.map(|r| pill(r, plan.provider(), &ctx)),
             updated_at,
             // Being signed out is a state the app draws, not a failure.
             error: if session.is_signed_in {

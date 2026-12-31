@@ -5,7 +5,7 @@ mod common;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use chrono::{DateTime, TimeZone as _, Utc};
-use common::{Phone, fetchers, sign_in};
+use common::{Phone, fetchers, sign_in, state_of};
 use tokenmon_core::{BoxFuture, Clock, ManualClock, ProviderError};
 use tokenmon_ios::{Fetchers, Plan, Source};
 use tokenmon_provider_chatgpt::client::Fetch;
@@ -44,6 +44,7 @@ async fn signed_out_cards_ask_for_a_sign_in() {
     let page = phone.open().overview();
     assert_eq!(page.cards.len(), 3);
     assert!(page.cards.iter().all(|c| c.sign_in.is_some()), "{page:?}");
+    assert!(page.cards.iter().all(|c| c.used_text.is_none()), "{page:?}");
     assert_eq!(page.resets, []);
     assert_eq!(page.hours, []);
     assert!(page.empty.is_some(), "the chart says why it is empty");
@@ -61,10 +62,13 @@ async fn a_signed_in_plan_has_its_figure_and_resets() {
     // The cards follow core's order: Grok, then Claude.
     let claude = &page.cards[1];
     assert_eq!(claude.source, Source::Plan { plan: Plan::Claude });
-    assert_eq!(claude.used_text, "62% Used");
+    assert_eq!(claude.used_text.as_deref(), Some("62% Used"));
     assert!((claude.fraction - 0.62).abs() < 1e-9);
     assert_eq!(claude.sign_in, None);
-    assert!(claude.caption.is_some(), "a reset line");
+    // The card and the plan's page word the reset alike.
+    let dashboard = app.dashboard();
+    let weekly = state_of(&dashboard.plans, Plan::Claude).headline();
+    assert_eq!(claude.caption, weekly.expect("a week").caption);
     let resets: Vec<_> = page.resets.iter().map(|r| (r.source, &*r.window)).collect();
     assert_eq!(
         resets,
@@ -100,6 +104,13 @@ async fn a_rise_between_reads_is_drawn_in_todays_hours() {
     assert_eq!(shown, ["Grok"]);
     let bars = page.hours.iter().filter(|h| !h.segments.is_empty()).count();
     assert_eq!(bars, 1);
+    let labels: Vec<&str> = page
+        .hours
+        .iter()
+        .filter_map(|h| h.label.as_deref())
+        .collect();
+    assert!(labels[0].ends_with("am"), "{labels:?}");
+    assert!(labels[labels.len() - 1].ends_with("pm"), "{labels:?}");
     app.sign_out(Plan::Grok);
     assert_eq!(app.overview().hours, []);
 }
