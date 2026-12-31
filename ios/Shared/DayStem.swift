@@ -4,6 +4,8 @@ import SwiftUI
 /// stem in `charts.slint`.
 enum DayStem {
     static let width: CGFloat = 12
+    /// The Mac's height, which a widget with more or less room departs from.
+    static let height: CGFloat = 68
     static let radius: CGFloat = 5
     /// The corners, which every fill in the stem has too.
     static let shape = RoundedRectangle(cornerRadius: radius)

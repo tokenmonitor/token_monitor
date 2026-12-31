@@ -9,9 +9,9 @@ struct TodayChart: View {
     /// The hours, unless the day they were read on has ended.
     var body: some View {
         if let today, !ResetCaption.hasReset(today.until, now: now), !today.hours.isEmpty {
-            VStack(alignment: .leading, spacing: 6) {
-                legend(today.legend)
+            VStack(alignment: .leading, spacing: 8) {
                 bars(today.hours)
+                legend(today.legend)
             }
         } else {
             WidgetMessage(text: message)
@@ -27,53 +27,44 @@ struct TodayChart: View {
     }
 
     private func legend(_ entries: [SharedSnapshot.Today.Entry]) -> some View {
-        HStack(spacing: 10) {
+        HStack(spacing: LegendMark.entryGap) {
             ForEach(entries, id: \.title) { item in
-                HStack(spacing: 4) {
-                    Circle().fill(item.color.color).frame(width: 7, height: 7)
+                HStack(spacing: LegendMark.textGap) {
+                    LegendMark(color: item.color.color)
                     Text(item.title)
                 }
             }
         }
-        .font(.system(size: 11))
+        .font(.system(size: 11, weight: .semibold))
         .foregroundStyle(.secondary)
         .lineLimit(1)
     }
 
     private func bars(_ hours: [SharedSnapshot.Today.Hour]) -> some View {
         let labelled = hours.indices.filter { hours[$0].label != nil }
-        return VStack(spacing: 3) {
+        return VStack(spacing: HourBar.labelGap) {
             GeometryReader { geometry in
-                HStack(alignment: .bottom, spacing: 3) {
+                HStack(alignment: .bottom, spacing: 0) {
                     ForEach(Array(hours.enumerated()), id: \.offset) { _, hour in
-                        VStack(spacing: 0) {
-                            ForEach(Array(hour.segments.enumerated().reversed()), id: \.offset) { _, part in
-                                Rectangle()
-                                    .fill(part.color.color)
-                                    .frame(height: geometry.size.height * part.height)
-                            }
-                        }
-                        .frame(maxWidth: .infinity, minHeight: 2, alignment: .bottom)
-                        .background(alignment: .bottom) {
-                            Rectangle().fill(Theme.track).frame(height: 2)
-                        }
-                        .clipShape(RoundedRectangle(cornerRadius: 2))
+                        HourBar(
+                            parts: hour.segments.map { ($0.height, $0.color.color) },
+                            chartHeight: geometry.size.height
+                        )
                     }
                 }
-                .frame(maxHeight: .infinity, alignment: .bottom)
             }
-            HStack(spacing: 3) {
+            HStack(spacing: 0) {
                 ForEach(Array(hours.enumerated()), id: \.offset) { index, hour in
                     // The first and last labels stay inside the chart.
                     let edge: Alignment = index == labelled.first
                         ? .leading
                         : index == labelled.last ? .trailing : .center
                     Color.clear
-                        .frame(height: 12)
+                        .frame(height: HourBar.labelHeight)
                         .overlay(alignment: edge) {
                             if let label = hour.label {
                                 Text(label)
-                                    .font(.system(size: 9))
+                                    .font(HourBar.labelFont)
                                     .foregroundStyle(.secondary)
                                     .fixedSize()
                             }
@@ -99,7 +90,7 @@ struct TodayView: View {
 
     private func page(resets count: Int) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Today")
+            Text("Usage today")
                 .font(.system(size: 15, weight: .bold))
             TodayChart(today: entry.snapshot?.today, now: entry.date)
                 .frame(minHeight: 110, maxHeight: .infinity)
@@ -107,8 +98,8 @@ struct TodayView: View {
             if !coming.isEmpty {
                 Divider()
                 Text("Next resets")
-                    .font(.system(size: 12))
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: 11, weight: .semibold))
+                    .sectionHeading()
                 ForEach(Array(coming.enumerated()), id: \.offset) { _, next in
                     reset(next)
                 }

@@ -164,7 +164,7 @@ private struct DayColumn: View {
     let forecasting: Bool
     let selected: Bool
 
-    private static let height: CGFloat = 72
+    private static let height = DayStem.height
 
     private var projecting: Bool {
         forecasting && column.ahead

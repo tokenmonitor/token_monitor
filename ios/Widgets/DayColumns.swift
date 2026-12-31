@@ -7,7 +7,7 @@ struct DayColumns: View {
     let accent: Color
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: 6) {
+        HStack(alignment: .bottom, spacing: 0) {
             ForEach(days, id: \.weekday) { day in
                 column(day)
             }
@@ -37,7 +37,7 @@ struct DayColumns: View {
                 Text(day.weekday)
                     .foregroundStyle(.secondary)
             }
-            .font(.system(size: 10, weight: .semibold))
+            .font(.system(size: 11, weight: .semibold))
             .opacity(day.future ? 0.5 : 1)
         }
         .frame(maxWidth: .infinity)

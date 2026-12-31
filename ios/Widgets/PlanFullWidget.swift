@@ -88,32 +88,20 @@ struct PlanFullView: View {
     }
 
     private func used(_ breakdown: SharedSnapshot.Breakdown, withShares: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: 8) {
             // The bar is the used part split by product, so it needs the name.
             Text("Usage breakdown")
-                .font(.system(size: 12, weight: .semibold))
-            GeometryReader { geometry in
-                HStack(spacing: 0) {
-                    ForEach(Array(breakdown.bar.enumerated()), id: \.offset) { _, part in
-                        Rectangle()
-                            .fill(part.color?.color ?? Theme.track)
-                            .frame(width: geometry.size.width * part.fraction)
-                    }
-                }
-            }
-            .frame(height: 8)
-            .clipShape(Capsule())
+                .font(.system(size: 11, weight: .semibold))
+                .sectionHeading()
+            SplitBar(parts: breakdown.bar.map { ($0.fraction, $0.color?.color) })
             if withShares {
-                HStack(spacing: 10) {
+                // A widget has one line, so the three largest.
+                HStack(spacing: ShareChip.chipGap) {
                     ForEach(Array(breakdown.legend.prefix(3).enumerated()), id: \.offset) { _, share in
-                        HStack(spacing: 4) {
-                            Circle().fill(share.color.color).frame(width: 7, height: 7)
-                            Text("\(share.name) \(share.value)")
-                        }
+                        ShareChip(color: share.color.color, name: share.name, value: share.value)
                     }
                 }
                 .font(.system(size: 11))
-                .foregroundStyle(.secondary)
                 .lineLimit(1)
             }
         }

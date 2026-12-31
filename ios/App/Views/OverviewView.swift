@@ -85,10 +85,8 @@ struct CardTitle: View {
 
     var body: some View {
         Text(text)
-            .textCase(.uppercase)
             .textStep(.small, weight: .semibold)
-            .tracking(1.4)
-            .foregroundStyle(.secondary)
+            .sectionHeading()
     }
 }
 
@@ -180,7 +178,7 @@ private struct UsageTodayCard: View {
     }
 
     private var chart: some View {
-        HStack(alignment: .bottom, spacing: 3) {
+        HStack(alignment: .bottom, spacing: 0) {
             ForEach(page.hours, id: \.hour) { hour in
                 column(hour)
             }
@@ -188,26 +186,18 @@ private struct UsageTodayCard: View {
     }
 
     private func column(_ hour: Hour) -> some View {
-        VStack(spacing: 4) {
-            // The first segment is the bottom one.
-            VStack(spacing: 0) {
-                ForEach(Array(hour.segments.enumerated().reversed()), id: \.offset) { _, segment in
-                    Color(segment.color)
-                        .frame(height: Self.height * segment.height)
-                }
-                if hour.segments.isEmpty {
-                    Theme.track.frame(height: 3)
-                }
-            }
-            .clipShape(RoundedRectangle(cornerRadius: 5))
-            .frame(height: Self.height, alignment: .bottom)
+        VStack(spacing: HourBar.labelGap) {
+            HourBar(
+                parts: hour.segments.map { ($0.height, Color($0.color)) },
+                chartHeight: Self.height
+            )
             // Wider than its column, so it takes no room from the bars.
             Color.clear
-                .frame(height: 12)
+                .frame(height: HourBar.labelHeight)
                 .overlay {
                     if let label = hour.label {
                         Text(label)
-                            .font(.system(size: 10))
+                            .font(HourBar.labelFont)
                             .foregroundStyle(.secondary)
                             .fixedSize()
                     }
@@ -220,14 +210,13 @@ private struct UsageTodayCard: View {
     }
 
     private var legend: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: LegendMark.entryGap) {
             ForEach(page.legend, id: \.title) { entry in
-                HStack(spacing: 5) {
-                    Circle()
-                        .fill(Color(entry.color))
-                        .frame(width: 7, height: 7)
+                HStack(spacing: LegendMark.textGap) {
+                    LegendMark(color: Color(entry.color))
                     Text(entry.title)
-                        .textStep(.small)
+                        .textStep(.small, weight: .semibold)
+                        .foregroundStyle(.secondary)
                 }
             }
         }

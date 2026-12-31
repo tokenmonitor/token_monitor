@@ -74,8 +74,9 @@ struct EverythingView: View {
     /// Today's hours in the room the rows leave.
     private var today: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Today")
-                .font(.system(size: 12, weight: .semibold))
+            Text("Usage today")
+                .font(.system(size: 11, weight: .semibold))
+                .sectionHeading()
             TodayChart(today: entry.snapshot?.today, now: entry.date)
                 .frame(minHeight: 70, maxHeight: .infinity)
         }
