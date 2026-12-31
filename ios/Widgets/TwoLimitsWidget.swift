@@ -71,7 +71,7 @@ struct TwoLimitsWidget: Widget {
             TwoLimitsPlaced(entry: entry)
         }
         .configurationDisplayName("Two limits")
-        .description("A plan's short and weekly limits.")
+        .description("A plan's short and weekly limits. Touch and hold it to choose the plan.")
         .supportedFamilies([.systemSmall, .accessoryRectangular])
     }
 }

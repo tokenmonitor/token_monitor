@@ -82,7 +82,7 @@ struct OnePlanWidget: Widget {
             OnePlanPlaced(entry: entry)
         }
         .configurationDisplayName("One plan")
-        .description("How much of a plan's limit you have used.")
+        .description("How much of a plan's limit you have used. Touch and hold it to choose the plan.")
         .supportedFamilies([.systemSmall, .accessoryCircular, .accessoryInline])
     }
 }

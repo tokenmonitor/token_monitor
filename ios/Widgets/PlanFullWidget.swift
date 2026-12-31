@@ -122,7 +122,7 @@ struct PlanFullWidget: Widget {
             PlanFullView(entry: entry)
         }
         .configurationDisplayName("One plan in full")
-        .description("A plan's limits, its week by day and today's pace.")
+        .description("A plan's limits, its week by day and today's pace. Touch and hold it to choose the plan.")
         .supportedFamilies([.systemLarge])
     }
 }

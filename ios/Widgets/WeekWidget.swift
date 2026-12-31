@@ -37,7 +37,7 @@ struct WeekWidget: Widget {
             WeekView(entry: entry)
         }
         .configurationDisplayName("One plan by day")
-        .description("A plan's week, day by day.")
+        .description("A plan's week, day by day. Touch and hold it to choose the plan.")
         .supportedFamilies([.systemMedium])
     }
 }

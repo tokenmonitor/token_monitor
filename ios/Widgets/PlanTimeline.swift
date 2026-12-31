@@ -25,14 +25,37 @@ enum WidgetPlan: String, AppEnum, CaseIterable {
         case .grok: .grok
         }
     }
+
+    /// The plans a widget can be set to: those on and signed in, in the app's
+    /// order, or all of them when there is none to go by.
+    static func offered(in snapshot: SharedSnapshot?) -> [WidgetPlan] {
+        let usable = (snapshot?.plans ?? [])
+            .filter { $0.signedIn && $0.off != true }
+            .compactMap { WidgetPlan(rawValue: $0.plan) }
+        return usable.isEmpty ? allCases : usable
+    }
+}
+
+/// The plan setting's list, read when a widget is edited.
+struct PlanOptions: DynamicOptionsProvider {
+    func results() async throws -> [WidgetPlan] {
+        WidgetPlan.offered(in: SharedSnapshot.read())
+    }
 }
 
 /// A widget's one setting. Placed widgets store it under this type's name.
 struct OnePlanIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Plan"
 
-    @Parameter(title: "Plan", default: .claude)
-    var plan: WidgetPlan
+    /// `nil` until one is chosen. It has no stored default, which iOS would
+    /// work out once and keep, so the widget follows the plans in use.
+    @Parameter(title: "Plan", optionsProvider: PlanOptions())
+    var plan: WidgetPlan?
+
+    /// The chosen plan, or the first one offered.
+    var shownPlan: WidgetPlan {
+        plan ?? WidgetPlan.offered(in: SharedSnapshot.read()).first ?? .claude
+    }
 }
 
 /// The snapshot as of one moment.
@@ -91,11 +114,11 @@ struct PlanProvider: AppIntentTimelineProvider {
     }
 
     func snapshot(for configuration: OnePlanIntent, in _: Context) async -> SnapshotEntry {
-        Timelines.entry(configuration.plan)
+        Timelines.entry(configuration.shownPlan)
     }
 
     func timeline(for configuration: OnePlanIntent, in _: Context) async -> Timeline<SnapshotEntry> {
-        Timelines.timeline(configuration.plan)
+        Timelines.timeline(configuration.shownPlan)
     }
 }
 

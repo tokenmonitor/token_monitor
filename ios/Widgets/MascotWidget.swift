@@ -70,7 +70,7 @@ struct MascotWidget: Widget {
             MascotView(entry: entry)
         }
         .configurationDisplayName("Keep going?")
-        .description("Whether your pace leaves room to carry on.")
+        .description("Whether your pace leaves room to carry on. Touch and hold it to choose the plan.")
         .supportedFamilies([.systemSmall])
     }
 }
