@@ -8,10 +8,14 @@
 
 mod common;
 
+use std::collections::BTreeMap;
+
 use chrono::{DateTime, Datelike, TimeDelta, Utc, Weekday};
 use common::{clock_at, clock_with_offset, utc};
 use tokenmon_provider_grok::calendar::{DayCalendar, LocalCalendar};
-use tokenmon_provider_grok::daily::{billing_period_week_bounds, preview, week};
+use tokenmon_provider_grok::daily::{
+    billing_period_week_bounds, preview, week, with_counted_growth,
+};
 use tokenmon_provider_grok::models::{
     DailyUsageDay, DailyUsageWeek, ProductUsage, WeeklyUsageSnapshot, synthesize_products,
 };
@@ -691,4 +695,61 @@ fn test_extreme_dates_do_not_panic() {
         &cal,
         DateTime::<Utc>::MAX_UTC,
     );
+}
+
+/// The growth counted for the day `at` falls on, keyed as the store keys it.
+fn counted(entries: &[(DateTime<Utc>, f64)]) -> BTreeMap<DateTime<Utc>, f64> {
+    entries
+        .iter()
+        .map(|(at, used)| {
+            let clock = clock_at(*at);
+            (LocalCalendar::new(clock.as_ref()).start_of_day(*at), *used)
+        })
+        .collect()
+}
+
+/// The first day of a history takes the growth counted for it, as one part.
+#[test]
+fn a_day_without_a_bar_takes_the_counted_growth() {
+    let now = utc(2026, 7, 11, 18, 0);
+    let reset = utc(2026, 7, 16, 18, 57);
+    let history = [snap(now, 31.0, Some(reset), &[("chat", 2.0)])];
+    let drawn = build_week(&history, 0, Some(reset), now).unwrap();
+    let w = with_counted_growth(drawn, &counted(&[(now, 2.0)]));
+    let day = day_on(&w, now).unwrap();
+    assert_eq!(day.segments.len(), 1);
+    assert_eq!(day.segments[0].product_id, "other");
+    assert_near(day.total_percent(), 2.0, 0.001);
+    assert!(w.has_daily_data);
+}
+
+/// Day two counts only its own use, and a bar the history draws is not touched.
+#[test]
+fn a_drawn_day_keeps_its_own_figure() {
+    let (first, second) = (utc(2026, 7, 11, 18, 0), utc(2026, 7, 12, 18, 0));
+    let reset = utc(2026, 7, 16, 18, 57);
+    let history = [
+        snap(first, 31.0, Some(reset), &[("chat", 31.0)]),
+        snap(second, 34.0, Some(reset), &[("chat", 34.0)]),
+    ];
+    let drawn = build_week(&history, 0, Some(reset), second).unwrap();
+    let w = with_counted_growth(drawn, &counted(&[(first, 2.0), (second, 9.0)]));
+    assert_near(day_on(&w, first).unwrap().total_percent(), 2.0, 0.001);
+    let day = day_on(&w, second).unwrap();
+    assert_near(day.total_percent(), 3.0, 0.001);
+    assert_eq!(day.segments[0].product_id, "chat");
+}
+
+/// Days a recalibration leaves out stay without a bar.
+#[test]
+fn a_day_before_a_recalibration_stays_empty() {
+    let (before, after) = (utc(2026, 7, 11, 18, 0), utc(2026, 7, 12, 18, 0));
+    let reset = utc(2026, 7, 16, 18, 57);
+    let history = [
+        snap(before, 40.0, Some(reset), &[("chat", 40.0)]),
+        snap(after, 10.0, Some(reset), &[("chat", 10.0)]),
+    ];
+    let drawn = build_week(&history, 0, Some(reset), after).unwrap();
+    let w = with_counted_growth(drawn, &counted(&[(before, 4.0)]));
+    assert!(day_on(&w, before).unwrap().segments.is_empty());
 }

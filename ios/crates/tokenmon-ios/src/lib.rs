@@ -14,6 +14,7 @@
 
 mod alerts;
 mod chart;
+pub mod grok_days;
 mod openrouter;
 mod overview;
 mod plan;

@@ -24,6 +24,7 @@ use tokenmon_provider_claude::poller::{
     ClaudePollerDeps, ClaudeUsagePoller, FetchUsageFn, no_code_usage,
 };
 use tokenmon_provider_grok::client::{LiveGrokFetch, ReqwestTransport};
+use tokenmon_provider_grok::daily::with_counted_growth;
 use tokenmon_provider_grok::history::{FileBacking, GrokHistoryStore};
 use tokenmon_provider_grok::hourly::GrokHourly;
 use tokenmon_provider_grok::models::{ProductCatalog, ProductUsage};
@@ -46,6 +47,7 @@ use tokenmon_viewmodel::panels::providers::{ZenEstimator, product_color};
 
 use crate::alerts::{Alert, AlertSettings};
 use crate::chart::{self, DailyChart};
+use crate::grok_days::GrokDays;
 use crate::openrouter::{KeyError, OpenRouter, OpenRouterPage};
 use crate::overview::{self, Overview, Source};
 use crate::plan::{BarPart, Breakdown, Limit, Plan, PlanState, ResetsPill, Share};
@@ -250,6 +252,7 @@ pub struct TokenMon {
     chatgpt: Arc<ChatGptPoller>,
     grok: Arc<GrokUsagePoller>,
     grok_hourly: Arc<GrokHourly>,
+    grok_days: Arc<GrokDays>,
     settings: Arc<AppSettings>,
     openrouter: Arc<OpenRouter>,
 }
@@ -337,6 +340,11 @@ impl TokenMon {
             ),
         });
         let grok_hourly = Arc::new(GrokHourly::open(Arc::clone(&text), clock));
+        let grok_days = Arc::new(GrokDays::open(
+            Arc::clone(&grok_hourly),
+            Arc::clone(&text),
+            Arc::clone(clock),
+        ));
         let grok = Arc::new(GrokUsagePoller::new(
             grok_session.clone(),
             GrokHistoryStore::open(
@@ -345,7 +353,7 @@ impl TokenMon {
             ),
             Arc::clone(clock),
             fetchers.grok,
-            Some(grok_hourly.clone()),
+            Some(grok_days.clone()),
         ));
         let (enabled, interval) = (Arc::clone(&settings), Arc::clone(&settings));
         let openrouter = Arc::new(OpenRouter::open(
@@ -376,6 +384,7 @@ impl TokenMon {
             chatgpt,
             grok,
             grok_hourly,
+            grok_days,
             settings,
             openrouter,
         }))
@@ -652,6 +661,7 @@ impl TokenMon {
                 let ctx = context(Some(snapshot.used_percent), snapshot.resets_at);
                 cycle_input(&ctx, |offset| {
                     let week = self.grok.week(i64::from(offset.get()))?;
+                    let week = with_counted_growth(week, &self.grok_days.spent_by_day());
                     grok_week_input(&week, &ctx)
                 })
             }
