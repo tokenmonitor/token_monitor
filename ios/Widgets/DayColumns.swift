@@ -28,7 +28,7 @@ struct DayColumns: View {
                 }
             }
             .frame(width: DayStem.width)
-            .frame(minHeight: 40)
+            .frame(minHeight: 40, maxHeight: 120)
             VStack(spacing: 1) {
                 Text(day.used ?? " ")
                     .monospacedDigit()

@@ -25,7 +25,7 @@ struct PlanFullView: View {
                 }
             } else {
                 VStack(alignment: .leading) {
-                    header(nil)
+                    header
                     WidgetMessage(text: status.message)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
@@ -36,17 +36,17 @@ struct PlanFullView: View {
 
     private func page(_ figures: SharedSnapshot.Figures, _ room: Room) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            header(figures.usedPercent)
+            header
             ForEach(figures.windows ?? [], id: \.label) { window in
                 limit(window, withReset: room.resets)
             }
             if room.breakdown, let breakdown = figures.breakdown {
                 used(breakdown, withShares: room.shares)
             }
+            // The room the bars leave is shared above and below them.
+            Spacer(minLength: 0)
             if let days = figures.days, !days.isEmpty {
                 DayColumns(days: days, accent: entry.plan.kind.barColor)
-                    .frame(maxHeight: .infinity)
-            } else {
                 Spacer(minLength: 0)
             }
             if let pace = figures.pace, !ResetCaption.hasReset(pace.until, now: entry.date) {
@@ -59,17 +59,11 @@ struct PlanFullView: View {
         }
     }
 
-    private func header(_ used: Double?) -> some View {
+    private var header: some View {
         HStack(spacing: 6) {
             PlanLogo(plan: entry.plan.kind, size: 16)
             Text(entry.plan.kind.name)
                 .font(.system(size: 15, weight: .bold))
-            Spacer(minLength: 8)
-            if let used {
-                Text("\(percentText(used)) used")
-                    .font(.system(size: 13, weight: .semibold))
-                    .monospacedDigit()
-            }
         }
     }
 
@@ -95,6 +89,9 @@ struct PlanFullView: View {
 
     private func used(_ breakdown: SharedSnapshot.Breakdown, withShares: Bool) -> some View {
         VStack(alignment: .leading, spacing: 5) {
+            // The bar is the used part split by product, so it needs the name.
+            Text("Usage breakdown")
+                .font(.system(size: 12, weight: .semibold))
             GeometryReader { geometry in
                 HStack(spacing: 0) {
                     ForEach(Array(breakdown.bar.enumerated()), id: \.offset) { _, part in
