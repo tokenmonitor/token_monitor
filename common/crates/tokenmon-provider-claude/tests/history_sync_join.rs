@@ -204,6 +204,7 @@ async fn the_join_counts_as_the_mac_alone_would() {
                 })
                 .collect(),
             models: None,
+            pooled: false,
         };
         let phone = PhoneHistory {
             account,

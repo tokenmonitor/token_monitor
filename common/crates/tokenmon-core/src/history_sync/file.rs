@@ -162,6 +162,9 @@ pub struct ProviderHistory {
     pub provider: ProviderId,
     /// The account they belong to, where the provider names it.
     pub account: Option<AccountCode>,
+    /// The figures are the shared Grok pool's, read from Grok Bot: they are
+    /// fractions, and count as Grok Bot's do. Grok's only.
+    pub pooled: bool,
     /// The mark of the Mac's sign-in.
     pub sign_in: SignInMark,
     /// The last reading behind the days.
@@ -338,6 +341,7 @@ fn within_limits(history: &SyncHistory) -> bool {
             && p.models
                 .as_ref()
                 .is_none_or(|m| p.provider == ProviderId::Claude && m.within_limits())
+            && (!p.pooled || p.provider == ProviderId::Grok)
     });
     let mut spenders = BTreeSet::new();
     providers_fit

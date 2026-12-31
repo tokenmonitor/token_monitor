@@ -112,6 +112,7 @@ fn joined(all: &[Read], seen: usize) -> Merged {
             })
             .collect(),
         models: None,
+        pooled: false,
     };
     let log: Vec<Reading> = all.iter().map(reading).collect();
     let phone = PhoneHistory {

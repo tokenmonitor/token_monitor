@@ -22,7 +22,8 @@ use super::key::AccountCode;
 use crate::clock::Clock;
 use crate::provider::ProviderId;
 use crate::storage::{
-    DailyQuotaDeltaStore, HourlyDeltaActivityStore, QuotaWindow, QuotaWindowTransition, day_key,
+    DailyQuotaDeltaStore, HourlyDeltaActivityStore, QuotaWindow, QuotaWindowTransition, SKEW_SECS,
+    day_key,
 };
 
 /// What the phone holds of a provider it is signed in to.
@@ -119,8 +120,13 @@ pub fn merge(
         .iter()
         .flat_map(|p| p.readings)
         .filter(|r| r.at > mac.last.at);
+    // Holds while the phone has only read what the pool's fraction shows.
+    let mut raising = mac.pooled;
     for reading in later {
-        let window = window_of(reading);
+        let raised = raising.then(|| raised_to(&mac.last, reading)).flatten();
+        raising = raised.is_some();
+        let reading = raised.unwrap_or(*reading);
+        let window = window_of(&reading);
         let window = (window.start.is_some() || window.resets_at.is_some()).then_some(window);
         let turned = days.record(reading.day_percent, reading.at, window, period_days);
         // The split is of the week the Mac read, which this one has followed.
@@ -131,12 +137,12 @@ pub fn merge(
             continue;
         };
         // Grok Bot starts its hours over with the window; the others count on.
-        match (mac.provider, turned) {
-            (ProviderId::Grokbot, QuotaWindowTransition::Rollover) => hours.begin_new_window(false),
-            (ProviderId::Grokbot, QuotaWindowTransition::EarlyReset) => {
-                hours.begin_new_window(true);
+        if mac.pooled || mac.provider == ProviderId::Grokbot {
+            match turned {
+                QuotaWindowTransition::Rollover => hours.begin_new_window(false),
+                QuotaWindowTransition::EarlyReset => hours.begin_new_window(true),
+                QuotaWindowTransition::None => {}
             }
-            _ => {}
         }
         hours.record(percent, reading.at);
         if let Some(date) = date_of(hours.day_key()) {
@@ -205,6 +211,28 @@ fn up_to(last: Option<NaiveDate>, days: &[SyncDay]) -> BTreeMap<NaiveDate, (f64,
         }
     }
     kept
+}
+
+/// The phone's reading taken to be the Mac's figure, where the phone counts in
+/// whole percents and the Mac in fractions: within one window, a figure less
+/// than a point under the Mac's cannot be told apart from it, and counted as
+/// lower, the next whole percent would book the fraction again. `None` for any
+/// other reading.
+fn raised_to(mac: &Reading, phone: &Reading) -> Option<Reading> {
+    let just_under = |figure: f64, mac: f64| mac > figure && mac - figure < 1.0;
+    let same_window = mac
+        .resets_at
+        .zip(phone.resets_at)
+        .is_some_and(|(a, b)| (a - b).num_seconds().abs() <= SKEW_SECS);
+    (same_window && just_under(phone.day_percent, mac.day_percent)).then(|| Reading {
+        day_percent: mac.day_percent,
+        hour_percent: phone.hour_percent.map(|figure| {
+            mac.hour_percent
+                .filter(|&mac| just_under(figure, mac))
+                .unwrap_or(figure)
+        }),
+        ..*phone
+    })
 }
 
 fn window_of(reading: &Reading) -> QuotaWindow {

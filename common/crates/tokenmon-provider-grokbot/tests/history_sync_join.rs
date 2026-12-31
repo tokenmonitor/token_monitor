@@ -160,6 +160,7 @@ fn joins_at_every_cut(all: &[GrokbotSnapshot]) {
                 })
                 .collect(),
             models: None,
+            pooled: false,
         };
         let later: Vec<Reading> = all[cut..].iter().map(reading).collect();
         let phone = PhoneHistory {

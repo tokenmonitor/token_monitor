@@ -32,6 +32,7 @@ fn history() -> SyncHistory {
         providers: vec![ProviderHistory {
             provider: ProviderId::Claude,
             account: key(1).account_code(ProviderId::Claude, "org-1"),
+            pooled: false,
             sign_in: mark(),
             last: Reading {
                 at: now(),
@@ -199,8 +200,9 @@ fn a_model_split_or_spend_outside_the_limits_is_refused() {
     fn parts(h: &mut SyncHistory) -> &mut Vec<ModelPart> {
         &mut h.providers[0].models.as_mut().expect("a split").parts
     }
-    let breaks: [fn(&mut SyncHistory); 12] = [
+    let breaks: [fn(&mut SyncHistory); 13] = [
         |h| h.providers[0].provider = ProviderId::Grok,
+        |h| h.providers[0].pooled = true,
         |h| parts(h).clear(),
         |h| *parts(h) = (0..9).map(|i| part(&format!("m{i}"), 1.0 / 9.0)).collect(),
         |h| *parts(h) = vec![part("", 1.0)],

@@ -76,6 +76,7 @@ fn mac() -> ProviderHistory {
         hour_used: None,
         days: vec![sync_day(14, 8.0, 10), sync_day(15, 10.0, 9)],
         models: None,
+        pooled: false,
     }
 }
 
@@ -416,4 +417,68 @@ fn spend_of_another_month_is_not_shown() {
     assert_eq!(count(0), 0, "written in July, read in August");
     assert_eq!(count(-7), 4, "both in July");
     assert_eq!(count(1), 4, "both in August");
+}
+
+/// A Mac whose figures are the pool's fractions, last reading `used`.
+fn pooled_mac(used: f64) -> ProviderHistory {
+    ProviderHistory {
+        provider: ProviderId::Grok,
+        account: account("org"),
+        pooled: true,
+        last: reading(15, 9, used, used),
+        ..mac()
+    }
+}
+
+/// What the phone's whole percents add to the Mac's day.
+fn booked(mac: &ProviderHistory, readings: &[Reading]) -> f64 {
+    let days = BTreeMap::new();
+    let phone = PhoneHistory {
+        account: account("org"),
+        sign_in: phone_sign_in(),
+        answer: None,
+        days: &days,
+        readings,
+    };
+    let clock: Arc<dyn Clock> = Arc::new(ManualClock::new(at(16, 12)));
+    let merged = merge(mac, Some(phone), 7, &clock).expect("one account");
+    let total: f64 = merged.days.values().sum();
+    total - mac.days.iter().map(|d| d.used).sum::<f64>()
+}
+
+/// The Mac's pool is read in fractions and the phone's in whole percents. A
+/// whole figure just under the Mac's is the same usage, so the next percent
+/// books only what is new, unless the file is not the pool's.
+#[test]
+fn a_whole_percent_just_under_the_pools_fraction_is_the_same_usage() {
+    let mac = pooled_mac(37.92);
+    let phone = [reading(15, 10, 37.0, 37.0), reading(15, 11, 38.0, 38.0)];
+    assert!((booked(&mac, &phone) - 0.08).abs() < 1e-9);
+    let plain = ProviderHistory {
+        pooled: false,
+        ..mac
+    };
+    assert!((booked(&plain, &phone) - 1.0).abs() < 1e-9);
+}
+
+/// A figure a point or more under is a real drop and is counted as one.
+#[test]
+fn a_real_drop_is_not_raised() {
+    let phone = [reading(15, 10, 36.0, 36.0), reading(15, 11, 37.0, 37.0)];
+    assert!((booked(&pooled_mac(37.92), &phone) - 1.0).abs() < 1e-9);
+}
+
+/// After the window turns, a low figure is the new window's and is never raised
+/// to the old one's.
+#[test]
+fn a_reading_of_the_next_window_is_not_raised() {
+    let next = |day, hour, used| Reading {
+        resets_at: Some(at(27, 9)),
+        ..reading(day, hour, used, used)
+    };
+    let mac = pooled_mac(0.5);
+    let nothing = booked(&mac, &[next(20, 10, 0.0)]);
+    let one = booked(&mac, &[next(20, 10, 0.0), next(20, 11, 1.0)]);
+    assert!(nothing.abs() < 1e-9, "{nothing}");
+    assert!((one - 1.0).abs() < 1e-9, "{one}");
 }
