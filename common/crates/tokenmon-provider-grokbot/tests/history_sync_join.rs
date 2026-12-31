@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use chrono::{DateTime, NaiveDate, TimeZone as _, Timelike as _, Utc};
 use tokenmon_core::history_sync::{
-    Merged, PhoneHistory, ProviderHistory, Reading, SignInMark, SyncDay, SyncKey, merge,
+    HourUsed, Merged, PhoneHistory, ProviderHistory, Reading, SignInMark, SyncDay, SyncKey, merge,
 };
 use tokenmon_core::storage::{InMemoryStringStore, TextStore};
 use tokenmon_core::{Clock, ManualClock, ProviderId};
@@ -59,7 +59,7 @@ fn readings() -> Vec<GrokbotSnapshot> {
 
 /// What the Mac keeps after reading `taken`: the days of its own store and
 /// each day's hours at their highest, as its 30-day history does.
-fn mac_keeps(taken: &[GrokbotSnapshot]) -> (Merged, Option<f64>) {
+fn mac_keeps(taken: &[GrokbotSnapshot]) -> (Merged, Option<HourUsed>) {
     let clock = Arc::new(ManualClock::new(at(10, 9)));
     let backing: Arc<dyn TextStore> = Arc::new(InMemoryStringStore::default());
     let mut mac = GrokbotPublisher::new(&backing, clock.clone() as Arc<dyn Clock>);
@@ -81,9 +81,13 @@ fn mac_keeps(taken: &[GrokbotSnapshot]) -> (Merged, Option<f64>) {
         .iter()
         .map(|(key, used)| (key.parse().expect("a day key"), *used))
         .collect();
-    let hour_used = taken
-        .last()
-        .map(|last| mac.hourly().hour_weights()[last.fetched_at.hour() as usize]);
+    let hour_used = taken.last().map(|last| {
+        let hour = last.fetched_at.hour() as usize;
+        HourUsed {
+            hour: u8::try_from(hour).expect("an hour"),
+            used: mac.hourly().hour_weights()[hour],
+        }
+    });
     (kept, hour_used)
 }
 

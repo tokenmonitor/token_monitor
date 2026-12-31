@@ -3,8 +3,8 @@
 use chrono::{DateTime, NaiveDate, TimeDelta, TimeZone as _, Utc};
 use tokenmon_core::ProviderId;
 use tokenmon_core::history_sync::{
-    MAX_DAYS, MAX_FILE_BYTES, OpenError, ProviderHistory, Reading, SealError, SignInMark, SyncDay,
-    SyncHistory, SyncKey, decode_history, open, seal,
+    HourUsed, MAX_DAYS, MAX_FILE_BYTES, OpenError, ProviderHistory, Reading, SealError, SignInMark,
+    SyncDay, SyncHistory, SyncKey, decode_history, open, seal,
 };
 
 fn now() -> DateTime<Utc> {
@@ -39,7 +39,10 @@ fn history() -> SyncHistory {
                 window_starts_at: None,
                 hour_percent: Some(12.0),
             },
-            hour_used: Some(4.5),
+            hour_used: Some(HourUsed {
+                hour: 14,
+                used: 4.5,
+            }),
             days: vec![SyncDay {
                 date: NaiveDate::from_ymd_opt(2026, 7, 15).expect("a real date"),
                 used: 7.25,

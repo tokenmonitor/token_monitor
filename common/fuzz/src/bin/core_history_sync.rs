@@ -10,13 +10,18 @@ use std::sync::Arc;
 
 use chrono::{TimeZone as _, Utc};
 use libfuzzer_sys::fuzz_target;
-use tokenmon_core::history_sync::{PhoneHistory, SyncKey, decode_history, merge, open, seal};
+use tokenmon_core::history_sync::{
+    PhoneHistory, SameAccountAnswer, SyncKey, decode_history, merge, open, seal,
+};
 use tokenmon_core::{Clock, ManualClock};
 
 fuzz_target!(|data: &[u8]| {
     let key = SyncKey::from_bytes(&[7; 32]).expect("32 bytes");
     let now = Utc.with_ymd_and_hms(2026, 10, 10, 12, 0, 0).unwrap();
-    assert!(open(data, &key, now, None).is_err(), "nothing opens unsealed");
+    assert!(
+        open(data, &key, now, None).is_err(),
+        "nothing opens unsealed"
+    );
     let Some(history) = decode_history(data) else {
         return;
     };
@@ -31,7 +36,12 @@ fuzz_target!(|data: &[u8]| {
         let phone = PhoneHistory {
             account: mac.account,
             sign_in: mac.sign_in,
-            answer: None,
+            // Where the Mac names no account, a yes gets the join reached.
+            answer: Some(SameAccountAnswer {
+                mac: mac.sign_in,
+                phone: mac.sign_in,
+                same: true,
+            }),
             days: &days,
             readings: &readings,
         };

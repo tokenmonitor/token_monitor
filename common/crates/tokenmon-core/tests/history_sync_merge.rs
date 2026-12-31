@@ -7,8 +7,8 @@ use std::sync::Arc;
 
 use chrono::{DateTime, NaiveDate, TimeDelta, TimeZone as _, Utc};
 use tokenmon_core::history_sync::{
-    AccountCode, KeptApart, Merged, PhoneHistory, ProviderHistory, Reading, ResetEvidence,
-    SameAccountAnswer, SignInMark, SyncDay, SyncKey, merge, reset_evidence,
+    AccountCode, HourUsed, KeptApart, Merged, PhoneHistory, ProviderHistory, Reading,
+    ResetEvidence, SameAccountAnswer, SignInMark, SyncDay, SyncKey, merge, reset_evidence,
 };
 use tokenmon_core::{Clock, ManualClock, ProviderId};
 
@@ -175,6 +175,35 @@ fn a_mac_day_the_phone_has_not_reached_is_kept_on_its_day() {
     let hours = merged.hours[&date(15)];
     assert_eq!((hours[9], hours[0]), (10.0, 3.0));
     assert_eq!(merged.hours.len(), 2);
+}
+
+/// A phone an hour west of the Mac draws the Mac's hour once, in the Mac's
+/// slot, and counts its own later points in its own.
+#[test]
+fn a_phone_in_another_time_zone_does_not_draw_the_macs_hour_twice() {
+    let mut east = mac();
+    east.hour_used = Some(HourUsed {
+        hour: 14,
+        used: 10.0,
+    });
+    east.days = vec![sync_day(15, 10.0, 14)];
+    let later = [Reading {
+        at: at(15, 14) + TimeDelta::minutes(20),
+        ..reading(15, 14, 42.0, 22.0)
+    }];
+    let days = BTreeMap::new();
+    let phone = PhoneHistory {
+        account: account("org"),
+        sign_in: phone_sign_in(),
+        answer: None,
+        days: &days,
+        readings: &later,
+    };
+    let west = common::offset_clock(at(15, 16), -1) as Arc<dyn Clock>;
+    let hours = merge(&east, Some(phone), 7, &west)
+        .expect("one account")
+        .hours[&date(15)];
+    assert_eq!((hours[13], hours[14]), (2.0, 10.0));
 }
 
 fn join_of(

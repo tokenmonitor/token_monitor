@@ -5,7 +5,7 @@ use std::sync::{Arc, Mutex};
 
 use chrono::{DateTime, NaiveDate, TimeZone as _, Timelike as _, Utc};
 use tokenmon_core::history_sync::{
-    Merged, PhoneHistory, ProviderHistory, Reading, SignInMark, SyncDay, SyncKey, merge,
+    HourUsed, Merged, PhoneHistory, ProviderHistory, Reading, SignInMark, SyncDay, SyncKey, merge,
 };
 use tokenmon_core::settings::{AppSettings, SettingsFile};
 use tokenmon_core::storage::{DailyQuotaDeltaStore, HourlyDeltaActivityStore, InMemoryStringStore};
@@ -109,7 +109,7 @@ fn readings() -> Vec<Reading> {
 
 /// What the Mac keeps after the poller reads `taken`, and what its hourly
 /// count holds for the hour of the last one.
-async fn mac_keeps(taken: &[Reading]) -> (Merged, Option<f64>) {
+async fn mac_keeps(taken: &[Reading]) -> (Merged, Option<HourUsed>) {
     let clock = Arc::new(ManualClock::new(at(14, 0)));
     let text = Arc::new(InMemoryStringStore::default());
     let answer: Arc<Mutex<Option<Reading>>> = Arc::default();
@@ -151,7 +151,11 @@ async fn mac_keeps(taken: &[Reading]) -> (Merged, Option<f64>) {
         for (highest, now) in day.iter_mut().zip(hourly.hour_weights()) {
             *highest = highest.max(now);
         }
-        hour_used = Some(hourly.hour_weights()[read.at.hour() as usize]);
+        let hour = read.at.hour() as usize;
+        hour_used = Some(HourUsed {
+            hour: u8::try_from(hour).expect("an hour"),
+            used: hourly.hour_weights()[hour],
+        });
     }
     let daily = DailyQuotaDeltaStore::new(text, "days", clock.clone());
     kept.days = daily

@@ -53,6 +53,16 @@ pub struct SyncDay {
     pub hours: [f64; 24],
 }
 
+/// One hour's figure, with the hour as the Mac's clock names it. The phone's
+/// time zone may differ, so it cannot work the hour out.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct HourUsed {
+    /// The Mac's local hour, 0 to 23.
+    pub hour: u8,
+    /// Its points.
+    pub used: f64,
+}
+
 /// What the Mac knows of one provider.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ProviderHistory {
@@ -67,7 +77,7 @@ pub struct ProviderHistory {
     /// What the Mac's count holds for the hour of that reading. Its history
     /// keeps each hour's highest figure, which after a rollover in the hour
     /// is more than the count goes on from.
-    pub hour_used: Option<f64>,
+    pub hour_used: Option<HourUsed>,
     /// The days, at most [`MAX_DAYS`].
     pub days: Vec<SyncDay>,
 }
@@ -219,7 +229,7 @@ fn within_limits(history: &SyncHistory) -> bool {
             && p.days.len() <= MAX_DAYS
             && counts(p.last.day_percent)
             && p.last.hour_percent.is_none_or(counts)
-            && p.hour_used.is_none_or(counts)
+            && p.hour_used.is_none_or(|h| h.hour < 24 && counts(h.used))
             && p.days.iter().all(|d| {
                 dates.insert(d.date) && counts(d.used) && d.hours.iter().all(|&h| counts(h))
             })

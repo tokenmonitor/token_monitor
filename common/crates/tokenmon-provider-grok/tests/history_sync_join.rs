@@ -7,7 +7,7 @@ use std::sync::Arc;
 
 use chrono::{DateTime, Datelike as _, NaiveDate, TimeZone as _, Timelike as _, Utc};
 use tokenmon_core::history_sync::{
-    Merged, PhoneHistory, ProviderHistory, Reading, SignInMark, SyncDay, SyncKey, merge,
+    HourUsed, Merged, PhoneHistory, ProviderHistory, Reading, SignInMark, SyncDay, SyncKey, merge,
 };
 use tokenmon_core::storage::InMemoryStringStore;
 use tokenmon_core::{Clock, ManualClock, ProviderId};
@@ -43,7 +43,7 @@ fn reading(&(day, hour, used, resets): &Read) -> Reading {
 /// What the Mac keeps after reading `taken`: each week's bars from its history
 /// rows, the hours of its hourly count, and that count's figure for the hour
 /// of the last reading.
-fn mac_keeps(taken: &[Read]) -> (Merged, Option<f64>) {
+fn mac_keeps(taken: &[Read]) -> (Merged, Option<HourUsed>) {
     let clock = Arc::new(ManualClock::new(at(14, 0)));
     let shared = clock.clone() as Arc<dyn Clock>;
     let mut history = GrokHistoryStore::in_memory(shared.clone());
@@ -64,7 +64,11 @@ fn mac_keeps(taken: &[Read]) -> (Merged, Option<f64>) {
         for (highest, now) in highest.iter_mut().zip(weights) {
             *highest = highest.max(now);
         }
-        hour_used = Some(weights[at(day, hour).hour() as usize]);
+        let slot = at(day, hour).hour() as usize;
+        hour_used = Some(HourUsed {
+            hour: u8::try_from(slot).expect("an hour"),
+            used: weights[slot],
+        });
     }
     let cal = LocalCalendar::new(clock.as_ref());
     let rows = history.all_snapshots().to_vec();
