@@ -50,6 +50,7 @@ struct AddKeyView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
+                        .tint(Theme.primary)
                 }
             }
         }

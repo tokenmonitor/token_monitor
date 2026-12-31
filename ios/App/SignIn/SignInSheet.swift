@@ -18,11 +18,14 @@ struct SignInSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { controller.cancel() }
+                        .tint(Theme.primary)
                 }
                 ToolbarItemGroup(placement: .primaryAction) {
                     Button("Back", systemImage: "chevron.backward") { controller.goBack() }
                         .disabled(!controller.chrome.backEnabled)
+                        .tint(Theme.primary)
                     Button("Reload", systemImage: "arrow.clockwise") { controller.reload() }
+                        .tint(Theme.primary)
                 }
             }
         }
@@ -72,6 +75,7 @@ struct SignInSheet: View {
             .disabled(!controller.chrome.primaryEnabled)
         }
         .padding(12)
+        .tint(Theme.primary)
     }
 }
 
