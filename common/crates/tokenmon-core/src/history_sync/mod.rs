@@ -9,6 +9,7 @@ mod file;
 mod key;
 mod merge;
 mod pairing;
+mod writer;
 
 pub use account::{KeptApart, ResetEvidence, SameAccountAnswer, SignInMark, reset_evidence};
 pub use file::{
@@ -19,3 +20,4 @@ pub use file::{
 pub use key::{AccountCode, KEY_BYTES, KeyError, SyncKey};
 pub use merge::{Merged, PhoneHistory, merge, spend_to_show};
 pub use pairing::{PairingError, file_name, pairing_code, read_pairing_code};
+pub use writer::{FOLDER, HistoryWriter, MIN_WRITE_GAP_SECS, Offered, Urgency, WriteError};
