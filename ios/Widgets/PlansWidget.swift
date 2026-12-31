@@ -7,12 +7,17 @@ struct CardRow: View {
     let card: SharedSnapshot.Card
     let now: Date
     var detailed = false
+    /// The share's column, one width for every row of a list.
+    let figureWidth: CGFloat
+
+    /// Wide enough for a dollar amount only when a row shows one.
+    static func figureWidth(for cards: [SharedSnapshot.Card]) -> CGFloat {
+        cards.contains { $0.used?.hasPrefix("$") == true } ? 52 : 40
+    }
 
     /// The columns, which a line under a row lines up with.
     static let markWidth: CGFloat = 15
     static let nameWidth: CGFloat = 76
-    /// Room for a dollar amount where a key has no limit.
-    static let figureWidth: CGFloat = 52
     static let detailWidth: CGFloat = 46
     static let spacing: CGFloat = 8
 
@@ -33,7 +38,7 @@ struct CardRow: View {
                     .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
-                    .frame(width: Self.figureWidth, alignment: .trailing)
+                    .frame(width: figureWidth, alignment: .trailing)
                 if detailed {
                     Text(ended ? "" : detail)
                         .font(.system(size: 12))
@@ -63,7 +68,7 @@ struct PlansView: View {
             } else {
                 // Rows share the height, so fewer plans sit further apart.
                 ForEach(cards.prefix(4), id: \.provider) { card in
-                    CardRow(card: card, now: entry.date)
+                    CardRow(card: card, now: entry.date, figureWidth: CardRow.figureWidth(for: cards))
                         .frame(maxHeight: .infinity)
                 }
             }

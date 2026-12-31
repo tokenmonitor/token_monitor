@@ -38,7 +38,7 @@ struct EverythingView: View {
             }
         } else {
             ForEach(cards, id: \.provider) { card in
-                CardRow(card: card, now: entry.date, detailed: true)
+                CardRow(card: card, now: entry.date, detailed: true, figureWidth: CardRow.figureWidth(for: cards))
                     .frame(maxHeight: .infinity)
             }
         }
@@ -54,9 +54,9 @@ struct EverythingView: View {
             VStack(spacing: spacing) {
                 ForEach(cards, id: \.provider) { card in
                     VStack(spacing: 4) {
-                        CardRow(card: card, now: entry.date, detailed: true)
+                        CardRow(card: card, now: entry.date, detailed: true, figureWidth: CardRow.figureWidth(for: cards))
                         if withFiveHour {
-                            fiveHour(card.provider)
+                            fiveHour(card.provider, figureWidth: CardRow.figureWidth(for: cards))
                         }
                     }
                 }
@@ -83,7 +83,7 @@ struct EverythingView: View {
 
     /// A plan's five-hour window under its row, while it runs.
     @ViewBuilder
-    private func fiveHour(_ provider: String) -> some View {
+    private func fiveHour(_ provider: String, figureWidth: CGFloat) -> some View {
         let figures = entry.snapshot?.plans.first { $0.plan == provider }
         if let plan = PlanKind(rawValue: provider),
            let window = figures?.windows?.first(where: { $0.fiveHour == true }),
@@ -96,7 +96,7 @@ struct EverythingView: View {
                 UsageBar(fraction: window.usedPercent / 100, accent: plan.barColor, height: 5)
                 Text(percentText(window.usedPercent))
                     .monospacedDigit()
-                    .frame(width: CardRow.figureWidth, alignment: .trailing)
+                    .frame(width: figureWidth, alignment: .trailing)
                 Text(window.resetsAt.map { ResetCaption.countdown(to: $0, from: entry.date) } ?? "")
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
