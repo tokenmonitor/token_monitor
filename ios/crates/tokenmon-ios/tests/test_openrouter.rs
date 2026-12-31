@@ -5,7 +5,7 @@ mod common;
 
 use std::path::Path;
 use std::sync::Arc;
-use std::sync::atomic::Ordering;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use common::{FakeRouter, Phone, fetchers, router_client};
 use tokenmon_core::{BoxFuture, ProviderError};
@@ -228,4 +228,34 @@ async fn a_crossed_key_limit_alerts_once() {
     assert_eq!(due.len(), 1, "{due:?}");
     assert_eq!(due[0].id, "openrouter-usage-threshold-80");
     assert_eq!(app.due_alerts(), []);
+}
+
+/// A failed refresh keeps the last figures and says they are old, on the page
+/// that shows no time of its own.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_failed_refresh_keeps_the_figures_and_says_so() {
+    let phone = Phone::new();
+    let refuse = Arc::new(AtomicBool::new(false));
+    let router = Arc::clone(&refuse);
+    let app = phone.open_with(Fetchers {
+        openrouter: Arc::new(move |_| {
+            Ok(router_client(Arc::new(FakeRouter {
+                refuse: router.load(Ordering::SeqCst),
+                ..FakeRouter::default()
+            })))
+        }),
+        ..fetchers()
+    });
+    app.save_open_router_key(KEY).expect("a well-formed key");
+    app.refresh().await;
+    let read = app.open_router_page(false);
+    assert!(
+        read.updated_at.is_some() && read.stale.is_none(),
+        "{read:?}"
+    );
+    refuse.store(true, Ordering::SeqCst);
+    app.refresh().await;
+    let page = app.open_router_page(false);
+    assert_eq!(page.stats, read.stats);
+    assert!(page.stale.is_some(), "{page:?}");
 }

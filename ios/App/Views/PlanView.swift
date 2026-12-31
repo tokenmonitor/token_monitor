@@ -11,7 +11,9 @@ struct PlanView: View {
                 header
                 if state.signedIn {
                     usage
-                    footer
+                    if let resets = state.resets {
+                        ResetsAvailablePill(resets: resets)
+                    }
                 } else {
                     signedOut
                 }
@@ -73,31 +75,6 @@ struct PlanView: View {
             DailyBudgetCard(model: model, state: state)
                 .id(state.plan)
         }
-    }
-
-    private var footer: some View {
-        VStack(alignment: .leading, spacing: 7) {
-            if let resets = state.resets {
-                ResetsAvailablePill(resets: resets)
-            }
-            HStack(alignment: .bottom, spacing: 10) {
-                VStack(alignment: .leading, spacing: 3) {
-                    if let updatedAt = state.updatedAt {
-                        let date = Date(timeIntervalSince1970: TimeInterval(updatedAt))
-                        Text("Updated \(date, format: .relative(presentation: .named))")
-                    }
-                    if let email = state.email {
-                        Text(email)
-                            .lineLimit(1)
-                            .truncationMode(.middle)
-                    }
-                }
-                Spacer(minLength: 0)
-                SignOutButton { model.signOut(state.plan) }
-            }
-        }
-        .textStep(.note)
-        .foregroundStyle(.secondary)
     }
 
     private var signedOut: some View {

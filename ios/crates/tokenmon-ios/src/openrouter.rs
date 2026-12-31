@@ -76,6 +76,8 @@ pub struct OpenRouterPage {
     pub toggle_label: Option<String>,
     /// Why the figures are old.
     pub stale: Option<String>,
+    /// When the key's figures were last read, in Unix seconds.
+    pub updated_at: Option<i64>,
 }
 
 /// Why a key was not saved. The words never include the key.
@@ -213,6 +215,7 @@ impl OpenRouter {
             needs_key: vm.key_entry.is_some(),
             message: vm.panel.message,
             meta: vm.panel.header.meta,
+            updated_at: self.poller.last_refreshed_at().map(|at| at.timestamp()),
             title: ProviderId::OpenRouter.display_name().to_owned(),
             ..OpenRouterPage::default()
         };

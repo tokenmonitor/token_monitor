@@ -18,7 +18,7 @@ struct SettingsView: View {
                     .padding(.horizontal, 4)
                 heading("Accounts")
                     .padding(.top, 14)
-                AccountList(dashboard: model.dashboard) { state in
+                AccountList(dashboard: model.dashboard, updated: updatedAt) { state in
                     if state.signedIn {
                         SignOutButton { model.signOut(state.plan) }
                     } else {
@@ -54,6 +54,15 @@ struct SettingsView: View {
         .sheet(isPresented: $addingKey) { AddKeyView(model: model) }
         .onChange(of: light) {
             WidgetCenter.shared.reloadAllTimelines()
+        }
+    }
+
+    private func updatedAt(_ source: Source) -> Int64? {
+        switch source {
+        case .plan(let plan):
+            model.dashboard.plans.first { $0.plan == plan && $0.signedIn }?.updatedAt
+        case .openRouter:
+            model.openRouter().updatedAt
         }
     }
 

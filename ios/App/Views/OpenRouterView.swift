@@ -132,13 +132,6 @@ struct OpenRouterView: View {
                 Text(stale)
                     .foregroundStyle(Theme.risk)
             }
-            if page.keySaved {
-                HStack {
-                    Text("API key saved")
-                    Spacer()
-                    SignOutButton { model.removeKey() }
-                }
-            }
             if page.needsKey {
                 AddKeyButton { addingKey = true }
             }

@@ -3,10 +3,12 @@
 mod common;
 
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use chrono::Utc;
 use common::{Phone, desktop_caption, fetchers, reset_at, sign_in, state_of};
 use tokenmon_core::usage::SavedResets;
+use tokenmon_core::{ProviderError, ProviderErrorContext};
 use tokenmon_ios::{Fetchers, Limit, Plan};
 use tokenmon_provider_claude::ClaudeUsageResponse;
 
@@ -129,4 +131,34 @@ async fn a_signed_out_plan_is_not_an_error() {
         assert_eq!(state.error, None);
     }
     drop(app);
+}
+
+/// A failed refresh keeps the plan's figures and says why it failed, which the
+/// page shows in place of a time.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_failed_refresh_keeps_the_limits_and_says_why() {
+    let phone = Phone::new();
+    let fail = Arc::new(AtomicBool::new(false));
+    let failing = Arc::clone(&fail);
+    let working = fetchers().claude;
+    let app = phone.open_with(Fetchers {
+        claude: Arc::new(move |cookies| {
+            if failing.load(Ordering::SeqCst) {
+                return Box::pin(async {
+                    Err(ProviderError::Unauthorized(ProviderErrorContext::Claude))
+                });
+            }
+            working(cookies)
+        }),
+        ..fetchers()
+    });
+    sign_in(&app.sign_in(Plan::Claude), Plan::Claude);
+    app.refresh().await;
+    let read = state_of(&app.dashboard().plans, Plan::Claude).clone();
+    assert_eq!(read.error, None);
+    fail.store(true, Ordering::SeqCst);
+    app.refresh().await;
+    let state = state_of(&app.dashboard().plans, Plan::Claude).clone();
+    assert!(state.signed_in && state.error.is_some(), "{state:?}");
+    assert_eq!(state.limits.len(), read.limits.len());
 }
