@@ -8,7 +8,7 @@ use std::sync::{Arc, OnceLock, Weak};
 use tokenmon_core::alerts::{Notifier, ThresholdNotifier};
 use tokenmon_core::settings::{AppSettings, SettingsFile};
 use tokenmon_core::storage::AppPaths;
-use tokenmon_core::{BrowserStateCleaner, Clock};
+use tokenmon_core::{BrowserStateCleaner, Clock, ProviderId};
 use tokenmon_platform::power::GateCallbacks;
 use tokenmon_platform::secrets::{Vault, VaultBacking};
 use tokenmon_platform::webauth::WebAuthHost;
@@ -22,6 +22,7 @@ use crate::model::AppModel;
 use crate::providers::{BuildError, ProviderDeps, build_registry};
 use crate::sessions::{HostBrowserCleaner, Sessions};
 use crate::signin::SignInService;
+use crate::sync::{EndMark, PhoneSync};
 
 /// Everything the app needs from its environment. Production fills these
 /// with the Windows implementations, tests with fakes.
@@ -57,6 +58,8 @@ pub struct App {
     pub signin: Arc<SignInService>,
     /// The settings store.
     pub settings: Arc<AppSettings>,
+    /// The key and sign-in marks of iPhone sync.
+    pub phone_sync: Arc<PhoneSync>,
     mcp_handler: Arc<tokenmon_mcp::handler::McpHandler<crate::mcp::AppReportSource>>,
     alerts: AlertWatcher,
     report_cooldown: crate::leaderboard::cooldown::Cooldown,
@@ -82,6 +85,15 @@ impl App {
         let cleaner: Arc<dyn BrowserStateCleaner> =
             Arc::new(HostBrowserCleaner::new(Arc::clone(&inputs.web_host)));
         let sessions = Arc::new(Sessions::open(&dir, &vault, &inputs.clock, &cleaner));
+        let phone_sync = Arc::new(PhoneSync::new(Arc::clone(&vault)));
+        for provider in [ProviderId::Claude, ProviderId::Grok, ProviderId::Cursor] {
+            if let Some(session) = sessions.cookie_session(provider) {
+                session.add_listener(Arc::new(EndMark {
+                    sync: Arc::clone(&phone_sync),
+                    provider,
+                }));
+            }
+        }
 
         let registry = build_registry(&ProviderDeps {
             settings: &settings,
@@ -137,6 +149,7 @@ impl App {
             sessions,
             signin,
             settings,
+            phone_sync,
             mcp_handler,
             alerts,
             report_cooldown: crate::leaderboard::cooldown::Cooldown::default(),

@@ -34,6 +34,7 @@ pub mod signin;
 pub mod smoke;
 pub mod sources;
 pub mod startup;
+pub mod sync;
 pub mod testing;
 pub mod tray;
 pub mod updates;
