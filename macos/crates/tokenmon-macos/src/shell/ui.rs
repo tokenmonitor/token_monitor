@@ -117,7 +117,6 @@ fn read_file(path: &std::path::Path) -> Result<String, std::io::Error> {
 
 /// Runs the app; returns when the event loop ends.
 pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
-    init_tracing();
     // Local figures read "This Mac" / "on this Mac".
     tokenmon_core::usage::UsageSource::set_computer_name("Mac");
     let Some(home) = std::env::var_os("HOME").map(std::path::PathBuf::from) else {
@@ -168,12 +167,8 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
     let real = !options.mock_openrouter;
     // A mock run rewrites settings for its demo, so it never shares the real
     // data folder.
+    let moved = real.then(|| bundle::move_legacy_data_dir(&home));
     let base = if real {
-        match bundle::move_legacy_data_dir(&home) {
-            Ok(true) => tracing::info!("moved the beta data folder"),
-            Ok(false) => {}
-            Err(e) => tracing::warn!(error = %e, "could not move the beta data folder"),
-        }
         bundle::data_base_dir(&home)
     } else {
         bundle::mock_data_base_dir(&std::env::temp_dir())
@@ -183,6 +178,13 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
         eprintln!("cannot create the data directory");
         return ExitCode::FAILURE;
     };
+    init_tracing(&dir);
+    match moved {
+        Some(Ok(true)) => tracing::info!("moved the beta data folder"),
+        Some(Err(e)) => tracing::warn!(error = %e, "could not move the beta data folder"),
+        _ => {}
+    }
+    tracing::info!(version = env!("CARGO_PKG_VERSION"), "TokenMon started");
     let keychain = (real && !options.no_keychain)
         .then(|| Arc::new(PrimedStore::new(KeychainVaultStore::shared_item())));
     if let Some(store) = &keychain {
@@ -332,14 +334,35 @@ pub fn run(mtm: MainThreadMarker, options: &Options) -> ExitCode {
     }
 }
 
-fn init_tracing() {
-    let _ = tracing_subscriber::fmt()
-        .with_env_filter(
-            tracing_subscriber::EnvFilter::try_from_env("TOKENMON_LOG")
-                .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("info")),
-        )
-        .with_writer(std::io::stderr)
+/// Logs to stderr and to `<data dir>/logs/tokenmon.log` (rolled at 1 MiB, 5
+/// files): an app opened from Finder or the Dock has no stderr anyone reads.
+/// `TOKENMON_LOG` overrides the `info` level. Also records panics.
+fn init_tracing(data_dir: &std::path::Path) {
+    use tokenmon_app::logging::{
+        DEFAULT_MAX_FILE_BYTES, DEFAULT_MAX_FILES, LogWriter, RollingFile, log_dir,
+    };
+    use tracing_subscriber::prelude::*;
+    let filter = tracing_subscriber::EnvFilter::try_from_env("TOKENMON_LOG")
+        .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("info"));
+    let file = RollingFile::open(
+        &log_dir(data_dir),
+        DEFAULT_MAX_FILE_BYTES,
+        DEFAULT_MAX_FILES,
+    )
+    .map_err(|e| eprintln!("no log file: {e}"))
+    .ok()
+    .map(|f| {
+        let writer = LogWriter::new(Arc::new(f));
+        tracing_subscriber::fmt::layer()
+            .with_ansi(false)
+            .with_writer(move || writer.clone())
+    });
+    let _ = tracing_subscriber::registry()
+        .with(filter)
+        .with(tracing_subscriber::fmt::layer().with_writer(std::io::stderr))
+        .with(file)
         .try_init();
+    tokenmon_app::logging::install_panic_hook();
 }
 
 /// The key to seed: a dummy for the mock, else the one entered by hand.

@@ -119,6 +119,14 @@ impl RollingFile {
 #[derive(Clone)]
 pub struct LogWriter(Arc<RollingFile>);
 
+impl LogWriter {
+    /// A writer appending to `file`, for a shell that builds its own
+    /// subscriber (macOS logs to the file and to stderr).
+    pub fn new(file: Arc<RollingFile>) -> Self {
+        Self(file)
+    }
+}
+
 impl Write for LogWriter {
     fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
         self.0.write_bytes(buf)?;

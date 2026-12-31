@@ -489,6 +489,12 @@ impl ProviderAuthSession for CookieAuthSession {
     }
 
     fn mark_session_invalid(&self, reason: Option<&str>) {
+        // The reason is a provider error message (no cookies or tokens).
+        tracing::warn!(
+            category = %self.config.log_category,
+            reason = reason.unwrap_or("-"),
+            "session rejected: signed out, sign-in needed"
+        );
         let mut s = lock(&self.state);
         self.clear_credentials();
         s.mark_session_invalid(reason);

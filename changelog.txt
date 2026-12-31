@@ -1,5 +1,6 @@
 TokenMon v1.17.3 2026-12-31
  - fix:Grok no longer signs itself out every few hours; a request grok.com refuses (HTTP 403) is retried instead of counting as a rejected session
+ - new:on macOS, TokenMon keeps a log in ~/Library/Application Support/com.modelmonitor.app/TokenMon/logs, and records why a provider was signed out
 
 TokenMon v1.17.2 2026-12-29
  - fix:on Linux, updated the D-Bus library to fix two security advisories
