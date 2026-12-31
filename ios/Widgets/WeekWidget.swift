@@ -43,17 +43,16 @@ struct WeekView: View {
                 .minimumScaleFactor(0.7)
                 .foregroundStyle(day.future ? .tertiary : .primary)
             GeometryReader { geometry in
-                let shape = RoundedRectangle(cornerRadius: 5)
                 ZStack(alignment: .bottom) {
-                    shape.fill(Theme.track)
+                    DayStem.shape.fill(Theme.track)
                     if day.used != nil, day.fill > 0 {
-                        shape
+                        DayStem.shape
                             .fill(entry.plan.kind.barColor)
-                            .frame(height: max(geometry.size.height * min(day.fill, 1), 6))
+                            .frame(height: max(geometry.size.height * min(day.fill, 1), DayStem.least))
                     }
                 }
             }
-            .frame(maxWidth: 24)
+            .frame(width: DayStem.width)
             Text(day.weekday)
                 .font(.system(size: 10, weight: .semibold))
                 .foregroundStyle(day.future ? .tertiary : .secondary)

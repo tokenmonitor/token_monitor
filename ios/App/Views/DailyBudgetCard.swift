@@ -165,10 +165,6 @@ private struct DayColumn: View {
     let selected: Bool
 
     private static let height: CGFloat = 72
-    /// The stem's corners, which every fill in it has too.
-    private static let shape = RoundedRectangle(cornerRadius: 6)
-    /// The least a fill is drawn, so a small one still shows.
-    private static let least: CGFloat = 6
 
     private var projecting: Bool {
         forecasting && column.ahead
@@ -206,31 +202,31 @@ private struct DayColumn: View {
 
     private var stem: some View {
         ZStack(alignment: .bottom) {
-            Self.shape.fill(Theme.track)
+            DayStem.shape.fill(Theme.track)
             // The poured share goes first: today's reaches above its own use.
             if let poured, poured.fill > 0 {
                 fill((poured.tone == .risk ? Theme.risk : Theme.warning).opacity(0.27), poured.fill)
             }
             if projecting, let covered = column.covered {
-                Self.shape.fill((covered ? Theme.good : Theme.risk).opacity(0.27))
+                DayStem.shape.fill((covered ? Theme.good : Theme.risk).opacity(0.27))
             }
             if column.fill > 0 {
                 fill(accent.opacity(column.faded ? 0.45 : 1), column.fill)
             }
         }
-        .frame(width: 16, height: Self.height)
+        .frame(width: DayStem.width, height: Self.height)
         .overlay {
             if selected {
-                Self.shape.strokeBorder(Theme.stemOutline)
+                DayStem.shape.strokeBorder(Theme.stemOutline)
             }
         }
     }
 
     /// A rounded part of the stem, up to `share` of it.
     private func fill(_ color: Color, _ share: Double) -> some View {
-        Self.shape
+        DayStem.shape
             .fill(color)
-            .frame(height: min(Self.height, max(Self.least, Self.height * share)))
+            .frame(height: min(Self.height, max(DayStem.least, Self.height * share)))
     }
 
     @ViewBuilder
