@@ -3,7 +3,7 @@
 mod common;
 
 use common::{Phone, SECRET, sign_in};
-use tokenmon_ios::snapshot::{self, Advice, FILE_NAME, Verdict};
+use tokenmon_ios::snapshot::{self, Advice, CardFigures, FILE_NAME, PlanExtras, Verdict};
 use tokenmon_ios::{Limit, Plan, PlanState, Tone};
 
 /// A refresh writes each plan's weekly figures and no credential.
@@ -66,18 +66,28 @@ fn the_snapshot_keeps_the_names_the_widget_reads() {
         updated_at: Some(1),
         error: None,
     });
-    let advise = |s: &PlanState| snapshot::advice(s, None, 9);
-    snapshot::write(folder.path(), &states, advise).expect("writable");
+    let extras = |s: &PlanState| PlanExtras {
+        advice: snapshot::advice(s, None, 9),
+        days: Vec::new(),
+    };
+    let card = CardFigures {
+        provider: "claude".to_owned(),
+        title: "Claude".to_owned(),
+        used: Some("62%".to_owned()),
+        fraction: 0.62,
+        resets_at: Some(2),
+    };
+    snapshot::write(folder.path(), &states, vec![card], extras).expect("writable");
     let text = std::fs::read_to_string(folder.path().join(FILE_NAME)).expect("readable");
     let entry = |plan: &str| {
         format!(
-            r#"{{"plan":"{plan}","signed_in":true,"off":false,"label":"Weekly","used_percent":62.0,"resets_at":2,"updated_at":1,"windows":[{{"label":"Weekly","used_percent":62.0,"resets_at":2,"five_hour":false}}],"advice":{{"verdict":"go","left_percent":38.0,"note":null,"resets_at":null,"valid_until":2}}}}"#
+            r#"{{"plan":"{plan}","signed_in":true,"off":false,"label":"Weekly","used_percent":62.0,"resets_at":2,"updated_at":1,"windows":[{{"label":"Weekly","used_percent":62.0,"resets_at":2,"five_hour":false}}],"advice":{{"verdict":"go","left_percent":38.0,"note":null,"resets_at":null,"valid_until":2}},"days":[]}}"#
         )
     };
     assert_eq!(
         text,
         format!(
-            r#"{{"plans":[{},{},{}]}}"#,
+            r#"{{"plans":[{},{},{}],"cards":[{{"provider":"claude","title":"Claude","used":"62%","fraction":0.62,"resets_at":2}}]}}"#,
             entry("claude"),
             entry("chatgpt"),
             entry("grok")
@@ -220,4 +230,28 @@ fn a_snapshot_without_the_newer_fields_is_read() {
     let read = snapshot::read(folder.path()).expect("a snapshot");
     assert_eq!(read.plans[0].used_percent, Some(62.0));
     assert!(read.plans[0].windows.is_empty() && read.plans[0].advice.is_none());
+}
+
+/// The widgets list the providers that are signed in, with their week by day,
+/// and a restart keeps both until a refresh.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_refresh_writes_the_cards_and_the_week() {
+    let phone = Phone::new();
+    let app = phone.open();
+    sign_in(&app.sign_in(Plan::Claude), Plan::Claude);
+    app.save_open_router_key("sk-or-v1-fixture-key-value")
+        .expect("a well-formed key");
+    app.refresh().await;
+    let written = snapshot::read(phone.widget_dir()).expect("a snapshot");
+    let listed: Vec<&str> = written.cards.iter().map(|c| c.provider.as_str()).collect();
+    assert_eq!(listed, ["claude", "openrouter"]);
+    assert!(written.cards[0].used.is_some());
+    assert_eq!(written.plans[0].days.len(), 7);
+    assert_eq!(written.plans[1].days, []);
+    drop(app);
+    let app = phone.open();
+    app.dashboard();
+    let after = snapshot::read(phone.widget_dir()).expect("a snapshot");
+    assert_eq!(after.cards, written.cards);
+    drop(app);
 }

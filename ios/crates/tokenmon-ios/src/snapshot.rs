@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use tokenmon_core::storage::{PlatformPermissions, write_atomic};
 use tokenmon_core::tr;
 
-use crate::chart::Tone;
+use crate::chart::{Column, Tone};
 use crate::plan::{Limit, PlanState};
 
 /// The snapshot's file name inside the shared folder.
@@ -19,6 +19,59 @@ pub const FILE_NAME: &str = "snapshot.json";
 pub struct Snapshot {
     /// One entry per plan.
     pub plans: Vec<PlanFigures>,
+    /// The cards of the All page for the providers that are on and signed in,
+    /// in the app's order, for the widgets that list them.
+    #[serde(default)]
+    pub cards: Vec<CardFigures>,
+}
+
+/// One provider's card as a widget lists it.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct CardFigures {
+    /// The provider's id (`claude`, `openrouter`).
+    pub provider: String,
+    /// Its name.
+    pub title: String,
+    /// The share used, as text; `None` before any figures.
+    pub used: Option<String>,
+    /// Fill of the bar, from 0 to 1.
+    pub fraction: f64,
+    /// When the figures end, as Unix seconds.
+    #[serde(default)]
+    pub resets_at: Option<i64>,
+}
+
+/// One day of a plan's week.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct DayFigures {
+    /// Two letters of the weekday.
+    pub weekday: String,
+    /// The day's use as text; `None` when it was never read.
+    pub used: Option<String>,
+    /// Height of its fill, from 0 to 1.
+    pub fill: f64,
+    /// The day is still to come.
+    pub future: bool,
+}
+
+impl From<&Column> for DayFigures {
+    fn from(column: &Column) -> Self {
+        Self {
+            weekday: column.weekday.clone(),
+            used: column.used.clone(),
+            fill: column.fill,
+            future: column.future,
+        }
+    }
+}
+
+/// What the app works out for a plan beyond its windows.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct PlanExtras {
+    /// Whether to keep going.
+    pub advice: Option<Advice>,
+    /// This week by day; empty without figures.
+    pub days: Vec<DayFigures>,
 }
 
 /// The widget's figures for one plan.
@@ -45,6 +98,9 @@ pub struct PlanFigures {
     /// Whether to keep going, for the widget with the mascot.
     #[serde(default)]
     pub advice: Option<Advice>,
+    /// This week by day, for the widget that draws it.
+    #[serde(default)]
+    pub days: Vec<DayFigures>,
 }
 
 /// One rate-limit window as a widget draws it.
@@ -179,6 +235,7 @@ impl From<&PlanState> for PlanFigures {
             updated_at: state.updated_at,
             windows: short.into_iter().chain(headline).map(Into::into).collect(),
             advice: None,
+            days: Vec::new(),
         }
     }
 }
@@ -188,21 +245,25 @@ pub fn read(dir: &Path) -> Option<Snapshot> {
     serde_json::from_slice(&std::fs::read(dir.join(FILE_NAME)).ok()?).ok()
 }
 
-/// Replaces the snapshot in `dir` with the figures of `plans`. A signed-in plan
-/// with nothing fetched yet keeps the figures already there, so opening the app
-/// does not blank the widget. `advise` gives each plan's [`Advice`].
+/// Replaces the snapshot in `dir` with the figures of `plans` and `cards`.
+/// Whatever is signed in with nothing fetched yet keeps the figures already
+/// there, so opening the app does not blank the widgets. `extras` gives what
+/// the app works out for each plan.
 ///
 /// # Errors
 /// The folder cannot be written.
 pub fn write(
     dir: &Path,
     plans: &[PlanState],
-    advise: impl Fn(&PlanState) -> Option<Advice>,
+    cards: Vec<CardFigures>,
+    extras: impl Fn(&PlanState) -> PlanExtras,
 ) -> io::Result<()> {
-    let before = read(dir).map_or_else(Vec::new, |s| s.plans);
+    let (before, old_cards) = read(dir).map_or_else(Default::default, |s| (s.plans, s.cards));
     let figures = |state: &PlanState| {
+        let PlanExtras { advice, days } = extras(state);
         let fresh = PlanFigures {
-            advice: advise(state),
+            advice,
+            days,
             ..PlanFigures::from(state)
         };
         if !fresh.signed_in || fresh.updated_at.is_some() {
@@ -219,6 +280,17 @@ pub fn write(
     };
     let snapshot = Snapshot {
         plans: plans.iter().map(figures).collect(),
+        cards: cards
+            .into_iter()
+            .map(|card| match card.used {
+                Some(_) => card,
+                None => old_cards
+                    .iter()
+                    .find(|old| old.provider == card.provider)
+                    .cloned()
+                    .unwrap_or(card),
+            })
+            .collect(),
     };
     let json = serde_json::to_vec(&snapshot).map_err(io::Error::other)?;
     write_atomic(&dir.join(FILE_NAME), &json, &PlatformPermissions)

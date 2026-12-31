@@ -1,5 +1,6 @@
 //! The app's sessions and pollers, built as the desktop apps build them.
 
+use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, PoisonError};
 
@@ -54,7 +55,7 @@ use crate::plan::{BarPart, Breakdown, Limit, Plan, PlanState, ResetsPill, Share}
 use crate::readings::{ForgetOnNewAccount, Readings};
 use crate::secrets::{KeychainVault, SecretStorage};
 use crate::sign_in::SignIn;
-use crate::snapshot;
+use crate::snapshot::{self, CardFigures, DayFigures, PlanExtras};
 use crate::switches::{self, ProviderSwitch};
 
 /// The app could not be set up.
@@ -539,6 +540,46 @@ impl TokenMon {
         }
     }
 
+    /// What the widgets show: the plans, the All page's cards and each plan's
+    /// week and advice.
+    fn write_snapshot(&self, plans: &[PlanState]) -> io::Result<()> {
+        let now = self.clock.now();
+        let calendar = Calendar::local(self.clock.as_ref());
+        let tomorrow = calendar
+            .start_of_day(calendar.start_of_day(now) + TimeDelta::hours(36))
+            .timestamp();
+        let signed_in = |source| match source {
+            Source::OpenRouter => true,
+            Source::Plan { plan } => plans.iter().any(|s| s.plan == plan && s.signed_in),
+        };
+        let cards = self
+            .overview()
+            .cards
+            .into_iter()
+            .filter(|card| signed_in(card.source))
+            .map(|card| CardFigures {
+                provider: card.source.provider().as_str().to_owned(),
+                title: card.title,
+                used: card.used_text,
+                fraction: card.fraction,
+                resets_at: card.resets_at,
+            })
+            .collect();
+        snapshot::write(&self.widget_dir, plans, cards, |state| {
+            let week = self.daily_chart(state.plan, 0);
+            let pace = week
+                .as_ref()
+                .and_then(|c| Some((c.tone?, c.footer.as_deref()?)));
+            PlanExtras {
+                advice: snapshot::advice(state, pace, tomorrow),
+                days: week
+                    .iter()
+                    .flat_map(|c| c.columns.iter().map(DayFigures::from))
+                    .collect(),
+            }
+        })
+    }
+
     /// Reads every plan and gives the widget its copy.
     fn publish(&self) -> Dashboard {
         let _one_writer = self
@@ -546,19 +587,7 @@ impl TokenMon {
             .lock()
             .unwrap_or_else(PoisonError::into_inner);
         let plans: Vec<PlanState> = Plan::ALL.into_iter().map(|p| self.state(p)).collect();
-        let now = self.clock.now();
-        let calendar = Calendar::local(self.clock.as_ref());
-        let tomorrow = calendar
-            .start_of_day(calendar.start_of_day(now) + TimeDelta::hours(36))
-            .timestamp();
-        let advise = |state: &PlanState| {
-            let today = self.daily_chart(state.plan, 0);
-            let pace = today
-                .as_ref()
-                .and_then(|c| Some((c.tone?, c.footer.as_deref()?)));
-            snapshot::advice(state, pace, tomorrow)
-        };
-        let written = snapshot::write(&self.widget_dir, &plans, advise);
+        let written = self.write_snapshot(&plans);
         let widget_error = written.err().map(|e| {
             tracing::warn!(error = %e, "the widget snapshot was not written");
             e.to_string()

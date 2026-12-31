@@ -8,5 +8,7 @@ struct TokenMonWidgets: WidgetBundle {
         TwoLimitsWidget()
         NextResetWidget()
         MascotWidget()
+        PlansWidget()
+        WeekWidget()
     }
 }

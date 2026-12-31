@@ -1,11 +1,12 @@
 # TokenMon for iPhone
 
 Claude, ChatGPT and Grok limits and daily budgets and OpenRouter credits on an
-iPhone. Its small widgets show one plan, a plan's two limits, the next reset, or
-the mascot saying whether to keep going. It can notify when a plan or a key
-limit passes a chosen share; that is checked when the app refreshes. Each
-provider has a switch in Settings: one that is off is not shown or fetched and
-stays signed in. It is dark unless Light mode is on in Settings, and the widgets
+iPhone. Its small widgets show one plan, a plan's two limits, the next reset,
+or the mascot saying whether to keep going. Its medium widgets show up to four
+providers, or one plan's week by day. It can notify when a plan or a key limit
+passes a chosen share; that is checked when the app refreshes. Each provider
+has a switch in Settings: one that is off is not shown or fetched and stays
+signed in. It is dark unless Light mode is on in Settings, and the widgets
 follow. It is a test build installed from Xcode. It is not on TestFlight or the
 App Store.
 

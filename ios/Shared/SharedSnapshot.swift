@@ -26,6 +26,30 @@ struct SharedSnapshot: Decodable {
         /// The short window, when there is one, then the headline one.
         let windows: [Window]?
         let advice: Advice?
+        /// This week by day.
+        let days: [Day]?
+    }
+
+    /// One provider's card as the All page words it.
+    struct Card: Decodable {
+        /// The provider's id.
+        let provider: String
+        let title: String
+        /// The share used, as text.
+        let used: String?
+        /// Fill of the bar, from 0 to 1.
+        let fraction: Double
+        let resetsAt: Int64?
+    }
+
+    /// One day of a plan's week.
+    struct Day: Decodable {
+        let weekday: String
+        /// The day's use as text; `nil` when it was never read.
+        let used: String?
+        /// Height of its fill, from 0 to 1.
+        let fill: Double
+        let future: Bool
     }
 
     /// One rate-limit window.
@@ -61,6 +85,8 @@ struct SharedSnapshot: Decodable {
     }
 
     let plans: [Figures]
+    /// The providers that are on and signed in, in the app's order.
+    let cards: [Card]?
 
     /// The snapshot on disk, or `nil` before the app has written one.
     static func read() -> SharedSnapshot? {
