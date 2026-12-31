@@ -2,7 +2,8 @@
 //!
 //! Both read the same counters. The phone takes the Mac's days and hours up to
 //! the Mac's last reading, then counts on from that reading with its own later
-//! ones, as the desktop's stores count. Nothing is added twice.
+//! ones, by the rules the desktop counts that provider with. Nothing is added
+//! twice.
 
 use std::collections::BTreeMap;
 use std::sync::Arc;
@@ -12,7 +13,10 @@ use chrono::NaiveDate;
 use super::file::{ProviderHistory, Reading};
 use super::key::AccountCode;
 use crate::clock::Clock;
-use crate::storage::{DailyQuotaDeltaStore, HourlyDeltaActivityStore, QuotaWindow, day_key};
+use crate::provider::ProviderId;
+use crate::storage::{
+    DailyQuotaDeltaStore, HourlyDeltaActivityStore, QuotaWindow, QuotaWindowTransition, day_key,
+};
 
 /// What the phone holds of a provider it is signed in to.
 #[derive(Debug, Clone, Copy)]
@@ -78,7 +82,7 @@ pub fn merge(
             .map(|d| (d.date.to_string(), d.used))
             .collect(),
         mac.last.day_percent,
-        mac.last.resets_at,
+        window_of(&mac.last),
     );
     let mut merged = Merged {
         days: BTreeMap::new(),
@@ -99,15 +103,26 @@ pub fn merge(
         .flat_map(|p| p.readings)
         .filter(|r| r.at > mac.last.at);
     for reading in later {
-        let window = reading.resets_at.map(|resets_at| QuotaWindow {
-            start: None,
-            resets_at: Some(resets_at),
-        });
-        days.record(reading.day_percent, reading.at, window, period_days);
-        if let Some(percent) = reading.hour_percent {
-            hours.record(percent, reading.at);
-            if let Some(date) = date_of(hours.day_key()) {
-                merged.hours.insert(date, hours.hour_weights());
+        let window = window_of(reading);
+        let window = (window.start.is_some() || window.resets_at.is_some()).then_some(window);
+        let turned = days.record(reading.day_percent, reading.at, window, period_days);
+        let Some(percent) = reading.hour_percent else {
+            continue;
+        };
+        // Grok Bot starts its hours over with the window; the others count on.
+        match (mac.provider, turned) {
+            (ProviderId::Grokbot, QuotaWindowTransition::Rollover) => hours.begin_new_window(false),
+            (ProviderId::Grokbot, QuotaWindowTransition::EarlyReset) => {
+                hours.begin_new_window(true);
+            }
+            _ => {}
+        }
+        hours.record(percent, reading.at);
+        if let Some(date) = date_of(hours.day_key()) {
+            // The history keeps the most each hour ever showed.
+            let day = merged.hours.entry(date).or_insert([0.0; 24]);
+            for (kept, counted) in day.iter_mut().zip(hours.hour_weights()) {
+                *kept = kept.max(counted);
             }
         }
     }
@@ -122,4 +137,11 @@ pub fn merge(
             .filter_map(|(key, used)| Some((date_of(key)?, *used))),
     );
     Ok(merged)
+}
+
+fn window_of(reading: &Reading) -> QuotaWindow {
+    QuotaWindow {
+        start: reading.window_starts_at,
+        resets_at: reading.resets_at,
+    }
 }

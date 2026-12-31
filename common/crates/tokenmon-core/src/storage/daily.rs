@@ -111,18 +111,19 @@ impl DailyQuotaDeltaStore {
         this
     }
 
-    /// A store held in memory, continuing from the totals and the baseline
-    /// another store reached, to count on with [`Self::record`].
+    /// A store held in memory, continuing from the totals, the baseline and
+    /// the window another store reached, to count on with [`Self::record`].
     pub fn seeded(
         clock: Arc<dyn Clock>,
         day_totals: BTreeMap<String, f64>,
         last_used_percent: f64,
-        window_resets_at: Option<DateTime<Utc>>,
+        window: QuotaWindow,
     ) -> Self {
         let mut this = Self::new(Arc::new(InMemoryStringStore::default()), "seeded", clock);
         this.day_totals = day_totals;
         this.last_used_percent = Some(last_used_percent);
-        this.window_resets_at = window_resets_at;
+        this.observed_start = window.start;
+        this.window_resets_at = window.resets_at;
         this
     }
 

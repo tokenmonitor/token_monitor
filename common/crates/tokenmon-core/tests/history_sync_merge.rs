@@ -37,6 +37,7 @@ fn reading(day: u32, hour: u32, week: f64, hours: f64) -> Reading {
         at: at(day, hour),
         day_percent: week,
         resets_at: Some(at(reset, 9)),
+        window_starts_at: None,
         hour_percent: Some(hours),
     }
 }

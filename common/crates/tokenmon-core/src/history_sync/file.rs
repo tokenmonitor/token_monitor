@@ -33,6 +33,8 @@ pub struct Reading {
     pub day_percent: f64,
     /// When that window resets, where the day counter follows it.
     pub resets_at: Option<DateTime<Utc>>,
+    /// When that window started, where the provider says.
+    pub window_starts_at: Option<DateTime<Utc>>,
     /// Percent used of the window the hours are counted from, where there is
     /// one. Claude counts hours from its five-hour window and days from its
     /// weekly one.

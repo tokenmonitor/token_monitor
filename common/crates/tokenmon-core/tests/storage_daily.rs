@@ -511,7 +511,7 @@ fn test_a_seeded_store_continues_another_stores_count() {
         utc_clock(at(0, 12)),
         totals.into_iter().collect(),
         40.0,
-        Some(at(0, 0) + Duration::hours(30)),
+        window(None, 30),
     );
     s.record(47.0, at(0, 13), None, 7);
     assert_eq!(today_total(&s), 13.0);

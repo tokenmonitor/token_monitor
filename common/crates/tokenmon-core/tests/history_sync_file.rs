@@ -29,6 +29,7 @@ fn history() -> SyncHistory {
                 at: now(),
                 day_percent: 41.5,
                 resets_at: Some(now() + TimeDelta::days(3)),
+                window_starts_at: None,
                 hour_percent: Some(12.0),
             },
             days: vec![SyncDay {
