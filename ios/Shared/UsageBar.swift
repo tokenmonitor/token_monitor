@@ -4,6 +4,7 @@ import SwiftUI
 struct UsageBar: View {
     let fraction: Double
     let accent: Color
+    var height: CGFloat = 8
 
     var body: some View {
         GeometryReader { geometry in
@@ -14,7 +15,7 @@ struct UsageBar: View {
                     .frame(width: geometry.size.width * min(max(fraction, 0), 1))
             }
         }
-        .frame(height: 8)
+        .frame(height: height)
         .accessibilityHidden(true)
     }
 }

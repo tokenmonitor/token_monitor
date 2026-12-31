@@ -27,14 +27,15 @@ struct EverythingView: View {
     @ViewBuilder
     private func rows(_ cards: [SharedSnapshot.Card]) -> some View {
         if cards.count <= 4 {
-            // Without room for them, the five-hour lines go before any text
-            // is shrunk.
+            // What there is no room for goes: today's hours first, then the
+            // five-hour lines, before any text is shrunk.
             ViewThatFits(in: .vertical) {
+                together(cards, spacing: 14, withFiveHour: true, withToday: true)
+                together(cards, spacing: 8, withFiveHour: true, withToday: true)
                 together(cards, spacing: 14, withFiveHour: true)
                 together(cards, spacing: 8, withFiveHour: true)
                 together(cards, spacing: 10, withFiveHour: false)
             }
-            Spacer(minLength: 0)
         } else {
             ForEach(cards, id: \.provider) { card in
                 CardRow(card: card, now: entry.date, detailed: true)
@@ -43,19 +44,41 @@ struct EverythingView: View {
         }
     }
 
-    private func together(_ cards: [SharedSnapshot.Card], spacing: CGFloat, withFiveHour: Bool) -> some View {
-        VStack(spacing: spacing) {
-            ForEach(cards, id: \.provider) { card in
-                VStack(spacing: 4) {
-                    CardRow(card: card, now: entry.date, detailed: true)
-                    if withFiveHour {
-                        fiveHour(card.provider)
+    private func together(
+        _ cards: [SharedSnapshot.Card],
+        spacing: CGFloat,
+        withFiveHour: Bool,
+        withToday: Bool = false
+    ) -> some View {
+        VStack(alignment: .leading, spacing: spacing) {
+            VStack(spacing: spacing) {
+                ForEach(cards, id: \.provider) { card in
+                    VStack(spacing: 4) {
+                        CardRow(card: card, now: entry.date, detailed: true)
+                        if withFiveHour {
+                            fiveHour(card.provider)
+                        }
                     }
                 }
             }
+            .fixedSize(horizontal: false, vertical: true)
+            if withToday {
+                today
+            } else {
+                Spacer(minLength: 0)
+            }
         }
-        .padding(.top, spacing)
-        .fixedSize(horizontal: false, vertical: true)
+        .padding(.vertical, spacing)
+    }
+
+    /// Today's hours in the room the rows leave.
+    private var today: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Today")
+                .font(.system(size: 12, weight: .semibold))
+            TodayChart(today: entry.snapshot?.today, now: entry.date)
+                .frame(minHeight: 70, maxHeight: .infinity)
+        }
     }
 
     /// A plan's five-hour window under its row, while it runs.
@@ -66,20 +89,18 @@ struct EverythingView: View {
            let window = figures?.windows?.first(where: { $0.fiveHour == true }),
            !ResetCaption.hasReset(window.resetsAt, now: entry.date)
         {
-            HStack(spacing: 8) {
+            HStack(spacing: CardRow.spacing) {
                 Text(window.name)
-                    .frame(width: 76, alignment: .leading)
-                    .padding(.leading, 23)
-                    .frame(width: 99, alignment: .leading)
-                UsageBar(fraction: window.usedPercent / 100, accent: plan.barColor)
-                    .scaleEffect(y: 0.6)
+                    .frame(width: CardRow.nameWidth, alignment: .leading)
+                    .padding(.leading, CardRow.markWidth + CardRow.spacing)
+                UsageBar(fraction: window.usedPercent / 100, accent: plan.barColor, height: 5)
                 Text(percentText(window.usedPercent))
                     .monospacedDigit()
-                    .frame(width: 52, alignment: .trailing)
+                    .frame(width: CardRow.figureWidth, alignment: .trailing)
                 Text(window.resetsAt.map { ResetCaption.countdown(to: $0, from: entry.date) } ?? "")
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
-                    .frame(width: 46, alignment: .trailing)
+                    .frame(width: CardRow.detailWidth, alignment: .trailing)
             }
             .font(.system(size: 11))
             .foregroundStyle(.secondary)

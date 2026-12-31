@@ -1,55 +1,26 @@
 import SwiftUI
 import WidgetKit
 
-/// Today's use by hour across providers, and the next resets.
-struct TodayView: View {
-    let entry: SnapshotEntry
-
-    var body: some View {
-        ViewThatFits(in: .vertical) {
-            page(resets: 3)
-            page(resets: 2)
-            page(resets: 1)
-        }
-        .widgetCard(light: entry.light)
-    }
-
-    private func page(resets count: Int) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Today")
-                .font(.system(size: 15, weight: .bold))
-            chart
-                .frame(minHeight: 110, maxHeight: .infinity)
-            let coming = ComingReset.list(entry.snapshot, now: entry.date).prefix(count)
-            if !coming.isEmpty {
-                Divider()
-                Text("Next resets")
-                    .font(.system(size: 12))
-                    .foregroundStyle(.secondary)
-                ForEach(Array(coming.enumerated()), id: \.offset) { _, next in
-                    reset(next)
-                }
-            }
-        }
-    }
+/// Today's hours with their legend, unless the day they were read on has ended.
+struct TodayChart: View {
+    let today: SharedSnapshot.Today?
+    let now: Date
 
     /// The hours, unless the day they were read on has ended.
-    @ViewBuilder
-    private var chart: some View {
-        let today = entry.snapshot?.today
-        if let today, !ResetCaption.hasReset(today.until, now: entry.date), !today.hours.isEmpty {
+    var body: some View {
+        if let today, !ResetCaption.hasReset(today.until, now: now), !today.hours.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
                 legend(today.legend)
                 bars(today.hours)
             }
         } else {
-            WidgetMessage(text: message(today))
+            WidgetMessage(text: message)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
 
-    private func message(_ today: SharedSnapshot.Today?) -> String {
-        guard let today, !ResetCaption.hasReset(today.until, now: entry.date) else {
+    private var message: String {
+        guard let today, !ResetCaption.hasReset(today.until, now: now) else {
             return "Open TokenMon to load today"
         }
         return today.empty ?? PlanStatus.noData.message
@@ -70,7 +41,8 @@ struct TodayView: View {
     }
 
     private func bars(_ hours: [SharedSnapshot.Today.Hour]) -> some View {
-        VStack(spacing: 3) {
+        let labelled = hours.indices.filter { hours[$0].label != nil }
+        return VStack(spacing: 3) {
             GeometryReader { geometry in
                 HStack(alignment: .bottom, spacing: 3) {
                     ForEach(Array(hours.enumerated()), id: \.offset) { _, hour in
@@ -91,10 +63,14 @@ struct TodayView: View {
                 .frame(maxHeight: .infinity, alignment: .bottom)
             }
             HStack(spacing: 3) {
-                ForEach(Array(hours.enumerated()), id: \.offset) { _, hour in
+                ForEach(Array(hours.enumerated()), id: \.offset) { index, hour in
+                    // The first and last labels stay inside the chart.
+                    let edge: Alignment = index == labelled.first
+                        ? .leading
+                        : index == labelled.last ? .trailing : .center
                     Color.clear
                         .frame(height: 12)
-                        .overlay {
+                        .overlay(alignment: edge) {
                             if let label = hour.label {
                                 Text(label)
                                     .font(.system(size: 9))
@@ -102,6 +78,39 @@ struct TodayView: View {
                                     .fixedSize()
                             }
                         }
+                }
+            }
+        }
+    }
+}
+
+/// Today's use by hour across providers, and the next resets.
+struct TodayView: View {
+    let entry: SnapshotEntry
+
+    var body: some View {
+        ViewThatFits(in: .vertical) {
+            page(resets: 3)
+            page(resets: 2)
+            page(resets: 1)
+        }
+        .widgetCard(light: entry.light)
+    }
+
+    private func page(resets count: Int) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Today")
+                .font(.system(size: 15, weight: .bold))
+            TodayChart(today: entry.snapshot?.today, now: entry.date)
+                .frame(minHeight: 110, maxHeight: .infinity)
+            let coming = ComingReset.list(entry.snapshot, now: entry.date).prefix(count)
+            if !coming.isEmpty {
+                Divider()
+                Text("Next resets")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+                ForEach(Array(coming.enumerated()), id: \.offset) { _, next in
+                    reset(next)
                 }
             }
         }

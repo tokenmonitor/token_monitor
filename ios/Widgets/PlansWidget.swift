@@ -8,30 +8,39 @@ struct CardRow: View {
     let now: Date
     var detailed = false
 
+    /// The columns, which a line under a row lines up with.
+    static let markWidth: CGFloat = 15
+    static let nameWidth: CGFloat = 76
+    /// Room for a dollar amount where a key has no limit.
+    static let figureWidth: CGFloat = 52
+    static let detailWidth: CGFloat = 46
+    static let spacing: CGFloat = 8
+
     var body: some View {
         if let plan = PlanKind(rawValue: card.provider) {
             // A window that has ended says nothing about the new one.
             let ended = ResetCaption.hasReset(card.resetsAt, now: now)
-            HStack(spacing: 8) {
-                PlanLogo(plan: plan, size: 15)
+            HStack(spacing: Self.spacing) {
+                PlanLogo(plan: plan, size: Self.markWidth)
                 Text(card.title)
                     .font(.system(size: 13, weight: .semibold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
-                    .frame(width: 76, alignment: .leading)
+                    .frame(width: Self.nameWidth, alignment: .leading)
                 UsageBar(fraction: ended ? 0 : card.fraction, accent: plan.barColor)
                 Text(ended ? "-" : card.used ?? "-")
                     .font(.system(size: 13, weight: .semibold))
                     .monospacedDigit()
                     .lineLimit(1)
-                    .frame(width: 40, alignment: .trailing)
+                    .minimumScaleFactor(0.7)
+                    .frame(width: Self.figureWidth, alignment: .trailing)
                 if detailed {
                     Text(ended ? "" : detail)
                         .font(.system(size: 12))
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
-                        .frame(width: 46, alignment: .trailing)
+                        .frame(width: Self.detailWidth, alignment: .trailing)
                 }
             }
         }
