@@ -18,6 +18,7 @@ pub mod grok_days;
 mod openrouter;
 mod overview;
 mod plan;
+pub mod reading_log;
 mod readings;
 mod secrets;
 mod sign_in;

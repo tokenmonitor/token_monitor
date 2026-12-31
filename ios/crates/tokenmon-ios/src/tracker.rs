@@ -54,6 +54,7 @@ use crate::grok_days::GrokDays;
 use crate::openrouter::{KeyError, OpenRouter, OpenRouterPage};
 use crate::overview::{self, Overview, Source};
 use crate::plan::{Breakdown, Limit, Plan, PlanState, ResetsPill};
+use crate::reading_log::{EndLog, ReadingLog, claude_reading, grok_reading};
 use crate::readings::{ForgetOnNewAccount, Readings};
 use crate::secrets::{KeychainVault, SecretStorage};
 use crate::sign_in::SignIn;
@@ -226,6 +227,7 @@ pub struct TokenMon {
     widget_dir: PathBuf,
     clock: Arc<dyn Clock>,
     readings: Arc<Readings>,
+    log: Arc<ReadingLog>,
     /// Makes reading the plans and writing the snapshot one step.
     publishing: Mutex<()>,
     /// Lets one refresh run at a time.
@@ -282,6 +284,14 @@ impl TokenMon {
         ] {
             session.add_listener(Arc::new(ForgetOnNewAccount {
                 readings: Arc::clone(&readings),
+                plan,
+            }));
+        }
+        let log = Arc::new(ReadingLog::open(data_dir, Arc::clone(clock)));
+        // The plans whose history a Mac can hand over.
+        for (plan, session) in [(Plan::Claude, &claude_session), (Plan::Grok, &grok_session)] {
+            session.add_listener(Arc::new(EndLog {
+                log: Arc::clone(&log),
                 plan,
             }));
         }
@@ -360,6 +370,7 @@ impl TokenMon {
             widget_dir: widget_dir.to_owned(),
             clock: Arc::clone(clock),
             readings,
+            log,
             publishing: Mutex::new(()),
             refreshing: tokio::sync::Mutex::new(()),
             claude_session,
@@ -678,16 +689,27 @@ impl TokenMon {
         let openrouter = Arc::clone(&self.openrouter);
         // The other pollers check their switch themselves.
         let grok_on = self.is_on(ProviderId::Grok);
+        let log = Arc::clone(&self.log);
         let work = self.runtime.get().spawn(async move {
+            // Each plan is logged as soon as it is read: iOS can end the app
+            // while another is still being asked.
             tokio::join!(
-                claude.refresh_now(),
+                log.during(Plan::Claude, claude.refresh_now(), || claude
+                    .snapshot()
+                    .and_then(claude_reading)),
                 chatgpt.refresh_now(),
                 async {
                     if grok_on {
-                        grok.perform_refresh().await;
-                        // Grok's history holds a new row in memory until it is
-                        // flushed, and iOS can end the app at any time.
-                        grok.flush_history();
+                        let refresh = async {
+                            grok.perform_refresh().await;
+                            // Grok's history holds a new row in memory until it
+                            // is flushed.
+                            grok.flush_history();
+                        };
+                        log.during(Plan::Grok, refresh, || {
+                            grok.snapshot().map(|s| grok_reading(&s))
+                        })
+                        .await;
                     }
                 },
                 openrouter.refresh()
@@ -883,10 +905,14 @@ impl TokenMon {
     pub fn sign_in(&self, plan: Plan) -> Arc<SignIn> {
         let config = sign_in_config(plan.provider()).expect("every plan has a sign-in window");
         let settings = Arc::clone(&self.settings);
+        let log = Arc::clone(&self.log);
         SignIn::new(
             &config,
             Arc::clone(self.session(plan)),
-            Box::new(move || switches::set(&settings, plan.provider(), true)),
+            Box::new(move || {
+                log.forget(plan);
+                switches::set(&settings, plan.provider(), true);
+            }),
         )
     }
 
