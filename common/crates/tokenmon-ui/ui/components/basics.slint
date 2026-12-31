@@ -303,6 +303,8 @@ export global PanelChrome {
     callback donate();
     /// The Daily Budget cards show the Forecast view, not the Usage view.
     in-out property <bool> forecast: false;
+    /// The app version (`v1.17.3`), shown beside the icons of every provider header.
+    in property <string> version;
     callback open-leaderboard();
     callback quit();
 }
@@ -350,6 +352,8 @@ export component ProviderHeaderRow inherits Rectangle {
         }
         if !give.has-hover && !root.board-hover && root.trailing != "" && root.trailing-is-version: DigitText { text: root.trailing; color: Theme.tertiary; vertical-alignment: center; }
         if !give.has-hover && !root.board-hover && root.trailing != "" && !root.trailing-is-version: PanelMetaLabel { label: root.trailing; vertical-alignment: center; }
+        // Every provider header shows the app version where the All tab shows it.
+        if !give.has-hover && !root.board-hover && !root.trailing-is-version && PanelChrome.version != "": DigitText { text: PanelChrome.version; color: Theme.tertiary; vertical-alignment: center; }
         Rectangle {
             width: 20px;
             accessible-role: button;

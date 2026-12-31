@@ -33,6 +33,11 @@ fn test_panel_callbacks_emit_events() {
 
     let w = ui::PanelWindow::new().unwrap();
     connect_chrome(&w, &handler);
+    // Every provider header shows the app version (the All tab's own label).
+    assert_eq!(
+        w.global::<ui::PanelChrome>().get_version().as_str(),
+        concat!("v", env!("CARGO_PKG_VERSION"))
+    );
     let grok = w.global::<ui::GrokVm>();
     connect_grok(&grok, &handler);
     grok.invoke_open_settings();

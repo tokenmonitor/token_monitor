@@ -108,8 +108,15 @@ macro_rules! weeks {
     }};
 }
 
-/// Connects the window chrome: the switcher cells. Call once per window.
+/// The app version as every provider header shows it (`v1.17.3`): the
+/// workspace version, which every TokenMon crate shares.
+pub const VERSION_LABEL: &str = concat!("v", env!("CARGO_PKG_VERSION"));
+
+/// Connects the window chrome: the switcher cells, and the version shown in
+/// every provider header. Call once per window.
 pub fn connect_chrome(w: &ui::PanelWindow, handler: &PanelHandler) {
+    w.global::<ui::PanelChrome>()
+        .set_version(VERSION_LABEL.into());
     let h = handler.clone();
     w.on_select_tab(move |row, col| {
         h(PanelEvent::SelectTab {
