@@ -11,7 +11,7 @@ use tokenmon_ios::{Fetchers, Plan, Source};
 use tokenmon_provider_chatgpt::client::Fetch;
 use tokenmon_provider_chatgpt::{UsageResponse, UsageWindow};
 use tokenmon_provider_claude::{ClaudeUsageResponse, ClaudeUsageWindow};
-use tokenmon_provider_grok::models::WeeklyUsageSnapshot;
+use tokenmon_provider_grok::models::{ProductUsage, WeeklyUsageSnapshot};
 use tokenmon_provider_grok::poller::GrokFetch;
 
 /// A Grok week whose used share the test raises between reads.
@@ -199,4 +199,66 @@ async fn a_countdown_is_worded_for_the_moment_it_is_read() {
     clock.set(minute(20));
     let later = app.limits(Plan::Claude)[0].caption.clone();
     assert!(first.is_some() && first != later, "{first:?} {later:?}");
+}
+
+/// The products of one Grok week, as grok.com reports them.
+struct Products;
+
+impl GrokFetch for Products {
+    fn fetch(
+        &self,
+        _cookie_header: String,
+        _account_email: Option<String>,
+    ) -> BoxFuture<'_, Result<WeeklyUsageSnapshot, ProviderError>> {
+        let mut snapshot = WeeklyUsageSnapshot::new(Utc::now(), 32.0);
+        snapshot.products = vec![
+            ProductUsage::new("build", "Grok Build", 1.0),
+            ProductUsage::new("chat", "Chat", 2.0),
+            ProductUsage::new("grokbot", "Grok Bot", 28.0),
+            ProductUsage::new("imagine", "Imagine", 1.0),
+        ];
+        Box::pin(async move { Ok(snapshot) })
+    }
+}
+
+/// Grok's card splits its pool as the desktop's does: Grok takes in Chat and
+/// Imagine, and Grok Bot and Grok Build follow. The other cards stay one bar.
+#[tokio::test(flavor = "multi_thread")]
+async fn groks_card_is_split_by_product_as_on_the_desktop() {
+    let phone = Phone::new();
+    let app = phone.open_with(Fetchers {
+        grok: Arc::new(Products),
+        ..fetchers()
+    });
+    sign_in(&app.sign_in(Plan::Grok), Plan::Grok);
+    sign_in(&app.sign_in(Plan::Claude), Plan::Claude);
+    app.refresh().await;
+    let page = app.overview();
+    let card = |plan| {
+        let source = Source::Plan { plan };
+        page.cards
+            .iter()
+            .find(|c| c.source == source)
+            .expect("a card")
+    };
+    let split = card(Plan::Grok).split.as_ref().expect("a split");
+    let legend: Vec<_> = split.legend.iter().map(|s| (&*s.name, &*s.value)).collect();
+    assert_eq!(
+        legend,
+        [("Grok", "3%"), ("Grok Bot", "28%"), ("Grok Build", "1%")]
+    );
+    let colors: Vec<_> = split.bar.iter().filter_map(|part| part.color).collect();
+    assert_eq!(
+        colors,
+        split.legend.iter().map(|s| s.color).collect::<Vec<_>>()
+    );
+    let filled: f64 = split
+        .bar
+        .iter()
+        .filter(|part| part.color.is_some())
+        .map(|part| part.fraction)
+        .sum();
+    assert!((filled - 0.32).abs() < 0.02, "{filled}");
+    assert_eq!(card(Plan::Claude).split, None);
+    assert_eq!(card(Plan::ChatGpt).split, None);
 }

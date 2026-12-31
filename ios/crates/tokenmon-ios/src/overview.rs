@@ -5,13 +5,13 @@ use chrono::DateTime;
 use serde::{Deserialize, Serialize};
 use tokenmon_core::{ProviderId, Srgb};
 use tokenmon_viewmodel::panels::common::{PanelContext, geometry};
-use tokenmon_viewmodel::panels::insights::{ResetInput, ResetWindow, next_resets};
+use tokenmon_viewmodel::panels::insights::{ResetInput, ResetWindow, SplitInput, next_resets};
 use tokenmon_viewmodel::panels::overview::{
     CardDetail, HourActivityInput, HourColumnVm, HourSeries, OverviewCardInput, build_card,
     build_hourly_chart,
 };
 
-use crate::plan::{Plan, PlanState};
+use crate::plan::{Breakdown, Plan, PlanState};
 
 /// What a card or a reset belongs to.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, uniffi::Enum)]
@@ -58,6 +58,8 @@ pub struct Card {
     pub used_text: Option<String>,
     /// Fill of the bar, from 0 to 1.
     pub fraction: f64,
+    /// The used part split by product, drawn in place of the single bar.
+    pub split: Option<Breakdown>,
     /// The reset line.
     pub caption: Option<String>,
     /// The sign-in button's label, when the card asks for a sign-in.
@@ -158,13 +160,19 @@ fn card(source: Source, input: &OverviewCardInput, ctx: &PanelContext) -> Card {
         meta: tokenmon_core::i18n::tr(vm.meta).into_owned(),
         used_text: input.has_snapshot.then_some(vm.used_text),
         fraction: vm.fraction,
+        split: vm.split.filter(|_| input.has_snapshot).map(Breakdown::from),
         caption: vm.caption,
         sign_in: vm.sign_in.map(|(label, _)| label),
         resets_at: input.reset_at.map(|at| at.timestamp()),
     }
 }
 
-fn plan_card(state: &PlanState, needs_sign_in: bool, ctx: &PanelContext) -> Card {
+fn plan_card(
+    state: &PlanState,
+    needs_sign_in: bool,
+    grok_split: Option<&SplitInput>,
+    ctx: &PanelContext,
+) -> Card {
     let headline = state.headline();
     let resets_at = headline.and_then(|l| l.resets_at);
     let input = OverviewCardInput {
@@ -177,7 +185,9 @@ fn plan_card(state: &PlanState, needs_sign_in: bool, ctx: &PanelContext) -> Card
         key_usage_usd: None,
         has_budget_source: false,
         remaining_usd: None,
-        detail: CardDetail::Single,
+        detail: grok_split
+            .filter(|_| state.plan == Plan::Grok)
+            .map_or(CardDetail::Single, |s| CardDetail::Split(s.clone())),
         shared_pool: false,
     };
     card(Source::Plan { plan: state.plan }, &input, ctx)
@@ -233,10 +243,11 @@ fn hour_inputs(series: &[(HourSeries, [f64; 24])]) -> Vec<Vec<HourActivityInput>
 }
 
 /// The page for `states`, each with whether its session asks for a sign-in,
-/// the card and reset of a saved `OpenRouter` key and today's hourly weights
+/// the split of Grok's pool, the card and reset of a saved `OpenRouter` key and today's hourly weights
 /// of the series that record them.
 pub(crate) fn overview(
     states: &[(PlanState, bool)],
+    grok_split: Option<&SplitInput>,
     router: Option<&OverviewCardInput>,
     router_reset: Option<ResetInput>,
     series: &[(HourSeries, [f64; 24])],
@@ -244,7 +255,7 @@ pub(crate) fn overview(
 ) -> Overview {
     let cards = states
         .iter()
-        .map(|(state, needs)| plan_card(state, *needs, ctx))
+        .map(|(state, needs)| plan_card(state, *needs, grok_split, ctx))
         .chain(router.map(|input| card(Source::OpenRouter, input, ctx)))
         .collect();
     let plans: Vec<PlanState> = states.iter().map(|(state, _)| state.clone()).collect();

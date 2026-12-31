@@ -7,6 +7,20 @@ struct BreakdownCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             CardTitle("Usage breakdown")
+            SplitUsage(breakdown: breakdown)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Spacing.card)
+        .card()
+    }
+}
+
+/// A pool's bar split by product, over the legend of the products.
+struct SplitUsage: View {
+    let breakdown: Breakdown
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
             SplitBar(parts: breakdown.bar.map { ($0.fraction, $0.color.map { Color($0) }) })
             LazyVGrid(
                 columns: [GridItem(.adaptive(minimum: 96), spacing: ShareChip.chipGap, alignment: .leading)],
@@ -19,8 +33,5 @@ struct BreakdownCard: View {
                 }
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Spacing.card)
-        .card()
     }
 }

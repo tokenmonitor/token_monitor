@@ -53,12 +53,14 @@ use crate::chart::{self, DailyChart};
 use crate::grok_days::GrokDays;
 use crate::openrouter::{KeyError, OpenRouter, OpenRouterPage};
 use crate::overview::{self, Overview, Source};
-use crate::plan::{BarPart, Breakdown, Limit, Plan, PlanState, ResetsPill, Share};
+use crate::plan::{Breakdown, Limit, Plan, PlanState, ResetsPill};
 use crate::readings::{ForgetOnNewAccount, Readings};
 use crate::secrets::{KeychainVault, SecretStorage};
 use crate::sign_in::SignIn;
 use crate::snapshot::{self, CardFigures, DayFigures, HourFigures, Pace, PlanExtras, TodayFigures};
 use crate::switches::{self, ProviderSwitch};
+use tokenmon_provider_grok::shared_pool::pool_shares;
+use tokenmon_viewmodel::panels::insights::pool_split;
 
 /// The app could not be set up.
 #[derive(Debug, thiserror::Error, uniffi::Error)]
@@ -99,27 +101,7 @@ fn breakdown_of(products: &[ProductUsage]) -> Option<Breakdown> {
     if items.is_empty() {
         return None;
     }
-    let card = build_card(&items, geometry::CARD_INNER_WIDTH);
-    let width: f64 = card.segments.iter().map(|s| s.width).sum();
-    Some(Breakdown {
-        bar: card
-            .segments
-            .iter()
-            .map(|s| BarPart {
-                fraction: s.width / width,
-                color: (!s.remainder).then(|| s.color.into()),
-            })
-            .collect(),
-        legend: card
-            .chips
-            .into_iter()
-            .map(|c| Share {
-                name: c.name,
-                value: c.value_text,
-                color: c.color.into(),
-            })
-            .collect(),
-    })
+    Some(build_card(&items, geometry::CARD_INNER_WIDTH).into())
 }
 
 /// The "Resets available" pill for `saved`.
@@ -881,8 +863,11 @@ impl TokenMon {
             calendar,
         };
         let router_on = self.is_on(ProviderId::OpenRouter);
+        // Grok's card splits its pool between the products, as the desktop's does.
+        let grok_split = pool_split(self.grok.snapshot().and_then(|s| pool_shares(&s)));
         let mut page = overview::overview(
             &states,
+            grok_split.as_ref(),
             self.openrouter.card().filter(|_| router_on).as_ref(),
             self.openrouter.reset().filter(|_| router_on),
             &series,

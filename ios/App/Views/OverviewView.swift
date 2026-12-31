@@ -143,7 +143,11 @@ private struct ProviderCard: View {
                 }
             }
             if !hasReset, card.usedText != nil {
-                UsageBar(fraction: card.fraction, accent: card.source.kind.barColor)
+                if let split = card.split {
+                    SplitUsage(breakdown: split)
+                } else {
+                    UsageBar(fraction: card.fraction, accent: card.source.kind.barColor)
+                }
             }
             if let caption = hasReset ? "Reset. Pull down to update." : card.caption {
                 Text(caption)

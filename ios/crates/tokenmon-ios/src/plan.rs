@@ -2,6 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 use tokenmon_core::ProviderId;
+use tokenmon_viewmodel::kit::breakdown::BreakdownCardVm;
 
 use crate::overview::Rgba;
 
@@ -75,6 +76,31 @@ pub struct Breakdown {
     pub bar: Vec<BarPart>,
     /// The products, most used first.
     pub legend: Vec<Share>,
+}
+
+impl From<BreakdownCardVm> for Breakdown {
+    fn from(card: BreakdownCardVm) -> Self {
+        let width: f64 = card.segments.iter().map(|s| s.width).sum();
+        Self {
+            bar: card
+                .segments
+                .iter()
+                .map(|s| BarPart {
+                    fraction: s.width / width,
+                    color: (!s.remainder).then(|| s.color.into()),
+                })
+                .collect(),
+            legend: card
+                .chips
+                .into_iter()
+                .map(|c| Share {
+                    name: c.name,
+                    value: c.value_text,
+                    color: c.color.into(),
+                })
+                .collect(),
+        }
+    }
 }
 
 /// The "Resets available" pill of an account with saved limit resets.
