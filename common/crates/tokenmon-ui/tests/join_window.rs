@@ -4,6 +4,7 @@
 
 use std::cell::Cell;
 use std::rc::Rc;
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
 use slint::platform::software_renderer::{MinimalSoftwareWindow, RepaintBufferType};
@@ -27,10 +28,18 @@ impl EventLoopProxy for Proxy {
     }
 }
 
+/// Set while the windowing backend refuses to make windows.
+static NO_WINDOWS: AtomicBool = AtomicBool::new(false);
+static WINDOWS_MADE: AtomicUsize = AtomicUsize::new(0);
+
 struct TestPlatform;
 
 impl Platform for TestPlatform {
     fn create_window_adapter(&self) -> Result<Rc<dyn WindowAdapter>, slint::PlatformError> {
+        if NO_WINDOWS.load(Ordering::SeqCst) {
+            return Err("no display".into());
+        }
+        WINDOWS_MADE.fetch_add(1, Ordering::SeqCst);
         Ok(MinimalSoftwareWindow::new(RepaintBufferType::NewBuffer))
     }
 
@@ -47,6 +56,13 @@ fn deliver() {
 }
 
 /// One test: the Slint platform is per process.
+/// Asks for the sheet. Every request goes through here, so they all run the
+/// same copy of `open`.
+fn request_sheet() {
+    assert!(open("ab12".to_owned(), true, |_, _| {}, || {}));
+    deliver();
+}
+
 #[test]
 fn the_sheet_reports_choices_and_shows_outcomes() {
     slint::platform::set_platform(Box::new(TestPlatform)).unwrap();
@@ -100,9 +116,17 @@ fn the_sheet_reports_choices_and_shows_outcomes() {
         assert!(!sheet.window().is_visible());
     }
 
+    // A request while no window can be made leaves nothing behind, so the
+    // next one shows the sheet.
+    NO_WINDOWS.store(true, Ordering::SeqCst);
+    let made = WINDOWS_MADE.load(Ordering::SeqCst);
+    request_sheet();
+    assert_eq!(WINDOWS_MADE.load(Ordering::SeqCst), made);
+    NO_WINDOWS.store(false, Ordering::SeqCst);
+    request_sheet();
+    assert_eq!(WINDOWS_MADE.load(Ordering::SeqCst), made + 1);
+
     // A second request raises the sheet that is already open.
-    for _ in 0..2 {
-        assert!(open("ab12".to_owned(), true, |_, _| {}, || {}));
-        deliver();
-    }
+    request_sheet();
+    assert_eq!(WINDOWS_MADE.load(Ordering::SeqCst), made + 1);
 }
