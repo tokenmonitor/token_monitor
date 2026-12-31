@@ -175,8 +175,9 @@ pub struct Advice {
 /// A used-up window means a break until it resets. Otherwise the daily
 /// budget decides: `today` is its pace line and color. A risk there means a
 /// break until `tomorrow`, the next local midnight, and a warning means going
-/// easy. Going on, either way, holds for a day after the figures were read, or
-/// until the headline window resets if that is sooner.
+/// easy until then at the latest. Going on, either way, holds for a day after
+/// the figures were read, or until the headline window resets if that is
+/// sooner.
 #[must_use]
 pub fn advice(state: &PlanState, today: Option<(Tone, &str)>, tomorrow: i64) -> Option<Advice> {
     let headline = state.headline().filter(|_| state.signed_in && state.on)?;
@@ -214,6 +215,8 @@ pub fn advice(state: &PlanState, today: Option<(Tone, &str)>, tomorrow: i64) -> 
         (None, Some((Tone::Warning, line))) => Advice {
             verdict: Verdict::Easy,
             note: Some(line.to_owned()),
+            // The line speaks of today, so it ends with today.
+            valid_until: fresh_until.map(|at| at.min(tomorrow)),
             ..nothing
         },
         (None, _) => Advice {

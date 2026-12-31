@@ -175,9 +175,17 @@ fn a_warning_pace_says_go_easy() {
 fn advice_to_go_on_ends_a_day_after_the_reading() {
     let state = claude(vec![limit("Weekly", 62.0, 1_000_000, true)]);
     for today in [None, Some((Tone::Warning, "careful"))] {
-        let advice = snapshot::advice(&state, today, 9).expect("advice");
+        let advice = snapshot::advice(&state, today, 999_000).expect("advice");
         assert_eq!(advice.valid_until, Some(1 + 24 * 60 * 60), "{today:?}");
     }
+}
+
+/// A line about today's allowance does not outlive the day.
+#[test]
+fn go_easy_ends_at_midnight() {
+    let state = claude(vec![limit("Weekly", 62.0, 1_000_000, true)]);
+    let advice = snapshot::advice(&state, Some((Tone::Warning, "careful")), 9).expect("advice");
+    assert_eq!(advice.valid_until, Some(9));
 }
 
 /// A used-up window means a break until the last used-up window resets, over
@@ -247,7 +255,8 @@ async fn a_refresh_writes_the_cards_and_the_week() {
     let written = snapshot::read(phone.widget_dir()).expect("a snapshot");
     let listed: Vec<&str> = written.cards.iter().map(|c| c.provider.as_str()).collect();
     assert_eq!(listed, ["claude", "openrouter"]);
-    assert!(written.cards[0].used.is_some());
+    let shares: Vec<Option<&str>> = written.cards.iter().map(|c| c.used.as_deref()).collect();
+    assert_eq!(shares, [Some("62%"), Some("25%")]);
     assert!(
         written.cards[1]
             .left

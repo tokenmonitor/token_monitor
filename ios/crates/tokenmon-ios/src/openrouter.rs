@@ -168,6 +168,11 @@ impl OpenRouter {
         })
     }
 
+    /// The share of the key's budget used; `None` without a budget.
+    pub(crate) fn share(&self) -> Option<f64> {
+        self.poller.headline_used_percent()
+    }
+
     /// The credit left, as text, once a key with a budget has been read.
     pub(crate) fn left(&self) -> Option<String> {
         self.poller.snapshot()?.remaining_usd.map(usd)

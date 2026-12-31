@@ -38,6 +38,7 @@ use tokenmon_viewmodel::kit::breakdown::{BreakdownItem, build_card};
 use tokenmon_viewmodel::panels::common::{
     PanelContext, SavedResetsVm, build_daily_budget, geometry,
 };
+use tokenmon_viewmodel::panels::format::percent_label;
 use tokenmon_viewmodel::panels::insights::SHORT_WINDOW_SECONDS;
 use tokenmon_viewmodel::panels::overview::HourSeries;
 use tokio::runtime::Runtime;
@@ -553,6 +554,12 @@ impl TokenMon {
             .cards
             .into_iter()
             .filter_map(|card| {
+                // The share alone, which is all a widget has room for. A
+                // provider with no limit keeps its dollar figure.
+                let used = match card.source {
+                    Source::OpenRouter if self.openrouter.share().is_none() => card.used_text,
+                    _ => card.used_text.map(|_| percent_label(card.fraction * 100.0)),
+                };
                 let (left, updated_at) = match card.source {
                     Source::OpenRouter => (self.openrouter.left(), self.openrouter.updated_at()),
                     Source::Plan { plan } => {
@@ -563,7 +570,7 @@ impl TokenMon {
                 Some(CardFigures {
                     provider: card.source.provider().as_str().to_owned(),
                     title: card.title,
-                    used: card.used_text,
+                    used,
                     fraction: card.fraction,
                     resets_at: card.resets_at,
                     left,
