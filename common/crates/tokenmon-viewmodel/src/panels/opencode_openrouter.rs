@@ -175,20 +175,17 @@ pub const OPENCODE_MODELS_SOURCE: UsageSource = opencode_budget::LOCAL_SOURCE;
 pub fn build_opencode(input: &OpenCodeInput, ctx: &PanelContext) -> PanelVm<OpenCodeUsage> {
     let header = HeaderVm::new(ProviderId::OpenCode, "OpenCode Go");
     let s = &input.status;
-    let header = match standard_frame(
+    let (header, snap) = match standard_frame(
         header,
         s,
-        input.snapshot.is_some(),
+        input.snapshot.as_ref(),
         tr_noop!(
             "Sign in to the OpenCode console to load official rolling, weekly, and monthly usage."
         ),
         SignInAction::to_provider(ProviderId::OpenCode),
     ) {
         Ok(frame) => return frame,
-        Err(h) => h,
-    };
-    let Some(snap) = &input.snapshot else {
-        unreachable!("standard_frame handles the no-snapshot case")
+        Err(usage) => usage,
     };
     let rows: Vec<ModelRowVm> = snap
         .models

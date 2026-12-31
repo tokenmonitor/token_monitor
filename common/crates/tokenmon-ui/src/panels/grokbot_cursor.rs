@@ -68,20 +68,17 @@ pub fn build_grokbot(input: &GrokbotInput, ctx: &PanelContext) -> PanelVm<Grokbo
         label: tr!("Sign In to {}…", "Grokbot"),
         provider: ProviderId::Cursor,
     };
-    let header = match standard_frame(
+    let (header, snap) = match standard_frame(
         header,
         s,
-        input.snapshot.is_some(),
+        input.snapshot.as_ref(),
         tr_noop!(
             "Sign in to Cursor to load your weekly Grokbot allowance. Grokbot is billed through Cursor even when a SuperGrok plan pays for it."
         ),
         action,
     ) {
         Ok(frame) => return frame,
-        Err(h) => h,
-    };
-    let Some(snap) = &input.snapshot else {
-        unreachable!("standard_frame handles the no-snapshot case")
+        Err(usage) => usage,
     };
     let track = snap.has_included_allowance.then(|| {
         TrackVm::new(
@@ -199,18 +196,15 @@ pub(super) fn cost_metrics(c: &CursorCostInput) -> MetricGridVm {
 pub fn build_cursor(input: &CursorInput, ctx: &PanelContext) -> PanelVm<CursorUsage> {
     let header = HeaderVm::new(ProviderId::Cursor, ProviderId::Cursor.display_name());
     let s = &input.status;
-    let header = match standard_frame(
+    let (header, snap) = match standard_frame(
         header,
         s,
-        input.snapshot.is_some(),
+        input.snapshot.as_ref(),
         tr_noop!("Sign in to cursor.com to load Total, Auto, and API usage."),
         SignInAction::to_provider(ProviderId::Cursor),
     ) {
         Ok(frame) => return frame,
-        Err(h) => h,
-    };
-    let Some(snap) = &input.snapshot else {
-        unreachable!("standard_frame handles the no-snapshot case")
+        Err(usage) => usage,
     };
     let accent = ProviderId::Cursor.panel_accent();
     let tracks = snap

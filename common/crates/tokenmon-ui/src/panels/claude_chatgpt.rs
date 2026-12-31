@@ -215,18 +215,15 @@ pub fn build_claude(input: &ClaudeInput, ctx: &PanelContext) -> ClaudePanelVm {
     let code = input.code.as_ref().map(build_code_section);
     let header = HeaderVm::new(ProviderId::Claude, "Claude");
     let s = &input.status;
-    let header = match standard_frame(
+    let (header, snap) = match standard_frame(
         header,
         s,
-        input.snapshot.is_some(),
+        input.snapshot.as_ref(),
         tr_noop!("Sign in to claude.ai to load your 5-hour and weekly usage."),
         SignInAction::to_provider(ProviderId::Claude),
     ) {
         Ok(panel) => return ClaudePanelVm { panel, code },
-        Err(h) => h,
-    };
-    let Some(snap) = &input.snapshot else {
-        unreachable!("standard_frame handles the no-snapshot case")
+        Err(usage) => usage,
     };
     let accent = ProviderId::Claude.panel_accent();
     let mut tracks = Vec::with_capacity(2);
@@ -317,18 +314,15 @@ pub struct ChatGptUsage {
 pub fn build_chatgpt(input: &ChatGptInput, ctx: &PanelContext) -> PanelVm<ChatGptUsage> {
     let header = HeaderVm::new(ProviderId::ChatGpt, "ChatGPT");
     let s = &input.status;
-    let header = match standard_frame(
+    let (header, snap) = match standard_frame(
         header,
         s,
-        input.snapshot.is_some(),
+        input.snapshot.as_ref(),
         tr_noop!("Sign in to chatgpt.com to load your 5-hour and weekly Codex usage."),
         SignInAction::to_provider(ProviderId::ChatGpt),
     ) {
         Ok(frame) => return frame,
-        Err(h) => h,
-    };
-    let Some(snap) = &input.snapshot else {
-        unreachable!("standard_frame handles the no-snapshot case")
+        Err(usage) => usage,
     };
     let accent = ProviderId::ChatGpt.panel_accent();
     let mut tracks = Vec::with_capacity(2);

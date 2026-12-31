@@ -204,15 +204,19 @@ pub fn waiting_message(status: &ProviderStatus, fallback: &str) -> String {
 }
 
 /// Builds the standard (Claude/ChatGPT/OpenCode/Cursor/Grokbot) non-usage
-/// frames. Returns `None` when a snapshot exists (caller builds the body).
-pub fn standard_frame<U>(
+/// frames. With a snapshot there is none: the header and the snapshot come back
+/// as the error, for the caller to build the body from.
+pub fn standard_frame<'a, S, U>(
     header: HeaderVm,
     status: &ProviderStatus,
-    has_snapshot: bool,
+    snapshot: Option<&'a S>,
     sign_in_text: &str,
     sign_in: SignInAction,
-) -> Result<PanelVm<U>, HeaderVm> {
-    if status.needs_sign_in && !has_snapshot {
+) -> Result<PanelVm<U>, (HeaderVm, &'a S)> {
+    if let Some(snapshot) = snapshot {
+        return Err((header, snapshot));
+    }
+    if status.needs_sign_in {
         return Ok(PanelVm::frame(
             header,
             PanelKind::SignedOut,
@@ -220,16 +224,12 @@ pub fn standard_frame<U>(
             Some(sign_in),
         ));
     }
-    if !has_snapshot {
-        let action = status.needs_sign_in.then_some(sign_in);
-        return Ok(PanelVm::frame(
-            header,
-            PanelKind::Waiting,
-            Some(waiting_message(status, tr_noop!("No usage data yet."))),
-            action,
-        ));
-    }
-    Err(header)
+    Ok(PanelVm::frame(
+        header,
+        PanelKind::Waiting,
+        Some(waiting_message(status, tr_noop!("No usage data yet."))),
+        None,
+    ))
 }
 
 /// A labelled usage track (`SlimUsageTrack`).
