@@ -54,7 +54,7 @@ use crate::grok_days::GrokDays;
 use crate::openrouter::{KeyError, OpenRouter, OpenRouterPage};
 use crate::overview::{self, Overview, Source};
 use crate::plan::{Breakdown, Limit, Plan, PlanState, ResetsPill};
-use crate::reading_log::{EndLog, ReadingLog, claude_reading, grok_reading};
+use crate::reading_log::{EndLog, ReadingLog};
 use crate::readings::{ForgetOnNewAccount, Readings};
 use crate::secrets::{KeychainVault, SecretStorage};
 use crate::sign_in::SignIn;
@@ -696,7 +696,7 @@ impl TokenMon {
             tokio::join!(
                 log.during(Plan::Claude, claude.refresh_now(), || claude
                     .snapshot()
-                    .and_then(claude_reading)),
+                    .and_then(|s| s.reading())),
                 chatgpt.refresh_now(),
                 async {
                     if grok_on {
@@ -706,10 +706,8 @@ impl TokenMon {
                             // is flushed.
                             grok.flush_history();
                         };
-                        log.during(Plan::Grok, refresh, || {
-                            grok.snapshot().map(|s| grok_reading(&s))
-                        })
-                        .await;
+                        log.during(Plan::Grok, refresh, || grok.snapshot().map(|s| s.reading()))
+                            .await;
                     }
                 },
                 openrouter.refresh()

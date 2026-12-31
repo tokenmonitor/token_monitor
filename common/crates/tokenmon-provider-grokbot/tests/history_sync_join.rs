@@ -92,13 +92,7 @@ fn mac_keeps(taken: &[GrokbotSnapshot]) -> (Merged, Option<HourUsed>) {
 }
 
 fn reading(s: &GrokbotSnapshot) -> Reading {
-    Reading {
-        at: s.fetched_at,
-        day_percent: s.used_percent,
-        resets_at: s.resets_at,
-        window_starts_at: s.period_start,
-        hour_percent: Some(s.used_percent),
-    }
+    s.reading()
 }
 
 /// Wherever the Mac stops and the phone takes over, the joined days and hours

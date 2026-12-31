@@ -6,6 +6,7 @@
 //! the other.
 
 use std::collections::HashSet;
+use tokenmon_core::history_sync::Reading;
 
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
@@ -421,6 +422,17 @@ pub struct WeeklyUsageSnapshot {
 }
 
 impl WeeklyUsageSnapshot {
+    /// What a synced history counts from: days and hours from the one pool.
+    pub fn reading(&self) -> Reading {
+        Reading {
+            at: self.fetched_at,
+            day_percent: self.used_percent,
+            resets_at: self.resets_at,
+            window_starts_at: None,
+            hour_percent: Some(self.used_percent),
+        }
+    }
+
     /// Grok's allowance is always a weekly pool.
     pub fn usage_pool(&self) -> tokenmon_core::usage::UsagePool {
         tokenmon_core::usage::UsagePool::Weekly

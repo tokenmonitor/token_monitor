@@ -14,8 +14,6 @@ use serde::{Deserialize, Serialize};
 use tokenmon_core::history_sync::{Reading, SignInMark};
 use tokenmon_core::storage::{PlatformPermissions, day_key, write_atomic};
 use tokenmon_core::{AuthEvent, AuthEventListener, Clock};
-use tokenmon_provider_claude::ClaudeSnapshot;
-use tokenmon_provider_grok::models::WeeklyUsageSnapshot;
 
 use crate::plan::Plan;
 
@@ -191,30 +189,6 @@ impl ReadingLog {
 
 fn key(plan: Plan) -> String {
     plan.provider().as_str().to_owned()
-}
-
-/// Claude's figures as the Mac counts them: days from the week, hours from the
-/// five hours. `None` without a week, which there is nothing to count from.
-pub(crate) fn claude_reading(snapshot: ClaudeSnapshot) -> Option<Reading> {
-    let week = snapshot.seven_day?;
-    Some(Reading {
-        at: snapshot.fetched_at,
-        day_percent: week.used_percent,
-        resets_at: week.resets_at,
-        window_starts_at: None,
-        hour_percent: snapshot.five_hour.map(|five| five.used_percent),
-    })
-}
-
-/// Grok's figures: days and hours are counted from the one pool.
-pub(crate) fn grok_reading(snapshot: &WeeklyUsageSnapshot) -> Reading {
-    Reading {
-        at: snapshot.fetched_at,
-        day_percent: snapshot.used_percent,
-        resets_at: snapshot.resets_at,
-        window_starts_at: None,
-        hour_percent: Some(snapshot.used_percent),
-    }
 }
 
 /// Ends a plan's log when it is signed out or another account signs in.
