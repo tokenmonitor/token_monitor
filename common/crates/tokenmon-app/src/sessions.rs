@@ -21,14 +21,10 @@ use tokenmon_provider_openrouter::auth::OpenRouterAuthSession;
 
 use crate::registry::SessionKey;
 
+pub use tokenmon_signin_config::{auth_config_of, slug};
+
 /// Store filename prefix of the OpenRouter key.
 pub const OPENROUTER_STORE_PREFIX: &str = "openrouter_auth_";
-
-/// The sign-in window slug of a provider: the key `WebAuthHost::sign_out` and
-/// the window registry use. Grokbot signs in through Cursor.
-pub fn slug(provider: ProviderId) -> &'static str {
-    provider.sign_in_provider().as_str()
-}
 
 /// Clears the embedded browser's profile for the provider whose config it is
 /// given (the platform host keys profiles by slug).
@@ -52,23 +48,6 @@ impl BrowserStateCleaner for HostBrowserCleaner {
         if let Some(slug) = slug {
             self.host.sign_out(slug);
         }
-    }
-}
-
-/// The cookie-session config of a provider (`None` for key-based OpenRouter and
-/// for Grokbot, which uses Cursor's).
-pub fn auth_config_of(provider: ProviderId) -> Option<AuthConfig> {
-    match provider {
-        ProviderId::Grok => Some(tokenmon_provider_grok::auth::auth_config()),
-        ProviderId::Cursor => Some(tokenmon_provider_cursor::auth::cursor_auth_config()),
-        ProviderId::Claude => Some(tokenmon_provider_claude::auth::claude_auth_config()),
-        ProviderId::ChatGpt => Some(tokenmon_provider_chatgpt::auth::chatgpt_auth_config()),
-        ProviderId::OpenCode => Some(tokenmon_provider_opencode::auth::auth_config()),
-        ProviderId::Overview
-        | ProviderId::GrokAll
-        | ProviderId::OpenRouter
-        | ProviderId::Grokbot
-        | ProviderId::Gemini => None,
     }
 }
 

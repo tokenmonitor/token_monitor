@@ -2,6 +2,7 @@
 
 use chrono::{DateTime, Utc};
 use serde_json::{Map, Value};
+use tokenmon_core::history_sync::Reading;
 use tokenmon_core::net::{looks_like_html, looks_like_login_page};
 use tokenmon_core::usage::{SavedResets, UsagePool};
 use tokenmon_core::util::parse_flexible;
@@ -328,6 +329,19 @@ pub struct ClaudeSnapshot {
 }
 
 impl ClaudeSnapshot {
+    /// What a synced history counts from: days from the weekly window, hours
+    /// from the five-hour one. `None` without a weekly window.
+    pub fn reading(&self) -> Option<Reading> {
+        let week = self.seven_day.as_ref()?;
+        Some(Reading {
+            at: self.fetched_at,
+            day_percent: week.used_percent,
+            resets_at: week.resets_at,
+            window_starts_at: None,
+            hour_percent: self.five_hour.as_ref().map(|five| five.used_percent),
+        })
+    }
+
     /// `fiveHour.resetsAt ?? sevenDay.resetsAt`.
     pub fn resets_at(&self) -> Option<DateTime<Utc>> {
         self.five_hour

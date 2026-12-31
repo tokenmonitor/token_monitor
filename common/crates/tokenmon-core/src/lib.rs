@@ -18,6 +18,7 @@ pub mod auth;
 pub mod auth_session;
 pub mod clock;
 pub mod confirm;
+pub mod history_sync;
 pub mod i18n;
 pub mod model_name;
 pub mod net;

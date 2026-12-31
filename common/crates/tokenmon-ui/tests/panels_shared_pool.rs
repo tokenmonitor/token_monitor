@@ -132,6 +132,16 @@ fn test_combined_tab_without_shares_shows_no_split() {
     assert!(usage.pooled && usage.daily.is_some() && usage.metrics.is_some());
 }
 
+/// Shares that are all zero draw no split card.
+#[test]
+fn test_combined_tab_with_only_zero_shares_shows_no_split() {
+    let none_used = shares(&[(PoolProduct::Chat, 0.0), (PoolProduct::Build, 0.0)]);
+    let input = tab(ProviderId::GrokAll, Some(none_used));
+    let usage = build_pool_tab(&input, &ctx()).usage.expect("usage");
+    assert_eq!(usage.split, None);
+    assert_eq!(usage.pool_used_text, "48% Used");
+}
+
 /// Grok Chat shows the pool total and its own breakdown, without the month's
 /// figures of every product.
 #[test]

@@ -286,6 +286,42 @@ pub fn week(
     Some(finalize(week_start, week_end, days, is_estimated))
 }
 
+/// `week` with each day that has no bar given the growth counted for that day,
+/// as one unsplit part.
+///
+/// [`week`] draws a day from the reading of the day before it, so the first day
+/// of a history has no bar although its use was seen. `growth` holds that use,
+/// keyed by local midnight. A day with segments is left as it is, and so are
+/// the days before a reset or recalibration in the week, which `week` leaves
+/// out on purpose.
+#[must_use]
+pub fn with_counted_growth(
+    week: DailyUsageWeek,
+    growth: &BTreeMap<DateTime<Utc>, f64>,
+) -> DailyUsageWeek {
+    let from = week
+        .days
+        .iter()
+        .rposition(|day| day.is_after_reset)
+        .unwrap_or(0);
+    let days = week
+        .days
+        .into_iter()
+        .enumerate()
+        .map(|(index, mut day)| {
+            if index >= from
+                && day.segments.is_empty()
+                && let Some(&used) = growth.get(&day.day_start)
+                && used > NOISE_FLOOR
+            {
+                day.segments = vec![other_segment(used)];
+            }
+            day
+        })
+        .collect();
+    finalize(week.week_start, week.week_end, days, week.is_estimated)
+}
+
 pub(crate) fn make_day(
     day_start: DateTime<Utc>,
     bar: Bar,

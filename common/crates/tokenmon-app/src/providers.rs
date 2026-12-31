@@ -4,25 +4,21 @@
 //! for its polling loop.
 
 use std::path::PathBuf;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::Arc;
 use std::time::Duration;
 
-use chrono::{DateTime, Utc};
 use tokenmon_core::settings::AppSettings;
 use tokenmon_core::storage::{AppPaths, DailyQuotaDeltaStore, HourlyDeltaActivityStore, TextStore};
-use tokenmon_core::usage::SavedResets;
 use tokenmon_core::{BoxFuture, Clock, ProviderError, ProviderErrorContext, ProviderId};
 use tokenmon_provider_claude::fetch::{ClaudeUsageClient, DEFAULT_BASE_URL};
 use tokenmon_provider_claude::poller::{ClaudePollerDeps, ClaudeUsagePoller, live_code_usage};
 use tokenmon_provider_cursor::client::CursorUsageClient;
 use tokenmon_provider_cursor::http::CursorHttp;
 use tokenmon_provider_cursor::poller::{CursorPollerConfig, CursorUsagePoller};
-use tokenmon_provider_grok::client::{GrokUsageClient, ReqwestTransport};
+use tokenmon_provider_grok::client::{LiveGrokFetch, ReqwestTransport};
 use tokenmon_provider_grok::history::{FileBacking, GrokHistoryStore};
-use tokenmon_provider_grok::models::WeeklyUsageSnapshot;
-use tokenmon_provider_grok::poller::{
-    GrokFetch, GrokSavedResetsFetch, GrokUsagePoller, HourlySink,
-};
+pub use tokenmon_provider_grok::hourly::GrokHourly;
+use tokenmon_provider_grok::poller::{GrokUsagePoller, HourlySink};
 use tokenmon_provider_grok::provider_poller::GrokProviderPoller;
 use tokenmon_provider_opencode::console::{
     ConsoleClient, ConsoleRequest, ConsoleResponse, ConsoleTransport,
@@ -38,11 +34,11 @@ use tokenmon_provider_gemini::{AgyRunner, GeminiPollerConfig, GeminiUsagePoller}
 use tokenmon_provider_grokbot::{
     GrokbotPollerConfig, GrokbotPublisher, GrokbotUsageClient, GrokbotUsagePoller,
 };
-use tokenmon_provider_opencode::pricing::{Tokens, catalog_rates};
 use tokenmon_provider_openrouter::{
-    ClientFactory, CostEstimator, OpenRouterUsageClient, OpenRouterUsagePoller, ReqwestFetcher,
+    ClientFactory, OpenRouterUsageClient, OpenRouterUsagePoller, ReqwestFetcher,
     client::DEFAULT_BASE_URL as OPENROUTER_BASE_URL,
 };
+use tokenmon_viewmodel::panels::providers::ZenEstimator;
 
 /// Environment variable that points the OpenRouter client at a local test
 /// server (the macOS app's `--mock-openrouter` server).
@@ -110,99 +106,6 @@ pub struct ProviderDeps<'a> {
     pub claude_config_dir: Option<String>,
     /// Where OpenCode's local database is looked up.
     pub opencode_env: DataDirEnv,
-}
-
-/// Prices zero-cost OpenRouter models from the OpenCode Zen catalogue.
-struct ZenEstimator;
-
-impl CostEstimator for ZenEstimator {
-    fn estimate(&self, bare_model_id: &str, prompt: i64, completion: i64) -> Option<f64> {
-        catalog_rates(bare_model_id).map(|r| {
-            r.value(Tokens {
-                input: prompt,
-                output: completion,
-                cache_read: 0,
-                cache_write: 0,
-            })
-        })
-    }
-}
-
-/// Grok's fetch over the reqwest transport: one client per call, carrying the
-/// cookie header of the moment.
-struct LiveGrokFetch {
-    transport: Arc<ReqwestTransport>,
-    clock: Arc<dyn Clock>,
-    user_agent: String,
-}
-
-impl GrokFetch for LiveGrokFetch {
-    fn fetch(
-        &self,
-        cookie_header: String,
-        account_email: Option<String>,
-    ) -> BoxFuture<'_, Result<WeeklyUsageSnapshot, ProviderError>> {
-        Box::pin(async move {
-            GrokUsageClient::new(
-                self.transport.clone(),
-                Arc::clone(&self.clock),
-                self.user_agent.clone(),
-                Some(cookie_header),
-                account_email,
-            )
-            .fetch_usage()
-            .await
-        })
-    }
-}
-
-impl GrokSavedResetsFetch for LiveGrokFetch {
-    fn fetch(
-        &self,
-        cookie_header: String,
-    ) -> BoxFuture<'_, Result<Option<SavedResets>, ProviderError>> {
-        Box::pin(async move {
-            GrokUsageClient::new(
-                self.transport.clone(),
-                Arc::clone(&self.clock),
-                self.user_agent.clone(),
-                Some(cookie_header),
-                None,
-            )
-            .fetch_saved_resets()
-            .await
-        })
-    }
-}
-
-/// Feeds Grok's good polls into the hourly activity store.
-/// The Grok hourly store the poller records into, readable by the Overview.
-pub struct GrokHourly {
-    store: Mutex<HourlyDeltaActivityStore>,
-    clock: Arc<dyn Clock>,
-}
-
-impl GrokHourly {
-    /// The store's day start and its 24 hourly weights.
-    pub fn read(&self) -> (DateTime<Utc>, [f64; 24]) {
-        let store = self.store.lock().unwrap_or_else(PoisonError::into_inner);
-        (store.day_start(), store.hour_weights())
-    }
-}
-
-impl HourlySink for GrokHourly {
-    fn record(&self, used_percent: f64, at: DateTime<Utc>) {
-        self.store
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .record(used_percent, at);
-    }
-    fn clear(&self) {
-        self.store
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .clear(self.clock.now());
-    }
 }
 
 /// The OpenCode console GET over reqwest.
@@ -296,19 +199,12 @@ pub fn build_registry(deps: &ProviderDeps<'_>) -> Result<ProviderRegistry, Build
     let dir = paths.directory()?;
     let user_agent = tokenmon_core::util::user_agent(*version);
 
-    let grok_hourly = Arc::new(GrokHourly {
-        store: Mutex::new(HourlyDeltaActivityStore::new(
-            Arc::clone(&text),
-            "grok_hourly_today",
-            Arc::clone(clock),
-        )),
-        clock: Arc::clone(clock),
-    });
-    let grok_live = Arc::new(LiveGrokFetch {
-        transport: Arc::new(ReqwestTransport::new().map_err(|e| BuildError::Http(e.to_string()))?),
-        clock: Arc::clone(clock),
-        user_agent: user_agent.clone(),
-    });
+    let grok_hourly = Arc::new(GrokHourly::open(Arc::clone(&text), clock));
+    let grok_live = Arc::new(LiveGrokFetch::new(
+        Arc::new(ReqwestTransport::new().map_err(|e| BuildError::Http(e.to_string()))?),
+        Arc::clone(clock),
+        user_agent.clone(),
+    ));
     let grok_inner = Arc::new(
         GrokUsagePoller::new(
             sessions.grok.clone(),

@@ -104,15 +104,15 @@ fn bar_color(color: Srgb) -> Srgb {
     color.with_alpha(Srgb::PANEL_ACCENT_ALPHA)
 }
 
-fn frame<U>(
+fn frame<'a, U>(
     header: HeaderVm,
     status: &ProviderStatus,
-    has_pool: bool,
-) -> Result<PanelVm<U>, HeaderVm> {
+    pool: Option<&'a PoolInput>,
+) -> Result<PanelVm<U>, (HeaderVm, &'a PoolInput)> {
     standard_frame(
         header,
         status,
-        has_pool,
+        pool,
         tr_noop!("Sign in to load your usage."),
         SignInAction::to_provider(ProviderId::Cursor),
     )
@@ -220,12 +220,9 @@ fn build_split(input: &PoolTabInput) -> Option<PoolSplitVm> {
 /// The combined Grok tab, or Grok Chat.
 pub fn build_pool_tab(input: &PoolTabInput, ctx: &PanelContext) -> PanelVm<GrokUsage> {
     let header = HeaderVm::new(input.tab, input.name);
-    let header = match frame(header, &input.status, input.pool.is_some()) {
+    let (header, pool) = match frame(header, &input.status, input.pool.as_ref()) {
         Ok(frame) => return frame,
-        Err(h) => h,
-    };
-    let Some(pool) = &input.pool else {
-        unreachable!("standard_frame handles the no-snapshot case")
+        Err(usage) => usage,
     };
     let combined = input.tab == ProviderId::GrokAll;
     let color = Srgb::POOL_GROK;
@@ -269,12 +266,9 @@ pub fn build_pool_tab(input: &PoolTabInput, ctx: &PanelContext) -> PanelVm<GrokU
 /// The Grok Build tab: the pool, then Grok Build's own month.
 pub fn build_pool_build(input: &PoolBuildInput, ctx: &PanelContext) -> PanelVm<CursorUsage> {
     let header = HeaderVm::new(ProviderId::Cursor, input.name);
-    let header = match frame(header, &input.status, input.pool.is_some()) {
+    let (header, pool) = match frame(header, &input.status, input.pool.as_ref()) {
         Ok(frame) => return frame,
-        Err(h) => h,
-    };
-    let Some(pool) = &input.pool else {
-        unreachable!("standard_frame handles the no-snapshot case")
+        Err(usage) => usage,
     };
     let color = Srgb::POOL_BUILD;
     PanelVm::with_usage(

@@ -1,0 +1,19 @@
+[package]
+name = "tokenmon-viewmodel"
+description = "TokenMon display-ready panel data, without a UI toolkit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+tokenmon-core = { workspace = true }
+tokenmon-provider-opencode = { workspace = true }
+tokenmon-provider-openrouter = { workspace = true }
+tokenmon-provider-grok = { workspace = true }
+chrono = { workspace = true }

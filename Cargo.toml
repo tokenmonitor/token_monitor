@@ -18,6 +18,8 @@ members = [
     "common/crates/tokenmon-provider-gemini",
     "common/crates/tokenmon-mcp",
     "common/crates/tokenmon-platform",
+    "common/crates/tokenmon-signin-config",
+    "common/crates/tokenmon-viewmodel",
     "windows/crates/tokenmon-platform-windows",
     "common/crates/tokenmon-ui",
     "common/crates/tokenmon-app",
@@ -27,6 +29,7 @@ members = [
     "linux/crates/tokenmon-platform-linux",
     "linux/crates/tokenmon-signin-protocol",
     "linux/crates/tokenmon-linux",
+    "ios/crates/tokenmon-ios",
 ]
 
 [workspace.package]
@@ -55,7 +58,9 @@ tokenmon-platform = { path = "common/crates/tokenmon-platform" }
 tokenmon-platform-windows = { path = "windows/crates/tokenmon-platform-windows" }
 tokenmon-platform-linux = { path = "linux/crates/tokenmon-platform-linux" }
 tokenmon-signin-protocol = { path = "linux/crates/tokenmon-signin-protocol" }
+tokenmon-signin-config = { path = "common/crates/tokenmon-signin-config" }
 tokenmon-ui = { path = "common/crates/tokenmon-ui" }
+tokenmon-viewmodel = { path = "common/crates/tokenmon-viewmodel" }
 tokenmon-app = { path = "common/crates/tokenmon-app" }
 tokenmon-shell = { path = "common/crates/tokenmon-shell" }
 
@@ -82,6 +87,8 @@ bytes = "1.12"
 getrandom = "0.3"
 rust_decimal = { version = "1", default-features = false, features = ["std"] }
 sha2 = "0.10"
+aws-lc-rs = { version = "1.19", default-features = false, features = ["aws-lc-sys"] }
+base64 = "0.22"
 zip = { version = "9", default-features = false, features = ["deflate"] }
 rusqlite = { version = "0.41", features = ["bundled"] }
 slint = { version = "1.18", default-features = false }
@@ -94,6 +101,9 @@ chacha20poly1305 = "0.10"
 ksni = { version = "0.3", default-features = false, features = ["tokio"] }
 zbus = { version = "5", default-features = false, features = ["tokio"] }
 oo7 = { version = "0.7", default-features = false, features = ["tokio", "native_crypto"] }
+
+# The iPhone bridge. Pinned: the generated Swift must match the library.
+uniffi = "=0.33.0"
 
 # Dev
 wiremock = "0.6"

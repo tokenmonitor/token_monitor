@@ -13,6 +13,7 @@ workspace = true
 
 [dependencies]
 tokenmon-core = { workspace = true }
+tokenmon-viewmodel = { workspace = true }
 tokenmon-provider-grok = { workspace = true }
 tokenmon-provider-cursor = { workspace = true }
 tokenmon-provider-grokbot = { workspace = true }

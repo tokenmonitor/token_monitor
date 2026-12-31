@@ -1,0 +1,128 @@
+import SwiftUI
+import WidgetKit
+
+/// One plan as its page shows it: limits, what used the pool, the week by day
+/// and the pace line.
+struct PlanFullView: View {
+    let entry: SnapshotEntry
+
+    /// What a small phone has no room for goes first.
+    private struct Room {
+        var shares = true
+        var breakdown = true
+        var resets = true
+    }
+
+    var body: some View {
+        let status = PlanStatus(entry.figures, now: entry.date)
+        Group {
+            if case let .ready(figures) = status {
+                ViewThatFits(in: .vertical) {
+                    page(figures, Room())
+                    page(figures, Room(shares: false))
+                    page(figures, Room(shares: false, breakdown: false))
+                    page(figures, Room(shares: false, breakdown: false, resets: false))
+                }
+            } else {
+                VStack(alignment: .leading) {
+                    header
+                    WidgetMessage(text: status.message)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+            }
+        }
+        .widgetCard(light: entry.light)
+    }
+
+    private func page(_ figures: SharedSnapshot.Figures, _ room: Room) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            header
+            ForEach(figures.windows ?? [], id: \.label) { window in
+                limit(window, withReset: room.resets)
+            }
+            if room.breakdown, let breakdown = figures.breakdown {
+                used(breakdown, withShares: room.shares)
+            }
+            // The room the bars leave is shared above and below them.
+            Spacer(minLength: 0)
+            if let days = figures.days, !days.isEmpty {
+                DayColumns(days: days, accent: entry.plan.barColor)
+                Spacer(minLength: 0)
+            }
+            if let pace = figures.pace, !ResetCaption.hasReset(pace.until, now: entry.date) {
+                Text(pace.line)
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(color(pace.tone))
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private var header: some View {
+        HStack(spacing: 6) {
+            PlanLogo(plan: entry.plan, size: 16)
+            Text(entry.plan.name)
+                .font(.system(size: 15, weight: .bold))
+        }
+    }
+
+    private func limit(_ window: SharedSnapshot.Window, withReset: Bool) -> some View {
+        let ended = ResetCaption.hasReset(window.resetsAt, now: entry.date)
+        return VStack(spacing: 3) {
+            HStack {
+                Text(window.name)
+                Spacer(minLength: 8)
+                if withReset, !ended, let at = window.resetsAt {
+                    Text(ResetCaption.short(for: at, now: entry.date))
+                        .foregroundStyle(.secondary)
+                }
+                Text(ended ? "-" : percentText(window.usedPercent))
+                    .monospacedDigit()
+                    .frame(width: 40, alignment: .trailing)
+            }
+            .font(.system(size: 12, weight: .semibold))
+            .lineLimit(1)
+            UsageBar(fraction: ended ? 0 : window.usedPercent / 100, accent: entry.plan.barColor)
+        }
+    }
+
+    private func used(_ breakdown: SharedSnapshot.Breakdown, withShares: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            // The bar is the used part split by product, so it needs the name.
+            Text("Usage breakdown")
+                .font(.system(size: 11, weight: .semibold))
+                .sectionHeading()
+            SplitBar(parts: breakdown.bar.map { ($0.fraction, $0.color?.color) })
+            if withShares {
+                // A widget has one line, so the three largest.
+                HStack(spacing: ShareChip.chipGap) {
+                    ForEach(Array(breakdown.legend.prefix(3).enumerated()), id: \.offset) { _, share in
+                        ShareChip(color: share.color.color, name: share.name, value: share.value)
+                    }
+                }
+                .font(.system(size: 11))
+                .lineLimit(1)
+            }
+        }
+    }
+
+    private func color(_ tone: SharedSnapshot.Pace.Tone) -> Color {
+        switch tone {
+        case .good: Theme.good
+        case .warning: Theme.warning
+        case .risk: Theme.risk
+        }
+    }
+}
+
+struct PlanFullWidget: Widget {
+    var body: some WidgetConfiguration {
+        AppIntentConfiguration(kind: "PlanFull", intent: OnePlanIntent.self, provider: PlanProvider()) { entry in
+            PlanFullView(entry: entry)
+        }
+        .configurationDisplayName("One plan in full")
+        .description("A plan's limits, its week by day and today's pace. Touch and hold it to choose the plan.")
+        .supportedFamilies([.systemLarge])
+    }
+}

@@ -17,8 +17,9 @@ use common::{FIXTURE_A_HEX, clock_at, grpc_web_body, hex, pb_field, reset_token,
 use tokenmon_core::{BoxFuture, ProviderError, UsageError};
 use tokenmon_provider_grok::client::{
     BILLING_ENDPOINT, GrokEndpoints, GrokUsageClient, HttpMethod, HttpRequest, HttpResponse,
-    HttpTransport, REMAINING_RESETS_ENDPOINT, ReqwestTransport, is_bot_challenge,
+    HttpTransport, LiveGrokFetch, REMAINING_RESETS_ENDPOINT, ReqwestTransport, is_bot_challenge,
 };
+use tokenmon_provider_grok::poller::{GrokFetch, GrokSavedResetsFetch};
 use wiremock::matchers::{header, method, path};
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
@@ -391,4 +392,28 @@ async fn test_fetch_saved_resets_needs_sign_in() {
     let err = client(&t, None).fetch_saved_resets().await.unwrap_err();
     assert!(matches!(err, ProviderError::NotSignedIn(_)));
     assert!(t.paths().is_empty());
+}
+
+/// The poller's fetches send the cookie header and user agent they are given,
+/// for usage and for saved resets.
+#[tokio::test]
+async fn test_live_fetch_sends_the_given_session() {
+    let t = Arc::new(FakeTransport::default());
+    t.route(BILLING_ENDPOINT, resp(200, &hex(FIXTURE_A_HEX)));
+    let live = LiveGrokFetch::new(
+        t.clone(),
+        clock_at(utc(2026, 7, 15, 12, 0)),
+        "TokenMon/test".to_owned(),
+    );
+    let snapshot = GrokFetch::fetch(&live, "sso=a".to_owned(), Some("me@example.com".to_owned()))
+        .await
+        .unwrap();
+    assert_eq!(snapshot.account_email.as_deref(), Some("me@example.com"));
+    // The resets path answers 404 here, so only the request is checked.
+    let _ = GrokSavedResetsFetch::fetch(&live, "sso=a".to_owned()).await;
+    assert_eq!(t.paths(), [BILLING_ENDPOINT, REMAINING_RESETS_ENDPOINT]);
+    for request in t.requests.lock().unwrap().iter() {
+        assert_eq!(request.header("Cookie"), Some("sso=a"));
+        assert_eq!(request.header("User-Agent"), Some("TokenMon/test"));
+    }
 }

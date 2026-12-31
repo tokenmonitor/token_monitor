@@ -1,0 +1,46 @@
+[package]
+name = "tokenmon-ios"
+description = "TokenMon for iPhone: the bridge between the shared crates and the SwiftUI app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+crate-type = ["lib", "staticlib"]
+
+[features]
+# Builds the generator of the Swift bindings; the app itself never needs it.
+bindgen = ["uniffi/cli"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+required-features = ["bindgen"]
+
+[dependencies]
+tokenmon-core = { workspace = true }
+tokenmon-platform = { workspace = true }
+tokenmon-signin-config = { workspace = true }
+tokenmon-provider-claude = { workspace = true }
+tokenmon-provider-chatgpt = { workspace = true }
+tokenmon-provider-grok = { workspace = true }
+tokenmon-provider-openrouter = { workspace = true }
+tokenmon-viewmodel = { workspace = true }
+chrono = { workspace = true }
+uniffi = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "time", "sync", "macros"] }
+zeroize = "1.8"
+
+[dev-dependencies]
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros"] }

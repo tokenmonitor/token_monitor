@@ -10,7 +10,7 @@
 
 pub mod alerts;
 pub mod app;
-pub mod daily;
+pub use tokenmon_viewmodel::daily;
 pub mod flush;
 pub mod insights;
 pub mod language;
@@ -34,6 +34,7 @@ pub mod signin;
 pub mod smoke;
 pub mod sources;
 pub mod startup;
+pub mod sync;
 pub mod testing;
 pub mod tray;
 pub mod updates;

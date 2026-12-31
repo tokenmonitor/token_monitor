@@ -501,3 +501,23 @@ fn test_hostile_payload_does_not_panic() {
     assert_eq!(s.day_totals().len(), 1);
     assert_eq!(s.window_start(), None);
 }
+
+/// A seeded store counts on from the given baseline, and a rollover after the
+/// given reset drops that day and counts the new week from zero.
+#[test]
+fn test_a_seeded_store_continues_another_stores_count() {
+    let totals = [("2026-10-09".to_owned(), 4.0), (TODAY.to_owned(), 6.0)];
+    let mut s = DailyQuotaDeltaStore::seeded(
+        utc_clock(at(0, 12)),
+        totals.into_iter().collect(),
+        40.0,
+        window(None, 30),
+    );
+    s.record(47.0, at(0, 13), None, 7);
+    assert_eq!(today_total(&s), 13.0);
+    let next = window(None, 30 + 7 * 24);
+    let after = at(0, 0) + Duration::hours(32);
+    assert_eq!(s.record(5.0, after, Some(next), 7), T::Rollover);
+    assert_eq!(today_total(&s), 13.0);
+    assert_eq!(s.day_totals()["2026-10-11"], 5.0);
+}

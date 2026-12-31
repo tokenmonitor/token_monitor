@@ -1,6 +1,7 @@
 //! Grokbot snapshot types (spec 02 section 2.4).
 
 use chrono::{DateTime, Utc};
+use tokenmon_core::history_sync::Reading;
 use tokenmon_core::usage::Percent;
 use tokenmon_core::usage::{Calendar, DailyBudget, UsagePool};
 
@@ -39,6 +40,18 @@ pub struct GrokbotSnapshot {
 }
 
 impl GrokbotSnapshot {
+    /// What a synced history counts from: days and hours from the one
+    /// allowance, whose window starts with its period.
+    pub fn reading(&self) -> Reading {
+        Reading {
+            at: self.fetched_at,
+            day_percent: self.used_percent,
+            resets_at: self.resets_at,
+            window_starts_at: self.period_start,
+            hour_percent: Some(self.used_percent),
+        }
+    }
+
     /// `clamp(100 - used)`.
     pub fn remaining_percent(&self) -> f64 {
         Percent::clamp(100.0 - self.used_percent)

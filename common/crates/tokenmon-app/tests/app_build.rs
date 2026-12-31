@@ -271,3 +271,46 @@ async fn test_recorded_token_totals_make_the_history_dirty() {
     history.flush();
     assert!(!history.is_dirty());
 }
+
+/// Signs in to Grok through the sign-in window with a session cookie `value`.
+fn sign_in_to_grok(app: &App, host: &FakeWebAuthHost, value: &str) {
+    app.signin.start(ProviderId::Grok).expect("opens");
+    let window = host
+        .sessions
+        .lock()
+        .expect("lock")
+        .get("grok")
+        .cloned()
+        .expect("window");
+    let mut w = window.lock().expect("lock");
+    w.set_cookies(vec![WebCookie::new("sso", value, ".grok.com")]);
+    for url in ["https://accounts.x.ai/sign-in", "https://grok.com/"] {
+        w.send(Input::NavigationFinished {
+            view: ViewKind::Main,
+            url: url.to_owned(),
+        });
+    }
+    w.advance(Duration::from_secs(5));
+}
+
+/// An expired session and a new sign-in, with no sign-out between and no
+/// account identity to tell them apart, still ends the sync mark, so a phone's
+/// "same account" answer does not carry over to whoever signed in.
+#[tokio::test]
+async fn test_a_new_sign_in_ends_the_sync_mark() {
+    let dir = tempfile::tempdir().expect("tempdir");
+    let host = Arc::new(FakeWebAuthHost::default());
+    let mut parts = inputs(dir.path());
+    parts.web_host = host.clone();
+    let app = App::build(parts, tokio::runtime::Handle::current()).expect("builds");
+    app.phone_sync.turn_on().expect("on");
+    sign_in_to_grok(&app, &host, "first");
+    let grok = app.phone_sync.mark(ProviderId::Grok).expect("a mark");
+    let claude = app.phone_sync.mark(ProviderId::Claude).expect("a mark");
+
+    sign_in_to_grok(&app, &host, "second");
+
+    assert_ne!(app.phone_sync.mark(ProviderId::Grok), Some(grok));
+    assert_eq!(app.phone_sync.mark(ProviderId::Claude), Some(claude));
+    app.model.quit();
+}

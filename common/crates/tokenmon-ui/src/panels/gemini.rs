@@ -116,10 +116,10 @@ fn track(
 pub fn build_gemini(input: &GeminiInput, ctx: &PanelContext) -> PanelVm<GeminiUsage> {
     let header = HeaderVm::new(ProviderId::Gemini, "Gemini");
     let s = &input.status;
-    let header = match standard_frame(
+    let (header, snap) = match standard_frame(
         header,
         s,
-        input.snapshot.is_some(),
+        input.snapshot.as_ref(),
         if s.has_auth_error {
             SIGNED_OUT_TEXT
         } else {
@@ -131,10 +131,7 @@ pub fn build_gemini(input: &GeminiInput, ctx: &PanelContext) -> PanelVm<GeminiUs
         },
     ) {
         Ok(frame) => return frame,
-        Err(h) => h,
-    };
-    let Some(snap) = &input.snapshot else {
-        unreachable!("standard_frame handles the no-snapshot case")
+        Err(usage) => usage,
     };
     let accent = ProviderId::Gemini.panel_accent();
     // A group nobody used (Claude and GPT for a Gemini-only account) is noise,

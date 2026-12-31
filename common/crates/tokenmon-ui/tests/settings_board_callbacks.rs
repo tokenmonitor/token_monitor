@@ -110,6 +110,17 @@ fn test_board_callbacks_report_through_the_event_loop() {
     w.set_sending(false);
     w.set_board_id("ab12cd34".into());
 
+    // Nor is one that arrives after sharing was switched off.
+    *f.host.send_outcome.lock().unwrap() = Some(ReportOutcome::Queued);
+    w.invoke_board_send();
+    *f.host.board.lock().unwrap() = (false, "ab12cd34".to_owned());
+    w.invoke_board_action("off".into());
+    deliver();
+    assert!(!w.get_sending());
+    assert_eq!(w.get_send_status().as_str(), "");
+    *f.host.board.lock().unwrap() = (true, "ab12cd34".to_owned());
+    w.invoke_board_action("on".into());
+
     // Sharing off: nothing is sent.
     w.set_board_enabled(false);
     *f.host.send_outcome.lock().unwrap() = Some(ReportOutcome::Queued);
@@ -189,6 +200,32 @@ fn test_board_callbacks_report_through_the_event_loop() {
     );
     w.set_board_busy(false);
     w.set_board_enabled(true);
+    *f.host.refresh_result.lock().unwrap() = Some("Total tokens: place 3 of 40".to_owned());
+    w.invoke_board_refresh();
+    *f.host.board.lock().unwrap() = (true, "ef56ab78".to_owned());
+    w.invoke_board_action("rotate".into());
+    deliver();
+    assert!(!w.get_board_busy());
+    assert_eq!(
+        w.get_board_result().as_str(),
+        "",
+        "standings for another identity are dropped"
+    );
+    *f.host.board.lock().unwrap() = (true, "ab12cd34".to_owned());
+    w.invoke_board_action("rotate".into());
+
+    // Sharing switched off by the host under the same identity clears what was
+    // said while it was on.
+    w.set_send_status("Report queued".into());
+    w.set_board_result("Total tokens: place 3 of 40".into());
+    *f.host.board.lock().unwrap() = (false, "ab12cd34".to_owned());
+    w.invoke_board_action("off".into());
+    assert!(!w.get_board_enabled());
+    assert_eq!(w.get_board_id().as_str(), "ab12cd34");
+    assert_eq!(w.get_send_status().as_str(), "");
+    assert_eq!(w.get_board_result().as_str(), "");
+    *f.host.board.lock().unwrap() = (true, "ab12cd34".to_owned());
+    w.invoke_board_action("on".into());
 
     // Consent actions rebuild the board state from the host and flag a failure.
     f.host.action_ok.store(true, Ordering::SeqCst);

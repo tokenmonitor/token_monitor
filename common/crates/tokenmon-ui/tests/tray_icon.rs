@@ -466,6 +466,24 @@ fn test_content_grok_signed_out_and_empty() {
     assert_eq!(TrayContent::from_inputs(&none), TrayContent::Empty);
 }
 
+/// With a shared pool Grok's figure comes through Cursor, so it shows without
+/// a grok.com sign-in.
+#[test]
+fn test_content_shared_pool_keeps_the_figure_without_a_grok_sign_in() {
+    let used = [(Grok, 50.0)];
+    let mut i = inputs(Grok, true, &[Grok], &[], &used);
+    i.grok_signed_in = false;
+    i.shared_pool = true;
+    assert_eq!(
+        TrayContent::from_inputs(&i),
+        TrayContent::Selected {
+            provider: Grok,
+            used: Some(50.0),
+            shared_pool: true,
+        }
+    );
+}
+
 fn entry(provider: ProviderId, used: Option<f64>) -> TooltipEntry {
     TooltipEntry {
         provider,

@@ -6,7 +6,7 @@ use chrono::{DateTime, Duration, Utc};
 pub const DEFAULT_PERIOD_DAYS: i64 = 7;
 
 /// Allowed clock skew when deciding whether the old window is still running.
-const SKEW_SECS: i64 = 300;
+pub(crate) const SKEW_SECS: i64 = 300;
 /// How far a boundary must move to count as "moved".
 const MOVED_THRESHOLD_SECS: i64 = 3600;
 /// Minimum usage drop (points) that makes a moved window an early reset.
