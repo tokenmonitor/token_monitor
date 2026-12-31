@@ -4,6 +4,12 @@
 //! the Mac's last reading, then counts on from that reading with its own later
 //! ones, by the rules the desktop counts that provider with. Nothing is added
 //! twice.
+//!
+//! Grok's desktop draws its days from its history rows, not from a daily
+//! store, so its join can differ until the Mac's next file: after an early
+//! reset that does not lower the figure, after a correction down within a week
+//! (the Mac hides the earlier days), in half points of a wobbling figure, and
+//! where the first read of a week comes a day late (the Mac leaves it blank).
 
 use std::collections::BTreeMap;
 use std::sync::Arc;
