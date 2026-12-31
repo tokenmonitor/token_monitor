@@ -15,6 +15,25 @@ enum ResetCaption {
         return "Resets \(reset.formatted(.dateTime.weekday(.abbreviated).hour().minute()))"
     }
 
+    /// The time left until `seconds`, as `3h 20m`, `2d 4h` or `45m`.
+    static func countdown(to seconds: Int64, from now: Date) -> String {
+        let minutes = max(Int(date(seconds).timeIntervalSince(now) / 60), 0)
+        let (days, hours) = (minutes / 1440, minutes / 60)
+        if days > 0 {
+            return "\(days)d \(hours % 24)h"
+        }
+        return hours > 0 ? "\(hours)h \(minutes % 60)m" : "\(minutes)m"
+    }
+
+    /// A short line for a window: the time left within a day, else the day.
+    static func short(for seconds: Int64, now: Date) -> String {
+        let moment = date(seconds)
+        if moment.timeIntervalSince(now) < 24 * 60 * 60 {
+            return "\(countdown(to: seconds, from: now)) left"
+        }
+        return "Resets \(moment.formatted(.dateTime.weekday(.abbreviated)))"
+    }
+
     /// The clock time today, else with the day.
     static func time(_ seconds: Int64, now: Date) -> String {
         let moment = date(seconds)

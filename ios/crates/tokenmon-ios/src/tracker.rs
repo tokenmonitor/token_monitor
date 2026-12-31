@@ -3,7 +3,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, PoisonError};
 
-use chrono::DateTime;
+use chrono::{DateTime, TimeDelta};
 use tokenmon_core::alerts::{RecordingNotifier, ThresholdNotifier};
 use tokenmon_core::net::ProviderHttp;
 use tokenmon_core::settings::{AppSettings, SettingsFile, THRESHOLD_RANGE};
@@ -546,7 +546,20 @@ impl TokenMon {
             .lock()
             .unwrap_or_else(PoisonError::into_inner);
         let plans: Vec<PlanState> = Plan::ALL.into_iter().map(|p| self.state(p)).collect();
-        let widget_error = snapshot::write(&self.widget_dir, &plans).err().map(|e| {
+        let now = self.clock.now();
+        let calendar = Calendar::local(self.clock.as_ref());
+        let tomorrow = calendar
+            .start_of_day(calendar.start_of_day(now) + TimeDelta::hours(36))
+            .timestamp();
+        let advise = |state: &PlanState| {
+            let today = self.daily_chart(state.plan, 0);
+            let pace = today
+                .as_ref()
+                .and_then(|c| Some((c.tone?, c.footer.as_deref()?)));
+            snapshot::advice(state, pace, tomorrow)
+        };
+        let written = snapshot::write(&self.widget_dir, &plans, advise);
+        let widget_error = written.err().map(|e| {
             tracing::warn!(error = %e, "the widget snapshot was not written");
             e.to_string()
         });

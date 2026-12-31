@@ -3,8 +3,8 @@
 mod common;
 
 use common::{Phone, SECRET, sign_in};
-use tokenmon_ios::snapshot::{self, FILE_NAME};
-use tokenmon_ios::{Limit, Plan, PlanState};
+use tokenmon_ios::snapshot::{self, Advice, FILE_NAME};
+use tokenmon_ios::{Limit, Plan, PlanState, Tone};
 
 /// A refresh writes each plan's weekly figures and no credential.
 #[tokio::test(flavor = "multi_thread")]
@@ -66,11 +66,12 @@ fn the_snapshot_keeps_the_names_the_widget_reads() {
         updated_at: Some(1),
         error: None,
     });
-    snapshot::write(folder.path(), &states).expect("writable");
+    let advise = |s: &PlanState| snapshot::advice(s, None, 9);
+    snapshot::write(folder.path(), &states, advise).expect("writable");
     let text = std::fs::read_to_string(folder.path().join(FILE_NAME)).expect("readable");
     let entry = |plan: &str| {
         format!(
-            r#"{{"plan":"{plan}","signed_in":true,"off":false,"label":"Weekly","used_percent":62.0,"resets_at":2,"updated_at":1}}"#
+            r#"{{"plan":"{plan}","signed_in":true,"off":false,"label":"Weekly","used_percent":62.0,"resets_at":2,"updated_at":1,"windows":[{{"label":"Weekly","used_percent":62.0,"resets_at":2,"short":false}}],"advice":{{"go":true,"left_percent":38.0,"note":null,"resets_at":null,"valid_until":2}}}}"#
         )
     };
     assert_eq!(
@@ -82,4 +83,118 @@ fn the_snapshot_keeps_the_names_the_widget_reads() {
             entry("grok")
         )
     );
+}
+
+fn limit(label: &str, used_percent: f64, resets_at: i64, weekly: bool) -> Limit {
+    Limit {
+        label: label.to_owned(),
+        used_percent,
+        resets_at: Some(resets_at),
+        caption: None,
+        weekly,
+        short: !weekly,
+    }
+}
+
+fn claude(limits: Vec<Limit>) -> PlanState {
+    PlanState {
+        plan: Plan::Claude,
+        on: true,
+        signed_in: true,
+        email: None,
+        plan_name: None,
+        limits,
+        pool_title: None,
+        breakdown: None,
+        resets: None,
+        updated_at: Some(1),
+        error: None,
+    }
+}
+
+/// The two limits are the short window, then the weekly one.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_refresh_writes_the_short_and_weekly_windows() {
+    let phone = Phone::new();
+    let app = phone.open();
+    sign_in(&app.sign_in(Plan::Claude), Plan::Claude);
+    app.refresh().await;
+    let written = snapshot::read(phone.widget_dir()).expect("a snapshot");
+    let windows = &written.plans[0].windows;
+    let used: Vec<f64> = windows.iter().map(|w| w.used_percent).collect();
+    assert_eq!(used, [42.0, 62.0]);
+    assert!(written.plans[0].advice.is_some());
+    assert_eq!(written.plans[1].advice, None);
+    drop(app);
+}
+
+/// With room in the week and today's pace, keep going.
+#[test]
+fn a_plan_with_room_says_keep_going() {
+    let state = claude(vec![limit("Weekly", 62.0, 50, true)]);
+    let advice = snapshot::advice(&state, Some((Tone::Warning, "careful")), 9).expect("advice");
+    assert_eq!(
+        advice,
+        Advice {
+            go: true,
+            left_percent: Some(38.0),
+            note: None,
+            resets_at: None,
+            valid_until: Some(50),
+        }
+    );
+}
+
+/// A used-up window means a break until the last used-up window resets, over
+/// anything the pace says.
+#[test]
+fn a_used_up_window_says_take_a_break() {
+    let state = claude(vec![
+        limit("5-Hour Window", 100.0, 20, false),
+        limit("Weekly", 101.0, 50, true),
+    ]);
+    let advice = snapshot::advice(&state, Some((Tone::Risk, "over")), 9).expect("advice");
+    assert!(!advice.go);
+    assert_eq!((advice.resets_at, advice.valid_until), (Some(50), Some(50)));
+    assert_eq!(advice.note, None);
+}
+
+/// Over today's pace means a break until tomorrow, with the pace line.
+#[test]
+fn a_day_over_pace_says_take_a_break_until_tomorrow() {
+    let state = claude(vec![limit("Weekly", 62.0, 50, true)]);
+    let advice = snapshot::advice(&state, Some((Tone::Risk, "over")), 9).expect("advice");
+    assert!(!advice.go);
+    assert_eq!(advice.note.as_deref(), Some("over"));
+    assert_eq!(advice.valid_until, Some(9));
+}
+
+/// A plan switched off, signed out or without figures gets no advice.
+#[test]
+fn a_plan_without_figures_gets_no_advice() {
+    let full = claude(vec![limit("Weekly", 62.0, 50, true)]);
+    for state in [
+        PlanState {
+            on: false,
+            ..full.clone()
+        },
+        PlanState {
+            signed_in: false,
+            ..full.clone()
+        },
+        claude(Vec::new()),
+    ] {
+        assert_eq!(snapshot::advice(&state, None, 9), None, "{state:?}");
+    }
+}
+
+/// The file an installed app wrote before these fields still reads.
+#[test]
+fn a_snapshot_without_the_newer_fields_is_read() {
+    let folder = tempfile::tempdir().expect("a temporary folder");
+    let old = r#"{"plans":[{"plan":"claude","signed_in":true,"label":"Weekly","used_percent":62.0,"resets_at":2,"updated_at":1}]}"#;
+    std::fs::write(folder.path().join(FILE_NAME), old).expect("writable");
+    let read = snapshot::read(folder.path()).expect("a snapshot");
+    assert_eq!(read.plans[0].used_percent, Some(62.0));
+    assert!(read.plans[0].windows.is_empty() && read.plans[0].advice.is_none());
 }

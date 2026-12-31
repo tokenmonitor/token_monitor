@@ -23,6 +23,35 @@ struct SharedSnapshot: Decodable {
         let usedPercent: Double?
         let resetsAt: Int64?
         let updatedAt: Int64?
+        /// The short window, when there is one, then the headline one.
+        let windows: [Window]?
+        let advice: Advice?
+    }
+
+    /// One rate-limit window.
+    struct Window: Decodable {
+        let label: String
+        let usedPercent: Double
+        let resetsAt: Int64?
+        /// A window of a day or less.
+        let short: Bool?
+
+        /// The name a widget has room for.
+        var name: String {
+            short == true ? "5-hour" : label
+        }
+    }
+
+    /// Whether to keep using a plan now, as the app decided it.
+    struct Advice: Decodable {
+        let go: Bool
+        let leftPercent: Double?
+        /// The pace line that says to stop for today.
+        let note: String?
+        /// When the used-up window resets.
+        let resetsAt: Int64?
+        /// From this moment the advice is out of date.
+        let validUntil: Int64?
     }
 
     let plans: [Figures]
