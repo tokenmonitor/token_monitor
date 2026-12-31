@@ -25,7 +25,8 @@ struct DailyBudgetCard: View {
                             DayColumn(
                                 column: column,
                                 accent: state.plan.kind.barColor,
-                                forecasting: forecasting
+                                forecasting: forecasting,
+                                selected: selected == index
                             )
                             .contentShape(Rectangle())
                         }
@@ -156,13 +157,18 @@ struct DailyBudgetCard: View {
     }
 }
 
-/// One day: its bar over its figure and weekday.
+/// One day: its bar over its figure and weekday, as `charts.slint` draws it.
 private struct DayColumn: View {
     let column: Column
     let accent: Color
     let forecasting: Bool
+    let selected: Bool
 
     private static let height: CGFloat = 72
+    /// The stem's corners, which every fill in it has too.
+    private static let shape = RoundedRectangle(cornerRadius: 6)
+    /// The least a fill is drawn, so a small one still shows.
+    private static let least: CGFloat = 6
 
     private var projecting: Bool {
         forecasting && column.ahead
@@ -172,42 +178,59 @@ private struct DayColumn: View {
         forecasting ? nil : column.poured
     }
 
+    private var dimmed: Double {
+        guard column.future else { return 1 }
+        return projecting || poured != nil ? 0.9 : 0.5
+    }
+
     var body: some View {
-        VStack(spacing: 5) {
+        VStack(spacing: 4) {
             stem
-            figure
-                .textStep(.small, weight: .semibold)
-                .monospacedDigit()
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .frame(minHeight: 16)
-            Text(column.weekday)
-                .lineLimit(1)
-                .textStep(.small)
-                .foregroundStyle(.secondary)
+            VStack(spacing: 1) {
+                figure
+                    .textStep(.small, weight: .semibold)
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .frame(minHeight: 16)
+                Text(column.weekday)
+                    .lineLimit(1)
+                    .textStep(.small, weight: .semibold)
+                    .foregroundStyle(.secondary)
+            }
+            .opacity(dimmed)
         }
-        .opacity(column.future && !projecting && poured == nil ? 0.5 : 1)
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
     }
 
     private var stem: some View {
         ZStack(alignment: .bottom) {
-            Theme.track
+            Self.shape.fill(Theme.track)
+            // The poured share goes first: today's reaches above its own use.
             if let poured, poured.fill > 0 {
-                poured.tone.color.opacity(0.27)
-                    .frame(height: Self.height * min(poured.fill, 1))
+                fill((poured.tone == .risk ? Theme.risk : Theme.warning).opacity(0.27), poured.fill)
             }
             if projecting, let covered = column.covered {
-                (covered ? Theme.good : Theme.risk).opacity(0.27)
+                Self.shape.fill((covered ? Theme.good : Theme.risk).opacity(0.27))
             }
             if column.fill > 0 {
-                accent.opacity(column.faded ? 0.45 : 1)
-                    .frame(height: Self.height * min(column.fill, 1))
+                fill(accent.opacity(column.faded ? 0.45 : 1), column.fill)
             }
         }
         .frame(width: 16, height: Self.height)
-        .clipShape(RoundedRectangle(cornerRadius: 6))
+        .overlay {
+            if selected {
+                Self.shape.strokeBorder(Theme.stemOutline)
+            }
+        }
+    }
+
+    /// A rounded part of the stem, up to `share` of it.
+    private func fill(_ color: Color, _ share: Double) -> some View {
+        Self.shape
+            .fill(color)
+            .frame(height: min(Self.height, max(Self.least, Self.height * share)))
     }
 
     @ViewBuilder

@@ -15,6 +15,8 @@ enum Theme {
 
     /// The empty part of a usage bar, and the lines of the tab grid.
     static let track = primary.opacity(0.12)
+    /// Around the day whose figures are shown.
+    static let stemOutline = primary.opacity(0.35)
     static let selectedTab = primary.opacity(0.08)
     static let selectedSegment = primary.opacity(0.16)
     static let navButton = primary.opacity(0.08)
