@@ -1,5 +1,7 @@
 //! Joining the Mac's history to the phone's own readings.
 
+mod common;
+
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
@@ -143,6 +145,21 @@ fn a_late_or_repeated_file_gives_the_same_days() {
     let first = joined(&[], &log);
     assert_eq!(joined(&[], &log), first);
     assert_eq!(days_of(&first), [(14, 8.0), (15, 17.0), (16, 13.0)]);
+}
+
+/// A phone west of the Mac has not reached the Mac's new day, but the Mac's
+/// last reading already counts its points: they go on the phone's day.
+#[test]
+fn a_mac_day_the_phone_has_not_reached_is_kept_on_its_day() {
+    let mut ahead = mac();
+    ahead.last = reading(16, 0, 43.0, 23.0);
+    ahead.days.push(sync_day(16, 3.0, 0));
+    let west = common::offset_clock(at(16, 0), -7) as Arc<dyn Clock>;
+    let merged = merge(&ahead, None, 7, &west).expect("nothing to compare");
+    assert_eq!(days_of(&merged), [(14, 8.0), (15, 13.0)]);
+    let hours = merged.hours[&date(15)];
+    assert_eq!((hours[9], hours[0]), (10.0, 3.0));
+    assert_eq!(merged.hours.len(), 2);
 }
 
 /// The histories are joined only when both name one account.

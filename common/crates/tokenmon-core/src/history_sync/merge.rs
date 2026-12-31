@@ -10,7 +10,7 @@ use std::sync::Arc;
 
 use chrono::NaiveDate;
 
-use super::file::{ProviderHistory, Reading};
+use super::file::{ProviderHistory, Reading, SyncDay};
 use super::key::AccountCode;
 use crate::clock::Clock;
 use crate::provider::ProviderId;
@@ -72,21 +72,24 @@ pub fn merge(
     let date_of = |key: &str| key.parse::<NaiveDate>().ok();
     let last_key = day_key(clock.as_ref(), mac.last.at);
     let last_date = date_of(&last_key);
-    let mac_days = mac.days.iter().filter(|d| Some(d.date) <= last_date);
-    let first = mac_days.clone().map(|d| d.date).min().or(last_date);
+    let mac_days = up_to(last_date, &mac.days);
+    let first = mac_days.keys().next().copied().or(last_date);
 
     let mut days = DailyQuotaDeltaStore::seeded(
         Arc::clone(clock),
         mac_days
-            .clone()
-            .map(|d| (d.date.to_string(), d.used))
+            .iter()
+            .map(|(date, (used, _))| (date.to_string(), *used))
             .collect(),
         mac.last.day_percent,
         window_of(&mac.last),
     );
     let mut merged = Merged {
         days: BTreeMap::new(),
-        hours: mac_days.clone().map(|d| (d.date, d.hours)).collect(),
+        hours: mac_days
+            .iter()
+            .map(|(d, (_, hours))| (*d, *hours))
+            .collect(),
     };
     let weights = last_date
         .and_then(|date| merged.hours.get(&date).copied())
@@ -137,6 +140,22 @@ pub fn merge(
             .filter_map(|(key, used)| Some((date_of(key)?, *used))),
     );
     Ok(merged)
+}
+
+/// The Mac's days and their hours, those after `last` added to it. The Mac's
+/// calendar can be a day ahead of the phone's, and the points of that day are
+/// already part of the last reading.
+fn up_to(last: Option<NaiveDate>, days: &[SyncDay]) -> BTreeMap<NaiveDate, (f64, [f64; 24])> {
+    let mut kept = BTreeMap::new();
+    for day in days {
+        let date = last.map_or(day.date, |last| day.date.min(last));
+        let (used, hours) = kept.entry(date).or_insert((0.0, [0.0; 24]));
+        *used += day.used;
+        for (sum, hour) in hours.iter_mut().zip(day.hours) {
+            *sum += hour;
+        }
+    }
+    kept
 }
 
 fn window_of(reading: &Reading) -> QuotaWindow {
