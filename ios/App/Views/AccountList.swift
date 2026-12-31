@@ -56,14 +56,18 @@ private struct AccountRow<Trailing: View>: View {
                 Text(detail)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
                 if let error {
                     Text(error)
                         .font(.footnote)
                         .foregroundStyle(Theme.risk)
                 }
             }
-            Spacer()
+            Spacer(minLength: 0)
             trailing
+                .lineLimit(1)
+                .fixedSize()
         }
         .padding(16)
     }

@@ -60,34 +60,52 @@ struct DailyBudgetCard: View {
         }
     }
 
+    /// The title and allowance beside the two views, or above them when the
+    /// line is too short for both.
     private func header(_ chart: DailyChart, forecasting: Bool) -> some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                heading(chart)
+                Spacer(minLength: 0)
+                views(chart, forecasting: forecasting)
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                heading(chart)
+                views(chart, forecasting: forecasting)
+            }
+        }
+    }
+
+    private func heading(_ chart: DailyChart) -> some View {
         HStack(spacing: 8) {
-            Text(chart.title)
-                .textCase(.uppercase)
-                .font(.caption.weight(.semibold))
-                .tracking(1.4)
-                .foregroundStyle(.secondary)
+            CardTitle(chart.title)
+                .lineLimit(1)
             if let allowance = chart.allowance {
                 Text(allowance)
                     .font(.subheadline.weight(.semibold))
                     .monospacedDigit()
+                    .lineLimit(1)
             }
-            Spacer(minLength: 0)
-            HStack(spacing: 0) {
-                view("Usage", selected: !forecasting) { forecast = false }
-                view("Forecast", selected: forecasting) { forecast = true }
-                    .disabled(!chart.canForecast)
-                    .opacity(chart.canForecast ? 1 : 0.4)
-            }
-            .padding(2)
-            .background(Theme.navButton, in: RoundedRectangle(cornerRadius: 9))
         }
+    }
+
+    private func views(_ chart: DailyChart, forecasting: Bool) -> some View {
+        HStack(spacing: 0) {
+            view("Usage", selected: !forecasting) { forecast = false }
+            view("Forecast", selected: forecasting) { forecast = true }
+                .disabled(!chart.canForecast)
+                .opacity(chart.canForecast ? 1 : 0.4)
+        }
+        .padding(2)
+        .background(Theme.navButton, in: RoundedRectangle(cornerRadius: 9))
     }
 
     private func view(_ name: String, selected: Bool, choose: @escaping () -> Void) -> some View {
         Button(action: choose) {
             Text(name)
                 .font(.footnote.weight(.semibold))
+                .lineLimit(1)
+                .fixedSize()
                 .foregroundStyle(selected ? .primary : .secondary)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 6)
@@ -108,6 +126,8 @@ struct DailyBudgetCard: View {
             Spacer()
             Text(chart.range)
                 .font(.subheadline.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
             Spacer()
             arrow("Next week", image: "chevron.right", enabled: chart.canNext) {
                 weekOffset += 1
@@ -156,8 +176,11 @@ private struct DayColumn: View {
             figure
                 .font(.caption.weight(.semibold))
                 .monospacedDigit()
-                .frame(height: 16)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .frame(minHeight: 16)
             Text(column.weekday)
+                .lineLimit(1)
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

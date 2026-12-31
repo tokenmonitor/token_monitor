@@ -55,6 +55,7 @@ private struct HomeView: View {
         VStack(spacing: 0) {
             TabGrid(pages: pages, selection: Binding(get: { current }, set: { page = $0 }))
                 .padding(.horizontal, 16)
+                .padding(.top, 8)
             if let state = model.dashboard.plans.first(where: { $0.plan.kind == current.plan }) {
                 PlanView(model: model, state: state)
             } else if current == .openrouter {
@@ -64,15 +65,7 @@ private struct HomeView: View {
             }
         }
         .background(Theme.window)
-        // The page is named by its own header; the app shows no name of its own.
-        .navigationTitle("")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            NavigationLink {
-                SettingsView(model: model)
-            } label: {
-                Label("Settings", systemImage: "gearshape")
-            }
-        }
+        // Each page's header holds the gear, so there is no bar above the tabs.
+        .toolbar(.hidden, for: .navigationBar)
     }
 }

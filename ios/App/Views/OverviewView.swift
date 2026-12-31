@@ -19,7 +19,7 @@ struct OverviewView: View {
     }
 
     private func content(_ page: Overview, at now: Date) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 12) {
             header
             ForEach(page.cards, id: \.source) { card in
                 ProviderCard(card: card, now: now, open: open) {
@@ -38,15 +38,9 @@ struct OverviewView: View {
     }
 
     private var header: some View {
-        HStack(spacing: 10) {
+        PageHeader(model: model, title: "TokenMon") {
             Image("MascotSmall")
                 .accessibilityHidden(true)
-            Text("TokenMon")
-                .font(.title2.bold())
-            Spacer()
-            if model.isRefreshing {
-                ProgressView()
-            }
         }
     }
 
@@ -58,13 +52,18 @@ struct OverviewView: View {
                     PlanLogo(plan: row.source.kind, size: 18)
                     Text(row.title)
                         .fontWeight(.semibold)
+                        .lineLimit(1)
                     Text(row.window)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                     Spacer()
                     Text(row.inText)
                         .font(.subheadline)
                         .monospacedDigit()
+                        .lineLimit(1)
+                        .fixedSize()
                 }
             }
         }
@@ -126,15 +125,20 @@ private struct ProviderCard: View {
                 PlanLogo(plan: card.source.kind, size: 20)
                 Text(card.title)
                     .fontWeight(.semibold)
+                    .lineLimit(1)
+                    .layoutPriority(1)
                 Text(card.meta)
                     .textCase(.uppercase)
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
                 Spacer()
                 if !hasReset, let used = card.usedText {
                     Text(used)
                         .font(.subheadline.weight(.semibold))
                         .monospacedDigit()
+                        .lineLimit(1)
+                        .fixedSize()
                 }
             }
             if !hasReset, card.usedText != nil {

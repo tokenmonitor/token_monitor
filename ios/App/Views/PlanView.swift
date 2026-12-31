@@ -7,7 +7,7 @@ struct PlanView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 12) {
                 header
                 if state.signedIn {
                     usage
@@ -22,17 +22,8 @@ struct PlanView: View {
     }
 
     private var header: some View {
-        HStack(spacing: 12) {
+        PageHeader(model: model, title: state.plan.kind.name, pill: state.planName) {
             PlanLogo(plan: state.plan.kind)
-            Text(state.plan.kind.name)
-                .font(.title2.bold())
-            if let planName = state.planName {
-                Pill(text: planName)
-            }
-            Spacer()
-            if model.isRefreshing {
-                ProgressView()
-            }
         }
     }
 
@@ -49,7 +40,9 @@ struct PlanView: View {
         } else {
             // A window can end while the page is open.
             TimelineView(.everyMinute) { timeline in
-                windows(at: timeline.date)
+                VStack(alignment: .leading, spacing: 12) {
+                    windows(at: timeline.date)
+                }
             }
         }
     }
@@ -139,6 +132,8 @@ private struct LimitRow: View {
             HStack {
                 Text(limit.label)
                     .fontWeight(.semibold)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                 Spacer()
                 if !hasReset {
                     Text("\(limit.usedPercent, format: .number.precision(.fractionLength(0)))% Used")

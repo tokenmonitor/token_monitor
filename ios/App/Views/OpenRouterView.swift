@@ -10,7 +10,7 @@ struct OpenRouterView: View {
     var body: some View {
         let page = model.openRouter(showAll: showAll)
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 12) {
                 header(page)
                 if let message = page.message {
                     Text(message)
@@ -30,19 +30,8 @@ struct OpenRouterView: View {
     }
 
     private func header(_ page: OpenRouterPage) -> some View {
-        HStack(spacing: 12) {
+        PageHeader(model: model, title: PlanKind.openrouter.name, pill: page.meta) {
             PlanLogo(plan: .openrouter)
-            Text(PlanKind.openrouter.name)
-                .font(.title2.bold())
-            if let meta = page.meta {
-                Text(meta)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-            Spacer()
-            if model.isRefreshing {
-                ProgressView()
-            }
         }
     }
 
@@ -51,7 +40,7 @@ struct OpenRouterView: View {
             CardTitle(page.title)
             if let used = page.usedText {
                 Text(used)
-                    .font(.title3.bold())
+                    .font(.title3.weight(.semibold))
                     .monospacedDigit()
             }
             if let fraction = page.fraction {
@@ -69,13 +58,20 @@ struct OpenRouterView: View {
     }
 
     private func stats(_ stats: [KeyStat]) -> some View {
-        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
+        LazyVGrid(
+            columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible())],
+            spacing: 12
+        ) {
             ForEach(stats, id: \.title) { stat in
                 VStack(alignment: .leading, spacing: 4) {
                     CardTitle(stat.title)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                     Text(stat.value)
                         .font(.headline)
                         .monospacedDigit()
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(12)
@@ -115,7 +111,10 @@ struct OpenRouterView: View {
                 }
                 Spacer()
                 Text(line.costText)
+                    .fontWeight(.semibold)
                     .monospacedDigit()
+                    .lineLimit(1)
+                    .fixedSize()
             }
             .font(.subheadline)
             UsageBar(fraction: line.fraction, accent: PlanKind.openrouter.barColor)

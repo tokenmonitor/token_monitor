@@ -42,11 +42,8 @@ struct TabGrid: View {
         VStack(spacing: 1) {
             ForEach(rows, id: \.self) { row in
                 HStack(spacing: 1) {
+                    // A short row's tabs share its full width.
                     ForEach(row, id: \.self, content: tab)
-                    // Short rows keep the column width.
-                    ForEach(row.count..<Self.columns, id: \.self) { _ in
-                        Theme.window.accessibilityHidden(true)
-                    }
                 }
                 .frame(height: 44)
             }

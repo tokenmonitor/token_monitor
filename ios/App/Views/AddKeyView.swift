@@ -10,37 +10,39 @@ struct AddKeyView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("API key")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                SecureField("sk-or-v1-…", text: $key)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .submitLabel(.done)
-                    .onSubmit(save)
-                    .padding(12)
-                    .card()
-                if let error {
-                    Text(error)
+            // Scrolls so large text and the keyboard cannot hide the button.
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("API key")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    SecureField("sk-or-v1-…", text: $key)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .submitLabel(.done)
+                        .onSubmit(save)
+                        .padding(12)
+                        .card()
+                    if let error {
+                        Text(error)
+                            .font(.footnote)
+                            .foregroundStyle(Theme.risk)
+                    }
+                    Text("Create a key at openrouter.ai, then paste it here. It is stored in this iPhone’s Keychain.")
                         .font(.footnote)
-                        .foregroundStyle(Theme.risk)
+                        .foregroundStyle(.secondary)
+                    Button(action: save) {
+                        Text("Connect")
+                            .fontWeight(.semibold)
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                    .tint(Theme.action)
+                    .disabled(key.allSatisfy(\.isWhitespace))
                 }
-                Text("Create a key at openrouter.ai, then paste it here. It is stored in this iPhone’s Keychain.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                Button(action: save) {
-                    Text("Connect")
-                        .fontWeight(.semibold)
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .tint(Theme.action)
-                .disabled(key.allSatisfy(\.isWhitespace))
-                Spacer()
+                .padding(16)
             }
-            .padding(16)
             .background(Theme.window)
             .navigationTitle("OpenRouter")
             .navigationBarTitleDisplayMode(.inline)
