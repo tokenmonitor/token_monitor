@@ -168,6 +168,12 @@ impl OpenRouter {
         })
     }
 
+    /// The name of the window the key limit resets with.
+    pub(crate) fn window(&self) -> Option<String> {
+        self.reset()
+            .map(|r| tokenmon_core::i18n::tr(r.window.label()).into_owned())
+    }
+
     /// The share of the key's budget used; `None` without a budget.
     pub(crate) fn share(&self) -> Option<f64> {
         self.poller.headline_used_percent()

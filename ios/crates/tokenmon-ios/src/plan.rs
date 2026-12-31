@@ -1,5 +1,6 @@
 //! The plans the iPhone app tracks and what it shows for each.
 
+use serde::{Deserialize, Serialize};
 use tokenmon_core::ProviderId;
 
 use crate::overview::Rgba;
@@ -48,7 +49,7 @@ pub struct Limit {
 }
 
 /// One product's entry under the breakdown bar.
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, uniffi::Record, Serialize, Deserialize)]
 pub struct Share {
     /// The product's name (`Chat`, `Build`).
     pub name: String,
@@ -59,7 +60,7 @@ pub struct Share {
 }
 
 /// One stretch of the breakdown bar.
-#[derive(Debug, Clone, Copy, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, Copy, PartialEq, uniffi::Record, Serialize, Deserialize)]
 pub struct BarPart {
     /// Its share of the bar's width, from 0 to 1.
     pub fraction: f64,
@@ -68,7 +69,7 @@ pub struct BarPart {
 }
 
 /// What used the pool: one bar split by product, then the legend.
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, uniffi::Record, Serialize, Deserialize)]
 pub struct Breakdown {
     /// The bar, left to right.
     pub bar: Vec<BarPart>,

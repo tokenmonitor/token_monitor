@@ -56,7 +56,7 @@ use crate::plan::{BarPart, Breakdown, Limit, Plan, PlanState, ResetsPill, Share}
 use crate::readings::{ForgetOnNewAccount, Readings};
 use crate::secrets::{KeychainVault, SecretStorage};
 use crate::sign_in::SignIn;
-use crate::snapshot::{self, CardFigures, DayFigures, PlanExtras};
+use crate::snapshot::{self, CardFigures, DayFigures, HourFigures, Pace, PlanExtras, TodayFigures};
 use crate::switches::{self, ProviderSwitch};
 
 /// The app could not be set up.
@@ -549,8 +549,21 @@ impl TokenMon {
         let tomorrow = calendar
             .start_of_day(calendar.start_of_day(now) + TimeDelta::hours(36))
             .timestamp();
-        let cards = self
-            .overview()
+        let page = self.overview();
+        let today = TodayFigures {
+            until: tomorrow,
+            hours: page
+                .hours
+                .into_iter()
+                .map(|hour| HourFigures {
+                    segments: hour.segments,
+                    label: hour.label,
+                })
+                .collect(),
+            legend: page.legend,
+            empty: page.empty,
+        };
+        let cards = page
             .cards
             .into_iter()
             .filter_map(|card| {
@@ -573,18 +586,27 @@ impl TokenMon {
                     used,
                     fraction: card.fraction,
                     resets_at: card.resets_at,
+                    window: match card.source {
+                        Source::OpenRouter => self.openrouter.window(),
+                        Source::Plan { .. } => None,
+                    },
                     left,
                     updated_at,
                 })
             })
             .collect();
-        snapshot::write(&self.widget_dir, plans, cards, |state| {
+        snapshot::write(&self.widget_dir, plans, cards, today, |state| {
             let week = self.daily_chart(state.plan, 0);
             let pace = week
                 .as_ref()
                 .and_then(|c| Some((c.tone?, c.footer.as_deref()?)));
             PlanExtras {
                 advice: snapshot::advice(state, pace, tomorrow),
+                pace: pace.map(|(tone, line)| Pace {
+                    line: line.to_owned(),
+                    tone,
+                    until: tomorrow,
+                }),
                 days: week
                     .iter()
                     .flat_map(|c| c.columns.iter().map(DayFigures::from))

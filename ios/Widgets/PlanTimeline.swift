@@ -67,8 +67,9 @@ enum Timelines {
         let now = Date.now
         let first = entry(plan, at: now)
         let ends = (first.snapshot?.plans ?? []).flatMap { figures in
-            [figures.resetsAt, figures.advice?.validUntil] + (figures.windows ?? []).map(\.resetsAt)
-        } + (first.snapshot?.cards ?? []).map(\.resetsAt)
+            [figures.resetsAt, figures.advice?.validUntil, figures.pace?.until]
+                + (figures.windows ?? []).map(\.resetsAt)
+        } + (first.snapshot?.cards ?? []).map(\.resetsAt) + [first.snapshot?.today?.until]
         var dates = Set(stride(from: 0, through: span, by: step).map { now.addingTimeInterval($0) })
         for end in ends.compactMap(\.self) {
             let moment = Date(timeIntervalSince1970: TimeInterval(end))

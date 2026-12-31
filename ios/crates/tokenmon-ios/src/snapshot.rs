@@ -9,6 +9,8 @@ use tokenmon_core::storage::{PlatformPermissions, write_atomic};
 use tokenmon_core::tr;
 
 use crate::chart::{Column, Tone};
+use crate::overview::{Legend, Segment};
+use crate::plan::Breakdown;
 use crate::plan::{Limit, PlanState};
 
 /// The snapshot's file name inside the shared folder.
@@ -23,6 +25,42 @@ pub struct Snapshot {
     /// in the app's order, for the widgets that list them.
     #[serde(default)]
     pub cards: Vec<CardFigures>,
+    /// The All page's chart of today's hours.
+    #[serde(default)]
+    pub today: Option<TodayFigures>,
+}
+
+/// Today's use by hour, for the widget that draws it.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct TodayFigures {
+    /// When the day ends, as Unix seconds. The hours mean nothing after it.
+    pub until: i64,
+    /// Midnight to midnight; empty when nothing was used.
+    pub hours: Vec<HourFigures>,
+    /// The providers the hours show.
+    pub legend: Vec<Legend>,
+    /// What the chart says when it has no hours.
+    pub empty: Option<String>,
+}
+
+/// One hour of the chart.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct HourFigures {
+    /// Bottom to top; none for an idle hour.
+    pub segments: Vec<Segment>,
+    /// The axis label, on the hours that have one.
+    pub label: Option<String>,
+}
+
+/// The daily budget's line about today.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Pace {
+    /// The line.
+    pub line: String,
+    /// Its color.
+    pub tone: Tone,
+    /// When the day it speaks of ends, as Unix seconds.
+    pub until: i64,
 }
 
 /// One provider's card as a widget lists it.
@@ -39,6 +77,9 @@ pub struct CardFigures {
     /// When the figures end, as Unix seconds.
     #[serde(default)]
     pub resets_at: Option<i64>,
+    /// The window that resets, for a provider with no plan entry.
+    #[serde(default)]
+    pub window: Option<String>,
     /// Money left as text, for a provider that sells credit.
     #[serde(default)]
     pub left: Option<String>,
@@ -78,6 +119,8 @@ pub struct PlanExtras {
     pub advice: Option<Advice>,
     /// This week by day; empty without figures.
     pub days: Vec<DayFigures>,
+    /// The daily budget's line.
+    pub pace: Option<Pace>,
 }
 
 /// The widget's figures for one plan.
@@ -107,6 +150,12 @@ pub struct PlanFigures {
     /// This week by day, for the widget that draws it.
     #[serde(default)]
     pub days: Vec<DayFigures>,
+    /// The daily budget's line.
+    #[serde(default)]
+    pub pace: Option<Pace>,
+    /// What used the pool, when the provider breaks it down.
+    #[serde(default)]
+    pub breakdown: Option<Breakdown>,
 }
 
 /// One rate-limit window as a widget draws it.
@@ -245,6 +294,8 @@ impl From<&PlanState> for PlanFigures {
             windows: short.into_iter().chain(headline).map(Into::into).collect(),
             advice: None,
             days: Vec::new(),
+            pace: None,
+            breakdown: state.breakdown.clone(),
         }
     }
 }
@@ -265,14 +316,16 @@ pub fn write(
     dir: &Path,
     plans: &[PlanState],
     cards: Vec<CardFigures>,
+    today: TodayFigures,
     extras: impl Fn(&PlanState) -> PlanExtras,
 ) -> io::Result<()> {
     let (before, old_cards) = read(dir).map_or_else(Default::default, |s| (s.plans, s.cards));
     let figures = |state: &PlanState| {
-        let PlanExtras { advice, days } = extras(state);
+        let PlanExtras { advice, days, pace } = extras(state);
         let fresh = PlanFigures {
             advice,
             days,
+            pace,
             ..PlanFigures::from(state)
         };
         if !fresh.signed_in || fresh.updated_at.is_some() {
@@ -288,6 +341,7 @@ pub fn write(
             .unwrap_or(fresh)
     };
     let snapshot = Snapshot {
+        today: Some(today),
         plans: plans.iter().map(figures).collect(),
         cards: cards
             .into_iter()

@@ -11,5 +11,7 @@ struct TokenMonWidgets: WidgetBundle {
         PlansWidget()
         WeekWidget()
         EverythingWidget()
+        PlanFullWidget()
+        TodayWidget()
     }
 }

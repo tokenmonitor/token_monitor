@@ -2,12 +2,14 @@
 //! draws what is here.
 
 use chrono::NaiveDate;
+use serde::{Deserialize, Serialize};
 use tokenmon_viewmodel::panels::common::{
     DailyBudgetInput, DailyBudgetVm, DayBarVm, FooterTone, PourTone, geometry, grok_range_label,
 };
 
 /// The color of a figure that says how things stand.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum Tone {
     /// There is pool to spare.
     Good,

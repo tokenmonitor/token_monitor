@@ -2,9 +2,15 @@
 
 mod common;
 
-use common::{Phone, SECRET, sign_in};
-use tokenmon_ios::snapshot::{self, Advice, CardFigures, FILE_NAME, PlanExtras, Verdict};
-use tokenmon_ios::{Limit, Plan, PlanState, Tone};
+use chrono::{FixedOffset, TimeDelta, TimeZone as _, Utc};
+use common::{Phone, SECRET, fetchers, sign_in};
+use std::sync::Arc;
+use tokenmon_core::{Clock, ManualClock};
+use tokenmon_ios::snapshot::{
+    self, Advice, CardFigures, FILE_NAME, PlanExtras, TodayFigures, Verdict,
+};
+use tokenmon_ios::{Fetchers, Limit, Plan, PlanState, Tone};
+use tokenmon_provider_claude::{ClaudeUsageResponse, ClaudeUsageWindow};
 
 /// A refresh writes each plan's weekly figures and no credential.
 #[tokio::test(flavor = "multi_thread")]
@@ -69,6 +75,7 @@ fn the_snapshot_keeps_the_names_the_widget_reads() {
     let extras = |s: &PlanState| PlanExtras {
         advice: snapshot::advice(s, None, 9),
         days: Vec::new(),
+        pace: None,
     };
     let card = CardFigures {
         provider: "claude".to_owned(),
@@ -76,20 +83,25 @@ fn the_snapshot_keeps_the_names_the_widget_reads() {
         used: Some("62%".to_owned()),
         fraction: 0.62,
         resets_at: Some(2),
+        window: None,
         left: None,
         updated_at: Some(1),
     };
-    snapshot::write(folder.path(), &states, vec![card], extras).expect("writable");
+    let today = TodayFigures {
+        until: 9,
+        ..TodayFigures::default()
+    };
+    snapshot::write(folder.path(), &states, vec![card], today, extras).expect("writable");
     let text = std::fs::read_to_string(folder.path().join(FILE_NAME)).expect("readable");
     let entry = |plan: &str| {
         format!(
-            r#"{{"plan":"{plan}","signed_in":true,"off":false,"label":"Weekly","used_percent":62.0,"resets_at":2,"updated_at":1,"windows":[{{"label":"Weekly","used_percent":62.0,"resets_at":2,"five_hour":false}}],"advice":{{"verdict":"go","left_percent":38.0,"note":null,"resets_at":null,"valid_until":2}},"days":[]}}"#
+            r#"{{"plan":"{plan}","signed_in":true,"off":false,"label":"Weekly","used_percent":62.0,"resets_at":2,"updated_at":1,"windows":[{{"label":"Weekly","used_percent":62.0,"resets_at":2,"five_hour":false}}],"advice":{{"verdict":"go","left_percent":38.0,"note":null,"resets_at":null,"valid_until":2}},"days":[],"pace":null,"breakdown":null}}"#
         )
     };
     assert_eq!(
         text,
         format!(
-            r#"{{"plans":[{},{},{}],"cards":[{{"provider":"claude","title":"Claude","used":"62%","fraction":0.62,"resets_at":2,"left":null,"updated_at":1}}]}}"#,
+            r#"{{"plans":[{},{},{}],"cards":[{{"provider":"claude","title":"Claude","used":"62%","fraction":0.62,"resets_at":2,"window":null,"left":null,"updated_at":1}}],"today":{{"until":9,"hours":[],"legend":[],"empty":null}}}}"#,
             entry("claude"),
             entry("chatgpt"),
             entry("grok")
@@ -265,11 +277,63 @@ async fn a_refresh_writes_the_cards_and_the_week() {
     );
     assert!(written.cards.iter().all(|c| c.updated_at.is_some()));
     assert_eq!(written.plans[0].days.len(), 7);
+    let pace = written.plans[0]
+        .pace
+        .as_ref()
+        .expect("a week has a pace line");
+    assert_eq!(written.cards[1].window.as_deref(), Some("Weekly"));
+    let today = written.today.as_ref().expect("today");
+    assert_eq!(pace.until, today.until);
     assert_eq!(written.plans[1].days, []);
     drop(app);
     let app = phone.open();
     app.dashboard();
     let after = snapshot::read(phone.widget_dir()).expect("a snapshot");
     assert_eq!(after.cards, written.cards);
+    drop(app);
+}
+
+/// The widgets' days are the phone's: an evening west of UTC is still the same
+/// day, and ends at that place's midnight.
+#[tokio::test(flavor = "multi_thread")]
+async fn the_day_is_the_phones_own() {
+    // Wednesday 30 December, 18:36 at UTC-7; Thursday in UTC.
+    let evening = Utc
+        .with_ymd_and_hms(2026, 12, 31, 1, 36, 0)
+        .single()
+        .expect("a valid date");
+    let west = FixedOffset::west_opt(7 * 3600).expect("a valid offset");
+    let clock: Arc<dyn Clock> = Arc::new(ManualClock::new(evening).with_offset(west));
+    let claude = Fetchers {
+        claude: Arc::new(move |_| {
+            Box::pin(async move {
+                let week = ClaudeUsageWindow {
+                    used_percent: 30.0,
+                    resets_at: Some(evening + TimeDelta::days(2)),
+                    scope_name: None,
+                };
+                let response = ClaudeUsageResponse {
+                    five_hour: None,
+                    seven_day: Some(week),
+                    saved_resets: None,
+                };
+                Ok((response, evening))
+            })
+        }),
+        ..fetchers()
+    };
+    let phone = Phone::new();
+    let app = phone.open_at(&clock, claude);
+    sign_in(&app.sign_in(Plan::Claude), Plan::Claude);
+    app.refresh().await;
+    let written = snapshot::read(phone.widget_dir()).expect("a snapshot");
+    let days = &written.plans[0].days;
+    let today = days.iter().rfind(|d| !d.future).expect("a day so far");
+    assert_eq!(today.weekday, "We", "{days:?}");
+    let midnight = Utc
+        .with_ymd_and_hms(2026, 12, 31, 7, 0, 0)
+        .single()
+        .expect("a valid date");
+    assert_eq!(written.today.map(|t| t.until), Some(midnight.timestamp()));
     drop(app);
 }

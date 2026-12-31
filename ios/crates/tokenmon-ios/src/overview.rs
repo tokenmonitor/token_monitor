@@ -2,6 +2,7 @@
 //! the desktop's view models decide them. Swift only draws what is here.
 
 use chrono::DateTime;
+use serde::{Deserialize, Serialize};
 use tokenmon_core::{ProviderId, Srgb};
 use tokenmon_viewmodel::panels::common::{PanelContext, geometry};
 use tokenmon_viewmodel::panels::insights::{ResetInput, ResetWindow, next_resets};
@@ -66,7 +67,7 @@ pub struct Card {
 }
 
 /// A color of the hourly chart.
-#[derive(Debug, Clone, Copy, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, Copy, PartialEq, uniffi::Record, Serialize, Deserialize)]
 pub struct Rgba {
     /// Red, from 0 to 1.
     pub red: f64,
@@ -90,7 +91,7 @@ impl From<Srgb> for Rgba {
 }
 
 /// One provider's part of an hour's bar.
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, uniffi::Record, Serialize, Deserialize)]
 pub struct Segment {
     /// Its height, as a share of the chart's.
     pub height: f64,
@@ -112,7 +113,7 @@ pub struct Hour {
 }
 
 /// One provider in the chart's legend.
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, uniffi::Record, Serialize, Deserialize)]
 pub struct Legend {
     /// Its name.
     pub title: String,
