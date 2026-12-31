@@ -7,7 +7,7 @@ use common::{Phone, SECRET, fetchers, sign_in};
 use std::sync::Arc;
 use tokenmon_core::{Clock, ManualClock};
 use tokenmon_ios::snapshot::{
-    self, Advice, CardFigures, FILE_NAME, PlanExtras, TodayFigures, Verdict,
+    self, Advice, CardFigures, FILE_NAME, PlanExtras, PlanFigures, TodayFigures, Verdict,
 };
 use tokenmon_ios::{Fetchers, Limit, Plan, PlanState, Tone};
 use tokenmon_provider_claude::{ClaudeUsageResponse, ClaudeUsageWindow};
@@ -95,7 +95,7 @@ fn the_snapshot_keeps_the_names_the_widget_reads() {
     let text = std::fs::read_to_string(folder.path().join(FILE_NAME)).expect("readable");
     let entry = |plan: &str| {
         format!(
-            r#"{{"plan":"{plan}","signed_in":true,"off":false,"label":"Weekly","used_percent":62.0,"resets_at":2,"updated_at":1,"windows":[{{"label":"Weekly","used_percent":62.0,"resets_at":2,"five_hour":false}}],"advice":{{"verdict":"go","left_percent":38.0,"note":null,"resets_at":null,"valid_until":2}},"days":[],"pace":null,"breakdown":null}}"#
+            r#"{{"plan":"{plan}","signed_in":true,"off":false,"label":"Weekly","used_percent":62.0,"resets_at":2,"updated_at":1,"windows":[{{"label":"Weekly","used_percent":62.0,"resets_at":2,"five_hour":false}}],"used_up":null,"advice":{{"verdict":"go","left_percent":38.0,"note":null,"resets_at":null,"valid_until":2}},"days":[],"pace":null,"breakdown":null}}"#
         )
     };
     assert_eq!(
@@ -152,6 +152,41 @@ async fn a_refresh_writes_the_short_and_weekly_windows() {
     assert!(written.plans[0].advice.is_some());
     assert_eq!(written.plans[1].advice, None);
     drop(app);
+}
+
+/// A used-up window is the one that stops the plan, and of several the one that
+/// resets last, so the Lock Screen's line speaks of it.
+#[test]
+fn the_used_up_window_is_the_one_that_resets_last() {
+    let cases = [
+        ((5.0, 20), (100.0, 50), Some("Weekly")),
+        ((100.0, 80), (100.0, 50), Some("5-Hour Window")),
+        ((100.0, 20), (62.0, 50), Some("5-Hour Window")),
+        ((42.0, 20), (62.0, 50), None),
+    ];
+    for ((short_used, short_reset), (week_used, week_reset), expected) in cases {
+        let state = claude(vec![
+            limit("5-Hour Window", short_used, short_reset, false),
+            limit("Weekly", week_used, week_reset, true),
+        ]);
+        let used_up = PlanFigures::from(&state).used_up.map(|w| w.label);
+        assert_eq!(used_up.as_deref(), expected, "{short_used} and {week_used}");
+    }
+}
+
+/// A widget has two rows, so a plan's snapshot never carries a third window.
+#[test]
+fn a_plan_writes_no_more_than_two_windows() {
+    let mut other = limit("Another", 10.0, 70, false);
+    other.short = false;
+    let state = claude(vec![
+        limit("5-Hour Window", 42.0, 20, false),
+        limit("Weekly", 62.0, 50, true),
+        other,
+    ]);
+    let windows = PlanFigures::from(&state).windows;
+    let labels: Vec<&str> = windows.iter().map(|w| w.label.as_str()).collect();
+    assert_eq!(labels, ["5-Hour Window", "Weekly"]);
 }
 
 /// With room in the week and today's pace, keep going until the headline

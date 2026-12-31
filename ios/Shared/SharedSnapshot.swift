@@ -26,6 +26,8 @@ struct SharedSnapshot: Decodable {
         let updatedAt: Int64?
         /// The short window, when there is one, then the headline one.
         let windows: [Window]?
+        /// The used-up window that stops the plan.
+        let usedUp: Window?
         let advice: Advice?
         /// This week by day.
         let days: [Day]?

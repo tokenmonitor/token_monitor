@@ -103,8 +103,8 @@ struct LockRectangleView: View {
     }
 }
 
-/// The line above the clock: the short window while it runs, else the headline
-/// one, with when it resets.
+/// The line above the clock: the used-up window that stops the plan, else the
+/// short one while it runs, else the headline one, with when it resets.
 struct LockLineView: View {
     let entry: SnapshotEntry
 
@@ -134,7 +134,8 @@ struct LockLineView: View {
         let name = entry.plan.kind.name
         let status = PlanStatus(entry.figures, now: entry.date)
         guard case let .ready(figures) = status,
-              let window = figures.windows?.first(where: { !ResetCaption.hasReset($0.resetsAt, now: entry.date) })
+              let window = ([figures.usedUp].compactMap(\.self) + (figures.windows ?? []))
+              .first(where: { !ResetCaption.hasReset($0.resetsAt, now: entry.date) })
         else {
             let none = "\(name) · \(status.short)"
             return Wording(full: none, brief: none)

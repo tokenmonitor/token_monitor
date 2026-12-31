@@ -144,6 +144,9 @@ pub struct PlanFigures {
     /// The short window, when the plan has one, then the headline one.
     #[serde(default)]
     pub windows: Vec<WindowFigures>,
+    /// The used-up window that stops the plan, when one is.
+    #[serde(default)]
+    pub used_up: Option<WindowFigures>,
     /// Whether to keep going, for the widget with the mascot.
     #[serde(default)]
     pub advice: Option<Advice>,
@@ -219,6 +222,14 @@ pub struct Advice {
     pub valid_until: Option<i64>,
 }
 
+/// The window that stops a plan: of those used up, the one that resets last.
+fn used_up(limits: &[Limit]) -> Option<&Limit> {
+    limits
+        .iter()
+        .filter(|l| l.used_percent >= 100.0)
+        .max_by_key(|l| l.resets_at)
+}
+
 /// The advice for `state`, or `None` without figures to go on.
 ///
 /// A used-up window means a break until it resets. Otherwise the daily
@@ -230,11 +241,6 @@ pub struct Advice {
 #[must_use]
 pub fn advice(state: &PlanState, today: Option<(Tone, &str)>, tomorrow: i64) -> Option<Advice> {
     let headline = state.headline().filter(|_| state.signed_in && state.on)?;
-    let used_up = state
-        .limits
-        .iter()
-        .filter(|l| l.used_percent >= 100.0)
-        .max_by_key(|l| l.resets_at);
     let fresh_until = state
         .updated_at
         .map(|at| at + ADVICE_SECONDS)
@@ -248,7 +254,7 @@ pub fn advice(state: &PlanState, today: Option<(Tone, &str)>, tomorrow: i64) -> 
         resets_at: None,
         valid_until: fresh_until,
     };
-    Some(match (used_up, today) {
+    Some(match (used_up(&state.limits), today) {
         (Some(full), _) => Advice {
             verdict: Verdict::Stop,
             resets_at: full.resets_at,
@@ -292,6 +298,7 @@ impl From<&PlanState> for PlanFigures {
             resets_at: headline.and_then(|l| l.resets_at),
             updated_at: state.updated_at,
             windows: short.into_iter().chain(headline).map(Into::into).collect(),
+            used_up: used_up(&state.limits).map(Into::into),
             advice: None,
             days: Vec::new(),
             pace: None,
