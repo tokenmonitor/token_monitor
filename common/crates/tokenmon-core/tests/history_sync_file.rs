@@ -3,8 +3,9 @@
 use chrono::{DateTime, NaiveDate, TimeDelta, TimeZone as _, Utc};
 use tokenmon_core::ProviderId;
 use tokenmon_core::history_sync::{
-    HourUsed, MAX_DAYS, MAX_FILE_BYTES, OpenError, ProviderHistory, Reading, SealError, SignInMark,
-    SyncDay, SyncHistory, SyncKey, decode_history, open, seal,
+    HourUsed, MAX_DAYS, MAX_FILE_BYTES, MAX_LABEL_BYTES, MAX_MODEL_PARTS, ModelPart, ModelSplit,
+    OpenError, ProviderHistory, Reading, SealError, SignInMark, Spend, SyncDay, SyncHistory,
+    SyncKey, decode_history, open, seal,
 };
 
 fn now() -> DateTime<Utc> {
@@ -48,6 +49,12 @@ fn history() -> SyncHistory {
                 used: 7.25,
                 hours,
             }],
+            models: ModelSplit::from_weights([("Opus", 3.0), ("Sonnet", 1.0)], true),
+        }],
+        spend: vec![Spend {
+            provider: ProviderId::Claude,
+            usd: 18.4,
+            estimated: true,
         }],
     }
 }
@@ -71,7 +78,7 @@ fn sealing_twice_gives_different_bytes() {
 #[test]
 fn the_file_shows_nothing_in_the_clear() {
     let file = seal(&history(), &key(1)).expect("seals");
-    for word in [&b"claude"[..], b"written_at", b"41.5"] {
+    for word in [&b"claude"[..], b"written_at", b"41.5", b"Sonnet", b"18.4"] {
         assert!(!file.windows(word.len()).any(|w| w == word));
     }
 }
@@ -176,6 +183,70 @@ fn a_history_outside_the_limits_is_refused() {
     assert_eq!(seal(&long, &key(1)), Err(SealError::Invalid));
     long.providers[0].days.truncate(MAX_DAYS);
     assert!(seal(&long, &key(1)).is_ok());
+}
+
+fn part(label: &str, weight: f64) -> ModelPart {
+    ModelPart {
+        label: label.to_owned(),
+        weight,
+    }
+}
+
+/// The file takes a model split only on Claude's history, of one to eight
+/// named families whose shares add up to 1, and one spend row per spender.
+#[test]
+fn a_model_split_or_spend_outside_the_limits_is_refused() {
+    fn parts(h: &mut SyncHistory) -> &mut Vec<ModelPart> {
+        &mut h.providers[0].models.as_mut().expect("a split").parts
+    }
+    let breaks: [fn(&mut SyncHistory); 12] = [
+        |h| h.providers[0].provider = ProviderId::Grok,
+        |h| parts(h).clear(),
+        |h| *parts(h) = (0..9).map(|i| part(&format!("m{i}"), 1.0 / 9.0)).collect(),
+        |h| *parts(h) = vec![part("", 1.0)],
+        |h| *parts(h) = vec![part(&"m".repeat(MAX_LABEL_BYTES + 1), 1.0)],
+        |h| *parts(h) = vec![part("Op\nus", 1.0)],
+        |h| *parts(h) = vec![part("Opus", 0.5), part("Opus", 0.5)],
+        |h| *parts(h) = vec![part("Opus", 0.0), part("Sonnet", 1.0)],
+        |h| *parts(h) = vec![part("Opus", 0.5), part("Sonnet", 0.4)],
+        |h| h.spend[0].usd = -0.01,
+        |h| h.spend.push(h.spend[0]),
+        |h| *parts(h) = vec![part("Opus", 1.5), part("Sonnet", -0.5)],
+    ];
+    for (i, break_it) in breaks.iter().enumerate() {
+        let mut wrong = history();
+        break_it(&mut wrong);
+        assert_eq!(seal(&wrong, &key(1)), Err(SealError::Invalid), "case {i}");
+        let json = serde_json::to_vec(&wrong).expect("json");
+        assert_eq!(decode_history(&json), None, "case {i}");
+    }
+    let mut most = history();
+    *parts(&mut most) = (0..MAX_MODEL_PARTS)
+        .map(|i| part(&format!("m{i}"), 0.125))
+        .collect();
+    parts(&mut most)[0].label = "m".repeat(MAX_LABEL_BYTES);
+    assert!(seal(&most, &key(1)).is_ok());
+}
+
+/// The writer's weights, in any unit, become shares of the biggest eight; what
+/// the file would refuse is left out.
+#[test]
+fn weights_become_shares_that_add_up_to_one() {
+    let many: Vec<_> = (1..=10).map(|i| (format!("m{i}"), f64::from(i))).collect();
+    let split = ModelSplit::from_weights(many, false).expect("a split");
+    assert_eq!(split.parts.len(), MAX_MODEL_PARTS);
+    assert_eq!(split.parts[0].label, "m10");
+    let total: f64 = split.parts.iter().map(|p| p.weight).sum();
+    assert!((total - 1.0).abs() < 1e-12, "{total}");
+    let odd = [
+        ("Opus", 2.0),
+        ("", 1.0),
+        ("Haiku", 0.0),
+        ("Sonnet", f64::NAN),
+    ];
+    let split = ModelSplit::from_weights(odd, true).expect("a split");
+    assert_eq!(split.parts, [part("Opus", 1.0)]);
+    assert_eq!(ModelSplit::from_weights([("Opus", 0.0)], true), None);
 }
 
 /// One account has one code per key, and Grok's address is matched in any case.

@@ -17,7 +17,7 @@ use std::sync::Arc;
 use chrono::NaiveDate;
 
 use super::account::{KeptApart, SameAccountAnswer, Sides, SignInMark, may_join};
-use super::file::{ProviderHistory, Reading, SyncDay};
+use super::file::{ModelSplit, ProviderHistory, Reading, Spend, SyncDay, SyncHistory};
 use super::key::AccountCode;
 use crate::clock::Clock;
 use crate::provider::ProviderId;
@@ -47,6 +47,8 @@ pub struct Merged {
     pub days: BTreeMap<NaiveDate, f64>,
     /// Each day's hours, where any are known.
     pub hours: BTreeMap<NaiveDate, [f64; 24]>,
+    /// The Mac's model split, while the week of its last reading still runs.
+    pub models: Option<ModelSplit>,
 }
 
 /// The Mac's history of a provider joined to the phone's. `phone` is `None`
@@ -88,8 +90,10 @@ pub fn merge(
         mac.last.day_percent,
         window_of(&mac.last),
     );
+    let running = mac.last.resets_at.is_some_and(|at| at > clock.now());
     let mut merged = Merged {
         days: BTreeMap::new(),
+        models: mac.models.clone().filter(|_| running),
         hours: mac_days
             .iter()
             .map(|(d, (_, hours))| (*d, *hours))
@@ -119,6 +123,10 @@ pub fn merge(
         let window = window_of(reading);
         let window = (window.start.is_some() || window.resets_at.is_some()).then_some(window);
         let turned = days.record(reading.day_percent, reading.at, window, period_days);
+        // The split is of the week the Mac read, which this one has followed.
+        if turned != QuotaWindowTransition::None {
+            merged.models = None;
+        }
         let Some(percent) = reading.hour_percent else {
             continue;
         };
@@ -150,6 +158,37 @@ pub fn merge(
             .filter_map(|(key, used)| Some((date_of(key)?, *used))),
     );
     Ok(merged)
+}
+
+/// The rows of the Mac's month spend the phone may show.
+///
+/// There are none once the phone's calendar is in another month than the one
+/// the file was written in. `kept_apart` names the providers whose join was
+/// refused: their rows are left out, and the shared pool's too when Grok's or
+/// Grok Bot's is. A spender without a history is the Mac's to show. With
+/// `own_openrouter` the phone has its own figure for `OpenRouter`, which
+/// stands in for the Mac's.
+pub fn spend_to_show(
+    history: &SyncHistory,
+    kept_apart: &[ProviderId],
+    own_openrouter: bool,
+    clock: &Arc<dyn Clock>,
+) -> Vec<Spend> {
+    let month = |at| day_key(clock.as_ref(), at).get(..7).map(str::to_owned);
+    if month(history.written_at) != month(clock.now()) {
+        return Vec::new();
+    }
+    let apart = |provider| kept_apart.contains(&provider);
+    history
+        .spend
+        .iter()
+        .filter(|row| match row.provider {
+            ProviderId::GrokAll => !apart(ProviderId::Grok) && !apart(ProviderId::Grokbot),
+            ProviderId::OpenRouter => !own_openrouter && !apart(ProviderId::OpenRouter),
+            provider => !apart(provider),
+        })
+        .copied()
+        .collect()
 }
 
 /// The Mac's days and their hours, those after `last` added to it. The Mac's

@@ -203,6 +203,7 @@ async fn the_join_counts_as_the_mac_alone_would() {
                     hours: kept.hours.get(&date).copied().unwrap_or([0.0; 24]),
                 })
                 .collect(),
+            models: None,
         };
         let phone = PhoneHistory {
             account,

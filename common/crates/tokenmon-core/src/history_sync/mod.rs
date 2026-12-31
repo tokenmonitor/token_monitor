@@ -11,8 +11,9 @@ mod merge;
 
 pub use account::{KeptApart, ResetEvidence, SameAccountAnswer, SignInMark, reset_evidence};
 pub use file::{
-    CLOCK_SKEW_SECS, FORMAT_VERSION, HourUsed, MAX_DAYS, MAX_FILE_BYTES, OpenError,
-    ProviderHistory, Reading, SealError, SyncDay, SyncHistory, decode_history, open, seal,
+    CLOCK_SKEW_SECS, FORMAT_VERSION, HourUsed, MAX_DAYS, MAX_FILE_BYTES, MAX_LABEL_BYTES,
+    MAX_MODEL_PARTS, ModelPart, ModelSplit, OpenError, ProviderHistory, Reading, SealError, Spend,
+    SyncDay, SyncHistory, decode_history, open, seal,
 };
 pub use key::{AccountCode, KEY_BYTES, KeyError, SyncKey};
-pub use merge::{Merged, PhoneHistory, merge};
+pub use merge::{Merged, PhoneHistory, merge, spend_to_show};

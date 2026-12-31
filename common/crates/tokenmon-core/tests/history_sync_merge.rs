@@ -7,8 +7,9 @@ use std::sync::Arc;
 
 use chrono::{DateTime, NaiveDate, TimeDelta, TimeZone as _, Utc};
 use tokenmon_core::history_sync::{
-    AccountCode, HourUsed, KeptApart, Merged, PhoneHistory, ProviderHistory, Reading,
-    ResetEvidence, SameAccountAnswer, SignInMark, SyncDay, SyncKey, merge, reset_evidence,
+    AccountCode, HourUsed, KeptApart, Merged, ModelSplit, PhoneHistory, ProviderHistory, Reading,
+    ResetEvidence, SameAccountAnswer, SignInMark, Spend, SyncDay, SyncHistory, SyncKey, merge,
+    reset_evidence, spend_to_show,
 };
 use tokenmon_core::{Clock, ManualClock, ProviderId};
 
@@ -74,6 +75,7 @@ fn mac() -> ProviderHistory {
         last: reading(15, 14, 40.0, 20.0),
         hour_used: None,
         days: vec![sync_day(14, 8.0, 10), sync_day(15, 10.0, 9)],
+        models: None,
     }
 }
 
@@ -308,4 +310,110 @@ fn a_mac_only_provider_keeps_the_macs_days() {
     let merged = merge(&mac(), None, 7, &clock()).expect("nothing to compare");
     assert_eq!(days_of(&merged), [(14, 8.0), (15, 10.0)]);
     assert_eq!(merged.hours.len(), 2);
+}
+
+fn split_mac() -> ProviderHistory {
+    ProviderHistory {
+        models: ModelSplit::from_weights([("Opus", 3.0), ("Sonnet", 1.0)], true),
+        ..mac()
+    }
+}
+
+fn models_after(readings: &[Reading], clock: &Arc<dyn Clock>) -> Option<ModelSplit> {
+    let days = BTreeMap::new();
+    let phone = PhoneHistory {
+        account: account("org"),
+        sign_in: phone_sign_in(),
+        answer: None,
+        days: &days,
+        readings,
+    };
+    let merged = merge(&split_mac(), Some(phone), 7, clock).expect("one account");
+    merged.models
+}
+
+/// The Mac's model split is drawn only while the week it read still runs: not
+/// after its reset time, and not once the phone has seen the week turn.
+#[test]
+fn a_model_split_lasts_as_long_as_the_week_it_was_read_in() {
+    let during: Arc<dyn Clock> = Arc::new(ManualClock::new(at(16, 12)));
+    let after: Arc<dyn Clock> = Arc::new(ManualClock::new(at(17, 10)));
+    let whole = split_mac().models;
+    assert_eq!(models_after(&[reading(16, 8, 45.0, 10.0)], &during), whole);
+    assert_eq!(models_after(&[], &after), None);
+    let early = Reading {
+        resets_at: Some(at(22, 9)),
+        ..reading(16, 9, 2.0, 5.0)
+    };
+    assert_eq!(models_after(&[early], &during), None);
+}
+
+fn spend(provider: ProviderId) -> Spend {
+    Spend {
+        provider,
+        usd: 10.0,
+        estimated: false,
+    }
+}
+
+fn spenders(
+    written_at: DateTime<Utc>,
+    kept_apart: &[ProviderId],
+    own_openrouter: bool,
+    clock: &Arc<dyn Clock>,
+) -> Vec<ProviderId> {
+    let history = SyncHistory {
+        written_at,
+        providers: Vec::new(),
+        spend: [
+            ProviderId::Claude,
+            ProviderId::GrokAll,
+            ProviderId::OpenCode,
+            ProviderId::OpenRouter,
+        ]
+        .map(spend)
+        .to_vec(),
+    };
+    spend_to_show(&history, kept_apart, own_openrouter, clock)
+        .iter()
+        .map(|row| row.provider)
+        .collect()
+}
+
+/// A kept-apart provider's spend is left out, and the shared pool's when
+/// either of its readers is. The rest are the Mac's to show, but for
+/// `OpenRouter` where the phone has its own figure.
+#[test]
+fn spend_follows_the_join() {
+    let all = [
+        ProviderId::Claude,
+        ProviderId::GrokAll,
+        ProviderId::OpenCode,
+        ProviderId::OpenRouter,
+    ];
+    let shown = |apart: &[ProviderId], own| spenders(at(20, 11), apart, own, &clock());
+    assert_eq!(shown(&[], false), all);
+    assert_eq!(shown(&[ProviderId::Claude], false), all[1..]);
+    for reader in [ProviderId::Grok, ProviderId::Grokbot] {
+        assert_eq!(shown(&[reader], false), [all[0], all[2], all[3]]);
+    }
+    assert_eq!(shown(&[], true), all[..3]);
+}
+
+/// The month is the phone's for both times: a file written late on the 31st is
+/// still July's where the phone is, or already August's.
+#[test]
+fn spend_of_another_month_is_not_shown() {
+    let written = Utc
+        .with_ymd_and_hms(2026, 7, 31, 23, 50, 0)
+        .single()
+        .expect("a real instant");
+    let now = written + TimeDelta::minutes(20);
+    let count = |hours| {
+        let clock = common::offset_clock(now, hours) as Arc<dyn Clock>;
+        spenders(written, &[], false, &clock).len()
+    };
+    assert_eq!(count(0), 0, "written in July, read in August");
+    assert_eq!(count(-7), 4, "both in July");
+    assert_eq!(count(1), 4, "both in August");
 }

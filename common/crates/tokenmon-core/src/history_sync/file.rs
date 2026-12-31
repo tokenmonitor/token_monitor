@@ -21,6 +21,12 @@ pub const MAX_FILE_BYTES: usize = 1024 * 1024;
 pub const MAX_DAYS: usize = 30;
 /// How far ahead of the reader's clock a file may claim to be written.
 pub const CLOCK_SKEW_SECS: i64 = 10 * 60;
+/// The most parts a model split carries.
+pub const MAX_MODEL_PARTS: usize = 8;
+/// The longest label of a part of a model split, in bytes.
+pub const MAX_LABEL_BYTES: usize = 32;
+/// How far the weights of a split may be from adding up to 1.
+const WEIGHT_TOLERANCE: f64 = 0.001;
 
 const MAGIC: &[u8; 6] = b"TMSYNC";
 const HEADER_BYTES: usize = MAGIC.len() + 1 + 8;
@@ -63,6 +69,92 @@ pub struct HourUsed {
     pub used: f64,
 }
 
+/// One model family's part of a week.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ModelPart {
+    /// The family, as the Mac's card names it (`Opus`).
+    pub label: String,
+    /// Its share of the week's use, above 0 and at most 1.
+    pub weight: f64,
+}
+
+/// How Claude's week divides between model families. It carries shares only,
+/// never the tokens or dollars they were worked out from.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ModelSplit {
+    /// The shares are estimates, to be marked so.
+    pub estimated: bool,
+    /// The families, at most [`MAX_MODEL_PARTS`], adding up to 1.
+    pub parts: Vec<ModelPart>,
+}
+
+impl ModelSplit {
+    /// The split of these weights, given in any one unit: the biggest
+    /// [`MAX_MODEL_PARTS`], scaled to add up to 1. Weights that are not above
+    /// zero are left out, as are labels a file does not take. `None` when
+    /// nothing is left. Each label is to be given once.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use tokenmon_core::history_sync::ModelSplit;
+    ///
+    /// let weights = [("Sonnet", 1.0), ("Opus", 3.0)];
+    /// let split = ModelSplit::from_weights(weights, true).expect("a split");
+    /// assert_eq!(split.parts[0].label, "Opus");
+    /// assert_eq!(split.parts[0].weight, 0.75);
+    /// ```
+    pub fn from_weights<L: Into<String>>(
+        weights: impl IntoIterator<Item = (L, f64)>,
+        estimated: bool,
+    ) -> Option<Self> {
+        let mut parts: Vec<ModelPart> = weights
+            .into_iter()
+            .map(|(label, weight)| ModelPart {
+                label: label.into(),
+                weight,
+            })
+            .filter(|p| p.weight.is_finite() && p.weight > 0.0 && is_label(&p.label))
+            .collect();
+        parts.sort_by(|a, b| b.weight.total_cmp(&a.weight));
+        parts.truncate(MAX_MODEL_PARTS);
+        let total: f64 = parts.iter().map(|p| p.weight).sum();
+        for part in &mut parts {
+            part.weight /= total;
+        }
+        let split = Self { estimated, parts };
+        split.within_limits().then_some(split)
+    }
+
+    fn within_limits(&self) -> bool {
+        let mut labels = BTreeSet::new();
+        let total: f64 = self.parts.iter().map(|p| p.weight).sum();
+        (1..=MAX_MODEL_PARTS).contains(&self.parts.len())
+            && (total - 1.0).abs() <= WEIGHT_TOLERANCE
+            && self.parts.iter().all(|p| {
+                is_label(&p.label)
+                    && labels.insert(p.label.as_str())
+                    && p.weight > 0.0
+                    && p.weight <= 1.0
+            })
+    }
+}
+
+fn is_label(label: &str) -> bool {
+    (1..=MAX_LABEL_BYTES).contains(&label.len()) && !label.chars().any(char::is_control)
+}
+
+/// What one row of the Mac's "Top providers this month" says.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct Spend {
+    /// The provider.
+    pub provider: ProviderId,
+    /// US dollars.
+    pub usd: f64,
+    /// Priced from token counts rather than billed.
+    pub estimated: bool,
+}
+
 /// What the Mac knows of one provider.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ProviderHistory {
@@ -80,6 +172,8 @@ pub struct ProviderHistory {
     pub hour_used: Option<HourUsed>,
     /// The days, at most [`MAX_DAYS`].
     pub days: Vec<SyncDay>,
+    /// The week's split between model families. Claude's only.
+    pub models: Option<ModelSplit>,
 }
 
 /// The whole of a file.
@@ -89,6 +183,9 @@ pub struct SyncHistory {
     pub written_at: DateTime<Utc>,
     /// One entry per provider.
     pub providers: Vec<ProviderHistory>,
+    /// The month's spend, at most one row per provider. A spender need not
+    /// have a history above.
+    pub spend: Vec<Spend>,
 }
 
 /// Why a history could not be sealed.
@@ -139,7 +236,11 @@ pub enum OpenError {
 ///
 /// let key = SyncKey::generate().expect("random bytes");
 /// let now = Utc.with_ymd_and_hms(2026, 7, 15, 12, 0, 0).unwrap();
-/// let history = SyncHistory { written_at: now, providers: Vec::new() };
+/// let history = SyncHistory {
+///     written_at: now,
+///     providers: Vec::new(),
+///     spend: Vec::new(),
+/// };
 /// let file = seal(&history, &key)?;
 /// assert_eq!(open(&file, &key, now, None), Ok(history));
 /// # Ok::<(), tokenmon_core::history_sync::SealError>(())
@@ -218,12 +319,13 @@ pub fn decode_history(json: &[u8]) -> Option<SyncHistory> {
     within_limits(&history).then_some(history)
 }
 
-/// One entry per provider, at most [`MAX_DAYS`] different days in each, and no
-/// percentage below zero or not a number.
+/// One entry per provider, at most [`MAX_DAYS`] different days in each, a
+/// model split only on Claude's, one spend row per spender, and no figure
+/// below zero or not a number.
 fn within_limits(history: &SyncHistory) -> bool {
     let counts = |v: f64| v.is_finite() && v >= 0.0;
     let mut providers = BTreeSet::new();
-    history.providers.iter().all(|p| {
+    let providers_fit = history.providers.iter().all(|p| {
         let mut dates = BTreeSet::new();
         providers.insert(p.provider)
             && p.days.len() <= MAX_DAYS
@@ -233,7 +335,16 @@ fn within_limits(history: &SyncHistory) -> bool {
             && p.days.iter().all(|d| {
                 dates.insert(d.date) && counts(d.used) && d.hours.iter().all(|&h| counts(h))
             })
-    })
+            && p.models
+                .as_ref()
+                .is_none_or(|m| p.provider == ProviderId::Claude && m.within_limits())
+    });
+    let mut spenders = BTreeSet::new();
+    providers_fit
+        && history
+            .spend
+            .iter()
+            .all(|s| spenders.insert(s.provider) && counts(s.usd))
 }
 
 fn header(version: u8, key: &SyncKey) -> [u8; HEADER_BYTES] {

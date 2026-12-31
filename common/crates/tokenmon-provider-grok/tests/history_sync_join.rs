@@ -111,6 +111,7 @@ fn joined(all: &[Read], seen: usize) -> Merged {
                 hours: kept.hours.get(&date).copied().unwrap_or([0.0; 24]),
             })
             .collect(),
+        models: None,
     };
     let log: Vec<Reading> = all.iter().map(reading).collect();
     let phone = PhoneHistory {

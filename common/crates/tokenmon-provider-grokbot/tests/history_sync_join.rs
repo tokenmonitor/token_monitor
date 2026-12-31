@@ -159,6 +159,7 @@ fn joins_at_every_cut(all: &[GrokbotSnapshot]) {
                     hours: kept.hours.get(&date).copied().unwrap_or([0.0; 24]),
                 })
                 .collect(),
+            models: None,
         };
         let later: Vec<Reading> = all[cut..].iter().map(reading).collect();
         let phone = PhoneHistory {

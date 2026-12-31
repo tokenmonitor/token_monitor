@@ -11,7 +11,7 @@ use std::sync::Arc;
 use chrono::{TimeZone as _, Utc};
 use libfuzzer_sys::fuzz_target;
 use tokenmon_core::history_sync::{
-    PhoneHistory, SameAccountAnswer, SyncKey, decode_history, merge, open, seal,
+    PhoneHistory, SameAccountAnswer, SyncKey, decode_history, merge, open, seal, spend_to_show,
 };
 use tokenmon_core::{Clock, ManualClock};
 
@@ -48,4 +48,8 @@ fuzz_target!(|data: &[u8]| {
         let _ = merge(mac, Some(phone), 7, &clock);
         let _ = merge(mac, None, 7, &clock);
     }
+    let apart: Vec<_> = history.providers.iter().map(|p| p.provider).collect();
+    let _ = spend_to_show(&history, &apart, true, &clock);
+    let shown = spend_to_show(&history, &[], false, &clock);
+    assert!(shown.len() <= history.spend.len());
 });
