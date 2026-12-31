@@ -7,10 +7,16 @@ struct ComingReset {
     let window: String
     let at: Int64
 
-    /// Every window of the plans shown that has not reset by `now`, soonest
+    /// Every window of the providers shown that has not reset by `now`, soonest
     /// first.
     static func list(_ snapshot: SharedSnapshot?, now: Date) -> [ComingReset] {
-        (snapshot?.plans ?? [])
+        let keys = (snapshot?.cards ?? []).compactMap { card -> ComingReset? in
+            guard let plan = PlanKind(rawValue: card.provider), let window = card.window,
+                  let at = card.resetsAt, !ResetCaption.hasReset(at, now: now)
+            else { return nil }
+            return ComingReset(plan: plan, window: window, at: at)
+        }
+        let plans = (snapshot?.plans ?? [])
             .filter { $0.signedIn && $0.off != true }
             .flatMap { figures -> [ComingReset] in
                 guard let plan = PlanKind(rawValue: figures.plan) else { return [] }
@@ -19,7 +25,7 @@ struct ComingReset {
                     return ComingReset(plan: plan, window: window.name, at: at)
                 }
             }
-            .sorted { $0.at < $1.at }
+        return (plans + keys).sorted { $0.at < $1.at }
     }
 }
 
