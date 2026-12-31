@@ -21,43 +21,13 @@ struct WeekView: View {
                 }
             }
             if case let .ready(figures) = status, let days = figures.days, !days.isEmpty {
-                HStack(alignment: .bottom, spacing: 6) {
-                    ForEach(days, id: \.weekday) { day in
-                        column(day)
-                    }
-                }
+                DayColumns(days: days, accent: entry.plan.kind.barColor)
             } else {
                 WidgetMessage(text: status.message.isEmpty ? PlanStatus.noData.message : status.message)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
         .widgetCard(light: entry.light)
-    }
-
-    private func column(_ day: SharedSnapshot.Day) -> some View {
-        VStack(spacing: 3) {
-            Text(day.used ?? " ")
-                .font(.system(size: 10, weight: .semibold))
-                .monospacedDigit()
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .foregroundStyle(day.future ? .tertiary : .primary)
-            GeometryReader { geometry in
-                ZStack(alignment: .bottom) {
-                    DayStem.shape.fill(Theme.track)
-                    if day.used != nil, day.fill > 0 {
-                        DayStem.shape
-                            .fill(entry.plan.kind.barColor)
-                            .frame(height: max(geometry.size.height * min(day.fill, 1), DayStem.least))
-                    }
-                }
-            }
-            .frame(width: DayStem.width)
-            Text(day.weekday)
-                .font(.system(size: 10, weight: .semibold))
-                .foregroundStyle(day.future ? .tertiary : .secondary)
-        }
-        .frame(maxWidth: .infinity)
     }
 }
 
