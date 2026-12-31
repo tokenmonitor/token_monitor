@@ -40,6 +40,9 @@ struct SharedSnapshot: Decodable {
         /// Fill of the bar, from 0 to 1.
         let fraction: Double
         let resetsAt: Int64?
+        /// Money left as text, for a provider that sells credit.
+        let left: String?
+        let updatedAt: Int64?
     }
 
     /// One day of a plan's week.

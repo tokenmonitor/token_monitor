@@ -548,21 +548,27 @@ impl TokenMon {
         let tomorrow = calendar
             .start_of_day(calendar.start_of_day(now) + TimeDelta::hours(36))
             .timestamp();
-        let signed_in = |source| match source {
-            Source::OpenRouter => true,
-            Source::Plan { plan } => plans.iter().any(|s| s.plan == plan && s.signed_in),
-        };
         let cards = self
             .overview()
             .cards
             .into_iter()
-            .filter(|card| signed_in(card.source))
-            .map(|card| CardFigures {
-                provider: card.source.provider().as_str().to_owned(),
-                title: card.title,
-                used: card.used_text,
-                fraction: card.fraction,
-                resets_at: card.resets_at,
+            .filter_map(|card| {
+                let (left, updated_at) = match card.source {
+                    Source::OpenRouter => (self.openrouter.left(), self.openrouter.updated_at()),
+                    Source::Plan { plan } => {
+                        let state = plans.iter().find(|s| s.plan == plan && s.signed_in)?;
+                        (None, state.updated_at)
+                    }
+                };
+                Some(CardFigures {
+                    provider: card.source.provider().as_str().to_owned(),
+                    title: card.title,
+                    used: card.used_text,
+                    fraction: card.fraction,
+                    resets_at: card.resets_at,
+                    left,
+                    updated_at,
+                })
             })
             .collect();
         snapshot::write(&self.widget_dir, plans, cards, |state| {

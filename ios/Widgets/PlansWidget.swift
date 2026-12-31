@@ -1,10 +1,12 @@
 import SwiftUI
 import WidgetKit
 
-/// One line for a provider: mark, name, bar and share used.
+/// One line for a provider: mark, name, bar and share used, and on the large
+/// widget what is left of its money or the day it resets.
 struct CardRow: View {
     let card: SharedSnapshot.Card
     let now: Date
+    var detailed = false
 
     var body: some View {
         if let plan = PlanKind(rawValue: card.provider) {
@@ -23,8 +25,20 @@ struct CardRow: View {
                     .monospacedDigit()
                     .lineLimit(1)
                     .frame(width: 40, alignment: .trailing)
+                if detailed {
+                    Text(ended ? "" : detail)
+                        .font(.system(size: 12))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(width: 46, alignment: .trailing)
+                }
             }
         }
+    }
+
+    private var detail: String {
+        card.left ?? card.resetsAt.map { ResetCaption.shortDay($0, now: now) } ?? ""
     }
 }
 

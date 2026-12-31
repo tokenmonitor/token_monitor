@@ -39,6 +39,12 @@ pub struct CardFigures {
     /// When the figures end, as Unix seconds.
     #[serde(default)]
     pub resets_at: Option<i64>,
+    /// Money left as text, for a provider that sells credit.
+    #[serde(default)]
+    pub left: Option<String>,
+    /// When the figures were read, as Unix seconds.
+    #[serde(default)]
+    pub updated_at: Option<i64>,
 }
 
 /// One day of a plan's week.

@@ -13,6 +13,7 @@ use tokenmon_core::{
 use tokenmon_platform::secrets::{SecretRoutingCredentialStore, Vault};
 use tokenmon_provider_openrouter::{ClientFactory, OpenRouterAuthSession, OpenRouterUsagePoller};
 use tokenmon_viewmodel::panels::common::{PanelContext, ProviderStatus};
+use tokenmon_viewmodel::panels::format::usd;
 use tokenmon_viewmodel::panels::insights::ResetInput;
 use tokenmon_viewmodel::panels::opencode_openrouter::{
     OpenRouterInput, OpenRouterSnapshotInput, build_openrouter,
@@ -167,6 +168,16 @@ impl OpenRouter {
         })
     }
 
+    /// The credit left, as text, once a key with a budget has been read.
+    pub(crate) fn left(&self) -> Option<String> {
+        self.poller.snapshot()?.remaining_usd.map(usd)
+    }
+
+    /// When the figures were read, as Unix seconds.
+    pub(crate) fn updated_at(&self) -> Option<i64> {
+        self.poller.last_refreshed_at().map(|at| at.timestamp())
+    }
+
     /// The key limit's reset, under the window the desktop lists it in.
     pub(crate) fn reset(&self) -> Option<ResetInput> {
         let snapshot = self.poller.snapshot()?;
@@ -215,7 +226,7 @@ impl OpenRouter {
             needs_key: vm.key_entry.is_some(),
             message: vm.panel.message,
             meta: vm.panel.header.meta,
-            updated_at: self.poller.last_refreshed_at().map(|at| at.timestamp()),
+            updated_at: self.updated_at(),
             title: ProviderId::OpenRouter.display_name().to_owned(),
             ..OpenRouterPage::default()
         };

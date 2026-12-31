@@ -76,6 +76,8 @@ fn the_snapshot_keeps_the_names_the_widget_reads() {
         used: Some("62%".to_owned()),
         fraction: 0.62,
         resets_at: Some(2),
+        left: None,
+        updated_at: Some(1),
     };
     snapshot::write(folder.path(), &states, vec![card], extras).expect("writable");
     let text = std::fs::read_to_string(folder.path().join(FILE_NAME)).expect("readable");
@@ -87,7 +89,7 @@ fn the_snapshot_keeps_the_names_the_widget_reads() {
     assert_eq!(
         text,
         format!(
-            r#"{{"plans":[{},{},{}],"cards":[{{"provider":"claude","title":"Claude","used":"62%","fraction":0.62,"resets_at":2}}]}}"#,
+            r#"{{"plans":[{},{},{}],"cards":[{{"provider":"claude","title":"Claude","used":"62%","fraction":0.62,"resets_at":2,"left":null,"updated_at":1}}]}}"#,
             entry("claude"),
             entry("chatgpt"),
             entry("grok")
@@ -246,6 +248,13 @@ async fn a_refresh_writes_the_cards_and_the_week() {
     let listed: Vec<&str> = written.cards.iter().map(|c| c.provider.as_str()).collect();
     assert_eq!(listed, ["claude", "openrouter"]);
     assert!(written.cards[0].used.is_some());
+    assert!(
+        written.cards[1]
+            .left
+            .as_deref()
+            .is_some_and(|l| l.starts_with('$'))
+    );
+    assert!(written.cards.iter().all(|c| c.updated_at.is_some()));
     assert_eq!(written.plans[0].days.len(), 7);
     assert_eq!(written.plans[1].days, []);
     drop(app);

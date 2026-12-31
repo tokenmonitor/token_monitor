@@ -10,5 +10,6 @@ struct TokenMonWidgets: WidgetBundle {
         MascotWidget()
         PlansWidget()
         WeekWidget()
+        EverythingWidget()
     }
 }

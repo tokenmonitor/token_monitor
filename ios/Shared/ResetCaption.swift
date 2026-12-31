@@ -34,6 +34,15 @@ enum ResetCaption {
         return "Resets \(moment.formatted(.dateTime.weekday(.abbreviated)))"
     }
 
+    /// The day alone: a weekday within a week, else the date.
+    static func shortDay(_ seconds: Int64, now: Date) -> String {
+        let moment = date(seconds)
+        if moment.timeIntervalSince(now) < 7 * 24 * 60 * 60 {
+            return moment.formatted(.dateTime.weekday(.abbreviated))
+        }
+        return moment.formatted(.dateTime.month(.abbreviated).day())
+    }
+
     /// The clock time today, else with the day.
     static func time(_ seconds: Int64, now: Date) -> String {
         let moment = date(seconds)
