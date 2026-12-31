@@ -20,7 +20,7 @@ use tokenmon_provider_opencode::poller::OpenCodeUsagePoller;
 use tokenmon_provider_opencode::snapshot::{OpenCodeSnapshot, WindowKind};
 use tokenmon_provider_openrouter::{OpenRouterSnapshot, OpenRouterUsagePoller};
 use tokenmon_ui::panels::insights::{
-    ResetInput, ResetWindow, SHORT_WINDOW_SECONDS, SpendInput, SplitInput, SplitPart,
+    ResetInput, ResetWindow, SHORT_WINDOW_SECONDS, SpendInput, SplitInput, SplitPart, pool_split,
 };
 use tokenmon_ui::panels::overview::{CardDetail, CardGroup};
 use tokenmon_viewmodel::panels::providers::reset_window;
@@ -124,28 +124,8 @@ pub fn pool_values(
     resets_at: Option<DateTime<Utc>>,
     cursor: Option<&CursorSnapshot>,
 ) -> ProviderInsight {
-    // Product order, as on the combined tab.
-    let mut shares = shares.unwrap_or_default();
-    shares.sort_by_key(|s| s.product);
-    let parts: Vec<SplitPart> = shares
-        .into_iter()
-        .filter(|s| s.percent > 0.0)
-        .map(|s| SplitPart {
-            label: s.product.label().to_owned(),
-            weight: s.percent,
-            color: Some(s.product.color()),
-        })
-        .collect();
     ProviderInsight {
-        detail: if parts.is_empty() {
-            CardDetail::Single
-        } else {
-            CardDetail::Split(SplitInput {
-                parts,
-                estimated: false,
-                of_pool: true,
-            })
-        },
+        detail: pool_split(shares).map_or(CardDetail::Single, CardDetail::Split),
         spend: cursor
             .and_then(CursorSnapshot::all_cost_stats)
             .map(|c| SpendInput {

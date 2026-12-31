@@ -3,6 +3,7 @@
 
 use chrono::{DateTime, Utc};
 use tokenmon_core::{ProviderId, Srgb, tr, tr_noop};
+use tokenmon_provider_grok::shared_pool::PoolShare;
 
 use super::common::{PanelContext, geometry};
 use super::format;
@@ -36,6 +37,27 @@ pub struct SplitInput {
     /// them, and are shown as they are. Otherwise they share out the used
     /// percent.
     pub of_pool: bool,
+}
+
+/// The split of a shared pool's card: each product that was used, in product
+/// order, with its share of the whole limit. `None` without one.
+pub fn pool_split(shares: Option<Vec<PoolShare>>) -> Option<SplitInput> {
+    let mut shares = shares.unwrap_or_default();
+    shares.sort_by_key(|s| s.product);
+    let parts: Vec<SplitPart> = shares
+        .into_iter()
+        .filter(|s| s.percent > 0.0)
+        .map(|s| SplitPart {
+            label: s.product.label().to_owned(),
+            weight: s.percent,
+            color: Some(s.product.color()),
+        })
+        .collect();
+    (!parts.is_empty()).then_some(SplitInput {
+        parts,
+        estimated: false,
+        of_pool: true,
+    })
 }
 
 /// The bar and legend of a split card, or `None` when nothing was used or
