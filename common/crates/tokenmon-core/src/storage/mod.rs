@@ -30,6 +30,7 @@ mod quota;
 mod string_store;
 
 pub use atomic::write_atomic;
+pub(crate) use calendar::local_hour;
 pub use calendar::{
     APPLE_EPOCH_UNIX_SECS, add_days_to_key, day_key, from_apple_seconds,
     key_for_stored_start_of_day, start_of_day, to_apple_seconds,

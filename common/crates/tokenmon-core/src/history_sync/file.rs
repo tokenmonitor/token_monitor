@@ -61,6 +61,10 @@ pub struct ProviderHistory {
     pub account: Option<AccountCode>,
     /// The last reading behind the days.
     pub last: Reading,
+    /// What the Mac's count holds for the hour of that reading. Its history
+    /// keeps each hour's highest figure, which after a rollover in the hour
+    /// is more than the count goes on from.
+    pub hour_used: Option<f64>,
     /// The days, at most [`MAX_DAYS`].
     pub days: Vec<SyncDay>,
 }
@@ -212,6 +216,7 @@ fn within_limits(history: &SyncHistory) -> bool {
             && p.days.len() <= MAX_DAYS
             && counts(p.last.day_percent)
             && p.last.hour_percent.is_none_or(counts)
+            && p.hour_used.is_none_or(counts)
             && p.days.iter().all(|d| {
                 dates.insert(d.date) && counts(d.used) && d.hours.iter().all(|&h| counts(h))
             })

@@ -16,6 +16,7 @@ use crate::clock::Clock;
 use crate::provider::ProviderId;
 use crate::storage::{
     DailyQuotaDeltaStore, HourlyDeltaActivityStore, QuotaWindow, QuotaWindowTransition, day_key,
+    local_hour,
 };
 
 /// What the phone holds of a provider it is signed in to.
@@ -91,9 +92,13 @@ pub fn merge(
             .map(|(d, (_, hours))| (*d, *hours))
             .collect(),
     };
-    let weights = last_date
+    let mut weights = last_date
         .and_then(|date| merged.hours.get(&date).copied())
         .unwrap_or([0.0; 24]);
+    // The count goes on from what it held, not from the history's highest.
+    if let Some(used) = mac.hour_used {
+        weights[local_hour(clock.as_ref(), mac.last.at)] = used;
+    }
     let mut hours = HourlyDeltaActivityStore::seeded(
         Arc::clone(clock),
         last_key,

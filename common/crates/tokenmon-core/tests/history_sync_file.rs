@@ -32,6 +32,7 @@ fn history() -> SyncHistory {
                 window_starts_at: None,
                 hour_percent: Some(12.0),
             },
+            hour_used: Some(4.5),
             days: vec![SyncDay {
                 date: NaiveDate::from_ymd_opt(2026, 7, 15).expect("a real date"),
                 used: 7.25,

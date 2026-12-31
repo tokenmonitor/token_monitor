@@ -60,6 +60,7 @@ fn mac() -> ProviderHistory {
         provider: ProviderId::Claude,
         account: account("org"),
         last: reading(15, 14, 40.0, 20.0),
+        hour_used: None,
         days: vec![sync_day(14, 8.0, 10), sync_day(15, 10.0, 9)],
     }
 }

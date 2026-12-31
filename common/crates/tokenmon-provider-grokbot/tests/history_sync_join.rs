@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use chrono::{DateTime, NaiveDate, TimeZone as _, Utc};
+use chrono::{DateTime, NaiveDate, TimeZone as _, Timelike as _, Utc};
 use tokenmon_core::history_sync::{
     Merged, PhoneHistory, ProviderHistory, Reading, SyncDay, SyncKey, merge,
 };
@@ -59,7 +59,7 @@ fn readings() -> Vec<GrokbotSnapshot> {
 
 /// What the Mac keeps after reading `taken`: the days of its own store and
 /// each day's hours at their highest, as its 30-day history does.
-fn mac_keeps(taken: &[GrokbotSnapshot]) -> Merged {
+fn mac_keeps(taken: &[GrokbotSnapshot]) -> (Merged, Option<f64>) {
     let clock = Arc::new(ManualClock::new(at(10, 9)));
     let backing: Arc<dyn TextStore> = Arc::new(InMemoryStringStore::default());
     let mut mac = GrokbotPublisher::new(&backing, clock.clone() as Arc<dyn Clock>);
@@ -81,7 +81,10 @@ fn mac_keeps(taken: &[GrokbotSnapshot]) -> Merged {
         .iter()
         .map(|(key, used)| (key.parse().expect("a day key"), *used))
         .collect();
-    kept
+    let hour_used = taken
+        .last()
+        .map(|last| mac.hourly().hour_weights()[last.fetched_at.hour() as usize]);
+    (kept, hour_used)
 }
 
 fn reading(s: &GrokbotSnapshot) -> Reading {
@@ -98,20 +101,50 @@ fn reading(s: &GrokbotSnapshot) -> Reading {
 /// are the ones a Mac that never slept would have kept.
 #[test]
 fn the_join_counts_as_the_mac_alone_would() {
-    let all = readings();
-    let whole = mac_keeps(&all);
+    joins_at_every_cut(&readings());
+}
+
+/// The same when the Mac stops in the very hour of a rollover, where the
+/// history still shows the old window's use and the Mac's count does not.
+#[test]
+fn a_stop_in_the_rollover_hour_counts_the_old_window_once() {
+    // The first window resets at half past nine.
+    let half = chrono::TimeDelta::minutes(30);
+    let old = |read: (u32, u32), minutes, used| GrokbotSnapshot {
+        fetched_at: at(read.0, read.1) + chrono::TimeDelta::minutes(minutes),
+        period_start: Some(at(10, 9) + half),
+        resets_at: Some(at(17, 9) + half),
+        ..snapshot(read, used, (10, 9))
+    };
+    let new = |minutes, used| GrokbotSnapshot {
+        fetched_at: at(17, 9) + chrono::TimeDelta::minutes(minutes),
+        period_start: Some(at(17, 9) + half),
+        resets_at: Some(at(24, 9) + half),
+        ..snapshot((17, 9), used, (17, 9))
+    };
+    joins_at_every_cut(&[
+        old((17, 7), 0, 45.0),
+        old((17, 9), 10, 50.0),
+        new(40, 4.0),
+        new(50, 9.0),
+    ]);
+}
+
+fn joins_at_every_cut(all: &[GrokbotSnapshot]) {
+    let (whole, _) = mac_keeps(all);
     let account = SyncKey::from_bytes(&[1; 32])
         .expect("32 bytes")
         .account_code(ProviderId::Grokbot, "a@example.com");
     let clock: Arc<dyn Clock> = Arc::new(ManualClock::new(at(27, 0)));
     for cut in 1..=all.len() {
-        let kept = mac_keeps(&all[..cut]);
+        let (kept, hour_used) = mac_keeps(&all[..cut]);
         let dates: std::collections::BTreeSet<NaiveDate> =
             kept.days.keys().chain(kept.hours.keys()).copied().collect();
         let mac = ProviderHistory {
             provider: ProviderId::Grokbot,
             account,
             last: reading(&all[cut - 1]),
+            hour_used,
             days: dates
                 .into_iter()
                 .map(|date| SyncDay {
