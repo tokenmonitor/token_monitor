@@ -87,6 +87,7 @@ bytes = "1.12"
 getrandom = "0.3"
 rust_decimal = { version = "1", default-features = false, features = ["std"] }
 sha2 = "0.10"
+aws-lc-rs = { version = "1.19", default-features = false, features = ["aws-lc-sys"] }
 zip = { version = "9", default-features = false, features = ["deflate"] }
 rusqlite = { version = "0.41", features = ["bundled"] }
 slint = { version = "1.18", default-features = false }
