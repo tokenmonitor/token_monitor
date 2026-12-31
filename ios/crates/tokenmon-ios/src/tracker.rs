@@ -1,10 +1,11 @@
 //! The app's sessions and pollers, built as the desktop apps build them.
 
+use std::collections::BTreeSet;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, PoisonError};
 
-use chrono::{DateTime, TimeDelta};
+use chrono::{DateTime, NaiveDate, TimeDelta};
 use tokenmon_core::alerts::{RecordingNotifier, ThresholdNotifier};
 use tokenmon_core::net::ProviderHttp;
 use tokenmon_core::settings::{AppSettings, SettingsFile, THRESHOLD_RANGE};
@@ -541,6 +542,22 @@ impl TokenMon {
         }
     }
 
+    /// The days `plan`'s own history has a reading for. Grok's keeps them
+    /// longer than the list of days read does. Claude's and ChatGPT's keep
+    /// only totals, and a day with a total is drawn without one.
+    fn history_days(&self, plan: Plan, calendar: &Calendar<'_>) -> BTreeSet<NaiveDate> {
+        match plan {
+            Plan::Grok => self.grok.with_history(|history| {
+                history
+                    .recent()
+                    .iter()
+                    .map(|row| calendar.date_of(row.fetched_at))
+                    .collect()
+            }),
+            Plan::Claude | Plan::ChatGpt => BTreeSet::new(),
+        }
+    }
+
     /// What the widgets show: the plans, the All page's cards and each plan's
     /// week and advice.
     fn write_snapshot(&self, plans: &[PlanState]) -> io::Result<()> {
@@ -751,8 +768,9 @@ impl TokenMon {
             calendar: Calendar::local(self.clock.as_ref()),
         };
         let vm = build_daily_budget(&input, &panel)?;
+        let kept = self.history_days(plan, &panel.calendar);
         Some(chart::chart(&input, vm, |day| {
-            self.readings.was_read(plan, day)
+            self.readings.was_read(plan, day) || kept.contains(&day)
         }))
     }
 

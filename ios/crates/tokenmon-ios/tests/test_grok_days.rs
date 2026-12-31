@@ -22,7 +22,8 @@ fn at(day: u32) -> DateTime<Utc> {
         .expect("a valid date")
 }
 
-/// A Grok week that resets on Saturday 14 March, with the use the test sets.
+/// Grok weeks that reset on Saturdays, the first on 14 March, with the use the
+/// test sets.
 struct Weekly {
     used: Mutex<f64>,
     clock: Arc<ManualClock>,
@@ -36,9 +37,13 @@ impl GrokFetch for Weekly {
     ) -> BoxFuture<'_, Result<WeeklyUsageSnapshot, ProviderError>> {
         let used = *self.used.lock().expect("no test panics holding it");
         let now = self.clock.now();
+        let mut resets_at = at(14);
+        while resets_at <= now {
+            resets_at += TimeDelta::days(7);
+        }
         Box::pin(async move {
             let mut snapshot = WeeklyUsageSnapshot::new(now, used);
-            snapshot.resets_at = Some(at(14));
+            snapshot.resets_at = Some(resets_at);
             Ok(snapshot)
         })
     }
@@ -121,6 +126,37 @@ async fn a_restarted_app_finds_the_history() {
         .map(|row| row.used_percent)
         .collect();
     assert_eq!(used, [29.0, 34.0]);
+}
+
+/// A day with a reading in the history keeps its figure after the list of days
+/// read has dropped it, 41 days on; a day nobody read stays blank.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_day_in_the_history_is_not_blank() {
+    let phone = Phone::new();
+    let clock = Arc::new(ManualClock::new(at(10)));
+    let grok = Arc::new(Weekly {
+        used: Mutex::new(0.0),
+        clock: Arc::clone(&clock),
+    });
+    let app = phone.open_at(
+        &(Arc::clone(&clock) as Arc<dyn Clock>),
+        Fetchers {
+            grok: Arc::clone(&grok) as Arc<dyn GrokFetch>,
+            ..fetchers()
+        },
+    );
+    sign_in(&app.sign_in(Plan::Grok), Plan::Grok);
+    read(&app, &grok, 29.0).await;
+    clock.set(at(11));
+    read(&app, &grok, 29.0).await;
+    clock.set(at(11) + TimeDelta::days(41));
+    read(&app, &grok, 5.0).await;
+
+    let march = app.daily_chart(Plan::Grok, -6).expect("a chart");
+    let (monday, wednesday) = (&march.columns[2], &march.columns[4]);
+    assert_eq!(wednesday.title, "Wednesday, Mar 11");
+    assert_eq!(wednesday.used.as_deref(), Some("0%"));
+    assert_eq!(monday.used, None);
 }
 
 /// Clearing Grok's counts, as a change of account does, forgets the days too.
