@@ -2,7 +2,7 @@
 
 mod common;
 
-use common::{Phone, SECRET, sign_in, state_of};
+use common::{Phone, SECRET, figures_of, sign_in, state_of};
 use tokenmon_ios::{Plan, snapshot};
 
 /// The session leaves the Keychain and the plan's figures leave the widget,
@@ -20,9 +20,9 @@ async fn sign_out_clears_the_session_and_the_widget_figures() {
     assert!(!claude.signed_in);
     assert_eq!(claude.limits, []);
     let written = snapshot::read(phone.widget_dir()).expect("a snapshot");
-    assert!(!written.plans[0].signed_in);
-    assert_eq!(written.plans[0].used_percent, None);
-    assert_eq!(written.plans[1].used_percent, Some(24.0));
+    assert!(!figures_of(&written, Plan::Claude).signed_in);
+    assert_eq!(figures_of(&written, Plan::Claude).used_percent, None);
+    assert_eq!(figures_of(&written, Plan::ChatGpt).used_percent, Some(24.0));
     app.sign_out(Plan::ChatGpt);
     app.sign_out(Plan::Grok);
     assert!(!phone.keychain.text().contains(SECRET));

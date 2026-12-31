@@ -612,7 +612,12 @@ impl TokenMon {
                 })
             })
             .collect();
-        snapshot::write(&self.widget_dir, plans, cards, today, |state| {
+        // The widgets list the plans, and start on the first, in the order of
+        // the settings.
+        let order = self.settings.snapshot().ordered_usage_providers();
+        let mut plans = plans.to_vec();
+        plans.sort_by_key(|state| order.iter().position(|p| *p == state.plan.provider()));
+        snapshot::write(&self.widget_dir, &plans, cards, today, |state| {
             let week = self.daily_chart(state.plan, 0);
             let pace = week
                 .as_ref()

@@ -3,7 +3,7 @@
 mod common;
 
 use chrono::{FixedOffset, TimeDelta, TimeZone as _, Utc};
-use common::{Phone, SECRET, fetchers, sign_in};
+use common::{Phone, SECRET, fetchers, figures_of, sign_in};
 use std::sync::Arc;
 use tokenmon_core::{Clock, ManualClock};
 use tokenmon_ios::snapshot::{
@@ -20,11 +20,11 @@ async fn a_refresh_writes_figures_and_no_credential() {
     sign_in(&app.sign_in(Plan::Claude), Plan::Claude);
     assert_eq!(app.refresh().await.widget_error, None);
     let written = snapshot::read(phone.widget_dir()).expect("a snapshot");
-    let claude = &written.plans[0];
+    let claude = figures_of(&written, Plan::Claude);
     assert_eq!(claude.plan, "claude");
     assert_eq!(claude.label.as_deref(), Some("Weekly"));
     assert_eq!(claude.used_percent, Some(62.0));
-    assert!(!written.plans[1].signed_in);
+    assert!(!figures_of(&written, Plan::ChatGpt).signed_in);
     let text = std::fs::read_to_string(phone.widget_dir().join(FILE_NAME)).expect("readable");
     assert!(!text.contains(SECRET));
     assert!(!text.contains("fixture-org"));
@@ -144,13 +144,13 @@ async fn a_refresh_writes_the_short_and_weekly_windows() {
     sign_in(&app.sign_in(Plan::Claude), Plan::Claude);
     app.refresh().await;
     let written = snapshot::read(phone.widget_dir()).expect("a snapshot");
-    let windows = &written.plans[0].windows;
+    let windows = &figures_of(&written, Plan::Claude).windows;
     let used: Vec<f64> = windows.iter().map(|w| w.used_percent).collect();
     assert_eq!(used, [42.0, 62.0]);
     let five_hour: Vec<bool> = windows.iter().map(|w| w.five_hour).collect();
     assert_eq!(five_hour, [true, false]);
-    assert!(written.plans[0].advice.is_some());
-    assert_eq!(written.plans[1].advice, None);
+    assert!(figures_of(&written, Plan::Claude).advice.is_some());
+    assert_eq!(figures_of(&written, Plan::ChatGpt).advice, None);
     drop(app);
 }
 
@@ -311,21 +311,47 @@ async fn a_refresh_writes_the_cards_and_the_week() {
             .is_some_and(|l| l.starts_with('$'))
     );
     assert!(written.cards.iter().all(|c| c.updated_at.is_some()));
-    assert_eq!(written.plans[0].days.len(), 7);
-    let pace = written.plans[0]
+    assert_eq!(figures_of(&written, Plan::Claude).days.len(), 7);
+    let pace = figures_of(&written, Plan::Claude)
         .pace
         .as_ref()
         .expect("a week has a pace line");
     assert_eq!(written.cards[1].window.as_deref(), Some("Weekly"));
     let today = written.today.as_ref().expect("today");
     assert_eq!(pace.until, today.until);
-    assert_eq!(written.plans[1].days, []);
+    assert_eq!(figures_of(&written, Plan::ChatGpt).days, []);
     drop(app);
     let app = phone.open();
     app.dashboard();
     let after = snapshot::read(phone.widget_dir()).expect("a snapshot");
     assert_eq!(after.cards, written.cards);
     drop(app);
+}
+
+/// The plans are written in the order of the settings, which the widgets list
+/// them in and start on the first of.
+#[tokio::test(flavor = "multi_thread")]
+async fn the_plans_follow_the_settings_order() {
+    let written = |app_folder_order: Option<&str>| {
+        let phone = Phone::new();
+        let folder = phone.data.as_ref().expect("the app's folder").path();
+        if let Some(order) = app_folder_order {
+            let settings = format!(r#"{{"providerOrder":{order}}}"#);
+            std::fs::write(folder.join("settings.json"), settings).expect("settings are written");
+        }
+        let app = phone.open();
+        app.dashboard();
+        let snapshot = snapshot::read(phone.widget_dir()).expect("a snapshot");
+        drop(app);
+        snapshot
+            .plans
+            .into_iter()
+            .map(|plan| plan.plan)
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(written(None), ["grok", "claude", "chatgpt"]);
+    let chosen = written(Some(r#"["chatgpt","grok","claude"]"#));
+    assert_eq!(chosen, ["chatgpt", "grok", "claude"]);
 }
 
 /// The widgets' days are the phone's: an evening west of UTC is still the same
@@ -362,7 +388,7 @@ async fn the_day_is_the_phones_own() {
     sign_in(&app.sign_in(Plan::Claude), Plan::Claude);
     app.refresh().await;
     let written = snapshot::read(phone.widget_dir()).expect("a snapshot");
-    let days = &written.plans[0].days;
+    let days = &figures_of(&written, Plan::Claude).days;
     let today = days.iter().rfind(|d| !d.future).expect("a day so far");
     assert_eq!(today.weekday, "We", "{days:?}");
     let midnight = Utc

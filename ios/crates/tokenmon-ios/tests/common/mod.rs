@@ -11,6 +11,7 @@ use chrono::{DateTime, TimeZone as _, Utc};
 use tempfile::TempDir;
 use tokenmon_core::usage::Calendar;
 use tokenmon_core::{BoxFuture, Clock, ProviderError, ProviderErrorContext, SystemClock};
+use tokenmon_ios::snapshot::{PlanFigures, Snapshot};
 use tokenmon_ios::{
     Cookie, Fetchers, Plan, PlanState, SecretStorage, SignIn, SignInEffect, SignInEvent,
     SignInTimer, StorageError, TokenMon,
@@ -324,6 +325,15 @@ pub fn sign_in_with(window: &SignIn, plan: Plan, cookies: &[Cookie]) -> Vec<Sign
         }
     }
     seen
+}
+
+/// What the widget file holds for `plan`.
+pub fn figures_of(written: &Snapshot, plan: Plan) -> &PlanFigures {
+    written
+        .plans
+        .iter()
+        .find(|figures| figures.plan == plan.provider().as_str())
+        .expect("every plan is written")
 }
 
 /// The state of `plan` among `plans`.
