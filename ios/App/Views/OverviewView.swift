@@ -13,13 +13,13 @@ struct OverviewView: View {
             TimelineView(.everyMinute) { timeline in
                 content(model.overview(), at: timeline.date)
             }
-            .padding(16)
+            .padding(Spacing.page)
         }
         .refreshable { await model.refresh() }
     }
 
     private func content(_ page: Overview, at now: Date) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.cardGap) {
             header
             ForEach(page.cards, id: \.source) { card in
                 ProviderCard(card: card, now: now, open: open) {
@@ -40,34 +40,37 @@ struct OverviewView: View {
     private var header: some View {
         PageHeader(model: model, title: "TokenMon") {
             Image("MascotSmall")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 36)
                 .accessibilityHidden(true)
         }
     }
 
     private func resets(_ rows: [Reset]) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
             CardTitle("Next resets")
             ForEach(rows, id: \.self) { row in
                 HStack(spacing: 8) {
-                    PlanLogo(plan: row.source.kind, size: 18)
+                    PlanLogo(plan: row.source.kind, size: 16)
                     Text(row.title)
                         .fontWeight(.semibold)
                         .lineLimit(1)
                     Text(row.window)
-                        .font(.footnote)
+                        .textStep(.note)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                     Spacer()
                     Text(row.inText)
-                        .font(.subheadline)
+                        .textStep(.detail)
                         .monospacedDigit()
                         .lineLimit(1)
                         .fixedSize()
                 }
             }
         }
-        .padding(16)
+        .padding(Spacing.card)
         .card()
     }
 }
@@ -83,7 +86,7 @@ struct CardTitle: View {
     var body: some View {
         Text(text)
             .textCase(.uppercase)
-            .font(.caption.weight(.semibold))
+            .textStep(.small, weight: .semibold)
             .tracking(1.4)
             .foregroundStyle(.secondary)
     }
@@ -101,7 +104,7 @@ private struct ProviderCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 7) {
             Button {
                 open(card.source.kind)
             } label: {
@@ -109,34 +112,33 @@ private struct ProviderCard: View {
             }
             .buttonStyle(.plain)
             if let label = card.signIn {
-                Button(label, action: signIn)
-                    .font(.subheadline.weight(.semibold))
-                    .buttonStyle(.bordered)
-                    .buttonBorderShape(.capsule)
+                CapsuleButton(action: signIn) {
+                    Text(label)
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
+        .padding(Spacing.card)
         .card()
     }
 
     private var figures: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
-                PlanLogo(plan: card.source.kind, size: 20)
+        VStack(alignment: .leading, spacing: 7) {
+            HStack(spacing: 7) {
+                PlanLogo(plan: card.source.kind, size: 18)
                 Text(card.title)
                     .fontWeight(.semibold)
                     .lineLimit(1)
                     .layoutPriority(1)
                 Text(card.meta)
                     .textCase(.uppercase)
-                    .font(.caption)
+                    .textStep(.small)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                 Spacer()
                 if !hasReset, let used = card.usedText {
                     Text(used)
-                        .font(.subheadline.weight(.semibold))
+                        .textStep(.detail, weight: .semibold)
                         .monospacedDigit()
                         .lineLimit(1)
                         .fixedSize()
@@ -147,7 +149,7 @@ private struct ProviderCard: View {
             }
             if let caption = hasReset ? "Reset. Pull down to update." : card.caption {
                 Text(caption)
-                    .font(.footnote)
+                    .textStep(.note)
                     .foregroundStyle(.tertiary)
             }
         }
@@ -161,11 +163,11 @@ private struct UsageTodayCard: View {
     private static let height: CGFloat = 68
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
             CardTitle("Usage today")
             if let empty = page.empty {
                 Text(empty)
-                    .font(.footnote)
+                    .textStep(.note)
                     .foregroundStyle(.secondary)
             } else {
                 chart
@@ -173,7 +175,7 @@ private struct UsageTodayCard: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
+        .padding(Spacing.card)
         .card()
     }
 
@@ -225,7 +227,7 @@ private struct UsageTodayCard: View {
                         .fill(Color(entry.color))
                         .frame(width: 7, height: 7)
                     Text(entry.title)
-                        .font(.caption)
+                        .textStep(.small)
                 }
             }
         }

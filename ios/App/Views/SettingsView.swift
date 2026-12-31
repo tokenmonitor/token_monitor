@@ -9,15 +9,15 @@ struct SettingsView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 7) {
                 heading("Providers")
                 ProviderSwitches(model: model)
                 Text("Providers you turn off stay signed in. At least one stays on.")
-                    .font(.footnote)
+                    .textStep(.note)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 4)
                 heading("Accounts")
-                    .padding(.top, 16)
+                    .padding(.top, 14)
                 AccountList(dashboard: model.dashboard) { state in
                     if state.signedIn {
                         SignOutButton { model.signOut(state.plan) }
@@ -32,22 +32,22 @@ struct SettingsView: View {
                     }
                 }
                 heading("Alerts")
-                    .padding(.top, 16)
+                    .padding(.top, 14)
                 AlertsCard(model: model)
                 heading("Appearance")
-                    .padding(.top, 16)
+                    .padding(.top, 14)
                 Toggle("Light mode", isOn: $light)
                     .fontWeight(.semibold)
-                    .padding(16)
+                    .padding(Spacing.card)
                     .card()
                 Text("TokenMon has no servers and never sees your passwords.")
-                    .font(.footnote)
+                    .textStep(.note)
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity)
                     .multilineTextAlignment(.center)
-                    .padding(.top, 16)
+                    .padding(.top, 14)
             }
-            .padding(16)
+            .padding(Spacing.page)
         }
         .background(Theme.window)
         .navigationTitle("Settings")
@@ -60,7 +60,7 @@ struct SettingsView: View {
     private func heading(_ text: String) -> some View {
         Text(text)
             .textCase(.uppercase)
-            .font(.caption.weight(.semibold))
+            .textStep(.small, weight: .semibold)
             .tracking(1.4)
             .foregroundStyle(.secondary)
             .padding(.horizontal, 4)

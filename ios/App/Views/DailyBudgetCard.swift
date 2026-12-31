@@ -13,7 +13,7 @@ struct DailyBudgetCard: View {
     var body: some View {
         if let chart = model.dailyChart(state.plan, weekOffset: weekOffset) {
             let forecasting = chart.canForecast && forecast
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 10) {
                 header(chart, forecasting: forecasting)
                 paging(chart)
                 HStack(spacing: 0) {
@@ -38,11 +38,11 @@ struct DailyBudgetCard: View {
                 }
                 if let footer = chart.footer {
                     Text(footer)
-                        .font(.subheadline)
+                        .textStep(.detail)
                         .foregroundStyle(chart.tone.map { AnyShapeStyle($0.color) } ?? AnyShapeStyle(.secondary))
                 }
             }
-            .padding(16)
+            .padding(Spacing.card)
             .card()
             .onChange(of: weekOffset) { selected = nil }
         }
@@ -52,10 +52,10 @@ struct DailyBudgetCard: View {
         let line = forecasting ? column.aheadDetail ?? column.detail : column.poured?.detail ?? column.detail
         return VStack(alignment: .leading, spacing: 2) {
             Text(column.title)
-                .font(.subheadline.weight(.semibold))
+                .textStep(.detail, weight: .semibold)
             // A day still to come has nothing to say without a pace.
             Text(line ?? (column.future ? "No estimate yet" : "No reading for this day"))
-                .font(.footnote)
+                .textStep(.note)
                 .foregroundStyle(.secondary)
         }
     }
@@ -64,12 +64,12 @@ struct DailyBudgetCard: View {
     /// line is too short for both.
     private func header(_ chart: DailyChart, forecasting: Bool) -> some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: 8) {
+            HStack(spacing: 7) {
                 heading(chart)
                 Spacer(minLength: 0)
                 views(chart, forecasting: forecasting)
             }
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 7) {
                 heading(chart)
                 views(chart, forecasting: forecasting)
             }
@@ -77,12 +77,12 @@ struct DailyBudgetCard: View {
     }
 
     private func heading(_ chart: DailyChart) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 7) {
             CardTitle(chart.title)
                 .lineLimit(1)
             if let allowance = chart.allowance {
                 Text(allowance)
-                    .font(.subheadline.weight(.semibold))
+                    .textStep(.detail, weight: .semibold)
                     .monospacedDigit()
                     .lineLimit(1)
             }
@@ -103,7 +103,7 @@ struct DailyBudgetCard: View {
     private func view(_ name: String, selected: Bool, choose: @escaping () -> Void) -> some View {
         Button(action: choose) {
             Text(name)
-                .font(.footnote.weight(.semibold))
+                .textStep(.note, weight: .semibold)
                 .lineLimit(1)
                 .fixedSize()
                 .foregroundStyle(selected ? .primary : .secondary)
@@ -113,6 +113,7 @@ struct DailyBudgetCard: View {
                     selected ? Theme.selectedSegment : .clear,
                     in: RoundedRectangle(cornerRadius: 7)
                 )
+                .tapMargin(9)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
@@ -125,7 +126,7 @@ struct DailyBudgetCard: View {
             }
             Spacer()
             Text(chart.range)
-                .font(.subheadline.weight(.semibold))
+                .textStep(.detail, weight: .semibold)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
             Spacer()
@@ -143,9 +144,10 @@ struct DailyBudgetCard: View {
     ) -> some View {
         Button(action: turn) {
             Image(systemName: image)
-                .font(.footnote.weight(.semibold))
+                .textStep(.note, weight: .semibold)
                 .frame(width: 44, height: 36)
                 .background(Theme.navButton, in: RoundedRectangle(cornerRadius: 9))
+                .tapMargin(4)
         }
         .buttonStyle(.plain)
         .disabled(!enabled)
@@ -174,14 +176,14 @@ private struct DayColumn: View {
         VStack(spacing: 5) {
             stem
             figure
-                .font(.caption.weight(.semibold))
+                .textStep(.small, weight: .semibold)
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
                 .frame(minHeight: 16)
             Text(column.weekday)
                 .lineLimit(1)
-                .font(.caption)
+                .textStep(.small)
                 .foregroundStyle(.secondary)
         }
         .opacity(column.future && !projecting && poured == nil ? 0.5 : 1)

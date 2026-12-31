@@ -24,6 +24,7 @@ struct TokenMonApp: App {
                     )
                 }
             }
+            .textStep(.body)
             .panelInk()
             .preferredColorScheme(Appearance.scheme(light: light))
         }

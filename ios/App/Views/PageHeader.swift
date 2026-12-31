@@ -9,10 +9,10 @@ struct PageHeader<Mark: View>: View {
     @ViewBuilder let mark: Mark
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 8) {
             mark
             Text(title)
-                .font(.title3.weight(.semibold))
+                .textStep(.title, weight: .semibold)
                 .lineLimit(1)
                 .layoutPriority(1)
             if let pill {
@@ -26,7 +26,7 @@ struct PageHeader<Mark: View>: View {
                 SettingsView(model: model)
             } label: {
                 Image(systemName: "gearshape")
-                    .font(.body)
+                    .textStep(.body)
                     .foregroundStyle(.secondary)
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())

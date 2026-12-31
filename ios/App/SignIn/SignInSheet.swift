@@ -12,6 +12,7 @@ struct SignInSheet: View {
                 WebViewStack(webViews: controller.webViews)
                 footer
             }
+            .textStep(.body)
             .navigationTitle(controller.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -31,17 +32,17 @@ struct SignInSheet: View {
     }
 
     private var header: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: 3) {
             if !controller.host.isEmpty {
                 Label(controller.host, systemImage: "lock.fill")
-                    .font(.footnote.weight(.semibold))
+                    .textStep(.note, weight: .semibold)
             }
             Text(controller.chrome.status)
-                .font(.footnote)
+                .textStep(.note)
                 .foregroundStyle(.secondary)
             if let notice = controller.chrome.notice {
                 Text(notice)
-                    .font(.footnote.weight(.semibold))
+                    .textStep(.note, weight: .semibold)
                     .foregroundStyle(Theme.warning)
             }
         }
@@ -53,14 +54,22 @@ struct SignInSheet: View {
     private var footer: some View {
         HStack {
             if controller.chrome.hasPopup {
-                Button("Close popup") { controller.closePopup() }
+                Button {
+                    controller.closePopup()
+                } label: {
+                    Text("Close popup").tapMargin(13)
+                }
             }
             Spacer()
             if controller.chrome.finishing {
                 ProgressView()
             }
-            Button(controller.chrome.primaryTitle) { controller.finish() }
-                .disabled(!controller.chrome.primaryEnabled)
+            Button {
+                controller.finish()
+            } label: {
+                Text(controller.chrome.primaryTitle).tapMargin(13)
+            }
+            .disabled(!controller.chrome.primaryEnabled)
         }
         .padding(12)
     }

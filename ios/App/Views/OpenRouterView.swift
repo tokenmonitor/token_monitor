@@ -10,7 +10,7 @@ struct OpenRouterView: View {
     var body: some View {
         let page = model.openRouter(showAll: showAll)
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Spacing.cardGap) {
                 header(page)
                 if let message = page.message {
                     Text(message)
@@ -23,7 +23,7 @@ struct OpenRouterView: View {
                 }
                 footer(page)
             }
-            .padding(16)
+            .padding(Spacing.page)
         }
         .refreshable { await model.refresh() }
         .sheet(isPresented: $addingKey) { AddKeyView(model: model) }
@@ -31,16 +31,16 @@ struct OpenRouterView: View {
 
     private func header(_ page: OpenRouterPage) -> some View {
         PageHeader(model: model, title: PlanKind.openrouter.name, pill: page.meta) {
-            PlanLogo(plan: .openrouter)
+            PlanLogo(plan: .openrouter, size: Spacing.logo)
         }
     }
 
     private func budget(_ page: OpenRouterPage) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
             CardTitle(page.title)
             if let used = page.usedText {
                 Text(used)
-                    .font(.title3.weight(.semibold))
+                    .textStep(.title, weight: .semibold)
                     .monospacedDigit()
             }
             if let fraction = page.fraction {
@@ -48,33 +48,33 @@ struct OpenRouterView: View {
             }
             if let line = page.caption ?? page.noLimitText {
                 Text(line)
-                    .font(.footnote)
+                    .textStep(.note)
                     .foregroundStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
+        .padding(Spacing.card)
         .card()
     }
 
     private func stats(_ stats: [KeyStat]) -> some View {
         LazyVGrid(
-            columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible())],
-            spacing: 12
+            columns: [GridItem(.flexible(), spacing: Spacing.cardGap), GridItem(.flexible())],
+            spacing: Spacing.cardGap
         ) {
             ForEach(stats, id: \.title) { stat in
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: 3) {
                     CardTitle(stat.title)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                     Text(stat.value)
-                        .font(.headline)
+                        .textStep(.body, weight: .semibold)
                         .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(12)
+                .padding(10)
                 .card()
             }
         }
@@ -83,30 +83,34 @@ struct OpenRouterView: View {
     @ViewBuilder
     private func models(_ page: OpenRouterPage) -> some View {
         if let title = page.modelsTitle {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
                 CardTitle(title)
                 ForEach(page.models, id: \.name) { line in
                     row(line)
                 }
                 if let toggle = page.toggleLabel {
-                    Button(toggle) { showAll.toggle() }
-                        .font(.footnote.weight(.semibold))
+                    Button {
+                        showAll.toggle()
+                    } label: {
+                        Text(toggle).tapMargin(15)
+                    }
+                    .textStep(.note, weight: .semibold)
                 }
             }
-            .padding(16)
+            .padding(Spacing.card)
             .card()
         }
     }
 
     private func row(_ line: ModelLine) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 3) {
             HStack(spacing: 6) {
                 Text(line.name)
                     .lineLimit(1)
                     .truncationMode(.middle)
                 if let tag = line.tag {
                     Text(tag)
-                        .font(.caption)
+                        .textStep(.small)
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -116,13 +120,13 @@ struct OpenRouterView: View {
                     .lineLimit(1)
                     .fixedSize()
             }
-            .font(.subheadline)
+            .textStep(.detail)
             UsageBar(fraction: line.fraction, accent: PlanKind.openrouter.barColor)
         }
     }
 
     private func footer(_ page: OpenRouterPage) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 7) {
             if let stale = page.stale {
                 Text(stale)
                     .foregroundStyle(Theme.risk)
@@ -138,7 +142,7 @@ struct OpenRouterView: View {
                 AddKeyButton { addingKey = true }
             }
         }
-        .font(.footnote)
+        .textStep(.note)
         .foregroundStyle(.secondary)
     }
 }

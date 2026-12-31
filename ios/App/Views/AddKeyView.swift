@@ -12,24 +12,24 @@ struct AddKeyView: View {
         NavigationStack {
             // Scrolls so large text and the keyboard cannot hide the button.
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 14) {
                     Text("API key")
-                        .font(.footnote.weight(.semibold))
+                        .textStep(.note, weight: .semibold)
                         .foregroundStyle(.secondary)
                     SecureField("sk-or-v1-…", text: $key)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .submitLabel(.done)
                         .onSubmit(save)
-                        .padding(12)
+                        .padding(10)
                         .card()
                     if let error {
                         Text(error)
-                            .font(.footnote)
+                            .textStep(.note)
                             .foregroundStyle(Theme.risk)
                     }
                     Text("Create a key at openrouter.ai, then paste it here. It is stored in this iPhone’s Keychain.")
-                        .font(.footnote)
+                        .textStep(.note)
                         .foregroundStyle(.secondary)
                     Button(action: save) {
                         Text("Connect")
@@ -41,8 +41,9 @@ struct AddKeyView: View {
                     .tint(Theme.action)
                     .disabled(key.allSatisfy(\.isWhitespace))
                 }
-                .padding(16)
+                .padding(Spacing.page)
             }
+            .textStep(.body)
             .background(Theme.window)
             .navigationTitle("OpenRouter")
             .navigationBarTitleDisplayMode(.inline)
@@ -71,9 +72,8 @@ struct AddKeyButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button("Add Key", action: action)
-            .font(.subheadline.weight(.semibold))
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
+        CapsuleButton(action: action) {
+            Text("Add Key")
+        }
     }
 }

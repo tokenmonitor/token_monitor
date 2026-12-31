@@ -9,13 +9,13 @@ struct ConnectView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 14) {
                 Text("Sign in to the ones you use. You can add more later.")
                     .foregroundStyle(.secondary)
                 AccountList(dashboard: model.dashboard) { state in
                     if state.signedIn {
                         Text("Signed in")
-                            .font(.subheadline.weight(.semibold))
+                            .textStep(.detail, weight: .semibold)
                             .foregroundStyle(Theme.good)
                     } else {
                         SignInButton(model: model, plan: state.plan)
@@ -23,7 +23,7 @@ struct ConnectView: View {
                 } key: {
                     if model.openRouter().keySaved {
                         Text("Key saved")
-                            .font(.subheadline.weight(.semibold))
+                            .textStep(.detail, weight: .semibold)
                             .foregroundStyle(Theme.good)
                     } else {
                         AddKeyButton { addingKey = true }
@@ -42,7 +42,7 @@ struct ConnectView: View {
                 .tint(Theme.action)
                 .disabled(!model.dashboard.plans.contains(where: \.signedIn) && !model.openRouter().keySaved)
             }
-            .padding(16)
+            .padding(Spacing.page)
         }
         .background(Theme.window)
         .navigationTitle("Connect your plans")

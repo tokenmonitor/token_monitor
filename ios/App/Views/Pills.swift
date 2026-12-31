@@ -6,7 +6,7 @@ struct Pill: View {
 
     var body: some View {
         Text(text)
-            .font(.caption.weight(.semibold))
+            .textStep(.small, weight: .semibold)
             .lineLimit(1)
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
@@ -25,7 +25,7 @@ struct ResetsAvailablePill: View {
                 Text(resets.count)
                     .monospacedDigit()
             }
-            .font(.caption.weight(.semibold))
+            .textStep(.small, weight: .semibold)
             .foregroundStyle(.primary)
             .padding(.horizontal, 10)
             .padding(.vertical, 5)
@@ -46,8 +46,10 @@ struct SignOutButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button("Sign Out", role: .destructive, action: action)
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Theme.risk)
+        Button(role: .destructive, action: action) {
+            Text("Sign Out").tapMargin(14)
+        }
+        .textStep(.detail, weight: .semibold)
+        .foregroundStyle(Theme.risk)
     }
 }

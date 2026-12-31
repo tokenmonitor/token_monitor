@@ -7,7 +7,7 @@ struct BreakdownCard: View {
     private static let gap: CGFloat = 2
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
             CardTitle("Usage breakdown")
             bar
             LazyVGrid(
@@ -21,7 +21,7 @@ struct BreakdownCard: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
+        .padding(Spacing.card)
         .card()
     }
 
@@ -51,7 +51,7 @@ struct BreakdownCard: View {
                 .fontWeight(.semibold)
                 .monospacedDigit()
         }
-        .font(.caption)
+        .textStep(.small)
         .accessibilityElement(children: .combine)
     }
 }

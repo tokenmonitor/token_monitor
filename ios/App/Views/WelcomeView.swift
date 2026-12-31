@@ -5,15 +5,15 @@ struct WelcomeView: View {
     let start: () -> Void
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: 14) {
             Spacer()
             Image("Mascot")
                 .resizable()
                 .scaledToFit()
-                .frame(maxWidth: 220)
+                .frame(maxWidth: 198)
                 .accessibilityLabel("TokenMon")
             Text("Will my tokens last the week?")
-                .font(.title.bold())
+                .textStep(.hero, weight: .bold)
             Text("See how much of each AI plan you have used, and when it resets.")
                 .foregroundStyle(.secondary)
             Spacer()
@@ -26,7 +26,7 @@ struct WelcomeView: View {
             .controlSize(.large)
             .tint(Theme.action)
             Text("Your sign-ins stay on this iPhone.")
-                .font(.footnote)
+                .textStep(.note)
                 .foregroundStyle(.secondary)
         }
         .multilineTextAlignment(.center)

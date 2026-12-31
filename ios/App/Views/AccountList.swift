@@ -48,19 +48,19 @@ private struct AccountRow<Trailing: View>: View {
     @ViewBuilder let trailing: Trailing
 
     var body: some View {
-        HStack(spacing: 12) {
-            PlanLogo(plan: kind)
+        HStack(spacing: 10) {
+            PlanLogo(plan: kind, size: Spacing.logo)
             VStack(alignment: .leading, spacing: 2) {
                 Text(kind.name)
                     .fontWeight(.semibold)
                 Text(detail)
-                    .font(.footnote)
+                    .textStep(.note)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .truncationMode(.middle)
                 if let error {
                     Text(error)
-                        .font(.footnote)
+                        .textStep(.note)
                         .foregroundStyle(Theme.risk)
                 }
             }
@@ -69,7 +69,7 @@ private struct AccountRow<Trailing: View>: View {
                 .lineLimit(1)
                 .fixedSize()
         }
-        .padding(16)
+        .padding(Spacing.card)
     }
 }
 
@@ -79,9 +79,10 @@ struct SignInButton: View {
     let plan: Plan
 
     var body: some View {
-        Button("Sign In") { model.startSignIn(plan) }
-            .font(.subheadline.weight(.semibold))
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
+        CapsuleButton {
+            model.startSignIn(plan)
+        } label: {
+            Text("Sign In")
+        }
     }
 }

@@ -7,7 +7,7 @@ struct PlanView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Spacing.cardGap) {
                 header
                 if state.signedIn {
                     usage
@@ -16,14 +16,14 @@ struct PlanView: View {
                     signedOut
                 }
             }
-            .padding(16)
+            .padding(Spacing.page)
         }
         .refreshable { await model.refresh() }
     }
 
     private var header: some View {
         PageHeader(model: model, title: state.plan.kind.name, pill: state.planName) {
-            PlanLogo(plan: state.plan.kind)
+            PlanLogo(plan: state.plan.kind, size: Spacing.logo)
         }
     }
 
@@ -31,7 +31,7 @@ struct PlanView: View {
     private var usage: some View {
         if let error = state.error {
             Text(error)
-                .font(.footnote)
+                .textStep(.note)
                 .foregroundStyle(Theme.risk)
         }
         if state.limits.isEmpty {
@@ -40,7 +40,7 @@ struct PlanView: View {
         } else {
             // A window can end while the page is open.
             TimelineView(.everyMinute) { timeline in
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: Spacing.cardGap) {
                     windows(at: timeline.date)
                 }
             }
@@ -54,7 +54,7 @@ struct PlanView: View {
         VStack(alignment: .leading, spacing: 0) {
             if let title = state.poolTitle {
                 CardTitle(title)
-                    .padding([.horizontal, .top], 16)
+                    .padding([.horizontal, .top], Spacing.card)
             }
             ForEach(limits, id: \.label) { limit in
                 LimitRow(limit: limit, accent: state.plan.kind.barColor, now: now)
@@ -75,12 +75,12 @@ struct PlanView: View {
     }
 
     private var footer: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 7) {
             if let resets = state.resets {
                 ResetsAvailablePill(resets: resets)
             }
-            HStack(alignment: .bottom, spacing: 12) {
-                VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .bottom, spacing: 10) {
+                VStack(alignment: .leading, spacing: 3) {
                     if let updatedAt = state.updatedAt {
                         let date = Date(timeIntervalSince1970: TimeInterval(updatedAt))
                         Text("Updated \(date, format: .relative(presentation: .named))")
@@ -95,15 +95,15 @@ struct PlanView: View {
                 SignOutButton { model.signOut(state.plan) }
             }
         }
-        .font(.footnote)
+        .textStep(.note)
         .foregroundStyle(.secondary)
     }
 
     private var signedOut: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 10) {
             if let error = state.error {
                 Text(error)
-                    .font(.footnote)
+                    .textStep(.note)
                     .foregroundStyle(Theme.risk)
             }
             Text("Sign in to see your \(state.plan.kind.limitsName).")
@@ -130,7 +130,7 @@ private struct LimitRow: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 7) {
             HStack {
                 Text(limit.label)
                     .fontWeight(.semibold)
@@ -148,11 +148,11 @@ private struct LimitRow: View {
             }
             if let caption {
                 Text(caption)
-                    .font(.footnote)
+                    .textStep(.note)
                     .foregroundStyle(.tertiary)
             }
         }
-        .padding(16)
+        .padding(Spacing.card)
     }
 }
 

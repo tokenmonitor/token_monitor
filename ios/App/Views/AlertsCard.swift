@@ -11,7 +11,7 @@ struct AlertsCard: View {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 10) {
             Toggle("Notify when usage exceeds threshold", isOn: Binding(get: { enabled }, set: turn))
                 .fontWeight(.semibold)
             if enabled {
@@ -19,10 +19,10 @@ struct AlertsCard: View {
                 picker
             }
             Text(note)
-                .font(.footnote)
+                .textStep(.note)
                 .foregroundStyle(.secondary)
         }
-        .padding(16)
+        .padding(Spacing.card)
         .card()
         // The user may have changed the permission in iPhone Settings.
         .task(id: scenePhase) { await load() }

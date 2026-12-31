@@ -22,14 +22,14 @@ struct ProviderSwitches: View {
             set: { model.setProvider(provider.source, on: $0) }
         )
         return Toggle(isOn: isOn) {
-            HStack(spacing: 12) {
-                PlanLogo(plan: provider.source.kind)
+            HStack(spacing: 10) {
+                PlanLogo(plan: provider.source.kind, size: Spacing.logo)
                 Text(provider.source.kind.name)
                     .fontWeight(.semibold)
             }
         }
         .disabled(provider.locked)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.horizontal, Spacing.card)
+        .padding(.vertical, 10)
     }
 }
