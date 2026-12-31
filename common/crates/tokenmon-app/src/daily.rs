@@ -182,8 +182,9 @@ pub const PAGE_DAYS: usize = 7;
 /// native window.
 ///
 /// Days an early provider reset cut off are history, not part of the page. A
-/// window the provider reports longer or shorter than a page keeps its first
-/// seven days or is padded with empty days after its last.
+/// window the provider reports longer than a page keeps its first seven days,
+/// or the seven ending today when those would leave today out, as on a weekly
+/// reset day. A shorter one is padded with empty days after its last.
 pub fn cycle_input(
     ctx: &ChartContext<'_>,
     load: impl Fn(WeekOffset) -> Option<DailyBudgetInput>,
@@ -191,6 +192,10 @@ pub fn cycle_input(
     let mut chart = load(WeekOffset::new(ctx.week_offset))?;
     if ctx.noun == AllowanceNoun::Weekly {
         chart.days.retain(|day| !day.is_prior_window);
+    }
+    let today = ctx.calendar.date_of(ctx.now);
+    if let Some(at) = chart.days.iter().position(|day| day.date == today) {
+        chart.days.drain(..(at + 1).saturating_sub(PAGE_DAYS));
     }
     chart.days.truncate(PAGE_DAYS);
     let last = chart.days.last()?.clone();

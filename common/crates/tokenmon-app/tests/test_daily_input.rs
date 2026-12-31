@@ -300,6 +300,55 @@ fn short_window_is_padded_and_prior_window_days_are_dropped() {
     assert_eq!(chart.pace, live.pace);
 }
 
+/// On the reset day a window has an eighth day. Every provider's page stays
+/// seven bars, dropping the window's first day and never today, with no day
+/// ahead and the card saying what is left until the reset.
+#[test]
+fn an_eight_day_window_pages_through_today() {
+    use tokenmon_app::daily::cycle_input;
+    use tokenmon_ui::panels::common::{PanelContext, build_daily_budget};
+    let cal = Calendar::utc();
+    let start = now() - chrono::Duration::days(7);
+    let panel = PanelContext {
+        now: now(),
+        calendar: cal,
+    };
+    for provider in ProviderId::USAGE_PROVIDERS {
+        if provider == ProviderId::Gemini {
+            continue;
+        }
+        let mut context = ctx(&cal, 0);
+        context.provider = provider;
+        context.noun = noun_for(provider);
+        context.resets_at = Some(now() + chrono::Duration::hours(6));
+        let live = if provider == ProviderId::Grok {
+            let mut w = week(8, false, true);
+            for (i, d) in (0_i64..).zip(&mut w.days) {
+                d.day_start = start + chrono::Duration::days(i);
+            }
+            grok_week_input(&w, &context)
+        } else {
+            let days: Vec<_> = (0..8_i64)
+                .map(|i| DailyBudgetDay::new(start + chrono::Duration::days(i), 1.0, 100.0 / 7.0))
+                .collect();
+            daily_input(&days, &context)
+        }
+        .expect("live");
+
+        let chart = cycle_input(&context, |_| Some(live.clone())).expect("page");
+
+        assert_eq!(chart.days, live.days[1..], "{provider:?}");
+        assert_eq!(chart.pace, live.pace, "{provider:?}");
+        assert_eq!(chart.later_days, 0, "{provider:?}");
+        let vm = build_daily_budget(&chart, &panel).expect("visible");
+        assert!(vm.bars.iter().all(|b| !b.future && b.ahead.is_none()));
+        if context.noun == AllowanceNoun::Weekly {
+            let line = vm.footer.expect("a footer");
+            assert!(line.starts_with("70.0% left until the reset at "), "{line}");
+        }
+    }
+}
+
 /// The page keeps the provider's own days, pace and footer rules; a provider
 /// without a window has no page.
 #[test]
