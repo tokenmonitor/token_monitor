@@ -681,6 +681,9 @@ impl TokenMon {
                 async {
                     if grok_on {
                         grok.perform_refresh().await;
+                        // Grok's history holds a new row in memory until it is
+                        // flushed, and iOS can end the app at any time.
+                        grok.flush_history();
                     }
                 },
                 openrouter.refresh()

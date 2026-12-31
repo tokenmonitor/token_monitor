@@ -11,6 +11,7 @@ use tokenmon_core::storage::{FileBackedStringStore, TextStore};
 use tokenmon_core::{BoxFuture, Clock, ManualClock, ProviderError};
 use tokenmon_ios::grok_days::GrokDays;
 use tokenmon_ios::{Column, Fetchers, Plan, TokenMon};
+use tokenmon_provider_grok::history::{FileBacking, GrokHistoryStore};
 use tokenmon_provider_grok::hourly::GrokHourly;
 use tokenmon_provider_grok::models::WeeklyUsageSnapshot;
 use tokenmon_provider_grok::poller::{GrokFetch, HourlySink as _};
@@ -84,6 +85,42 @@ async fn the_first_day_counts_from_its_first_reading() {
     let (tuesday, wednesday) = days(&app);
     assert_eq!(tuesday.used.as_deref(), Some("2%"));
     assert_eq!(wednesday.used.as_deref(), Some("3%"));
+}
+
+/// A reading is on disk when its refresh ends, so the app that opens next
+/// finds Grok's history.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_restarted_app_finds_the_history() {
+    let phone = Phone::new();
+    let clock = Arc::new(ManualClock::new(at(10)));
+    let grok = Arc::new(Weekly {
+        used: Mutex::new(0.0),
+        clock: Arc::clone(&clock),
+    });
+    let app = phone.open_at(
+        &(Arc::clone(&clock) as Arc<dyn Clock>),
+        Fetchers {
+            grok: Arc::clone(&grok) as Arc<dyn GrokFetch>,
+            ..fetchers()
+        },
+    );
+    sign_in(&app.sign_in(Plan::Grok), Plan::Grok);
+    read(&app, &grok, 29.0).await;
+    clock.set(at(11));
+    read(&app, &grok, 34.0).await;
+    drop(app);
+
+    let folder = phone.data.as_ref().expect("the app's folder").path();
+    let history = GrokHistoryStore::open(
+        Some(Box::new(FileBacking::in_dir(folder))),
+        clock as Arc<dyn Clock>,
+    );
+    let used: Vec<f64> = history
+        .all_snapshots()
+        .iter()
+        .map(|row| row.used_percent)
+        .collect();
+    assert_eq!(used, [29.0, 34.0]);
 }
 
 /// Clearing Grok's counts, as a change of account does, forgets the days too.
