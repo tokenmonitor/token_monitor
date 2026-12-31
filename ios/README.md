@@ -4,12 +4,13 @@ Claude, ChatGPT and Grok limits and daily budgets and OpenRouter credits on an
 iPhone. Its small widgets show one plan, a plan's two limits, the next reset,
 or the mascot saying whether to keep going. Its medium widgets show up to four
 providers, or one plan's week by day, and its large ones show every provider
-and the next reset, one plan in full, or today's use by hour. It can notify
-when a plan or a key limit passes a chosen share; that is checked when the app
-refreshes. Each provider has a switch in Settings: one that is off is not shown
-or fetched and stays signed in. It is dark unless Light mode is on in Settings,
-and the widgets follow. It is a test build installed from Xcode. It is not on
-TestFlight or the App Store.
+and the next reset, one plan in full, or today's use by hour. On the Lock
+Screen it shows one plan as a ring or as a line above the clock, or a plan's
+limits as bars. It can notify when a plan or a key limit passes a chosen share;
+that is checked when the app refreshes. Each provider has a switch in Settings:
+one that is off is not shown or fetched and stays signed in. It is dark unless
+Light mode is on in Settings, and the Home Screen widgets follow. It is a test
+build installed from Xcode. It is not on TestFlight or the App Store.
 
 ## Layout
 

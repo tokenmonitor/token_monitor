@@ -54,13 +54,35 @@ struct OnePlanView: View {
     }
 }
 
+/// The shape for the place the widget is in.
+private struct OnePlanPlaced: View {
+    @Environment(\.widgetFamily) private var family
+    let entry: SnapshotEntry
+
+    var body: some View {
+        switch family {
+        case .accessoryCircular:
+            ZStack {
+                AccessoryWidgetBackground()
+                LockCircleView(entry: entry)
+            }
+            .containerBackground(.clear, for: .widget)
+        case .accessoryInline:
+            LockLineView(entry: entry)
+                .containerBackground(.clear, for: .widget)
+        default:
+            OnePlanView(entry: entry)
+        }
+    }
+}
+
 struct OnePlanWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "OnePlan", intent: OnePlanIntent.self, provider: PlanProvider()) { entry in
-            OnePlanView(entry: entry)
+            OnePlanPlaced(entry: entry)
         }
         .configurationDisplayName("One plan")
-        .description("How much of a plan's weekly limit you have used.")
-        .supportedFamilies([.systemSmall])
+        .description("How much of a plan's limit you have used.")
+        .supportedFamilies([.systemSmall, .accessoryCircular, .accessoryInline])
     }
 }

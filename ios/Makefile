@@ -43,6 +43,8 @@ assets: ## Make the asset catalog from the desktop apps' art
 	python3 -I scripts/mascot.py $(LOGOS)/tokenmon-mark.svg $(CATALOG)/MascotResting.imageset 220 asleep
 	# Drawn at its size, so the outline keeps its width.
 	python3 -I scripts/mascot.py $(LOGOS)/tokenmon-mark.svg $(CATALOG)/MascotSmall.imageset 40
+	# The line above the clock draws an image at its own size.
+	for pair in claude:anthropic chatgpt:openai grok:grok; do set=$(CATALOG)/$${pair%:*}Inline.imageset; mkdir -p $$set; sed -E '1s/ width="[0-9]+" height="[0-9]+"/ width="16" height="16"/' $(LOGOS)/$${pair#*:}.svg > $$set/logo.svg; printf '%s\n' '{"images":[{"filename":"logo.svg","idiom":"universal"}],$(INFO),"properties":{"preserves-vector-representation":true,"template-rendering-intent":"template"}}' > $$set/Contents.json; done
 	cp $(LOGOS)/anthropic.svg $(CATALOG)/claude.imageset/logo.svg
 	cp $(LOGOS)/openai.svg $(CATALOG)/chatgpt.imageset/logo.svg
 	cp $(LOGOS)/grok.svg $(CATALOG)/grok.imageset/logo.svg

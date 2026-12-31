@@ -25,6 +25,19 @@ enum ResetCaption {
         return hours > 0 ? "\(hours)h \(minutes % 60)m" : "\(minutes)m"
     }
 
+    /// `resets in 3h 20m` within a day, else the day, as `resets Sat`.
+    static func resets(_ seconds: Int64, now: Date) -> String {
+        let within = date(seconds).timeIntervalSince(now) < 24 * 60 * 60
+        return "resets \(within ? "in " : "")\(until(seconds, now: now))"
+    }
+
+    /// The time left within a day, else the day.
+    static func until(_ seconds: Int64, now: Date) -> String {
+        date(seconds).timeIntervalSince(now) < 24 * 60 * 60
+            ? countdown(to: seconds, from: now)
+            : shortDay(seconds, now: now)
+    }
+
     /// A short line for a window: the time left within a day, else the day.
     static func short(for seconds: Int64, now: Date) -> String {
         let moment = date(seconds)

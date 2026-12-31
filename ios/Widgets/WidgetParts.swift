@@ -36,6 +36,15 @@ enum PlanStatus {
         case .ready: ""
         }
     }
+
+    /// The same in the few words the line above the clock has room for.
+    var short: String {
+        switch self {
+        case .off: "turned off"
+        case .signedOut: "sign in"
+        case .noData, .reset, .ready: "open TokenMon"
+        }
+    }
 }
 
 /// The provider's mark and name.

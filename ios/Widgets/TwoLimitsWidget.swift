@@ -50,13 +50,28 @@ struct TwoLimitsView: View {
     }
 }
 
+/// The shape for the place the widget is in.
+private struct TwoLimitsPlaced: View {
+    @Environment(\.widgetFamily) private var family
+    let entry: SnapshotEntry
+
+    var body: some View {
+        if family == .accessoryRectangular {
+            LockRectangleView(entry: entry)
+                .containerBackground(.clear, for: .widget)
+        } else {
+            TwoLimitsView(entry: entry)
+        }
+    }
+}
+
 struct TwoLimitsWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "TwoLimits", intent: OnePlanIntent.self, provider: PlanProvider()) { entry in
-            TwoLimitsView(entry: entry)
+            TwoLimitsPlaced(entry: entry)
         }
         .configurationDisplayName("Two limits")
         .description("A plan's short and weekly limits.")
-        .supportedFamilies([.systemSmall])
+        .supportedFamilies([.systemSmall, .accessoryRectangular])
     }
 }
