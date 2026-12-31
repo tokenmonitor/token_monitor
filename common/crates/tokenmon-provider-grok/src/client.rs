@@ -181,6 +181,36 @@ pub fn is_bot_challenge(response: &HttpResponse) -> bool {
     tokenmon_core::net::is_bot_challenge(status, &headers, &response.body)
 }
 
+/// Whether the response says the session itself was rejected: HTTP 401, or a
+/// 403 that grok.com marks unauthenticated (`grpc-status: 16`, or
+/// `unauthenticated` in the body, as in `[WKE=unauthenticated:...]`). A real
+/// sign-out normally comes as HTTP 200 with `grpc-status: 16`, which
+/// [`grpc::validate_headers`] handles.
+///
+/// # Examples
+///
+/// ```
+/// use tokenmon_provider_grok::client::{HttpResponse, rejects_session};
+/// let r = |status, body: &[u8]| HttpResponse { status, headers: vec![], body: body.to_vec() };
+/// assert!(rejects_session(&r(401, b"")));
+/// assert!(rejects_session(&r(403, b"[WKE=unauthenticated:bad-credentials]")));
+/// assert!(!rejects_session(&r(403, br#"{"code":7}"#)));
+/// ```
+pub fn rejects_session(response: &HttpResponse) -> bool {
+    match response.status {
+        401 => true,
+        403 => {
+            response
+                .header("grpc-status")
+                .is_some_and(|s| s.trim() == "16")
+                || String::from_utf8_lossy(&response.body)
+                    .to_lowercase()
+                    .contains("unauthenticated")
+        }
+        _ => false,
+    }
+}
+
 /// The transient error for a bot challenge.
 pub fn bot_challenge_error(status: u16) -> ProviderError {
     let message = tokenmon_core::tr!(
@@ -332,8 +362,14 @@ impl GrokUsageClient {
         if is_bot_challenge(&response) {
             return Err(bot_challenge_error(response.status));
         }
-        if matches!(response.status, 401 | 403) {
+        if rejects_session(&response) {
             return Err(ProviderError::Unauthorized(CTX));
+        }
+        if response.status == 403 {
+            // grok.com refuses single requests with a 403 (its anti-bot rules
+            // answer `{"code":7,...}`) while the session stays valid. Counting
+            // those as rejections deleted a six-month session after three.
+            return Err(bot_challenge_error(response.status));
         }
         if response.status != 200 {
             return Err(grpc::http_status_error(i64::from(response.status)));

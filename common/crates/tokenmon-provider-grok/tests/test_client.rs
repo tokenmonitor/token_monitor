@@ -205,6 +205,56 @@ async fn test_billing_challenge_is_transient() {
     }));
 }
 
+/// A plain 403 (grok.com's JSON anti-bot refusal) is a transient refusal, not
+/// a rejected session: three in a row used to delete a valid six-month session.
+#[tokio::test]
+async fn test_billing_json_403_is_transient() {
+    let t = Arc::new(FakeTransport::default());
+    t.route(
+        BILLING_ENDPOINT,
+        resp(
+            403,
+            br#"{"error":{"code":7,"message":"Request rejected by anti-bot rules."}}"#,
+        ),
+    );
+    let err = client(&t, Some("sso=a")).fetch_usage().await.unwrap_err();
+    assert!(!is_unauthorized(&err), "{err}");
+    let empty = Arc::new(FakeTransport::default());
+    empty.route(BILLING_ENDPOINT, resp(403, b""));
+    let err = client(&empty, Some("sso=a"))
+        .fetch_usage()
+        .await
+        .unwrap_err();
+    assert!(!is_unauthorized(&err), "{err}");
+}
+
+/// A 403 that grok.com marks unauthenticated (body or `grpc-status: 16`)
+/// still rejects the session.
+#[tokio::test]
+async fn test_billing_403_unauthenticated_is_unauthorized() {
+    let t = Arc::new(FakeTransport::default());
+    t.route(
+        BILLING_ENDPOINT,
+        resp(
+            403,
+            br#"{"code":16,"message":"Invalid credentials. [WKE=unauthenticated:bad-credentials]"}"#,
+        ),
+    );
+    let err = client(&t, Some("sso=a")).fetch_usage().await.unwrap_err();
+    assert!(is_unauthorized(&err));
+    let h = Arc::new(FakeTransport::default());
+    h.route(
+        BILLING_ENDPOINT,
+        HttpResponse {
+            status: 403,
+            headers: vec![("grpc-status".into(), "16".into())],
+            body: Vec::new(),
+        },
+    );
+    let err = client(&h, Some("sso=a")).fetch_usage().await.unwrap_err();
+    assert!(is_unauthorized(&err));
+}
+
 /// A billing server error is reported without requesting any other path, and
 /// never counts against the session.
 #[tokio::test]

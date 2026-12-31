@@ -82,7 +82,7 @@ pub fn auth_config() -> AuthConfig {
     let owned = |items: &[&str]| items.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>();
     AuthConfig {
         store_filename_prefix: "auth_".to_owned(),
-        log_category: "Auth".to_owned(),
+        log_category: "GrokAuth".to_owned(),
         hosts: owned(&GROK_HOSTS),
         sign_out_hosts: owned(&GROK_HOSTS),
         extra_store_keys: Vec::new(),
