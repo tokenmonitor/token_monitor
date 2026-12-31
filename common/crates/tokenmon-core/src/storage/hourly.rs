@@ -11,7 +11,7 @@ use super::calendar::{
 };
 use super::delta::{NOISE_FLOOR, credited_delta};
 use super::numfmt::Num;
-use super::string_store::TextStore;
+use super::string_store::{InMemoryStringStore, TextStore};
 use crate::clock::Clock;
 
 /// Storage key prefix semantics: stores are created over a `activity_` prefixed
@@ -100,6 +100,21 @@ impl HourlyDeltaActivityStore {
             persisted: None,
         };
         this.load_or_reset();
+        this
+    }
+
+    /// A store held in memory, continuing the day `day_key` from the hours and
+    /// the baseline another store reached, to count on with [`Self::record`].
+    pub fn seeded(
+        clock: Arc<dyn Clock>,
+        day_key: String,
+        hour_weights: [f64; HOURS],
+        last_used_percent: Option<f64>,
+    ) -> Self {
+        let mut this = Self::new(Arc::new(InMemoryStringStore::default()), "seeded", clock);
+        this.day_key = day_key;
+        this.hour_weights = hour_weights;
+        this.last_used_percent = last_used_percent;
         this
     }
 

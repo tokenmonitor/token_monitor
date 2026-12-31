@@ -213,3 +213,14 @@ fn test_failed_write_is_retried_by_a_later_persist_of_the_same_payload() {
     s.record(10.0, at(0, 9));
     assert!(flaky.value(KEY).is_some());
 }
+
+/// A seeded store counts on from the given hours and baseline.
+#[test]
+fn test_a_seeded_store_continues_another_stores_day() {
+    let mut hours = [0.0; 24];
+    hours[9] = 3.0;
+    let day = "2026-10-10".to_owned();
+    let mut s = HourlyDeltaActivityStore::seeded(utc_clock(at(0, 12)), day, hours, Some(20.0));
+    s.record(35.0, at(0, 18));
+    assert_eq!((s.hour_weights()[9], s.hour_weights()[18]), (3.0, 15.0));
+}
