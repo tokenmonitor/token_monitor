@@ -81,9 +81,9 @@ fn test_no_reset_yields_no_bars() {
 }
 
 /// On reset morning (before the reset instant) the first bar is still the old
-/// period start.
+/// period start, and today, which that period still owns, is the last.
 #[test]
-fn test_reset_morning_keeps_period_start_as_first_bar() {
+fn test_reset_morning_runs_from_period_start_to_today() {
     let now = utc(2026, 8, 27, 9);
     let (mut p, _) = publisher(now);
     p.publish(snap(
@@ -93,9 +93,9 @@ fn test_reset_morning_keeps_period_start_as_first_bar() {
         now,
     ));
     let days = days_of(&p);
-    assert_eq!(days.len(), 7);
+    assert_eq!(days.len(), 8);
     assert_eq!(days[0].date, utc(2026, 8, 20, 0));
-    assert_eq!(days[6].date, utc(2026, 8, 26, 0));
+    assert_eq!(days[7].date, utc(2026, 8, 27, 0));
 }
 
 fn span(start_h: Option<(u32, u32)>, end: Option<(u32, u32)>) -> GrokbotSnapshot {

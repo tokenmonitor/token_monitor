@@ -249,3 +249,30 @@ fn test_cycle_length_and_account_email_rules() {
     assert!(!account_email_changed(Some("a@b.c"), Some("a@b.c")));
     assert!(!account_email_changed(None, Some("a@b.c")));
 }
+
+/// A monthly page does not follow the weekly reset-day rule: on the day the
+/// cycle ends it is still seven bars, ending today.
+#[test]
+fn a_monthly_page_on_the_reset_day_is_seven_bars() {
+    let (start, end) = aug_cycle();
+    let now = at(2026, 9, 22, 12, 0);
+    let clock = tokenmon_core::ManualClock::new(now);
+    let days = tokenmon_provider_cursor::build_daily_budget_days(
+        &clock,
+        tokenmon_provider_cursor::DailyBudgetInputs {
+            observed_by_day: &std::collections::HashMap::new(),
+            interrupted_window_start: None,
+            estimated_weight_by_day: &std::collections::BTreeMap::new(),
+            used_percent: 40.0,
+            cycle_start: start,
+            cycle_end: end,
+            week_offset: tokenmon_core::usage::WeekOffset::CURRENT,
+            now,
+        },
+    )
+    .expect("a cycle");
+
+    assert_eq!(days.len(), 7);
+    assert_eq!(days[0].date, at(2026, 9, 16, 0, 0));
+    assert_eq!(days[6].date, at(2026, 9, 22, 0, 0));
+}

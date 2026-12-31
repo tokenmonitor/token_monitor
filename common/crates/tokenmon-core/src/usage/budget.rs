@@ -90,12 +90,14 @@ fn bar(
     DailyBudgetDay::new(key, spent.get(&key).copied().unwrap_or(0.0), per_day)
 }
 
-/// Bars a window opening on `start` gets before the day of a `resets_at` still
-/// ahead of `now`, between 1 and `count`. A past `resets_at` gives `count`.
+/// Bars a window opening on `start` gets up to a `resets_at` still ahead of
+/// `now`: one for each day before the reset day, and one for the reset day once
+/// it is today, since the running window still owns it. At least 1, and at
+/// most `count` plus that reset day. A past `resets_at` gives `count`.
 ///
 /// An early reset can leave the old reset instant in place: the new window then
 /// ends at that instant's day rather than running a full period past it.
-fn days_before_reset(
+fn window_bar_count(
     cal: &Calendar<'_>,
     start: DateTime<Utc>,
     resets_at: DateTime<Utc>,
@@ -105,8 +107,9 @@ fn days_before_reset(
     if resets_at <= now {
         return count;
     }
-    let days = cal.day_diff(start, cal.start_of_day(resets_at));
-    days.clamp(1, count)
+    let reset_day = cal.start_of_day(resets_at);
+    let resets_today = i64::from(cal.start_of_day(now) == reset_day);
+    (cal.day_diff(start, reset_day) + resets_today).clamp(1, count + resets_today)
 }
 
 impl DailyBudget {
@@ -225,8 +228,10 @@ impl DailyBudget {
     }
 
     /// Bars for the full weekly window; see the spec (1.4.5) for the anchoring
-    /// and prior-window lead-in rules. A non-zero `week_offset` returns exactly
-    /// `days_in_period` bars from a full period earlier per step.
+    /// and prior-window lead-in rules. On the reset day, until the reset, the
+    /// running window has a bar for today as well, one more than the period
+    /// is long. A non-zero `week_offset` returns exactly `days_in_period` bars
+    /// from a full period earlier per step.
     #[must_use]
     #[allow(clippy::too_many_arguments)]
     pub fn build_weekly_window_days(
@@ -266,11 +271,7 @@ impl DailyBudget {
                 ..bar(cal, first, o, spent_by_day, per_day)
             }));
         }
-        let window_days = if anchored {
-            days_before_reset(cal, week_start, resets_at, count, now)
-        } else {
-            count
-        };
+        let window_days = window_bar_count(cal, week_start, resets_at, count, now);
         days.extend((0..window_days).map(|o| bar(cal, week_start, o, spent_by_day, per_day)));
         days
     }

@@ -164,9 +164,10 @@ fn test_weekly_window_anchors_to_reset_mid_period() {
     close(days[0].budget_usd, 10.0);
 }
 
-/// Before the reset instant the first bar stays the period's opening day.
+/// On the reset day, before the reset, the first bar stays the period's opening
+/// day and today, which the running window still owns, is the last.
 #[test]
-fn test_weekly_window_before_reset_instant_keeps_period_start_as_first_bar() {
+fn test_weekly_window_before_reset_instant_runs_from_period_start_to_today() {
     let before = date(2026, 8, 27, 9);
     let days = weekly_window(
         70.0,
@@ -174,11 +175,11 @@ fn test_weekly_window_before_reset_instant_keeps_period_start_as_first_bar() {
         &spent(&[(before, 12.0)]),
         before,
     );
-    assert_eq!(days.len(), 7);
+    assert_eq!(days.len(), 8);
     assert!(same_day(days[0].date, noon(2026, 8, 20)));
     assert_eq!(CAL.weekday_sunday_first(days[0].date), 5);
-    assert!(same_day(days[6].date, noon(2026, 8, 26)));
-    assert!(!days.iter().any(|d| same_day(d.date, before)));
+    assert!(same_day(days[7].date, before));
+    assert_eq!(days[7].spent_usd, 12.0);
 }
 
 /// At the reset instant the window rolls to the new period.

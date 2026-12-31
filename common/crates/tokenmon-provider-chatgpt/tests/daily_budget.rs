@@ -157,6 +157,17 @@ async fn test_refresh_records_weekly_usage_and_publishes_seven_bars() {
     );
 }
 
+/// With the reset later today the running week has eight bars, today last.
+#[tokio::test]
+async fn test_the_reset_day_has_a_bar_until_the_reset() {
+    let rig = rig(weekly_response(42.0, 3_600));
+    assert_eq!(rig.poller.perform_refresh().await, PollOutcome::Success);
+
+    let days = rig.poller.daily_budget_days().unwrap();
+    assert_eq!(days.len(), 8);
+    assert_eq!(days[7].date.date_naive(), now().date_naive());
+}
+
 /// Without a weekly window nothing is recorded and there are no bars.
 #[tokio::test]
 async fn test_refresh_without_weekly_window_shows_no_bars() {

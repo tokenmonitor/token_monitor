@@ -49,6 +49,39 @@ fn test_build_daily_budget_days_empty_without_reset_time() {
     assert!(days.is_empty());
 }
 
+/// On the reset day Claude has a bar for today until the reset. After it, the
+/// day opens the new week and the week before is whole on the previous page.
+#[test]
+fn test_build_daily_budget_days_on_the_reset_day() {
+    let mut spent = SpentByDay::new();
+    spent.insert(t(8, 20, 0), 4.0);
+    spent.insert(t(8, 27, 0), 2.0);
+    let build = |offset, now| {
+        build_daily_budget_days(
+            &spent,
+            Some(t(8, 27, 11)),
+            None,
+            None,
+            offset,
+            now,
+            &Calendar::utc(),
+        )
+    };
+
+    let before = build(WeekOffset::CURRENT, t(8, 27, 9));
+    assert_eq!(before.len(), 8);
+    assert_eq!((before[7].date, before[7].spent_usd), (t(8, 27, 0), 2.0));
+
+    let after = build(WeekOffset::CURRENT, t(8, 27, 12));
+    assert_eq!((after.len(), after[0].date), (7, t(8, 27, 0)));
+    let previous = build(WeekOffset::CURRENT.previous(), t(8, 27, 12));
+    assert_eq!(
+        (previous[0].date, previous[0].spent_usd),
+        (t(8, 20, 0), 4.0)
+    );
+    assert_eq!(previous[6].date, t(8, 26, 0));
+}
+
 /// An earlier week shows its own spend without a prior-window lead-in.
 #[test]
 fn test_build_daily_budget_days_week_offset_shows_prior_period() {
