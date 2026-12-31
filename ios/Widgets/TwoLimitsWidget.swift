@@ -28,7 +28,6 @@ struct TwoLimitsView: View {
             HStack(spacing: 4) {
                 Text(window.name)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.7)
                 Spacer(minLength: 0)
                 Text(ended ? "-" : percentText(window.usedPercent))
                     .monospacedDigit()

@@ -6,6 +6,7 @@ use std::path::Path;
 
 use serde::{Deserialize, Serialize};
 use tokenmon_core::storage::{PlatformPermissions, write_atomic};
+use tokenmon_core::tr;
 
 use crate::chart::Tone;
 use crate::plan::{Limit, PlanState};
@@ -55,10 +56,9 @@ pub struct WindowFigures {
     pub used_percent: f64,
     /// When it resets, as Unix seconds.
     pub resets_at: Option<i64>,
-    /// A window of a day or less, which the widgets call the five-hour one,
-    /// as Next resets does.
+    /// The window is five hours long, which the widgets call `5-hour`.
     #[serde(default)]
-    pub short: bool,
+    pub five_hour: bool,
 }
 
 impl From<&Limit> for WindowFigures {
@@ -67,20 +67,37 @@ impl From<&Limit> for WindowFigures {
             label: limit.label.clone(),
             used_percent: limit.used_percent,
             resets_at: limit.resets_at,
-            short: limit.short,
+            // Named as Claude names it or as ChatGPT's length spells it.
+            five_hour: limit.label == tr!("5-Hour Window")
+                || limit.label == tr!("{}-Hour Window", 5),
         }
     }
 }
 
+/// How much room a plan has now.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Verdict {
+    /// Keep going.
+    Go,
+    /// Little to spare today.
+    Easy,
+    /// Take a break.
+    Stop,
+}
+
+/// How long a reading stands for the plan's room.
+const ADVICE_SECONDS: i64 = 24 * 60 * 60;
+
 /// Whether to keep using a plan now.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Advice {
-    /// Keep going; otherwise take a break.
-    pub go: bool,
+    /// What the mascot says.
+    pub verdict: Verdict,
     /// Share of the headline window left, while going on.
     #[serde(default)]
     pub left_percent: Option<f64>,
-    /// The pace line that says to stop for today.
+    /// The pace line that says to go easy or to stop.
     #[serde(default)]
     pub note: Option<String>,
     /// When the used-up window resets, as Unix seconds.
@@ -94,8 +111,10 @@ pub struct Advice {
 /// The advice for `state`, or `None` without figures to go on.
 ///
 /// A used-up window means a break until it resets. Otherwise the daily
-/// budget decides: `today` is its pace line and color, and a risk there means
-/// a break until `tomorrow`, the next local midnight.
+/// budget decides: `today` is its pace line and color. A risk there means a
+/// break until `tomorrow`, the next local midnight, and a warning means going
+/// easy. Going on, either way, holds for a day after the figures were read, or
+/// until the headline window resets if that is sooner.
 #[must_use]
 pub fn advice(state: &PlanState, today: Option<(Tone, &str)>, tomorrow: i64) -> Option<Advice> {
     let headline = state.headline().filter(|_| state.signed_in && state.on)?;
@@ -104,30 +123,41 @@ pub fn advice(state: &PlanState, today: Option<(Tone, &str)>, tomorrow: i64) -> 
         .iter()
         .filter(|l| l.used_percent >= 100.0)
         .max_by_key(|l| l.resets_at);
-    Some(if let Some(full) = used_up {
-        Advice {
-            go: false,
-            left_percent: None,
-            note: None,
+    let fresh_until = state
+        .updated_at
+        .map(|at| at + ADVICE_SECONDS)
+        .into_iter()
+        .chain(headline.resets_at)
+        .min();
+    let nothing = Advice {
+        verdict: Verdict::Go,
+        left_percent: None,
+        note: None,
+        resets_at: None,
+        valid_until: fresh_until,
+    };
+    Some(match (used_up, today) {
+        (Some(full), _) => Advice {
+            verdict: Verdict::Stop,
             resets_at: full.resets_at,
             valid_until: full.resets_at,
-        }
-    } else if let Some((Tone::Risk, line)) = today {
-        Advice {
-            go: false,
-            left_percent: None,
+            ..nothing
+        },
+        (None, Some((Tone::Risk, line))) => Advice {
+            verdict: Verdict::Stop,
             note: Some(line.to_owned()),
-            resets_at: None,
             valid_until: Some(tomorrow),
-        }
-    } else {
-        Advice {
-            go: true,
+            ..nothing
+        },
+        (None, Some((Tone::Warning, line))) => Advice {
+            verdict: Verdict::Easy,
+            note: Some(line.to_owned()),
+            ..nothing
+        },
+        (None, _) => Advice {
             left_percent: Some((100.0 - headline.used_percent).max(0.0)),
-            note: None,
-            resets_at: None,
-            valid_until: headline.resets_at,
-        }
+            ..nothing
+        },
     })
 }
 

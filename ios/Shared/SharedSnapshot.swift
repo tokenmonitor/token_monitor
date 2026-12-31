@@ -33,20 +33,26 @@ struct SharedSnapshot: Decodable {
         let label: String
         let usedPercent: Double
         let resetsAt: Int64?
-        /// A window of a day or less.
-        let short: Bool?
+        /// The window is five hours long.
+        let fiveHour: Bool?
 
         /// The name a widget has room for.
         var name: String {
-            short == true ? "5-hour" : label
+            fiveHour == true ? "5-hour" : label
         }
     }
 
     /// Whether to keep using a plan now, as the app decided it.
     struct Advice: Decodable {
-        let go: Bool
+        enum Verdict: String, Decodable {
+            case go
+            case easy
+            case stop
+        }
+
+        let verdict: Verdict
         let leftPercent: Double?
-        /// The pace line that says to stop for today.
+        /// The pace line that says to go easy or to stop.
         let note: String?
         /// When the used-up window resets.
         let resetsAt: Int64?

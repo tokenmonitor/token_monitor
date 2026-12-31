@@ -3,7 +3,7 @@
 mod common;
 
 use common::{Phone, SECRET, sign_in};
-use tokenmon_ios::snapshot::{self, Advice, FILE_NAME};
+use tokenmon_ios::snapshot::{self, Advice, FILE_NAME, Verdict};
 use tokenmon_ios::{Limit, Plan, PlanState, Tone};
 
 /// A refresh writes each plan's weekly figures and no credential.
@@ -71,7 +71,7 @@ fn the_snapshot_keeps_the_names_the_widget_reads() {
     let text = std::fs::read_to_string(folder.path().join(FILE_NAME)).expect("readable");
     let entry = |plan: &str| {
         format!(
-            r#"{{"plan":"{plan}","signed_in":true,"off":false,"label":"Weekly","used_percent":62.0,"resets_at":2,"updated_at":1,"windows":[{{"label":"Weekly","used_percent":62.0,"resets_at":2,"short":false}}],"advice":{{"go":true,"left_percent":38.0,"note":null,"resets_at":null,"valid_until":2}}}}"#
+            r#"{{"plan":"{plan}","signed_in":true,"off":false,"label":"Weekly","used_percent":62.0,"resets_at":2,"updated_at":1,"windows":[{{"label":"Weekly","used_percent":62.0,"resets_at":2,"five_hour":false}}],"advice":{{"verdict":"go","left_percent":38.0,"note":null,"resets_at":null,"valid_until":2}}}}"#
         )
     };
     assert_eq!(
@@ -123,26 +123,49 @@ async fn a_refresh_writes_the_short_and_weekly_windows() {
     let windows = &written.plans[0].windows;
     let used: Vec<f64> = windows.iter().map(|w| w.used_percent).collect();
     assert_eq!(used, [42.0, 62.0]);
+    let five_hour: Vec<bool> = windows.iter().map(|w| w.five_hour).collect();
+    assert_eq!(five_hour, [true, false]);
     assert!(written.plans[0].advice.is_some());
     assert_eq!(written.plans[1].advice, None);
     drop(app);
 }
 
-/// With room in the week and today's pace, keep going.
+/// With room in the week and today's pace, keep going until the headline
+/// window resets.
 #[test]
 fn a_plan_with_room_says_keep_going() {
     let state = claude(vec![limit("Weekly", 62.0, 50, true)]);
-    let advice = snapshot::advice(&state, Some((Tone::Warning, "careful")), 9).expect("advice");
+    let advice = snapshot::advice(&state, Some((Tone::Good, "fine")), 9).expect("advice");
     assert_eq!(
         advice,
         Advice {
-            go: true,
+            verdict: Verdict::Go,
             left_percent: Some(38.0),
             note: None,
             resets_at: None,
             valid_until: Some(50),
         }
     );
+}
+
+/// Little to spare today means going easy, with the pace line.
+#[test]
+fn a_warning_pace_says_go_easy() {
+    let state = claude(vec![limit("Weekly", 62.0, 50, true)]);
+    let advice = snapshot::advice(&state, Some((Tone::Warning, "careful")), 9).expect("advice");
+    assert_eq!(advice.verdict, Verdict::Easy);
+    assert_eq!(advice.note.as_deref(), Some("careful"));
+}
+
+/// Advice to go on ends a day after the figures were read, however far the
+/// reset.
+#[test]
+fn advice_to_go_on_ends_a_day_after_the_reading() {
+    let state = claude(vec![limit("Weekly", 62.0, 1_000_000, true)]);
+    for today in [None, Some((Tone::Warning, "careful"))] {
+        let advice = snapshot::advice(&state, today, 9).expect("advice");
+        assert_eq!(advice.valid_until, Some(1 + 24 * 60 * 60), "{today:?}");
+    }
 }
 
 /// A used-up window means a break until the last used-up window resets, over
@@ -154,7 +177,7 @@ fn a_used_up_window_says_take_a_break() {
         limit("Weekly", 101.0, 50, true),
     ]);
     let advice = snapshot::advice(&state, Some((Tone::Risk, "over")), 9).expect("advice");
-    assert!(!advice.go);
+    assert_eq!(advice.verdict, Verdict::Stop);
     assert_eq!((advice.resets_at, advice.valid_until), (Some(50), Some(50)));
     assert_eq!(advice.note, None);
 }
@@ -164,7 +187,7 @@ fn a_used_up_window_says_take_a_break() {
 fn a_day_over_pace_says_take_a_break_until_tomorrow() {
     let state = claude(vec![limit("Weekly", 62.0, 50, true)]);
     let advice = snapshot::advice(&state, Some((Tone::Risk, "over")), 9).expect("advice");
-    assert!(!advice.go);
+    assert_eq!(advice.verdict, Verdict::Stop);
     assert_eq!(advice.note.as_deref(), Some("over"));
     assert_eq!(advice.valid_until, Some(9));
 }

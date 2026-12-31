@@ -5,7 +5,9 @@ The mark's first path holds the outline of the body and then the face window;
 the other two are the eyes. The dark variant adds a soft white line outside the
 body, so the character stays apart from a dark background.
 
-usage: mascot.py <tokenmon-mark.svg> <imageset folder> <width in points>
+With "asleep" the eyes are closed.
+
+usage: mascot.py <tokenmon-mark.svg> <imageset folder> <width in points> [asleep]
 """
 import json
 import pathlib
@@ -16,6 +18,9 @@ BODY, FACE, EYE = "#2b2d3a", "#ffffff", "#252733"
 # The mark draws in tenths of a pixel with the y axis up.
 SCALE, SIZE = 0.1, 1024
 LINE_POINTS, LINE_OPACITY = 1.5, 0.6
+# Closed eyes, in pixels, where the open ones are.
+CLOSED = (f'<path d="M384 494Q421 532 458 494M573 494Q610 532 647 494" fill="none" '
+          f'stroke="{EYE}" stroke-width="16" stroke-linecap="round"/>')
 
 
 def numbers(text):
@@ -48,7 +53,7 @@ def bounds(body):
     return min(xs) * SCALE, SIZE - max(ys) * SCALE, max(xs) * SCALE, SIZE - min(ys) * SCALE
 
 
-def drawing(paths, width, outlined):
+def drawing(paths, width, outlined, asleep):
     body, face = body_and_face(paths[0])
     left, top, right, bottom = bounds(body)
     # Room for the line, the same in both variants so that they line up.
@@ -66,11 +71,12 @@ def drawing(paths, width, outlined):
         f'height="{width * box[3] / box[2]:.2f}" '
         f'viewBox="{" ".join(f"{v:.2f}" for v in box)}">'
         f'<g transform="translate(0,{SIZE}) scale({SCALE},-{SCALE})">{line}'
-        f'<path d="{body}" fill="{BODY}"/><path d="{face}" fill="{FACE}"/>{eyes}</g></svg>\n'
+        f'<path d="{body}" fill="{BODY}"/><path d="{face}" fill="{FACE}"/>'
+        f'{"" if asleep else eyes}</g>{CLOSED if asleep else ""}</svg>\n'
     )
 
 
-def main(mark, folder, width):
+def main(mark, folder, width, asleep=False):
     paths = [
         " ".join(d.split())
         for d in re.findall(r'<path d="(.*?)"/>', pathlib.Path(mark).read_text(), re.S)
@@ -79,8 +85,8 @@ def main(mark, folder, width):
         sys.exit(f"{mark}: expected the body and two eyes, found {len(paths)} paths")
     folder = pathlib.Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "light.svg").write_text(drawing(paths, width, outlined=False))
-    (folder / "dark.svg").write_text(drawing(paths, width, outlined=True))
+    (folder / "light.svg").write_text(drawing(paths, width, outlined=False, asleep=asleep))
+    (folder / "dark.svg").write_text(drawing(paths, width, outlined=True, asleep=asleep))
     contents = {
         "images": [
             {"filename": "light.svg", "idiom": "universal"},
@@ -97,4 +103,4 @@ def main(mark, folder, width):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], int(sys.argv[3]))
+    main(sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4:] == ["asleep"])

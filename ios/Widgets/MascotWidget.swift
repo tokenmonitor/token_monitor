@@ -5,27 +5,41 @@ struct MascotView: View {
     let entry: SnapshotEntry
 
     var body: some View {
+        let status = PlanStatus(entry.figures, now: entry.date)
+        let advice = current(status)
         VStack(spacing: 2) {
-            Image("Mascot")
+            // His eyes are closed for a break.
+            Image(advice?.verdict == .stop ? "MascotResting" : "Mascot")
                 .resizable()
                 .scaledToFit()
                 .frame(maxHeight: .infinity)
                 .accessibilityHidden(true)
-            words
+            if let advice {
+                Text(title(advice.verdict))
+                    .font(.system(size: 15, weight: .bold))
+                line(detail(advice))
+            } else {
+                line(status.message.isEmpty ? PlanStatus.noData.message : status.message)
+            }
         }
+        .frame(maxWidth: .infinity)
         .multilineTextAlignment(.center)
         .widgetCard(light: entry.light)
     }
 
-    @ViewBuilder
-    private var words: some View {
-        let status = PlanStatus(entry.figures, now: entry.date)
-        if case let .ready(figures) = status, let advice = figures.advice, current(advice) {
-            Text(advice.go ? "Keep going" : "Take a break")
-                .font(.system(size: 15, weight: .bold))
-            line(detail(advice))
-        } else {
-            line(status.message.isEmpty ? PlanStatus.noData.message : status.message)
+    /// The advice, while there are figures and it still holds.
+    private func current(_ status: PlanStatus) -> SharedSnapshot.Advice? {
+        guard case let .ready(figures) = status, let advice = figures.advice,
+              !ResetCaption.hasReset(advice.validUntil, now: entry.date)
+        else { return nil }
+        return advice
+    }
+
+    private func title(_ verdict: SharedSnapshot.Advice.Verdict) -> String {
+        switch verdict {
+        case .go: "Keep going"
+        case .easy: "Go easy"
+        case .stop: "Take a break"
         }
     }
 
@@ -33,12 +47,10 @@ struct MascotView: View {
         Text(text)
             .font(.system(size: 12))
             .foregroundStyle(.secondary)
-            .lineLimit(2)
+            // The words keep their height; the character takes what is left.
+            .lineLimit(3)
             .minimumScaleFactor(0.75)
-    }
-
-    private func current(_ advice: SharedSnapshot.Advice) -> Bool {
-        !ResetCaption.hasReset(advice.validUntil, now: entry.date)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private func detail(_ advice: SharedSnapshot.Advice) -> String {
