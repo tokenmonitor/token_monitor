@@ -6,7 +6,7 @@ struct OnePlanView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            WidgetHeader(plan: entry.plan.kind)
+            WidgetHeader(plan: entry.plan)
             Spacer(minLength: 0)
             let status = PlanStatus(entry.figures, now: entry.date)
             if case let .ready(figures) = status, let used = figures.usedPercent {
@@ -33,7 +33,7 @@ struct OnePlanView: View {
             Text(percentText(used))
                 .font(.system(size: 32, weight: .bold))
                 .monospacedDigit()
-            UsageBar(fraction: used / 100, accent: entry.plan.kind.barColor)
+            UsageBar(fraction: used / 100, accent: entry.plan.barColor)
             if let label = figures.label {
                 Text(label)
                     .font(.system(size: 13, weight: .semibold))

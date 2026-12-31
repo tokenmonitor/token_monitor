@@ -5,7 +5,7 @@ iPhone. Its small widgets show one plan, a plan's two limits, the next reset,
 or the mascot saying whether to keep going. Its medium widgets show up to four
 providers, or one plan's week by day, and its large ones show every provider
 and the next reset, one plan in full, or today's use by hour. A widget for one
-plan starts on the first plan that is on and signed in; touch and hold it to
+plan starts on the first plan in use, in the app's order; touch and hold it to
 choose another. On the Lock Screen it shows one plan as a ring or as a line
 above the clock, or a plan's limits as bars. It can notify when a plan or a key
 limit passes a chosen share; that is checked when the app refreshes. Each

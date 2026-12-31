@@ -22,7 +22,7 @@ struct LockCircleView: View {
                     ring(used / 100, unit: unit)
                 }
                 VStack(spacing: 2 * unit) {
-                    PlanLogo(plan: entry.plan.kind, size: 17 * unit)
+                    PlanLogo(plan: entry.plan, size: 17 * unit)
                     Text(used.map { $0.formatted(.number.precision(.fractionLength(0))) } ?? "-")
                         .font(.system(size: 16 * unit, weight: .bold))
                         .monospacedDigit()
@@ -31,7 +31,7 @@ struct LockCircleView: View {
             .frame(width: geometry.size.width, height: geometry.size.height)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(entry.plan.kind.name), \(used.map(percentText) ?? "no figure") used")
+        .accessibilityLabel("\(entry.plan.name), \(used.map(percentText) ?? "no figure") used")
     }
 
     /// Three quarters of a circle, open at the bottom, drawn up to `share`.
@@ -51,8 +51,8 @@ struct LockRectangleView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 5) {
-                PlanLogo(plan: entry.plan.kind, size: 14)
-                Text(entry.plan.kind.name)
+                PlanLogo(plan: entry.plan, size: 14)
+                Text(entry.plan.name)
                     .font(.system(size: 14, weight: .semibold))
             }
             let status = PlanStatus(entry.figures, now: entry.date)
@@ -131,7 +131,7 @@ struct LockLineView: View {
     }
 
     private var words: Wording {
-        let name = entry.plan.kind.name
+        let name = entry.plan.name
         let status = PlanStatus(entry.figures, now: entry.date)
         guard case let .ready(figures) = status,
               let window = ([figures.usedUp].compactMap(\.self) + (figures.windows ?? []))

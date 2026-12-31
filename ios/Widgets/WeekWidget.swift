@@ -9,8 +9,8 @@ struct WeekView: View {
         VStack(alignment: .leading, spacing: 6) {
             let status = PlanStatus(entry.figures, now: entry.date)
             HStack(spacing: 6) {
-                PlanLogo(plan: entry.plan.kind, size: 16)
-                Text("\(entry.plan.kind.name) this week")
+                PlanLogo(plan: entry.plan, size: 16)
+                Text("\(entry.plan.name) this week")
                     .font(.system(size: 13, weight: .semibold))
                     .lineLimit(1)
                 Spacer(minLength: 8)
@@ -21,7 +21,7 @@ struct WeekView: View {
                 }
             }
             if case let .ready(figures) = status, let days = figures.days, !days.isEmpty {
-                DayColumns(days: days, accent: entry.plan.kind.barColor)
+                DayColumns(days: days, accent: entry.plan.barColor)
             } else {
                 WidgetMessage(text: status.message.isEmpty ? PlanStatus.noData.message : status.message)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)

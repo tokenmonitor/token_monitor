@@ -5,41 +5,52 @@ import WidgetKit
 // What the widgets share: the plan setting and the times to redraw. They read
 // the snapshot and make no request, since only the app talks to providers.
 
-/// The plan a widget shows. Raw values are the snapshot's provider ids.
-enum WidgetPlan: String, AppEnum, CaseIterable {
+/// A widget's plan setting. A plan's raw value is its provider id in the
+/// snapshot.
+enum WidgetPlan: String, AppEnum {
+    /// Whichever plan leads the app's order among those in use.
+    case firstInUse
     case claude
     case chatgpt
     case grok
 
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Plan"
     static let caseDisplayRepresentations: [WidgetPlan: DisplayRepresentation] = [
+        .firstInUse: "First plan in use",
         .claude: "Claude",
         .chatgpt: "ChatGPT",
         .grok: "Grok",
     ]
 
-    var kind: PlanKind {
+    /// The plan named; `nil` for the first in use.
+    private var named: PlanKind? {
         switch self {
+        case .firstInUse: nil
         case .claude: .claude
         case .chatgpt: .chatgpt
         case .grok: .grok
         }
     }
 
-    /// The plans a widget can be set to: those on and signed in, in the app's
-    /// order, or all of them when there is none to go by.
-    static func offered(in snapshot: SharedSnapshot?) -> [WidgetPlan] {
+    /// The plans on and signed in, in the app's order (the snapshot's), or all
+    /// of them when there is none to go by.
+    static func inUse(_ snapshot: SharedSnapshot?) -> [WidgetPlan] {
         let usable = (snapshot?.plans ?? [])
             .filter { $0.signedIn && $0.off != true }
             .compactMap { WidgetPlan(rawValue: $0.plan) }
-        return usable.isEmpty ? allCases : usable
+        return usable.isEmpty ? [.claude, .chatgpt, .grok] : usable
+    }
+
+    /// The plan to draw.
+    func plan(in snapshot: SharedSnapshot?) -> PlanKind {
+        named ?? Self.inUse(snapshot).lazy.compactMap(\.named).first ?? .claude
     }
 }
 
 /// The plan setting's list, read when a widget is edited.
 struct PlanOptions: DynamicOptionsProvider {
     func results() async throws -> [WidgetPlan] {
-        WidgetPlan.offered(in: SharedSnapshot.read())
+        [.firstInUse] + WidgetPlan.inUse(SharedSnapshot.read())
     }
 }
 
@@ -47,22 +58,15 @@ struct PlanOptions: DynamicOptionsProvider {
 struct OnePlanIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Plan"
 
-    /// `nil` until one is chosen. It has no stored default, which iOS would
-    /// work out once and keep, so the widget follows the plans in use.
-    @Parameter(title: "Plan", optionsProvider: PlanOptions())
-    var plan: WidgetPlan?
-
-    /// The chosen plan, or the first one offered.
-    var shownPlan: WidgetPlan {
-        plan ?? WidgetPlan.offered(in: SharedSnapshot.read()).first ?? .claude
-    }
+    @Parameter(title: "Plan", default: .firstInUse, optionsProvider: PlanOptions())
+    var plan: WidgetPlan
 }
 
 /// The snapshot as of one moment.
 struct SnapshotEntry: TimelineEntry {
     let date: Date
-    /// The plan the widget is set to.
-    var plan = WidgetPlan.claude
+    /// The plan the widget shows.
+    var plan = PlanKind.claude
     /// `nil` until the app has written a snapshot.
     let snapshot: SharedSnapshot?
     /// The app's Light mode switch.
@@ -80,15 +84,17 @@ enum Timelines {
     private static let span: TimeInterval = 6 * 60 * 60
     private static let reload: TimeInterval = 30 * 60
 
-    static func entry(_ plan: WidgetPlan, at date: Date = .now) -> SnapshotEntry {
-        SnapshotEntry(date: date, plan: plan, snapshot: SharedSnapshot.read(), light: Appearance.isLight)
+    static func entry(_ setting: WidgetPlan, at date: Date = .now) -> SnapshotEntry {
+        let snapshot = SharedSnapshot.read()
+        return SnapshotEntry(
+            date: date, plan: setting.plan(in: snapshot), snapshot: snapshot, light: Appearance.isLight)
     }
 
     /// Entries for the coming hours, with one at every reset and at every end
     /// of an advice, so old figures do not pass as current.
-    static func timeline(_ plan: WidgetPlan) -> Timeline<SnapshotEntry> {
+    static func timeline(_ setting: WidgetPlan) -> Timeline<SnapshotEntry> {
         let now = Date.now
-        let first = entry(plan, at: now)
+        let first = entry(setting, at: now)
         let ends = (first.snapshot?.plans ?? []).flatMap { figures in
             [figures.resetsAt, figures.advice?.validUntil, figures.pace?.until]
                 + (figures.windows ?? []).map(\.resetsAt)
@@ -101,7 +107,7 @@ enum Timelines {
             }
         }
         let entries = dates.sorted().map {
-            SnapshotEntry(date: $0, plan: plan, snapshot: first.snapshot, light: first.light)
+            SnapshotEntry(date: $0, plan: first.plan, snapshot: first.snapshot, light: first.light)
         }
         return Timeline(entries: entries, policy: .after(now.addingTimeInterval(reload)))
     }
@@ -114,11 +120,11 @@ struct PlanProvider: AppIntentTimelineProvider {
     }
 
     func snapshot(for configuration: OnePlanIntent, in _: Context) async -> SnapshotEntry {
-        Timelines.entry(configuration.shownPlan)
+        Timelines.entry(configuration.plan)
     }
 
     func timeline(for configuration: OnePlanIntent, in _: Context) async -> Timeline<SnapshotEntry> {
-        Timelines.timeline(configuration.shownPlan)
+        Timelines.timeline(configuration.plan)
     }
 }
 
@@ -129,10 +135,10 @@ struct AllPlansProvider: TimelineProvider {
     }
 
     func getSnapshot(in _: Context, completion: @escaping (SnapshotEntry) -> Void) {
-        completion(Timelines.entry(.claude))
+        completion(Timelines.entry(.firstInUse))
     }
 
     func getTimeline(in _: Context, completion: @escaping (Timeline<SnapshotEntry>) -> Void) {
-        completion(Timelines.timeline(.claude))
+        completion(Timelines.timeline(.firstInUse))
     }
 }

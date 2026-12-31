@@ -46,7 +46,7 @@ struct PlanFullView: View {
             // The room the bars leave is shared above and below them.
             Spacer(minLength: 0)
             if let days = figures.days, !days.isEmpty {
-                DayColumns(days: days, accent: entry.plan.kind.barColor)
+                DayColumns(days: days, accent: entry.plan.barColor)
                 Spacer(minLength: 0)
             }
             if let pace = figures.pace, !ResetCaption.hasReset(pace.until, now: entry.date) {
@@ -61,8 +61,8 @@ struct PlanFullView: View {
 
     private var header: some View {
         HStack(spacing: 6) {
-            PlanLogo(plan: entry.plan.kind, size: 16)
-            Text(entry.plan.kind.name)
+            PlanLogo(plan: entry.plan, size: 16)
+            Text(entry.plan.name)
                 .font(.system(size: 15, weight: .bold))
         }
     }
@@ -83,7 +83,7 @@ struct PlanFullView: View {
             }
             .font(.system(size: 12, weight: .semibold))
             .lineLimit(1)
-            UsageBar(fraction: ended ? 0 : window.usedPercent / 100, accent: entry.plan.kind.barColor)
+            UsageBar(fraction: ended ? 0 : window.usedPercent / 100, accent: entry.plan.barColor)
         }
     }
 

@@ -55,12 +55,12 @@ struct MascotView: View {
 
     private func detail(_ advice: SharedSnapshot.Advice) -> String {
         if let resetsAt = advice.resetsAt {
-            return "\(entry.plan.kind.name) resets in \(ResetCaption.countdown(to: resetsAt, from: entry.date))"
+            return "\(entry.plan.name) resets in \(ResetCaption.countdown(to: resetsAt, from: entry.date))"
         }
         if let note = advice.note {
-            return "\(entry.plan.kind.name): \(note)"
+            return "\(entry.plan.name): \(note)"
         }
-        return "\(percentText(advice.leftPercent ?? 0)) of \(entry.plan.kind.name) left this week"
+        return "\(percentText(advice.leftPercent ?? 0)) of \(entry.plan.name) left this week"
     }
 }
 

@@ -6,7 +6,7 @@ struct TwoLimitsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            WidgetHeader(plan: entry.plan.kind)
+            WidgetHeader(plan: entry.plan)
             Spacer(minLength: 0)
             let status = PlanStatus(entry.figures, now: entry.date)
             if case let .ready(figures) = status, let windows = figures.windows, !windows.isEmpty {
@@ -33,7 +33,7 @@ struct TwoLimitsView: View {
                     .monospacedDigit()
             }
             .font(.system(size: 13, weight: .semibold))
-            UsageBar(fraction: ended ? 0 : window.usedPercent / 100, accent: entry.plan.kind.barColor)
+            UsageBar(fraction: ended ? 0 : window.usedPercent / 100, accent: entry.plan.barColor)
             Text(caption(window, ended: ended))
                 .font(.system(size: 11))
                 .foregroundStyle(.secondary)
