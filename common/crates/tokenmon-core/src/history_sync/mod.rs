@@ -4,13 +4,15 @@
 //! The file holds percentages, times and account codes. It holds no token,
 //! name or address.
 
+mod account;
 mod file;
 mod key;
 mod merge;
 
+pub use account::{KeptApart, ResetEvidence, SameAccountAnswer, SignInMark, reset_evidence};
 pub use file::{
     CLOCK_SKEW_SECS, FORMAT_VERSION, MAX_DAYS, MAX_FILE_BYTES, OpenError, ProviderHistory, Reading,
     SealError, SyncDay, SyncHistory, decode_history, open, seal,
 };
 pub use key::{AccountCode, KEY_BYTES, KeyError, SyncKey};
-pub use merge::{KeptApart, Merged, PhoneHistory, merge};
+pub use merge::{Merged, PhoneHistory, merge};

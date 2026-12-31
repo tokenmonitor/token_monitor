@@ -5,7 +5,7 @@ use std::sync::{Arc, Mutex};
 
 use chrono::{DateTime, NaiveDate, TimeZone as _, Timelike as _, Utc};
 use tokenmon_core::history_sync::{
-    Merged, PhoneHistory, ProviderHistory, Reading, SyncDay, SyncKey, merge,
+    Merged, PhoneHistory, ProviderHistory, Reading, SignInMark, SyncDay, SyncKey, merge,
 };
 use tokenmon_core::settings::{AppSettings, SettingsFile};
 use tokenmon_core::storage::{DailyQuotaDeltaStore, HourlyDeltaActivityStore, InMemoryStringStore};
@@ -184,9 +184,11 @@ async fn the_join_counts_as_the_mac_alone_would() {
         let (kept, hour_used) = mac_keeps(&all[..cut]).await;
         let dates: BTreeSet<NaiveDate> =
             kept.days.keys().chain(kept.hours.keys()).copied().collect();
+        let sign_in = SignInMark::generate().expect("random");
         let mac = ProviderHistory {
             provider: ProviderId::Claude,
             account,
+            sign_in,
             last: all[cut - 1],
             hour_used,
             days: dates
@@ -200,6 +202,8 @@ async fn the_join_counts_as_the_mac_alone_would() {
         };
         let phone = PhoneHistory {
             account,
+            sign_in,
+            answer: None,
             days: &BTreeMap::new(),
             readings: &all[cut..],
         };

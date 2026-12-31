@@ -30,6 +30,8 @@ fuzz_target!(|data: &[u8]| {
     for mac in &history.providers {
         let phone = PhoneHistory {
             account: mac.account,
+            sign_in: mac.sign_in,
+            answer: None,
             days: &days,
             readings: &readings,
         };

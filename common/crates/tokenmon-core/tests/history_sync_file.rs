@@ -3,8 +3,8 @@
 use chrono::{DateTime, NaiveDate, TimeDelta, TimeZone as _, Utc};
 use tokenmon_core::ProviderId;
 use tokenmon_core::history_sync::{
-    MAX_DAYS, MAX_FILE_BYTES, OpenError, ProviderHistory, Reading, SealError, SyncDay, SyncHistory,
-    SyncKey, decode_history, open, seal,
+    MAX_DAYS, MAX_FILE_BYTES, OpenError, ProviderHistory, Reading, SealError, SignInMark, SyncDay,
+    SyncHistory, SyncKey, decode_history, open, seal,
 };
 
 fn now() -> DateTime<Utc> {
@@ -17,6 +17,12 @@ fn key(byte: u8) -> SyncKey {
     SyncKey::from_bytes(&[byte; 32]).expect("32 bytes")
 }
 
+/// One mark for every history built here, so that two are equal.
+fn mark() -> SignInMark {
+    static MARK: std::sync::OnceLock<SignInMark> = std::sync::OnceLock::new();
+    *MARK.get_or_init(|| SignInMark::generate().expect("random"))
+}
+
 fn history() -> SyncHistory {
     let mut hours = [0.0; 24];
     hours[9] = 4.5;
@@ -25,6 +31,7 @@ fn history() -> SyncHistory {
         providers: vec![ProviderHistory {
             provider: ProviderId::Claude,
             account: key(1).account_code(ProviderId::Claude, "org-1"),
+            sign_in: mark(),
             last: Reading {
                 at: now(),
                 day_percent: 41.5,

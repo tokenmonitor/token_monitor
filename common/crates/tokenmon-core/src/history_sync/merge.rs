@@ -16,6 +16,7 @@ use std::sync::Arc;
 
 use chrono::NaiveDate;
 
+use super::account::{KeptApart, SameAccountAnswer, Sides, SignInMark, may_join};
 use super::file::{ProviderHistory, Reading, SyncDay};
 use super::key::AccountCode;
 use crate::clock::Clock;
@@ -30,19 +31,14 @@ use crate::storage::{
 pub struct PhoneHistory<'a> {
     /// The signed-in account, where the provider names it.
     pub account: Option<AccountCode>,
+    /// The mark of the phone's sign-in.
+    pub sign_in: SignInMark,
+    /// What the user last answered about this provider.
+    pub answer: Option<SameAccountAnswer>,
     /// The points its own store counted on each day.
     pub days: &'a BTreeMap<NaiveDate, f64>,
     /// Its own readings, oldest first.
     pub readings: &'a [Reading],
-}
-
-/// Why the two histories are not joined.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum KeptApart {
-    /// One side does not know which account it has.
-    UnknownAccount,
-    /// The Mac uses another account.
-    OtherAccount,
 }
 
 /// The days and hours to draw, in percentage points.
@@ -61,7 +57,8 @@ pub struct Merged {
 /// of the window the day counter follows.
 ///
 /// # Errors
-/// [`KeptApart`] unless both sides name the same account.
+/// [`KeptApart`] when the two name different accounts, or cannot tell and the
+/// user has not said yes for these two sign-ins.
 pub fn merge(
     mac: &ProviderHistory,
     phone: Option<PhoneHistory<'_>>,
@@ -69,12 +66,13 @@ pub fn merge(
     clock: &Arc<dyn Clock>,
 ) -> Result<Merged, KeptApart> {
     if let Some(phone) = &phone {
-        let (Some(theirs), Some(ours)) = (mac.account, phone.account) else {
-            return Err(KeptApart::UnknownAccount);
-        };
-        if theirs != ours {
-            return Err(KeptApart::OtherAccount);
-        }
+        may_join(Sides {
+            mac_account: mac.account,
+            mac_sign_in: mac.sign_in,
+            phone_account: phone.account,
+            phone_sign_in: phone.sign_in,
+            answer: phone.answer,
+        })?;
     }
     let date_of = |key: &str| key.parse::<NaiveDate>().ok();
     let last_key = day_key(clock.as_ref(), mac.last.at);

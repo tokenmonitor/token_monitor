@@ -7,7 +7,7 @@ use std::sync::Arc;
 
 use chrono::{DateTime, Datelike as _, NaiveDate, TimeZone as _, Timelike as _, Utc};
 use tokenmon_core::history_sync::{
-    Merged, PhoneHistory, ProviderHistory, Reading, SyncDay, SyncKey, merge,
+    Merged, PhoneHistory, ProviderHistory, Reading, SignInMark, SyncDay, SyncKey, merge,
 };
 use tokenmon_core::storage::InMemoryStringStore;
 use tokenmon_core::{Clock, ManualClock, ProviderId};
@@ -92,9 +92,11 @@ fn joined(all: &[Read], seen: usize) -> Merged {
     let (kept, hour_used) = mac_keeps(&all[..seen]);
     let dates: std::collections::BTreeSet<NaiveDate> =
         kept.days.keys().chain(kept.hours.keys()).copied().collect();
+    let sign_in = SignInMark::generate().expect("random");
     let mac = ProviderHistory {
         provider: ProviderId::Grok,
         account,
+        sign_in,
         last: reading(&all[seen - 1]),
         hour_used,
         days: dates
@@ -109,6 +111,8 @@ fn joined(all: &[Read], seen: usize) -> Merged {
     let log: Vec<Reading> = all.iter().map(reading).collect();
     let phone = PhoneHistory {
         account,
+        sign_in,
+        answer: None,
         days: &BTreeMap::new(),
         readings: &log,
     };

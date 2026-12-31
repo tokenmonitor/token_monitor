@@ -5,9 +5,10 @@ mod common;
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use chrono::{DateTime, NaiveDate, TimeZone as _, Utc};
+use chrono::{DateTime, NaiveDate, TimeDelta, TimeZone as _, Utc};
 use tokenmon_core::history_sync::{
-    AccountCode, KeptApart, Merged, PhoneHistory, ProviderHistory, Reading, SyncDay, SyncKey, merge,
+    AccountCode, KeptApart, Merged, PhoneHistory, ProviderHistory, Reading, ResetEvidence,
+    SameAccountAnswer, SignInMark, SyncDay, SyncKey, merge, reset_evidence,
 };
 use tokenmon_core::{Clock, ManualClock, ProviderId};
 
@@ -24,6 +25,16 @@ fn date(day: u32) -> NaiveDate {
 
 fn clock() -> Arc<dyn Clock> {
     Arc::new(ManualClock::new(at(20, 12)))
+}
+
+fn mac_sign_in() -> SignInMark {
+    static MARK: std::sync::OnceLock<SignInMark> = std::sync::OnceLock::new();
+    *MARK.get_or_init(|| SignInMark::generate().expect("random"))
+}
+
+fn phone_sign_in() -> SignInMark {
+    static MARK: std::sync::OnceLock<SignInMark> = std::sync::OnceLock::new();
+    *MARK.get_or_init(|| SignInMark::generate().expect("random"))
 }
 
 fn account(name: &str) -> Option<AccountCode> {
@@ -59,6 +70,7 @@ fn mac() -> ProviderHistory {
     ProviderHistory {
         provider: ProviderId::Claude,
         account: account("org"),
+        sign_in: mac_sign_in(),
         last: reading(15, 14, 40.0, 20.0),
         hour_used: None,
         days: vec![sync_day(14, 8.0, 10), sync_day(15, 10.0, 9)],
@@ -69,6 +81,8 @@ fn joined(days: &[(u32, f64)], readings: &[Reading]) -> Merged {
     let days: BTreeMap<_, _> = days.iter().map(|&(d, used)| (date(d), used)).collect();
     let phone = PhoneHistory {
         account: account("org"),
+        sign_in: phone_sign_in(),
+        answer: None,
         days: &days,
         readings,
     };
@@ -163,23 +177,100 @@ fn a_mac_day_the_phone_has_not_reached_is_kept_on_its_day() {
     assert_eq!(merged.hours.len(), 2);
 }
 
-/// The histories are joined only when both name one account.
-#[test]
-fn another_or_unknown_account_is_kept_apart() {
+fn join_of(
+    theirs: Option<AccountCode>,
+    ours: Option<AccountCode>,
+    answer: Option<SameAccountAnswer>,
+) -> Option<KeptApart> {
+    let mac = ProviderHistory {
+        account: theirs,
+        ..mac()
+    };
     let days = BTreeMap::new();
-    let phone = |account| PhoneHistory {
-        account,
+    let phone = PhoneHistory {
+        account: ours,
+        sign_in: phone_sign_in(),
+        answer,
         days: &days,
         readings: &[],
     };
-    let with = |mac: &ProviderHistory, theirs| merge(mac, Some(phone(theirs)), 7, &clock());
-    assert_eq!(with(&mac(), account("other")), Err(KeptApart::OtherAccount));
-    assert_eq!(with(&mac(), None), Err(KeptApart::UnknownAccount));
-    let nameless = ProviderHistory {
-        account: None,
-        ..mac()
+    merge(&mac, Some(phone), 7, &clock()).err()
+}
+
+fn answered(same: bool) -> SameAccountAnswer {
+    SameAccountAnswer {
+        mac: mac_sign_in(),
+        phone: phone_sign_in(),
+        same,
+    }
+}
+
+/// Two codes settle it: the same account joins without a question, and no
+/// answer joins two different ones.
+#[test]
+fn account_codes_decide_where_both_devices_have_one() {
+    let (org, other) = (account("org"), account("other"));
+    assert_eq!(join_of(org, org, None), None);
+    assert_eq!(join_of(org, org, Some(answered(false))), None);
+    for answer in [None, Some(answered(true))] {
+        assert_eq!(join_of(org, other, answer), Some(KeptApart::OtherAccount));
+    }
+}
+
+/// Without both codes the histories stay apart until the user says yes.
+#[test]
+fn the_user_is_asked_where_a_device_cannot_name_the_account() {
+    let org = account("org");
+    for (theirs, ours) in [(None, org), (org, None), (None, None)] {
+        assert_eq!(join_of(theirs, ours, None), Some(KeptApart::Unanswered));
+        assert_eq!(join_of(theirs, ours, Some(answered(true))), None);
+        assert_eq!(
+            join_of(theirs, ours, Some(answered(false))),
+            Some(KeptApart::Declined)
+        );
+    }
+}
+
+/// An answer covers the two sign-ins it was given for: a new sign-in on
+/// either device asks again, after a yes or a no.
+#[test]
+fn an_answer_lapses_when_either_sign_in_changes() {
+    for same in [true, false] {
+        let given = answered(same);
+        let new_on_mac = SameAccountAnswer {
+            mac: SignInMark::generate().expect("random"),
+            ..given
+        };
+        let new_on_phone = SameAccountAnswer {
+            phone: SignInMark::generate().expect("random"),
+            ..given
+        };
+        for stale in [new_on_mac, new_on_phone] {
+            assert_eq!(
+                join_of(None, None, Some(stale)),
+                Some(KeptApart::Unanswered)
+            );
+        }
+    }
+}
+
+/// The reset times word the question: the same within the usual skew, clearly
+/// different, or no evidence once a window has ended.
+#[test]
+fn reset_times_are_evidence_only_while_both_windows_run() {
+    let now = at(15, 14);
+    let resetting = |at| Reading {
+        resets_at: at,
+        ..reading(15, 14, 40.0, 20.0)
     };
-    assert_eq!(with(&nameless, None), Err(KeptApart::UnknownAccount));
+    let mac = resetting(Some(at(17, 9)));
+    let evidence = |phone| reset_evidence(&mac, &resetting(phone), now);
+    let off = |seconds| Some(at(17, 9) + TimeDelta::seconds(seconds));
+    assert_eq!(evidence(off(300)), ResetEvidence::Agrees);
+    assert_eq!(evidence(off(-301)), ResetEvidence::Differs);
+    assert_eq!(evidence(Some(at(19, 9))), ResetEvidence::Differs);
+    assert_eq!(evidence(None), ResetEvidence::Unknown);
+    assert_eq!(evidence(Some(at(15, 9))), ResetEvidence::Unknown);
 }
 
 /// A provider the phone is not signed in to is drawn from the Mac alone.

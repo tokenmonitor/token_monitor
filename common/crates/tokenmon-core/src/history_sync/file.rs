@@ -9,6 +9,7 @@ use aws_lc_rs::aead::{AES_256_GCM, Aad, NONCE_LEN, Nonce, RandomizedNonceKey};
 use chrono::{DateTime, NaiveDate, TimeDelta, Utc};
 use serde::{Deserialize, Serialize};
 
+use super::account::SignInMark;
 use super::key::{AccountCode, SyncKey};
 use crate::provider::ProviderId;
 
@@ -59,6 +60,8 @@ pub struct ProviderHistory {
     pub provider: ProviderId,
     /// The account they belong to, where the provider names it.
     pub account: Option<AccountCode>,
+    /// The mark of the Mac's sign-in.
+    pub sign_in: SignInMark,
     /// The last reading behind the days.
     pub last: Reading,
     /// What the Mac's count holds for the hour of that reading. Its history
