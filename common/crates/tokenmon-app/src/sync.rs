@@ -27,6 +27,11 @@ pub enum TurnOnError {
     NotSaved,
 }
 
+/// The vault would not remove the key: sync is still on.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+#[error("the key could not be removed")]
+pub struct TurnOffError;
+
 /// The Mac's secrets for iPhone sync.
 #[derive(Debug)]
 pub struct PhoneSync {
@@ -63,10 +68,18 @@ impl PhoneSync {
 
     /// Turns sync off and forgets the key and the marks, so that no paired
     /// phone can read what a later key seals.
-    pub fn turn_off(&self) {
+    ///
+    /// # Errors
+    /// The vault kept the key, so sync is still on. The vault tries again when
+    /// it is next opened.
+    pub fn turn_off(&self) -> Result<(), TurnOffError> {
         self.vault.remove(KEY_ACCOUNT);
         for provider in MARKED {
             self.vault.remove(&mark_account(provider));
+        }
+        match self.key() {
+            None => Ok(()),
+            Some(_) => Err(TurnOffError),
         }
     }
 
@@ -83,9 +96,9 @@ impl PhoneSync {
         self.vault.set(&text, &account).then_some(mark)
     }
 
-    /// Ends the mark of `provider`'s sign-in: signed out, or another account
-    /// signed in. Grok's mark also ends with Cursor's sign-in, whose readings
-    /// are the shared pool's.
+    /// Ends the mark of `provider`'s sign-in: signed out, or signed in anew.
+    /// Grok's mark also ends with Cursor's sign-in, whose readings are the
+    /// shared pool's.
     pub fn sign_in_changed(&self, provider: ProviderId) {
         let provider = provider.sign_in_provider();
         self.vault.remove(&mark_account(provider));

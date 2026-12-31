@@ -129,10 +129,15 @@ impl App {
         let late: Arc<OnceLock<Weak<AppModel>>> = Arc::new(OnceLock::new());
         let _ = late.set(Arc::downgrade(&model));
         let completed = Arc::clone(&late);
+        let marks = Arc::clone(&phone_sync);
         let signin = Arc::new(SignInService::new(
             inputs.web_host,
             Arc::clone(&sessions),
             Arc::new(move |provider| {
+                // Whoever signed in, a phone's answer about the last sign-in
+                // is over. The session reports a change of account only where
+                // it had an identity stored.
+                marks.sign_in_changed(provider);
                 if let Some(model) = completed.get().and_then(Weak::upgrade) {
                     model.sign_in_completed(provider);
                 }

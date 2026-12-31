@@ -4,7 +4,7 @@ use std::io;
 use std::path::Path;
 use std::sync::{Arc, Mutex};
 
-use tokenmon_app::sync::{EndMark, PhoneSync, TurnOnError};
+use tokenmon_app::sync::{EndMark, PhoneSync, TurnOffError, TurnOnError};
 use tokenmon_core::history_sync::pairing_code;
 use tokenmon_core::{AuthEvent, AuthEventListener, ProviderId};
 use tokenmon_platform::secrets::{FakeEncryptor, Vault};
@@ -27,7 +27,7 @@ fn the_key_lasts_until_sync_is_turned_off() {
     assert_eq!(sync.turn_on(), Ok(key.clone()));
     assert_eq!(sync_in(dir.path(), &encryptor).key(), Some(key.clone()));
 
-    sync.turn_off();
+    assert_eq!(sync.turn_off(), Ok(()));
     assert_eq!(sync.key(), None);
     assert_ne!(sync.turn_on(), Ok(key));
 }
@@ -43,6 +43,19 @@ fn an_unsaved_key_leaves_sync_off() {
     assert_eq!(sync.turn_on(), Err(TurnOnError::NotSaved));
     assert_eq!(sync.key(), None);
     assert_eq!(sync.mark(ProviderId::Claude), None);
+}
+
+/// A vault that cannot drop the key says so, and sync still shows as on.
+#[test]
+fn a_refused_removal_leaves_sync_on() {
+    let dir = tempfile::tempdir().expect("tempdir");
+    let encryptor = Arc::new(FakeEncryptor::default());
+    let sync = sync_in(dir.path(), &encryptor);
+    let key = sync.turn_on().expect("on");
+    encryptor.set_fail_protect(true);
+
+    assert_eq!(sync.turn_off(), Err(TurnOffError));
+    assert_eq!(sync.key(), Some(key));
 }
 
 /// A sign-in keeps one mark until the account goes. Cursor's sign-in ends
