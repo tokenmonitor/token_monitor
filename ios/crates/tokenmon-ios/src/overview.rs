@@ -243,8 +243,8 @@ fn hour_inputs(series: &[(HourSeries, [f64; 24])]) -> Vec<Vec<HourActivityInput>
 }
 
 /// The page for `states`, each with whether its session asks for a sign-in,
-/// the split of Grok's pool, the card and reset of a saved `OpenRouter` key and today's hourly weights
-/// of the series that record them.
+/// the split of Grok's pool, the card and reset of a saved `OpenRouter` key and
+/// today's hourly weights of the series that record them.
 pub(crate) fn overview(
     states: &[(PlanState, bool)],
     grok_split: Option<&SplitInput>,
