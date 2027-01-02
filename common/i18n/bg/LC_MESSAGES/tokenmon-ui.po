@@ -111,6 +111,9 @@ msgstr "Категории, показани в разбивката на Grok."
 msgid "Chat"
 msgstr "Чат"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot и Build в един раздел"
+
 msgid "Check automatically"
 msgstr "Проверявай автоматично"
 
@@ -204,6 +207,9 @@ msgstr "Все още не е намерена влязла сесия. Завъ
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "Не може да се осъществи достъп до системния ключодържател ({}). TokenMon никога не съхранява данни за вход в некриптиран вид."
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "Не може да се прочете делът на всеки продукт от {}: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Данните за вход не можаха да бъдат запазени сигурно. TokenMon никога не съхранява идентификационни данни некриптирани. Проверете дали акаунтът ви в Windows може да използва защита на данните, и опитайте отново."
 
@@ -260,6 +266,9 @@ msgstr "Готово"
 
 msgid "Down {}, {}"
 msgstr "По-малко с {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Изтегляне, проверка и инсталиране на TokenMon {}"
 
 msgid "Edit"
 msgstr "Редактиране"
@@ -330,8 +339,17 @@ msgstr "Общи"
 msgid "Get the Antigravity CLI…"
 msgstr "Вземете Antigravity CLI…"
 
+msgid "Grok (all)"
+msgstr "Grok (всички)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (всички) обединява Grok Chat, Grok Bot и Grok Build. Всеки от тях може да има и собствен раздел."
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot не е наличен за този акаунт в Cursor."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot използва вашия акаунт в Cursor."
 
 msgid "Grok categories"
 msgstr "Категории на Grok"
@@ -500,6 +518,9 @@ msgstr "Ново този месец"
 
 msgid "Next expires {}"
 msgstr "Следващото изтича {}"
+
+msgid "Next resets"
+msgstr "Следващи нулирания"
 
 msgid "Next week"
 msgstr "Следващата седмица"
@@ -855,8 +876,14 @@ msgstr "Споделяйте с tokenmon.xyz дневния брой токен�
 msgid "Show TokenMon"
 msgstr "Показване на TokenMon"
 
+msgid "Show TokenMon in the Dock"
+msgstr "Показване на TokenMon в Dock"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Показване на TokenMon в контекстното меню на работния плот"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Показване на TokenMon в лентата на задачите"
 
 msgid "Show less"
 msgstr "Показване на по-малко"
@@ -941,6 +968,9 @@ msgstr "Влезте в акаунта си в Cursor. Този прозорец
 
 msgid "Sign in to {} to load usage."
 msgstr "Влезте в {}, за да се зареди използването."
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Влезте в {}, за да видите дела на всеки продукт."
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Влезте с акаунта си в Grok / xAI. Този прозорец се затваря сам, щом се върнете в grok.com."
@@ -1146,6 +1176,9 @@ msgstr "Този ключ няма лимит на кредитите, зато�
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "Този план няма включена квота за Bot — използването се таксува по потребление."
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Този прозорец не може да отвори {}. Ако входът спре тук, опитайте друг начин за вход."
+
 msgid "This {}"
 msgstr "Този {}"
 
@@ -1197,6 +1230,9 @@ msgstr "Токени този месец"
 msgid "Top Models by Spend"
 msgstr "Топ модели по разходи"
 
+msgid "Top providers this month"
+msgstr "Водещи доставчици този месец"
+
 msgid "Total"
 msgstr "Общо"
 
@@ -1232,6 +1268,9 @@ msgstr "Неочаквани данни за версията"
 
 msgid "Unrecognized Go status response."
 msgstr "Неразпознат отговор за състоянието на Go."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "В лентата с менюта се показват най-много четири стълбови графики."
 
 msgid "Up {}, {}"
 msgstr "Повече с {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "Показване на всички"
 msgid "Voice"
 msgstr "Глас"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "Изчаква се {} да отчете дела на всеки продукт."
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "Входът през уеб изисква WebKitGTK. Инсталирайте webkit2gtk3 (RHEL, Rocky, Alma 8 и 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 и 22.04, Debian 11 и 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 и по-нови, Debian 13) или webkit2gtk4.1 (Fedora, RHEL 10), после опитайте отново."
 
@@ -1349,6 +1391,18 @@ msgstr "Вече сте в класацията"
 
 msgid "about {}"
 msgstr "около {}"
+
+msgid "by spend"
+msgstr "по разходи"
+
+msgid "in {}d {}h"
+msgstr "след {} д {} ч"
+
+msgid "in {}h {}m"
+msgstr "след {} ч {} мин"
+
+msgid "in {}m"
+msgstr "след {} мин"
 
 msgid "no listed price"
 msgstr "няма цена"
@@ -1415,6 +1469,12 @@ msgstr "{} с"
 
 msgid "{} session expired. Sign in again."
 msgstr "{}: сесията е изтекла. Влезте отново."
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} не показва продукт, използвал пула тази седмица."
+
+msgid "{} this month"
+msgstr "{} този месец"
 
 msgid "{} tokens"
 msgstr "Токени: {}"
@@ -1514,54 +1574,3 @@ msgstr "— Седмично"
 
 msgid "← Back"
 msgstr "← Назад"
-
-msgid "Show TokenMon in the Dock"
-msgstr "Показване на TokenMon в Dock"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "Показване на TokenMon в лентата на задачите"
-
-msgid "Top providers this month"
-msgstr "Водещи доставчици този месец"
-
-msgid "by spend"
-msgstr "по разходи"
-
-msgid "Next resets"
-msgstr "Следващи нулирания"
-
-msgid "in {}d {}h"
-msgstr "след {} д {} ч"
-
-msgid "in {}h {}m"
-msgstr "след {} ч {} мин"
-
-msgid "in {}m"
-msgstr "след {} мин"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot и Build в един раздел"
-
-msgid "Grok (all)"
-msgstr "Grok (всички)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (всички) обединява Grok Chat, Grok Bot и Grok Build. Всеки от тях може да има и собствен раздел."
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "В лентата с менюта се показват най-много четири стълбови графики."
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot използва вашия акаунт в Cursor."
-
-msgid "{} this month"
-msgstr "{} този месец"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Изтегляне, проверка и инсталиране на TokenMon {}"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "Влезте в {}, за да видите дела на всеки продукт."
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "Този прозорец не може да отвори {}. Ако входът спре тук, опитайте друг начин за вход."

@@ -365,6 +365,7 @@ fn pool_tab(
         Some(SnapshotView::Cursor(s)) => s,
         _ => None,
     };
+    let grok_loaded = grok.is_some();
     let (chat_products, saved_resets, shares) = grok
         .map(|s| (s.breakdown_products, s.saved_resets, s.pool_shares))
         .unwrap_or_default();
@@ -375,6 +376,8 @@ fn pool_tab(
             status: status(env, settings.headline_source(tab)),
             pool,
             grok_signed_in: env.sessions.signed_in(ProviderId::Grok),
+            grok_error: status(env, ProviderId::Grok).last_error,
+            grok_loaded,
             chat_products,
             saved_resets,
             shares,

@@ -111,6 +111,9 @@ msgstr "A Grok-bontásban megjelenített kategóriák."
 msgid "Chat"
 msgstr "Csevegés"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot és Build egy lapon"
+
 msgid "Check automatically"
 msgstr "Automatikus ellenőrzés"
 
@@ -204,6 +207,9 @@ msgstr "Még nem található bejelentkezett munkamenet. Fejezze be a bejelentkez
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "Nem sikerült elérni a rendszer kulcstartóját ({}). A TokenMon soha nem tárol titkosítatlanul hitelesítő adatokat."
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "Nem sikerült beolvasni az egyes termékek részesedését innen: {}: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "A bejelentkezési adatok nem menthetők biztonságosan. A TokenMon soha nem tárol titkosítatlan hitelesítő adatokat. Ellenőrizze, hogy a Windows-fiókja használhatja az adatvédelmet, majd próbálja újra."
 
@@ -260,6 +266,9 @@ msgstr "Kész"
 
 msgid "Down {}, {}"
 msgstr "Le {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "TokenMon {} letöltése, ellenőrzése és telepítése"
 
 msgid "Edit"
 msgstr "Szerkesztés"
@@ -330,8 +339,17 @@ msgstr "Általános"
 msgid "Get the Antigravity CLI…"
 msgstr "Antigravity CLI letöltése…"
 
+msgid "Grok (all)"
+msgstr "Grok (összes)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "A Grok (összes) egyesíti a Grok Chat, a Grok Bot és a Grok Build adatait. Mindegyiknek saját lapja is lehet."
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "A Grok Bot nem érhető el ezen a Cursor-fiókon."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "A Grok Bot az Ön Cursor-fiókját használja."
 
 msgid "Grok categories"
 msgstr "Grok-kategóriák"
@@ -500,6 +518,9 @@ msgstr "Új ebben a hónapban"
 
 msgid "Next expires {}"
 msgstr "Következő lejárat: {}"
+
+msgid "Next resets"
+msgstr "Következő visszaállítások"
 
 msgid "Next week"
 msgstr "Jövő hét"
@@ -855,8 +876,14 @@ msgstr "Napi tokenszám szolgáltatónként és modellenként, alkalmazásverzi�
 msgid "Show TokenMon"
 msgstr "TokenMon megjelenítése"
 
+msgid "Show TokenMon in the Dock"
+msgstr "TokenMon megjelenítése a Dockban"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "TokenMon megjelenítése az asztal jobb gombos menüjében"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "TokenMon megjelenítése a tálcán"
 
 msgid "Show less"
 msgstr "Kevesebb"
@@ -941,6 +968,9 @@ msgstr "Jelentkezzen be a Cursor-fiókjába. Ez az ablak magától bezárul, ami
 
 msgid "Sign in to {} to load usage."
 msgstr "A használat betöltéséhez jelentkezzen be ide: {}."
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Az egyes termékek részesedésének megtekintéséhez jelentkezzen be ide: {}."
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Jelentkezzen be Grok / xAI-fiókjával. Ez az ablak magától bezárul, amint visszatér a grok.com oldalra."
@@ -1146,6 +1176,9 @@ msgstr "Ennek a kulcsnak nincs hitelplafonja, ezért a használat csak költség
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "Ez a csomag nem tartalmaz Bot-keretet — a használat igény szerint kerül számlázásra."
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Ez az ablak nem tudja megnyitni a következőt: {}. Ha a bejelentkezés itt elakad, próbáljon másik bejelentkezési módot."
+
 msgid "This {}"
 msgstr "Ez a {} gép"
 
@@ -1197,6 +1230,9 @@ msgstr "E havi tokenek"
 msgid "Top Models by Spend"
 msgstr "Legtöbbet költő modellek"
 
+msgid "Top providers this month"
+msgstr "A hónap legnagyobb szolgáltatói"
+
 msgid "Total"
 msgstr "Összesen"
 
@@ -1232,6 +1268,9 @@ msgstr "Váratlan kiadási adatok"
 
 msgid "Unrecognized Go status response."
 msgstr "Ismeretlen Go-állapotválasz."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "A menüsorban legfeljebb négy oszlopdiagram jelenik meg."
 
 msgid "Up {}, {}"
 msgstr "Fel {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "Összes megtekintése"
 msgid "Voice"
 msgstr "Hang"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "Várakozás arra, hogy a(z) {} jelentse az egyes termékek részesedését."
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "A webes bejelentkezéshez WebKitGTK szükséges. Telepítse a következőt: webkit2gtk3 (RHEL, Rocky, Alma 8 és 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 és 22.04, Debian 11 és 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 és újabb, Debian 13) vagy webkit2gtk4.1 (Fedora, RHEL 10), majd próbálja újra."
 
@@ -1349,6 +1391,18 @@ msgstr "Felkerült a ranglistára"
 
 msgid "about {}"
 msgstr "kb. {}"
+
+msgid "by spend"
+msgstr "költés szerint"
+
+msgid "in {}d {}h"
+msgstr "{} n {} ó múlva"
+
+msgid "in {}h {}m"
+msgstr "{} ó {} p múlva"
+
+msgid "in {}m"
+msgstr "{} p múlva"
 
 msgid "no listed price"
 msgstr "nincs listázott ár"
@@ -1415,6 +1469,12 @@ msgstr "{} mp"
 
 msgid "{} session expired. Sign in again."
 msgstr "A(z) {} munkamenete lejárt. Jelentkezzen be újra."
+
+msgid "{} shows no product using the pool this week."
+msgstr "A(z) {} szerint ezen a héten egyik termék sem használta a közös keretet."
+
+msgid "{} this month"
+msgstr "{} ebben a hónapban"
 
 msgid "{} tokens"
 msgstr "{} token"
@@ -1514,54 +1574,3 @@ msgstr "— Heti"
 
 msgid "← Back"
 msgstr "← Vissza"
-
-msgid "Show TokenMon in the Dock"
-msgstr "TokenMon megjelenítése a Dockban"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "TokenMon megjelenítése a tálcán"
-
-msgid "Top providers this month"
-msgstr "A hónap legnagyobb szolgáltatói"
-
-msgid "by spend"
-msgstr "költés szerint"
-
-msgid "Next resets"
-msgstr "Következő visszaállítások"
-
-msgid "in {}d {}h"
-msgstr "{} n {} ó múlva"
-
-msgid "in {}h {}m"
-msgstr "{} ó {} p múlva"
-
-msgid "in {}m"
-msgstr "{} p múlva"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot és Build egy lapon"
-
-msgid "Grok (all)"
-msgstr "Grok (összes)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "A Grok (összes) egyesíti a Grok Chat, a Grok Bot és a Grok Build adatait. Mindegyiknek saját lapja is lehet."
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "A menüsorban legfeljebb négy oszlopdiagram jelenik meg."
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "A Grok Bot az Ön Cursor-fiókját használja."
-
-msgid "{} this month"
-msgstr "{} ebben a hónapban"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "TokenMon {} letöltése, ellenőrzése és telepítése"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "Az egyes termékek részesedésének megtekintéséhez jelentkezzen be ide: {}."
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "Ez az ablak nem tudja megnyitni a következőt: {}. Ha a bejelentkezés itt elakad, próbáljon másik bejelentkezési módot."

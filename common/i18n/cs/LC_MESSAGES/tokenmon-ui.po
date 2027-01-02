@@ -111,6 +111,9 @@ msgstr "Kategorie zobrazené v rozpisu Grok."
 msgid "Chat"
 msgstr "Chat"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot a Build na jedné kartě"
+
 msgid "Check automatically"
 msgstr "Kontrolovat automaticky"
 
@@ -204,6 +207,9 @@ msgstr "Přihlášená relace zatím nebyla nalezena. Dokončete přihlášení 
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "Nepodařilo se získat přístup k systémové klíčence ({}). TokenMon nikdy neukládá přihlašovací údaje nešifrovaně."
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "Podíl jednotlivých produktů se z {} nepodařilo načíst: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Nepodařilo se bezpečně uložit vaše přihlášení. TokenMon nikdy neukládá přihlašovací údaje nezašifrované. Zkontrolujte, zda váš účet Windows může používat ochranu dat, a zkuste to znovu."
 
@@ -260,6 +266,9 @@ msgstr "Hotovo"
 
 msgid "Down {}, {}"
 msgstr "Méně o {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Stáhnout, ověřit a nainstalovat TokenMon {}"
 
 msgid "Edit"
 msgstr "Upravit"
@@ -330,8 +339,17 @@ msgstr "Obecné"
 msgid "Get the Antigravity CLI…"
 msgstr "Získat Antigravity CLI…"
 
+msgid "Grok (all)"
+msgstr "Grok (vše)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (vše) spojuje Grok Chat, Grok Bot a Grok Build. Každý z nich může mít i vlastní kartu."
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot není u tohoto účtu Cursor k dispozici."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot používá váš účet Cursor."
 
 msgid "Grok categories"
 msgstr "Kategorie Grok"
@@ -500,6 +518,9 @@ msgstr "Nové tento měsíc"
 
 msgid "Next expires {}"
 msgstr "Další vyprší {}"
+
+msgid "Next resets"
+msgstr "Nejbližší obnovení"
 
 msgid "Next week"
 msgstr "Příští týden"
@@ -855,8 +876,14 @@ msgstr "Sdílejte s tokenmon.xyz denní počty tokenů podle poskytovatele a mod
 msgid "Show TokenMon"
 msgstr "Zobrazit TokenMon"
 
+msgid "Show TokenMon in the Dock"
+msgstr "Zobrazit TokenMon v Docku"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Zobrazit TokenMon v kontextové nabídce plochy"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Zobrazit TokenMon na hlavním panelu"
 
 msgid "Show less"
 msgstr "Zobrazit méně"
@@ -941,6 +968,9 @@ msgstr "Přihlaste se ke svému účtu Cursor. Toto okno se samo zavře, jakmile
 
 msgid "Sign in to {} to load usage."
 msgstr "Přihlaste se k {}, aby se načetlo využití."
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Přihlaste se k {}, abyste viděli podíl jednotlivých produktů."
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Přihlaste se účtem Grok / xAI. Toto okno se samo zavře, jakmile se vrátíte na grok.com."
@@ -1146,6 +1176,9 @@ msgstr "Tento klíč nemá limit kreditů, takže se využití zobrazuje jen jak
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "Tento tarif nezahrnuje nárok Bot — využití se účtuje podle spotřeby."
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Toto okno nemůže otevřít {}. Pokud se přihlášení zde zastaví, zkuste jiný způsob přihlášení."
+
 msgid "This {}"
 msgstr "Tento {}"
 
@@ -1197,6 +1230,9 @@ msgstr "Tokeny tento měsíc"
 msgid "Top Models by Spend"
 msgstr "Nejnákladnější modely"
 
+msgid "Top providers this month"
+msgstr "Největší poskytovatelé tento měsíc"
+
 msgid "Total"
 msgstr "Celkem"
 
@@ -1232,6 +1268,9 @@ msgstr "Neočekávaná data vydání"
 
 msgid "Unrecognized Go status response."
 msgstr "Nerozpoznaná odpověď o stavu Go."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Na liště nabídek se zobrazí nejvýše čtyři sloupcové grafy."
 
 msgid "Up {}, {}"
 msgstr "Více o {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "Zobrazit vše"
 msgid "Voice"
 msgstr "Hlas"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "Čeká se, až {} nahlásí podíl jednotlivých produktů."
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "Webové přihlášení vyžaduje WebKitGTK. Nainstalujte webkit2gtk3 (RHEL, Rocky, Alma 8 a 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 a 22.04, Debian 11 a 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 a novější, Debian 13) nebo webkit2gtk4.1 (Fedora, RHEL 10), poté to zkuste znovu."
 
@@ -1349,6 +1391,18 @@ msgstr "Jste v žebříčku"
 
 msgid "about {}"
 msgstr "asi {}"
+
+msgid "by spend"
+msgstr "podle útraty"
+
+msgid "in {}d {}h"
+msgstr "za {}d {}h"
+
+msgid "in {}h {}m"
+msgstr "za {}h {}min"
+
+msgid "in {}m"
+msgstr "za {}min"
 
 msgid "no listed price"
 msgstr "cena neuvedena"
@@ -1415,6 +1469,12 @@ msgstr "{} s"
 
 msgid "{} session expired. Sign in again."
 msgstr "{}: relace vypršela. Přihlaste se znovu."
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} tento týden neukazuje žádný produkt, který by čerpal z fondu."
+
+msgid "{} this month"
+msgstr "{} tento měsíc"
 
 msgid "{} tokens"
 msgstr "Tokenů: {}"
@@ -1514,54 +1574,3 @@ msgstr "— Týdně"
 
 msgid "← Back"
 msgstr "← Zpět"
-
-msgid "Show TokenMon in the Dock"
-msgstr "Zobrazit TokenMon v Docku"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "Zobrazit TokenMon na hlavním panelu"
-
-msgid "Top providers this month"
-msgstr "Největší poskytovatelé tento měsíc"
-
-msgid "by spend"
-msgstr "podle útraty"
-
-msgid "Next resets"
-msgstr "Nejbližší obnovení"
-
-msgid "in {}d {}h"
-msgstr "za {}d {}h"
-
-msgid "in {}h {}m"
-msgstr "za {}h {}min"
-
-msgid "in {}m"
-msgstr "za {}min"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot a Build na jedné kartě"
-
-msgid "Grok (all)"
-msgstr "Grok (vše)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (vše) spojuje Grok Chat, Grok Bot a Grok Build. Každý z nich může mít i vlastní kartu."
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "Na liště nabídek se zobrazí nejvýše čtyři sloupcové grafy."
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot používá váš účet Cursor."
-
-msgid "{} this month"
-msgstr "{} tento měsíc"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Stáhnout, ověřit a nainstalovat TokenMon {}"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "Přihlaste se k {}, abyste viděli podíl jednotlivých produktů."
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "Toto okno nemůže otevřít {}. Pokud se přihlášení zde zastaví, zkuste jiný způsob přihlášení."

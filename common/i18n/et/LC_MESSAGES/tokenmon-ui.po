@@ -111,6 +111,9 @@ msgstr "Grokki jaotuses kuvatavad kategooriad."
 msgid "Chat"
 msgstr "Vestlus"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot ja Build ühel kaardil"
+
 msgid "Check automatically"
 msgstr "Kontrolli automaatselt"
 
@@ -204,6 +207,9 @@ msgstr "Sisselogitud seanssi ei leitud veel. Lõpetage sisselogimine ja proovige
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "Süsteemi võtmehoidjat ei õnnestunud kätte saada ({}). TokenMon ei salvesta kunagi sisselogimisandmeid krüpteerimata kujul."
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "Iga toote osa ei õnnestunud saidilt {} lugeda: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Teie sisselogimist ei õnnestunud turvaliselt salvestada. TokenMon ei salvesta kunagi mandaate krüptimata. Kontrollige, et teie Windowsi konto saab kasutada andmekaitset, ja proovige uuesti."
 
@@ -260,6 +266,9 @@ msgstr "Valmis"
 
 msgid "Down {}, {}"
 msgstr "Alla {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Laadi alla, kontrolli ja installi TokenMon {}"
 
 msgid "Edit"
 msgstr "Redigeeri"
@@ -330,8 +339,17 @@ msgstr "Üldine"
 msgid "Get the Antigravity CLI…"
 msgstr "Hankige Antigravity CLI…"
 
+msgid "Grok (all)"
+msgstr "Grok (kõik)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (kõik) ühendab Grok Chati, Grok Boti ja Grok Buildi. Igaühel võib olla ka oma kaart."
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot pole sellel Cursori kontol saadaval."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot kasutab teie Cursori kontot."
 
 msgid "Grok categories"
 msgstr "Grokki kategooriad"
@@ -500,6 +518,9 @@ msgstr "Uus sel kuul"
 
 msgid "Next expires {}"
 msgstr "Järgmine aegub {}"
+
+msgid "Next resets"
+msgstr "Järgmised lähtestused"
 
 msgid "Next week"
 msgstr "Järgmine nädal"
@@ -855,8 +876,14 @@ msgstr "Jaga saidiga tokenmon.xyz päevaseid tokenite arve teenusepakkuja ja mud
 msgid "Show TokenMon"
 msgstr "Kuva TokenMon"
 
+msgid "Show TokenMon in the Dock"
+msgstr "Kuva TokenMon Dockis"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Kuva TokenMon töölaua paremklõpsumenüüs"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Kuva TokenMon tegumiribal"
 
 msgid "Show less"
 msgstr "Näita vähem"
@@ -941,6 +968,9 @@ msgstr "Logige sisse oma Cursori kontole. See aken lõpeb ise, kui jõuate töö
 
 msgid "Sign in to {} to load usage."
 msgstr "Kasutuse laadimiseks logige sisse teenusesse {}."
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Iga toote osakaalu nägemiseks logige sisse teenusesse {}."
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Logige sisse oma Groki / xAI kontoga. See aken lõpeb ise, kui olete tagasi aadressil grok.com."
@@ -1146,6 +1176,9 @@ msgstr "Sellel võtmel pole krediidilimiiti, seega kuvatakse kasutus ainult kulu
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "See plaan ei sisalda Boti limiiti — kasutus arveldatakse nõudmisel."
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "See aken ei saa avada aadressi {}. Kui sisselogimine siin peatub, proovige muud sisselogimisviisi."
+
 msgid "This {}"
 msgstr "See {}"
 
@@ -1197,6 +1230,9 @@ msgstr "Selle kuu tokenid"
 msgid "Top Models by Spend"
 msgstr "Enim kulutatud mudelid"
 
+msgid "Top providers this month"
+msgstr "Selle kuu suurimad teenusepakkujad"
+
 msgid "Total"
 msgstr "Kokku"
 
@@ -1232,6 +1268,9 @@ msgstr "Ootamatu väljalaske sisu"
 
 msgid "Unrecognized Go status response."
 msgstr "Tundmatu Go oleku vastus."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Menüüribal kuvatakse kuni neli tulpdiagrammi."
 
 msgid "Up {}, {}"
 msgstr "Üles {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "Kuva kõik"
 msgid "Voice"
 msgstr "Hääl"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "Ootan, et {} teataks iga toote osa."
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "Veebis sisselogimiseks on vaja WebKitGTK-d. Installige webkit2gtk3 (RHEL, Rocky, Alma 8 ja 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 ja 22.04, Debian 11 ja 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 ja uuemad, Debian 13) või webkit2gtk4.1 (Fedora, RHEL 10), seejärel proovige uuesti."
 
@@ -1349,6 +1391,18 @@ msgstr "Oled edetabelis"
 
 msgid "about {}"
 msgstr "umbes {}"
+
+msgid "by spend"
+msgstr "kulu järgi"
+
+msgid "in {}d {}h"
+msgstr "{}p {}t pärast"
+
+msgid "in {}h {}m"
+msgstr "{}t {}min pärast"
+
+msgid "in {}m"
+msgstr "{}min pärast"
 
 msgid "no listed price"
 msgstr "loetletud hinda pole"
@@ -1415,6 +1469,12 @@ msgstr "{} s"
 
 msgid "{} session expired. Sign in again."
 msgstr "{} seanss aegus. Logige uuesti sisse."
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} ei näita sel nädalal ühtegi toodet, mis kasutaks ühist mahtu."
+
+msgid "{} this month"
+msgstr "{} sel kuul"
 
 msgid "{} tokens"
 msgstr "{} tokenit"
@@ -1514,54 +1574,3 @@ msgstr "— Nädalane"
 
 msgid "← Back"
 msgstr "← Tagasi"
-
-msgid "Show TokenMon in the Dock"
-msgstr "Kuva TokenMon Dockis"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "Kuva TokenMon tegumiribal"
-
-msgid "Top providers this month"
-msgstr "Selle kuu suurimad teenusepakkujad"
-
-msgid "by spend"
-msgstr "kulu järgi"
-
-msgid "Next resets"
-msgstr "Järgmised lähtestused"
-
-msgid "in {}d {}h"
-msgstr "{}p {}t pärast"
-
-msgid "in {}h {}m"
-msgstr "{}t {}min pärast"
-
-msgid "in {}m"
-msgstr "{}min pärast"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot ja Build ühel kaardil"
-
-msgid "Grok (all)"
-msgstr "Grok (kõik)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (kõik) ühendab Grok Chati, Grok Boti ja Grok Buildi. Igaühel võib olla ka oma kaart."
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "Menüüribal kuvatakse kuni neli tulpdiagrammi."
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot kasutab teie Cursori kontot."
-
-msgid "{} this month"
-msgstr "{} sel kuul"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Laadi alla, kontrolli ja installi TokenMon {}"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "Iga toote osakaalu nägemiseks logige sisse teenusesse {}."
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "See aken ei saa avada aadressi {}. Kui sisselogimine siin peatub, proovige muud sisselogimisviisi."

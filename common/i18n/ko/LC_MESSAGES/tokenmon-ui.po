@@ -111,6 +111,9 @@ msgstr "Grok 세부 내역에 표시할 카테고리입니다."
 msgid "Chat"
 msgstr "채팅"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot, Build를 한 탭에 표시"
+
 msgid "Check automatically"
 msgstr "자동으로 확인"
 
@@ -204,6 +207,9 @@ msgstr "로그인된 세션을 아직 찾을 수 없습니다. 로그인을 마�
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "시스템 키링에 접근할 수 없습니다({}). TokenMon은 인증 정보를 암호화하지 않은 채 저장하지 않습니다."
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "{}에서 제품별 사용 비율을 읽지 못했습니다: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "로그인 정보를 안전하게 저장할 수 없습니다. TokenMon은 자격 증명을 암호화하지 않고 저장하지 않습니다. Windows 계정에서 데이터 보호를 사용할 수 있는지 확인한 후 다시 시도하세요."
 
@@ -260,6 +266,9 @@ msgstr "완료"
 
 msgid "Down {}, {}"
 msgstr "{}, {} 감소"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "TokenMon {} 다운로드, 확인 및 설치"
 
 msgid "Edit"
 msgstr "편집"
@@ -330,8 +339,17 @@ msgstr "일반"
 msgid "Get the Antigravity CLI…"
 msgstr "Antigravity CLI 받기…"
 
+msgid "Grok (all)"
+msgstr "Grok (전체)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (전체)은 Grok Chat, Grok Bot, Grok Build를 합쳐 보여 줍니다. 각각 별도의 탭을 둘 수도 있습니다."
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "이 Cursor 계정에서는 Grok Bot을 사용할 수 없습니다."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot은 Cursor 계정을 사용합니다."
 
 msgid "Grok categories"
 msgstr "Grok 카테고리"
@@ -500,6 +518,9 @@ msgstr "이번 달 신규"
 
 msgid "Next expires {}"
 msgstr "다음 만료 {}"
+
+msgid "Next resets"
+msgstr "다음 초기화"
 
 msgid "Next week"
 msgstr "다음 주"
@@ -855,8 +876,14 @@ msgstr "제공업체 및 모델별 일일 토큰 수, 앱 버전, 플랫폼과 �
 msgid "Show TokenMon"
 msgstr "TokenMon 보기"
 
+msgid "Show TokenMon in the Dock"
+msgstr "Dock에 TokenMon 표시"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "데스크탑 오른쪽 클릭 메뉴에 TokenMon 표시"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "작업 표시줄에 TokenMon 표시"
 
 msgid "Show less"
 msgstr "간단히 보기"
@@ -941,6 +968,9 @@ msgstr "Cursor 계정에 로그인하세요. 대시보드에 도달하면 이 �
 
 msgid "Sign in to {} to load usage."
 msgstr "사용량을 불러오려면 {}에 로그인하세요."
+
+msgid "Sign in to {} to see each product's share."
+msgstr "제품별 비중을 보려면 {}에 로그인하세요."
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Grok / xAI 계정으로 로그인하세요. grok.com으로 돌아오면 이 창은 자동으로 완료됩니다."
@@ -1146,6 +1176,9 @@ msgstr "이 키에는 크레딧 한도가 없으므로 사용량이 지출로만
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "이 플랜에는 Bot 허용량이 포함되어 있지 않습니다 — 사용량은 사용한 만큼 청구됩니다."
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "이 창에서는 {}을(를) 열 수 없습니다. 로그인이 여기서 멈추면 다른 로그인 방법을 사용해 보세요."
+
 msgid "This {}"
 msgstr "이 {}"
 
@@ -1197,6 +1230,9 @@ msgstr "이번 달 토큰"
 msgid "Top Models by Spend"
 msgstr "지출 상위 모델"
 
+msgid "Top providers this month"
+msgstr "이번 달 상위 제공업체"
+
 msgid "Total"
 msgstr "합계"
 
@@ -1232,6 +1268,9 @@ msgstr "예기치 않은 릴리스 페이로드"
 
 msgid "Unrecognized Go status response."
 msgstr "인식할 수 없는 Go 상태 응답입니다."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "메뉴 막대에는 막대 그래프가 최대 네 개 표시됩니다."
 
 msgid "Up {}, {}"
 msgstr "{}, {} 증가"
@@ -1296,6 +1335,9 @@ msgstr "모두 보기"
 msgid "Voice"
 msgstr "음성"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "{}에서 제품별 사용 비율을 보고하기를 기다리는 중입니다."
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "웹 로그인에는 WebKitGTK가 필요합니다. webkit2gtk3 (RHEL, Rocky, Alma 8 및 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 및 22.04, Debian 11 및 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 이상, Debian 13) 또는 webkit2gtk4.1 (Fedora, RHEL 10) 패키지를 설치한 후 다시 시도하세요."
 
@@ -1349,6 +1391,18 @@ msgstr "순위표에 올랐습니다"
 
 msgid "about {}"
 msgstr "약 {}"
+
+msgid "by spend"
+msgstr "지출순"
+
+msgid "in {}d {}h"
+msgstr "{}일 {}시간 후"
+
+msgid "in {}h {}m"
+msgstr "{}시간 {}분 후"
+
+msgid "in {}m"
+msgstr "{}분 후"
 
 msgid "no listed price"
 msgstr "표시된 가격 없음"
@@ -1415,6 +1469,12 @@ msgstr "{}초"
 
 msgid "{} session expired. Sign in again."
 msgstr "{} 세션이 만료되었습니다. 다시 로그인하세요."
+
+msgid "{} shows no product using the pool this week."
+msgstr "{}에 따르면 이번 주에 풀을 사용한 제품이 없습니다."
+
+msgid "{} this month"
+msgstr "이번 달 {}"
 
 msgid "{} tokens"
 msgstr "{} 토큰"
@@ -1514,54 +1574,3 @@ msgstr "— 주간"
 
 msgid "← Back"
 msgstr "← 뒤로"
-
-msgid "Show TokenMon in the Dock"
-msgstr "Dock에 TokenMon 표시"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "작업 표시줄에 TokenMon 표시"
-
-msgid "Top providers this month"
-msgstr "이번 달 상위 제공업체"
-
-msgid "by spend"
-msgstr "지출순"
-
-msgid "Next resets"
-msgstr "다음 초기화"
-
-msgid "in {}d {}h"
-msgstr "{}일 {}시간 후"
-
-msgid "in {}h {}m"
-msgstr "{}시간 {}분 후"
-
-msgid "in {}m"
-msgstr "{}분 후"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot, Build를 한 탭에 표시"
-
-msgid "Grok (all)"
-msgstr "Grok (전체)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (전체)은 Grok Chat, Grok Bot, Grok Build를 합쳐 보여 줍니다. 각각 별도의 탭을 둘 수도 있습니다."
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "메뉴 막대에는 막대 그래프가 최대 네 개 표시됩니다."
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot은 Cursor 계정을 사용합니다."
-
-msgid "{} this month"
-msgstr "이번 달 {}"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "TokenMon {} 다운로드, 확인 및 설치"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "제품별 비중을 보려면 {}에 로그인하세요."
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "이 창에서는 {}을(를) 열 수 없습니다. 로그인이 여기서 멈추면 다른 로그인 방법을 사용해 보세요."

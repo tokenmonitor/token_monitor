@@ -111,6 +111,9 @@ msgstr "კატეგორიები, რომლებიც ნაჩვ
 msgid "Chat"
 msgstr "ჩატი"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot და Build ერთ ჩანართში"
+
 msgid "Check automatically"
 msgstr "ავტომატური შემოწმება"
 
@@ -204,6 +207,9 @@ msgstr "შესული სესია ჯერ ვერ მოიძე�
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "სისტემურ გასაღებების ბრელოკთან წვდომა ვერ მოხერხდა ({}). TokenMon არასოდეს ინახავს მონაცემებს დაუშიფრავად."
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "{}-დან თითოეული პროდუქტის წილის წაკითხვა ვერ მოხერხდა: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "თქვენი შესვლის მონაცემების უსაფრთხოდ შენახვა ვერ მოხერხდა. TokenMon არასოდეს ინახავს მონაცემებს დაშიფვრის გარეშე. შეამოწმეთ, რომ თქვენს Windows ანგარიშს შეუძლია Data Protection-ის გამოყენება, და სცადეთ ხელახლა."
 
@@ -260,6 +266,9 @@ msgstr "მზადაა"
 
 msgid "Down {}, {}"
 msgstr "ქვემოთ {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "TokenMon {}-ის ჩამოტვირთვა, შემოწმება და ინსტალაცია"
 
 msgid "Edit"
 msgstr "რედაქტირება"
@@ -330,8 +339,17 @@ msgstr "ზოგადი"
 msgid "Get the Antigravity CLI…"
 msgstr "მიიღეთ Antigravity CLI…"
 
+msgid "Grok (all)"
+msgstr "Grok (ყველა)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (ყველა) აერთიანებს Grok Chat-ს, Grok Bot-ს და Grok Build-ს. თითოეულს შეიძლება ჰქონდეს საკუთარი ჩანართიც."
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot ამ Cursor ანგარიშზე მიუწვდომელია."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot იყენებს თქვენს Cursor ანგარიშს."
 
 msgid "Grok categories"
 msgstr "Grok-ის კატეგორიები"
@@ -500,6 +518,9 @@ msgstr "ახალი ამ თვეში"
 
 msgid "Next expires {}"
 msgstr "შემდეგი იწურება {}"
+
+msgid "Next resets"
+msgstr "მომდევნო განულებები"
 
 msgid "Next week"
 msgstr "შემდეგი კვირა"
@@ -855,8 +876,14 @@ msgstr "გაუზიარეთ tokenmon.xyz-ს ტოკენების
 msgid "Show TokenMon"
 msgstr "TokenMon-ის ჩვენება"
 
+msgid "Show TokenMon in the Dock"
+msgstr "TokenMon-ის ჩვენება Dock-ში"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "TokenMon-ის ჩვენება სამუშაო მაგიდის მარჯვენა ღილაკის მენიუში"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "TokenMon-ის ჩვენება ამოცანების პანელზე"
 
 msgid "Show less"
 msgstr "ნაკლების ჩვენება"
@@ -941,6 +968,9 @@ msgstr "შედით თქვენს Cursor ანგარიშში. �
 
 msgid "Sign in to {} to load usage."
 msgstr "გამოყენების ჩასატვირთად შედით {}-ში."
+
+msgid "Sign in to {} to see each product's share."
+msgstr "თითოეული პროდუქტის წილის სანახავად შედით {}-ში."
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "შედით თქვენი Grok / xAI ანგარიშით. ეს ფანჯარა თავისით დაიხურება, როგორც კი grok.com-ზე დაბრუნდებით."
@@ -1146,6 +1176,9 @@ msgstr "ამ გასაღებს კრედიტის ლიმიტ
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "ამ გეგმაში Bot-ის ლიმიტი არ შედის — გამოყენება მოთხოვნისამებრ ფასდება."
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "ეს ფანჯარა ვერ ხსნის მისამართს {}. თუ შესვლა აქ შეჩერდა, სცადეთ შესვლის სხვა ვარიანტი."
+
 msgid "This {}"
 msgstr "ეს {}"
 
@@ -1197,6 +1230,9 @@ msgstr "ტოკენები ამ თვეში"
 msgid "Top Models by Spend"
 msgstr "ყველაზე ძვირი მოდელები"
 
+msgid "Top providers this month"
+msgstr "ამ თვის წამყვანი მომწოდებლები"
+
 msgid "Total"
 msgstr "სულ"
 
@@ -1232,6 +1268,9 @@ msgstr "გამოშვების მოულოდნელი მონ�
 
 msgid "Unrecognized Go status response."
 msgstr "Go-ს სტატუსის პასუხი ამოუცნობია."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "მენიუს ზოლში ჩანს არაუმეტეს ოთხი სვეტოვანი დიაგრამა."
 
 msgid "Up {}, {}"
 msgstr "ზემოთ {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "ყველას ნახვა"
 msgid "Voice"
 msgstr "ხმა"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "ველოდებით, რომ {} თითოეული პროდუქტის წილს შეგვატყობინებს."
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "ვებით შესვლას WebKitGTK სჭირდება. დააინსტალირეთ webkit2gtk3 (RHEL, Rocky, Alma 8 და 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 და 22.04, Debian 11 და 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 და უფრო ახალი, Debian 13) ან webkit2gtk4.1 (Fedora, RHEL 10), შემდეგ სცადეთ ხელახლა."
 
@@ -1349,6 +1391,18 @@ msgstr "თქვენ დაფაზე ხართ"
 
 msgid "about {}"
 msgstr "დაახლოებით {}"
+
+msgid "by spend"
+msgstr "ხარჯის მიხედვით"
+
+msgid "in {}d {}h"
+msgstr "{}დღ {}სთ-ში"
+
+msgid "in {}h {}m"
+msgstr "{}სთ {}წთ-ში"
+
+msgid "in {}m"
+msgstr "{}წთ-ში"
 
 msgid "no listed price"
 msgstr "ფასი მითითებული არ არის"
@@ -1415,6 +1469,12 @@ msgstr "{} წმ"
 
 msgid "{} session expired. Sign in again."
 msgstr "{} სესია ამოიწურა. შედით ხელახლა."
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} ამ კვირაში საერთო ლიმიტის გამომყენებელ პროდუქტს არ აჩვენებს."
+
+msgid "{} this month"
+msgstr "{} ამ თვეში"
 
 msgid "{} tokens"
 msgstr "{} ტოკენი"
@@ -1514,54 +1574,3 @@ msgstr "— კვირეული"
 
 msgid "← Back"
 msgstr "← უკან"
-
-msgid "Show TokenMon in the Dock"
-msgstr "TokenMon-ის ჩვენება Dock-ში"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "TokenMon-ის ჩვენება ამოცანების პანელზე"
-
-msgid "Top providers this month"
-msgstr "ამ თვის წამყვანი მომწოდებლები"
-
-msgid "by spend"
-msgstr "ხარჯის მიხედვით"
-
-msgid "Next resets"
-msgstr "მომდევნო განულებები"
-
-msgid "in {}d {}h"
-msgstr "{}დღ {}სთ-ში"
-
-msgid "in {}h {}m"
-msgstr "{}სთ {}წთ-ში"
-
-msgid "in {}m"
-msgstr "{}წთ-ში"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot და Build ერთ ჩანართში"
-
-msgid "Grok (all)"
-msgstr "Grok (ყველა)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (ყველა) აერთიანებს Grok Chat-ს, Grok Bot-ს და Grok Build-ს. თითოეულს შეიძლება ჰქონდეს საკუთარი ჩანართიც."
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "მენიუს ზოლში ჩანს არაუმეტეს ოთხი სვეტოვანი დიაგრამა."
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot იყენებს თქვენს Cursor ანგარიშს."
-
-msgid "{} this month"
-msgstr "{} ამ თვეში"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "TokenMon {}-ის ჩამოტვირთვა, შემოწმება და ინსტალაცია"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "თითოეული პროდუქტის წილის სანახავად შედით {}-ში."
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "ეს ფანჯარა ვერ ხსნის მისამართს {}. თუ შესვლა აქ შეჩერდა, სცადეთ შესვლის სხვა ვარიანტი."

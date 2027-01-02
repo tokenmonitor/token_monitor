@@ -111,6 +111,9 @@ msgstr "Kategorier som visas i Grok-fördelningen."
 msgid "Chat"
 msgstr "Chatt"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot och Build i en flik"
+
 msgid "Check automatically"
 msgstr "Sök automatiskt"
 
@@ -204,6 +207,9 @@ msgstr "Ingen inloggad session hittades ännu. Slutför inloggningen och försö
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "Det gick inte att nå systemets nyckelring ({}). TokenMon lagrar aldrig inloggningsuppgifter okrypterade."
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "Kunde inte läsa varje produkts andel från {}: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Din inloggning kunde inte sparas säkert. TokenMon lagrar aldrig inloggningsuppgifter okrypterat. Kontrollera att ditt Windows-konto kan använda Data Protection och försök igen."
 
@@ -260,6 +266,9 @@ msgstr "Klar"
 
 msgid "Down {}, {}"
 msgstr "Ned {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Hämta, verifiera och installera TokenMon {}"
 
 msgid "Edit"
 msgstr "Redigera"
@@ -330,8 +339,17 @@ msgstr "Allmänt"
 msgid "Get the Antigravity CLI…"
 msgstr "Skaffa Antigravity CLI…"
 
+msgid "Grok (all)"
+msgstr "Grok (alla)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (alla) samlar Grok Chat, Grok Bot och Grok Build. Var och en kan också ha en egen flik."
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot är inte tillgängligt på det här Cursor-kontot."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot använder ditt Cursor-konto."
 
 msgid "Grok categories"
 msgstr "Grok-kategorier"
@@ -500,6 +518,9 @@ msgstr "Nytt denna månad"
 
 msgid "Next expires {}"
 msgstr "Nästa upphör {}"
+
+msgid "Next resets"
+msgstr "Nästa återställningar"
 
 msgid "Next week"
 msgstr "Nästa vecka"
@@ -855,8 +876,14 @@ msgstr "Dela dagliga tokenantal per leverantör och modell, appversion, plattfor
 msgid "Show TokenMon"
 msgstr "Visa TokenMon"
 
+msgid "Show TokenMon in the Dock"
+msgstr "Visa TokenMon i Dock"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Visa TokenMon i skrivbordets högerklicksmeny"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Visa TokenMon i aktivitetsfältet"
 
 msgid "Show less"
 msgstr "Visa mindre"
@@ -941,6 +968,9 @@ msgstr "Logga in på ditt Cursor-konto. Det här fönstret stängs av sig själv
 
 msgid "Sign in to {} to load usage."
 msgstr "Logga in på {} för att läsa in användningen."
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Logga in på {} för att se varje produkts andel."
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Logga in med ditt Grok / xAI-konto. Det här fönstret stängs av sig självt när du är tillbaka på grok.com."
@@ -1146,6 +1176,9 @@ msgstr "Den här nyckeln har ingen kreditgräns, så användningen visas bara so
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "Den här planen inkluderar ingen Bot-kvot — användningen faktureras efter förbrukning."
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Det här fönstret kan inte öppna {}. Om inloggningen stannar här kan du prova ett annat inloggningsalternativ."
+
 msgid "This {}"
 msgstr "Denna {}"
 
@@ -1197,6 +1230,9 @@ msgstr "Tokens denna månad"
 msgid "Top Models by Spend"
 msgstr "Dyraste modeller"
 
+msgid "Top providers this month"
+msgstr "Största leverantörerna denna månad"
+
 msgid "Total"
 msgstr "Totalt"
 
@@ -1232,6 +1268,9 @@ msgstr "Oväntad versionsdata"
 
 msgid "Unrecognized Go status response."
 msgstr "Okänt Go-statussvar."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Menyraden visar högst fyra stapeldiagram."
 
 msgid "Up {}, {}"
 msgstr "Upp {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "Visa alla"
 msgid "Voice"
 msgstr "Röst"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "Väntar på att {} rapporterar varje produkts andel."
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "Webbinloggning kräver WebKitGTK. Installera webkit2gtk3 (RHEL, Rocky, Alma 8 och 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 och 22.04, Debian 11 och 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 och senare, Debian 13) eller webkit2gtk4.1 (Fedora, RHEL 10), försök sedan igen."
 
@@ -1349,6 +1391,18 @@ msgstr "Du är på topplistan"
 
 msgid "about {}"
 msgstr "cirka {}"
+
+msgid "by spend"
+msgstr "efter utgifter"
+
+msgid "in {}d {}h"
+msgstr "om {} d {} h"
+
+msgid "in {}h {}m"
+msgstr "om {} h {} min"
+
+msgid "in {}m"
+msgstr "om {} min"
 
 msgid "no listed price"
 msgstr "inget listat pris"
@@ -1415,6 +1469,12 @@ msgstr "{} sek"
 
 msgid "{} session expired. Sign in again."
 msgstr "{}-sessionen har gått ut. Logga in igen."
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} visar ingen produkt som har använt poolen den här veckan."
+
+msgid "{} this month"
+msgstr "{} denna månad"
 
 msgid "{} tokens"
 msgstr "{} tokens"
@@ -1514,54 +1574,3 @@ msgstr "— Veckovis"
 
 msgid "← Back"
 msgstr "← Tillbaka"
-
-msgid "Show TokenMon in the Dock"
-msgstr "Visa TokenMon i Dock"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "Visa TokenMon i aktivitetsfältet"
-
-msgid "Top providers this month"
-msgstr "Största leverantörerna denna månad"
-
-msgid "by spend"
-msgstr "efter utgifter"
-
-msgid "Next resets"
-msgstr "Nästa återställningar"
-
-msgid "in {}d {}h"
-msgstr "om {} d {} h"
-
-msgid "in {}h {}m"
-msgstr "om {} h {} min"
-
-msgid "in {}m"
-msgstr "om {} min"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot och Build i en flik"
-
-msgid "Grok (all)"
-msgstr "Grok (alla)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (alla) samlar Grok Chat, Grok Bot och Grok Build. Var och en kan också ha en egen flik."
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "Menyraden visar högst fyra stapeldiagram."
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot använder ditt Cursor-konto."
-
-msgid "{} this month"
-msgstr "{} denna månad"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Hämta, verifiera och installera TokenMon {}"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "Logga in på {} för att se varje produkts andel."
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "Det här fönstret kan inte öppna {}. Om inloggningen stannar här kan du prova ett annat inloggningsalternativ."

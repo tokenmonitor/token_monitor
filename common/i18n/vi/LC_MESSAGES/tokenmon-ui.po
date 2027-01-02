@@ -111,6 +111,9 @@ msgstr "Các danh mục hiển thị trong phần chi tiết Grok."
 msgid "Chat"
 msgstr "Trò chuyện"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot và Build trong một thẻ"
+
 msgid "Check automatically"
 msgstr "Tự động kiểm tra"
 
@@ -204,6 +207,9 @@ msgstr "Chưa tìm thấy phiên đã đăng nhập. Hãy hoàn tất đăng nh�
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "Không thể truy cập chuỗi khóa của hệ thống ({}). TokenMon không bao giờ lưu thông tin đăng nhập mà không mã hóa."
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "Không đọc được phần của từng sản phẩm từ {}: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Không thể lưu thông tin đăng nhập của bạn một cách an toàn. TokenMon không bao giờ lưu thông tin xác thực ở dạng chưa mã hóa. Hãy kiểm tra xem tài khoản Windows của bạn có thể dùng Bảo vệ dữ liệu không, rồi thử lại."
 
@@ -260,6 +266,9 @@ msgstr "Xong"
 
 msgid "Down {}, {}"
 msgstr "Giảm {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Tải xuống, xác minh và cài đặt TokenMon {}"
 
 msgid "Edit"
 msgstr "Sửa"
@@ -330,8 +339,17 @@ msgstr "Chung"
 msgid "Get the Antigravity CLI…"
 msgstr "Tải Antigravity CLI…"
 
+msgid "Grok (all)"
+msgstr "Grok (tất cả)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (tất cả) gộp Grok Chat, Grok Bot và Grok Build. Mỗi mục cũng có thể có thẻ riêng."
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot không khả dụng trên tài khoản Cursor này."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot dùng tài khoản Cursor của bạn."
 
 msgid "Grok categories"
 msgstr "Danh mục Grok"
@@ -500,6 +518,9 @@ msgstr "Mới trong tháng này"
 
 msgid "Next expires {}"
 msgstr "Hết hạn tiếp theo {}"
+
+msgid "Next resets"
+msgstr "Lần đặt lại tiếp theo"
 
 msgid "Next week"
 msgstr "Tuần sau"
@@ -855,8 +876,14 @@ msgstr "Chia sẻ với tokenmon.xyz số token hằng ngày theo nhà cung cấ
 msgid "Show TokenMon"
 msgstr "Hiện TokenMon"
 
+msgid "Show TokenMon in the Dock"
+msgstr "Hiển thị TokenMon trên Dock"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Hiện TokenMon trong menu chuột phải trên màn hình nền"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Hiển thị TokenMon trên thanh tác vụ"
 
 msgid "Show less"
 msgstr "Thu gọn bớt"
@@ -941,6 +968,9 @@ msgstr "Đăng nhập tài khoản Cursor của bạn. Cửa sổ này tự hoà
 
 msgid "Sign in to {} to load usage."
 msgstr "Đăng nhập {} để tải mức sử dụng."
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Đăng nhập {} để xem tỷ lệ của từng sản phẩm."
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Đăng nhập bằng tài khoản Grok / xAI của bạn. Cửa sổ này tự hoàn tất khi bạn quay lại grok.com."
@@ -1146,6 +1176,9 @@ msgstr "Khóa này không có hạn mức tín dụng, nên mức sử dụng ch
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "Gói này không bao gồm hạn mức Bot — mức sử dụng tính phí theo nhu cầu."
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Cửa sổ này không thể mở {}. Nếu quá trình đăng nhập dừng ở đây, hãy thử tùy chọn đăng nhập khác."
+
 msgid "This {}"
 msgstr "{} này"
 
@@ -1197,6 +1230,9 @@ msgstr "Token tháng này"
 msgid "Top Models by Spend"
 msgstr "Mô hình chi tiêu nhiều nhất"
 
+msgid "Top providers this month"
+msgstr "Nhà cung cấp hàng đầu tháng này"
+
 msgid "Total"
 msgstr "Tổng"
 
@@ -1232,6 +1268,9 @@ msgstr "Dữ liệu bản phát hành không mong đợi"
 
 msgid "Unrecognized Go status response."
 msgstr "Phản hồi trạng thái Go không nhận dạng được."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Thanh menu hiển thị tối đa bốn biểu đồ cột."
 
 msgid "Up {}, {}"
 msgstr "Tăng {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "Xem tất cả"
 msgid "Voice"
 msgstr "Giọng nói"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "Đang chờ {} báo cáo phần của từng sản phẩm."
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "Đăng nhập web cần WebKitGTK. Hãy cài đặt webkit2gtk3 (RHEL, Rocky, Alma 8 và 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 và 22.04, Debian 11 và 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 trở lên, Debian 13) hoặc webkit2gtk4.1 (Fedora, RHEL 10), rồi thử lại."
 
@@ -1349,6 +1391,18 @@ msgstr "Bạn đã có trên bảng"
 
 msgid "about {}"
 msgstr "khoảng {}"
+
+msgid "by spend"
+msgstr "theo chi tiêu"
+
+msgid "in {}d {}h"
+msgstr "sau {} ngày {} giờ"
+
+msgid "in {}h {}m"
+msgstr "sau {} giờ {} phút"
+
+msgid "in {}m"
+msgstr "sau {} phút"
 
 msgid "no listed price"
 msgstr "không có giá niêm yết"
@@ -1415,6 +1469,12 @@ msgstr "{} giây"
 
 msgid "{} session expired. Sign in again."
 msgstr "Phiên {} đã hết hạn. Hãy đăng nhập lại."
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} không cho thấy sản phẩm nào dùng hạn mức chung trong tuần này."
+
+msgid "{} this month"
+msgstr "{} tháng này"
 
 msgid "{} tokens"
 msgstr "{} token"
@@ -1514,54 +1574,3 @@ msgstr "— Hằng tuần"
 
 msgid "← Back"
 msgstr "← Quay lại"
-
-msgid "Show TokenMon in the Dock"
-msgstr "Hiển thị TokenMon trên Dock"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "Hiển thị TokenMon trên thanh tác vụ"
-
-msgid "Top providers this month"
-msgstr "Nhà cung cấp hàng đầu tháng này"
-
-msgid "by spend"
-msgstr "theo chi tiêu"
-
-msgid "Next resets"
-msgstr "Lần đặt lại tiếp theo"
-
-msgid "in {}d {}h"
-msgstr "sau {} ngày {} giờ"
-
-msgid "in {}h {}m"
-msgstr "sau {} giờ {} phút"
-
-msgid "in {}m"
-msgstr "sau {} phút"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot và Build trong một thẻ"
-
-msgid "Grok (all)"
-msgstr "Grok (tất cả)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (tất cả) gộp Grok Chat, Grok Bot và Grok Build. Mỗi mục cũng có thể có thẻ riêng."
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "Thanh menu hiển thị tối đa bốn biểu đồ cột."
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot dùng tài khoản Cursor của bạn."
-
-msgid "{} this month"
-msgstr "{} tháng này"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Tải xuống, xác minh và cài đặt TokenMon {}"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "Đăng nhập {} để xem tỷ lệ của từng sản phẩm."
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "Cửa sổ này không thể mở {}. Nếu quá trình đăng nhập dừng ở đây, hãy thử tùy chọn đăng nhập khác."

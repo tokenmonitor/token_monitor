@@ -111,6 +111,9 @@ msgstr "Grok-ի բաշխման մեջ ցուցադրվող կատեգորիան�
 msgid "Chat"
 msgstr "Չատ"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot և Build՝ մեկ ներդիրում"
+
 msgid "Check automatically"
 msgstr "Ստուգել ավտոմատ"
 
@@ -204,6 +207,9 @@ msgstr "Մուտք գործած սեանս դեռ չի գտնվել։ Ավարտ
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "Չհաջողվեց կապ հաստատել համակարգի բանալիների օղակի հետ ({}): TokenMon-ը երբեք չի պահում մուտքի տվյալները չգաղտնագրված։"
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "Չհաջողվեց կարդալ յուրաքանչյուր ապրանքի բաժինը {}-ից: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Չհաջողվեց անվտանգ պահել ձեր մուտքի տվյալները։ TokenMon-ը երբեք չի պահում տվյալները չգաղտնագրված։ Ստուգեք, որ ձեր Windows հաշիվը կարող է օգտագործել Data Protection-ը, և նորից փորձեք։"
 
@@ -260,6 +266,9 @@ msgstr "Պատրաստ է"
 
 msgid "Down {}, {}"
 msgstr "Ներքև {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Ներբեռնել, ստուգել և տեղադրել TokenMon {}"
 
 msgid "Edit"
 msgstr "Խմբագրել"
@@ -330,8 +339,17 @@ msgstr "Ընդհանուր"
 msgid "Get the Antigravity CLI…"
 msgstr "Ստանալ Antigravity CLI-ը…"
 
+msgid "Grok (all)"
+msgstr "Grok (բոլորը)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (բոլորը)-ը միավորում է Grok Chat-ը, Grok Bot-ը և Grok Build-ը։ Յուրաքանչյուրը կարող է ունենալ նաև իր ներդիրը։"
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot-ը հասանելի չէ այս Cursor հաշվում։"
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot-ն օգտագործում է ձեր Cursor հաշիվը։"
 
 msgid "Grok categories"
 msgstr "Grok-ի կատեգորիաներ"
@@ -500,6 +518,9 @@ msgstr "Նոր այս ամիս"
 
 msgid "Next expires {}"
 msgstr "Հաջորդը սպառվում է {}"
+
+msgid "Next resets"
+msgstr "Հաջորդ զրոյացումները"
 
 msgid "Next week"
 msgstr "Հաջորդ շաբաթ"
@@ -855,8 +876,14 @@ msgstr "Կիսվեք tokenmon.xyz-ի հետ տոքենների օրական քա
 msgid "Show TokenMon"
 msgstr "Ցույց տալ TokenMon-ը"
 
+msgid "Show TokenMon in the Dock"
+msgstr "Ցույց տալ TokenMon-ը Dock-ում"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Ցույց տալ TokenMon-ը աշխատասեղանի աջ սեղմման մենյուում"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Ցույց տալ TokenMon-ը առաջադրանքների վահանակում"
 
 msgid "Show less"
 msgstr "Ցույց տալ ավելի քիչ"
@@ -941,6 +968,9 @@ msgstr "Մուտք գործեք ձեր Cursor հաշիվ։ Այս պատուհա
 
 msgid "Sign in to {} to load usage."
 msgstr "Մուտք գործեք {}՝ օգտագործումը բեռնելու համար։"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Մուտք գործեք {}՝ յուրաքանչյուր արտադրանքի բաժինը տեսնելու համար։"
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Մուտք գործեք ձեր Grok / xAI հաշվով։ Այս պատուհանը ինքնուրույն կփակվի, երբ վերադառնաք grok.com։"
@@ -1146,6 +1176,9 @@ msgstr "Այս բանալին կրեդիտի սահմանաչափ չունի, ո
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "Այս պլանը չի ներառում Bot-ի սահմանաչափ — օգտագործումը հաշվարկվում է ըստ պահանջի։"
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Այս պատուհանը չի կարող բացել {}։ Եթե մուտքն այստեղ կանգ առնի, փորձեք մուտքի այլ տարբերակ։"
+
 msgid "This {}"
 msgstr "Այս {}"
 
@@ -1197,6 +1230,9 @@ msgstr "Տոկեններ այս ամիս"
 msgid "Top Models by Spend"
 msgstr "Ամենածախսատար մոդելները"
 
+msgid "Top providers this month"
+msgstr "Այս ամսվա առաջատար մատակարարները"
+
 msgid "Total"
 msgstr "Ընդամենը"
 
@@ -1232,6 +1268,9 @@ msgstr "Թողարկման անսպասելի տվյալներ"
 
 msgid "Unrecognized Go status response."
 msgstr "Go-ի կարգավիճակի պատասխանը չճանաչվեց։"
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Ընտրացանկի գոտում ցուցադրվում է առավելագույնը չորս սյունակային գրաֆիկ։"
 
 msgid "Up {}, {}"
 msgstr "Վերև {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "Տեսնել բոլորը"
 msgid "Voice"
 msgstr "Ձայն"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "Սպասում ենք, որ {}-ը հաղորդի յուրաքանչյուր ապրանքի բաժինը։"
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "Վեբ մուտքի համար անհրաժեշտ է WebKitGTK։ Տեղադրեք webkit2gtk3 (RHEL, Rocky, Alma 8 և 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 և 22.04, Debian 11 և 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 և ավելի նոր, Debian 13) կամ webkit2gtk4.1 (Fedora, RHEL 10), ապա նորից փորձեք։"
 
@@ -1349,6 +1391,18 @@ msgstr "Դուք աղյուսակում եք"
 
 msgid "about {}"
 msgstr "մոտ {}"
+
+msgid "by spend"
+msgstr "ըստ ծախսի"
+
+msgid "in {}d {}h"
+msgstr "{}օ {}ժ հետո"
+
+msgid "in {}h {}m"
+msgstr "{}ժ {}ր հետո"
+
+msgid "in {}m"
+msgstr "{}ր հետո"
 
 msgid "no listed price"
 msgstr "գինը նշված չէ"
@@ -1415,6 +1469,12 @@ msgstr "{} վրկ"
 
 msgid "{} session expired. Sign in again."
 msgstr "{} սեանսի ժամկետը լրացել է։ Մուտք գործեք նորից։"
+
+msgid "{} shows no product using the pool this week."
+msgstr "{}-ը այս շաբաթ ընդհանուր սահմանաչափն օգտագործող ոչ մի ապրանք չի ցույց տալիս։"
+
+msgid "{} this month"
+msgstr "{} այս ամիս"
 
 msgid "{} tokens"
 msgstr "{} տոկեն"
@@ -1514,54 +1574,3 @@ msgstr "— Շաբաթական"
 
 msgid "← Back"
 msgstr "← Հետ"
-
-msgid "Show TokenMon in the Dock"
-msgstr "Ցույց տալ TokenMon-ը Dock-ում"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "Ցույց տալ TokenMon-ը առաջադրանքների վահանակում"
-
-msgid "Top providers this month"
-msgstr "Այս ամսվա առաջատար մատակարարները"
-
-msgid "by spend"
-msgstr "ըստ ծախսի"
-
-msgid "Next resets"
-msgstr "Հաջորդ զրոյացումները"
-
-msgid "in {}d {}h"
-msgstr "{}օ {}ժ հետո"
-
-msgid "in {}h {}m"
-msgstr "{}ժ {}ր հետո"
-
-msgid "in {}m"
-msgstr "{}ր հետո"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot և Build՝ մեկ ներդիրում"
-
-msgid "Grok (all)"
-msgstr "Grok (բոլորը)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (բոլորը)-ը միավորում է Grok Chat-ը, Grok Bot-ը և Grok Build-ը։ Յուրաքանչյուրը կարող է ունենալ նաև իր ներդիրը։"
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "Ընտրացանկի գոտում ցուցադրվում է առավելագույնը չորս սյունակային գրաֆիկ։"
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot-ն օգտագործում է ձեր Cursor հաշիվը։"
-
-msgid "{} this month"
-msgstr "{} այս ամիս"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Ներբեռնել, ստուգել և տեղադրել TokenMon {}"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "Մուտք գործեք {}՝ յուրաքանչյուր արտադրանքի բաժինը տեսնելու համար։"
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "Այս պատուհանը չի կարող բացել {}։ Եթե մուտքն այստեղ կանգ առնի, փորձեք մուտքի այլ տարբերակ։"

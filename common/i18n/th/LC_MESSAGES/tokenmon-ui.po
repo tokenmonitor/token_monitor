@@ -111,6 +111,9 @@ msgstr "หมวดหมู่ที่แสดงในรายละเอ
 msgid "Chat"
 msgstr "แชต"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot และ Build ในแท็บเดียว"
+
 msgid "Check automatically"
 msgstr "ตรวจสอบอัตโนมัติ"
 
@@ -204,6 +207,9 @@ msgstr "ยังไม่พบเซสชันที่ลงชื่อเ
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "เข้าถึงพวงกุญแจของระบบไม่ได้ ({}) TokenMon ไม่เคยเก็บข้อมูลรับรองโดยไม่เข้ารหัส"
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "อ่านสัดส่วนของแต่ละผลิตภัณฑ์จาก {} ไม่ได้: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "บันทึกข้อมูลการลงชื่อเข้าใช้ของคุณอย่างปลอดภัยไม่ได้ TokenMon จะไม่เก็บข้อมูลรับรองแบบไม่เข้ารหัสเด็ดขาด โปรดตรวจสอบว่าบัญชี Windows ของคุณใช้การปกป้องข้อมูลได้ แล้วลองอีกครั้ง"
 
@@ -260,6 +266,9 @@ msgstr "เสร็จสิ้น"
 
 msgid "Down {}, {}"
 msgstr "ลดลง {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "ดาวน์โหลด ตรวจสอบ และติดตั้ง TokenMon {}"
 
 msgid "Edit"
 msgstr "แก้ไข"
@@ -330,8 +339,17 @@ msgstr "ทั่วไป"
 msgid "Get the Antigravity CLI…"
 msgstr "รับ Antigravity CLI…"
 
+msgid "Grok (all)"
+msgstr "Grok (ทั้งหมด)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (ทั้งหมด) รวม Grok Chat, Grok Bot และ Grok Build ไว้ด้วยกัน แต่ละรายการมีแท็บของตัวเองได้ด้วย"
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot ใช้งานไม่ได้บนบัญชี Cursor นี้"
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot ใช้บัญชี Cursor ของคุณ"
 
 msgid "Grok categories"
 msgstr "หมวดหมู่ Grok"
@@ -500,6 +518,9 @@ msgstr "ใหม่ในเดือนนี้"
 
 msgid "Next expires {}"
 msgstr "หมดอายุครั้งถัดไป {}"
+
+msgid "Next resets"
+msgstr "การรีเซ็ตถัดไป"
 
 msgid "Next week"
 msgstr "สัปดาห์หน้า"
@@ -855,8 +876,14 @@ msgstr "แชร์จำนวนโทเคนรายวันแยกต
 msgid "Show TokenMon"
 msgstr "แสดง TokenMon"
 
+msgid "Show TokenMon in the Dock"
+msgstr "แสดง TokenMon ใน Dock"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "แสดง TokenMon ในเมนูคลิกขวาของเดสก์ท็อป"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "แสดง TokenMon ในแถบงาน"
 
 msgid "Show less"
 msgstr "แสดงน้อยลง"
@@ -941,6 +968,9 @@ msgstr "ลงชื่อเข้าใช้บัญชี Cursor ของ�
 
 msgid "Sign in to {} to load usage."
 msgstr "ลงชื่อเข้าใช้ {} เพื่อโหลดการใช้งาน"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "ลงชื่อเข้าใช้ {} เพื่อดูสัดส่วนของแต่ละผลิตภัณฑ์"
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "ลงชื่อเข้าใช้ด้วยบัญชี Grok / xAI ของคุณ หน้าต่างนี้จะเสร็จสิ้นเองเมื่อคุณกลับมาที่ grok.com"
@@ -1146,6 +1176,9 @@ msgstr "คีย์นี้ไม่มีวงเงินเครดิต
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "แพ็กเกจนี้ไม่รวมโควตา Bot — การใช้งานคิดค่าบริการตามการใช้จริง"
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "หน้าต่างนี้เปิด {} ไม่ได้ หากการลงชื่อเข้าใช้หยุดอยู่ตรงนี้ ให้ลองใช้ตัวเลือกการลงชื่อเข้าใช้อื่น"
+
 msgid "This {}"
 msgstr "{} เครื่องนี้"
 
@@ -1197,6 +1230,9 @@ msgstr "โทเค็นเดือนนี้"
 msgid "Top Models by Spend"
 msgstr "โมเดลที่ใช้จ่ายสูงสุด"
 
+msgid "Top providers this month"
+msgstr "ผู้ให้บริการอันดับต้นเดือนนี้"
+
 msgid "Total"
 msgstr "รวม"
 
@@ -1232,6 +1268,9 @@ msgstr "ข้อมูลรุ่นที่เผยแพร่ที่ไ
 
 msgid "Unrecognized Go status response."
 msgstr "การตอบกลับสถานะ Go ที่ไม่รู้จัก"
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "แถบเมนูแสดงกราฟแท่งได้สูงสุดสี่กราฟ"
 
 msgid "Up {}, {}"
 msgstr "เพิ่มขึ้น {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "ดูทั้งหมด"
 msgid "Voice"
 msgstr "เสียง"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "กำลังรอให้ {} รายงานสัดส่วนของแต่ละผลิตภัณฑ์"
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "การลงชื่อเข้าใช้ผ่านเว็บต้องใช้ WebKitGTK ติดตั้ง webkit2gtk3 (RHEL, Rocky, Alma 8 และ 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 และ 22.04, Debian 11 และ 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 และใหม่กว่า, Debian 13) หรือ webkit2gtk4.1 (Fedora, RHEL 10) แล้วลองอีกครั้ง"
 
@@ -1349,6 +1391,18 @@ msgstr "คุณอยู่บนกระดานแล้ว"
 
 msgid "about {}"
 msgstr "ประมาณ {}"
+
+msgid "by spend"
+msgstr "ตามค่าใช้จ่าย"
+
+msgid "in {}d {}h"
+msgstr "ใน {}วัน {}ชม."
+
+msgid "in {}h {}m"
+msgstr "ใน {}ชม. {}น."
+
+msgid "in {}m"
+msgstr "ใน {}น."
 
 msgid "no listed price"
 msgstr "ไม่มีราคาที่แสดงไว้"
@@ -1415,6 +1469,12 @@ msgstr "{} วินาที"
 
 msgid "{} session expired. Sign in again."
 msgstr "เซสชัน {} หมดอายุ ลงชื่อเข้าใช้อีกครั้ง"
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} ไม่แสดงผลิตภัณฑ์ใดที่ใช้โควตารวมในสัปดาห์นี้"
+
+msgid "{} this month"
+msgstr "เดือนนี้ {}"
 
 msgid "{} tokens"
 msgstr "{} โทเค็น"
@@ -1514,54 +1574,3 @@ msgstr "— รายสัปดาห์"
 
 msgid "← Back"
 msgstr "← กลับ"
-
-msgid "Show TokenMon in the Dock"
-msgstr "แสดง TokenMon ใน Dock"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "แสดง TokenMon ในแถบงาน"
-
-msgid "Top providers this month"
-msgstr "ผู้ให้บริการอันดับต้นเดือนนี้"
-
-msgid "by spend"
-msgstr "ตามค่าใช้จ่าย"
-
-msgid "Next resets"
-msgstr "การรีเซ็ตถัดไป"
-
-msgid "in {}d {}h"
-msgstr "ใน {}วัน {}ชม."
-
-msgid "in {}h {}m"
-msgstr "ใน {}ชม. {}น."
-
-msgid "in {}m"
-msgstr "ใน {}น."
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot และ Build ในแท็บเดียว"
-
-msgid "Grok (all)"
-msgstr "Grok (ทั้งหมด)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (ทั้งหมด) รวม Grok Chat, Grok Bot และ Grok Build ไว้ด้วยกัน แต่ละรายการมีแท็บของตัวเองได้ด้วย"
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "แถบเมนูแสดงกราฟแท่งได้สูงสุดสี่กราฟ"
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot ใช้บัญชี Cursor ของคุณ"
-
-msgid "{} this month"
-msgstr "เดือนนี้ {}"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "ดาวน์โหลด ตรวจสอบ และติดตั้ง TokenMon {}"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "ลงชื่อเข้าใช้ {} เพื่อดูสัดส่วนของแต่ละผลิตภัณฑ์"
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "หน้าต่างนี้เปิด {} ไม่ได้ หากการลงชื่อเข้าใช้หยุดอยู่ตรงนี้ ให้ลองใช้ตัวเลือกการลงชื่อเข้าใช้อื่น"

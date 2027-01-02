@@ -111,6 +111,9 @@ msgstr "Kategori yang ditampilkan dalam rincian Grok."
 msgid "Chat"
 msgstr "Obrolan"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot, dan Build dalam satu tab"
+
 msgid "Check automatically"
 msgstr "Periksa otomatis"
 
@@ -204,6 +207,9 @@ msgstr "Belum menemukan sesi yang sudah masuk. Selesaikan proses masuk, lalu cob
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "Tidak dapat menjangkau keyring sistem ({}). TokenMon tidak pernah menyimpan kredensial tanpa enkripsi."
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "Tidak dapat membaca porsi setiap produk dari {}: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Tidak dapat menyimpan data masuk Anda dengan aman. TokenMon tidak pernah menyimpan kredensial tanpa enkripsi. Pastikan akun Windows Anda dapat menggunakan Perlindungan Data, lalu coba lagi."
 
@@ -260,6 +266,9 @@ msgstr "Selesai"
 
 msgid "Down {}, {}"
 msgstr "Turun {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Unduh, verifikasi, dan pasang TokenMon {}"
 
 msgid "Edit"
 msgstr "Edit"
@@ -330,8 +339,17 @@ msgstr "Umum"
 msgid "Get the Antigravity CLI…"
 msgstr "Dapatkan Antigravity CLI…"
 
+msgid "Grok (all)"
+msgstr "Grok (semua)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (semua) menggabungkan Grok Chat, Grok Bot, dan Grok Build. Masing-masing juga bisa punya tab sendiri."
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot tidak tersedia di akun Cursor ini."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot menggunakan akun Cursor Anda."
 
 msgid "Grok categories"
 msgstr "Kategori Grok"
@@ -500,6 +518,9 @@ msgstr "Baru bulan ini"
 
 msgid "Next expires {}"
 msgstr "Kedaluwarsa berikutnya {}"
+
+msgid "Next resets"
+msgstr "Reset berikutnya"
 
 msgid "Next week"
 msgstr "Minggu depan"
@@ -855,8 +876,14 @@ msgstr "Bagikan jumlah token harian per penyedia dan model, versi aplikasi, plat
 msgid "Show TokenMon"
 msgstr "Tampilkan TokenMon"
 
+msgid "Show TokenMon in the Dock"
+msgstr "Tampilkan TokenMon di Dock"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Tampilkan TokenMon di menu klik kanan desktop"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Tampilkan TokenMon di bilah tugas"
 
 msgid "Show less"
 msgstr "Tampilkan lebih sedikit"
@@ -941,6 +968,9 @@ msgstr "Masuk ke akun Cursor Anda. Jendela ini selesai sendiri setelah Anda menc
 
 msgid "Sign in to {} to load usage."
 msgstr "Masuk ke {} untuk memuat penggunaan."
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Masuk ke {} untuk melihat porsi setiap produk."
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Masuk dengan akun Grok / xAI Anda. Jendela ini selesai sendiri setelah Anda kembali ke grok.com."
@@ -1146,6 +1176,9 @@ msgstr "Kunci ini tidak memiliki batas kredit, sehingga penggunaan hanya ditampi
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "Paket ini tidak menyertakan kuota Bot — penggunaan ditagih sesuai pemakaian."
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Jendela ini tidak dapat membuka {}. Jika proses masuk berhenti di sini, coba opsi masuk lain."
+
 msgid "This {}"
 msgstr "{} ini"
 
@@ -1197,6 +1230,9 @@ msgstr "Token bulan ini"
 msgid "Top Models by Spend"
 msgstr "Model dengan Pengeluaran Terbesar"
 
+msgid "Top providers this month"
+msgstr "Penyedia teratas bulan ini"
+
 msgid "Total"
 msgstr "Total"
 
@@ -1232,6 +1268,9 @@ msgstr "Payload rilis tak terduga"
 
 msgid "Unrecognized Go status response."
 msgstr "Respons status Go tidak dikenali."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Bilah menu menampilkan paling banyak empat grafik batang."
 
 msgid "Up {}, {}"
 msgstr "Naik {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "Lihat semua"
 msgid "Voice"
 msgstr "Suara"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "Menunggu {} melaporkan porsi setiap produk."
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "Masuk lewat web memerlukan WebKitGTK. Instal webkit2gtk3 (RHEL, Rocky, Alma 8 dan 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 dan 22.04, Debian 11 dan 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 dan yang lebih baru, Debian 13) atau webkit2gtk4.1 (Fedora, RHEL 10), lalu coba lagi."
 
@@ -1349,6 +1391,18 @@ msgstr "Anda sudah masuk papan"
 
 msgid "about {}"
 msgstr "sekitar {}"
+
+msgid "by spend"
+msgstr "menurut pengeluaran"
+
+msgid "in {}d {}h"
+msgstr "dalam {}h {}j"
+
+msgid "in {}h {}m"
+msgstr "dalam {}j {}m"
+
+msgid "in {}m"
+msgstr "dalam {}m"
 
 msgid "no listed price"
 msgstr "tidak ada harga terdaftar"
@@ -1415,6 +1469,12 @@ msgstr "{} dtk"
 
 msgid "{} session expired. Sign in again."
 msgstr "Sesi {} berakhir. Masuk lagi."
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} tidak menunjukkan produk yang memakai kuota bersama minggu ini."
+
+msgid "{} this month"
+msgstr "{} bulan ini"
 
 msgid "{} tokens"
 msgstr "{} token"
@@ -1514,54 +1574,3 @@ msgstr "— Mingguan"
 
 msgid "← Back"
 msgstr "← Kembali"
-
-msgid "Show TokenMon in the Dock"
-msgstr "Tampilkan TokenMon di Dock"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "Tampilkan TokenMon di bilah tugas"
-
-msgid "Top providers this month"
-msgstr "Penyedia teratas bulan ini"
-
-msgid "by spend"
-msgstr "menurut pengeluaran"
-
-msgid "Next resets"
-msgstr "Reset berikutnya"
-
-msgid "in {}d {}h"
-msgstr "dalam {}h {}j"
-
-msgid "in {}h {}m"
-msgstr "dalam {}j {}m"
-
-msgid "in {}m"
-msgstr "dalam {}m"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot, dan Build dalam satu tab"
-
-msgid "Grok (all)"
-msgstr "Grok (semua)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (semua) menggabungkan Grok Chat, Grok Bot, dan Grok Build. Masing-masing juga bisa punya tab sendiri."
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "Bilah menu menampilkan paling banyak empat grafik batang."
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot menggunakan akun Cursor Anda."
-
-msgid "{} this month"
-msgstr "{} bulan ini"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Unduh, verifikasi, dan pasang TokenMon {}"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "Masuk ke {} untuk melihat porsi setiap produk."
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "Jendela ini tidak dapat membuka {}. Jika proses masuk berhenti di sini, coba opsi masuk lain."

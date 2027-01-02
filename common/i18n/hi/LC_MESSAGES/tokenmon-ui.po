@@ -111,6 +111,9 @@ msgstr "Grok ब्रेकडाउन में दिखाई जाने 
 msgid "Chat"
 msgstr "चैट"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "एक टैब में Chat, Bot और Build"
+
 msgid "Check automatically"
 msgstr "अपने आप जाँचें"
 
@@ -204,6 +207,9 @@ msgstr "अभी तक साइन-इन किया हुआ सत्र
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "सिस्टम कीरिंग तक नहीं पहुँचा जा सका ({})। TokenMon कभी भी क्रेडेंशियल बिना एन्क्रिप्ट किए संग्रहीत नहीं करता।"
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "{} से हर प्रोडक्ट का हिस्सा नहीं पढ़ा जा सका: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "आपका साइन-इन सुरक्षित रूप से सहेजा नहीं जा सका। TokenMon कभी भी क्रेडेंशियल बिना एन्क्रिप्शन के संग्रहीत नहीं करता। जाँच लें कि आपका Windows खाता डेटा प्रोटेक्शन का उपयोग कर सकता है, फिर दोबारा कोशिश करें।"
 
@@ -260,6 +266,9 @@ msgstr "हो गया"
 
 msgid "Down {}, {}"
 msgstr "कमी {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "TokenMon {} डाउनलोड, सत्यापित और इंस्टॉल करें"
 
 msgid "Edit"
 msgstr "संपादित करें"
@@ -330,8 +339,17 @@ msgstr "सामान्य"
 msgid "Get the Antigravity CLI…"
 msgstr "Antigravity CLI प्राप्त करें…"
 
+msgid "Grok (all)"
+msgstr "Grok (सभी)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (सभी) में Grok Chat, Grok Bot और Grok Build एक साथ हैं। हर एक का अपना टैब भी हो सकता है।"
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "इस Cursor खाते पर Grok Bot उपलब्ध नहीं है।"
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot आपके Cursor खाते का उपयोग करता है।"
 
 msgid "Grok categories"
 msgstr "Grok श्रेणियाँ"
@@ -500,6 +518,9 @@ msgstr "इस महीने नया"
 
 msgid "Next expires {}"
 msgstr "अगली समाप्ति {}"
+
+msgid "Next resets"
+msgstr "अगले रीसेट"
 
 msgid "Next week"
 msgstr "अगला सप्ताह"
@@ -855,8 +876,14 @@ msgstr "प्रदाता और मॉडल के अनुसार द�
 msgid "Show TokenMon"
 msgstr "TokenMon दिखाएँ"
 
+msgid "Show TokenMon in the Dock"
+msgstr "TokenMon को Dock में दिखाएँ"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "डेस्कटॉप के राइट-क्लिक मेन्यू में TokenMon दिखाएँ"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "TokenMon को टास्कबार में दिखाएँ"
 
 msgid "Show less"
 msgstr "कम दिखाएँ"
@@ -941,6 +968,9 @@ msgstr "अपने Cursor खाते में साइन इन करे
 
 msgid "Sign in to {} to load usage."
 msgstr "उपयोग लोड करने के लिए {} में साइन इन करें।"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "हर उत्पाद का हिस्सा देखने के लिए {} में साइन इन करें।"
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "अपने Grok / xAI खाते से साइन इन करें। grok.com पर लौटते ही यह विंडो अपने आप पूरी हो जाएगी।"
@@ -1146,6 +1176,9 @@ msgstr "इस कुंजी की कोई क्रेडिट सीम�
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "इस प्लान में Bot की सीमा शामिल नहीं है — उपयोग का बिल मांग के अनुसार बनता है।"
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "यह विंडो {} नहीं खोल सकती। यदि साइन-इन यहाँ रुक जाए, तो साइन-इन का दूसरा विकल्प आज़माएँ।"
+
 msgid "This {}"
 msgstr "यह {}"
 
@@ -1197,6 +1230,9 @@ msgstr "इस महीने के टोकन"
 msgid "Top Models by Spend"
 msgstr "खर्च के अनुसार शीर्ष मॉडल"
 
+msgid "Top providers this month"
+msgstr "इस महीने के शीर्ष प्रदाता"
+
 msgid "Total"
 msgstr "कुल"
 
@@ -1232,6 +1268,9 @@ msgstr "अप्रत्याशित रिलीज़ पेलोड"
 
 msgid "Unrecognized Go status response."
 msgstr "Go स्थिति प्रतिक्रिया पहचानी नहीं गई।"
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "मेन्यू बार में अधिकतम चार बार ग्राफ़ दिखते हैं।"
 
 msgid "Up {}, {}"
 msgstr "वृद्धि {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "सभी देखें"
 msgid "Voice"
 msgstr "वॉइस"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "{} के हर प्रोडक्ट का हिस्सा बताने की प्रतीक्षा है।"
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "वेब साइन-इन के लिए WebKitGTK ज़रूरी है। webkit2gtk3 (RHEL, Rocky, Alma 8 और 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 और 22.04, Debian 11 और 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 और उसके बाद के, Debian 13) या webkit2gtk4.1 (Fedora, RHEL 10) इंस्टॉल करें, फिर दोबारा कोशिश करें।"
 
@@ -1349,6 +1391,18 @@ msgstr "आप बोर्ड पर हैं"
 
 msgid "about {}"
 msgstr "लगभग {}"
+
+msgid "by spend"
+msgstr "खर्च के अनुसार"
+
+msgid "in {}d {}h"
+msgstr "{}दिन {}घं में"
+
+msgid "in {}h {}m"
+msgstr "{}घं {}मि में"
+
+msgid "in {}m"
+msgstr "{}मि में"
 
 msgid "no listed price"
 msgstr "कोई सूचीबद्ध मूल्य नहीं"
@@ -1415,6 +1469,12 @@ msgstr "{} सेक"
 
 msgid "{} session expired. Sign in again."
 msgstr "{} सत्र समाप्त हो गया। फिर से साइन इन करें।"
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} इस सप्ताह पूल का उपयोग करता कोई प्रोडक्ट नहीं दिखा रहा।"
+
+msgid "{} this month"
+msgstr "इस महीने {}"
 
 msgid "{} tokens"
 msgstr "{} टोकन"
@@ -1514,54 +1574,3 @@ msgstr "— साप्ताहिक"
 
 msgid "← Back"
 msgstr "← वापस"
-
-msgid "Show TokenMon in the Dock"
-msgstr "TokenMon को Dock में दिखाएँ"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "TokenMon को टास्कबार में दिखाएँ"
-
-msgid "Top providers this month"
-msgstr "इस महीने के शीर्ष प्रदाता"
-
-msgid "by spend"
-msgstr "खर्च के अनुसार"
-
-msgid "Next resets"
-msgstr "अगले रीसेट"
-
-msgid "in {}d {}h"
-msgstr "{}दिन {}घं में"
-
-msgid "in {}h {}m"
-msgstr "{}घं {}मि में"
-
-msgid "in {}m"
-msgstr "{}मि में"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "एक टैब में Chat, Bot और Build"
-
-msgid "Grok (all)"
-msgstr "Grok (सभी)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (सभी) में Grok Chat, Grok Bot और Grok Build एक साथ हैं। हर एक का अपना टैब भी हो सकता है।"
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "मेन्यू बार में अधिकतम चार बार ग्राफ़ दिखते हैं।"
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot आपके Cursor खाते का उपयोग करता है।"
-
-msgid "{} this month"
-msgstr "इस महीने {}"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "TokenMon {} डाउनलोड, सत्यापित और इंस्टॉल करें"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "हर उत्पाद का हिस्सा देखने के लिए {} में साइन इन करें।"
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "यह विंडो {} नहीं खोल सकती। यदि साइन-इन यहाँ रुक जाए, तो साइन-इन का दूसरा विकल्प आज़माएँ।"

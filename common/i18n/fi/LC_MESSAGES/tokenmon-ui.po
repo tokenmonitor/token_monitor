@@ -111,6 +111,9 @@ msgstr "Grok-erittelyssä näytettävät luokat."
 msgid "Chat"
 msgstr "Chat"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot ja Build yhdellä välilehdellä"
+
 msgid "Check automatically"
 msgstr "Tarkista automaattisesti"
 
@@ -204,6 +207,9 @@ msgstr "Kirjautunutta istuntoa ei löytynyt vielä. Viimeistele kirjautuminen ja
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "Järjestelmän avainnippuun ei saatu yhteyttä ({}). TokenMon ei koskaan tallenna tunnistetietoja salaamattomina."
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "Kunkin tuotteen osuutta ei voitu lukea palvelusta {}: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Kirjautumistasi ei voitu tallentaa turvallisesti. TokenMon ei koskaan tallenna tunnistetietoja salaamattomina. Tarkista, että Windows-tilisi voi käyttää tietosuojaa (Data Protection), ja yritä uudelleen."
 
@@ -260,6 +266,9 @@ msgstr "Valmis"
 
 msgid "Down {}, {}"
 msgstr "Alas {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Lataa, vahvista ja asenna TokenMon {}"
 
 msgid "Edit"
 msgstr "Muokkaa"
@@ -330,8 +339,17 @@ msgstr "Yleiset"
 msgid "Get the Antigravity CLI…"
 msgstr "Hanki Antigravity CLI…"
 
+msgid "Grok (all)"
+msgstr "Grok (kaikki)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (kaikki) yhdistää Grok Chatin, Grok Botin ja Grok Buildin. Jokaisella voi olla myös oma välilehtensä."
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot ei ole käytettävissä tällä Cursor-tilillä."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot käyttää Cursor-tiliäsi."
 
 msgid "Grok categories"
 msgstr "Grok-luokat"
@@ -500,6 +518,9 @@ msgstr "Uutta tässä kuussa"
 
 msgid "Next expires {}"
 msgstr "Seuraava vanhenee {}"
+
+msgid "Next resets"
+msgstr "Seuraavat nollaukset"
 
 msgid "Next week"
 msgstr "Ensi viikko"
@@ -855,8 +876,14 @@ msgstr "Jaa päivittäiset tokenimäärät palveluntarjoajittain ja malleittain,
 msgid "Show TokenMon"
 msgstr "Näytä TokenMon"
 
+msgid "Show TokenMon in the Dock"
+msgstr "Näytä TokenMon Dockissa"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Näytä TokenMon työpöydän hiiren kakkospainikkeen valikossa"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Näytä TokenMon tehtäväpalkissa"
 
 msgid "Show less"
 msgstr "Näytä vähemmän"
@@ -941,6 +968,9 @@ msgstr "Kirjaudu Cursor-tilillesi. Tämä ikkuna sulkeutuu itsestään, kun pä�
 
 msgid "Sign in to {} to load usage."
 msgstr "Kirjaudu palveluun {} ladataksesi käytön."
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Kirjaudu palveluun {} nähdäksesi kunkin tuotteen osuuden."
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Kirjaudu Grok- / xAI-tililläsi. Tämä ikkuna sulkeutuu itsestään, kun olet takaisin osoitteessa grok.com."
@@ -1146,6 +1176,9 @@ msgstr "Tällä avaimella ei ole hyvitysrajaa, joten käyttö näytetään vain 
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "Tähän tilaukseen ei sisälly Bot-kiintiötä – käyttö laskutetaan käytön mukaan."
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Tämä ikkuna ei voi avata osoitetta {}. Jos kirjautuminen pysähtyy tähän, kokeile toista kirjautumistapaa."
+
 msgid "This {}"
 msgstr "Tämä {}-kone"
 
@@ -1197,6 +1230,9 @@ msgstr "Tokenit tässä kuussa"
 msgid "Top Models by Spend"
 msgstr "Suurimmat mallit kulutuksen mukaan"
 
+msgid "Top providers this month"
+msgstr "Tämän kuun suurimmat palveluntarjoajat"
+
 msgid "Total"
 msgstr "Yhteensä"
 
@@ -1232,6 +1268,9 @@ msgstr "Odottamaton julkaisun sisältö"
 
 msgid "Unrecognized Go status response."
 msgstr "Tunnistamaton Go-tilavastaus."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Valikkorivillä näkyy enintään neljä pylväskaaviota."
 
 msgid "Up {}, {}"
 msgstr "Ylös {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "Näytä kaikki"
 msgid "Voice"
 msgstr "Ääni"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "Odotetaan, että {} ilmoittaa kunkin tuotteen osuuden."
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "Verkkokirjautuminen vaatii WebKitGTK:n. Asenna webkit2gtk3 (RHEL, Rocky, Alma 8 ja 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 ja 22.04, Debian 11 ja 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 ja uudemmat, Debian 13) tai webkit2gtk4.1 (Fedora, RHEL 10), ja yritä sitten uudelleen."
 
@@ -1349,6 +1391,18 @@ msgstr "Olet tulostaululla"
 
 msgid "about {}"
 msgstr "noin {}"
+
+msgid "by spend"
+msgstr "kulutuksen mukaan"
+
+msgid "in {}d {}h"
+msgstr "{} pv {} t kuluttua"
+
+msgid "in {}h {}m"
+msgstr "{} t {} min kuluttua"
+
+msgid "in {}m"
+msgstr "{} min kuluttua"
 
 msgid "no listed price"
 msgstr "ei listattua hintaa"
@@ -1415,6 +1469,12 @@ msgstr "{} s"
 
 msgid "{} session expired. Sign in again."
 msgstr "{}-istunto on vanhentunut. Kirjaudu sisään uudelleen."
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} ei näytä yhtään tuotetta, joka olisi käyttänyt yhteistä kiintiötä tällä viikolla."
+
+msgid "{} this month"
+msgstr "{} tässä kuussa"
 
 msgid "{} tokens"
 msgstr "{} tokenia"
@@ -1514,54 +1574,3 @@ msgstr "— Viikoittain"
 
 msgid "← Back"
 msgstr "← Takaisin"
-
-msgid "Show TokenMon in the Dock"
-msgstr "Näytä TokenMon Dockissa"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "Näytä TokenMon tehtäväpalkissa"
-
-msgid "Top providers this month"
-msgstr "Tämän kuun suurimmat palveluntarjoajat"
-
-msgid "by spend"
-msgstr "kulutuksen mukaan"
-
-msgid "Next resets"
-msgstr "Seuraavat nollaukset"
-
-msgid "in {}d {}h"
-msgstr "{} pv {} t kuluttua"
-
-msgid "in {}h {}m"
-msgstr "{} t {} min kuluttua"
-
-msgid "in {}m"
-msgstr "{} min kuluttua"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot ja Build yhdellä välilehdellä"
-
-msgid "Grok (all)"
-msgstr "Grok (kaikki)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (kaikki) yhdistää Grok Chatin, Grok Botin ja Grok Buildin. Jokaisella voi olla myös oma välilehtensä."
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "Valikkorivillä näkyy enintään neljä pylväskaaviota."
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot käyttää Cursor-tiliäsi."
-
-msgid "{} this month"
-msgstr "{} tässä kuussa"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Lataa, vahvista ja asenna TokenMon {}"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "Kirjaudu palveluun {} nähdäksesi kunkin tuotteen osuuden."
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "Tämä ikkuna ei voi avata osoitetta {}. Jos kirjautuminen pysähtyy tähän, kokeile toista kirjautumistapaa."

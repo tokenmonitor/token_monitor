@@ -111,6 +111,9 @@ msgstr "Kategorije, prikazane v pregledu Groka."
 msgid "Chat"
 msgstr "Klepet"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot in Build na enem zavihku"
+
 msgid "Check automatically"
 msgstr "Samodejno preveri"
 
@@ -204,6 +207,9 @@ msgstr "Prijavljena seja še ni bila najdena. Dokončajte prijavo in poskusite z
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "Do sistemske zbirke ključev ni bilo mogoče dostopati ({}). TokenMon nikoli ne shranjuje poverilnic nešifriranih."
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "Deleža posameznega izdelka ni bilo mogoče prebrati z {}: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Vaše prijave ni bilo mogoče varno shraniti. TokenMon nikoli ne shranjuje poverilnic nešifriranih. Preverite, ali lahko vaš račun Windows uporablja zaščito podatkov (Data Protection), in poskusite znova."
 
@@ -260,6 +266,9 @@ msgstr "Končano"
 
 msgid "Down {}, {}"
 msgstr "Dol {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Prenesi, preveri in namesti TokenMon {}"
 
 msgid "Edit"
 msgstr "Uredi"
@@ -330,8 +339,17 @@ msgstr "Splošno"
 msgid "Get the Antigravity CLI…"
 msgstr "Pridobite Antigravity CLI…"
 
+msgid "Grok (all)"
+msgstr "Grok (vse)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (vse) združuje Grok Chat, Grok Bot in Grok Build. Vsak ima lahko tudi svoj zavihek."
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot ni na voljo v tem računu Cursor."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot uporablja vaš račun Cursor."
 
 msgid "Grok categories"
 msgstr "Kategorije Grok"
@@ -500,6 +518,9 @@ msgstr "Novo ta mesec"
 
 msgid "Next expires {}"
 msgstr "Naslednji poteče {}"
+
+msgid "Next resets"
+msgstr "Naslednje ponastavitve"
 
 msgid "Next week"
 msgstr "Naslednji teden"
@@ -855,8 +876,14 @@ msgstr "Delite s tokenmon.xyz dnevno število žetonov po ponudniku in modelu, r
 msgid "Show TokenMon"
 msgstr "Pokaži TokenMon"
 
+msgid "Show TokenMon in the Dock"
+msgstr "Prikaži TokenMon v Docku"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Pokaži TokenMon v kontekstnem meniju namizja"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Prikaži TokenMon v opravilni vrstici"
 
 msgid "Show less"
 msgstr "Pokaži manj"
@@ -941,6 +968,9 @@ msgstr "Prijavite se v svoj račun Cursor. To okno se samo zapre, ko pridete do 
 
 msgid "Sign in to {} to load usage."
 msgstr "Prijavite se v {}, da naložite porabo."
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Prijavite se v {}, da vidite delež vsakega izdelka."
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Prijavite se z računom Grok / xAI. To okno se samo zapre, ko se vrnete na grok.com."
@@ -1146,6 +1176,9 @@ msgstr "Ta ključ nima omejitve kreditov, zato je poraba prikazana samo kot stro
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "Ta paket ne vključuje kvote Bot – poraba se obračuna po dejanski rabi."
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "To okno ne more odpreti {}. Če se prijava tu ustavi, poskusite drug način prijave."
+
 msgid "This {}"
 msgstr "Ta {}"
 
@@ -1197,6 +1230,9 @@ msgstr "Žetoni tega meseca"
 msgid "Top Models by Spend"
 msgstr "Modeli z največjo porabo"
 
+msgid "Top providers this month"
+msgstr "Največji ponudniki ta mesec"
+
 msgid "Total"
 msgstr "Skupaj"
 
@@ -1232,6 +1268,9 @@ msgstr "Nepričakovana vsebina izdaje"
 
 msgid "Unrecognized Go status response."
 msgstr "Neprepoznan odgovor o stanju Go."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "V menijski vrstici so prikazani največ štirje stolpčni grafikoni."
 
 msgid "Up {}, {}"
 msgstr "Gor {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "Pokaži vse"
 msgid "Voice"
 msgstr "Glas"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "Čakanje, da {} sporoči delež posameznega izdelka."
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "Spletna prijava zahteva WebKitGTK. Namestite webkit2gtk3 (RHEL, Rocky, Alma 8 in 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 in 22.04, Debian 11 in 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 in novejše, Debian 13) ali webkit2gtk4.1 (Fedora, RHEL 10), nato poskusite znova."
 
@@ -1349,6 +1391,18 @@ msgstr "Ste na lestvici"
 
 msgid "about {}"
 msgstr "približno {}"
+
+msgid "by spend"
+msgstr "po porabi"
+
+msgid "in {}d {}h"
+msgstr "čez {}d {}h"
+
+msgid "in {}h {}m"
+msgstr "čez {}h {}min"
+
+msgid "in {}m"
+msgstr "čez {}min"
 
 msgid "no listed price"
 msgstr "cena ni navedena"
@@ -1415,6 +1469,12 @@ msgstr "{} s"
 
 msgid "{} session expired. Sign in again."
 msgstr "Seja {} je potekla. Prijavite se znova."
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} ta teden ne prikazuje nobenega izdelka, ki bi uporabljal skupno kvoto."
+
+msgid "{} this month"
+msgstr "{} ta mesec"
 
 msgid "{} tokens"
 msgstr "Žetonov: {}"
@@ -1514,54 +1574,3 @@ msgstr "— Tedensko"
 
 msgid "← Back"
 msgstr "← Nazaj"
-
-msgid "Show TokenMon in the Dock"
-msgstr "Prikaži TokenMon v Docku"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "Prikaži TokenMon v opravilni vrstici"
-
-msgid "Top providers this month"
-msgstr "Največji ponudniki ta mesec"
-
-msgid "by spend"
-msgstr "po porabi"
-
-msgid "Next resets"
-msgstr "Naslednje ponastavitve"
-
-msgid "in {}d {}h"
-msgstr "čez {}d {}h"
-
-msgid "in {}h {}m"
-msgstr "čez {}h {}min"
-
-msgid "in {}m"
-msgstr "čez {}min"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot in Build na enem zavihku"
-
-msgid "Grok (all)"
-msgstr "Grok (vse)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (vse) združuje Grok Chat, Grok Bot in Grok Build. Vsak ima lahko tudi svoj zavihek."
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "V menijski vrstici so prikazani največ štirje stolpčni grafikoni."
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot uporablja vaš račun Cursor."
-
-msgid "{} this month"
-msgstr "{} ta mesec"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Prenesi, preveri in namesti TokenMon {}"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "Prijavite se v {}, da vidite delež vsakega izdelka."
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "To okno ne more odpreti {}. Če se prijava tu ustavi, poskusite drug način prijave."

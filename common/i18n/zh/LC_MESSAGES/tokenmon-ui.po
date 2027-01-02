@@ -111,6 +111,9 @@ msgstr "在 Grok 明细中显示的类别。"
 msgid "Chat"
 msgstr "聊天"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat、Bot 和 Build 合为一个标签页"
+
 msgid "Check automatically"
 msgstr "自动检查"
 
@@ -204,6 +207,9 @@ msgstr "尚未找到已登录的会话。请先完成登录,然后重试。"
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "无法访问系统密钥环（{}）。TokenMon 绝不会以未加密的方式存储凭据。"
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "无法从 {} 读取各产品的占比：{}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "无法安全地保存您的登录信息。TokenMon 绝不会以未加密方式存储凭据。请检查您的 Windows 账户是否可使用数据保护,然后重试。"
 
@@ -260,6 +266,9 @@ msgstr "完成"
 
 msgid "Down {}, {}"
 msgstr "下降 {},{}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "下载、验证并安装 TokenMon {}"
 
 msgid "Edit"
 msgstr "编辑"
@@ -330,8 +339,17 @@ msgstr "通用"
 msgid "Get the Antigravity CLI…"
 msgstr "获取 Antigravity CLI…"
 
+msgid "Grok (all)"
+msgstr "Grok (全部)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (全部) 合并了 Grok Chat、Grok Bot 和 Grok Build。每一项也可以单独显示标签页。"
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "此 Cursor 账户无法使用 Grok Bot。"
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot 使用您的 Cursor 账户。"
 
 msgid "Grok categories"
 msgstr "Grok 类别"
@@ -500,6 +518,9 @@ msgstr "本月新增"
 
 msgid "Next expires {}"
 msgstr "下次到期 {}"
+
+msgid "Next resets"
+msgstr "即将重置"
 
 msgid "Next week"
 msgstr "下周"
@@ -855,8 +876,14 @@ msgstr "与 tokenmon.xyz 分享按提供商和模型统计的每日令牌数、�
 msgid "Show TokenMon"
 msgstr "显示 TokenMon"
 
+msgid "Show TokenMon in the Dock"
+msgstr "在程序坞中显示 TokenMon"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "在桌面右键菜单中显示 TokenMon"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "在任务栏中显示 TokenMon"
 
 msgid "Show less"
 msgstr "收起"
@@ -941,6 +968,9 @@ msgstr "请登录您的 Cursor 账户。进入控制面板后,此窗口将自动
 
 msgid "Sign in to {} to load usage."
 msgstr "登录 {} 以加载用量。"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "登录 {} 以查看各产品的占比。"
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "请使用您的 Grok / xAI 账户登录。返回 grok.com 后,此窗口将自动完成。"
@@ -1146,6 +1176,9 @@ msgstr "此密钥没有额度上限,因此用量仅显示为支出。"
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "此方案不含 Bot 额度 — 用量按需计费。"
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "此窗口无法打开 {}。如果登录停在这里，请尝试其他登录方式。"
+
 msgid "This {}"
 msgstr "此{}"
 
@@ -1197,6 +1230,9 @@ msgstr "本月 tokens"
 msgid "Top Models by Spend"
 msgstr "支出最高的模型"
 
+msgid "Top providers this month"
+msgstr "本月主要服务商"
+
 msgid "Total"
 msgstr "总计"
 
@@ -1232,6 +1268,9 @@ msgstr "意外的发布数据"
 
 msgid "Unrecognized Go status response."
 msgstr "无法识别的 Go 状态响应。"
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "菜单栏最多显示四个柱状图。"
 
 msgid "Up {}, {}"
 msgstr "上升 {},{}"
@@ -1296,6 +1335,9 @@ msgstr "查看全部"
 msgid "Voice"
 msgstr "语音"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "正在等待 {} 报告各产品的占比。"
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "网页登录需要 WebKitGTK。请安装 webkit2gtk3 (RHEL, Rocky, Alma 8 和 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 和 22.04, Debian 11 和 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 及更高版本, Debian 13) 或 webkit2gtk4.1 (Fedora, RHEL 10),然后重试。"
 
@@ -1349,6 +1391,18 @@ msgstr "你已上榜"
 
 msgid "about {}"
 msgstr "约 {}"
+
+msgid "by spend"
+msgstr "按支出"
+
+msgid "in {}d {}h"
+msgstr "{}天{}小时后"
+
+msgid "in {}h {}m"
+msgstr "{}小时{}分钟后"
+
+msgid "in {}m"
+msgstr "{}分钟后"
 
 msgid "no listed price"
 msgstr "无标价"
@@ -1415,6 +1469,12 @@ msgstr "{} 秒"
 
 msgid "{} session expired. Sign in again."
 msgstr "{} 会话已过期。请重新登录。"
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} 显示本周没有产品使用共享额度。"
+
+msgid "{} this month"
+msgstr "本月 {}"
 
 msgid "{} tokens"
 msgstr "{} tokens"
@@ -1514,54 +1574,3 @@ msgstr "— 每周"
 
 msgid "← Back"
 msgstr "← 返回"
-
-msgid "Show TokenMon in the Dock"
-msgstr "在程序坞中显示 TokenMon"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "在任务栏中显示 TokenMon"
-
-msgid "Top providers this month"
-msgstr "本月主要服务商"
-
-msgid "by spend"
-msgstr "按支出"
-
-msgid "Next resets"
-msgstr "即将重置"
-
-msgid "in {}d {}h"
-msgstr "{}天{}小时后"
-
-msgid "in {}h {}m"
-msgstr "{}小时{}分钟后"
-
-msgid "in {}m"
-msgstr "{}分钟后"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat、Bot 和 Build 合为一个标签页"
-
-msgid "Grok (all)"
-msgstr "Grok (全部)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (全部) 合并了 Grok Chat、Grok Bot 和 Grok Build。每一项也可以单独显示标签页。"
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "菜单栏最多显示四个柱状图。"
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot 使用您的 Cursor 账户。"
-
-msgid "{} this month"
-msgstr "本月 {}"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "下载、验证并安装 TokenMon {}"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "登录 {} 以查看各产品的占比。"
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "此窗口无法打开 {}。如果登录停在这里，请尝试其他登录方式。"

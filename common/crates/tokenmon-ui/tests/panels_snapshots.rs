@@ -1017,6 +1017,8 @@ fn render_shared_pool(last: &Rc<RefCell<Option<Rc<MinimalSoftwareWindow>>>>) -> 
         status: status(),
         pool: Some(pool.clone()),
         grok_signed_in: true,
+        grok_error: None,
+        grok_loaded: true,
         chat_products: vec![product("Chat", 4.0), product("Imagine", 2.0)],
         saved_resets: None,
         shares: Some(vec![

@@ -431,6 +431,7 @@ pub fn apply_grok(w: &ui::GrokVm<'_>, p: &PanelVm<GrokUsage>) {
         let prompt = u.grok_sign_in.as_ref();
         w.set_grok_message(opt(prompt.map(|p| p.message.as_str())));
         w.set_grok_button(opt(prompt.map(|p| p.action.label.as_str())));
+        w.set_grok_note(opt(u.grok_note.as_deref()));
         w.set_has_metrics(u.metrics.is_some());
         w.set_metrics(metrics(u.metrics.as_ref().unwrap_or(&no_metrics())));
         w.set_pool_title(upper(&u.pool_title));

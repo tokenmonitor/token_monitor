@@ -1,3 +1,6 @@
+TokenMon v1.17.4 2027-01-01
+ - fix:the Grok tab says why the per-product breakdown is missing when grok.com is signed in but reports no shares, including grok.com's last error, instead of leaving it out silently
+
 TokenMon v1.17.3 2026-12-31
  - new:every provider tab shows the TokenMon version beside its icons, as the All tab does
  - fix:Grok no longer signs itself out every few hours; a request grok.com refuses (HTTP 403) is retried instead of counting as a rejected session

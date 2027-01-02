@@ -74,6 +74,8 @@ pub struct GrokUsage {
     pub split: Option<PoolSplitVm>,
     /// Asks for the grok.com sign-in that a shared pool's product shares need.
     pub grok_sign_in: Option<GrokSignInVm>,
+    /// Why a signed-in shared pool shows no split between the products.
+    pub grok_note: Option<String>,
     /// The month's spend and tokens.
     pub metrics: Option<MetricGridVm>,
     /// Footer controls.
@@ -152,6 +154,7 @@ pub fn build(input: &GrokInput, ctx: &PanelContext) -> PanelVm<GrokUsage> {
             pooled: false,
             split: None,
             grok_sign_in: None,
+            grok_note: None,
             metrics: None,
             pool_title: tr!("Usage Pool Weekly"),
             pool_used_text: format::percent_used(snap.used_percent),

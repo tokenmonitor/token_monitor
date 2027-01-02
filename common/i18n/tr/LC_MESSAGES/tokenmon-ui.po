@@ -111,6 +111,9 @@ msgstr "Grok dökümünde gösterilen kategoriler."
 msgid "Chat"
 msgstr "Sohbet"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot ve Build tek sekmede"
+
 msgid "Check automatically"
 msgstr "Otomatik denetle"
 
@@ -204,6 +207,9 @@ msgstr "Oturum açılmış bir oturum henüz bulunamadı. Oturum açmayı tamaml
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "Sistem anahtarlığına ulaşılamadı ({}). TokenMon kimlik bilgilerini asla şifrelenmemiş olarak saklamaz."
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "Her ürünün payı {} üzerinden okunamadı: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Oturum bilgileriniz güvenli biçimde kaydedilemedi. TokenMon kimlik bilgilerini hiçbir zaman şifrelenmemiş saklamaz. Windows hesabınızın Veri Koruma'yı kullanabildiğini denetleyip yeniden deneyin."
 
@@ -260,6 +266,9 @@ msgstr "Bitti"
 
 msgid "Down {}, {}"
 msgstr "Aşağı {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "TokenMon {} sürümünü indir, doğrula ve yükle"
 
 msgid "Edit"
 msgstr "Düzen"
@@ -330,8 +339,17 @@ msgstr "Genel"
 msgid "Get the Antigravity CLI…"
 msgstr "Antigravity CLI'ı edinin…"
 
+msgid "Grok (all)"
+msgstr "Grok (tümü)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (tümü); Grok Chat, Grok Bot ve Grok Build'i birleştirir. Her birinin kendi sekmesi de olabilir."
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot bu Cursor hesabında kullanılamıyor."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot, Cursor hesabınızı kullanır."
 
 msgid "Grok categories"
 msgstr "Grok kategorileri"
@@ -500,6 +518,9 @@ msgstr "Bu ay yeni"
 
 msgid "Next expires {}"
 msgstr "Sonraki bitiş: {}"
+
+msgid "Next resets"
+msgstr "Sıradaki sıfırlamalar"
 
 msgid "Next week"
 msgstr "Gelecek hafta"
@@ -855,8 +876,14 @@ msgstr "Sağlayıcıya ve modele göre günlük token sayılarını, uygulama s�
 msgid "Show TokenMon"
 msgstr "TokenMon'u Göster"
 
+msgid "Show TokenMon in the Dock"
+msgstr "TokenMon'u Dock'ta göster"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "TokenMon'u masaüstü sağ tık menüsünde göster"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "TokenMon'u görev çubuğunda göster"
 
 msgid "Show less"
 msgstr "Daha az göster"
@@ -941,6 +968,9 @@ msgstr "Cursor hesabınızda oturum açın. Panoya ulaştığınızda bu pencere
 
 msgid "Sign in to {} to load usage."
 msgstr "Kullanımı yüklemek için {} hizmetinde oturum açın."
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Her ürünün payını görmek için {} hizmetinde oturum açın."
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Grok / xAI hesabınızla oturum açın. grok.com'a döndüğünüzde bu pencere kendiliğinden kapanır."
@@ -1146,6 +1176,9 @@ msgstr "Bu anahtarın kredi sınırı yok, bu yüzden kullanım yalnızca harcam
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "Bu planda dahil Bot payı yok — kullanım isteğe bağlı faturalandırılır."
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Bu pencere {} adresini açamıyor. Oturum açma burada durursa başka bir oturum açma seçeneğini deneyin."
+
 msgid "This {}"
 msgstr "Bu {}"
 
@@ -1197,6 +1230,9 @@ msgstr "Bu ayki tokenlar"
 msgid "Top Models by Spend"
 msgstr "Harcamaya Göre En İyi Modeller"
 
+msgid "Top providers this month"
+msgstr "Bu ayın önde gelen sağlayıcıları"
+
 msgid "Total"
 msgstr "Toplam"
 
@@ -1232,6 +1268,9 @@ msgstr "Beklenmeyen sürüm verisi"
 
 msgid "Unrecognized Go status response."
 msgstr "Tanınmayan Go durum yanıtı."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Menü çubuğunda en fazla dört çubuk grafik görünür."
 
 msgid "Up {}, {}"
 msgstr "Yukarı {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "Tümünü gör"
 msgid "Voice"
 msgstr "Ses"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "{} sitesinin her ürünün payını bildirmesi bekleniyor."
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "Web ile oturum açmak için WebKitGTK gerekir. Şunu yükleyin: webkit2gtk3 (RHEL, Rocky, Alma 8 ve 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 ve 22.04, Debian 11 ve 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 ve üzeri, Debian 13) veya webkit2gtk4.1 (Fedora, RHEL 10), ardından tekrar deneyin."
 
@@ -1349,6 +1391,18 @@ msgstr "Listedesiniz"
 
 msgid "about {}"
 msgstr "yaklaşık {}"
+
+msgid "by spend"
+msgstr "harcamaya göre"
+
+msgid "in {}d {}h"
+msgstr "{}g {}sa sonra"
+
+msgid "in {}h {}m"
+msgstr "{}sa {}dk sonra"
+
+msgid "in {}m"
+msgstr "{}dk sonra"
 
 msgid "no listed price"
 msgstr "listelenmiş fiyat yok"
@@ -1415,6 +1469,12 @@ msgstr "{} sn"
 
 msgid "{} session expired. Sign in again."
 msgstr "{} oturumunun süresi doldu. Yeniden oturum açın."
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} bu hafta ortak kotayı kullanan bir ürün göstermiyor."
+
+msgid "{} this month"
+msgstr "bu ay {}"
 
 msgid "{} tokens"
 msgstr "{} token"
@@ -1514,54 +1574,3 @@ msgstr "— Haftalık"
 
 msgid "← Back"
 msgstr "← Geri"
-
-msgid "Show TokenMon in the Dock"
-msgstr "TokenMon'u Dock'ta göster"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "TokenMon'u görev çubuğunda göster"
-
-msgid "Top providers this month"
-msgstr "Bu ayın önde gelen sağlayıcıları"
-
-msgid "by spend"
-msgstr "harcamaya göre"
-
-msgid "Next resets"
-msgstr "Sıradaki sıfırlamalar"
-
-msgid "in {}d {}h"
-msgstr "{}g {}sa sonra"
-
-msgid "in {}h {}m"
-msgstr "{}sa {}dk sonra"
-
-msgid "in {}m"
-msgstr "{}dk sonra"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot ve Build tek sekmede"
-
-msgid "Grok (all)"
-msgstr "Grok (tümü)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (tümü); Grok Chat, Grok Bot ve Grok Build'i birleştirir. Her birinin kendi sekmesi de olabilir."
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "Menü çubuğunda en fazla dört çubuk grafik görünür."
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot, Cursor hesabınızı kullanır."
-
-msgid "{} this month"
-msgstr "bu ay {}"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "TokenMon {} sürümünü indir, doğrula ve yükle"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "Her ürünün payını görmek için {} hizmetinde oturum açın."
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "Bu pencere {} adresini açamıyor. Oturum açma burada durursa başka bir oturum açma seçeneğini deneyin."

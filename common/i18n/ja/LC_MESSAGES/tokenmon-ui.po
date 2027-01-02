@@ -111,6 +111,9 @@ msgstr "Grok の内訳に表示するカテゴリ。"
 msgid "Chat"
 msgstr "チャット"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat、Bot、Build を 1 つのタブに表示"
+
 msgid "Check automatically"
 msgstr "自動的に確認"
 
@@ -204,6 +207,9 @@ msgstr "サインイン済みのセッションがまだ見つかりません。
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "システムのキーリングに接続できませんでした（{}）。TokenMon は認証情報を暗号化せずに保存することはありません。"
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "{} から各プロダクトの割合を読み取れませんでした: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "サインイン情報を安全に保存できませんでした。TokenMon は認証情報を暗号化せずに保存することはありません。Windows アカウントでデータ保護を使用できるか確認し、もう一度お試しください。"
 
@@ -260,6 +266,9 @@ msgstr "完了"
 
 msgid "Down {}, {}"
 msgstr "{}、{} 減"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "TokenMon {} をダウンロード、検証、インストール"
 
 msgid "Edit"
 msgstr "編集"
@@ -330,8 +339,17 @@ msgstr "一般"
 msgid "Get the Antigravity CLI…"
 msgstr "Antigravity CLI を入手…"
 
+msgid "Grok (all)"
+msgstr "Grok (すべて)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (すべて) は Grok Chat、Grok Bot、Grok Build をまとめます。それぞれ個別のタブも表示できます。"
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "この Cursor アカウントでは Grok Bot は利用できません。"
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot は Cursor アカウントを使用します。"
 
 msgid "Grok categories"
 msgstr "Grok のカテゴリ"
@@ -500,6 +518,9 @@ msgstr "今月の新規"
 
 msgid "Next expires {}"
 msgstr "次の期限 {}"
+
+msgid "Next resets"
+msgstr "次のリセット"
 
 msgid "Next week"
 msgstr "来週"
@@ -855,8 +876,14 @@ msgstr "プロバイダーとモデル別の1日ごとのトークン数、ア�
 msgid "Show TokenMon"
 msgstr "TokenMon を表示"
 
+msgid "Show TokenMon in the Dock"
+msgstr "TokenMon を Dock に表示"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "デスクトップの右クリックメニューに TokenMon を表示"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "TokenMon をタスクバーに表示"
 
 msgid "Show less"
 msgstr "表示を減らす"
@@ -941,6 +968,9 @@ msgstr "Cursor アカウントにサインインしてください。ダッシ�
 
 msgid "Sign in to {} to load usage."
 msgstr "使用状況を読み込むには {} にサインインしてください。"
+
+msgid "Sign in to {} to see each product's share."
+msgstr "製品ごとの内訳を表示するには {} にサインインしてください。"
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Grok / xAI アカウントでサインインしてください。grok.com に戻ると、このウインドウは自動的に完了します。"
@@ -1146,6 +1176,9 @@ msgstr "このキーにはクレジット上限がないため、使用状況は
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "このプランには Bot の許容量が含まれていません — 使用分は従量課金されます。"
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "このウィンドウでは {} を開けません。サインインがここで止まる場合は、別のサインイン方法をお試しください。"
+
 msgid "This {}"
 msgstr "この{}"
 
@@ -1197,6 +1230,9 @@ msgstr "今月のトークン"
 msgid "Top Models by Spend"
 msgstr "支出の多いモデル"
 
+msgid "Top providers this month"
+msgstr "今月の上位プロバイダー"
+
 msgid "Total"
 msgstr "合計"
 
@@ -1232,6 +1268,9 @@ msgstr "予期しないリリースペイロード"
 
 msgid "Unrecognized Go status response."
 msgstr "認識できない Go ステータス応答です。"
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "メニューバーに表示できる棒グラフは 4 つまでです。"
 
 msgid "Up {}, {}"
 msgstr "{}、{} 増"
@@ -1296,6 +1335,9 @@ msgstr "すべて表示"
 msgid "Voice"
 msgstr "音声"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "{} が各プロダクトの割合を報告するのを待っています。"
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "Web サインインには WebKitGTK が必要です。webkit2gtk3 (RHEL, Rocky, Alma 8 と 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 と 22.04, Debian 11 と 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 以降, Debian 13) または webkit2gtk4.1 (Fedora, RHEL 10) をインストールしてから、もう一度お試しください。"
 
@@ -1349,6 +1391,18 @@ msgstr "ランキングに参加しました"
 
 msgid "about {}"
 msgstr "約{}"
+
+msgid "by spend"
+msgstr "支出順"
+
+msgid "in {}d {}h"
+msgstr "あと{}日{}時間"
+
+msgid "in {}h {}m"
+msgstr "あと{}時間{}分"
+
+msgid "in {}m"
+msgstr "あと{}分"
 
 msgid "no listed price"
 msgstr "価格の記載なし"
@@ -1415,6 +1469,12 @@ msgstr "{}秒"
 
 msgid "{} session expired. Sign in again."
 msgstr "{} のセッションの期限が切れました。もう一度サインインしてください。"
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} では今週プールを使ったプロダクトはありません。"
+
+msgid "{} this month"
+msgstr "今月 {}"
 
 msgid "{} tokens"
 msgstr "{} トークン"
@@ -1514,54 +1574,3 @@ msgstr "— 週間"
 
 msgid "← Back"
 msgstr "← 戻る"
-
-msgid "Show TokenMon in the Dock"
-msgstr "TokenMon を Dock に表示"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "TokenMon をタスクバーに表示"
-
-msgid "Top providers this month"
-msgstr "今月の上位プロバイダー"
-
-msgid "by spend"
-msgstr "支出順"
-
-msgid "Next resets"
-msgstr "次のリセット"
-
-msgid "in {}d {}h"
-msgstr "あと{}日{}時間"
-
-msgid "in {}h {}m"
-msgstr "あと{}時間{}分"
-
-msgid "in {}m"
-msgstr "あと{}分"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat、Bot、Build を 1 つのタブに表示"
-
-msgid "Grok (all)"
-msgstr "Grok (すべて)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (すべて) は Grok Chat、Grok Bot、Grok Build をまとめます。それぞれ個別のタブも表示できます。"
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "メニューバーに表示できる棒グラフは 4 つまでです。"
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot は Cursor アカウントを使用します。"
-
-msgid "{} this month"
-msgstr "今月 {}"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "TokenMon {} をダウンロード、検証、インストール"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "製品ごとの内訳を表示するには {} にサインインしてください。"
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "このウィンドウでは {} を開けません。サインインがここで止まる場合は、別のサインイン方法をお試しください。"

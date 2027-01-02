@@ -111,6 +111,9 @@ msgstr "Κατηγορίες που εμφανίζονται στην ανάλυ
 msgid "Chat"
 msgstr "Συνομιλία"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot και Build σε μία καρτέλα"
+
 msgid "Check automatically"
 msgstr "Αυτόματος έλεγχος"
 
@@ -204,6 +207,9 @@ msgstr "Δεν βρέθηκε ακόμη συνδεδεμένη συνεδρία
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "Δεν ήταν δυνατή η πρόσβαση στην κλειδοθήκη του συστήματος ({}). Το TokenMon δεν αποθηκεύει ποτέ διαπιστευτήρια χωρίς κρυπτογράφηση."
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "Δεν ήταν δυνατή η ανάγνωση του μεριδίου κάθε προϊόντος από το {}: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Δεν ήταν δυνατή η ασφαλής αποθήκευση της σύνδεσής σας. Το TokenMon δεν αποθηκεύει ποτέ διαπιστευτήρια χωρίς κρυπτογράφηση. Ελέγξτε ότι ο λογαριασμός σας στα Windows μπορεί να χρησιμοποιεί την Προστασία δεδομένων και δοκιμάστε ξανά."
 
@@ -260,6 +266,9 @@ msgstr "Τέλος"
 
 msgid "Down {}, {}"
 msgstr "Πτώση {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Λήψη, επαλήθευση και εγκατάσταση του TokenMon {}"
 
 msgid "Edit"
 msgstr "Επεξεργασία"
@@ -330,8 +339,17 @@ msgstr "Γενικά"
 msgid "Get the Antigravity CLI…"
 msgstr "Λήψη του Antigravity CLI…"
 
+msgid "Grok (all)"
+msgstr "Grok (όλα)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Το Grok (όλα) συνδυάζει τα Grok Chat, Grok Bot και Grok Build. Το καθένα μπορεί να έχει και δική του καρτέλα."
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Το Grok Bot δεν είναι διαθέσιμο σε αυτόν τον λογαριασμό Cursor."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Το Grok Bot χρησιμοποιεί τον λογαριασμό σας Cursor."
 
 msgid "Grok categories"
 msgstr "Κατηγορίες Grok"
@@ -500,6 +518,9 @@ msgstr "Νέο αυτόν τον μήνα"
 
 msgid "Next expires {}"
 msgstr "Επόμενη λήξη {}"
+
+msgid "Next resets"
+msgstr "Επόμενες επαναφορές"
 
 msgid "Next week"
 msgstr "Επόμενη εβδομάδα"
@@ -855,8 +876,14 @@ msgstr "Μοιραστείτε με το tokenmon.xyz τα ημερήσια πλ
 msgid "Show TokenMon"
 msgstr "Εμφάνιση του TokenMon"
 
+msgid "Show TokenMon in the Dock"
+msgstr "Εμφάνιση του TokenMon στο Dock"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Εμφάνιση του TokenMon στο μενού δεξιού κλικ της επιφάνειας εργασίας"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Εμφάνιση του TokenMon στη γραμμή εργασιών"
 
 msgid "Show less"
 msgstr "Λιγότερα"
@@ -941,6 +968,9 @@ msgstr "Συνδεθείτε στον λογαριασμό σας Cursor. Αυτ
 
 msgid "Sign in to {} to load usage."
 msgstr "Συνδεθείτε στο {} για φόρτωση της χρήσης."
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Συνδεθείτε στο {} για να δείτε το μερίδιο κάθε προϊόντος."
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Συνδεθείτε με τον λογαριασμό σας Grok / xAI. Αυτό το παράθυρο κλείνει μόνο του μόλις επιστρέψετε στο grok.com."
@@ -1146,6 +1176,9 @@ msgstr "Αυτό το κλειδί δεν έχει όριο πιστώσεων, 
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "Αυτό το πρόγραμμα δεν περιλαμβάνει όριο Bot — η χρήση χρεώνεται κατά παραγγελία."
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Αυτό το παράθυρο δεν μπορεί να ανοίξει το {}. Αν η σύνδεση σταματήσει εδώ, δοκιμάστε άλλη επιλογή σύνδεσης."
+
 msgid "This {}"
 msgstr "Αυτός ο {}"
 
@@ -1197,6 +1230,9 @@ msgstr "Tokens αυτού του μήνα"
 msgid "Top Models by Spend"
 msgstr "Κορυφαία μοντέλα ανά δαπάνη"
 
+msgid "Top providers this month"
+msgstr "Κορυφαίοι πάροχοι αυτόν τον μήνα"
+
 msgid "Total"
 msgstr "Σύνολο"
 
@@ -1232,6 +1268,9 @@ msgstr "Μη αναμενόμενα δεδομένα έκδοσης"
 
 msgid "Unrecognized Go status response."
 msgstr "Μη αναγνωρίσιμη απάντηση κατάστασης Go."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Στη γραμμή μενού εμφανίζονται έως τέσσερα ραβδογράμματα."
 
 msgid "Up {}, {}"
 msgstr "Άνοδος {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "Προβολή όλων"
 msgid "Voice"
 msgstr "Φωνή"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "Αναμονή για το {} να αναφέρει το μερίδιο κάθε προϊόντος."
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "Η σύνδεση μέσω web απαιτεί WebKitGTK. Εγκαταστήστε webkit2gtk3 (RHEL, Rocky, Alma 8 και 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 και 22.04, Debian 11 και 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 και νεότερα, Debian 13) ή webkit2gtk4.1 (Fedora, RHEL 10), και μετά δοκιμάστε ξανά."
 
@@ -1349,6 +1391,18 @@ msgstr "Είστε στον πίνακα"
 
 msgid "about {}"
 msgstr "περίπου {}"
+
+msgid "by spend"
+msgstr "κατά δαπάνη"
+
+msgid "in {}d {}h"
+msgstr "σε {}ημ {}ώ"
+
+msgid "in {}h {}m"
+msgstr "σε {}ώ {}λ"
+
+msgid "in {}m"
+msgstr "σε {}λ"
 
 msgid "no listed price"
 msgstr "χωρίς καταχωρισμένη τιμή"
@@ -1415,6 +1469,12 @@ msgstr "{} δ"
 
 msgid "{} session expired. Sign in again."
 msgstr "Η συνεδρία {} έληξε. Συνδεθείτε ξανά."
+
+msgid "{} shows no product using the pool this week."
+msgstr "Το {} δεν δείχνει κανένα προϊόν να χρησιμοποιεί το κοινό όριο αυτή την εβδομάδα."
+
+msgid "{} this month"
+msgstr "{} αυτόν τον μήνα"
 
 msgid "{} tokens"
 msgstr "{} tokens"
@@ -1514,54 +1574,3 @@ msgstr "— Εβδομαδιαίο"
 
 msgid "← Back"
 msgstr "← Πίσω"
-
-msgid "Show TokenMon in the Dock"
-msgstr "Εμφάνιση του TokenMon στο Dock"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "Εμφάνιση του TokenMon στη γραμμή εργασιών"
-
-msgid "Top providers this month"
-msgstr "Κορυφαίοι πάροχοι αυτόν τον μήνα"
-
-msgid "by spend"
-msgstr "κατά δαπάνη"
-
-msgid "Next resets"
-msgstr "Επόμενες επαναφορές"
-
-msgid "in {}d {}h"
-msgstr "σε {}ημ {}ώ"
-
-msgid "in {}h {}m"
-msgstr "σε {}ώ {}λ"
-
-msgid "in {}m"
-msgstr "σε {}λ"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot και Build σε μία καρτέλα"
-
-msgid "Grok (all)"
-msgstr "Grok (όλα)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Το Grok (όλα) συνδυάζει τα Grok Chat, Grok Bot και Grok Build. Το καθένα μπορεί να έχει και δική του καρτέλα."
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "Στη γραμμή μενού εμφανίζονται έως τέσσερα ραβδογράμματα."
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Το Grok Bot χρησιμοποιεί τον λογαριασμό σας Cursor."
-
-msgid "{} this month"
-msgstr "{} αυτόν τον μήνα"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Λήψη, επαλήθευση και εγκατάσταση του TokenMon {}"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "Συνδεθείτε στο {} για να δείτε το μερίδιο κάθε προϊόντος."
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "Αυτό το παράθυρο δεν μπορεί να ανοίξει το {}. Αν η σύνδεση σταματήσει εδώ, δοκιμάστε άλλη επιλογή σύνδεσης."

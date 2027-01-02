@@ -111,6 +111,9 @@ msgstr "Categoriile afișate în detalierea Grok."
 msgid "Chat"
 msgstr "Chat"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot și Build într-o singură filă"
+
 msgid "Check automatically"
 msgstr "Verifică automat"
 
@@ -204,6 +207,9 @@ msgstr "Nu s-a găsit încă o sesiune conectată. Finalizați conectarea, apoi 
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "Nu s-a putut accesa inelul de chei al sistemului ({}). TokenMon nu stochează niciodată datele de autentificare necriptate."
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "Nu s-a putut citi partea fiecărui produs de pe {}: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Datele de conectare nu au putut fi salvate în siguranță. TokenMon nu stochează niciodată datele de autentificare necriptate. Verificați dacă contul dvs. Windows poate folosi Data Protection, apoi încercați din nou."
 
@@ -260,6 +266,9 @@ msgstr "Gata"
 
 msgid "Down {}, {}"
 msgstr "Scădere {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Descarcă, verifică și instalează TokenMon {}"
 
 msgid "Edit"
 msgstr "Editare"
@@ -330,8 +339,17 @@ msgstr "General"
 msgid "Get the Antigravity CLI…"
 msgstr "Obține Antigravity CLI…"
 
+msgid "Grok (all)"
+msgstr "Grok (toate)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (toate) combină Grok Chat, Grok Bot și Grok Build. Fiecare poate avea și propria filă."
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot nu este disponibil pe acest cont Cursor."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot folosește contul dvs. Cursor."
 
 msgid "Grok categories"
 msgstr "Categorii Grok"
@@ -500,6 +518,9 @@ msgstr "Nou luna aceasta"
 
 msgid "Next expires {}"
 msgstr "Următoarea expirare {}"
+
+msgid "Next resets"
+msgstr "Următoarele resetări"
 
 msgid "Next week"
 msgstr "Săptămâna viitoare"
@@ -855,8 +876,14 @@ msgstr "Trimite către tokenmon.xyz numărul zilnic de tokenuri pe furnizor și 
 msgid "Show TokenMon"
 msgstr "Afișează TokenMon"
 
+msgid "Show TokenMon in the Dock"
+msgstr "Afișează TokenMon în Dock"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Afișează TokenMon în meniul contextual al desktopului"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Afișează TokenMon în bara de activități"
 
 msgid "Show less"
 msgstr "Mai puțin"
@@ -941,6 +968,9 @@ msgstr "Conectați-vă la contul Cursor. Această fereastră se închide singur�
 
 msgid "Sign in to {} to load usage."
 msgstr "Conectați-vă la {} pentru a încărca utilizarea."
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Conectați-vă la {} pentru a vedea ponderea fiecărui produs."
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Conectați-vă cu contul Grok / xAI. Această fereastră se închide singură după ce reveniți pe grok.com."
@@ -1146,6 +1176,9 @@ msgstr "Această cheie nu are limită de credite, deci utilizarea apare doar ca 
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "Acest plan nu include alocație Bot — utilizarea se facturează la cerere."
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Această fereastră nu poate deschide {}. Dacă conectarea se oprește aici, încercați altă opțiune de conectare."
+
 msgid "This {}"
 msgstr "Acest {}"
 
@@ -1197,6 +1230,9 @@ msgstr "Tokenuri luna aceasta"
 msgid "Top Models by Spend"
 msgstr "Cele mai costisitoare modele"
 
+msgid "Top providers this month"
+msgstr "Principalii furnizori luna aceasta"
+
 msgid "Total"
 msgstr "Total"
 
@@ -1232,6 +1268,9 @@ msgstr "Date de versiune neașteptate"
 
 msgid "Unrecognized Go status response."
 msgstr "Răspuns de stare Go nerecunoscut."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "În bara de meniu apar cel mult patru grafice cu bare."
 
 msgid "Up {}, {}"
 msgstr "Creștere {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "Vezi tot"
 msgid "Voice"
 msgstr "Voce"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "Se așteaptă ca {} să raporteze partea fiecărui produs."
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "Autentificarea web necesită WebKitGTK. Instalați webkit2gtk3 (RHEL, Rocky, Alma 8 și 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 și 22.04, Debian 11 și 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 și mai noi, Debian 13) sau webkit2gtk4.1 (Fedora, RHEL 10), apoi încercați din nou."
 
@@ -1349,6 +1391,18 @@ msgstr "Ești în clasament"
 
 msgid "about {}"
 msgstr "aprox. {}"
+
+msgid "by spend"
+msgstr "după cheltuieli"
+
+msgid "in {}d {}h"
+msgstr "în {}z {}h"
+
+msgid "in {}h {}m"
+msgstr "în {}h {}min"
+
+msgid "in {}m"
+msgstr "în {}min"
 
 msgid "no listed price"
 msgstr "fără preț listat"
@@ -1415,6 +1469,12 @@ msgstr "{} sec"
 
 msgid "{} session expired. Sign in again."
 msgstr "Sesiunea {} a expirat. Conectați-vă din nou."
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} nu arată niciun produs care să fi folosit fondul comun săptămâna aceasta."
+
+msgid "{} this month"
+msgstr "{} luna aceasta"
 
 msgid "{} tokens"
 msgstr "{} tokenuri"
@@ -1514,54 +1574,3 @@ msgstr "— Săptămânal"
 
 msgid "← Back"
 msgstr "← Înapoi"
-
-msgid "Show TokenMon in the Dock"
-msgstr "Afișează TokenMon în Dock"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "Afișează TokenMon în bara de activități"
-
-msgid "Top providers this month"
-msgstr "Principalii furnizori luna aceasta"
-
-msgid "by spend"
-msgstr "după cheltuieli"
-
-msgid "Next resets"
-msgstr "Următoarele resetări"
-
-msgid "in {}d {}h"
-msgstr "în {}z {}h"
-
-msgid "in {}h {}m"
-msgstr "în {}h {}min"
-
-msgid "in {}m"
-msgstr "în {}min"
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot și Build într-o singură filă"
-
-msgid "Grok (all)"
-msgstr "Grok (toate)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (toate) combină Grok Chat, Grok Bot și Grok Build. Fiecare poate avea și propria filă."
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "În bara de meniu apar cel mult patru grafice cu bare."
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot folosește contul dvs. Cursor."
-
-msgid "{} this month"
-msgstr "{} luna aceasta"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Descarcă, verifică și instalează TokenMon {}"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "Conectați-vă la {} pentru a vedea ponderea fiecărui produs."
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "Această fereastră nu poate deschide {}. Dacă conectarea se oprește aici, încercați altă opțiune de conectare."

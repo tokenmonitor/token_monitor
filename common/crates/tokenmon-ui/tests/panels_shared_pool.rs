@@ -39,6 +39,8 @@ fn tab(provider: ProviderId, shares: Option<Vec<PoolShare>>) -> PoolTabInput {
         status: status(),
         pool: Some(pool()),
         grok_signed_in: true,
+        grok_error: None,
+        grok_loaded: true,
         chat_products: vec![ProductInput {
             short_name: "Chat".into(),
             percent: 4.0,
@@ -57,6 +59,58 @@ fn shares(parts: &[(PoolProduct, f64)]) -> Vec<PoolShare> {
         .iter()
         .map(|&(product, percent)| PoolShare { product, percent })
         .collect()
+}
+
+/// Signed in to grok.com but without a share to split: the combined tab says
+/// why the split is missing instead of dropping it silently. grok.com's last
+/// error wins, even over an older answer; an answer that names no product, or
+/// only empty shares, says so; no answer yet says it is waiting. Not shown
+/// with a split, while grok.com asks for its sign-in, or on Grok Chat, which
+/// has no split.
+#[test]
+fn test_combined_tab_explains_a_missing_split() {
+    let ctx = ctx();
+    let note = |input: &PoolTabInput| {
+        build_pool_tab(input, &ctx)
+            .usage
+            .expect("the pool still shows")
+            .grok_note
+    };
+    let empty = shares(&[(PoolProduct::Chat, 0.0), (PoolProduct::Bot, 0.0)]);
+
+    let mut input = tab(ProviderId::GrokAll, None);
+    input.grok_loaded = false;
+    let waiting = note(&input).expect("note before grok.com answers");
+    assert!(waiting.contains("grok.com"), "{waiting}");
+
+    input.grok_loaded = true;
+    let idle = note(&input).expect("note for an answer naming no product");
+    assert_ne!(idle, waiting);
+    let mut shares_only = tab(ProviderId::GrokAll, Some(Vec::new()));
+    shares_only.grok_loaded = false;
+    assert_eq!(note(&shares_only), Some(idle.clone()));
+    assert_eq!(
+        note(&tab(ProviderId::GrokAll, Some(empty.clone()))),
+        Some(idle)
+    );
+
+    input.grok_error = Some("HTTP 503".into());
+    let failed = note(&input).expect("note with an error");
+    assert!(failed.contains("HTTP 503"), "{failed}");
+    let mut stale = tab(ProviderId::GrokAll, Some(empty));
+    stale.grok_error = Some("HTTP 503".into());
+    assert_eq!(note(&stale), Some(failed));
+
+    assert_eq!(
+        note(&tab(
+            ProviderId::GrokAll,
+            Some(shares(&[(PoolProduct::Chat, 7.0)]))
+        )),
+        None
+    );
+    input.grok_signed_in = false;
+    assert_eq!(note(&input), None);
+    assert_eq!(note(&tab(ProviderId::Grok, None)), None);
 }
 
 /// The product shares come from grok.com, which has its own sign-in: both Grok

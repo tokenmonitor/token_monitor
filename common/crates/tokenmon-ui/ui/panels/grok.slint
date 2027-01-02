@@ -21,6 +21,8 @@ export global GrokVm {
     // Asks for grok.com's own sign-in, which the product shares come from.
     in property <string> grok-message;
     in property <string> grok-button;
+    // Why a signed-in grok.com gives no split, in place of the split card.
+    in property <string> grok-note;
     in property <bool> has-metrics;
     in property <[MetricItem]> metrics;
     in property <HeaderData> header;
@@ -58,6 +60,7 @@ export component GrokBody inherits VerticalLayout {
         button: GrokVm.grok-button;
         clicked => { GrokVm.sign-in(); }
     }
+    if GrokVm.has-usage && GrokVm.grok-note != "": MessageBlock { text: GrokVm.grok-note; }
     if GrokVm.has-usage && GrokVm.breakdown.present: BreakdownCard { data: GrokVm.breakdown; }
     if GrokVm.has-usage && GrokVm.daily.present: DailyCard {
         data: GrokVm.daily;

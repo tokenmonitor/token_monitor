@@ -111,6 +111,9 @@ msgstr "Flokkar sem birtast í sundurliðun Grok."
 msgid "Chat"
 msgstr "Spjall"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot og Build í einum flipa"
+
 msgid "Check automatically"
 msgstr "Athuga sjálfkrafa"
 
@@ -204,6 +207,9 @@ msgstr "Engin innskráð lota fannst enn. Ljúktu innskráningu og reyndu aftur.
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "Ekki tókst að ná sambandi við lyklakippu kerfisins ({}). TokenMon vistar aldrei innskráningargögn ódulrituð."
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "Ekki tókst að lesa hlut hverrar vöru frá {}: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Ekki tókst að vista innskráninguna á öruggan hátt. TokenMon geymir aldrei auðkenni ódulkóðuð. Athugaðu að Windows-reikningurinn þinn geti notað gagnavernd og reyndu aftur."
 
@@ -260,6 +266,9 @@ msgstr "Lokið"
 
 msgid "Down {}, {}"
 msgstr "Niður {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Sækja, staðfesta og setja upp TokenMon {}"
 
 msgid "Edit"
 msgstr "Breyta"
@@ -330,8 +339,17 @@ msgstr "Almennt"
 msgid "Get the Antigravity CLI…"
 msgstr "Sækja Antigravity CLI…"
 
+msgid "Grok (all)"
+msgstr "Grok (allt)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (allt) sameinar Grok Chat, Grok Bot og Grok Build. Hvert þeirra getur líka haft sinn eigin flipa."
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot er ekki í boði á þessum Cursor-reikningi."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot notar Cursor-reikninginn þinn."
 
 msgid "Grok categories"
 msgstr "Grok-flokkar"
@@ -500,6 +518,9 @@ msgstr "Nýtt í þessum mánuði"
 
 msgid "Next expires {}"
 msgstr "Næsta rennur út {}"
+
+msgid "Next resets"
+msgstr "Næstu endurstillingar"
 
 msgid "Next week"
 msgstr "Næsta vika"
@@ -855,8 +876,14 @@ msgstr "Deildu daglegum fjölda tóka eftir þjónustuaðila og líkani, útgáf
 msgid "Show TokenMon"
 msgstr "Sýna TokenMon"
 
+msgid "Show TokenMon in the Dock"
+msgstr "Sýna TokenMon í Dock"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Sýna TokenMon í hægrismellivalmynd skjáborðsins"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Sýna TokenMon á verkstikunni"
 
 msgid "Show less"
 msgstr "Sýna minna"
@@ -941,6 +968,9 @@ msgstr "Skráðu þig inn á Cursor-reikninginn þinn. Þessi gluggi lýkur sér
 
 msgid "Sign in to {} to load usage."
 msgstr "Skráðu þig inn á {} til að hlaða notkun."
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Skráðu þig inn á {} til að sjá hlut hverrar vöru."
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Skráðu þig inn með Grok / xAI reikningnum þínum. Þessi gluggi lýkur sér sjálfur þegar þú ert kominn aftur á grok.com."
@@ -1146,6 +1176,9 @@ msgstr "Þessi lykill hefur engin inneignarmörk, svo notkun birtist aðeins sem
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "Þessi áskrift inniheldur ekki Bot-heimild — notkun er gjaldfærð eftir þörfum."
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Þessi gluggi getur ekki opnað {}. Ef innskráning stöðvast hér skaltu prófa aðra innskráningarleið."
+
 msgid "This {}"
 msgstr "Þessi {}"
 
@@ -1197,6 +1230,9 @@ msgstr "Tókar þessa mánaðar"
 msgid "Top Models by Spend"
 msgstr "Dýrustu líkön"
 
+msgid "Top providers this month"
+msgstr "Helstu þjónustuveitur mánaðarins"
+
 msgid "Total"
 msgstr "Samtals"
 
@@ -1232,6 +1268,9 @@ msgstr "Óvænt útgáfugögn"
 
 msgid "Unrecognized Go status response."
 msgstr "Óþekkt Go-stöðusvar."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Í valmyndastikunni birtast mest fjögur súlurit."
 
 msgid "Up {}, {}"
 msgstr "Upp {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "Skoða allt"
 msgid "Voice"
 msgstr "Rödd"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "Beðið eftir að {} tilkynni hlut hverrar vöru."
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "Vefinnskráning krefst WebKitGTK. Settu upp webkit2gtk3 (RHEL, Rocky, Alma 8 og 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 og 22.04, Debian 11 og 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 og nýrri, Debian 13) eða webkit2gtk4.1 (Fedora, RHEL 10), og reyndu svo aftur."
 
@@ -1349,6 +1391,18 @@ msgstr "Þú ert komin(n) á töfluna"
 
 msgid "about {}"
 msgstr "um {}"
+
+msgid "by spend"
+msgstr "eftir útgjöldum"
+
+msgid "in {}d {}h"
+msgstr "eftir {}d {}klst."
+
+msgid "in {}h {}m"
+msgstr "eftir {}klst. {}mín."
+
+msgid "in {}m"
+msgstr "eftir {}mín."
 
 msgid "no listed price"
 msgstr "ekkert skráð verð"
@@ -1415,6 +1469,12 @@ msgstr "{} sek."
 
 msgid "{} session expired. Sign in again."
 msgstr "{} lota rann út. Skráðu þig inn aftur."
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} sýnir enga vöru sem notar sameiginlega kvótann í þessari viku."
+
+msgid "{} this month"
+msgstr "{} í þessum mánuði"
 
 msgid "{} tokens"
 msgstr "{} tókar"
@@ -1514,54 +1574,3 @@ msgstr "— Vikulega"
 
 msgid "← Back"
 msgstr "← Til baka"
-
-msgid "Show TokenMon in the Dock"
-msgstr "Sýna TokenMon í Dock"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "Sýna TokenMon á verkstikunni"
-
-msgid "Top providers this month"
-msgstr "Helstu þjónustuveitur mánaðarins"
-
-msgid "by spend"
-msgstr "eftir útgjöldum"
-
-msgid "Next resets"
-msgstr "Næstu endurstillingar"
-
-msgid "in {}d {}h"
-msgstr "eftir {}d {}klst."
-
-msgid "in {}h {}m"
-msgstr "eftir {}klst. {}mín."
-
-msgid "in {}m"
-msgstr "eftir {}mín."
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot og Build í einum flipa"
-
-msgid "Grok (all)"
-msgstr "Grok (allt)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (allt) sameinar Grok Chat, Grok Bot og Grok Build. Hvert þeirra getur líka haft sinn eigin flipa."
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "Í valmyndastikunni birtast mest fjögur súlurit."
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot notar Cursor-reikninginn þinn."
-
-msgid "{} this month"
-msgstr "{} í þessum mánuði"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Sækja, staðfesta og setja upp TokenMon {}"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "Skráðu þig inn á {} til að sjá hlut hverrar vöru."
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "Þessi gluggi getur ekki opnað {}. Ef innskráning stöðvast hér skaltu prófa aðra innskráningarleið."

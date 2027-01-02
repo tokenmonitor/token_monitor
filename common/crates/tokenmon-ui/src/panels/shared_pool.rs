@@ -42,6 +42,11 @@ pub struct PoolTabInput {
     /// Whether grok.com, which reports the products' shares, is signed in. Its
     /// session is separate from the one the pool is read through.
     pub grok_signed_in: bool,
+    /// grok.com's last error, shown when the products' shares are missing.
+    pub grok_error: Option<String>,
+    /// Whether grok.com has answered at least once; its answer may name no
+    /// product, which then leaves `shares` empty.
+    pub grok_loaded: bool,
     /// Grok Chat, Imagine and Voice shares.
     pub chat_products: Vec<ProductInput>,
     /// Saved usage-limit resets.
@@ -217,6 +222,24 @@ fn build_split(input: &PoolTabInput) -> Option<PoolSplitVm> {
     })
 }
 
+/// Why a signed-in combined tab has no split: grok.com's last error, which
+/// wins over an older answer; an answer that names no product used; or no
+/// answer yet.
+fn split_note(input: &PoolTabInput) -> String {
+    let site = "grok.com";
+    if let Some(error) = &input.grok_error {
+        tr!(
+            "Couldn't read each product's share from {}: {}",
+            site,
+            error
+        )
+    } else if input.grok_loaded || input.shares.is_some() {
+        tr!("{} shows no product using the pool this week.", site)
+    } else {
+        tr!("Waiting for {} to report each product's share.", site)
+    }
+}
+
 /// The combined Grok tab, or Grok Chat.
 pub fn build_pool_tab(input: &PoolTabInput, ctx: &PanelContext) -> PanelVm<GrokUsage> {
     let header = HeaderVm::new(input.tab, input.name);
@@ -241,6 +264,10 @@ pub fn build_pool_tab(input: &PoolTabInput, ctx: &PanelContext) -> PanelVm<GrokU
             value_text: None,
         })
         .collect();
+    let split = combined.then(|| build_split(input)).flatten();
+    // Signed in but nothing to split: say why rather than drop the card.
+    let grok_note =
+        (combined && input.grok_signed_in && split.is_none()).then(|| split_note(input));
     PanelVm::with_usage(
         header,
         GrokUsage {
@@ -248,7 +275,8 @@ pub fn build_pool_tab(input: &PoolTabInput, ctx: &PanelContext) -> PanelVm<GrokU
             pool_title: tr!("Usage Pool Weekly"),
             pool_used_text: format::percent_used(pool.used_percent),
             track: pool_track(pool, "", color, ctx).without_label(),
-            split: combined.then(|| build_split(input)).flatten(),
+            split,
+            grok_note,
             breakdown: (!chat.is_empty()).then(|| build_card(&chat, geometry::CARD_INNER_WIDTH)),
             daily: pool_daily(pool, color, ctx),
             grok_sign_in: (!input.grok_signed_in).then(|| GrokSignInVm {

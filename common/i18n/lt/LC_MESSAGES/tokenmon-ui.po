@@ -111,6 +111,9 @@ msgstr "Kategorijos, rodomos Grok suvestinėje."
 msgid "Chat"
 msgstr "Pokalbis"
 
+msgid "Chat, Bot and Build in one tab"
+msgstr "Chat, Bot ir Build vienoje kortelėje"
+
 msgid "Check automatically"
 msgstr "Tikrinti automatiškai"
 
@@ -204,6 +207,9 @@ msgstr "Dar nerasta prisijungusi sesija. Užbaikite prisijungimą ir bandykite d
 msgid "Couldn't reach the system keyring ({}). TokenMon never stores credentials unencrypted."
 msgstr "Nepavyko pasiekti sistemos raktinės ({}). „TokenMon“ niekada nesaugo prisijungimo duomenų nešifruotų."
 
+msgid "Couldn't read each product's share from {}: {}"
+msgstr "Nepavyko nuskaityti kiekvieno produkto dalies iš {}: {}"
+
 msgid "Couldn't save your sign-in securely. TokenMon never stores credentials unencrypted. Check that your Windows account can use Data Protection, then try again."
 msgstr "Nepavyko saugiai išsaugoti jūsų prisijungimo. TokenMon niekada nesaugo prisijungimo duomenų neužšifruotų. Patikrinkite, ar jūsų Windows paskyra gali naudoti duomenų apsaugą (Data Protection), ir bandykite dar kartą."
 
@@ -260,6 +266,9 @@ msgstr "Atlikta"
 
 msgid "Down {}, {}"
 msgstr "Mažiau {}, {}"
+
+msgid "Download, verify, and install TokenMon {}"
+msgstr "Atsisiųsti, patikrinti ir įdiegti TokenMon {}"
 
 msgid "Edit"
 msgstr "Redaguoti"
@@ -330,8 +339,17 @@ msgstr "Bendra"
 msgid "Get the Antigravity CLI…"
 msgstr "Gauti Antigravity CLI…"
 
+msgid "Grok (all)"
+msgstr "Grok (visi)"
+
+msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
+msgstr "Grok (visi) sujungia Grok Chat, Grok Bot ir Grok Build. Kiekvienas gali turėti ir atskirą kortelę."
+
 msgid "Grok Bot is not available on this Cursor account."
 msgstr "Grok Bot nepasiekiamas šioje Cursor paskyroje."
+
+msgid "Grok Bot uses your Cursor account."
+msgstr "Grok Bot naudoja jūsų Cursor paskyrą."
 
 msgid "Grok categories"
 msgstr "Grok kategorijos"
@@ -500,6 +518,9 @@ msgstr "Nauja šį mėnesį"
 
 msgid "Next expires {}"
 msgstr "Kitas baigiasi {}"
+
+msgid "Next resets"
+msgstr "Artimiausi atstatymai"
 
 msgid "Next week"
 msgstr "Kita savaitė"
@@ -855,8 +876,14 @@ msgstr "Bendrinkite su tokenmon.xyz kasdienį žetonų skaičių pagal teikėją
 msgid "Show TokenMon"
 msgstr "Rodyti TokenMon"
 
+msgid "Show TokenMon in the Dock"
+msgstr "Rodyti TokenMon Dock juostoje"
+
 msgid "Show TokenMon in the desktop right-click menu"
 msgstr "Rodyti TokenMon darbalaukio dešiniojo pelės mygtuko meniu"
+
+msgid "Show TokenMon in the taskbar"
+msgstr "Rodyti TokenMon užduočių juostoje"
 
 msgid "Show less"
 msgstr "Rodyti mažiau"
@@ -941,6 +968,9 @@ msgstr "Prisijunkite prie savo Cursor paskyros. Šis langas užsidarys pats, kai
 
 msgid "Sign in to {} to load usage."
 msgstr "Prisijunkite prie {}, kad įkeltumėte naudojimą."
+
+msgid "Sign in to {} to see each product's share."
+msgstr "Prisijunkite prie {}, kad matytumėte kiekvieno produkto dalį."
 
 msgid "Sign in with your Grok / xAI account. This window finishes on its own once you're back on grok.com."
 msgstr "Prisijunkite naudodami Grok / xAI paskyrą. Šis langas užsidarys pats, kai grįšite į grok.com."
@@ -1146,6 +1176,9 @@ msgstr "Šis raktas neturi kreditų ribos, todėl naudojimas rodomas tik kaip i�
 msgid "This plan has no included Bot allowance — usage bills on demand."
 msgstr "Šis planas neapima Bot kvotos – naudojimas apmokestinamas pagal poreikį."
 
+msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
+msgstr "Šis langas negali atidaryti {}. Jei prisijungimas čia sustoja, išbandykite kitą prisijungimo būdą."
+
 msgid "This {}"
 msgstr "Šis {}"
 
@@ -1197,6 +1230,9 @@ msgstr "Žetonai šį mėnesį"
 msgid "Top Models by Spend"
 msgstr "Daugiausia išleidžiantys modeliai"
 
+msgid "Top providers this month"
+msgstr "Didžiausi šio mėnesio teikėjai"
+
 msgid "Total"
 msgstr "Iš viso"
 
@@ -1232,6 +1268,9 @@ msgstr "Netikėti leidimo duomenys"
 
 msgid "Unrecognized Go status response."
 msgstr "Neatpažintas Go būsenos atsakymas."
+
+msgid "Up to four bar graphs show in the menu bar."
+msgstr "Meniu juostoje rodomos daugiausia keturios stulpelinės diagramos."
 
 msgid "Up {}, {}"
 msgstr "Aukštyn {}, {}"
@@ -1296,6 +1335,9 @@ msgstr "Rodyti viską"
 msgid "Voice"
 msgstr "Balsas"
 
+msgid "Waiting for {} to report each product's share."
+msgstr "Laukiama, kol {} praneš kiekvieno produkto dalį."
+
 msgid "Web sign-in needs WebKitGTK. Install webkit2gtk3 (RHEL, Rocky, Alma 8 and 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 and 22.04, Debian 11 and 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 and newer, Debian 13) or webkit2gtk4.1 (Fedora, RHEL 10), then try again."
 msgstr "Prisijungimui žiniatinklyje reikia WebKitGTK. Įdiekite webkit2gtk3 (RHEL, Rocky, Alma 8 ir 9), libwebkit2gtk-4.0-37 (Ubuntu 20.04 ir 22.04, Debian 11 ir 12), libwebkit2gtk-4.1-0 (Ubuntu 24.04 ir naujesnės, Debian 13) arba webkit2gtk4.1 (Fedora, RHEL 10), tada bandykite dar kartą."
 
@@ -1349,6 +1391,18 @@ msgstr "Esate lentelėje"
 
 msgid "about {}"
 msgstr "maždaug {}"
+
+msgid "by spend"
+msgstr "pagal išlaidas"
+
+msgid "in {}d {}h"
+msgstr "po {} d. {} val."
+
+msgid "in {}h {}m"
+msgstr "po {} val. {} min."
+
+msgid "in {}m"
+msgstr "po {} min."
 
 msgid "no listed price"
 msgstr "kaina nenurodyta"
@@ -1415,6 +1469,12 @@ msgstr "{} s"
 
 msgid "{} session expired. Sign in again."
 msgstr "{} sesija baigėsi. Prisijunkite iš naujo."
+
+msgid "{} shows no product using the pool this week."
+msgstr "{} šią savaitę nerodo jokio produkto, naudojusio bendrą limitą."
+
+msgid "{} this month"
+msgstr "{} šį mėnesį"
 
 msgid "{} tokens"
 msgstr "Žetonų: {}"
@@ -1514,54 +1574,3 @@ msgstr "— Savaitės"
 
 msgid "← Back"
 msgstr "← Atgal"
-
-msgid "Show TokenMon in the Dock"
-msgstr "Rodyti TokenMon Dock juostoje"
-
-msgid "Show TokenMon in the taskbar"
-msgstr "Rodyti TokenMon užduočių juostoje"
-
-msgid "Top providers this month"
-msgstr "Didžiausi šio mėnesio teikėjai"
-
-msgid "by spend"
-msgstr "pagal išlaidas"
-
-msgid "Next resets"
-msgstr "Artimiausi atstatymai"
-
-msgid "in {}d {}h"
-msgstr "po {} d. {} val."
-
-msgid "in {}h {}m"
-msgstr "po {} val. {} min."
-
-msgid "in {}m"
-msgstr "po {} min."
-
-msgid "Chat, Bot and Build in one tab"
-msgstr "Chat, Bot ir Build vienoje kortelėje"
-
-msgid "Grok (all)"
-msgstr "Grok (visi)"
-
-msgid "Grok (all) combines Grok Chat, Grok Bot and Grok Build. Each can also have its own tab."
-msgstr "Grok (visi) sujungia Grok Chat, Grok Bot ir Grok Build. Kiekvienas gali turėti ir atskirą kortelę."
-
-msgid "Up to four bar graphs show in the menu bar."
-msgstr "Meniu juostoje rodomos daugiausia keturios stulpelinės diagramos."
-
-msgid "Grok Bot uses your Cursor account."
-msgstr "Grok Bot naudoja jūsų Cursor paskyrą."
-
-msgid "{} this month"
-msgstr "{} šį mėnesį"
-
-msgid "Download, verify, and install TokenMon {}"
-msgstr "Atsisiųsti, patikrinti ir įdiegti TokenMon {}"
-
-msgid "Sign in to {} to see each product's share."
-msgstr "Prisijunkite prie {}, kad matytumėte kiekvieno produkto dalį."
-
-msgid "This window can't open {}. If sign-in stops here, try another sign-in option."
-msgstr "Šis langas negali atidaryti {}. Jei prisijungimas čia sustoja, išbandykite kitą prisijungimo būdą."
